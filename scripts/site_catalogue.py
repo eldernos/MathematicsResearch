@@ -340,7 +340,7 @@ def declaration_directory(entries, results, base):
     other = sorted(modules.keys() - used, key=str.casefold)
     if other:
         body += '<h2 id="other-modules">Other modules</h2>' + "".join(module_section(m) for m in other)
-    return publish_page(base, "declarations/index.html", "Lean declaration directory", body, "results")
+    return publish_page(base, "declarations/index.html", "Lean declaration directory", body, "declarations")
 
 
 def record_url(record, prefix):

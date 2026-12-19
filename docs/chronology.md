@@ -960,7 +960,7 @@ Exact arithmetic on odd Pell rows shows that disagreeing floor parities at two c
 
 ## Phase 75
 
-There is a sparse set D of odd indices with x − Σ_{m∈D} 2/(m3ᵐ) normal in every base divisible by 3 for each listed x (kernel-verified existence, noncomputable), and a matching sparsity lower bound on paper.
+There is a sparse set D of odd indices with x minus the sum of 2/(m·3ᵐ) over m in D normal in every base divisible by 3 for each listed x (kernel-verified existence, noncomputable), and a matching sparsity lower bound on paper.
 
 [notes/phase75](../notes/phase75)
 

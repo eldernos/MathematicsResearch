@@ -804,6 +804,49 @@ def constant_path(cid: str) -> str:
     return f"docs/constants/{cid.lower()}.md"
 
 
+# Where a benchmark status comes from (docs/benchmarks/SCHEMA.md, Cohorts and Per-radix records). A status recorded
+# in `control_provenance` was known before the program, together with what it implies; any other non-open status was
+# established since, by a registered result of this project or by outside work, according to the evidence of that
+# property. This labels where the recorded evidence comes from; it makes no claim of priority.
+STATUS_FIELDS = ("full_normality", "simple_normality", "disjunctivity", "discrepancy_status")
+IMPLIED_BY = {
+    "proved_normal": {"full_normality": "proved_normal", "simple_normality": "proved_simply_normal",
+                      "disjunctivity": "proved_disjunctive", "discrepancy_status": "zero_normal"},
+    "proved_not_simply_normal": {"simple_normality": "proved_not_simply_normal", "full_normality": "proved_nonnormal"},
+    "proved_nonnormal": {"full_normality": "proved_nonnormal"},
+}
+ORIGIN_MARK = {"project": "◆", "external": "◇"}
+
+
+def _source_token(identifier):
+    """The version-free core of a source identifier, e.g. 2612.01141 for "Hexagon 2612.01141v1"."""
+    token = re.split(r"[\s:]", identifier.strip())[-1] if identifier else ""
+    return re.sub(r"v[0-9]+$", "", token)
+
+
+def status_origin(c, field, by_id, sources):
+    """(origin, provisional) for one status of a benchmark constant. `origin` is None for an open status, "known"
+    for one known before the program, "project" for one whose evidence is a registered result of this project and
+    "external" for one resting on outside work. `provisional` is true when that evidence rests on a source not yet
+    published after refereeing."""
+    value = c.get(field, "open")
+    if value == "open":
+        return None, False
+    prov = c.get("control_provenance") or {}
+    if IMPLIED_BY.get(prov.get("status"), {}).get(field) == value:
+        return "known", False
+    record = next((r for r in c.get("radix_results", []) if isinstance(r, dict) and r.get("property") == field), None)
+    evidence = record.get("evidence") if record else c.get("evidence")
+    origin = "external" if evidence == "external" else "project"
+    text = record.get("source", "") if record else ""
+    unsettled = [s for s in sources.values() if s.get("review_status") in external.UNSETTLED]
+    provisional = (any(provisional_sources(by_id[m.group(0)], sources) for m in ID_RE.finditer(text)
+                       if m.group(0) in by_id)
+                   or any(_source_token(s.get("identifier", "")) and _source_token(s["identifier"]) in text
+                          for s in unsettled))
+    return origin, provisional
+
+
 def build_constants(results):
     """docs/constants.md and one page per benchmark constant."""
     c_data, _ = load_benchmarks()
@@ -821,14 +864,27 @@ def build_constants(results):
              f"statuses as of {as_of}. A status changes only when a registered result or a named published theorem "
              "establishes it ([format](benchmarks/SCHEMA.md)). Each page lists the registered results that name the "
              "constant, the barriers aimed at it and the open problems about it. The "
-             "[progress page](benchmarks/progress.md) summarizes the statuses by objective.\n",
+             "[progress page](benchmarks/progress.md) summarizes the statuses by objective. In the first four status "
+             "columns, ◆ marks a status whose recorded evidence is a registered result of this project and that was not "
+             "recorded as known before the program, ◇ one established since then by outside work, and † one whose "
+             "evidence rests on a source not yet published after refereeing. The marks record where the evidence "
+             "comes from, not priority.\n",
              "| ID | Constant | Category | " + " | ".join(label for _, label in CONSTANT_FIELDS) + " | Results |",
              "| --- | --- | --- | " + " | ".join("---" for _ in CONSTANT_FIELDS) + " | ---: |"]
+    sources = load_sources()
+
+    def marked(c, k):
+        text = str(c.get(k, "")).replace("_", " ")
+        if k not in STATUS_FIELDS:
+            return text
+        origin, provisional = status_origin(c, k, by_id, sources)
+        return text + (f" {ORIGIN_MARK[origin]}" if origin in ORIGIN_MARK else "") + ("†" if provisional else "")
+
     for c in c_data["constant"]:
         cid = c["id"]
         frm = constant_path(cid)
         index.append(f"| [{cid}](constants/{cid.lower()}.md) | {md_cell(c['name'])} | {c['category'].replace('_', ' ')} | "
-                     + " | ".join(str(c.get(k, "")).replace("_", " ") for k, _ in CONSTANT_FIELDS)
+                     + " | ".join(marked(c, k) for k, _ in CONSTANT_FIELDS)
                      + f" | {len(c.get('registry_ids', []))} |")
         out = [GENERATED_NOTE.format(src="docs/benchmarks/classical-constants.toml"),
                f"# {cid} · {c['name']}\n",
@@ -1047,15 +1103,22 @@ def build_module_directory(entries):
     return "\n".join(out) + "\n"
 
 
+def status_facts(results, entries, phases):
+    """The counts shown in the README status line and on the site's home page."""
+    posted = tomllib.loads((ROOT / "papers/alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])
+    c_data, _ = load_benchmarks()
+    return {"results": len(results), "declarations": len(entries), "preprints": len(posted),
+            "latest": [p for p in phases if p.get("kind") == "phase"][-1],
+            "as_of": c_data.get("meta", {}).get("status_as_of", "") if c_data else ""}
+
+
 def build_status_block(results, entries, phases):
     """The status line of the README, from the registry, the manifest, the chronology and the benchmarks."""
-    posted = tomllib.loads((ROOT / "papers/alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])
-    latest = [p for p in phases if p.get("kind") == "phase"][-1]
-    c_data, _ = load_benchmarks()
-    as_of = c_data.get("meta", {}).get("status_as_of", "") if c_data else ""
-    parts = [f"{len(results)} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
-             f"{len(entries):,} Lean theorems and lemmas ([directory](docs/theorems.md))",
-             f"{len(posted)} preprints posted on alphaXiv ([papers](#research-papers))",
+    facts = status_facts(results, entries, phases)
+    latest, as_of = facts["latest"], facts["as_of"]
+    parts = [f"{facts['results']} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
+             f"{facts['declarations']:,} Lean theorems and lemmas ([directory](docs/theorems.md))",
+             f"{facts['preprints']} preprints posted on alphaXiv ([papers](#research-papers))",
              f"research through {latest['title']} ([chronology](docs/chronology.md))"]
     if as_of:
         parts.append(f"benchmark statuses as of {as_of} ([benchmarks](docs/benchmarks/progress.md))")

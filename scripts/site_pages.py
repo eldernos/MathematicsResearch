@@ -361,6 +361,7 @@ def results_page(results, base):
            ("evidence", "Evidence labels"), ("objectives", "By objective"), ("families", "By family")]
     body = f"""
 <h1>Results</h1>
+<p class="page-sub">What is proved, by objective and by family, with the evidence for each statement.</p>
 <p class="jump"><a href="../catalogue/index.html">Browse by topic</a> · <a href="../declarations/index.html">Lean directory</a> · <a href="../progress/index.html">Progress</a> · <a href="../open-problems/index.html">Named problems</a> · <a href="../search/index.html">Search</a></p>
 <ul class="rows two">
 <li><div class="name"><a href="op-01/index.html">Addition spectrum</a></div><div>Necessity and realization for a fixed radix. {ev("lean")}</div></li>
@@ -639,7 +640,8 @@ def verification_page(results, base):
     toc = [("op-01", "Addition"), ("s", "π and log 2"), ("evidence", "Evidence labels"), ("covers", "What Lean checks"), ("reproduce", "Reproduce"),
            ("check", "Checking a theorem")]
     body = f"""
-<h1>Formal verification and reproducibility</h1>
+<h1>Verify</h1>
+<p class="page-sub">Formal verification and reproducibility.</p>
 {trails()}
 <p class="lede">Read each evidence label together with its hypotheses. This page explains the labels, what the Lean kernel does and does not check, and how to rerun the checks.</p>
 
@@ -694,7 +696,8 @@ def open_page(results, base):
            ("limitations", "Proved limitations"), ("external", "External questions"),
            ("collaboration", "Corrections")]
     body = f"""
-<h1>Open questions</h1>
+<h1>Open problems</h1>
+<p class="page-sub">Open questions: what the proofs do not yet reach.</p>
 <p class="lede" id="scope">Can a bound that grows with the number of digits force a positive share of them?
 These are project targets as of 14 December 2026. The <a href="../open-problems/index.html">external problem registry</a>
 records named questions and the sources for their literature status.</p>
@@ -954,7 +957,8 @@ def tools_page(results, base):
            ("tool-frontier", "Log 2 enclosure"), ("tool-synthesis", "Synthesis"),
            ("tool-arithmetic-research-engine", "Offline engine"), ("mechanisms", "Proof mechanisms")]
     body = f"""
-<h1 id="find">What do you have?</h1>
+<h1 id="find">Methods</h1>
+<p class="page-sub">What do you have? Choose a proof mechanism or a utility by its input. The <a href="../framework/index.html">framework</a> explains how the methods fit together.</p>
 <p class="lede">Try <a href="#tool-digits">eight binary digits</a> or a
 <a href="#tool-frontier">rational enclosure of log 2</a>. Each example includes the command and selected output.</p>
 <p>Choose among {len(data['route'])} starting points below, or browse

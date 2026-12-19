@@ -125,3 +125,48 @@ nav.primary a.selected{border-bottom-color:var(--teal)}
 .content h1:has(code){font-size:1.6rem}
 .content pre>code{font-size:.94rem}
 .content :not(.mathblock)>math{display:inline-block;max-width:100%;overflow:auto;vertical-align:middle}
+/* Wave 4 frame: quick search, breadcrumbs, site map, status strip, entry paths, recent results */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.quick-search{display:flex;align-items:center;gap:0}
+.quick-search input{width:11rem;border-radius:3px 0 0 3px;padding:.35rem .6rem;font:.92rem/1.4 var(--sans)}
+.quick-search button{border-left:0;border-radius:0 3px 3px 0;padding:.35rem .7rem;font:.92rem/1.4 var(--sans)}
+nav.crumbs ol{display:flex;flex-wrap:wrap;list-style:none;margin:0 0 1rem;padding:0;font:.88rem/1.5 var(--sans);color:var(--muted)}
+nav.crumbs li{margin:0}
+nav.crumbs li+li::before{content:"›";margin:0 .5rem;color:var(--rule)}
+nav.crumbs a{color:var(--muted)}
+nav.sitemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:1rem 1.5rem;padding:0 0 1.2rem;margin:0 0 1rem;border-bottom:1px solid var(--line)}
+nav.sitemap h2{font:650 .85rem/1.4 var(--sans);color:var(--fg);margin:0 0 .3rem;padding:0;border:0}
+nav.sitemap ul{list-style:none;margin:0;padding:0}
+nav.sitemap li{margin:.15rem 0}
+nav.sitemap a{color:var(--muted)}
+.status-strip{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;list-style:none;margin:1.2rem 0 0;padding:.7rem 0;border-block:1px solid var(--rule);font:.95rem/1.45 var(--sans);color:var(--muted);max-width:none}
+.status-strip li{margin:0}
+.status-strip strong{color:var(--fg);font-weight:650;font-variant-numeric:tabular-nums}
+.status-strip a{color:inherit}
+.recent{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem 2.5rem;max-width:none}
+.recent>li{margin:0;padding-top:.7rem;border-top:2px solid var(--teal)}
+.recent h3{margin:0 0 .3rem;font:650 1rem/1.4 var(--sans)}
+.recent p{margin:.3rem 0;font-size:1rem;line-height:1.5}
+.recent .small a{white-space:nowrap}
+.page-sub{font:1.05rem/1.5 var(--sans);color:var(--muted);margin:-.2rem 0 1.4rem;max-width:60ch}
+.start-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.4rem 2rem;margin:1.4rem 0;max-width:none}
+.start-paths section{border-top:2px solid var(--teal);padding-top:.7rem}
+.start-paths h2{margin:0 0 .3rem;padding:0;border:0;font-size:1.25rem}
+.start-paths ul{padding-left:1.1rem;margin:.4rem 0}
+@media(max-width:40em){.quick-search input{width:7.5rem}}
+@media print{nav.crumbs,nav.sitemap,.quick-search{display:none!important}}
+/* Two-row header: brand and search, then the seven sections */
+header.site .wrap{grid-template-columns:1fr auto;row-gap:.1rem;padding-bottom:.1rem}
+header.site .wrap>.brand{grid-column:1;grid-row:1}
+.utilities{grid-column:2;grid-row:1}
+header.site .wrap>nav.primary{grid-column:1/-1;grid-row:2;justify-self:start}
+nav.primary ul{gap:0 1.6rem}
+/* Constants: statuses established by this project or by outside work */
+td.orig-project{background:color-mix(in srgb,var(--teal) 12%,transparent);font-weight:600;color:var(--fg)}
+td.orig-external{background:color-mix(in srgb,var(--rule) 14%,transparent)}
+.orig{font:600 .85em/1 var(--sans);margin-left:.25em;white-space:nowrap}
+.orig-project{color:var(--teal)}
+.orig-external{color:var(--muted)}
+.origin-key{font:.94rem/1.55 var(--sans);background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.6rem .9rem;max-width:60rem}
+.origin-key .orig{margin:0 .1em 0 0}
+@media(forced-colors:active){td.orig-project,td.orig-external{background:Canvas}}
