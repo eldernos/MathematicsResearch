@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 1 of *Sector-Splitting Convolution Bounds and Range Bounds for Unrestricted Additive h-Bases*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-q-additive-bases-v4](../candidate-q-additive-bases-v4) (version 4). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate Q — Sector-splitting convolution bounds and range bounds for unrestricted additive *h*-bases
 
 **Internal standalone draft (Phase 53, Track §VII), 6 December 2026.** Author: Christopher Anderson, Independent Researcher. **Not registered in `papers/manifest.toml`; not submitted externally; no authors contacted. No human specialist has reviewed this draft. Cross-provider AI review is not independent human peer review.**

@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 2.0 of *Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-p-quadratic-binary-digits-v7](../candidate-p-quadratic-binary-digits-v7) (version 7.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Binary digit counts of quadratic and higher-degree algebraic numbers, version 2
 
 Let *Cₑ(N; x)* count the occurrences of *e* in the first *N* fractional binary digits of *x*. For *x* = √2 or φ = (1 + √5)/2, and for each of the two digits, **liminf Cₑ(N; x)/√N ≥ √(2β₂) > √(117/50) ≈ 1.52971**. Here β₂ is the least squared mass of a positive measure on [0, 1] whose convolution square dominates Lebesgue measure there. The same digit bound holds for every real quadratic algebraic integer. [Manuscript](paper.pdf) · [LaTeX source](paper.tex)

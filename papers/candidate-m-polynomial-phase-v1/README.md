@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 1.0 of *Exact Finite Orders of Normality in Polynomial-Phase Digit Sequences*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-m-polynomial-phase-v2](../candidate-m-polynomial-phase-v2) (version 2.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate M — Exact Finite Orders of Normality in Polynomial-Phase Digit Sequences
 
 **Unreleased candidate. Not in `papers/manifest.toml`; no release tag; not submitted to alphaXiv, arXiv or any journal; no mathematician has been contacted.** Notes and Lean module pinned to `fe02fa5f5837fac2fb73bfb2631565d0c3b98145`. Revised after the Phase 45 cross-provider review R6. **Cross-provider AI review is not independent human peer review.**

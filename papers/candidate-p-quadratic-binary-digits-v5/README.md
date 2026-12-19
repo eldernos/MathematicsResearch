@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 5.0 of *Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-p-quadratic-binary-digits-v7](../candidate-p-quadratic-binary-digits-v7) (version 7.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Binary digit counts, version 5
 
 Let *Cₑ(N; x)* count the bit *e* among the first *N* fractional binary digits of *x*. For *x* = √2 or φ = (1 + √5)/2, **both counts eventually exceed √(23N/10)**. Lean 4 verifies this implication with `RidoutDyadic(x)` as its only arithmetic hypothesis, and Ridout's theorem supplies that hypothesis for the actual numbers. Version 5 adds the Phase 57 family, higher-radix and ternary results below. [Manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Phase 56 declarations](../../NormalityChecker/Phase56Quadratic2320.lean) · [Phase 57 family declarations](../../NormalityChecker/Phase57QuadraticFamily.lean) · [Phase 57 ternary declarations](../../NormalityChecker/Phase57TernaryCarry.lean)

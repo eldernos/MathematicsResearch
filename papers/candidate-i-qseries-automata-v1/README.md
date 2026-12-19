@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 1.0 of *Exact Digit Laws and Arbitrary Finite Orders of Normality for Quadratic-Exponent q-Series*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-i-qseries-automata-v2](../candidate-i-qseries-automata-v2) (version 2.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate I — Exact digit laws and arbitrary finite orders of normality for quadratic-exponent q-series
 
 **Unreleased candidate. Not in `papers/manifest.toml`; no release tag; not submitted; no mathematician has been contacted.** Pinned to Phase 41 commit `b4c8865f9730b58d84492848d8964e804d87f74b`. Cross-provider AI review is not independent human peer review.

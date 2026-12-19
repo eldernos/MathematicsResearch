@@ -1980,6 +1980,269 @@ def check_occurrence_benchmarks(ids, errors):
 # ---------------------------------------------------------------------------
 # build
 
+ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI",
+         "XVII", "XVIII", "XIX", "XX"]
+
+
+def tex_title(path):
+    """The \\title (or else the hyperref pdftitle) of a LaTeX file, with simple markup removed."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    m = re.search(r"\\title(?:\[[^\]]*\])?\{", text) or re.search(r"pdftitle=\{", text)
+    if not m:
+        return ""
+    depth, i = 1, m.end()
+    while i < len(text) and depth:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    title = text[m.end():i - 1]
+    title = re.sub(r"\\thanks\{[^}]*\}|\\\\|\\newline", " ", title)
+    title = re.sub(r"\\[a-zA-Z]+\*?\s*", "", title)
+    for ch in "{}$":
+        title = title.replace(ch, "")
+    return " ".join(title.replace("~", " ").split())
+
+
+def manuscript_dirs(root=ROOT):
+    """Every manuscript directory under papers/ with its label, title, version and the directory it supersedes."""
+    manifest = root / "papers/manifest.toml"
+    released = {p["dir"]: p for p in tomllib.loads(manifest.read_text(encoding="utf-8")).get("paper", [])} \
+        if manifest.exists() else {}
+    out = {}
+    for d in sorted((root / "papers").iterdir()):
+        if not d.is_dir() or not (d / "paper.tex").exists():
+            continue
+        meta = {}
+        if (d / "metadata.toml").exists():
+            meta = tomllib.loads((d / "metadata.toml").read_text(encoding="utf-8"))
+        named = re.search(r"-v([0-9.]+)$", d.name)
+        out[d.name] = {"dir": d.name, "title": meta.get("title") or tex_title(d / "paper.tex"),
+                       "version": str(meta.get("version") or released.get(d.name, {}).get("version")
+                                      or (named[1] if named else "—")),
+                       "supersedes": str(meta.get("supersedes", "")).removeprefix("papers/")}
+    names = set(out)
+    for name, m in out.items():
+        sup = m["supersedes"]
+        if sup and sup not in names and f"{sup}-v1" in names:
+            sup = f"{sup}-v1"
+        if not sup:  # a directory without metadata follows the -vN naming of its series
+            named = re.match(r"(.*)-v([0-9]+)$", name)
+            if named:
+                base, n = named[1], int(named[2])
+                for cand in ([f"{base}-v{n - 1}"] if n > 2 else [f"{base}-v1", base] if n == 2 else []):
+                    if cand in names:
+                        sup = cand
+                        break
+        m["supersedes"] = sup if sup in names else ""
+        num = re.match(r"([0-9]{2})-", name)
+        letter = re.match(r"candidate-([a-z])-", name)
+        m["label"] = (ROMAN[int(num[1])] if num and int(num[1]) < len(ROMAN) else
+                      f"Candidate {letter[1].upper()}" if letter else "—")
+    return out
+
+
+def build_manuscript_directories(root=ROOT):
+    """papers/DIRECTORIES.md: every manuscript directory, grouped by manuscript, newest version first."""
+    dirs = manuscript_dirs(root)
+    superseded = {m["supersedes"] for m in dirs.values() if m["supersedes"]}
+    newest = [name for name in dirs if name not in superseded]
+
+    def chain(name):
+        out = [name]
+        while dirs[out[-1]]["supersedes"] and dirs[out[-1]]["supersedes"] not in out:
+            out.append(dirs[out[-1]]["supersedes"])
+        return out
+
+    def order(name):
+        num = re.match(r"([0-9]{2})-", name)
+        return (0, int(num[1]), name) if num else (1, 0, name)
+
+    out = [GENERATED_NOTE.format(src="papers/*/metadata.toml and the titles of papers/*/paper.tex"),
+           "# Manuscript directories\n",
+           "Every manuscript directory under `papers/`, grouped by manuscript. The first directory of each row holds "
+           "the newest version. The earlier ones are kept unchanged, so that links into them, including links from "
+           "posted preprints and closed phase notes, stay valid; released directories are also preserved at their "
+           "release tags ([releases](RELEASES.md)). Publication status is in the [manuscripts overview](README.md), "
+           "which also gives the [crosswalk between the lettering schemes](README.md#letters-and-numbers). A newer "
+           "directory is a revision: its `CHANGES.md` says what changed.\n",
+           f"{len(newest)} manuscripts in {len(dirs)} directories.\n",
+           "| Label | Title | Newest directory | Version | Earlier directories |",
+           "| --- | --- | --- | ---: | --- |"]
+    for name in sorted(newest, key=order):
+        c = chain(name)
+        m = dirs[name]
+        earlier = ", ".join(f"[{x}]({x}) ({dirs[x]['version']})" for x in c[1:]) or "—"
+        out.append(f"| {m['label']} | {md_cell(m['title'])} | [{name}]({name}) | {m['version']} | {earlier} |")
+    out.append("\nPosted copies are under [public-2612](public-2612/README.md). Candidate letters follow the directory "
+               "names; the Phase 43 publication batch used letters of its own, given in the crosswalk.\n")
+    out.append('<a id="cleanup"></a>\n\n## Superseded directories and their eventual removal\n')
+    out.append("Each earlier directory carries a generated notice at the top of its `README.md` that names the newest "
+               "version. GitHub cannot redirect a path, so the notice stands in for a redirect. Every earlier "
+               "directory is also preserved in a release tag. Remove one only after the links into it are updated: "
+               "the posted-version records in [alphaxiv-records.toml](alphaxiv-records.toml) and any public "
+               "preprint whose text links it (a new posted version is the only way to change those), "
+               "[manifest.toml](manifest.toml) and the release checks, and the closed phase notes, which are "
+               "immutable and so must instead be served by a tag permalink. Until then the directories stay, "
+               "unchanged apart from the notice.\n")
+    return "\n".join(out)
+
+
+SCRIPT_KINDS = (
+    ("Documentation and site generators",
+     ("portal.py", "site.py", "site_", "github_render.py", "readme_theorems.lean", "lean_units.py", "figures/",
+      "catalogue_math.py", "open_problems.py", "copy.js", "search.js", "spectrum.js", "reference.css")),
+    ("Verification and checks",
+     ("verify.sh", "verify_tiers.py", "verification/", "check_citation.py", "check_external_inputs.py",
+      "check_live.py", "refresh_proof_sources.py")),
+    ("Research engines and libraries",
+     ("arithmetic_engine/", "arithmetic_research_engine.py", "benchmark_arithmetic_engine.py", "research_tools.py",
+      "representation_synthesis.py")),
+    ("Publishing", ("alphaxiv_publish.py",)),
+)
+
+
+SCRIPT_NOTES = {  # files whose first lines do not describe them
+    "copy.js": "Copy buttons for the code blocks of the research site.",
+    "search.js": "Client-side search and filters for the result catalogue of the research site.",
+    "spectrum.js": "Exact interactive drawing of the addition spectrum on the research site.",
+    "verify.sh": "Run the verification tiers of scripts/verify_tiers.py; with no arguments, the full check.",
+}
+
+
+def script_summary(path):
+    """First sentence of a script's docstring or leading comment."""
+    if path.name in SCRIPT_NOTES:
+        return SCRIPT_NOTES[path.name]
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    line = ""
+    lean_doc = re.search(r"/-!\s*(.*?)-/", text, re.S) if path.suffix == ".lean" else None
+    if lean_doc:
+        line = lean_doc[1].strip()
+    elif path.suffix == ".py":
+        m = re.match(r'(?:\s*#[^\n]*\n)*\s*(?:[rRuU]?)("""|\'\'\')(.*?)\1', text, re.S)
+        if m:
+            line = m[2].strip()
+    else:
+        for raw in text.splitlines()[:12]:
+            raw = raw.strip()
+            if raw.startswith("#!") or not raw:
+                continue
+            if raw.startswith(("#", "//", "--", "/*", "/-")):
+                line = raw.lstrip("#/-* ").removesuffix("*/").strip()
+                if line:
+                    break
+            else:
+                break
+    line = " ".join(line.split("\n\n")[0].split())
+    m = re.match(r"(.+?[.!?])(\s|$)", line)
+    line = m[1] if m else line
+    return line if len(line) <= 160 else line[:157].rstrip() + "…"
+
+
+def build_scripts_index(root=ROOT):
+    """scripts/README.md: the shared tools first, then the per-phase verifiers grouped by phase."""
+    base = root / "scripts"
+    entries = sorted(p for p in base.iterdir() if p.name != "__pycache__" and p.name != "README.md"
+                     and not p.name.startswith("."))
+    names = [p.name + ("/" if p.is_dir() else "") for p in entries]
+    tests = [n for n in names if n.startswith("test_")]
+    phased = defaultdict(list)
+    for n in names:
+        m = re.match(r"phase_?([0-9]+)", n)
+        if m and not n.startswith("test_"):
+            phased[int(m[1])].append(n)
+    placed = set(tests) | {n for v in phased.values() for n in v}
+    kinds = []
+    for title, keys in SCRIPT_KINDS:
+        rows = [n for n in names if n not in placed and any(n == k or (k.endswith("_") and n.startswith(k))
+                                                             or (k.endswith("/") and n == k) for k in keys)]
+        placed |= set(rows)
+        kinds.append((title, rows))
+    kinds.append(("Standalone research computations", [n for n in names if n not in placed]))
+
+    def row(n):
+        path = base / n.rstrip("/")
+        if path.is_dir():
+            inner = sorted(path.glob("__init__.py")) or sorted(path.glob("*.py"))
+            summary = script_summary(inner[0]) if inner else ""
+        else:
+            summary = script_summary(path)
+        return f"| [{n}]({n}) | {md_cell(summary)} |"
+
+    out = [GENERATED_NOTE.format(src="the files in scripts/ and their docstrings"),
+           "# Scripts\n",
+           "Exact-arithmetic checks, generators and the verification harness. The shared tools come first; the "
+           f"{sum(len(v) for v in phased.values())} per-phase scripts of Phases {min(phased)}–{max(phased)} follow, grouped by phase "
+           "([chronology](../docs/chronology.md)); from Phase 66 on, a phase keeps its scripts beside its notes. Paths are cited from the registry, the manuscripts and the "
+           "notes, so files stay where they are. Run any of them from the repository "
+           "root; [verification](../docs/verification.md) describes the full check and `verify.sh` runs it.\n"]
+    for title, rows in kinds:
+        if not rows:
+            continue
+        out.append(f"## {title}\n")
+        out.append("| Path | Purpose |\n| --- | --- |")
+        out.extend(row(n) for n in rows)
+        out.append("")
+    out.append("## Tests\n")
+    out.append(f"{len(tests)} unit-test modules, run together by "
+               "`python3 -B -m unittest discover -s scripts -p \"test_*.py\"`: "
+               + ", ".join(f"[{n}]({n})" for n in tests) + ".\n")
+    out.append("## Per-phase scripts\n")
+    out.append("| Phase | Scripts |\n| ---: | --- |")
+    for k in sorted(phased):
+        out.append(f"| {k} | " + ", ".join(f"[{n}]({n})" for n in phased[k]) + " |")
+    return "\n".join(out) + "\n"
+
+
+def newest_versions(dirs):
+    """Map each superseded manuscript directory to the newest directory of its manuscript."""
+    successor = {m["supersedes"]: name for name, m in dirs.items() if m["supersedes"]}
+    newest = {}
+    for name in successor:
+        top, seen = name, {name}
+        while top in successor and successor[top] not in seen:
+            top = successor[top]
+            seen.add(top)
+        newest[name] = top
+    return newest
+
+
+def superseded_notice(name, dirs, newest):
+    top = newest[name]
+    return ("> **Superseded.** This directory keeps version " + dirs[name]["version"] + " of *"
+            + md_cell(dirs[name]["title"]) + "*, unchanged apart from this notice, so that links into it from "
+            "posted-version records, preprints and closed phase notes stay valid. The newest version is in [" + top + "](../" + top + ") "
+            "(version " + dirs[top]["version"] + "). All versions are listed in the "
+            "[manuscript directories](../DIRECTORIES.md).")
+
+
+def build_superseded_notices(root=ROOT):
+    """A notice at the top of every superseded manuscript directory: a generated README.md where the directory has
+    none, otherwise a SUPERSEDED block at the top of its own README.md."""
+    dirs = manuscript_dirs(root)
+    newest = newest_versions(dirs)
+    files = {}
+    for name in sorted(newest):
+        path = root / "papers" / name / "README.md"
+        notice = superseded_notice(name, dirs, newest)
+        text = path.read_text(encoding="utf-8") if path.exists() else ""
+        if not text or text.startswith("<!-- Generated by scripts/portal.py"):
+            files[f"papers/{name}/README.md"] = (
+                GENERATED_NOTE.format(src="papers/*/metadata.toml") + f"\n# {dirs[name]['title']}\n\n{notice}\n")
+        else:
+            block = f"<!-- BEGIN SUPERSEDED -->\n{notice}\n<!-- END SUPERSEDED -->\n\n"
+            if "<!-- BEGIN SUPERSEDED -->" in text:
+                files[f"papers/{name}/README.md"] = replace_block(text, "SUPERSEDED", notice)
+            else:
+                files[f"papers/{name}/README.md"] = block + text
+    return files
+
+
 def derived(refresh_checkpoint: bool):
     manifest, entries = load_manifest()
     results, papers = load_registry()
@@ -1999,9 +2262,12 @@ def derived(refresh_checkpoint: bool):
         "docs/barriers.md": build_barriers(results),
         "docs/state.md": build_state(results, groups, phases, sources),
         "docs/figures.md": build_figures(figures),
+        "papers/DIRECTORIES.md": build_manuscript_directories(),
+        "scripts/README.md": build_scripts_index(),
         "docs/data/checkpoint.json": json.dumps(ckpt, indent=1) + "\n",
     }
     files.update(build_constants(results))
+    files.update(build_superseded_notices())
     for folder, p in card_folders(phases).items():
         files[f"{folder}/README.md"] = build_phase_card(folder, p, results)
     c_data, f_data = load_benchmarks()

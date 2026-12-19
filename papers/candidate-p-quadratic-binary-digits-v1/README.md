@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 1.0 of *Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-p-quadratic-binary-digits-v7](../candidate-p-quadratic-binary-digits-v7) (version 7.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate P — Binary digit counts of quadratic and higher-degree algebraic numbers
 
 **Unreleased candidate for independent mathematical review, 5 December 2026 (Phase 51, Track P).** Author: Christopher Anderson, Independent Researcher. [Metadata](metadata.toml). **No human specialist has read this manuscript. The manuscript has been compiled on Hail and cross-provider reviewed ([`r3-paper-review-astra.md`](../../notes/phase51/r3-paper-review-astra.md), all 10 findings repaired). Cross-provider AI review is not independent human peer review.**

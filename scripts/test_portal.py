@@ -202,6 +202,40 @@ class ReferencePageTests(unittest.TestCase):
         portal.check_group_leading(results, clean)
         self.assertEqual(clean, [])
 
+    def test_manuscript_directories_chain_versions(self):
+        dirs = portal.manuscript_dirs()
+        self.assertEqual(dirs["candidate-l-divisibility-chain-v2"]["supersedes"], "candidate-l-reciprocal-fermat-v1")
+        self.assertEqual(dirs["candidate-q-additive-bases-v2"]["supersedes"], "candidate-q-additive-bases-v1")
+        self.assertEqual(dirs["01-stoneham-polynomials-v2"]["supersedes"], "01-stoneham-polynomials")
+        self.assertEqual(dirs["candidate-h-positive-partitions-v2"]["supersedes"], "candidate-h-positive-partitions-v1")
+        self.assertEqual(dirs["01-stoneham-polynomials"]["version"], "1.1")
+        self.assertTrue(all(m["title"] for m in dirs.values()))
+        text = portal.build_manuscript_directories()
+        for name in dirs:  # every directory appears exactly once
+            self.assertEqual(text.count(f"[{name}]({name})"), 1, name)
+
+    def test_superseded_directories_point_to_newest(self):
+        dirs = portal.manuscript_dirs()
+        newest = portal.newest_versions(dirs)
+        self.assertEqual(newest["candidate-p-quadratic-binary-digits-v1"], "candidate-p-quadratic-binary-digits-v7")
+        self.assertEqual(newest["01-stoneham-polynomials"], "01-stoneham-polynomials-v3")
+        files = portal.build_superseded_notices()
+        self.assertEqual(set(files), {f"papers/{d}/README.md" for d in newest})
+        for d, top in newest.items():
+            self.assertIn(f"[{top}](../{top})", files[f"papers/{d}/README.md"])
+        # A hand-written README keeps its text below the notice.
+        own = files["papers/candidate-p-quadratic-binary-digits-v6/README.md"]
+        self.assertTrue(own.startswith("<!-- BEGIN SUPERSEDED -->"))
+        self.assertIn("# Binary and all-radix digit counts of quadratic irrationals, version 6", own)
+
+    def test_scripts_index_lists_every_script(self):
+        text = portal.build_scripts_index()
+        for p in (portal.ROOT / "scripts").iterdir():
+            if p.name in ("__pycache__", "README.md") or p.name.startswith("."):
+                continue
+            name = p.name + ("/" if p.is_dir() else "")
+            self.assertEqual(text.count(f"[{name}]({name})"), 1, name)
+
     def test_open_problems_block_in_research_directions(self):
         text = (portal.ROOT / "docs/research-directions.md").read_text(encoding="utf-8")
         self.assertIn("<!-- BEGIN OPEN PROBLEMS -->", text)
