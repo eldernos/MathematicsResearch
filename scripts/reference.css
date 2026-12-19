@@ -187,3 +187,9 @@ ol.timeline>li::before{content:"";position:absolute;left:-.42rem;top:.55rem;widt
 ol.timeline h2{font-size:1.1rem;margin:0 0 .2rem}ol.timeline p{margin:.2rem 0}
 table.status th[scope=row]{text-align:left;font:600 .9rem/1.5 var(--sans);width:12rem}
 table.records.constants th[scope=row]{white-space:nowrap}
+ul.decls{list-style:none;padding:0}ul.decls>li{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.decl-doc{display:block;font-size:.92rem;color:var(--muted);margin-top:.15rem}
+ul.modules{columns:2 18rem;padding-left:1.2rem}ul.modules li{break-inside:avoid}
+dl.relations{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.2rem 1rem;margin:0 0 1rem}dl.relations dt{grid-column:1;font:600 .88rem/1.6 var(--sans);color:var(--muted)}dl.relations dd{grid-column:2;margin:0}
+@media(max-width:40em){dl.relations{grid-template-columns:1fr}dl.relations dt,dl.relations dd{grid-column:1}}
+nav.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font:.9rem/1.45 var(--sans)}nav.pager a{max-width:48%}nav.pager a[rel=next]{margin-left:auto;text-align:right}nav.pager span{color:var(--muted)}
