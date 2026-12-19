@@ -48,7 +48,7 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 `docs/data/groups.toml` lists the 25 subject groups of the [running review](../../review/Review.html) with a
 permanent `key`, a reading-order `number`, a `title` and a one-paragraph `summary`. Every result has one `group`,
 chosen by what it is about (the numbers or the mechanism), not by its family prefix or phase. The group is a
-reading aid and changes no statement. `docs/groups.md` lists every result under its group.
+reading aid and changes no statement. `docs/groups.md` lists every result under its group. The optional `leading` list of a group names the results the running review cites for that subject, in its order; [`docs/state.md`](../state.md) lists those first among the results no later result improves. Each identifier in it must belong to the group.
 
 ### Quantifier tags
 

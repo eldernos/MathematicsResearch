@@ -1,6 +1,6 @@
 # Results and examples
 
-> **Snapshot at Phase 11.** This document has not been updated since. For current results see [docs/results.md](../docs/results.md) and the [running review](../review/Review.html).
+> **Snapshot at Phase 11.** This document has not been updated since. For current results see the [state of the project](../docs/state.md), [docs/results.md](../docs/results.md) and the [running review](../review/Review.html).
 
 ## Phase 11
 

@@ -176,6 +176,38 @@ class ReferencePageTests(unittest.TestCase):
         self.assertGreaterEqual(len(ids), 309)
         self.assertIn("does not settle the property", text)
 
+    def test_state_page_lists_each_result_once_leading_first(self):
+        results, _ = portal.load_registry()
+        groups, phases = portal.load_groups(), portal.load_phases()
+        text = portal.build_state(results, groups, phases)
+        listed = re.findall(r"^(?:### |\s*- (?:improves: )?\[)([A-Z]{2}-[0-9]+)", text, re.M)
+        self.assertEqual(sorted(listed), sorted(r["id"] for r in results))
+        for g in groups:
+            items = [r for r in results if r["group"] == g["key"]]
+            order = [r["id"] for r, depth in portal.lineage_order(items, results, g.get("leading", []))
+                     if depth == 0]
+            roots = [x for x in g.get("leading", []) if x in order]
+            self.assertEqual(order[:len(roots)], roots, g["key"])
+
+    def test_leading_results_belong_to_their_group(self):
+        results, _ = portal.load_registry()
+        groups = copy.deepcopy(portal.load_groups())
+        other = next(r["id"] for r in results if r["group"] != groups[0]["key"])
+        groups[0]["leading"] = list(groups[0].get("leading", [])) + [other, "ZZ-999"]
+        errors = []
+        portal.check_group_leading(results, errors, groups)
+        self.assertTrue(any(other in e and "in group" in e for e in errors), errors)
+        self.assertTrue(any("ZZ-999" in e and "not a registered result" in e for e in errors), errors)
+        clean = []
+        portal.check_group_leading(results, clean)
+        self.assertEqual(clean, [])
+
+    def test_open_problems_block_in_research_directions(self):
+        text = (portal.ROOT / "docs/research-directions.md").read_text(encoding="utf-8")
+        self.assertIn("<!-- BEGIN OPEN PROBLEMS -->", text)
+        block = portal.build_open_problems_block()
+        self.assertIn(block.strip()[:200], text)
+
 
 def paper(**kw):
     base = {"number": "I", "dir": "papers/01-x", "title": "T", "families": ["ST"], "principal": ["ST-01"],

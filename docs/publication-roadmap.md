@@ -1,6 +1,6 @@
 # Publication Roadmap (Post-Phase 17)
 
-> **Snapshot at Phase 18.** This document has not been updated since. For current results see [docs/results.md](results.md) and the [running review](../review/Review.html).
+> **Snapshot at Phase 18.** This document has not been updated since. For current results see the [state of the project](state.md), [docs/results.md](results.md) and the [running review](../review/Review.html).
 
 The [Phase 18 assessment](../notes/phase18/publication.md) proposes a focused paper on synthetic expansions and programmable discrepancy, with a separate treatment of polynomial closure if warranted. The [Legendre extension to π](../notes/phase18/phase17-transfer.md) strengthens the classical-approximants project with all-shift linear windows and explicit odd-denominator bounds.
 

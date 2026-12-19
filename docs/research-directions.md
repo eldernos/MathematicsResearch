@@ -67,3 +67,180 @@ Use the [arithmetic search engine](engine/README.md) to compare the input, base,
 For each candidate record the strongest conclusion it really gives. A prescribed digit recurring, a lower count, bounded waiting times, a positive lower frequency, a limiting frequency, uniformity for a fixed word length and full normality are distinct claims. Record nonnormality, discrepancy estimates and rigorous limitations in their own right, following the [four research objectives](research-objectives.md).
 
 Give priority to a result on an unchanged benchmark, a reusable proof that reaches several benchmarks, or a counterexample that eliminates an entire proposed method. A useful negative result identifies what the unsuccessful argument overlooked and gives the next investigator a specific test.
+
+<!-- BEGIN OPEN PROBLEMS -->
+## Open problems tracked by the project
+
+Generated from [docs/benchmarks/open-problems.toml](benchmarks/open-problems.toml) ([format](benchmarks/OP-SCHEMA.md)). *Project status* records what this repository has established; it never changes because of a finite computation, a conditional theorem or a cross-model review. Earlier discussion is kept in the [Phase 46 snapshot](open-problems.md).
+
+### EOP-01 · Ternary normality of the binary Stoneham number
+
+**Project status:** Open · **Evidence of internal progress:** Paper proof · **Constants:** [BC-49](constants/bc-49.md)
+
+Let α₂,₃ be the Stoneham number, the sum over j ≥ 1 of 1/(3ʲ · 2^(3ʲ)). Is α₂,₃ normal in base 3?
+
+- **Open.** Normality or nonnormality of α₂,₃ in base 3, including simple normality and the strict ternary discrepancy bounds, and in every base outside the known classes. The known classes are: normality in every power of 2 (Stoneham 1973, Bailey and Crandall 2002, with normality preserved along positive radix powers), and nonnormality in base 6, in every power of 6, and in bases such as 12, 24 and 48 (Bailey and Borwein 2012, Example 1 and Theorem 2).
+- **Progress here.** ST-10 proves that the number of ternary words of each length in α₂,₃ grows faster than linearly in the length, by a p-adic Subspace Theorem separation estimate. This is a complexity lower bound, not normality. W1-O1 Section 1 adds exact constraints on the same ternary orbit: an exact tail decomposition, a one-term lookahead formula and an equivalent short-orbit problem, none of which decides normality. BC-49 supports binary normality. BF-01 is the direct family, while BF-02 and BA-41 concern parameter-two polynomials and a reciprocal obstruction, respectively. GF-363 gives the exact specialized ternary carry. GF-364 reduces the fixed-word laws to a stitched rational orbit and strict upper discrepancy to two pair frequencies. Both positive lower bounds are open for this ternary orbit.
+- **Results:** [ST-08](results.md#st-08) · [ST-10](results.md#st-10) · [GF-363](results.md#gf-363) · [GF-364](results.md#gf-364) · [GF-416](results.md#gf-416) · [GF-417](results.md#gf-417)
+- **Barriers:** [BA-41](barriers.md#ba-41) · [BA-168](barriers.md#ba-168) · [BA-192](barriers.md#ba-192)
+
+### EOP-02 · Radix classification of Stoneham numbers
+
+**Project status:** Partially resolved · **Evidence of internal progress:** Kernel-verified · **Constants:** [BC-49](constants/bc-49.md) · [BC-50](constants/bc-50.md)
+
+For coprime integers b and c, both at least 2, let α_{b,c} be the sum over n ≥ 1 of 1/(c^n · b^(c^n)). Determine the set of integer bases B ≥ 2 in which α_{b,c} is normal.
+
+- **Resolved.** Bailey and Crandall 2002: normality in every positive power of b. Bailey and Borwein 2012, Theorem 2: nonnormality in every base B = b^p · c^q · r with p, q, r positive, neither b nor c dividing r and B < b^(cp), in particular B = bc, and in the bases obtained from these by positive radix powers. Both hold for all coprime b and c.
+- **Open.** Normality or nonnormality in every base B outside these classes, and a complete description of the set of bases in which α_{b,c} is normal.
+- **Progress here.** ST-08 and ST-11 are kernel-verified normality theorems for Stoneham numbers in their construction radix over the stated parameter ranges, and ST-13 covers odd prime-power degrees at parameter two. ST-17 is a kernel-verified nonnormality theorem for polynomial images of α_{b,c} in alternate radices of the form b^a · c, with b and c not necessarily coprime, so the repository does classify some bases other than b and bc for suitable polynomial images. ST-10 is a written ternary complexity bound for α₂,₃. BC-50, BF-03, BA-49 and the product-orbits manuscript concern products and do not settle the single-generator catalogue. GF-365 gives strict upper discrepancy with a power-saving error term for the stated selected windows and radices, including α(3,5) in base 6 and α(2,3) in base 5·2ᵖ for every p ≥ 2. GF-396 distinguishes full-clearance qualitative conclusions from partial uniform components. GF-388 concerns polynomial images at degrees retained in the construction radix. These results leave normality in the displayed incomplete-clearance radices open.
+- **Results:** [ST-08](results.md#st-08) · [ST-10](results.md#st-10) · [ST-11](results.md#st-11) · [ST-13](results.md#st-13) · [ST-17](results.md#st-17) · [GF-365](results.md#gf-365) · [GF-388](results.md#gf-388) · [GF-396](results.md#gf-396) · [GF-413](results.md#gf-413) · [GF-414](results.md#gf-414) · [GF-415](results.md#gf-415) · [GF-418](results.md#gf-418)
+- **Barriers:** [BA-41](barriers.md#ba-41) · [BA-49](barriers.md#ba-49) · [BA-169](barriers.md#ba-169) · [BA-190](barriers.md#ba-190) · [BA-191](barriers.md#ba-191)
+
+### EOP-03 · Irrationality of the reciprocal factorial-minus-one series
+
+**Project status:** Open · **Evidence of internal progress:** Lean-supported paper proof · **Constants:** [BC-16](constants/bc-16.md)
+
+Is the sum over n ≥ 2 of 1/(n! − 1) irrational?
+
+- **Open.** Irrationality or rationality of the sum. In the factorial question of EOP-04, take b_1 = 1 and b_n = −1 for n ≥ 2. The sum over n ≥ 1 of 1/(n! + b_n) is then this sum plus the rational term 1/2, so irrationality of this sum is exactly the corresponding instance of EOP-04.
+- **Progress here.** No registered result decides irrationality of this series. BC-16, GF-247 and BA-120 concern factorial structure for the series for e, a different series. GF-366 and GF-367 give exact rationality tests and a bounded carry corridor. GF-368 and GF-398 establish other factorial perturbation examples. BA-170 and BA-171 explain the prime-reset and factorial-lattice limits for the literal series. The literal every-index minus-one sum is undecided.
+- **Results:** [GF-247](results.md#gf-247) · [GF-366](results.md#gf-366) · [GF-367](results.md#gf-367) · [GF-368](results.md#gf-368) · [GF-374](results.md#gf-374) · [GF-398](results.md#gf-398) · [GF-423](results.md#gf-423)
+- **Barriers:** [BA-120](barriers.md#ba-120) · [BA-170](barriers.md#ba-170) · [BA-171](barriers.md#ba-171) · [BA-193](barriers.md#ba-193)
+
+### EOP-04 · Factorials as an irrationality sequence
+
+**Project status:** Partially resolved · **Evidence of internal progress:** Paper proof
+
+Call an increasing sequence (a_n) of positive integers an irrationality sequence if the sum over n ≥ 1 of 1/(a_n + b_n) is irrational for every bounded sequence of integers (b_n) with b_n ≠ 0 and a_n + b_n ≠ 0 at every index n. Is 2^n an irrationality sequence? Is n! an irrationality sequence?
+
+- **Resolved.** Kovač and Tao 2025: the sequence 2^n is not an irrationality sequence, and neither is any increasing sequence of positive integers with bounded ratios a_(n+1)/a_n.
+- **Open.** Whether n! is an irrationality sequence under the stated quantifier, with bounded integer shifts b_n ≠ 0 and a_n + b_n ≠ 0 at every index. This includes EOP-03 (b_1 = 1 and b_n = −1 for n ≥ 2) and every other bounded integer perturbation of the factorials, such as b_n = 1, which gives the sum over n ≥ 1 of 1/(n! + 1). Allowing zero shifts is a separate, stronger universal variant.
+- **Progress here.** GF-247 and BA-120 concern the series whose summands are 1/(n! · b^n) for n ≥ 1, with sum exp(1/b) − 1, and show that no positive partition of its rows completes the denominators in any radix b. That is a different series and a different obstruction. GF-369 decodes bounded signed factorial perturbations and proves separation. GF-368 gives an algebraically independent subfamily of admissible everywhere-shifted sums. GF-398 treats perturbations that can vanish. The universal assertion for n! remains open.
+- **Results:** [GF-247](results.md#gf-247) · [GF-366](results.md#gf-366) · [GF-367](results.md#gf-367) · [GF-368](results.md#gf-368) · [GF-369](results.md#gf-369) · [GF-398](results.md#gf-398) · [GF-424](results.md#gf-424)
+- **Barriers:** [BA-120](barriers.md#ba-120) · [BA-172](barriers.md#ba-172) · [BA-194](barriers.md#ba-194)
+
+### EOP-05 · Powers of 2 with only the ternary digits 0 and 1
+
+**Project status:** Open · **Evidence of internal progress:** Finite certificate
+
+Are there only finitely many integers n ≥ 0 such that the base-3 expansion of 2^n uses only the digits 0 and 1? The known examples are n = 0, 2 and 8, giving 1, 4 and 256.
+
+- **Open.** Finiteness of the set of such n, and the stronger conjecture of Erdős that none exists for n > 8. Saye's range is a finite measurement, not a bound for all n.
+- **Progress here.** GF-370 proves exact ternary lifting and lag restrictions: there are 2^(k−1) residue classes modulo 2·3^(k−1) surviving depth k. GF-371 exhausts 0 ≤ n ≤ 100000 and finds 0, 2 and 8. BA-173 records why any fixed suffix depth leaves infinitely many candidates. Global finiteness is open.
+- **Results:** [GF-370](results.md#gf-370) · [GF-371](results.md#gf-371) · [GF-427](results.md#gf-427)
+- **Barriers:** [BA-173](barriers.md#ba-173) · [BA-195](barriers.md#ba-195)
+
+### EOP-06 · Binary normality and digit density of the Erdős–Borwein constant
+
+**Project status:** Resolved in written proof · **Evidence of internal progress:** Paper proof · **Constants:** [BC-37](constants/bc-37.md)
+
+Let E be the Erdős–Borwein constant, the sum over n ≥ 1 of 1/(2^n − 1), which equals the sum of d(n)/2^n with d(n) the number of divisors of n. Is E normal in base 2? Is the density of binary ones in E equal to 1/2?
+
+- **Resolved.** No to both questions by CC-51 and CC-52 using Ringer (2026). The binary one frequency lies in [0.49245421, 0.49245709], so simple normality and hence normality fail.
+- **Progress here.** CC-49 predicted a containing interval in a comparison model. Ringer proved the arithmetic transfer. CC-51 and CC-52 record the word probabilities (OB-27) and strict bias (BC-37). GF-57 and GF-127 give the earlier disjunctivity and local frequency results.
+- **Results:** [GF-127](results.md#gf-127) · [GF-57](results.md#gf-57) · [CC-21](results.md#cc-21) · [GF-375](results.md#gf-375) · [GF-376](results.md#gf-376) · [GF-378](results.md#gf-378) · [CC-51](results.md#cc-51) · [CC-52](results.md#cc-52)
+- **Barriers:** [BA-06](barriers.md#ba-06) · [BA-25](barriers.md#ba-25) · [BA-175](barriers.md#ba-175) · [BA-178](barriers.md#ba-178)
+
+### EOP-07 · Borel's conjecture on irrational algebraic numbers
+
+**Project status:** Internal analogue only · **Evidence of internal progress:** Paper proof · **Constants:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-03](constants/bc-03.md) · [BC-04](constants/bc-04.md) · [BC-05](constants/bc-05.md)
+
+Is every irrational algebraic real number normal in every integer base b ≥ 2? In particular, is the square root of 2 normal in base 2?
+
+- **Open.** Normality of any single irrational algebraic number over the rationals in any base, including the square root of 2.
+- **Progress here.** GF-101 starts from a computably presented ordered real closed field K with a uniformly computable real embedding. It selects a computable x, transcendental over K, with partial quotients in {1, 2}, such that every real element algebraic over K(x) and outside K is absolutely normal. GF-94 considers the real elements algebraic over the rationals extended by x and transcendental over the rationals. Both statements exclude the field they start from, so numbers algebraic over the rationals, including the square root of 2, are not covered; they are algebraic numbers over a transcendental base field, not over the rationals. GF-73 gives kernel-supported Pell–Ostrowski dynamics for quadratic irrationals without deciding their digits. BC-01 to BC-05 and BF-22 identify the algebraic irrationals of the roster; BA-36 and BA-48 record barriers. W1-O1 Section 6 separates Borel's historical decimal question for the square root of 2 from the valid modern base-2 specialization. GF-379 and GF-380 concern digit strings generated from polynomial phases, even when an input coefficient is algebraic. Their exact finite orders concern those generated strings. They give no digit law for the original algebraic input in Borel's conjecture.
+- **Results:** [GF-101](results.md#gf-101) · [GF-94](results.md#gf-94) · [GF-73](results.md#gf-73) · [GF-379](results.md#gf-379) · [GF-380](results.md#gf-380) · [GF-428](results.md#gf-428)
+- **Barriers:** [BA-48](barriers.md#ba-48) · [BA-36](barriers.md#ba-36) · [BA-206](barriers.md#ba-206)
+
+### EOP-08 · Normality of ln 2
+
+**Project status:** Internal analogue only · **Evidence of internal progress:** Lean-supported paper proof · **Constants:** [BC-09](constants/bc-09.md)
+
+Is the natural logarithm of 2 normal in base 2? Is the density of binary ones in ln 2 equal to 1/2?
+
+- **Open.** Binary simple normality and full normality of ln 2, and the corresponding statements in every other base.
+- **Progress here.** GF-216 proves, with Lean support, normality of finite heads of a decomposition of the ln 2 series into infinite rays, including ordered protected-prime heads and the native ternary heads. A head is a finite combination of whole infinite rays, not a finite Taylor truncation with a modified tail, and it is not ln 2 itself. CC-45 supplies logarithmic Lambert identities, and BA-03 and BA-26 record optimal denominator-rate and reset barriers for dyadic logarithm identities. W1-O1 Section 6 explains the missing control when results on restricted heads are transferred to the complete orbit. GF-347 through GF-356 give exact carry and guard reductions, a squared-logarithmic unwrapped lower bound, and sufficient hypotheses for balance or strict upper discrepancy. GF-397 gives results on native components and fixed packets. The full logarithm still requires a mean, transition-density or escape estimate.
+- **Results:** [GF-216](results.md#gf-216) · [CC-45](results.md#cc-45) · [GF-347](results.md#gf-347) · [GF-348](results.md#gf-348) · [GF-349](results.md#gf-349) · [GF-350](results.md#gf-350) · [GF-351](results.md#gf-351) · [GF-352](results.md#gf-352) · [GF-353](results.md#gf-353) · [GF-354](results.md#gf-354) · [GF-355](results.md#gf-355) · [GF-356](results.md#gf-356) · [GF-357](results.md#gf-357) · [GF-397](results.md#gf-397) · [GF-399](results.md#gf-399) · [GF-400](results.md#gf-400) · [GF-401](results.md#gf-401) · [GF-402](results.md#gf-402) · [GF-403](results.md#gf-403) · [GF-406](results.md#gf-406) · [GF-419](results.md#gf-419) · [GF-420](results.md#gf-420) · [GF-421](results.md#gf-421) · [GF-429](results.md#gf-429) · [GF-441](results.md#gf-441)
+- **Barriers:** [BA-03](barriers.md#ba-03) · [BA-26](barriers.md#ba-26) · [BA-160](barriers.md#ba-160) · [BA-161](barriers.md#ba-161) · [BA-162](barriers.md#ba-162) · [BA-163](barriers.md#ba-163) · [BA-164](barriers.md#ba-164) · [BA-165](barriers.md#ba-165) · [BA-166](barriers.md#ba-166) · [BA-167](barriers.md#ba-167) · [BA-185](barriers.md#ba-185) · [BA-196](barriers.md#ba-196) · [BA-201](barriers.md#ba-201) · [BA-202](barriers.md#ba-202) · [BA-203](barriers.md#ba-203) · [BA-207](barriers.md#ba-207) · [BA-208](barriers.md#ba-208) · [BA-212](barriers.md#ba-212) · [BA-215](barriers.md#ba-215)
+
+### EOP-09 · Normality of π
+
+**Project status:** Open · **Evidence of internal progress:** Finite certificate · **Constants:** [BC-08](constants/bc-08.md)
+
+Is π normal in base 10? Is it normal in base 2? Are its digits in each base equidistributed?
+
+- **Open.** Simple normality and normality of π in every integer base.
+- **Progress here.** GF-130 certifies three concrete decimal prefix disagreements between BBP and Machin expansions, with sevens at positions 15986, 24933 and 60483; these crossings are its finite component and are a finite certificate that exhibits a disagreement mechanism. Its separate agreement control concerns comparison phases and not π itself. BA-88 and BA-123 record representation limits for first-order hexadecimal and doubling-block representations. BC-08 and BF-24 identify π and the BBP family, and BF-23 is adjacent logarithm work. W1-O1 Section 6 and the classical-denominators manuscript keep simple and full normality open. No repository result bears on asymptotic digit frequencies of π. GF-361 is the finite joint Machin and BBP certificate for 23 binary fractional places. GF-360 and GF-362 supply the enclosure and transition mechanisms. No asymptotic digit distribution of π follows.
+- **Results:** [GF-130](results.md#gf-130) · [GF-360](results.md#gf-360) · [GF-361](results.md#gf-361) · [GF-362](results.md#gf-362) · [GF-403](results.md#gf-403) · [GF-406](results.md#gf-406) · [GF-421](results.md#gf-421) · [GF-441](results.md#gf-441)
+- **Barriers:** [BA-88](barriers.md#ba-88) · [BA-123](barriers.md#ba-123) · [BA-167](barriers.md#ba-167) · [BA-185](barriers.md#ba-185) · [BA-203](barriers.md#ba-203) · [BA-208](barriers.md#ba-208) · [BA-212](barriers.md#ba-212) · [BA-215](barriers.md#ba-215)
+
+### EOP-10 · Normality of e
+
+**Project status:** Internal analogue only · **Evidence of internal progress:** Lean-supported paper proof · **Constants:** [BC-16](constants/bc-16.md) · [BC-17](constants/bc-17.md) · [BC-18](constants/bc-18.md)
+
+Is e normal in base 10? Is it normal in base 2? Are its digits in each base equidistributed?
+
+- **Open.** Simple normality and normality of e in every integer base.
+- **Progress here.** GF-110 proves that factorial carries preserve Shannon and collision information rates between the rational factorial-stage string and the canonical digit string of e. GF-121 gives logarithmic lower counts of mixed pairs in the actual factorial source and a common-lift obstruction. Neither gives a positive information rate or any digit frequency of e. BC-16, BC-17 and BC-18 name e, 1/e and e², and BA-56, BA-61 and BA-87 record the corresponding carry, lift and denominator limits. W1-O1 distinguishes the factorial source from the perturbed factorial sums. GF-362 identifies the equal Padé and continued-fraction centers in the stated e and reciprocal e schedules. GF-366 and GF-369 use the unshifted exponential tail as a reference for shifted factorial sums. These analogues give no asymptotic radix digit frequency of e.
+- **Results:** [GF-110](results.md#gf-110) · [GF-121](results.md#gf-121) · [GF-360](results.md#gf-360) · [GF-362](results.md#gf-362) · [GF-366](results.md#gf-366) · [GF-369](results.md#gf-369) · [GF-403](results.md#gf-403) · [GF-406](results.md#gf-406) · [GF-421](results.md#gf-421)
+- **Barriers:** [BA-56](barriers.md#ba-56) · [BA-61](barriers.md#ba-61) · [BA-87](barriers.md#ba-87) · [BA-172](barriers.md#ba-172) · [BA-185](barriers.md#ba-185) · [BA-203](barriers.md#ba-203) · [BA-208](barriers.md#ba-208) · [BA-212](barriers.md#ba-212)
+
+### EOP-11 · Explicit normal numbers with bounded partial quotients
+
+**Project status:** Partially resolved · **Evidence of internal progress:** Paper proof · **Constants:** [BC-01](constants/bc-01.md) · [BC-04](constants/bc-04.md)
+
+Are there normal numbers whose continued fraction partial quotients are bounded? Can one name an explicit normal number of bounded type, in any base?
+
+- **Resolved.** Existence of absolutely normal numbers whose partial quotients take only the values 1 and 2, by non-constructive measure arguments: Kaufman 1980 for bounds at least 3, Queffélec and Ramaré 2003 for the alphabet {1, 2}.
+- **Open.** A clearly specified named example or closed formula of bounded type proved normal in some base. If explicit means computable, the repository already supplies such numbers, as its progress below states. Proving one specific quadratic irrational normal would supply a named example, whereas the universal assertion about all quadratic irrationals in EOP-07 is stronger.
+- **Progress here.** GF-101 gives a computable cap-two generator: an algorithm that selects a computable x with partial quotients in {1, 2} over a computably presented real closed field and yields a computable field tower. Arbitrary elements of that field need not have continued fractions with partial quotients at most 2. GF-46 gives a computable construction at a larger bound, and GF-126 gives a quantitative joint discrepancy result for eligible tuples in the tower. GF-262, BA-17 and BA-32 give related Fourier decay or barrier evidence. BC-01 and BC-04 are candidate named examples, BF-22 is the direct family and BF-25 is adjacent synthetic work. These are algorithmic selections, not named constants, and the existence part is already in the literature. The Track P priority audit distinguishes a computable relative cap-two generator from a named bounded-type constant and from statements of human priority.
+- **Results:** [GF-46](results.md#gf-46) · [GF-101](results.md#gf-101) · [GF-126](results.md#gf-126) · [GF-262](results.md#gf-262) · [GF-436](results.md#gf-436)
+- **Barriers:** [BA-17](barriers.md#ba-17) · [BA-32](barriers.md#ba-32)
+
+### EOP-12 · Digit laws of the reciprocal Fermat constant and divisibility-chain Lambert series
+
+**Project status:** Partially resolved · **Evidence of internal progress:** Lean-supported paper proof
+
+Let F be the sum over n ≥ 0 of 1/(2^(2^n) + 1), the reciprocal Fermat constant. Is F normal in base 2? What are its binary digit frequencies and its exact binary discrepancy? The same question for the Lambert sums of 1/(b^(a_j) − 1) over a divisibility chain in radix b, where b ≥ 2, a_1 ≥ 2 and each a_(j+1)/a_j is an integer at least 2.
+
+- **Resolved.** Golomb 1963 (irrationality and the Fermat–Lambert transform) and the Sude release of 2026 (binary disjunctivity and nonnormality of F, public Lean evidence not rerun here). In the repository record: GF-298 gives a written proof that F is simply nonnormal in base 2 with ones frequency approximately 0.46298925356543373 and the exact limiting word laws of the reflected Fermat orbit, and GF-342 gives exact word frequencies and nonnormality in the defining radix b for every strict divisibility chain, at the Lean-supported paper proof level.
+- **Open.** The exact binary discrepancy beyond the finite enclosure of GF-343, in closed form and with the locations of its exact extremizers; rationality or irrationality of the ones frequency; and the digit laws of Lambert sums whose support is not a divisibility chain with integer quotients at least 2. Independent confirmation and priority review belong in provenance, not in the mathematical open part.
+- **Progress here.** GF-298 is a written proof, GF-342 combines a kernel-verified reflection with a written deduction, and GF-343 is a finite rational enclosure of the limiting discrepancy, near 0.2118066834, justified by a separate written grid and tail bound. BA-152 is a direct barrier, BF-15 is adjacent, and BF-27 describes Mahler partition reciprocals. W1-O1 Section 6 distinguishes these results from the factorial denominators in EOP-03 and EOP-04. GF-384 verifies the greedy reflection and the simple-nonnormality cases b ≥ 3 or first period at least 3. GF-385 adds the written binary first-period-two case, exact word counts and discrepancy convergence. GF-387 replays the 27-digit enclosure. GF-373 is a factorial-period Lambert specialization. The exact extremizers and the other questions in the open part remain. Candidate L v2 is the direct updated draft; the earlier draft remains linked for provenance.
+- **Results:** [GF-298](results.md#gf-298) · [GF-342](results.md#gf-342) · [GF-343](results.md#gf-343) · [GF-373](results.md#gf-373) · [GF-384](results.md#gf-384) · [GF-385](results.md#gf-385) · [GF-387](results.md#gf-387) · [GF-426](results.md#gf-426) · [GF-432](results.md#gf-432)
+- **Barriers:** [BA-152](barriers.md#ba-152) · [BA-204](barriers.md#ba-204)
+
+### EOP-13 · Mahler's question on algebraic numbers in the middle-thirds Cantor set
+
+**Project status:** Open · **Evidence of internal progress:** Open · **Constants:** [BC-01](constants/bc-01.md)
+
+Let C be the middle-thirds Cantor set, the set of real numbers in [0, 1] that have a base-3 expansion using only the digits 0 and 2. Does C contain an irrational algebraic number? Equivalently: is there an irrational algebraic real number whose base-3 expansion uses only the digits 0 and 2?
+
+- **Open.** Existence or nonexistence of an irrational algebraic number in C.
+- **Progress here.** An elementary reduction, written in the Phase 46 W1-P2 note and not registered as a result. If an irrational algebraic number a has only finitely many digits 1 in its base-3 expansion, choose m after the last 1 and put y = 3^m a − ⌊3^m a⌋. Then y is an irrational algebraic number in (0, 1) whose base-3 digits all lie in the set 0 and 2, so y lies in C. Conversely an irrational algebraic element of C has a unique ternary expansion, because only ternary fractions have two, and that expansion has no digit 1. The exceptional endpoints, including 1/3 = 0.1 = 0.0222… and 1 = 0.2222… in base 3, are rational. Both directions keep the premise irrational algebraic. So Mahler's question is the digit-1, base-3 case of EOP-14 with opposite polarity: an affirmative answer to this question gives a counterexample to the universal digit statement of EOP-14. The specialization to a fixed number such as the square root of 2 is narrower. No registered result decides it. BC-01 is a specific algebraic candidate and BF-22 collects the algebraic irrationals of the benchmark. The Phase 45 results for numbers algebraic over a transcendental field do not apply, because every number algebraic over the rationals lies in the starting field.
+- **Results:** [GF-410](results.md#gf-410) · [GF-428](results.md#gf-428)
+- **Barriers:** [BA-186](barriers.md#ba-186) · [BA-205](barriers.md#ba-205) · [BA-206](barriers.md#ba-206)
+
+### EOP-14 · Weak Borel digit-occurrence problem for algebraic irrationals
+
+**Project status:** Open · **Evidence of internal progress:** Open · **Constants:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-03](constants/bc-03.md) · [BC-04](constants/bc-04.md) · [BC-05](constants/bc-05.md)
+
+Let b ≥ 3 be an integer base and α an irrational real algebraic number. Does every digit 0, 1, …, b − 1 occur infinitely often in the base-b expansion of α? In particular, does each of the digits 0, 1 and 2 occur infinitely often in the ternary expansion of the square root of 2?
+
+- **Open.** Infinite occurrence of every digit, or of any single prescribed digit, in the base-b expansion of any irrational algebraic number when b ≥ 3, including the square root of 2 in base 3. A counterexample would be an irrational algebraic number whose expansion in some base b ≥ 3 omits a digit from some point on. With EOP-13 this case is the missing-digit case for the digit 1 in base 3.
+- **Progress here.** No registered result decides any case. The occurrence benchmark registry records the square root of 2 in bases 2, 3 and 10 with their exact scopes: the binary row rests on irrationality, on Bailey, Borwein, Crandall and Pomerance 2004 for the count and on Ridout 1957 for the waiting time, and the ternary and decimal rows are open. GF-101 and GF-94 concern numbers algebraic over a transcendental field and do not apply to numbers algebraic over the rationals. BA-36 and BA-48 record barriers for the normality problem of EOP-07. The distinction from EOP-07 is strict: the present problem asks for no frequency at all, and an affirmative answer to EOP-13 would be a counterexample to its digit-1, base-3 case.
+- **Results:** [GF-94](results.md#gf-94) · [GF-101](results.md#gf-101) · [GF-428](results.md#gf-428)
+- **Barriers:** [BA-36](barriers.md#ba-36) · [BA-48](barriers.md#ba-48) · [BA-185](barriers.md#ba-185) · [BA-206](barriers.md#ba-206)
+
+### EOP-15 · Irrationality of the sum of 1/(2^n − 1) over an infinite set of exponents
+
+**Project status:** Partially resolved · **Evidence of internal progress:** Paper proof · **Constants:** [BC-37](constants/bc-37.md)
+
+Let A be an infinite set of positive integers. Is the sum over n in A of 1/(2^n − 1) irrational?
+
+- **Resolved.** Erdős 1948, page 63: irrationality of the sum when A is the set of all positive integers. Erdős, Mathematics Student paper, page 222: the case of pairwise coprime A with convergent sum of 1/n, with the removal of coprimality stated without details. Tao and Teräväinen 2025, version 2, Theorem 1.3: the prime case; the prime-power modification is left to the reader in that preprint, and the live tracker reports it as settled. Borwein 1991 and 1992: fixed rational shifts. For A = a + dn with n ≥ 1, write a = a0 + dm with 0 ≤ a0 < d, take q = 2^d and factor out 2^a0. Starting the progression at a different index changes the sum by a finite rational correction. The 1991 author scan states a single constant shift whose sign in Theorem 4 differs from the one in the statement, and the 1992 paper, Theorem 1, covers fixed rational shifts independently, so either gives a proper-support case. In the repository record, W1-O1 Section 6 gives a written proof of irrationality when A is a strict divisibility chain a_1 < a_2 < … with a_1 ≥ 2 and a_(j+1)/a_j an integer at least 2, using the denominator identity of GF-342. The Tao and Teräväinen result is external input, unrefereed, and is not credited to the repository. Ringer (2026), 9.5(ii), 9.8 and Remark 9.10, gives irrationality if the reciprocals of the nonprimes in A or those of the complement have finite sum. This includes the nonsquares. For all prime indices the sum is normal in base two. Every infinite subset of the positive indices p + s for prime p and a fixed nonzero integer s gives an irrational, binary nonnormal sum. The nonsquare support also gives a binary nonnormal sum. See CC-55.
+- **Open.** Irrationality for an arbitrary infinite set A remains open when both reciprocal sums diverge. Divergence is only necessary for rationality.
+- **Progress here.** GF-342 gives the reflected prefix and the denominator structure of divisibility-chain Lambert sums, with exact word frequencies in the defining radix. GF-384 and GF-385 give kernel-verified and written simple-nonnormality and word-law results for strict chains, with radix 2 as a special case of b ≥ 2. The irrationality of the chain sums follows from the integrality of the scaled partial sums and a tail bound, a Paper proof with no first-in-literature claim, because chains lie in the reciprocal-summable sparse setting. In detail, the integer 2^(a_k) − 1 clears the entire prefix of the sum, and the strictly positive scaled tail is at most 2/(2^(a_k) + 1) and tends to zero, which contradicts a fixed rational denominator. The Phase 46 R2 review checked this argument. BC-37 is the case of A equal to all positive integers. W1-O1 Section 6 distinguishes the subclass from the factorial denominators of EOP-03 and EOP-04.
+- **Results:** [GF-342](results.md#gf-342) · [GF-384](results.md#gf-384) · [GF-385](results.md#gf-385) · [GF-425](results.md#gf-425) · [GF-426](results.md#gf-426) · [CC-55](results.md#cc-55)
+- **Barriers:** [BA-204](barriers.md#ba-204)
+
+<!-- END OPEN PROBLEMS -->

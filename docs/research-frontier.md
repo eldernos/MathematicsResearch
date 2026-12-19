@@ -1,5 +1,7 @@
 # Research frontier
 
+> **Written at Phase 77 (16 December 2026).** The generated [state of the project](state.md) and the [result index](results.md) are kept current; the [record](archive.md) lists the earlier snapshots.
+
 **Phase 77 · 16 December 2026.** [Research directions and proposed tests](research-directions.md) · [Results, limits and public preprints](phase77.md)
 
 A single sparse selection makes every translate in a prescribed countable list normal in bases divisible by three. One partition works for all proper unions, while a different partition keeps every class thin and covers all computable proper unions. The [signed packet tests](../notes/phase77/Results.md) still require unbounded visits for the unchanged logarithm. For the [prime decimal](../notes/phase76/Results.md#5-the-prime-decimal-first-order-profile), an explicit first-order profile measures the discrepancy that remains at each prefix.

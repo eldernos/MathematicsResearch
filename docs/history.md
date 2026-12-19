@@ -1,6 +1,6 @@
 # Research history
 
-> **Snapshot at Phase 46.** This document has not been updated since. For current results see [docs/results.md](results.md) and the [running review](../review/Review.html).
+> **Snapshot at Phase 46.** This document has not been updated since. For current results see the [state of the project](state.md), [docs/results.md](results.md) and the [running review](../review/Review.html).
 
 The project began with an attempt to understand the binary digits of ln 2 through the arithmetic of its rational approximations. It grew into the study of when arithmetic structure forces or prevents normality. This page records the verified checkpoints. The mathematics itself is presented by topic in the [README](../README.md) and the [result index](results.md), independently of this chronology.
 
