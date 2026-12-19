@@ -2,8 +2,13 @@ name: Lean verification
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+# Pull requests, main, tags and manual runs get the full verification. A push to any other branch gets the quick
+# unit check: it builds and audits only the units the branch changes and their dependents, and replays the changed
+# modules. A branch therefore gets a quick check on each push and the full check when its pull request opens or
+# updates.
 jobs:
   verify:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -31,3 +36,30 @@ jobs:
         # Audit/<Unit>.lean divides the #print axioms lines and listed names of Audit.lean among the units and checks
         # every constant of each unit, so a reader who depends on one unit has an audit of exactly that unit.
         run: python3 -B scripts/lean_units.py audit
+  units:
+    if: github.event_name == 'push' && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0 # the merge base with main decides which units changed
+      - name: Install Elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the unit declarations, entry modules and unit audits
+        run: python3 -B scripts/lean_units.py check
+      - name: List the affected units
+        run: python3 -B scripts/lean_units.py affected --base origin/main
+      - name: Fetch compiled dependencies
+        run: |
+          lake exe cache get $(sed -nE 's/^(public )?import (Mathlib\.[A-Za-z0-9_.]+)$/\2/p' NormalityChecker/*.lean NormalityChecker/Analysis/*.lean | sort -u)
+      - name: Restore the project build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('NormalityChecker/**/*.lean', '*.lean', 'Audit/*.lean') }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+      - name: Build and audit the affected units and replay the changed modules
+        run: python3 -B scripts/lean_units.py quick --base origin/main

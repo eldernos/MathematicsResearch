@@ -4,6 +4,8 @@
     python3 scripts/lean_units.py check     # every module in one unit, imports respect the unit graph, generated files current
     python3 scripts/lean_units.py sync      # regenerate the unit libraries, entry modules and unit audits
     python3 scripts/lean_units.py audit [UNIT ...]  # build each unit and run its audit (needs Lean; Hail or CI)
+    python3 scripts/lean_units.py affected --base origin/main  # the units a branch changes, and their dependents
+    python3 scripts/lean_units.py quick --base origin/main     # build and audit those units, replay changed modules
     python3 scripts/lean_units.py propose   # recompute the registry-reach assignment and list the differences
     python3 scripts/lean_units.py graph     # print the unit graph with module counts and crossing imports
 
@@ -241,6 +243,48 @@ def check(units=None, graph=None, lakefile_text=None) -> list[str]:
     return errors
 
 
+# A change to one of these can affect every unit.
+GLOBAL_PATHS = ("lean-toolchain", "lake-manifest.json", "lakefile.toml", "Audit.lean", "docs/data/lean-units.toml",
+                "docs/data/declarations.json", "scripts/lean_units.py", "scripts/verify.sh",
+                ".github/workflows/lean.yml")
+
+
+def affected_units(changed: list[str], units: list[dict]) -> tuple[list[str], list[str]]:
+    """The units a set of changed paths touches, with every unit that imports one of them, in lean-units.toml
+    order, and the changed library modules (relative to NormalityChecker) to replay."""
+    names = [u["name"] for u in units]
+    owner = {m: u["name"] for u in units for m in u["modules"]}
+    touched, modules = set(), []
+    for path in changed:
+        if path in GLOBAL_PATHS:
+            touched.update(names)
+        elif path.startswith("NormalityChecker/") and path.endswith(".lean"):
+            module = path.removeprefix("NormalityChecker/").removesuffix(".lean").replace("/", ".")
+            if module in owner:
+                touched.add(owner[module])
+                modules.append(module)
+            else:
+                touched.update(names)  # a new or removed module: the unit check decides where it belongs
+        elif path == "NormalityChecker.lean":
+            touched.update(names)
+        else:
+            stem = path.removeprefix("Audit/").removesuffix(".lean")
+            if path.endswith(".lean") and stem in names and ("/" not in path or path.startswith("Audit/")):
+                touched.add(stem)
+    closure = reachable(units)
+    result = [n for n in names if n in touched or closure[n] & touched]
+    return result, sorted(set(modules))
+
+
+def changed_files(base: str) -> list[str]:
+    import subprocess
+    merge_base = subprocess.run(["git", "merge-base", base, "HEAD"], cwd=ROOT, check=True, capture_output=True,
+                                text=True).stdout.strip()
+    out = subprocess.run(["git", "diff", "--name-only", "--no-renames", merge_base, "HEAD", "--"], cwd=ROOT,
+                         check=True, capture_output=True, text=True).stdout
+    return [line for line in out.splitlines() if line]
+
+
 def check_generated(units=None) -> list[str]:
     """The entry modules and unit audits on disk are current, and the unit audits divide Audit.lean exactly."""
     units = load_units() if units is None else units
@@ -291,8 +335,9 @@ def propose(graph) -> dict[str, set[str]]:
 def main(argv=None) -> int:
     sys.setrecursionlimit(10000)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("check", "sync", "propose", "graph", "audit"))
+    parser.add_argument("command", choices=("check", "sync", "propose", "graph", "audit", "affected", "quick"))
     parser.add_argument("units", nargs="*", help="for audit: the units to audit (default all)")
+    parser.add_argument("--base", default="origin/main", help="for affected and quick: the branch to compare with")
     args = parser.parse_args(argv)
     units, graph = load_units(), module_imports()
     if args.command == "sync":
@@ -311,6 +356,23 @@ def main(argv=None) -> int:
                 path.write_text(content, encoding="utf-8", newline="\n")
                 print(f"wrote {rel}")
         return 1 if errors else 0
+    if args.command in ("affected", "quick"):
+        import subprocess
+        changed = changed_files(args.base)
+        chosen, modules = affected_units(changed, units)
+        print(f"{len(changed)} changed paths since {args.base}; affected units: {', '.join(chosen) or 'none'}; "
+              f"changed library modules: {', '.join(modules) or 'none'}", flush=True)
+        if args.command == "affected" or not chosen:
+            return 0
+        subprocess.run(["lake", "build", *chosen], cwd=ROOT, check=True)
+        for name in chosen:
+            print(f"== audit {name}", flush=True)
+            subprocess.run(["lake", "env", "lean", f"Audit/{name}.lean"], cwd=ROOT, check=True)
+        for module in modules:
+            print(f"== replay {PREFIX}{module}", flush=True)
+            subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT, check=True, text=True,
+                           input=f"import LeanChecker\n#eval replayFromImports `{PREFIX}{module}\n")
+        return 0
     if args.command == "audit":
         import subprocess
         chosen = args.units or [u["name"] for u in units]

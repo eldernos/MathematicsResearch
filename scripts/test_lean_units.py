@@ -69,6 +69,34 @@ class GeneratedFileTests(unittest.TestCase):
         self.assertEqual(lu.audit_names(text), (["A.x", "B.y"], ["A.z", "B.w"]))
 
 
+class AffectedUnitTests(unittest.TestCase):
+    UNITS = units(("NormalityCore", (), ("Basic", "Analysis.Weyl")), ("NormalityStoneham", ("NormalityCore",), ("Stone",)),
+                  ("NormalityClassical", ("NormalityCore",), ("Pi",)),
+                  ("NormalitySupplement", ("NormalityStoneham",), ("Extra",)))
+
+    def affected(self, *paths):
+        return lu.affected_units(list(paths), self.UNITS)
+
+    def test_a_family_module_affects_its_unit_and_the_units_importing_it(self):
+        self.assertEqual(self.affected("NormalityChecker/Stone.lean"),
+                         (["NormalityStoneham", "NormalitySupplement"], ["Stone"]))
+
+    def test_a_core_module_affects_every_unit_that_reaches_the_core(self):
+        names, modules = self.affected("NormalityChecker/Analysis/Weyl.lean")
+        self.assertEqual(names, ["NormalityCore", "NormalityStoneham", "NormalityClassical", "NormalitySupplement"])
+        self.assertEqual(modules, ["Analysis.Weyl"])
+
+    def test_documentation_affects_nothing_and_shared_files_affect_everything(self):
+        self.assertEqual(self.affected("README.md", "notes/phase77/x.md", "scripts/site.py"), ([], []))
+        self.assertEqual(len(self.affected("lakefile.toml")[0]), 4)
+        self.assertEqual(len(self.affected("Audit.lean")[0]), 4)
+        self.assertEqual(len(self.affected("NormalityChecker/NewModule.lean")[0]), 4)  # not yet in a unit
+
+    def test_a_unit_audit_or_entry_module_affects_its_unit(self):
+        self.assertEqual(self.affected("Audit/NormalityClassical.lean")[0], ["NormalityClassical"])
+        self.assertEqual(self.affected("NormalityStoneham.lean")[0], ["NormalityStoneham", "NormalitySupplement"])
+
+
 class RepositoryTests(unittest.TestCase):
     def test_repository_units(self):
         self.assertEqual(lu.check(), [])
