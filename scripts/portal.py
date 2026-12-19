@@ -1047,15 +1047,22 @@ def build_module_directory(entries):
     return "\n".join(out) + "\n"
 
 
+def status_facts(results, entries, phases):
+    """The counts shown in the README status line and on the site's home page."""
+    posted = tomllib.loads((ROOT / "papers/alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])
+    c_data, _ = load_benchmarks()
+    return {"results": len(results), "declarations": len(entries), "preprints": len(posted),
+            "latest": [p for p in phases if p.get("kind") == "phase"][-1],
+            "as_of": c_data.get("meta", {}).get("status_as_of", "") if c_data else ""}
+
+
 def build_status_block(results, entries, phases):
     """The status line of the README, from the registry, the manifest, the chronology and the benchmarks."""
-    posted = tomllib.loads((ROOT / "papers/alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])
-    latest = [p for p in phases if p.get("kind") == "phase"][-1]
-    c_data, _ = load_benchmarks()
-    as_of = c_data.get("meta", {}).get("status_as_of", "") if c_data else ""
-    parts = [f"{len(results)} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
-             f"{len(entries):,} Lean theorems and lemmas ([directory](docs/theorems.md))",
-             f"{len(posted)} preprints posted on alphaXiv ([papers](#research-papers))",
+    facts = status_facts(results, entries, phases)
+    latest, as_of = facts["latest"], facts["as_of"]
+    parts = [f"{facts['results']} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
+             f"{facts['declarations']:,} Lean theorems and lemmas ([directory](docs/theorems.md))",
+             f"{facts['preprints']} preprints posted on alphaXiv ([papers](#research-papers))",
              f"research through {latest['title']} ([chronology](docs/chronology.md))"]
     if as_of:
         parts.append(f"benchmark statuses as of {as_of} ([benchmarks](docs/benchmarks/progress.md))")

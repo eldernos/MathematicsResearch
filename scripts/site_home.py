@@ -1,6 +1,7 @@
 """Opening theorem, exact static section and routes into the reference."""
 import portal
-from site_theme import SITE_TITLE, DESCRIPTION, esc, ev, link, mathblock, page, repo_link
+from site_theme import REPO, SITE_TITLE, DESCRIPTION, esc, ev, link, mathblock, page, repo_link
+import site_frame
 
 
 def spectrum():
@@ -67,12 +68,12 @@ def index_page(papers, base, results, figure, revision=""):
 </section>
 {spectrum()}
 </div>
-<div class="paths wide">
-<section><h2><a href="results/index.html">Assess the results</a></h2><p>Which bounds hold for familiar numbers?</p>
-<p class="small"><a href="constants/pi/index.html">π</a> and <a href="constants/log-2/index.html">log 2</a> · <a href="constants/sqrt-2/index.html">√2</a> and <a href="constants/phi/index.html">the golden ratio</a></p></section>
-<section><h2><a href="tools/index.html">Use a method or tool</a></h2><p>Which digits does a rational enclosure fix?</p><p class="small"><a href="tools/index.html#find">Choose a tool by input</a></p></section>
-<section><h2><a href="learn/index.html">Learn the concepts</a></h2><p>Why do four zeros and four ones tell us so little?</p><p class="small"><a href="learn/index.html">Work through 00101101</a></p></section>
-</div>
+<p class="lede wide home-what">This site collects theorems about the digits of explicit real numbers, each with its evidence: when arithmetic forces normality, when it prevents it, how far digits can be from uniform, and what given methods cannot prove. <a href="about/index.html">About the project</a></p>
+{site_frame.status_strip(results)}
+{site_frame.entry_paths()}
+<h2 id="recent" class="wide">Recent results</h2>
+{site_frame.recent_results(results)}
+<p class="jump"><a href="{REPO}/blob/main/docs/chronology.md">Every phase, with its results and receipts</a></p>
 <h2 id="headline-results" class="wide">Four questions about digits</h2>
 <div class="home-list wide">
 {entry("LS-01", "When does a series give a normal number?", "For a localized logarithm, one prime outside the prime divisors of the base suffices. The support must be finite.")}
@@ -82,6 +83,7 @@ def index_page(papers, base, results, figure, revision=""):
 </div>
 <p class="jump"><a href="catalogue/index.html">All {len(reg):,} results</a> · <a href="declarations/index.html">Lean declarations</a> · <a href="progress/index.html">Benchmark and later work</a></p>
 <h2>Five classical constants</h2>
+<p><a href="constants/index.html">All 50 benchmark constants</a> have statuses by objective.</p>
 <p><a href="constants/pi/index.html">π</a> and <a href="constants/log-2/index.html">log 2</a> have a quantitative gap from maximal discrepancy in each fixed base. This still allows discrepancy to tend to one.</p>
 <p>For <a href="constants/sqrt-2/index.html">√2</a> and <a href="constants/phi/index.html">φ</a>, compare eventual bounds with those attained infinitely often. For <a href="constants/e/index.html">e</a>, see which restrictions on denominators matter.</p>
 <h2>Where the proofs stop</h2>

@@ -42,6 +42,7 @@ import open_problems
 import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
                         SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
+import site_frame
 import site_glossary
 import site_occurrence
 import site_open_problems
@@ -493,7 +494,8 @@ def papers_page(papers, base):
         public.append(f'<li><div class="name">S · {link("s/index.html",s["title"])}</div>'
                       f'<div class="what">{link(s["alphaxiv"],"alphaXiv")} · {link(s["alphaxiv"]+".pdf","Public PDF")} · AI Track, {s["published"]}. No repository release.</div></li>')
     body = f"""
-<h1>Papers and manuscript candidates</h1>
+<h1>Papers</h1>
+<p class="page-sub">Public preprints, released manuscripts and manuscript candidates.</p>
 <h2 id="preprints">Public preprints</h2>
 <p>Posting, release and formal verification are separate. No independent human peer review is recorded.</p>
 <ul class="rows two">{"".join(public)}</ul>
@@ -529,8 +531,8 @@ NOT_FOUND = f"""<!doctype html>
 </div></div></main></body></html>
 """
 
-SECTION_PAGES = ("results/", "progress/", "tools/", "framework/", "glossary/", "papers/", "verification/", "open/",
-                 "open-problems/")
+SECTION_PAGES = ("start/", "results/", "constants/", "progress/", "tools/", "framework/", "glossary/", "papers/",
+                 "verification/", "open/", "open-problems/", "about/")
 
 
 def sitemap_xml(papers, base, extra=()) -> str:
@@ -653,6 +655,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
         copy(figure[mode], portal.ROOT / figure[mode])
     write("index.html", index_page(papers, base, results, figure))
     write("results/index.html", site_pages.results_page(results, base))
+    write("start/index.html", site_frame.start_page(results, base))
+    write("about/index.html", site_frame.about_page(results, base))
+    write("constants/index.html", site_frame.constants_page(results, base))
     occurrence = load_occurrence(results)
     write("progress/index.html", site_pages.progress_page(results, base, occurrence))
     write("tools/index.html", site_pages.tools_page(results, base))

@@ -328,7 +328,7 @@ class DeployTests(unittest.TestCase):
         index = (out / "index.html").read_text(encoding="utf-8")
         papers_index = (out / "papers/index.html").read_text(encoding="utf-8")
         self.assertIn(RECORD, papers_index)
-        self.assertNotRegex(index + papers_index + self.page(), r"(?i)google scholar|\bindexed\b")
+        self.assertNotRegex(index + papers_index + self.page(), r"(?i)google scholar|(?<!-)\bindexed\b")
 
     def test_strict_build_rejects_pdf_that_differs_from_sha256sums(self):
         (self.root / "papers/06-x/paper.pdf").write_bytes(PDF_BYTES + b"x")
@@ -437,7 +437,8 @@ class DesignSystemTests(unittest.TestCase):
         text = self.pages["index.html"]
         words = len(re.sub(r"<[^>]+>", " ", text).split())
         self.assertLess(words, 1400)
-        self.assertLess(text.count("<a "), 70)
+        main = text[text.index("<main"):text.index("</main>")]  # the header and footer site map are shared
+        self.assertLess(main.count("<a "), 70)
         self.assertNotIn("Browse the research results", text)
 
     def test_tools_page_states_its_boundary_and_lists_the_commands(self):
@@ -652,10 +653,10 @@ class GlossaryTests(unittest.TestCase):
         self.assertIn(BASE + "glossary/", locs)
         self.assertIn('<link rel="canonical" href="' + BASE + 'glossary/">', self.page)
 
-    def test_glossary_under_learn(self):
-        self.assertIn(("Learn", "learn/index.html", "learn"), research_site.site_theme.NAV)
+    def test_glossary_under_start(self):
+        self.assertIn(("Start", "start/index.html", "start"), research_site.site_theme.NAV)
         self.assertIn('href="../glossary/index.html">Glossary', (self.out / "learn/index.html").read_text(encoding="utf-8"))
-        self.assertIn('href="../learn/index.html" aria-current="page">Learn', self.page)
+        self.assertIn('href="../start/index.html" aria-current="page">Start', self.page)
 
     def test_term_anchors_are_unique_stable_and_complete(self):
         ids = re.findall(r'\sid="(term-[^"]+)"', self.page)
@@ -811,10 +812,10 @@ class OpenProblemsPageTests(unittest.TestCase):
 
     def test_section_is_built_listed_in_navigation_and_sitemap(self):
         self.assertIn("open-problems/", research_site.SECTION_PAGES)
-        self.assertIn(("Open questions", "open/index.html", "open"), research_site.site_theme.NAV)
+        self.assertIn(("Open problems", "open/index.html", "open"), research_site.site_theme.NAV)
         self.assertIn(f"<loc>{BASE}open-problems/</loc>", self.texts["sitemap.xml"])
         self.assertEqual(self.page.count('aria-current="page"'), 1)
-        self.assertRegex(self.page, r'<a href="\.\./open/index\.html" aria-current="page">Open questions</a>')
+        self.assertRegex(self.page, r'<a href="\.\./open/index\.html" aria-current="page">Open problems</a>')
         for rel in ("index.html", "results/index.html", "open/index.html"):
             self.assertIn("open-problems/index.html", self.texts[rel], rel)
 

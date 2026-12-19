@@ -422,8 +422,8 @@ def targets(base):
                              link("../../open-problems/index.html", "Open problems"),
                              link("../../progress/index.html#roster", f"Benchmark {bid}"))
         pages[path + "index.html"] = page(
-            title, f"<h1>{esc(title)}</h1>" + body + navigation, depth=2, current="results",
-            description=f"Digit bounds, hypotheses, proofs and open questions for {title}.",
+            title, f"<h1>{esc(title)}</h1>" + body + navigation, depth=2, current="constants",
+            description=f"Digit bounds, hypotheses, proofs and open questions for {title}.", crumbs=[("Constants", "../index.html"), (title, None)],
             canonical=base.rstrip("/") + "/" + path)
     return pages
 

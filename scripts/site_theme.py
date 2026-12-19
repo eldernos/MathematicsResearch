@@ -199,11 +199,37 @@ dl.terms .opst{margin-right:.4rem}
 STYLE += (portal.ROOT / "scripts/reference.css").read_text(encoding="utf-8")
 
 NAV = (
+    ("Start", "start/index.html", "start"),
     ("Results", "results/index.html", "results"),
-    ("Tools", "tools/index.html", "tools"),
-    ("Learn", "learn/index.html", "learn"),
+    ("Constants", "constants/index.html", "constants"),
+    ("Methods", "tools/index.html", "methods"),
     ("Papers", "papers/index.html", "papers"),
-    ("Open questions", "open/index.html", "open"),
+    ("Open problems", "open/index.html", "open"),
+    ("Verify", "verification/index.html", "verify"),
+)
+# The navigation section of each page key, and the page that is each section's landing page.
+SECTION = {"start": "start", "learn": "start", "glossary": "start", "about": "start",
+           "results": "results", "catalogue": "results", "progress": "results", "search": "results",
+           "groups": "results", "families": "results",
+           "constants": "constants",
+           "tools": "methods", "methods": "methods", "framework": "methods", "barriers": "methods",
+           "papers": "papers",
+           "open": "open", "open-problems": "open",
+           "verification": "verify", "verify": "verify", "declarations": "verify", "history": "start"}
+LANDING = {"start": "start", "results": "results", "constants": "constants", "methods": "tools",
+           "papers": "papers", "open": "open", "verify": "verification"}
+SITE_MAP = (
+    ("Start", (("Where to begin", "start/index.html"), ("Eight digits", "learn/index.html"),
+               ("Glossary", "glossary/index.html"), ("About", "about/index.html"))),
+    ("Results", (("Results", "results/index.html"), ("Catalogue", "catalogue/index.html"),
+                 ("Progress", "progress/index.html"), ("Search", "search/index.html"))),
+    ("Constants", (("All 50 constants", "constants/index.html"), ("π", "constants/pi/index.html"),
+                   ("Log 2", "constants/log-2/index.html"), ("√2", "constants/sqrt-2/index.html"),
+                   ("Golden ratio", "constants/phi/index.html"), ("e", "constants/e/index.html"))),
+    ("Methods", (("Tools", "tools/index.html"), ("Framework", "framework/index.html"))),
+    ("Papers", (("Papers", "papers/index.html"),)),
+    ("Open problems", (("Open questions", "open/index.html"), ("Literature problems", "open-problems/index.html"))),
+    ("Verify", (("Verification", "verification/index.html"), ("Lean declarations", "declarations/index.html"))),
 )
 
 BUILD = ContextVar("site_build", default="")
@@ -296,27 +322,56 @@ def mathblock(inner: str, label: str = "") -> str:
     return f'<div class="mathblock" tabindex="0"{aria}><math display="block">{inner}</math></div>'
 
 
+def breadcrumbs(title, depth, page_key, crumbs=None, canonical=None) -> str:
+    """Home, the navigation section and, below a section's landing page, the page itself."""
+    if depth == 0 or (not crumbs and page_key not in SECTION):
+        return ""
+    up = "../" * depth
+    if crumbs is None:
+        section = SECTION[page_key]
+        label, href, _ = next(n for n in NAV if n[2] == section)
+        landing_dir = href.split("/")[0]
+        landing = depth == 1 and (canonical.rstrip("/").endswith("/" + landing_dir) if canonical
+                                  else page_key == LANDING[section])
+        if landing:
+            crumbs = [(label, None)]
+        else:
+            crumbs = [(label, up + href), (title.removesuffix(" · " + SITE_TITLE).split(" · ")[0], None)]
+    items = [f'<li><a href="{up}index.html">Home</a></li>'] + [
+        f'<li><a href="{esc(href)}">{esc(label)}</a></li>' if href else f'<li><span>{esc(label)}</span></li>'
+        for label, href in crumbs]
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(items)}</ol></nav>\n'
+
+
+def site_map(up) -> str:
+    cols = "".join(f'<div><h2>{esc(head)}</h2><ul>'
+                   + "".join(f'<li><a href="{up}{href}">{esc(label)}</a></li>' for label, href in links)
+                   + "</ul></div>" for head, links in SITE_MAP)
+    return f'<nav class="sitemap" aria-label="Site map">{cols}</nav>'
+
+
 def page(title, body, *, depth, description, head_extra=(), canonical=None, current=None, toc=None,
-         layout="prose") -> str:
+         layout="prose", crumbs=None) -> str:
     up = "../" * depth
     canon = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     extra = "\n".join(head_extra)
-    current = {"progress": "results", "catalogue": "results", "declarations": "results",
-               "framework": "learn", "glossary": "learn", "open-problems": "open"}.get(current, current)
+    page_key = current
+    current = SECTION.get(current, current)
     def here(key):
-        return ' aria-current="page"' if current == key else ""
+        return ' aria-current="page"' if page_key == key else ""
     items = "".join(
         f'<li><a href="{up}{href}"' + (' aria-current="page"' if key == current else "") + f">{label}</a></li>"
         for label, href, key in NAV)
+    trail = breadcrumbs(title, depth, page_key, crumbs, canonical)
     build = BUILD.get()
     revision = f' · Build <code>{esc(build[:10])}</code>' if build else ""
     if toc:
         toc_html = ('<nav class="toc" aria-label="On this page"><p>On this page</p><ol>'
                     + "".join(f'<li><a href="#{esc(i)}">{esc(label)}</a></li>' for i, label in toc)
                     + "</ol></nav>")
-        inner = f'<div class="layout has-toc">{toc_html}<div class="content">\n{body}\n</div></div>'
+        inner = f'<div class="layout has-toc">{toc_html}<div class="content">\n{trail}{body}\n</div></div>'
     else:
-        inner = f'<div class="layout"><div class="content">\n{body}\n</div></div>'
+        inner = f'<div class="layout"><div class="content">\n{trail}{body}\n</div></div>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -333,8 +388,10 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None, curr
 <header class="site"><div class="wrap">
 <a class="brand" href="{up}index.html"{here("home")}>{esc(SITE_TITLE)}</a>
 <div class="utilities">
-<a class="search-link" href="{up}search/index.html"{here("search")}>Search</a>
-<a href="{up}verification/index.html"{here("verification")}>Verify</a>
+<form class="quick-search" role="search" action="{up}search/index.html" method="get">
+<label for="site-q" class="vh">Search the site</label>
+<input id="site-q" name="q" type="search" placeholder="Search" autocomplete="off" maxlength="240">
+<button type="submit">Search</button></form>
 <a href="{REPO}">GitHub</a></div>
 <nav class="primary" aria-label="Site"><ul>{items}</ul></nav>
 <details class="menu"><summary>Menu</summary><nav class="primary" aria-label="Mobile"><ul>{items.replace('aria-current="page"', 'class="selected"')}</ul></nav></details>
@@ -343,6 +400,7 @@ def page(title, body, *, depth, description, head_extra=(), canonical=None, curr
 {inner}
 </main>
 <footer class="site"><div class="wrap">
+{site_map(up)}
 <p>{esc(REVIEW_STATEMENT)}</p>
 <p>Corrections, missing references and questions: <a href="{REPO}/issues">GitHub issues</a>. Optional scripts run locally. No analytics or remote fonts.{revision}</p>
 </div></footer>
