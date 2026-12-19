@@ -6,6 +6,7 @@ import portal
 import site_catalogue as cat
 import site_glossary
 import site_proofs
+from catalogue_math import tex_source
 
 BASE = "https://example.org/Repo/"
 
@@ -42,6 +43,17 @@ class ProofCardTests(unittest.TestCase):
     def test_outline_skips_code_fences(self):
         text = "# Title\n\n## One\n\n```\n## not a heading\n```\n\n### Two\n"
         self.assertEqual([h[1] for h in site_proofs.outline(text)], ["Title", "One", "Two"])
+
+    def test_cards_show_no_tex_source(self):
+        for path, text in self.pages.items():
+            self.assertEqual(tex_source(text), [], path)
+
+    def test_an_opening_stops_before_displayed_mathematics(self):
+        text = ("# T\n\nLet $M$ be a finite set of positive integers, and write\n$$\nT=\\sum_m a_m\n$$\n"
+                "Choose any positive integer $S$.\n")
+        self.assertEqual(site_proofs.opening(text), "Let $M$ be a finite set of positive integers, and write …")
+        self.assertEqual(site_proofs.opening("# T\n\nFor \\(z=2-\\sqrt2\\), the zero lies in the unit interval.\n"),
+                         "For $z=2-\\sqrt2$, the zero lies in the unit interval.")
 
     def test_result_pages_link_their_cards(self):
         r = next(r for r in self.results if r["id"] == "GF-127")

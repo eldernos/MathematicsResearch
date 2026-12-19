@@ -7,6 +7,7 @@ from __future__ import annotations
 import tomllib
 from collections import defaultdict
 
+from catalogue_math import inline_math
 import portal
 import site_catalogue as cat
 import site_frame
@@ -41,6 +42,38 @@ def load_problems():
 
 # ---------------------------------------------------------------------------
 # One page per benchmark constant
+
+_MODULES = {}
+EVIDENCE_LIMIT = 3
+
+
+def evidence_links(source, by_id, up) -> str:
+    """For each registry result a per-radix record cites: its proof notes and its Lean declarations, one click
+    from the constant's page."""
+    if not _MODULES:
+        _MODULES.update({e["name"]: e["module"] for e in portal.load_manifest()[1]})
+    out = []
+    for rid in dict.fromkeys(m[0] for m in portal.ID_RE.finditer(source or "")):
+        r = by_id.get(rid)
+        if not r:
+            continue
+        page_ = f'{up}results/{rid.lower()}/index.html'
+        locals_ = dict.fromkeys(p.partition("#")[0] for p in r.get("proof", []))
+        notes = [(local, cat.proof_card_path(local)) for local in locals_ if cat.proof_card_path(local)]
+        decls = [n for n in r.get("lean", []) if n in _MODULES]
+        bits = []
+        if notes:
+            bits.append("proof " + " · ".join(f'<a href="{up}{card}">{inline_math(cat.note_title(local))}</a>'
+                                              for local, card in notes[:EVIDENCE_LIMIT]))
+        if decls:
+            bits.append("Lean " + " · ".join(
+                f'<a href="{up}{cat.module_path(_MODULES[n])}#{esc(cat.declaration_anchor(n))}"><code>{esc(n.removeprefix("NormalityChecker."))}</code></a>'
+                for n in decls[:EVIDENCE_LIMIT]))
+        more = max(len(notes), len(decls)) > EVIDENCE_LIMIT
+        if bits:
+            out.append(f'<br><span class="small">{esc(rid)}: ' + "; ".join(bits)
+                       + (f' · <a href="{page_}">all evidence</a>' if more else "") + "</span>")
+    return "".join(out)
 
 def constant_pages(results, base) -> dict:
     c_data, _ = portal.load_benchmarks()
@@ -77,10 +110,11 @@ def constant_pages(results, base) -> dict:
                 parts.append(f"<h2>{label}</h2>" + cat.prose(c[key], depth=2, known_ids=known))
         radix = [r for r in c.get("radix_results", []) if isinstance(r, dict)]
         if radix:
-            parts.append("<h2>Per-radix records</h2><ul>" + "".join(
+            parts.append('<h2 id="radix">Per-radix records</h2><ul>' + "".join(
                 f'<li><strong>{esc(r.get("radix", ""))}</strong>, {esc(str(r.get("property", "")).replace("_", " "))}: '
                 f'{esc(str(r.get("status", "")).replace("_", " "))} ({esc(r.get("evidence", ""))}). '
-                f'{cat.prose(r.get("source", ""), depth=2, known_ids=known).removeprefix("<p>").removesuffix("</p>")}</li>'
+                f'{cat.prose(r.get("source", ""), depth=2, known_ids=known).removeprefix("<p>").removesuffix("</p>")}'
+                + evidence_links(r.get("source", ""), by_id, up) + "</li>"
                 for r in radix) + "</ul>")
         ids = [x for x in c.get("registry_ids", []) if x in by_id]
         if ids:
@@ -89,7 +123,7 @@ def constant_pages(results, base) -> dict:
         aimed = [b for b in barriers if bid in b.get("benchmarks", [])]
         if aimed:
             parts.append(f'<h2 id="barriers">Barriers ({len(aimed)})</h2><ul>' + "".join(
-                f'<li><a href="{up}barriers/index.html#{b["id"].lower()}">{esc(b["id"])}</a> {esc(cat.plain(b["name"]))}: '
+                f'<li><a href="{up}{barrier_path(b["id"])}">{esc(b["id"])}</a> {esc(cat.plain(b["name"]))}: '
                 f'blocks {esc(cat.plain(b["blocked_mechanism"]))}</li>' for b in aimed) + "</ul>")
         open_ = [p for p in problems if bid in p.get("bc_ids", [])]
         if open_:
@@ -158,7 +192,7 @@ def family_pages(results, base) -> dict:
         aimed = [b for b in barriers if fid in b.get("benchmarks", [])]
         if aimed:
             parts.append(f'<h2 id="barriers">Barriers ({len(aimed)})</h2><ul>' + "".join(
-                f'<li><a href="{up}barriers/index.html#{b["id"].lower()}">{esc(b["id"])}</a> {esc(cat.plain(b["name"]))}</li>'
+                f'<li><a href="{up}{barrier_path(b["id"])}">{esc(b["id"])}</a> {esc(cat.plain(b["name"]))}</li>'
                 for b in aimed) + "</ul>")
         open_ = [p for p in problems if fid in p.get("bf_ids", [])]
         if open_:
@@ -253,43 +287,84 @@ def group_pages(results, base) -> dict:
 # ---------------------------------------------------------------------------
 # Barrier atlas
 
+_BARRIER_CATEGORY = {}
+
+
+def barrier_slug(category) -> str:
+    return category.replace("_", "-")
+
+
+def barrier_path(bid) -> str:
+    """The full atlas entry of a barrier: its category page and anchor. The atlas index keeps an anchor for every
+    barrier too, so links made before the split still land on it."""
+    if not _BARRIER_CATEGORY:
+        _BARRIER_CATEGORY.update({b["id"]: b["category"] for b in load_barriers()[1]})
+    category = _BARRIER_CATEGORY.get(bid)
+    return (f"barriers/{barrier_slug(category)}/index.html" if category else "barriers/index.html") + f"#{bid.lower()}"
+
+
+def barrier_entry(b, known, up) -> str:
+    refs = [f'<a href="{up}results/{x.lower()}/index.html">{esc(x)}</a>' for x in b.get("registry_ids", []) if x in known]
+    bench = [f'<a href="{up}{bc_path(x)}">{esc(x)}</a>' if x.startswith("BC-") else
+             f'<a href="{up}{bf_path(x)}">{esc(x)}</a>' if x.startswith("BF-") else esc(x)
+             for x in b.get("benchmarks", [])]
+    depth = up.count("../")
+    return (f'<section class="barrier" id="{b["id"].lower()}"><h3>{esc(b["id"])} · {esc(cat.plain(b["name"]))}</h3>'
+            f'<dl><dt>Target</dt><dd>{esc(cat.plain(b["target_property"]))}</dd>'
+            f'<dt>Blocks</dt><dd>{esc(cat.plain(b["blocked_mechanism"]))}</dd>'
+            f'<dt>Statement</dt><dd>{cat.prose(b["statement"], depth=depth, known_ids=known)}</dd>'
+            f'<dt>Witness or bound</dt><dd>{cat.prose(b["witness_or_bound"], depth=depth, known_ids=known)}</dd>'
+            f'<dt>To bypass</dt><dd>{cat.prose(b["bypass_conditions"], depth=depth, known_ids=known)}</dd>'
+            f'<dt>Evidence</dt><dd>{esc(b.get("evidence_level", ""))}'
+            + (f' · Lean: {esc(cat.plain(b["lean_scope"]))}' if b.get("lean_scope") else "") + "</dd>"
+            + (f'<dt>Results</dt><dd>{" · ".join(refs)}</dd>' if refs else "")
+            + (f'<dt>Benchmarks</dt><dd>{" · ".join(bench)}</dd>' if bench else "")
+            + "</dl></section>")
+
+
 def barrier_page(results, base) -> dict:
+    """The atlas index (every barrier in one line, under its category) and one page per category with the full
+    entries. The single page it replaces passed half a megabyte; the index keeps its anchors."""
     meta, barriers = load_barriers()
-    by_id = {r["id"]: r for r in results}
-    known = set(by_id)
-    counts = {k: sum(1 for b in barriers if b["category"] == k) for k in portal.BARRIER_CATEGORIES}
-    toc = [(k.replace("_", "-"), t) for k, t in portal.BARRIER_CATEGORIES.items() if counts[k]]
+    known = {r["id"] for r in results}
+    _BARRIER_CATEGORY.clear()
+    _BARRIER_CATEGORY.update({b["id"]: b["category"] for b in barriers})
+    categories = [(k, t, [b for b in barriers if b["category"] == k]) for k, t in portal.BARRIER_CATEGORIES.items()]
+    categories = [c for c in categories if c[2]]
+    toc = [(barrier_slug(k), t) for k, t, _ in categories]
+    as_of = (f"<p>Status as of {esc(meta.get('status_as_of', ''))}. A barrier blocks a method; it does not settle the "
+             "property, and the atlas changes no benchmark status. "
+             f"{repo_link('docs/atlas/barriers.toml', 'Atlas data')} · {repo_link('docs/barriers.md', 'repository page')}</p>")
     parts = ["<h1>Barriers</h1>",
              f'<p class="page-sub">The {len(barriers)} rigorous limitations in the atlas: which method each blocks, for '
-             "which property, and what a proof would need to get past it.</p>",
-             f"<p>Status as of {esc(meta.get('status_as_of', ''))}. A barrier blocks a method; it does not settle the "
-             "property, and the atlas changes no benchmark status. "
-             f"{repo_link('docs/atlas/barriers.toml', 'Atlas data')} · {repo_link('docs/barriers.md', 'repository page')}</p>"]
-    for key, title in portal.BARRIER_CATEGORIES.items():
-        items = [b for b in barriers if b["category"] == key]
-        if not items:
-            continue
-        parts.append(f'<h2 id="{key.replace("_", "-")}">{esc(title)} ({len(items)})</h2>')
-        for b in items:
-            refs = [f'<a href="../results/{x.lower()}/index.html">{esc(x)}</a>' for x in b.get("registry_ids", []) if x in known]
-            bench = [f'<a href="../{bc_path(x)}">{esc(x)}</a>' if x.startswith("BC-") else
-                     f'<a href="../{bf_path(x)}">{esc(x)}</a>' if x.startswith("BF-") else esc(x)
-                     for x in b.get("benchmarks", [])]
-            parts.append(
-                f'<section class="barrier" id="{b["id"].lower()}"><h3>{esc(b["id"])} · {esc(cat.plain(b["name"]))}</h3>'
-                f'<dl><dt>Target</dt><dd>{esc(cat.plain(b["target_property"]))}</dd>'
-                f'<dt>Blocks</dt><dd>{esc(cat.plain(b["blocked_mechanism"]))}</dd>'
-                f'<dt>Statement</dt><dd>{cat.prose(b["statement"], depth=1, known_ids=known)}</dd>'
-                f'<dt>Witness or bound</dt><dd>{cat.prose(b["witness_or_bound"], depth=1, known_ids=known)}</dd>'
-                f'<dt>To bypass</dt><dd>{cat.prose(b["bypass_conditions"], depth=1, known_ids=known)}</dd>'
-                f'<dt>Evidence</dt><dd>{esc(b.get("evidence_level", ""))}'
-                + (f' · Lean: {esc(cat.plain(b["lean_scope"]))}' if b.get("lean_scope") else "") + "</dd>"
-                + (f'<dt>Results</dt><dd>{" · ".join(refs)}</dd>' if refs else "")
-                + (f'<dt>Benchmarks</dt><dd>{" · ".join(bench)}</dd>' if bench else "")
-                + "</dl></section>")
-    return {"barriers/index.html": page("Barriers", "\n".join(parts), depth=1, current="barriers", toc=toc,
+             "which property, and what a proof would need to get past it.</p>", as_of]
+    pages = {}
+    for n, (key, title, items) in enumerate(categories):
+        slug = barrier_slug(key)
+        parts.append(f'<h2 id="{slug}">{esc(title)} ({len(items)})</h2>'
+                     f'<p><a href="{slug}/index.html">Read the {len(items)} entries in full</a>: statement, witness, '
+                     "what would bypass it, evidence and results.</p><ul class=\"plain barrier-index\">" + "".join(
+                         f'<li id="{b["id"].lower()}"><a href="{slug}/index.html#{b["id"].lower()}">{esc(b["id"])}</a> '
+                         f'{esc(cat.plain(b["name"]))} <span class="small">· {esc(cat.plain(b["target_property"]))}</span></li>'
+                         for b in items) + "</ul>")
+        pager = []
+        if n:
+            pager.append(f'<a rel="prev" href="../{barrier_slug(categories[n - 1][0])}/index.html">← {esc(categories[n - 1][1])}</a>')
+        if n + 1 < len(categories):
+            pager.append(f'<a rel="next" href="../{barrier_slug(categories[n + 1][0])}/index.html">{esc(categories[n + 1][1])} →</a>')
+        body = (f"<h1>{esc(title)}</h1>"
+                f'<p class="page-sub">{len(items)} of the {len(barriers)} barriers in the atlas · '
+                '<a href="../index.html">all barriers</a></p>' + as_of
+                + "\n".join(barrier_entry(b, known, "../../") for b in items)
+                + (f'<nav class="pager" aria-label="Barrier categories">{" ".join(pager)}</nav>' if pager else ""))
+        pages[f"barriers/{slug}/index.html"] = page(
+            f"{title} · Barriers", body, depth=2, current="barriers",
+            description=f"The barrier atlas: {title.lower()}, with what would bypass each.",
+            canonical=f"{base}barriers/{slug}/", crumbs=[("Barriers", "../index.html"), (title, None)])
+    pages["barriers/index.html"] = page("Barriers", "\n".join(parts), depth=1, current="barriers", toc=toc,
                                         description="The barrier atlas: rigorous limitations of methods, with what "
-                                                    "would bypass each.", canonical=f"{base}barriers/")}
+                                                    "would bypass each.", canonical=f"{base}barriers/")
+    return pages
 
 
 # ---------------------------------------------------------------------------

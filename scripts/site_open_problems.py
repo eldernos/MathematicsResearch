@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import open_problems
 import portal
+import site_families
 import site_occurrence
 from site_theme import REPO, SITE_TITLE, ev, ev_key, esc, link, page, repo_link, result_link, SOURCE_REF
 
@@ -51,7 +52,7 @@ def linkify(text: str) -> str:
         if tok.startswith("BF-"):
             return f'<a href="../families/{tok.lower()}/index.html">{tok}</a>'
         if tok.startswith("BA-"):
-            return f'<a href="../barriers/index.html#{tok.lower()}">{tok}</a>'
+            return f'<a href="../{site_families.barrier_path(tok)}">{tok}</a>'
         if tok.startswith("EOP-"):
             return f'<a href="#{anchor(tok)}">{tok}</a>'
         return result_link(tok)
@@ -106,7 +107,7 @@ def card(e, current_slugs) -> str:
     if e["registry_ids"]:
         related.append(("Results", id_links(e["registry_ids"], result_link)))
     if e["barrier_ids"]:
-        related.append(("Barriers", id_links(e["barrier_ids"], lambda x: f'<a href="../barriers/index.html#{x.lower()}">{x}</a>')))
+        related.append(("Barriers", id_links(e["barrier_ids"], lambda x: f'<a href="../{site_families.barrier_path(x)}">{x}</a>')))
     if e["manuscripts"]:
         related.append(("Manuscripts", ", ".join(manuscript_link(n, current_slugs) for n in e["manuscripts"])))
     if e["notes"]:

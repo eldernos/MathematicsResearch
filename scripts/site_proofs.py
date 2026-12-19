@@ -9,11 +9,11 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
-from catalogue_math import render_formula
+from catalogue_math import inline_math, plain_math, render_formula, tex_source
 import portal
 import site_catalogue as cat
 import site_glossary
-from site_theme import REPO, SOURCE_REF, esc, ev, link, page, repo_link
+from site_theme import REPO, SOURCE_REF, esc, ev, page, repo_link
 
 OUTLINE_LIMIT = 60
 LOCAL_PATH = re.compile(r"(?:[A-Za-z]:[\\/]Users[\\/]|/home/|/Users/)[^\s`)\]]*")
@@ -52,6 +52,12 @@ def opening(text):
         if not stripped or stripped[0] in "#|>-*<!" or re.match(r"\d+\.\s", stripped) or stripped.startswith("$$"):
             continue
         para = LOCAL_PATH.sub("a local path", " ".join(stripped.split()))
+        para = re.sub(r"\\\((.+?)\\\)", r"$\1$", para)  # \(…\) is inline math too
+        display = [i for i in (para.find("$$"), para.find("\\[")) if i >= 0]
+        if display:
+            # Displayed equations do not belong in a one-paragraph opening; stop before the first.
+            para = para[:min(display)].rstrip()
+            para = para + " …" if len(para) >= 40 else ""
         if len(para) < 40:
             continue
         if len(para) > 1200:
@@ -88,10 +94,10 @@ def proof_pages(results, base) -> dict:
                             for m in re.finditer(r"(?<![\\$])\$([^$\n]+)\$", lead)):
             lead = ""  # a formula the converter cannot render would show as source; GitHub shows the note itself
         lead_html = cat.prose(lead, depth=path.count("/"), known_ids=known) if lead else ""
-        if lead_html and site_glossary.public_leaks(lead_html):
-            lead_html = ""
+        if lead_html and (site_glossary.public_leaks(lead_html) or tex_source(lead_html)):
+            lead_html = ""  # never show an infrastructure name or TeX source; the note itself is one click away
         words = len(re.findall(r"\w+", text))
-        parts = [f"<h1>{esc(title)}</h1>",
+        parts = [f"<h1>{inline_math(title)}</h1>",
                  f'<p class="page-sub">Proof note · {words:,} words · <code>{esc(local)}</code></p>',
                  f'<p class="notice">{repo_link(local, "Read the note on GitHub")}, which renders its mathematics. '
                  "This card lists its sections and the results that cite it.</p>"]
@@ -115,7 +121,8 @@ def proof_pages(results, base) -> dict:
                 return f"{REPO}/blob/{SOURCE_REF.get()}/{local}" + ("" if site_glossary.public_leaks(anchor) else f"#{anchor}")
 
             items = "".join(
-                f'<li class="d{min(level - 2, 3)}">{link(target(anchor), cat.plain(LOCAL_PATH.sub("…", head)))}</li>'
+                f'<li class="d{min(level - 2, 3)}"><a href="{esc(target(anchor))}">'
+                f'{inline_math(cat.plain(LOCAL_PATH.sub("…", head)))}</a></li>'
                 for level, head, anchor in shown)
             more = (f'<p class="small">{len(body_heads) - OUTLINE_LIMIT} further sections are in the note.</p>'
                     if len(body_heads) > OUTLINE_LIMIT else "")
@@ -124,8 +131,10 @@ def proof_pages(results, base) -> dict:
                          '<p class="small">Each section opens in GitHub’s rendering of the note at this build’s revision.</p>')
         folder = local.rsplit("/", 1)[0] if "/" in local else "."
         folders[folder].append((local, title, len(set(seen_ids))))
-        crumbs = [("Results", up + "results/index.html"), ("Proofs", up + "proofs/index.html"), (title[:60], None)]
-        pages[path] = page(f"{title} · Proof note", "\n".join(parts), depth=path.count("/"), current="proofs",
+        text_title = plain_math(title)
+        crumbs = [("Results", up + "results/index.html"), ("Proofs", up + "proofs/index.html"),
+                  (text_title if len(text_title) <= 60 else text_title[:59] + "…", None)]
+        pages[path] = page(f"{text_title} · Proof note", "\n".join(parts), depth=path.count("/"), current="proofs",
                            description=f"Proof note {local}: sections and the results it proves.",
                            canonical=base + path.removesuffix("index.html"), crumbs=crumbs)
     phases = {p["key"]: p for p in portal.load_phases()}
@@ -139,7 +148,7 @@ def proof_pages(results, base) -> dict:
         label = esc(folder) + (f' <span class="small">· <a href="../history/index.html#{key.replace("phase", "phase-")}">history</a></span>'
                                if key and key.replace("phase", "phase-") in phases else "")
         blocks.append(f'<h2 id="{esc(folder.replace("/", "-"))}">{label}</h2><ul class="plain">' + "".join(
-            f'<li><a href="{cat.proof_card_path(local).removeprefix("proofs/")}">{esc(title)}</a> '
+            f'<li><a href="{cat.proof_card_path(local).removeprefix("proofs/")}">{inline_math(title)}</a> '
             f'<span class="small">cited by {n}</span></li>' for local, title, n in sorted(folders[folder][:])) + "</ul>")
     body = (f'<h1>Proofs</h1><p class="page-sub">The {len(cites)} Markdown notes the registry cites as proofs, by '
             "folder, newest first. Each card links to the note on GitHub and to the results it proves.</p>"

@@ -32,6 +32,8 @@ jobs:
         run: |
           python3 -B scripts/test_catalogue.py
           python3 -B scripts/test_site_learn.py
+          python3 -B scripts/test_site_acceptance.py
+          python3 -B scripts/test_catalogue_math.py
           python3 -B scripts/test_reference.py
       - name: Check the bibliography is current
         run: python3 -B scripts/site.py bib --check
@@ -41,6 +43,10 @@ jobs:
         run: python3 -B scripts/site.py glossary-doc --check
       - name: Build the site
         run: python3 -B scripts/site.py build --strict --out site
+      - name: Run the site acceptance checks
+        # Coverage, reach from home, constant evidence paths, no TeX source, page weight, repository links and
+        # stated counts, read from the built pages (scripts/site_acceptance.py).
+        run: python3 -B scripts/site_acceptance.py site --ref "$GITHUB_SHA"
       - name: Guard the artifact size
         # The PDFs are about 5 MiB in total; GitHub Pages allows 1 GB. Fail on an accident (a stray large file).
         run: |

@@ -48,11 +48,23 @@ class FamilyTests(unittest.TestCase):
             for r in (r for r in self.results if r.get("group") == g["key"]):
                 self.assertIn(f'href="../../results/{r["id"].lower()}/index.html"', text)
 
-    def test_every_barrier_has_an_anchor(self):
+    def test_every_barrier_has_an_anchor_on_the_index_and_an_entry_on_its_category_page(self):
         text = self.pages["barriers/index.html"]
         _, barriers = site_families.load_barriers()
         for b in barriers:
-            self.assertIn(f'id="{b["id"].lower()}"', text)
+            self.assertIn(f'id="{b["id"].lower()}"', text)  # links made before the split still land
+            page, _, frag = site_families.barrier_path(b["id"]).partition("#")
+            self.assertEqual(page, f'barriers/{b["category"].replace("_", "-")}/index.html')
+            self.assertIn(f'<section class="barrier" id="{frag}">', self.pages[page])
+            self.assertIn(f'href="{page.removeprefix("barriers/")}#{frag}"', text)
+        self.assertEqual(sum(self.pages[p].count('<section class="barrier"') for p in self.pages
+                             if p.startswith("barriers/") and p != "barriers/index.html"), len(barriers))
+
+    def test_constant_pages_link_the_proof_and_lean_behind_each_radix_record(self):
+        text = self.pages["constants/bc-37/index.html"]
+        self.assertIn('href="../../proofs/notes/phase33/mira-audit/index.html"', text)  # GF-127
+        self.assertRegex(text, r'href="\.\./\.\./declarations/lambertdisjunctivity/index\.html#decl-NormalityChecker\.'
+                               r'LambertDisjunctivity\.[A-Za-z0-9_.]+"')  # GF-57
 
     def test_history_lists_every_phase_without_private_names(self):
         text = self.pages["history/index.html"]

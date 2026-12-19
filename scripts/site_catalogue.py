@@ -6,7 +6,7 @@ import tomllib
 from pathlib import Path
 import re
 
-from catalogue_math import render_formula
+from catalogue_math import inline_math, plain_math, render_formula
 import portal
 import site_glossary
 import site_theme as theme
@@ -196,7 +196,7 @@ def source_items(paths, depth=2):
             continue
         card = proof_card_path(local)
         if card:
-            items.append(link("../" * depth + card, note_title(local)) + " · "
+            items.append(f'<a href="{esc("../" * depth + card)}">{inline_math(note_title(local))}</a> · '
                          + repo_link(path, "on GitHub" + (" (section)" if "#" in path else "")))
         elif (portal.ROOT / local).is_file():
             items.append(repo_link(path, portal.nice_name(path)))
@@ -430,6 +430,17 @@ def first_paragraph(doc):
     return " ".join((doc or "").strip().split("\n\n")[0].split())
 
 
+def doc_html(doc):
+    """A Lean docstring paragraph: `code` spans, **bold** and $…$ or \\(…\\) formulas, with nothing left as source."""
+    out, cursor = [], 0
+    for match in re.finditer(r"`([^`]+)`", doc):
+        out.append(inline_math(doc[cursor:match.start()]))
+        out.append(f"<code>{esc(match[1])}</code>")
+        cursor = match.end()
+    out.append(inline_math(doc[cursor:]))
+    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", "".join(out))
+
+
 def declaration_directory(entries, results, base):
     """The declaration index (topics, units and modules) and one page per module."""
     modules = defaultdict(list)
@@ -452,7 +463,7 @@ def declaration_directory(entries, results, base):
             doc = first_paragraph(entry.get("doc"))
             rows.append(f'<li id="{esc(declaration_anchor(name))}"><span class="small">{esc(entry.get("kind", ""))}</span> '
                         f'<code>{source_declaration(entry)}</code>' + (f" · {ids}" if ids else "")
-                        + (f'<br><span class="decl-doc">{esc(doc)}</span>' if doc else "") + "</li>")
+                        + (f'<br><span class="decl-doc">{doc_html(doc)}</span>' if doc else "") + "</li>")
         unit = units.get(module)
         source = items[0]["file"] if items else ""
         body = (f"<h1>{esc(module)}</h1><p class=\"page-sub\">{len(items)} declarations"
