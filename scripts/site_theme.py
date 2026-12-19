@@ -222,7 +222,7 @@ SITE_MAP = (
     ("Start", (("Where to begin", "start/index.html"), ("Eight digits", "learn/index.html"),
                ("Glossary", "glossary/index.html"), ("About", "about/index.html"), ("History", "history/index.html"))),
     ("Results", (("Results", "results/index.html"), ("Catalogue", "catalogue/index.html"),
-                 ("Subjects", "groups/index.html"), ("Progress", "progress/index.html"),
+                 ("Subjects", "groups/index.html"), ("Families", "families/index.html"), ("Progress", "progress/index.html"),
                  ("Search", "search/index.html"))),
     ("Constants", (("All 50 constants", "constants/index.html"), ("π", "constants/pi/index.html"),
                    ("Log 2", "constants/log-2/index.html"), ("√2", "constants/sqrt-2/index.html"),

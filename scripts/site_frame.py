@@ -183,14 +183,16 @@ def constants_page(results, base) -> str:
 <p>Statuses as of {esc(as_of)}. A status changes only when a registered result or a named published theorem
 establishes it; finite digit statistics never change one. Each constant has a page listing its statuses, the
 registered results that name it, the barriers aimed at it and its open problems; five also have a reading page, which
-explains in prose what is proved and what each bound needs. In the discrepancy column, D<sub>N</sub> is the discrepancy of the first N shifts and
+explains in prose what is proved and what each bound needs. Whole classes of numbers, such as the Stoneham numbers
+α(b, c) and their polynomial images, are tracked as {link("../families/index.html", "arithmetic families")}. In the discrepancy column, D<sub>N</sub> is the discrepancy of the first N shifts and
 D⁺ its upper limit. {link("../progress/index.html", "Progress by objective")} ·
 {repo_link("docs/benchmarks/classical-constants.toml", "the benchmark data")}</p>
 <p class="origin-key"><span class="orig orig-project" aria-hidden="true">◆</span> <strong>Established by this
 project</strong>: the recorded evidence for the status is a registered result of this project, and the status was not
 recorded as known before the program began ({n["project"][0]} statuses of {n["project"][1]} constants).
 <span class="orig orig-external" aria-hidden="true">◇</span> <strong>Outside work</strong>: established since then by
-work outside the project ({n["external"][0]} statuses). <strong>†</strong>: the evidence rests on a source not yet
+work outside the project, including statuses whose only evidence here is our independent reconstruction of an
+outside theorem ({n["external"][0]} statuses). <strong>†</strong>: the evidence rests on a source not yet
 published after refereeing ({n["provisional"][0]} statuses; {link("../verification/index.html#evidence", "evidence labels")}).
 Unmarked statuses were known before the program. The marks record where the evidence comes from, not priority: some
 statuses marked ◆ follow quickly from classical facts, and none has had independent human review.</p>

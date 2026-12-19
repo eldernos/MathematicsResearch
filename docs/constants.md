@@ -42,7 +42,7 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-34](constants/bc-34.md) | Squared theta value Θ_3(1/2)² | q series and modular | proved nonnormal | proved not simply normal | proved disjunctive ◆ | maximal K b ◆ | exact law | resolved | 6 |
 | [BC-35](constants/bc-35.md) | Cubed theta value Θ_3(1/2)³ | q series and modular | open | open | open | open | open | barrier proved | 5 |
 | [BC-36](constants/bc-36.md) | Eisenstein value E_4(1/2) | q series and modular | open | open | open | open | open | barrier proved | 2 |
-| [BC-37](constants/bc-37.md) | Erdős–Borwein constant E | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◇† | proved disjunctive ◆ | strict upper bound ◆† | exact law | barrier proved | 40 |
+| [BC-37](constants/bc-37.md) | Erdős–Borwein constant E | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◇† | proved disjunctive ◆ | strict upper bound ◇† | exact law | barrier proved | 40 |
 | [BC-38](constants/bc-38.md) | Odd Erdős–Borwein constant E_odd | lambert and divisor | proved nonnormal ◆† | proved not simply normal ◆† | proved disjunctive ◆ | strict upper bound ◆ | exact law | barrier proved | 15 |
 | [BC-39](constants/bc-39.md) | Plus Erdős–Borwein constant E_+ | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◆† | proved disjunctive ◆ | strict upper bound ◆ | exact law | barrier proved | 23 |
 | [BC-40](constants/bc-40.md) | Multiplicative Lambert series L_{χ_4}(2) | lambert and divisor | proved nonnormal | proved not simply normal | proved disjunctive ◆ | maximal K b ◆ | exact law | resolved | 10 |

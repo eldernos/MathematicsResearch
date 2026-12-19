@@ -186,3 +186,4 @@ ol.timeline>li{padding:0 0 .9rem 1.2rem;position:relative}
 ol.timeline>li::before{content:"";position:absolute;left:-.42rem;top:.55rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--teal)}
 ol.timeline h2{font-size:1.1rem;margin:0 0 .2rem}ol.timeline p{margin:.2rem 0}
 table.status th[scope=row]{text-align:left;font:600 .9rem/1.5 var(--sans);width:12rem}
+table.records.constants th[scope=row]{white-space:nowrap}

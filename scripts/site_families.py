@@ -109,6 +109,87 @@ def constant_pages(results, base) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# One page per arithmetic family
+
+FAMILY_FIELDS = portal.CONSTANT_FIELDS[:5]
+NO_MARKS = ("Family statuses carry no origin marks. The benchmark data records what was known before the program only "
+            "for the 50 constants, and a family status such as <em>partial</em> or <em>classified</em> often joins "
+            "members settled in the literature with members first settled here. The summary and the registered results "
+            "show which is which.")
+
+
+def bf_path(fid) -> str:
+    return f"families/{fid.lower()}/index.html"
+
+
+def family_pages(results, base) -> dict:
+    _, f_data = portal.load_benchmarks()
+    as_of = f_data.get("meta", {}).get("status_as_of", "")
+    by_id = {r["id"]: r for r in results}
+    known = set(by_id)
+    sources = portal.load_sources()
+    _, barriers = load_barriers()
+    problems = load_problems()
+    pages, rows = {}, []
+    for f in f_data["family"]:
+        fid, up = f["id"], "../../"
+        cells = "".join(f'<td data-label="{esc(label)}">{site_frame.status_label(f.get(k, "open"))}</td>'
+                        for k, label in FAMILY_FIELDS)
+        rows.append(f'<tr><th scope="row">{esc(fid)}</th><td class="name"><a href="{fid.lower()}/index.html">'
+                    f'{esc(f["name"])}</a></td>{cells}<td class="num" data-label="Results">'
+                    f'{len(f.get("registry_ids", []))}</td></tr>')
+        table = "".join(f'<tr><th scope="row">{esc(label)}</th><td>{site_frame.status_label(f.get(k, "open"))}</td></tr>'
+                        for k, label in portal.CONSTANT_FIELDS)
+        parts = [f"<h1>{esc(fid)} · {esc(f['name'])}</h1>",
+                 f'<p class="page-sub">Radices: {esc(f.get("radices_scope", ""))}</p>',
+                 "<h2>Definition</h2>" + cat.prose(f["definition"], depth=2, known_ids=known),
+                 f'<h2 id="status">Status as of {esc(as_of)}</h2>',
+                 f'<div class="scroll"><table class="status"><tbody>{table}<tr><th scope="row">Evidence label</th>'
+                 f'<td>{esc(str(f.get("evidence", "")))}</td></tr></tbody></table></div>',
+                 '<p class="small">A value without a qualifier holds for every member. <em>Classified</em>: every member '
+                 "is decided by an explicit criterion; <em>partial</em>: an explicit subfamily is decided and the "
+                 f"other members are open. {NO_MARKS}</p>",
+                 '<h2 id="summary">What is proved</h2>' + cat.prose(f["summary"], depth=2, known_ids=known),
+                 '<h2 id="open">What remains open</h2>' + cat.prose(f.get("open_frontier", ""), depth=2, known_ids=known)]
+        ids = [x for x in f.get("registry_ids", []) if x in by_id]
+        if ids:
+            parts.append(f'<h2 id="results">Registered results ({len(ids)})</h2><ul class="plain">'
+                         + "".join(result_row(by_id[x], up, sources) for x in ids) + "</ul>")
+        aimed = [b for b in barriers if fid in b.get("benchmarks", [])]
+        if aimed:
+            parts.append(f'<h2 id="barriers">Barriers ({len(aimed)})</h2><ul>' + "".join(
+                f'<li><a href="{up}barriers/index.html#{b["id"].lower()}">{esc(b["id"])}</a> {esc(cat.plain(b["name"]))}</li>'
+                for b in aimed) + "</ul>")
+        open_ = [p for p in problems if fid in p.get("bf_ids", [])]
+        if open_:
+            parts.append(f'<h2 id="problems">Open problems ({len(open_)})</h2><ul>' + "".join(
+                f'<li><a href="{up}open-problems/index.html#{p["id"].lower()}">{esc(p["id"])}</a> {esc(cat.plain(p["title"]))}</li>'
+                for p in open_) + "</ul>")
+        if f.get("external_sources"):
+            parts.append("<h2>External sources</h2><ul>" + "".join(
+                f"<li>{esc(cat.plain(s))}</li>" for s in f["external_sources"]) + "</ul>")
+        parts.append(f'<p class="small">Data: {repo_link("docs/benchmarks/arithmetic-families.toml", "arithmetic-families.toml")}</p>')
+        pages[bf_path(fid)] = page(f"{fid} · {f['name']}", "\n".join(parts), depth=2, current="families",
+                                   description=f"Arithmetic family {fid}, {f['name']}: statuses, results and open parts.",
+                                   canonical=base + bf_path(fid).removesuffix("index.html"),
+                                   crumbs=[("Results", "../../results/index.html"), ("Families", "../index.html"),
+                                           (fid, None)])
+    head = "".join(f'<th scope="col">{esc(label)}</th>' for _, label in FAMILY_FIELDS)
+    body = (f"<h1>Arithmetic families</h1>\n<p class=\"page-sub\">The {len(rows)} benchmark families: whole classes of "
+            "numbers, such as Stoneham numbers and their images, with what is proved for every member.</p>\n"
+            f"<p>Statuses as of {esc(as_of)}. Unlike the fixed roster of {link('../constants/index.html', '50 constants')}, "
+            f"new families take the next free number. {NO_MARKS}</p>\n"
+            '<div class="scroll wide"><table class="records constants"><caption>The benchmark families</caption>'
+            f'<thead><tr><th scope="col">ID</th><th scope="col">Family</th>{head}<th scope="col" class="num">Results</th>'
+            f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    pages["families/index.html"] = page("Arithmetic families", body, depth=1, current="families",
+                                        description="The benchmark families of numbers and what is proved for every member.",
+                                        canonical=f"{base}families/",
+                                        crumbs=[("Results", "../results/index.html"), ("Families", None)])
+    return pages
+
+
+# ---------------------------------------------------------------------------
 # Subject groups
 
 def group_pages(results, base) -> dict:
@@ -191,7 +272,9 @@ def barrier_page(results, base) -> dict:
         parts.append(f'<h2 id="{key.replace("_", "-")}">{esc(title)} ({len(items)})</h2>')
         for b in items:
             refs = [f'<a href="../results/{x.lower()}/index.html">{esc(x)}</a>' for x in b.get("registry_ids", []) if x in known]
-            bench = [f'<a href="../{bc_path(x)}">{esc(x)}</a>' if x.startswith("BC-") else esc(x) for x in b.get("benchmarks", [])]
+            bench = [f'<a href="../{bc_path(x)}">{esc(x)}</a>' if x.startswith("BC-") else
+                     f'<a href="../{bf_path(x)}">{esc(x)}</a>' if x.startswith("BF-") else esc(x)
+                     for x in b.get("benchmarks", [])]
             parts.append(
                 f'<section class="barrier" id="{b["id"].lower()}"><h3>{esc(b["id"])} · {esc(cat.plain(b["name"]))}</h3>'
                 f'<dl><dt>Target</dt><dd>{esc(cat.plain(b["target_property"]))}</dd>'
@@ -248,9 +331,10 @@ def history_page(results, base) -> dict:
                                        canonical=f"{base}history/")}
 
 
-def family_pages(results, base) -> dict:
+def all_pages(results, base) -> dict:
     pages = {}
     pages.update(constant_pages(results, base))
+    pages.update(family_pages(results, base))
     pages.update(group_pages(results, base))
     pages.update(barrier_page(results, base))
     pages.update(history_page(results, base))

@@ -2,6 +2,7 @@
 
 import re
 import unittest
+from unittest import mock
 
 import portal
 import site_families
@@ -15,7 +16,7 @@ class FamilyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.results, _ = portal.load_registry()
-        cls.pages = site_families.family_pages(cls.results, BASE)
+        cls.pages = site_families.all_pages(cls.results, BASE)
 
     def test_every_benchmark_constant_has_a_page(self):
         c_data, _ = portal.load_benchmarks()
@@ -58,6 +59,32 @@ class FamilyTests(unittest.TestCase):
         for p in portal.load_phases():
             self.assertIn(f'id="{p["key"]}"', text)
         self.assertEqual(site_glossary.public_leaks(text), [])
+
+    def test_every_family_has_a_page_without_origin_marks(self):
+        _, f_data = portal.load_benchmarks()
+        index = self.pages["families/index.html"]
+        for f in f_data["family"]:
+            self.assertIn(f'href="{f["id"].lower()}/index.html"', index)
+            text = self.pages[f"families/{f['id'].lower()}/index.html"]
+            self.assertNotIn("orig-project", text)
+            for rid in f.get("registry_ids", []):
+                self.assertIn(f'href="../../results/{rid.lower()}/index.html"', text)
+
+    def test_a_reconstruction_of_outside_work_is_marked_as_outside_work(self):
+        c_data, _ = portal.load_benchmarks()
+        bc37 = next(c for c in c_data["constant"] if c["id"] == "BC-37")
+        by_id = {r["id"]: r for r in self.results}
+        self.assertEqual(portal.status_origin(bc37, "discrepancy_status", by_id, portal.load_sources()),
+                         ("external", True))
+        self.assertEqual(portal.status_origin(bc37, "disjunctivity", by_id, portal.load_sources())[0], "project")
+
+    def test_reconstructs_must_name_an_input_source(self):
+        results, papers = portal.load_registry()
+        bad = [dict(r, reconstructs=["not-an-input"]) if r["id"] == "GF-127" else r for r in results]
+        errors, warnings = [], []
+        with mock.patch.object(portal, "load_registry", return_value=(bad, papers)):
+            portal.check_registry(errors, warnings)
+        self.assertTrue(any("GF-127: reconstructs" in e for e in errors), errors[:5])
 
 
 if __name__ == "__main__":

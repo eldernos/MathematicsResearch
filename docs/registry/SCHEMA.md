@@ -34,6 +34,7 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 | `proof` | yes | Repository paths, optionally with anchors, to human-readable proofs. |
 | `inputs` | if any | External theorems used on paper, with the name of the source. |
 | `input_sources` | if any | Keys from `docs/data/external-inputs.toml` for the sources named in `inputs`. Required when `inputs` mentions arXiv, a preprint, Hexagon, alphaXiv or an unrefereed or unpublished source; `[]` records that such a mention is not an input (for example a priority comparison). See [External sources](#external-sources). |
+| `reconstructs` | if any | Keys from `input_sources` whose main theorem this result reconstructs independently rather than extends. A benchmark status whose recorded evidence cites only such results is labelled as resting on outside work, not as a result of this project. |
 | `computation` | if any | Scripts or Lean evaluations that perform a finite computation. |
 | `supersedes` | no | Declarations or identifiers of weaker earlier results that this one implies. |
 | `improves` | no | Identifiers of results this one strengthens, sharpens or extends on the same question. |

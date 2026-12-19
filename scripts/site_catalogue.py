@@ -237,6 +237,11 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
         declarations.append(f'{source_declaration(entry)} · {link("../../" + declaration_path(name), "Directory entry")}')
     proofs = source_items(result.get("proof", []))
     inputs = [prose(value) for value in as_list(result.get("inputs"))]
+    for key in result.get("reconstructs", []):
+        src = _sources().get(key, {})
+        inputs.insert(0, f'<strong>Reconstruction.</strong> This result independently reconstructs the main theorem of '
+                         f'{esc(src.get("authors", key))}, {esc(src.get("title", ""))}; the theorem is theirs. Benchmark '
+                         "statuses resting on it are marked as outside work.")
     provisional = portal.provisional_text(result, _sources())
     if provisional:
         inputs.append(f'<strong>Provisional.</strong> {esc(provisional)} '

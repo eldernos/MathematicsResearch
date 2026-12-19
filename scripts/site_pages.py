@@ -497,7 +497,8 @@ def progress_page(results, base, occurrence=None):
         if mine:
             cats.append(f'<h3 id="cat-{key.replace("_", "-")}">{esc(label)} ({len(mine)})</h3>{roster_table(mine)}')
     fam_rows = "".join(
-        f'<tr><th scope="row">{esc(e["id"])}</th><td>{md_inline(e["name"], ids=False)}</td>'
+        f'<tr><th scope="row"><a href="../families/{e["id"].lower()}/index.html">{esc(e["id"])}</a></th>'
+        f'<td>{md_inline(e["name"], ids=False)}</td>'
         f'<td>{md_inline(e["open_frontier"])}</td><td>{reg_links_html(e["registry_ids"][:6])}</td></tr>'
         for e in families)
     toc = [("objectives", "By objective"), ("how", "How to read the counts"), ("new", "New classifications"),
@@ -537,7 +538,7 @@ def progress_page(results, base, occurrence=None):
 {roster_table(quantitative)}
 
 <h2 id="families">Arithmetic-family progress</h2>
-<p>The {len(families)} {gl("benchmark-families", "families", 1)} group series and constructions by arithmetic mechanism. Each row names the frontier that remains open.</p>
+<p>The {len(families)} {gl("benchmark-families", "families", 1)} group series and constructions by arithmetic mechanism. Each row names the frontier that remains open; <a href="../families/index.html">each family has a page</a>.</p>
 <div class="scroll" role="region" aria-label="Arithmetic families" tabindex="0"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Family</th><th scope="col">Open frontier</th><th scope="col">Registry</th></tr></thead>
 <tbody>{fam_rows}</tbody></table></div>

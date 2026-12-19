@@ -2381,6 +2381,7 @@ statement = "For each fixed binary word and each fixed 7/12<a≤1, every suffici
 scope = "Mira Cult's pinned public ordinary result is independently reconstructed in writing, with a different backward prime-bank cutoff. The published analytic inputs are short-interval Bombieri–Vinogradov and upper-bound sieving. The lower bound depends on the fixed word. Limiting normality and simple normality remain open."
 proof = ["notes/phase33/mira-audit.md", "notes/phase33/reviews/mira-signed.md"]
 input_sources = ["cult-claim-0002"]
+reconstructs = ["cult-claim-0002"]
 inputs = ["Mira Cult, public unrefereed claim 0002 at pinned commit 149831943806a656c9efaa14cacbd9c915b2a2ba. Huxley–Iwaniec short-interval prime progression theorem, as printed by Perelli–Pintz–Salerno. Upper-bound sieve. GF-114 for the power-radix deduction."]
 depends_on = ["GF-114"]
 related = ["CC-21", "GF-57", "GF-69"]
