@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 6.0 of *Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-p-quadratic-binary-digits-v7](../candidate-p-quadratic-binary-digits-v7) (version 7.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Binary and all-radix digit counts of quadratic irrationals, version 6
 
 Let *x*′ < *x* be the real roots of a monic irreducible integer quadratic and let *b* ≥ 2 be an integer. Let *A*<sub>*b*</sub>(*N*; *x*) count the nonzero digits among the first *N* greedy fractional base-*b* digits of *x* (negative *x* included), and let *A*′<sub>*b*</sub>(*N*; *x*′) count the digits of *x*′ different from *b* − 1. Put *D*<sub>*b*</sub> = *b*³ − 2(*b* − 1)² − 1 and

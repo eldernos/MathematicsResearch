@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 1.0 of *Near-linear positive dyadic partitions of the logarithm series*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-h-positive-partitions-v2](../candidate-h-positive-partitions-v2) (version 2.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate H — Near-linear positive dyadic partitions of the logarithm series
 
 **Unreleased candidate. Not in `papers/manifest.toml`; no release tag; not submitted; no mathematician has been contacted.** Pinned to Phase 41 commit `b4c8865f9730b58d84492848d8964e804d87f74b`. Cross-provider AI review is not independent human peer review.

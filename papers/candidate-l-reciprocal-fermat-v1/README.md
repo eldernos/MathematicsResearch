@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 1.0 of *The Reciprocal Fermat Constant and Increment-Doubling Words*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-l-divisibility-chain-v2](../candidate-l-divisibility-chain-v2) (version 2.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate L — The reciprocal Fermat constant and increment-doubling words
 
 **Unreleased candidate. Not in `papers/manifest.toml`; no release tag; not submitted to alphaXiv or anywhere else; no mathematician has been contacted.** Notes and Lean module pinned to `9a22456fdad3d39dd9ec19500dc11494a24fa9d7`. **Cross-provider AI review is not independent human peer review.**

@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 4.0 of *Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-p-quadratic-binary-digits-v7](../candidate-p-quadratic-binary-digits-v7) (version 7.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Binary digit counts, version 4
 
 Let *Cₑ(N; x)* count the bit *e* among the first *N* fractional binary digits of *x*. For *x* = √2 or φ = (1 + √5)/2, **both counts eventually exceed √(23N/10)**. Lean 4 verifies this implication with `RidoutDyadic(x)` as its only arithmetic hypothesis. Ridout's theorem supplies that hypothesis for the actual numbers. The normalized constant √(23/10) > 1.516575 improves the earlier A16 threshold √(1118609/500000) ≈ 1.49573. [Manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Phase 56 declarations](../../NormalityChecker/Phase56Quadratic2320.lean) · [Kernel replay and axiom audit](../../notes/phase56/w2-lean-2320-closure-sol.md)

@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 2 of *Sector-Splitting Convolution Bounds and Range Bounds for Unrestricted Additive h-Bases*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-q-additive-bases-v4](../candidate-q-additive-bases-v4) (version 4). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Unrestricted nonnegative additive bases, version 2
 
 Let *nₕ(k)* be the largest *n* for which some *k*-element subset of the nonnegative integers represents every integer from 0 to *n* as a sum of *h* members. Repetition is allowed, and *k* counts zero. For every such 2-basis, **n + 1 < (500000/1118609)(k² + 4k)**. A separate certificate gives **limsup n₂(k)/k² < 50/117**. [Manuscript](paper.pdf) · [LaTeX source](paper.tex)

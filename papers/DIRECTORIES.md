@@ -42,3 +42,9 @@ Every manuscript directory under `papers/`, grouped by manuscript. The first dir
 | — | Many-source collisions and digit deficits in squarefree Lambert series | [many-source-lambert-collisions-v1](many-source-lambert-collisions-v1) | 1.0 | — |
 
 Posted copies are under [public-2612](public-2612/README.md). Candidate letters follow the directory names; the Phase 43 publication batch used letters of its own, given in the crosswalk.
+
+<a id="cleanup"></a>
+
+## Superseded directories and their eventual removal
+
+Each earlier directory carries a generated notice at the top of its `README.md` that names the newest version. GitHub cannot redirect a path, so the notice stands in for a redirect. Every earlier directory is also preserved in a release tag. Remove one only after the links into it are updated: the posted-version records in [alphaxiv-records.toml](alphaxiv-records.toml) and any public preprint whose text links it (a new posted version is the only way to change those), [manifest.toml](manifest.toml) and the release checks, and the closed phase notes, which are immutable and so must instead be served by a tag permalink. Until then the directories stay, unchanged apart from the notice.

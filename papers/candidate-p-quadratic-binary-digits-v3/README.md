@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 3.0 of *Binary Digit Counts of Quadratic and Higher-Degree Algebraic Numbers*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-p-quadratic-binary-digits-v7](../candidate-p-quadratic-binary-digits-v7) (version 7.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Binary digit counts, version 3
 
 For *x* = √2 or φ = (1 + √5)/2 and either bit *e*, let *Cₑ(N; x)* count that bit among the first *N* fractional binary digits. Then **liminf Cₑ(N; x)/√N > √585561/500 ≈ 1.530439**. The result extends to both digits of every real quadratic algebraic integer. [Manuscript](paper.pdf) · [LaTeX source](paper.tex)

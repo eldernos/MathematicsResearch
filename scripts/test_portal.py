@@ -214,6 +214,20 @@ class ReferencePageTests(unittest.TestCase):
         for name in dirs:  # every directory appears exactly once
             self.assertEqual(text.count(f"[{name}]({name})"), 1, name)
 
+    def test_superseded_directories_point_to_newest(self):
+        dirs = portal.manuscript_dirs()
+        newest = portal.newest_versions(dirs)
+        self.assertEqual(newest["candidate-p-quadratic-binary-digits-v1"], "candidate-p-quadratic-binary-digits-v7")
+        self.assertEqual(newest["01-stoneham-polynomials"], "01-stoneham-polynomials-v3")
+        files = portal.build_superseded_notices()
+        self.assertEqual(set(files), {f"papers/{d}/README.md" for d in newest})
+        for d, top in newest.items():
+            self.assertIn(f"[{top}](../{top})", files[f"papers/{d}/README.md"])
+        # A hand-written README keeps its text below the notice.
+        own = files["papers/candidate-p-quadratic-binary-digits-v6/README.md"]
+        self.assertTrue(own.startswith("<!-- BEGIN SUPERSEDED -->"))
+        self.assertIn("# Binary and all-radix digit counts of quadratic irrationals, version 6", own)
+
     def test_scripts_index_lists_every_script(self):
         text = portal.build_scripts_index()
         for p in (portal.ROOT / "scripts").iterdir():

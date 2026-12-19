@@ -1,3 +1,7 @@
+<!-- BEGIN SUPERSEDED -->
+> **Superseded.** This directory keeps version 2.0 of *Digit Asymmetry and Simple Nonnormality in Signed Lambert Series*, unchanged apart from this notice, so that links into it from posted-version records, preprints and closed phase notes stay valid. The newest version is in [candidate-a-signed-lambert-v3](../candidate-a-signed-lambert-v3) (version 3.0). All versions are listed in the [manuscript directories](../DIRECTORIES.md).
+<!-- END SUPERSEDED -->
+
 # Candidate A, version 2.0 — Digit asymmetry and simple nonnormality in signed Lambert series
 
 **Unreleased candidate. Not in `papers/manifest.toml`; no release tag; not submitted; no mathematician has been contacted.** Pinned to the Phase 42 commit `20df915da5b16ba7548c9eaa8d7c7234adaefd30` (baseline receipt `b25ee4f655c9362c70478028b3d3f03fd16108d6`). This version supersedes the unreleased candidate [v1.0](../candidate-a-signed-lambert-v1/), which is left unchanged. Cross-provider AI review is not independent human peer review.
