@@ -27,7 +27,7 @@ class FrameTests(unittest.TestCase):
         rows = re.findall(r'<tr><th scope="row">(BC-[0-9]{2})</th>', text)
         self.assertEqual(rows, [f"BC-{i:02d}" for i in range(1, 51)])
         for bid, slug in site_frame.FEATURED_CONSTANTS.items():
-            self.assertIn(f'<a href="{slug}/index.html">', text)
+            self.assertIn(f'href="{slug}/index.html">reading page</a>', text)
         self.assertNotIn("maximal K b", text)
 
     def test_status_origins(self):

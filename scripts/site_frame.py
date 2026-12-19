@@ -19,7 +19,7 @@ def status_strip(results, up="") -> str:
     items = [f'<li><a href="{up}catalogue/index.html"><strong>{f["results"]:,}</strong> registered results</a></li>',
              f'<li><a href="{up}declarations/index.html"><strong>{f["declarations"]:,}</strong> Lean theorems and lemmas</a></li>',
              f'<li><a href="{up}papers/index.html"><strong>{f["preprints"]}</strong> public preprints</a></li>',
-             f'<li>Research through <a href="{REPO}/blob/main/docs/chronology.md"><strong>{esc(f["latest"]["title"])}</strong></a></li>']
+             f'<li>Research through <a href="{up}history/index.html"><strong>{esc(f["latest"]["title"])}</strong></a></li>']
     if f["as_of"]:
         items.append(f'<li>Benchmark statuses as of <a href="{up}constants/index.html"><strong>{esc(f["as_of"])}</strong></a></li>')
     build = BUILD.get()
@@ -172,8 +172,8 @@ def constants_page(results, base) -> str:
                     f'{esc(portal.BENCH_CAT_MAP.get(cat, cat.replace("_", " ")))}</th></tr>')
         for c in items:
             slug = FEATURED_CONSTANTS.get(c["id"])
-            name = (f'<a href="{slug}/index.html">{esc(c["name"])}</a>' if slug
-                    else repo_link(f"docs/constants/{c['id'].lower()}.md", c["name"]))
+            name = f'<a href="{c["id"].lower()}/index.html">{esc(c["name"])}</a>' + (
+                f' · <a class="small" href="{slug}/index.html">reading page</a>' if slug else "")
             cells = "".join(status_cell(c, k, label, by_id, sources) for k, label in fields)
             rows.append(f'<tr><th scope="row">{esc(c["id"])}</th><td class="name">{name}</td>{cells}'
                         f'<td class="num" data-label="Results">{len(c.get("registry_ids", []))}</td></tr>')
@@ -181,9 +181,9 @@ def constants_page(results, base) -> str:
     body = f"""<h1>Constants</h1>
 <p class="page-sub">The fixed roster of 50 benchmark constants and what is proved about each.</p>
 <p>Statuses as of {esc(as_of)}. A status changes only when a registered result or a named published theorem
-establishes it; finite digit statistics never change one. Five constants have a reading page; the others link to their
-generated page in the repository, which lists the registered results that name the constant, the barriers aimed at
-it and its open problems. In the discrepancy column, D<sub>N</sub> is the discrepancy of the first N shifts and
+establishes it; finite digit statistics never change one. Each constant has a page listing its statuses, the
+registered results that name it, the barriers aimed at it and its open problems; five also have a reading page, which
+explains in prose what is proved and what each bound needs. In the discrepancy column, D<sub>N</sub> is the discrepancy of the first N shifts and
 D⁺ its upper limit. {link("../progress/index.html", "Progress by objective")} ·
 {repo_link("docs/benchmarks/classical-constants.toml", "the benchmark data")}</p>
 <p class="origin-key"><span class="orig orig-project" aria-hidden="true">◆</span> <strong>Established by this

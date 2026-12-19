@@ -42,6 +42,7 @@ import open_problems
 import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
                         SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
+import site_families
 import site_frame
 import site_glossary
 import site_occurrence
@@ -514,7 +515,7 @@ def papers_page(papers, base):
 {site_postings.candidates()}
 <h2 id="process">How the work was done</h2>
 <p>{esc(AI_STATEMENT)}</p>
-<p>{repo_link("docs/attribution.md", "Attribution and what verification covers")} · {repo_link("docs/guide-formal-review.md", "Guide for Lean reviewers")} · {repo_link("docs/history.md", "Research history")}</p>
+<p>{repo_link("docs/attribution.md", "Attribution and what verification covers")} · {repo_link("docs/guide-formal-review.md", "Guide for Lean reviewers")} · <a href="../history/index.html">Research history</a></p>
 <p class="small">The author of the current manuscripts is {link(AUTHOR_PROFILE, AUTHOR_NAME)}, {esc(AFFILIATION)}. The archived v1.1 PDFs carry no author line.</p>
 """
     return page(f"Papers · {SITE_TITLE}", body, depth=1,
@@ -532,7 +533,8 @@ NOT_FOUND = f"""<!doctype html>
 """
 
 SECTION_PAGES = ("start/", "results/", "constants/", "progress/", "tools/", "framework/", "glossary/", "papers/",
-                 "verification/", "open/", "open-problems/", "about/")
+                 "verification/", "open/", "open-problems/", "about/",
+                 "groups/", "barriers/", "history/")
 
 
 def sitemap_xml(papers, base, extra=()) -> str:
@@ -658,6 +660,8 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("start/index.html", site_frame.start_page(results, base))
     write("about/index.html", site_frame.about_page(results, base))
     write("constants/index.html", site_frame.constants_page(results, base))
+    for rel, text in site_families.family_pages(results, base).items():
+        write(rel, text)
     occurrence = load_occurrence(results)
     write("progress/index.html", site_pages.progress_page(results, base, occurrence))
     write("tools/index.html", site_pages.tools_page(results, base))

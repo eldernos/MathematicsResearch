@@ -73,7 +73,7 @@ def index_page(papers, base, results, figure, revision=""):
 {site_frame.entry_paths()}
 <h2 id="recent" class="wide">Recent results</h2>
 {site_frame.recent_results(results)}
-<p class="jump"><a href="{REPO}/blob/main/docs/chronology.md">Every phase, with its results and receipts</a></p>
+<p class="jump"><a href="history/index.html">Every phase, with its results and receipts</a></p>
 <h2 id="headline-results" class="wide">Four questions about digits</h2>
 <div class="home-list wide">
 {entry("LS-01", "When does a series give a normal number?", "For a localized logarithm, one prime outside the prime divisors of the base suffices. The support must be finite.")}
@@ -89,7 +89,7 @@ def index_page(papers, base, results, figure, revision=""):
 <h2>Where the proofs stop</h2>
 <p><a href="open/index.html">Open questions</a> · <a href="open-problems/index.html">Named problems in the literature</a></p>
 <h2>Preprints and sources</h2>
-<p><a href="papers/index.html">Publication index</a> · <a href="papers/s/index.html">The gap for π and log 2</a> · {repo_link("papers/CANDIDATES.md","Manuscript candidates")} · {repo_link("docs/history.md","Research history")}</p>
+<p><a href="papers/index.html">Publication index</a> · <a href="papers/s/index.html">The gap for π and log 2</a> · {repo_link("papers/CANDIDATES.md","Manuscript candidates")} · <a href="history/index.html">Research history</a></p>
 """
     head = [f'<meta name="research-commit" content="{esc(revision)}">', '<script defer src="assets/spectrum.js"></script>']
     return page(SITE_TITLE, body, depth=0, description=DESCRIPTION, head_extra=head, canonical=base, current="home")

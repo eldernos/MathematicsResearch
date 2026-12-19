@@ -220,13 +220,14 @@ LANDING = {"start": "start", "results": "results", "constants": "constants", "me
            "papers": "papers", "open": "open", "verify": "verification"}
 SITE_MAP = (
     ("Start", (("Where to begin", "start/index.html"), ("Eight digits", "learn/index.html"),
-               ("Glossary", "glossary/index.html"), ("About", "about/index.html"))),
+               ("Glossary", "glossary/index.html"), ("About", "about/index.html"), ("History", "history/index.html"))),
     ("Results", (("Results", "results/index.html"), ("Catalogue", "catalogue/index.html"),
-                 ("Progress", "progress/index.html"), ("Search", "search/index.html"))),
+                 ("Subjects", "groups/index.html"), ("Progress", "progress/index.html"),
+                 ("Search", "search/index.html"))),
     ("Constants", (("All 50 constants", "constants/index.html"), ("π", "constants/pi/index.html"),
                    ("Log 2", "constants/log-2/index.html"), ("√2", "constants/sqrt-2/index.html"),
                    ("Golden ratio", "constants/phi/index.html"), ("e", "constants/e/index.html"))),
-    ("Methods", (("Tools", "tools/index.html"), ("Framework", "framework/index.html"))),
+    ("Methods", (("Tools", "tools/index.html"), ("Framework", "framework/index.html"), ("Barriers", "barriers/index.html"))),
     ("Papers", (("Papers", "papers/index.html"),)),
     ("Open problems", (("Open questions", "open/index.html"), ("Literature problems", "open-problems/index.html"))),
     ("Verify", (("Verification", "verification/index.html"), ("Lean declarations", "declarations/index.html"))),
