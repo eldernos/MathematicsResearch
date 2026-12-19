@@ -43,6 +43,7 @@ import portal
 from site_theme import (AI_STATEMENT, BASE_URL, DEFAULT_BRANCH, DESCRIPTION, EVIDENCE, RAW, REVIEW_STATEMENT,
                         SITE_TITLE, STYLE, esc, gl, inline, link, page, repo_link, result_link)
 import site_families
+import site_proofs
 import site_frame
 import site_glossary
 import site_occurrence
@@ -534,7 +535,7 @@ NOT_FOUND = f"""<!doctype html>
 
 SECTION_PAGES = ("start/", "results/", "constants/", "progress/", "tools/", "framework/", "glossary/", "papers/",
                  "verification/", "open/", "open-problems/", "about/",
-                 "groups/", "families/", "barriers/", "history/")
+                 "groups/", "families/", "proofs/", "barriers/", "history/")
 
 
 def sitemap_xml(papers, base, extra=()) -> str:
@@ -661,6 +662,8 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("about/index.html", site_frame.about_page(results, base))
     write("constants/index.html", site_frame.constants_page(results, base))
     for rel, text in site_families.all_pages(results, base).items():
+        write(rel, text)
+    for rel, text in site_proofs.proof_pages(results, base).items():
         write(rel, text)
     occurrence = load_occurrence(results)
     write("progress/index.html", site_pages.progress_page(results, base, occurrence))

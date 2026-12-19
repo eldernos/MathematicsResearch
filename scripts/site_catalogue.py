@@ -160,7 +160,33 @@ def as_list(value):
     return [value] if isinstance(value, str) else (value or [])
 
 
-def source_items(paths):
+def proof_card_path(local):
+    """The site page of a cited Markdown proof note, or None when the note has no card."""
+    if (not local.endswith(".md") or site_glossary.public_leaks(local) or local.startswith("/")
+            or ".." in Path(local).parts or not (portal.ROOT / local).is_file()):
+        return None
+    return "proofs/" + local.removesuffix(".md").lower() + "/index.html"
+
+
+_TITLES = {}
+
+
+def note_title(local):
+    """The first level-one heading of a Markdown note, without Markdown, or its file name."""
+    if local not in _TITLES:
+        text = (portal.ROOT / local).read_text(encoding="utf-8")
+        fence, title = False, None
+        for line in text.splitlines():
+            if line.lstrip().startswith("```"):
+                fence = not fence
+            elif not fence and line.startswith("# "):
+                title = re.sub(r"(?<![A-Za-z*_])[*_]([^*_\n]+)[*_](?![A-Za-z*_])", r"\1", plain(line[2:].strip().strip("#").strip()))
+                break
+        _TITLES[local] = title or portal.nice_name(local)
+    return _TITLES[local]
+
+
+def source_items(paths, depth=2):
     items = []
     for path in paths:
         if site_glossary.public_leaks(path):
@@ -168,7 +194,11 @@ def source_items(paths):
         local = path.partition("#")[0]
         if not local or local.startswith("/") or ".." in Path(local).parts:
             continue
-        if (portal.ROOT / local).is_file():
+        card = proof_card_path(local)
+        if card:
+            items.append(link("../" * depth + card, note_title(local)) + " · "
+                         + repo_link(path, "on GitHub" + (" (section)" if "#" in path else "")))
+        elif (portal.ROOT / local).is_file():
             items.append(repo_link(path, portal.nice_name(path)))
         elif path.startswith("https://"):
             items.append(link(path, path))

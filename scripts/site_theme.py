@@ -210,7 +210,7 @@ NAV = (
 # The navigation section of each page key, and the page that is each section's landing page.
 SECTION = {"start": "start", "learn": "start", "glossary": "start", "about": "start",
            "results": "results", "catalogue": "results", "progress": "results", "search": "results",
-           "groups": "results", "families": "results",
+           "groups": "results", "families": "results", "proofs": "results",
            "constants": "constants",
            "tools": "methods", "methods": "methods", "framework": "methods", "barriers": "methods",
            "papers": "papers",
@@ -222,7 +222,8 @@ SITE_MAP = (
     ("Start", (("Where to begin", "start/index.html"), ("Eight digits", "learn/index.html"),
                ("Glossary", "glossary/index.html"), ("About", "about/index.html"), ("History", "history/index.html"))),
     ("Results", (("Results", "results/index.html"), ("Catalogue", "catalogue/index.html"),
-                 ("Subjects", "groups/index.html"), ("Families", "families/index.html"), ("Progress", "progress/index.html"),
+                 ("Subjects", "groups/index.html"), ("Families", "families/index.html"), ("Proofs", "proofs/index.html"),
+                 ("Progress", "progress/index.html"),
                  ("Search", "search/index.html"))),
     ("Constants", (("All 50 constants", "constants/index.html"), ("π", "constants/pi/index.html"),
                    ("Log 2", "constants/log-2/index.html"), ("√2", "constants/sqrt-2/index.html"),
