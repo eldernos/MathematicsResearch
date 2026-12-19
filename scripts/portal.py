@@ -837,8 +837,10 @@ def status_origin(c, field, by_id, sources):
         return "known", False
     record = next((r for r in c.get("radix_results", []) if isinstance(r, dict) and r.get("property") == field), None)
     evidence = record.get("evidence") if record else c.get("evidence")
-    origin = "external" if evidence == "external" else "project"
     text = record.get("source", "") if record else ""
+    cited = [by_id[m.group(0)] for m in ID_RE.finditer(text) if m.group(0) in by_id]
+    # A status resting only on independent reconstructions of outside theorems is outside work.
+    origin = "external" if evidence == "external" or (cited and all(r.get("reconstructs") for r in cited)) else "project"
     unsettled = [s for s in sources.values() if s.get("review_status") in external.UNSETTLED]
     provisional = (any(provisional_sources(by_id[m.group(0)], sources) for m in ID_RE.finditer(text)
                        if m.group(0) in by_id)
@@ -2492,6 +2494,9 @@ def check_registry(errors, warnings):
             errors.append(f"{where}: duplicate input source")
         if keys and not r.get("inputs"):
             errors.append(f"{where}: input_sources needs an `inputs` text saying what is used")
+        rebuilt = r.get("reconstructs", [])
+        if not isinstance(rebuilt, list) or any(k not in keys for k in rebuilt):
+            errors.append(f"{where}: reconstructs must list keys that are also in input_sources")
         input_text = " ".join(r["inputs"] if isinstance(r.get("inputs"), list) else [r.get("inputs", "")])
         if PREPRINT_RE.search(input_text) and "input_sources" not in r:
             errors.append(f"{where}: `inputs` mentions a preprint or unrefereed source but has no input_sources "

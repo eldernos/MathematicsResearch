@@ -47,11 +47,11 @@ def linkify(text: str) -> str:
     def one(m):
         tok = m.group(0)
         if tok.startswith("BC-"):
-            return f'<a href="../progress/index.html#roster">{tok}</a>'
+            return f'<a href="../constants/{tok.lower()}/index.html">{tok}</a>'
         if tok.startswith("BF-"):
-            return f'<a href="../progress/index.html#families">{tok}</a>'
+            return f'<a href="../families/{tok.lower()}/index.html">{tok}</a>'
         if tok.startswith("BA-"):
-            return repo_link("docs/atlas/barriers.toml", tok)
+            return f'<a href="../barriers/index.html#{tok.lower()}">{tok}</a>'
         if tok.startswith("EOP-"):
             return f'<a href="#{anchor(tok)}">{tok}</a>'
         return result_link(tok)
@@ -100,13 +100,13 @@ def card(e, current_slugs) -> str:
                  f"<p>{ev(EVIDENCE_KEY[e['internal_evidence']])}</p><p>{linkify(e['internal_progress'])}</p>"))
     related = []
     if e["bc_ids"]:
-        related.append(("Constants", id_links(e["bc_ids"], lambda x: f'<a href="../progress/index.html#roster">{x}</a>')))
+        related.append(("Constants", id_links(e["bc_ids"], lambda x: f'<a href="../constants/{x.lower()}/index.html">{x}</a>')))
     if e["bf_ids"]:
-        related.append(("Families", id_links(e["bf_ids"], lambda x: f'<a href="../progress/index.html#families">{x}</a>')))
+        related.append(("Families", id_links(e["bf_ids"], lambda x: f'<a href="../families/{x.lower()}/index.html">{x}</a>')))
     if e["registry_ids"]:
         related.append(("Results", id_links(e["registry_ids"], result_link)))
     if e["barrier_ids"]:
-        related.append(("Barriers", id_links(e["barrier_ids"], lambda x: repo_link("docs/atlas/barriers.toml", x))))
+        related.append(("Barriers", id_links(e["barrier_ids"], lambda x: f'<a href="../barriers/index.html#{x.lower()}">{x}</a>')))
     if e["manuscripts"]:
         related.append(("Manuscripts", ", ".join(manuscript_link(n, current_slugs) for n in e["manuscripts"])))
     if e["notes"]:

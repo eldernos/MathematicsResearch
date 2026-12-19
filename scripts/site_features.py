@@ -420,7 +420,7 @@ def targets(base):
         navigation = reading(link("../../results/index.html#objectives",
                                   "Normality, nonnormality, distribution bounds and limitations"),
                              link("../../open-problems/index.html", "Open problems"),
-                             link("../../progress/index.html#roster", f"Benchmark {bid}"))
+                             link(f"../{bid.lower()}/index.html", f"Benchmark {bid}: statuses and results"))
         pages[path + "index.html"] = page(
             title, f"<h1>{esc(title)}</h1>" + body + navigation, depth=2, current="constants",
             description=f"Digit bounds, hypotheses, proofs and open questions for {title}.", crumbs=[("Constants", "../index.html"), (title, None)],

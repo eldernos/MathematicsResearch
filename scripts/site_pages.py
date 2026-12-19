@@ -497,7 +497,8 @@ def progress_page(results, base, occurrence=None):
         if mine:
             cats.append(f'<h3 id="cat-{key.replace("_", "-")}">{esc(label)} ({len(mine)})</h3>{roster_table(mine)}')
     fam_rows = "".join(
-        f'<tr><th scope="row">{esc(e["id"])}</th><td>{md_inline(e["name"], ids=False)}</td>'
+        f'<tr><th scope="row"><a href="../families/{e["id"].lower()}/index.html">{esc(e["id"])}</a></th>'
+        f'<td>{md_inline(e["name"], ids=False)}</td>'
         f'<td>{md_inline(e["open_frontier"])}</td><td>{reg_links_html(e["registry_ids"][:6])}</td></tr>'
         for e in families)
     toc = [("objectives", "By objective"), ("how", "How to read the counts"), ("new", "New classifications"),
@@ -537,7 +538,7 @@ def progress_page(results, base, occurrence=None):
 {roster_table(quantitative)}
 
 <h2 id="families">Arithmetic-family progress</h2>
-<p>The {len(families)} {gl("benchmark-families", "families", 1)} group series and constructions by arithmetic mechanism. Each row names the frontier that remains open.</p>
+<p>The {len(families)} {gl("benchmark-families", "families", 1)} group series and constructions by arithmetic mechanism. Each row names the frontier that remains open; <a href="../families/index.html">each family has a page</a>.</p>
 <div class="scroll" role="region" aria-label="Arithmetic families" tabindex="0"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Family</th><th scope="col">Open frontier</th><th scope="col">Registry</th></tr></thead>
 <tbody>{fam_rows}</tbody></table></div>
@@ -545,7 +546,7 @@ def progress_page(results, base, occurrence=None):
 {occurrence_html}
 
 <h2 id="barriers">Remaining barriers and supporting results</h2>
-<p>{len(barriers)} of the {len(unresolved)} initially unresolved targets have a rigorous {gl("barrier-identifiers", "barrier", 1)} recorded: a statement that a named method class cannot decide the constant. {repo_link("docs/atlas/barriers.toml", "Barrier atlas")} · {repo_link("docs/open-problems.md", "Open problems")}</p>
+<p>{len(barriers)} of the {len(unresolved)} initially unresolved targets have a rigorous {gl("barrier-identifiers", "barrier", 1)} recorded: a statement that a named method class cannot decide the constant. <a href="../barriers/index.html">Barrier atlas</a> · {repo_link("docs/open-problems.md", "Open problems")}</p>
 <p>{len(supporting)} of the {len(results):,} registered results are supporting lemmas or constructions that are not attached to a benchmark row. They matter because later results depend on them. {result_link("GF-01", "Start the registry")}</p>
 
 <h2 id="roster">The 50 fixed constants</h2>
@@ -619,7 +620,7 @@ def framework_page(results, base, figure):
 <ul class="plain">
 <li>{repo_link("docs/framework.md", "Proof framework and dependency map")}</li>
 <li>{repo_link("docs/atlas/convergence-frontiers.toml", "Convergence frontiers and observables")}</li>
-<li>{repo_link("docs/atlas/expansions.toml", "Expansion atlas")} and {repo_link("docs/atlas/barriers.toml", "barrier atlas")}</li>
+<li>{repo_link("docs/atlas/expansions.toml", "Expansion atlas")} and <a href="../barriers/index.html">barrier atlas</a></li>
 <li>{repo_link("docs/guide-newcomers.md", "A guided tour for newcomers")} and {repo_link("docs/guide-mathematicians.md", "how to check a theorem")}</li>
 <li><a href="../tools/index.html">Tools</a>: the proof mechanisms of this framework, with their inputs and limits.</li>
 </ul>

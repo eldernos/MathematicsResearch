@@ -225,7 +225,8 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
         }.get(rid, result["title"])
     original = f'<p class="sub">{esc(title)}</p>' if heading != title else ""
     group = _groups().get(result.get("group"))
-    subject = " · Subject · " + repo_link("docs/groups.md#" + group["key"], group["title"]) if group else ""
+    subject = (f' · Subject · <a href="../../groups/{group["key"]}/index.html">{esc(group["title"])}</a>'
+               if group else "")
     body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}{subject}</p>'
     body += f'<h2 id="statement">Registry statement</h2>{prose(result["statement"], known_ids=known_ids)}'
     body += f'<h2 id="scope">Scope</h2>{prose(result["scope"], known_ids=known_ids)}'
@@ -236,6 +237,11 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
         declarations.append(f'{source_declaration(entry)} · {link("../../" + declaration_path(name), "Directory entry")}')
     proofs = source_items(result.get("proof", []))
     inputs = [prose(value) for value in as_list(result.get("inputs"))]
+    for key in result.get("reconstructs", []):
+        src = _sources().get(key, {})
+        inputs.insert(0, f'<strong>Reconstruction.</strong> This result independently reconstructs the main theorem of '
+                         f'{esc(src.get("authors", key))}, {esc(src.get("title", ""))}; the theorem is theirs. Benchmark '
+                         "statuses resting on it are marked as outside work.")
     provisional = portal.provisional_text(result, _sources())
     if provisional:
         inputs.append(f'<strong>Provisional.</strong> {esc(provisional)} '
@@ -439,7 +445,7 @@ def search_data(results, papers, entries, glossary, tools, problems, benchmarks)
     focused_ids = {spec[0] for spec in CONSTANTS.values()}
     for bid, bench in benchmarks.items():
         if bid not in focused_ids:
-            add("constant", bid, bench["name"], "progress/index.html#roster", aliases=[bench["formula"]],
+            add("constant", bid, bench["name"], f"constants/{bid.lower()}/index.html", aliases=[bench["formula"]],
                 summary=f'Full normality: {bench["full_normality"]}.')
 
     for term in glossary.get("term", []):
@@ -499,7 +505,10 @@ def search_page(base):
 <ul><li><a href="../catalogue/index.html">Registered results by family, topic and title</a></li>
 <li><a href="../declarations/index.html">Lean declarations by module</a></li>
 <li><a href="../catalogue/index.html#papers">Paper editions</a></li>
-<li><a href="../progress/index.html#roster">Constant roster</a></li>
+<li><a href="../constants/index.html">The 50 benchmark constants</a></li>
+<li><a href="../groups/index.html">Results by subject</a></li>
+<li><a href="../barriers/index.html">Barrier atlas</a></li>
+<li><a href="../history/index.html">Research history</a></li>
 <li><a href="../learn/index.html">Concepts and worked examples</a></li>
 <li><a href="../glossary/index.html">Glossary</a></li>
 <li><a href="../tools/index.html#find">Proof mechanisms and utilities</a></li>

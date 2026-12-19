@@ -882,9 +882,9 @@ class OpenProblemsPageTests(unittest.TestCase):
             if re.match(r"^[a-z]+:", url) or url.startswith("#"):
                 continue
             self.assertTrue(((self.out / "open-problems") / url.split("#")[0]).resolve().exists(), url)
-        self.assertIn("../progress/index.html#roster", self.page)
-        self.assertIn("../progress/index.html#families", self.page)
-        self.assertIn('id="roster"', self.texts["progress/index.html"])
+        self.assertRegex(self.page, r'href="\.\./constants/bc-[0-9]{2}/index\.html"')
+        self.assertRegex(self.page, r'href="\.\./barriers/index\.html#ba-[0-9]+"')
+        self.assertRegex(self.page, r'href="\.\./families/bf-[0-9]{2}/index\.html"')
         self.assertIn('id="families"', self.texts["progress/index.html"])
 
     def test_external_links_go_only_to_permitted_public_hosts(self):
