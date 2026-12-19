@@ -15,6 +15,7 @@ name = "NormalityChecker"
 [[lean_lib]]
 name = "NormalityCore"
 roots = [
+  "NormalityCore",
   "NormalityChecker.AlternateBaseCoverage",
   "NormalityChecker.Analysis.Weyl",
   "NormalityChecker.AntisymmetricLambert",
@@ -144,6 +145,7 @@ roots = [
 [[lean_lib]]
 name = "NormalityStoneham"
 roots = [
+  "NormalityStoneham",
   "NormalityChecker.AlternateBaseDilation",
   "NormalityChecker.AlternateBaseStoneham",
   "NormalityChecker.AlternateBaseWindows",
@@ -213,6 +215,7 @@ roots = [
 [[lean_lib]]
 name = "NormalityLogSeries"
 roots = [
+  "NormalityLogSeries",
   "NormalityChecker.HigherOrderDominance",
   "NormalityChecker.HigherOrderPhase",
   "NormalityChecker.HigherOrderPrefix",
@@ -236,6 +239,7 @@ roots = [
 [[lean_lib]]
 name = "NormalityResonance"
 roots = [
+  "NormalityResonance",
   "NormalityChecker.ApproximateDiscrepancy",
   "NormalityChecker.ChangingShellSchedules",
   "NormalityChecker.ComputableNormalityUndecidability",
@@ -251,6 +255,7 @@ roots = [
 [[lean_lib]]
 name = "NormalityClassical"
 roots = [
+  "NormalityClassical",
   "NormalityChecker.AdaptiveLogarithmBounds",
   "NormalityChecker.AdjacentShadow",
   "NormalityChecker.AffineDenominator",
@@ -295,6 +300,7 @@ roots = [
 [[lean_lib]]
 name = "NormalityGeneral"
 roots = [
+  "NormalityGeneral",
   "NormalityChecker.AdditionSpectrum",
   "NormalityChecker.ArithmeticBalance",
   "NormalityChecker.ArithmeticOptimization",
@@ -406,6 +412,7 @@ roots = [
 [[lean_lib]]
 name = "NormalitySupplement"
 roots = [
+  "NormalitySupplement",
   "NormalityChecker.AggregateGaps",
   "NormalityChecker.ChebyshevModels",
   "NormalityChecker.DyadicMissingDiagonal",
