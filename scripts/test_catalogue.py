@@ -13,7 +13,7 @@ import open_problems
 import portal
 import site_glossary
 import site_pages
-from site_catalogue import catalogue_pages, declaration_anchor, EVIDENCE, prose, result_path
+from site_catalogue import catalogue_pages, declaration_anchor, declaration_path, module_path, EVIDENCE, prose, result_path
 
 
 class Markup(HTMLParser):
@@ -69,14 +69,36 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(len([r for r in self.records if r["url"] == "papers/s/index.html"]), 1)
         self.assertEqual(len([r for r in self.records if r["url"] == "papers/p/index.html"]), 1)
 
+    def test_result_pages_show_typed_relations_both_ways_and_neighbours(self):
+        for result in self.results:
+            for field, (label, reverse) in portal.RELATIONS.items():
+                for other in result.get(field, []):
+                    page = self.pages[result_path(result["id"])]
+                    self.assertIn(f"<dt>{label}</dt>", page)
+                    self.assertIn(f'href="../../{result_path(other)}"', page)
+                    self.assertIn(f"<dt>{reverse}</dt>", self.pages[result_path(other)])
+        ids = [r["id"] for r in self.results]
+        for before, after in zip(ids, ids[1:]):
+            self.assertIn(f'rel="next" href="../{after.lower()}/index.html"', self.pages[result_path(before)])
+            self.assertIn(f'rel="prev" href="../{before.lower()}/index.html"', self.pages[result_path(after)])
+
     def test_static_links_and_anchors(self):
         catalogue = self.markup["catalogue/index.html"]
         for result in self.results:
             path = result_path(result["id"])
             self.assertIn("../" + path, catalogue.links)
             self.assertIn("statement", self.markup[path].ids)
-        for name in self.manifest:
-            self.assertIn(declaration_anchor(name), self.markup["declarations/index.html"].ids)
+        where = json.loads(self.pages["declarations/where-v1.json"])
+        for name, entry in self.manifest.items():
+            path = module_path(entry["module"])
+            self.assertIn(declaration_anchor(name), self.markup[path].ids)
+            self.assertIn(path, declaration_path(name))
+            self.assertEqual(where["modules"][where["names"][name]] + "/index.html",
+                             path.removeprefix("declarations/"))
+        index = self.markup["declarations/index.html"]
+        for module in {e["module"] for e in self.manifest.values()}:
+            self.assertIn(f"module-{module}", index.ids)
+            self.assertIn(module_path(module).removeprefix("declarations/"), index.links)
         for path, markup in self.markup.items():
             self.assertFalse(markup.duplicate_ids, path)
             for href in markup.links:
@@ -105,7 +127,10 @@ class CatalogueTests(unittest.TestCase):
         self.assertIn("../catalogue/index.html", search.links)
         self.assertIn("../declarations/index.html", search.links)
         self.assertIn("<noscript>", self.pages["search/index.html"])
-        self.assertFalse(any(m.scripts for path, m in self.markup.items() if path != "search/index.html"))
+        # The declaration index carries one optional script: it sends old #decl- and #module- links to module pages.
+        self.assertEqual(self.markup["declarations/index.html"].scripts, ["redirect.js"])
+        self.assertFalse(any(m.scripts for path, m in self.markup.items()
+                             if path not in ("search/index.html", "declarations/index.html")))
         self.assertNotIn("statement", self.records[0])
         self.assertIn("result:OP-01", self.text["text"])
 

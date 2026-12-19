@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 import json
+import tomllib
 from pathlib import Path
 import re
 
@@ -50,8 +51,22 @@ def declaration_anchor(name):
     return f"decl-{name}"
 
 
+_DECL_MODULE = {}  # declaration name -> module, filled by catalogue_pages
+
+
+def module_slug(module):
+    """The directory of a module's declaration page, relative to declarations/."""
+    return module.removeprefix("NormalityChecker.").lower()
+
+
+def module_path(module):
+    return f"declarations/{module_slug(module)}/index.html"
+
+
 def declaration_path(name):
-    return f"declarations/index.html#{declaration_anchor(name)}"
+    module = _DECL_MODULE.get(name)
+    page_ = module_path(module) if module else "declarations/index.html"
+    return f"{page_}#{declaration_anchor(name)}"
 
 
 def source_declaration(entry):
@@ -181,7 +196,6 @@ def cross_references(results, glossary, tools, problems):
     for result in results:
         rid = result["id"]
         pairs = [("related", ("Related result", "Related result")), ("supersedes", ("Earlier result", "Later result"))]
-        pairs += list(portal.RELATIONS.items())
         for key, (label, reverse) in pairs:
             for other in result.get(key, []):
                 if portal.ID_RE.fullmatch(other):
@@ -203,6 +217,35 @@ def cross_references(results, glossary, tools, problems):
         for rid in ids:
             links[rid].append((f"constants/{slug}/index.html", name))
     return links
+
+
+_CONTEXT = {}  # inverse relations, neighbours and phases, filled by catalogue_pages
+
+
+def connections(result):
+    """The typed relations of a result in both directions, each with the other result's title."""
+    by_id, inverse = _CONTEXT["by_id"], _CONTEXT["inverse"]
+    blocks = []
+    for field, (label, reverse) in portal.RELATIONS.items():
+        for heading, ids in ((label, result.get(field, [])), (reverse, inverse.get(result["id"], {}).get(field, []))):
+            ids = [x for x in ids if x in by_id]
+            if ids:
+                blocks.append(f'<dt>{esc(heading)}</dt>' + "".join(
+                    f'<dd>{link("../../" + result_path(x), x)} {esc(plain(by_id[x]["title"]))}</dd>' for x in ids))
+    return f'<dl class="relations">{"".join(blocks)}</dl>' if blocks else ""
+
+
+def neighbours(rid):
+    prev_, next_ = _CONTEXT["neighbours"].get(rid, (None, None))
+    by_id = _CONTEXT["by_id"]
+    items = []
+    if prev_:
+        items.append(f'<a rel="prev" href="../{prev_.lower()}/index.html">← {esc(prev_)} '
+                     f'<span>{esc(plain(by_id[prev_]["title"]))}</span></a>')
+    if next_:
+        items.append(f'<a rel="next" href="../{next_.lower()}/index.html">{esc(next_)} '
+                     f'<span>{esc(plain(by_id[next_]["title"]))}</span> →</a>')
+    return f'<nav class="pager" aria-label="Neighbouring results">{"".join(items)}</nav>' if items else ""
 
 
 def result_detail(result, base, manifest, papers, related, feature, known_ids):
@@ -227,7 +270,10 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
     group = _groups().get(result.get("group"))
     subject = (f' · Subject · <a href="../../groups/{group["key"]}/index.html">{esc(group["title"])}</a>'
                if group else "")
-    body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}{subject}</p>'
+    phase = _CONTEXT.get("phases", {}).get(rid)
+    registered = (f' · Registered in <a href="../../history/index.html#{esc(phase["key"])}">'
+                  f'{esc(phase["title"].split(" · ")[0])}</a>' if phase else "")
+    body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}{subject}{registered}</p>'
     body += f'<h2 id="statement">Registry statement</h2>{prose(result["statement"], known_ids=known_ids)}'
     body += f'<h2 id="scope">Scope</h2>{prose(result["scope"], known_ids=known_ids)}'
 
@@ -255,20 +301,33 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
     editions = [link(f'../../papers/{portal.dir_name(p["dir"])}/index.html', f'{p["title"]} · {p["version"]}')
                 for p in papers if p["current"] and rid in p.get("results", []) + p.get("principal", [])]
     body += section("Manuscript" if len(editions) == 1 else "Manuscripts", editions)
-    related_items = [link("../../" + target, public_text(text)) for target, text in sorted(set(related))]
+    connected = connections(result)
+    if connected:
+        body += f'<h2 id="connections">How it connects</h2>{connected}'
+    def related_item(target, text):
+        other = re.fullmatch(r"results/([a-z]+-[0-9]+)/index\.html", target)
+        title = _CONTEXT["by_id"].get(other[1].upper()) if other else None
+        return link("../../" + target, public_text(text)) + (f" {esc(plain(title['title']))}" if title else "")
+
+    related_items = [related_item(target, text) for target, text in sorted(set(related))]
     body += section("Related results, definitions, methods and questions", related_items)
     citation = f"{title}. Arithmetic Digit Distributions. {base}{path}"
     body += (f'<h2 id="cite">Cite this result</h2><p>{repo_link(f"docs/results.md#{rid.lower()}", "Source registry entry")}</p>'
              f'<pre><code>{esc(citation)}</code></pre>')
+    body += neighbours(rid)
     toc = [("statement", "Statement"), ("scope", "Scope")]
     for key, label_, present in (("proof", "Human-readable proofs", proofs), ("lean", "Lean declarations", declarations),
                                  ("inputs", "External input", inputs), ("certificate", "Finite certificate or computation", computations)):
         if present:
             body = body.replace(f"<h2>{label_}</h2>", f'<h2 id="{key}">{label_}</h2>')
             toc.append((key, label_.split(" or ")[0]))
+    if connected:
+        toc.append(("connections", "How it connects"))
     toc.append(("cite", "Citation"))
     return theme.page(f"{title} · {theme.SITE_TITLE}", body, depth=2, description=title, toc=toc,
-                      canonical=base + path.removesuffix("index.html"), current="results")
+                      canonical=base + path.removesuffix("index.html"), current="results",
+                      crumbs=[("Results", "../index.html"), ("Catalogue", f"../../catalogue/index.html#{family}"),
+                              (rid, None)])
 
 
 def static_catalogue(results, base, records):
@@ -311,7 +370,38 @@ def static_catalogue(results, base, records):
     return publish_page(base, "catalogue/index.html", "Result catalogue", body, "results")
 
 
+# Old links point at declarations/index.html#decl-<name> or #module-<module>; the index sends them to the module page.
+REDIRECT_JS = """(function () {
+  'use strict';
+  var hash = location.hash.slice(1);
+  if (!hash) { return; }
+  var id = hash;
+  try { id = decodeURIComponent(hash); } catch (e) { return; }
+  if (document.getElementById(id)) { return; }
+  if (id.indexOf('module-') === 0) {
+    var m = id.slice(7).replace(/^NormalityChecker\\./, '').toLowerCase();
+    location.replace(m + '/index.html');
+  } else if (id.indexOf('decl-') === 0 && window.fetch) {
+    fetch('where-v1.json').then(function (r) { return r.json(); }).then(function (w) {
+      var i = w.names[id.slice(5)];
+      if (i !== undefined) { location.replace(w.modules[i] + '/index.html' + location.hash); }
+    }).catch(function () {});
+  }
+}());
+"""
+
+
+def load_units():
+    data = tomllib.loads((portal.ROOT / "docs/data/lean-units.toml").read_text(encoding="utf-8"))
+    return {"NormalityChecker." + m: u for u in data.get("unit", []) for m in u.get("modules", [])}
+
+
+def first_paragraph(doc):
+    return " ".join((doc or "").strip().split("\n\n")[0].split())
+
+
 def declaration_directory(entries, results, base):
+    """The declaration index (topics, units and modules) and one page per module."""
     modules = defaultdict(list)
     for entry in entries:
         modules[entry["module"]].append(entry)
@@ -320,33 +410,75 @@ def declaration_directory(entries, results, base):
         for name in result.get("lean", []):
             registered[name].append(result["id"])
     topics = portal.load_topics()
-    body = f'<h1>Lean declaration directory</h1><p>{len(entries):,} declarations by topic and source module.</p>'
-    body += html_list(link(f"#topic-{key}", topic["title"]) for key, topic in topics.items())
-    used = set()
+    units = load_units()
+    pages = {}
 
-    def module_section(module):
-        used.add(module)
+    def module_page(module):
+        items = sorted(modules[module], key=lambda e: (e["line"], e["name"]))
         rows = []
-        for entry in sorted(modules[module], key=lambda e: (e["line"], e["name"])):
+        for entry in items:
             name = entry["name"]
-            ids = " · ".join(link("../" + result_path(rid), rid) for rid in registered[name])
-            rows.append(f'<li id="{esc(declaration_anchor(name))}"><code>{source_declaration(entry)}</code>'
-                        + (f" · {ids}" if ids else "") + "</li>")
-        return (f'<h3 id="module-{esc(module)}">{esc(module)}</h3>\n<ul>' + "\n".join(rows) + "</ul>")
+            ids = " · ".join(link("../../" + result_path(rid), rid) for rid in registered[name])
+            doc = first_paragraph(entry.get("doc"))
+            rows.append(f'<li id="{esc(declaration_anchor(name))}"><span class="small">{esc(entry.get("kind", ""))}</span> '
+                        f'<code>{source_declaration(entry)}</code>' + (f" · {ids}" if ids else "")
+                        + (f'<br><span class="decl-doc">{esc(doc)}</span>' if doc else "") + "</li>")
+        unit = units.get(module)
+        source = items[0]["file"] if items else ""
+        body = (f"<h1>{esc(module)}</h1><p class=\"page-sub\">{len(items)} declarations"
+                + (f' · build unit {esc(unit["name"])} ({esc(unit["title"])})' if unit else "")
+                + f' · {repo_link(source, "source file")}</p>'
+                + f'<ul class="decls">{"".join(rows)}</ul>')
+        return theme.page(f"{module} · Lean declarations", body, depth=2, current="declarations",
+                          description=f"The {len(items)} Lean declarations of {module}.",
+                          canonical=base + module_path(module).removesuffix("index.html"),
+                          crumbs=[("Verify", "../../verification/index.html"),
+                                  ("Lean declarations", "../index.html"), (module.removeprefix("NormalityChecker."), None)])
 
+    def module_item(module):
+        n = len(modules[module])
+        cited = sum(1 for e in modules[module] if registered[e["name"]])
+        return (f'<li id="module-{esc(module)}"><a href="{module_slug(module)}/index.html">{esc(module.removeprefix("NormalityChecker."))}</a> '
+                f'<span class="small">{n} declarations' + (f", {cited} cited by results" if cited else "") + "</span></li>")
+
+    used = set()
+    body = (f'<h1>Lean declarations</h1><p class="page-sub">{len(entries):,} declarations in {len(modules)} modules, '
+            "by topic. Each module has a page listing its declarations with their source lines and the results that "
+            f'cite them.</p><p>{repo_link("docs/data/lean-units.toml", "Build units")} · '
+            f'{repo_link("docs/theorems-by-module.md", "Repository directory by module")}</p>')
+    body += html_list(link(f"#topic-{key}", topic["title"]) for key, topic in topics.items())
     for key, topic in topics.items():
         topic_modules = sorted(set(topic["modules"]) & modules.keys(), key=str.casefold)
         if not topic_modules:
             # Older topic maps use module paths relative to NormalityChecker/.
             topic_modules = sorted({"NormalityChecker." + m.replace("/", ".") for m in topic["modules"]}
                                    & modules.keys(), key=str.casefold)
+        fresh = [m for m in topic_modules if m not in used]
+        used.update(fresh)
         body += f'<h2 id="topic-{esc(key)}">{esc(topic["title"])}</h2>'
-        body += html_list(link(f"#module-{module}", module) for module in topic_modules)
-        body += "".join(module_section(module) for module in topic_modules if module not in used)
+        if fresh:
+            body += '<ul class="modules">' + "".join(module_item(m) for m in fresh) + "</ul>"
+        shared = [m for m in topic_modules if m not in fresh]
+        if shared:
+            body += "<p class=\"small\">Also: " + " · ".join(
+                f'<a href="{module_slug(m)}/index.html">{esc(m.removeprefix("NormalityChecker."))}</a>' for m in shared) + "</p>"
     other = sorted(modules.keys() - used, key=str.casefold)
     if other:
-        body += '<h2 id="other-modules">Other modules</h2>' + "".join(module_section(m) for m in other)
-    return publish_page(base, "declarations/index.html", "Lean declaration directory", body, "declarations")
+        body += '<h2 id="other-modules">Other modules</h2><ul class="modules">' + "".join(module_item(m) for m in other) + "</ul>"
+    pages["declarations/index.html"] = theme.page(
+        f"Lean declarations · {theme.SITE_TITLE}", body, depth=1, current="declarations",
+        description="Lean declarations by topic and module.", canonical=base + "declarations/",
+        head_extra=('<script src="redirect.js" defer></script>',))
+    for module in modules:
+        pages[module_path(module)] = module_page(module)
+    order = sorted(modules, key=str.casefold)
+    index = {m: i for i, m in enumerate(order)}
+    pages["declarations/where-v1.json"] = json.dumps(
+        {"schema": 1, "modules": [module_slug(m) for m in order],
+         "names": {e["name"]: index[e["module"]] for e in entries}},
+        ensure_ascii=False, separators=(",", ":")) + "\n"
+    pages["declarations/redirect.js"] = REDIRECT_JS
+    return pages
 
 
 def record_url(record, prefix):
@@ -536,6 +668,8 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
             raise ValueError(f"Stale declaration source {name}:{line} ({entry['name']})")
     if len(manifest) != len(entries):
         raise ValueError("Duplicate declaration names in the manifest")
+    _DECL_MODULE.clear()
+    _DECL_MODULE.update({e["name"]: e["module"] for e in entries})
     known_ids = {r["id"] for r in results}
     if len(known_ids) != len(results):
         raise ValueError("Duplicate IDs in the result registry")
@@ -567,12 +701,16 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
     records, full_text = search_data(results, papers, entries, glossary, tools, problems, benchmarks)
     if len({record["key"] for record in records}) != len(records):
         raise ValueError("Duplicate key in the search index")
+    order = [r["id"] for r in results]
+    _CONTEXT.update(by_id={r["id"]: r for r in results}, inverse=portal.inverse_relations(results),
+                    phases=portal.phase_of(portal.load_phases()),
+                    neighbours={rid: (order[i - 1] if i else None, order[i + 1] if i + 1 < len(order) else None)
+                                for i, rid in enumerate(order)})
     links = cross_references(results, glossary, tools, problems)
     pages = {result_path(r["id"]): result_detail(r, base, manifest, papers, links[r["id"]],
                                                 features.get(r["id"], ""), known_ids) for r in results}
     pages.update({
         "catalogue/index.html": static_catalogue(results, base, records),
-        "declarations/index.html": declaration_directory(entries, results, base),
         "search/index.html": search_page(base),
         "assets/search-v1.json": json.dumps({"schema": 1, "kinds": KINDS, "evidence": EVIDENCE, "records": records},
                                             ensure_ascii=False, separators=(",", ":")) + "\n",
@@ -580,4 +718,5 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
                                                 separators=(",", ":")) + "\n",
         "assets/search.js": Path(__file__).with_name("search.js").read_text(encoding="utf-8"),
     })
+    pages.update(declaration_directory(entries, results, base))
     return pages
