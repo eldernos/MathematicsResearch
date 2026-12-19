@@ -118,7 +118,8 @@ or an earlier source as a <a href="{REPO}/issues">GitHub issue</a>, quoting the 
 
 
 STATUS_LABELS = {"zero_normal": "D<sub>N</sub> → 0", "strict_upper_bound": "D⁺ &lt; 1",
-                 "maximal_K_b": "D<sub>N</sub> → 1 (in K<sub>b</sub>)", "exact_positive": "exact positive limit"}
+                 "maximal_K_b": "D<sub>N</sub> → 1 (in K<sub>b</sub>)", "exact_positive": "exact positive limit",
+                 "proved_non_disjunctive": "proved not disjunctive"}
 
 
 def status_label(value) -> str:
@@ -127,9 +128,40 @@ def status_label(value) -> str:
     return STATUS_LABELS.get(value) or esc(value.replace("_", " "))
 
 
+ORIGIN_TEXT = {"project": "established by a result of this project",
+               "external": "established since the program began, by outside work"}
+
+
+def status_cell(c, field, label, by_id, sources) -> str:
+    origin, provisional = portal.status_origin(c, field, by_id, sources)
+    mark = ""
+    if origin in ORIGIN_TEXT:
+        note = ORIGIN_TEXT[origin] + ("; rests on a source not yet published after refereeing" if provisional else "")
+        mark = (f' <span class="orig orig-{origin}" title="{esc(note)}" aria-hidden="true">'
+                f'{portal.ORIGIN_MARK[origin]}{"†" if provisional else ""}</span>'
+                f'<span class="vh"> ({esc(note)})</span>')
+    cls = f' class="orig-{origin}"' if origin in ORIGIN_TEXT else ""
+    return f'<td data-label="{esc(label)}"{cls}>{status_label(c.get(field, ""))}{mark}</td>'
+
+
+def origin_counts(c_data, by_id, sources):
+    """Statuses and constants by origin, over the four status columns."""
+    counts = {"project": [0, set()], "external": [0, set()], "provisional": [0, set()]}
+    for c in c_data["constant"]:
+        for k in portal.STATUS_FIELDS:
+            origin, provisional = portal.status_origin(c, k, by_id, sources)
+            for key in ([origin] if origin in counts else []) + (["provisional"] if provisional else []):
+                counts[key][0] += 1
+                counts[key][1].add(c["id"])
+    return {k: (n, len(ids)) for k, (n, ids) in counts.items()}
+
+
 def constants_page(results, base) -> str:
     c_data, _ = portal.load_benchmarks()
     as_of = c_data.get("meta", {}).get("status_as_of", "")
+    by_id = {r["id"]: r for r in results}
+    sources = portal.load_sources()
+    n = origin_counts(c_data, by_id, sources)
     groups = {}
     for c in c_data["constant"]:
         groups.setdefault(c["category"], []).append(c)
@@ -142,7 +174,7 @@ def constants_page(results, base) -> str:
             slug = FEATURED_CONSTANTS.get(c["id"])
             name = (f'<a href="{slug}/index.html">{esc(c["name"])}</a>' if slug
                     else repo_link(f"docs/constants/{c['id'].lower()}.md", c["name"]))
-            cells = "".join(f'<td data-label="{esc(label)}">{status_label(c.get(k, ""))}</td>' for k, label in fields)
+            cells = "".join(status_cell(c, k, label, by_id, sources) for k, label in fields)
             rows.append(f'<tr><th scope="row">{esc(c["id"])}</th><td class="name">{name}</td>{cells}'
                         f'<td class="num" data-label="Results">{len(c.get("registry_ids", []))}</td></tr>')
     head = "".join(f'<th scope="col">{esc(label)}</th>' for _, label in fields)
@@ -154,6 +186,14 @@ generated page in the repository, which lists the registered results that name t
 it and its open problems. In the discrepancy column, D<sub>N</sub> is the discrepancy of the first N shifts and
 D⁺ its upper limit. {link("../progress/index.html", "Progress by objective")} ·
 {repo_link("docs/benchmarks/classical-constants.toml", "the benchmark data")}</p>
+<p class="origin-key"><span class="orig orig-project" aria-hidden="true">◆</span> <strong>Established by this
+project</strong>: the recorded evidence for the status is a registered result of this project, and the status was not
+recorded as known before the program began ({n["project"][0]} statuses of {n["project"][1]} constants).
+<span class="orig orig-external" aria-hidden="true">◇</span> <strong>Outside work</strong>: established since then by
+work outside the project ({n["external"][0]} statuses). <strong>†</strong>: the evidence rests on a source not yet
+published after refereeing ({n["provisional"][0]} statuses; {link("../verification/index.html#evidence", "evidence labels")}).
+Unmarked statuses were known before the program. The marks record where the evidence comes from, not priority: some
+statuses marked ◆ follow quickly from classical facts, and none has had independent human review.</p>
 <div class="scroll wide"><table class="records constants">
 <caption>The 50 benchmark constants, by category</caption>
 <thead><tr><th scope="col">ID</th><th scope="col">Constant</th>{head}<th scope="col" class="num">Results</th></tr></thead>

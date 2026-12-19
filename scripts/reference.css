@@ -161,3 +161,12 @@ header.site .wrap>.brand{grid-column:1;grid-row:1}
 .utilities{grid-column:2;grid-row:1}
 header.site .wrap>nav.primary{grid-column:1/-1;grid-row:2;justify-self:start}
 nav.primary ul{gap:0 1.6rem}
+/* Constants: statuses established by this project or by outside work */
+td.orig-project{background:color-mix(in srgb,var(--teal) 12%,transparent);font-weight:600;color:var(--fg)}
+td.orig-external{background:color-mix(in srgb,var(--rule) 14%,transparent)}
+.orig{font:600 .85em/1 var(--sans);margin-left:.25em;white-space:nowrap}
+.orig-project{color:var(--teal)}
+.orig-external{color:var(--muted)}
+.origin-key{font:.94rem/1.55 var(--sans);background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.6rem .9rem;max-width:60rem}
+.origin-key .orig{margin:0 .1em 0 0}
+@media(forced-colors:active){td.orig-project,td.orig-external{background:Canvas}}

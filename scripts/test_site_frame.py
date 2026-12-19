@@ -30,6 +30,27 @@ class FrameTests(unittest.TestCase):
             self.assertIn(f'<a href="{slug}/index.html">', text)
         self.assertNotIn("maximal K b", text)
 
+    def test_status_origins(self):
+        c_data, _ = portal.load_benchmarks()
+        by_c = {c["id"]: c for c in c_data["constant"]}
+        by_id = {r["id"]: r for r in self.results}
+        sources = portal.load_sources()
+
+        def origin(cid, field):
+            return portal.status_origin(by_c[cid], field, by_id, sources)
+        # Known before the program: a control classification and what it implies.
+        self.assertEqual(origin("BC-49", "simple_normality"), ("known", False))
+        self.assertEqual(origin("BC-33", "full_normality"), ("known", False))
+        # Established in the project, where the classification said nothing.
+        self.assertEqual(origin("BC-33", "discrepancy_status")[0], "project")
+        self.assertEqual(origin("BC-27", "simple_normality")[0], "project")
+        # Outside work, resting on an unrefereed preprint.
+        self.assertEqual(origin("BC-37", "full_normality"), ("external", True))
+        self.assertEqual(origin("BC-31", "full_normality"), (None, False))
+        text = site_frame.constants_page(self.results, BASE)
+        self.assertIn('<td data-label="Normality" class="orig-external">', text)
+        self.assertIn("not priority", text)
+
     def test_recent_results_link_registered_results(self):
         text = site_frame.recent_results(self.results)
         ids = {r["id"] for r in self.results}
