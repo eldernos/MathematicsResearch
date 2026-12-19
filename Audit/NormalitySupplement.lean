@@ -88,7 +88,7 @@ run_cmd do
     `NormalityChecker.ShiftedWeights,
     `NormalityChecker.SparseTransitions,
     `NormalityChecker.TrigonometricMoments]
-  let mut checked := 0
+  let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"
     for n in env.header.moduleData[idx.toNat]!.constNames do

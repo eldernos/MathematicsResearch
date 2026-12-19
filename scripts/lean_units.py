@@ -162,7 +162,7 @@ def audit_text(unit: dict, prints: list[str], listed: list[str]) -> str:
         "  let env ← getEnv",
         "  let modules : Array Name := #[",
         f"{modules}]",
-        "  let mut checked := 0",
+        "  let mut checked : Nat := 0",
         "  for m in modules do",
         '    let some idx := env.getModuleIdx? m | throwError "Missing module {m}"',
         "    for n in env.header.moduleData[idx.toNat]!.constNames do",

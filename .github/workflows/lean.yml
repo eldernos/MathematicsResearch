@@ -14,5 +14,20 @@ jobs:
       - name: Fetch compiled dependencies
         run: |
           lake exe cache get $(sed -nE 's/^(public )?import (Mathlib\.[A-Za-z0-9_.]+)$/\2/p' NormalityChecker/*.lean NormalityChecker/Analysis/*.lean | sort -u)
+      - name: Restore the project build
+        # Lake rebuilds any module whose source, imports or toolchain differ from the restored trace, and the kernel
+        # replay re-checks every compiled declaration, so a restored build only saves compilation time. The key
+        # changes with the toolchain, the dependencies and every Lean source; an older build of the same toolchain
+        # and dependencies is the fallback. Caches made on a pull request are visible only to that pull request.
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('NormalityChecker/**/*.lean', '*.lean', 'Audit/*.lean') }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
       - name: Build, audit axioms and replay the kernel
         run: scripts/verify.sh
+      - name: Audit each build unit
+        # Audit/<Unit>.lean divides the #print axioms lines and listed names of Audit.lean among the units and checks
+        # every constant of each unit, so a reader who depends on one unit has an audit of exactly that unit.
+        run: python3 -B scripts/lean_units.py audit

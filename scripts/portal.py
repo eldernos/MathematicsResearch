@@ -2854,7 +2854,7 @@ def cmd_check(args):
     check_links(errors, warnings, args.strict)
     check_readme_figures(errors)
     check_figure_sources(errors)
-    errors.extend(lean_units.check())
+    errors.extend(lean_units.check() + lean_units.check_generated())
     if not args.skip_figures:
         check_figures(errors)
     pending = sorted({w.split("missing target ", 1)[1].lstrip("./") for w in warnings if "missing target" in w})

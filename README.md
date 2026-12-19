@@ -169,3 +169,28 @@ Phase-by-phase summaries moved out of the main flow so current theorems stand fi
 <a id="complete-declaration-directory"></a>
 
 Every named public theorem and lemma of the Lean library is listed [by mathematical topic](docs/theorems.md), with its docstring and the results that cite it, and [by Lean module](docs/theorems-by-module.md). The site has [declaration pages](https://eldernos.github.io/MathematicsResearch/declarations/) and [search](https://eldernos.github.io/MathematicsResearch/search/), and [declarations.json](docs/data/declarations.json) is the machine-readable manifest. Registered results, each with its main declarations, are indexed [by subject](docs/groups.md) and in the [curated result index](docs/results.md). The library is built in the [units](docs/verification.md#build-units) of [docs/data/lean-units.toml](docs/data/lean-units.toml); `lake build NormalityStoneham`, for example, compiles only that unit and the units it imports.
+
+### Using one part of the library
+
+Each unit has an entry module named after it at the top of the repository, so a Lean project that needs only the shared foundation or one family can import that unit alone:
+
+| Entry module | Contents |
+| --- | --- |
+| `NormalityCore` | Digit words, distribution and discrepancy, Weyl and Fourier criteria, logarithmic tools |
+| `NormalityStoneham` | Stoneham polynomial images and products (family ST, manuscript I) |
+| `NormalityLogSeries` | Localized logarithms, polylogarithms and polynomial weights (families LS and MW, manuscript II) |
+| `NormalityResonance` | Resonance, exact discrepancy and rational-orbit certificates (families CR, DS and AC, manuscripts III and IV) |
+| `NormalityClassical` | Classical constant arithmetic (family CC, manuscript V) |
+| `NormalityGeneral` | Arithmetic generating functions, synthetic expansions and prime support (families GF, SY and OP) |
+| `NormalitySupplement` | Modules that no registered result uses yet |
+
+Add the repository to the project's `lakefile.toml`, pinned to a commit or release tag, with the Lean toolchain of [lean-toolchain](lean-toolchain):
+
+```toml
+[[require]]
+name = "normalityChecker"
+git = "https://github.com/eldernos/MathematicsResearch.git"
+rev = "<commit or tag>"
+```
+
+Then `import NormalityStoneham` brings the Stoneham modules and the core into scope, and Lake compiles only the modules they import. Declarations keep their full names, such as `NormalityChecker.NormalIn`. The axiom audit of one unit is `lake env lean Audit/NormalityStoneham.lean`; [Audit.lean](Audit.lean) remains the audit of the whole library, and the [unit audits](docs/verification.md#unit-audits) divide its lines among the units.

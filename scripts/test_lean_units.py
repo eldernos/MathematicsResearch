@@ -45,9 +45,36 @@ class UnitCheckTests(unittest.TestCase):
         self.assertIn('"NormalityChecker.Basic",', once)
 
 
+class GeneratedFileTests(unittest.TestCase):
+    def test_entry_module_imports_exactly_its_unit(self):
+        text = lu.entry_text({"name": "NormalityCore", "title": "T", "description": "D", "imports": [],
+                              "modules": ["Weyl", "Basic"]})
+        self.assertEqual([l for l in text.splitlines() if l.startswith("import")],
+                         ["import NormalityChecker.Basic", "import NormalityChecker.Weyl"])
+
+    def test_names_are_placed_by_their_declaring_module(self):
+        manifest = {"NormalityChecker.Basic.foo": "NormalityChecker.Basic"}
+        modules = {"Basic", "Phase59AbcRadicals", "Analysis.Weyl"}
+        namespaces = {"Phase59C1": {"Phase59AbcRadicals"}, "Shared": {"Basic", "Analysis.Weyl"}}
+        place = lambda n: lu.declaring_module(n, manifest, modules, namespaces)
+        self.assertEqual(place("NormalityChecker.Basic.foo"), "Basic")
+        self.assertEqual(place("NormalityChecker.Basic.foo.eq_1"), "Basic")  # generated equation
+        self.assertEqual(place("NormalityChecker.Analysis.Weyl.bar"), "Analysis.Weyl")  # by module prefix
+        self.assertEqual(place("Phase59C1.rad"), "Phase59AbcRadicals")  # namespace opened by one module only
+        self.assertIsNone(place("Shared.baz"))  # ambiguous namespace: never guessed
+
+    def test_audit_lines_are_read_in_file_order(self):
+        text = ("import NormalityChecker\n#print axioms A.x\n-- #print axioms skipped\n#print axioms B.y\n"
+                "run_cmd do\n  let results := [\n    ``A.z,\n    ``B.w]\n")
+        self.assertEqual(lu.audit_names(text), (["A.x", "B.y"], ["A.z", "B.w"]))
+
+
 class RepositoryTests(unittest.TestCase):
     def test_repository_units(self):
         self.assertEqual(lu.check(), [])
+
+    def test_entry_modules_and_unit_audits_are_current_and_divide_audit_lean(self):
+        self.assertEqual(lu.check_generated(), [])
 
     def test_module_system_imports_are_parsed(self):
         graph = lu.module_imports()
