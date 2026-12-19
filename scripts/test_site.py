@@ -394,6 +394,11 @@ class DesignSystemTests(unittest.TestCase):
                     self.assertIn(parts.fragment, ids[key], f"{rel}: broken fragment {url}")
                 self.assertTrue(target.exists(), f"{rel}: broken link {url}")
 
+    def test_the_site_passes_every_acceptance_check(self):
+        import site_acceptance
+        found = site_acceptance.check(self.out)
+        self.assertEqual({name: problems[:5] for name, problems in found.items() if problems}, {})
+
     def test_in_page_anchors_exist(self):
         for rel, text in self.pages.items():
             ids = set(re.findall(r'\sid="([^"]+)"', text))
@@ -884,7 +889,7 @@ class OpenProblemsPageTests(unittest.TestCase):
                 continue
             self.assertTrue(((self.out / "open-problems") / url.split("#")[0]).resolve().exists(), url)
         self.assertRegex(self.page, r'href="\.\./constants/bc-[0-9]{2}/index\.html"')
-        self.assertRegex(self.page, r'href="\.\./barriers/index\.html#ba-[0-9]+"')
+        self.assertRegex(self.page, r'href="\.\./barriers/[a-z-]+/index\.html#ba-[0-9]+"')
         self.assertRegex(self.page, r'href="\.\./families/bf-[0-9]{2}/index\.html"')
         self.assertIn('id="families"', self.texts["progress/index.html"])
 

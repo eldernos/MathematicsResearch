@@ -28,11 +28,28 @@ python3 scripts/site.py tools-doc        # regenerates docs/tools.md from docs/d
 python3 scripts/site.py tools-doc --check  # fails when docs/tools.md is stale
 python3 scripts/site.py glossary-doc     # regenerates docs/glossary.md from docs/data/glossary.toml
 python3 scripts/site.py glossary-doc --check  # validates the glossary and fails when docs/glossary.md is stale
+python3 -B scripts/site_acceptance.py site  # acceptance checks on the built pages (below)
 python3 -B scripts/test_site.py          # unit tests
 python3 -B scripts/check_live.py         # read-only check of the deployed pages, PDFs and alphaXiv records
 ```
 
 Open `site/index.html` for the static version. All pages use native MathML and local styles. Five optional scripts enhance the corresponding pages. The home page uses `assets/spectrum.js`, the search page uses `assets/search.js`, Tools uses `assets/copy.js`, and the glossary and external problem registry use `glossary.js` and `open-problems.js`. For full text search use HTTP. The title and declaration index loads on the first query or filter. Queries other than exact identifiers can request a separate statement index. If either request fails the directories remain available. No query goes to an external service.
+
+## Acceptance checks
+
+[`scripts/site_acceptance.py`](../scripts/site_acceptance.py) reads the built pages, not the generator, and fails on what a reader would see. The Pages workflow runs it after every build, and `test_site.py` runs it on its own build.
+
+| Check | Fails when |
+| --- | --- |
+| coverage | a benchmark constant, arithmetic family, subject group, registry result, Lean module or cited proof note has no page, or a barrier has no anchor on the atlas index or no entry on its category page |
+| reach | a page cannot be reached from the home page by links, a result page is more than three links from it, or a constant page more than two |
+| constants | a per-radix record on a constant's page does not show its base, or does not link the registry results it cites together with their proof cards and Lean declarations; a record citing no result must be outside work that names its source |
+| tex | a page shows TeX source (a backslash command, `$…$` or `\(…\)`) outside code, preformatted text and MathML |
+| weight | an HTML page exceeds 512 KiB; the barrier atlas is split by category for this reason |
+| sources | a link into the repository at a revision names a file or directory that does not exist there (`main` is read as the built revision), or a proof card does not link its note |
+| counts | the home, About or Start page states a count of results, Lean declarations, constants or preprints, a latest phase or a benchmark date that differs from the data, or a generated page family lacks a page for a record |
+
+Note titles, proof-card headings and Lean docstrings render their formulas through `scripts/catalogue_math.py`. A formula the converter cannot typeset is shown as a plain-text reading, never as source, and a proof card omits an opening paragraph that would still show source.
 
 ## Adding the next result
 
