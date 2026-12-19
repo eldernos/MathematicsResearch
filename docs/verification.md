@@ -29,6 +29,30 @@ Timings are from Phase 77 on Hail (16 cores, Mathlib from the cache), building t
 
 Every import between units goes into `NormalityCore`, except that `NormalitySupplement` also imports three family units. `python3 scripts/lean_units.py check` (also run by `portal.py check`) fails if a module belongs to no unit or to two, if an import crosses into a unit not listed in the importing unit's `imports`, if the unit graph has a cycle, or if `lakefile.toml` differs from the generated blocks. A new module is added to a unit in `lean-units.toml`, after which `python3 scripts/lean_units.py sync` regenerates the lakefile; `python3 scripts/lean_units.py propose` suggests a unit from the registry. A crossing import is resolved by moving a module to another unit, never by editing a proof.
 
+### Entry modules
+
+Each unit has an entry module named after it at the repository root ([NormalityCore.lean](../NormalityCore.lean), [NormalityStoneham.lean](../NormalityStoneham.lean) and so on) that imports every module of the unit and nothing else. `import NormalityStoneham` brings the Stoneham modules and the core into scope, and a project that requires this repository compiles only what that import needs. The README section [Using one part of the library](../README.md#using-one-part-of-the-library) gives the `require` block. The entry modules are not imported by `NormalityChecker.lean` and declare nothing, so the declaration manifest and the module replays are unchanged.
+
+### Unit audits
+
+[Audit.lean](../Audit.lean) remains the axiom audit of the whole library. [Audit/](../Audit) holds one audit per unit, generated from it by `python3 scripts/lean_units.py sync`. Each `#print axioms` line of Audit.lean, and each name its final sweep lists, goes to the unit whose module declares the name. The unit audits together contain every such line and name exactly once, which `lean_units.py check` (and so `portal.py check`) enforces. Each unit audit imports only its entry module, and its sweep checks every constant declared in a module of the unit, public, private or generated, against the standard axioms `propext`, `Classical.choice` and `Quot.sound`. That sweep is wider than the one in Audit.lean, which checks the public theorems of every module but the definitions and private declarations of only some modules. `python3 scripts/lean_units.py audit [UNIT ...]` builds each unit and runs its audit. Lean continuous integration runs it for all seven units after the full verification, and for the affected units on other branch pushes.
+
+| Unit | Names listed in Audit.lean | Constants swept | Modules |
+| --- | --- | --- | --- |
+| `NormalityCore` | 523 | 4,812 | 124 |
+| `NormalityStoneham` | 49 | 3,185 | 64 |
+| `NormalityLogSeries` | 20 | 857 | 18 |
+| `NormalityResonance` | 37 | 270 | 10 |
+| `NormalityClassical` | 89 | 1,383 | 39 |
+| `NormalityGeneral` | 504 | 21,360 | 106 |
+| `NormalitySupplement` | 54 | 313 | 18 |
+
+At the first run (Hail, Phase 77 sources, units already built) every unit audit passed, the seven together took 46 s, and the 1,695 `#print axioms` results of the unit audits were identical, line for line, to those of Audit.lean. The 1,276 listed names and 1,695 printed names of Audit.lean are divided among the units; the 32,180 swept constants include private, auxiliary and generated declarations.
+
+### Build cache in continuous integration
+
+The Lean workflow restores `.lake/build` from the previous run with the same toolchain and dependencies. Lake recompiles every module whose source, imports or toolchain differ from the restored trace, and the kernel replay re-checks every compiled declaration whatever its origin, so the cache saves compilation time without changing what is verified. A pull request's cache is visible only to that pull request.
+
 ## Full verification
 
 From the repository root, with [Elan](https://github.com/leanprover/elan) installed:
@@ -39,7 +63,7 @@ lake exe cache get $(sed -nE 's/^(public )?import (Mathlib\.[A-Za-z0-9_.]+)$/\2/
 scripts/verify.sh
 ```
 
-The same script runs in [Lean continuous integration](../.github/workflows/lean.yml) on every push. The separate [manuscript workflow](../.github/workflows/manuscripts.yml) checks the archived PDFs and the pinned source lines embedded in them, then rebuilds the archived versions from LaTeX and compares two outputs. The Phase 33 consolidation receipt also lists the arithmetic and atlas replays, candidate manuscript checks and exact Pages deployment. [Phase 33 verification](../notes/consolidation-phase33/README.md) · [Workflow runs](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml)
+The same script runs in [Lean continuous integration](../.github/workflows/lean.yml) on every pull request, on every push to `main`, on tags and on manual runs. A push to any other branch runs the quicker unit check instead: `python3 scripts/lean_units.py quick --base origin/main` builds and audits the units the branch changes since its merge base with `main`, together with every unit that imports one of them, and replays the changed modules in the kernel. A change to the toolchain, the lakefile, Audit.lean or the unit files selects every unit, and a change outside the Lean sources selects none. The full verification still runs when the branch's pull request opens or updates, before anything reaches `main`. The separate [manuscript workflow](../.github/workflows/manuscripts.yml) checks the archived PDFs and the pinned source lines embedded in them, then rebuilds the archived versions from LaTeX and compares two outputs. The Phase 33 consolidation receipt also lists the arithmetic and atlas replays, candidate manuscript checks and exact Pages deployment. [Phase 33 verification](../notes/consolidation-phase33/README.md) · [Workflow runs](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml)
 
 ## Verification tiers
 
