@@ -57,11 +57,11 @@ The [record](archive.md) lists the earlier overviews, each kept unchanged where 
 | Path | Contents |
 | --- | --- |
 | [README.md](../README.md) | Short entry point: one self-contained theorem, objectives, family table, tools, manuscripts and verification |
-| [papers/](../papers/README.md) | Manuscripts, publication status, notation and archiving |
-| [notes/](../notes/results.md) | Complete written proofs and research notes |
+| [papers/](../papers/README.md) | Manuscripts, publication status, notation and archiving; [every manuscript directory](../papers/DIRECTORIES.md) with its earlier versions |
+| [notes/](../notes) | Complete written proofs and research notes, one folder per phase ([chronology](chronology.md)) |
 | [docs/](README.md) | Guides, indexes, verification documentation |
 | [assets/](../assets/figures) | Figures and their data |
-| [scripts/](../scripts) | Verification, exact-arithmetic checks and generators |
+| [scripts/](../scripts/README.md) | Verification, exact-arithmetic checks and generators, [indexed](../scripts/README.md) by kind and phase |
 | [NormalityChecker/](../NormalityChecker) | The Lean library |
 
 ## Maintaining the derived pages

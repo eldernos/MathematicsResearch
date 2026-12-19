@@ -16,6 +16,10 @@ This page says where each kind of change goes and which checks it must pass. The
 | An outside source | [`data/external-inputs.toml`](data/external-inputs.toml) | [External sources](external-inputs.md) |
 | A figure | `scripts/figures/build.py` | `assets/figures/`, [figures](figures.md) |
 
+## Phase folders
+
+A phase keeps its research in `notes/phaseNN/`: an entry file (`README.md` or `Results.md`), the notes, and the scripts and expected outputs that check them, beside the notes they check. Its verification receipt is `reviews/phaseNN/Verification.md`. Phases through 65 kept their scripts in `scripts/phaseNN_*`, and Phases 66–68 kept their research in `reviews/phase66`–`reviews/phase68`, each sealed by its `SHA256SUMS` and replayed by commands that name those paths. Neither is moved: a move would break the seals or the replay commands of closed receipts. The [chronology](chronology.md) records each phase's folders, and the [scripts index](../scripts/README.md) and [manuscript directories](../papers/DIRECTORIES.md) list what the folders hold.
+
 Never edit a generated page: each begins with a note naming its sources, and `python3 scripts/portal.py check` rejects a page that differs from what its sources produce.
 
 ## Registering a result

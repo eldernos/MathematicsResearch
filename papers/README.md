@@ -1,6 +1,26 @@
 # Manuscripts
 
-[Unreleased manuscript candidates and current scope notes](CANDIDATES.md)
+[Unreleased manuscript candidates and current scope notes](CANDIDATES.md) · [Every manuscript directory, with its earlier versions](DIRECTORIES.md)
+
+<a id="letters-and-numbers"></a>
+
+## Letters and numbers
+
+Three labelling schemes are in use, and two of them reuse letters.
+
+- **Roman numerals I–XVI** name the numbered directories `01-…` to `16-…`. *Paper I* is always the Stoneham polynomial-images paper. `14-subsequent-results` is an update to Paper XIV.
+- **Candidate letters A–S** come from the directory names `candidate-a-…` to `candidate-s-…`. *Paper P* and *Paper S* in the Phase 76 and Phase 77 documents mean candidates P and S.
+- **The Phase 43 publication batch** ([batch table](../notes/phase43/publication-batch.md)) used its own letters *Paper A–E*:
+
+| Phase 43 batch | Directory | Candidate letter |
+| --- | --- | --- |
+| Paper A | [candidate-i-qseries-automata-v2](candidate-i-qseries-automata-v2) | I (not Paper I) |
+| Paper B | [candidate-h-positive-partitions-v2](candidate-h-positive-partitions-v2) | H |
+| Paper C | [candidate-j-automatic-discrepancies-v1](candidate-j-automatic-discrepancies-v1) | J |
+| Paper D | [candidate-a-signed-lambert-v2](candidate-a-signed-lambert-v2) | A |
+| Paper E | [candidate-k-multiplicative-lambert-sequel-v1](candidate-k-multiplicative-lambert-sequel-v1) | K |
+
+Notes from Phases 43–45 that say "Paper A" or "Paper D" use the batch letters.
 
 **December 2026 alphaXiv publications**, all carried in release [`manuscripts-v2.1.0`](RELEASES.md) as the posted files (12 and 15 December 2026, AI Track, manual owner web-form submissions; screening on alphaXiv is not peer review, and cross-model review is not independent human peer review; see [alphaxiv-records.toml](alphaxiv-records.toml)):
 
