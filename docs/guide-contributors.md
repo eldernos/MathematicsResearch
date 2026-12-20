@@ -36,7 +36,4 @@ Use exactly one evidence label per claim: `Kernel-verified`, `Lean-supported pap
 
 ## Closing a phase
 
-1. Commit the notes, Lean modules and registry entries, then refresh the proof-index lock against that commit: `python3 scripts/refresh_proof_sources.py apply . <commit> --write`, and commit the lock.
-2. After changing Lean statements: `python3 scripts/lean_units.py sync` and `check`, `lake build`, then `NORMALITY_UPDATE_THEOREM_INDEX=1 lake env lean scripts/readme_theorems.lean`.
-3. Run `scripts/verify.sh` and the full test suite, `python3 -B -m unittest discover -s scripts -p "test_*.py"`. Lean, LaTeX and the Linux test runs go to the Linux build host, not a local subsystem ([verification](verification.md)).
-4. Commit the verification receipt (`notes/phaseNN/verification.md`), push the phase branch and leave `main` untouched unless a merge is requested.
+The phase-close checklist is in [AGENTS.md](../AGENTS.md#closing-a-phase): registering results and the phase, Lean regeneration, the portal and site builds with the acceptance checks, the living document, the running review, the external-source checker, the proof-index lock, and the verification on the Linux build host with its receipt `reviews/phaseNN/Verification.md`. `python3 scripts/portal.py check` fails on most omissions: a stale generated page, a result that names a benchmark but is missing from its `registry_ids`, a posted preprint missing from `papers/manifest.toml`, or a hand-written total that differs from the data without a phase or date to label it. Push the phase branch and leave `main` untouched unless a merge is requested.
