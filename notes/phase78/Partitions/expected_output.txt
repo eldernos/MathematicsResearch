@@ -23,15 +23,15 @@ PASS k=6: windows 6j (3<=j<520) each contain two consecutive odd m (last failure
 PASS k=6: windows of distinct cuts are disjoint and ordered
 PASS k=6: no birth serves two lattice cuts (checked j<60)
 PASS G=2, k=4: windows j in [4,420) contain 1 consecutive odds (last failure j=None)
-PASS G=2, k=4: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=2, k=4: every progression of odd integers with difference G started in [1,G] meets every window j in [4,420) (delayed chains: proof only)
 PASS G=4, k=6: windows j in [4,420) contain 2 consecutive odds (last failure j=None)
-PASS G=4, k=6: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=4, k=6: every progression of odd integers with difference G started in [1,G] meets every window j in [4,420) (delayed chains: proof only)
 PASS G=6, k=8: windows j in [4,420) contain 3 consecutive odds (last failure j=None)
-PASS G=6, k=8: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=6, k=8: every progression of odd integers with difference G started in [1,G] meets every window j in [4,420) (delayed chains: proof only)
 PASS G=8, k=10: windows j in [4,420) contain 4 consecutive odds (last failure j=None)
-PASS G=8, k=10: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=8, k=10: every progression of odd integers with difference G started in [1,G] meets every window j in [4,420) (delayed chains: proof only)
 PASS G=10, k=12: windows j in [4,420) contain 5 consecutive odds (last failure j=None)
-PASS G=10, k=12: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=10, k=12: every progression of odd integers with difference G started in [1,G] meets every window j in [4,420) (delayed chains: proof only)
 == C  steering on a finite prefix (exact rationals)
 PASS x=0: no cut had both options bad (77 steered cuts, births <= 461)
 PASS x=0: digit d_(n/6+1) != 0 in base 729 at all 77 steered cuts, for every continuation
@@ -45,7 +45,8 @@ PASS x=-5/11: union nonempty (class of 1 in) and proper (class of 3 out)
 PASS negative control: birth m=41 below its window (cut n=36) leaves both options with digit 0 when y0=0
 INFO finite measurement: the union of births = 1 mod 4 has 1 zero base-729 digits at the 77 cuts
 == D  thin layouts
-PASS growing-gap layout covers every odd m <= 200001 exactly once
+PASS fixture: every mark of stage s is odd and exceeds T_(s+1); group labels j(k) = 2k+1 >= k
+PASS growing-gap layout assigns every odd m <= 200001 to a class (coverage; uniqueness by construction of the owner map)
 PASS growing-gap layout: count(D_l, X) <= max(1, L(X)) for all X <= 200001 (first failure None)
 PASS X=1: L(1)=0, the class of 1 uses the allowance max(1,0)=1
 PASS X=16: births 4 >= ceil(odd(X)/max(1,L)) = 3 and within the Theorem 6.1 upper bound
@@ -55,21 +56,28 @@ PASS X=70000: births 8641 >= ceil(odd(X)/max(1,L)) = 7000 and within the Theorem
 PASS X=100000: births 11641 >= ceil(odd(X)/max(1,L)) = 10000 and within the Theorem 6.1 upper bound
 PASS X=200001: births 21641 >= ceil(odd(X)/max(1,L)) = 20001 and within the Theorem 6.1 upper bound
 PASS range 5 (L=5) beyond 70000: consecutive births are exactly 10 = 2L apart (gaps [10])
-PASS k=6: run densities [0.4351, 0.0351, 0.0, 0.0] lie below (1-3^-6)^r on this window (finite measurement)
+PASS k=6: run densities [0.4351, 0.0351, 0.0, 0.0] (r=1..4, complete run starts, cuts 6j with 11668<=j<33326) lie below (1-3^-6)^r (finite measurement)
 PASS k=12=2L+2 inside range L=5: every lattice cut usable (finite range; the limsup hypothesis is decided only as L grows)
-PASS LS-19 layout: every lattice cut (k=6) in (70000,200001) is usable; density 1
+PASS LS-19 layout, J avoiding the column labels: every cut 6j, 11668<=j<33326, is usable; density 1
+PASS LS-19 layout, J = odd labels (rank n into label 2n+1): every cut 6j, 11668<=j<33326, is usable; density 1
 PASS tower-block partition: thin through 200001 (first failure None)
-PASS tower-block partition: class of 1 begins [1, 3, 5, 17, 65537] (one new member per range; next is 65537 = F_4)
+PASS tower-block partition: class of 1 begins [1, 3, 5, 17, 65537] (one new member per range from range 2 on; 65537 = F_4)
 == E  repair identity on a truncated toy (exact)
+PASS fixture (toy): marks odd and above T_(s+1); group labels j(k) >= k
 PASS Sum c_l U(D_l) = a*U(Odd) + Sum (c_l-a) U(col_l) + q, q a finite sum over 5 groups
-PASS alternating on J: residual part is the subsum over 19 groups (grows with N)
+PASS alternating on J (c=1 on even J-indices): residual part is the subsum over 19 groups (grows with N)
 == F  hostile example: residues 1 mod 4
 PASS sum_{m=1 mod 4} 2/(m 3^m) agrees with log(2)/2 + arctan(1/3) to 1e-150 (certified intervals)
 PASS negative control: residues 3 mod 4 give log(2)/2 - arctan(1/3)
-== G  charging binary patterns against the Phase 76 menus
-PASS stage 1 menu has at most p^(2R) candidates
-PASS M = 2^16384 has L(M) = 5 (T_4 = 65536 < M <= T_5)
-PASS log2(#binary restrictions at the first shell) >= 16380 bits
-PASS log2|Omega| <= 1590, i.e. the menus are smaller by a factor 2^(2^16380) at least
-PASS union bound over binary restrictions fails at stage 1: 2^births * p^-4R > 1
+== G  Prop. 8.1 arithmetic: two-radius sample space vs restriction count
+PASS stair widths at stages 0 and 1 are 1 and 2
+PASS stage 0: |choices(0)| <= 31^64 < 2^318
+PASS stage 1: log2|choices(1)| <= 2*2^32*32 = 32*2^33 (radius 2^32, p' <= 2^32)
+PASS two draws (widths 1, 2): log2|Omega| < 318 + 2*32*2^33 = 549755814206 < 2^40
+PASS M = 2^16384: T_4 = 65536 < M < 2M <= T_5 = 2^65536, so L(M) = L(2M) = 5
+PASS beta(M) >= ceil(2^16383/5) > 2^16380 for every thin partition
+PASS log2 #restrictions = beta(M) > 2^16380 > 2^40 > log2|Omega|  (finite arithmetic only)
+PASS 2^beta(2M) * 31^-128 > 2^(2^16380 - 640): direct per-restriction charging of Lemma 2 fails (finite arithmetic only)
+== bookkeeping
+PASS window scans: at all 84968 calls the index below the scan start fails 9*3^n <= m*3^m (complete windows)
 ALL CHECKS PASSED

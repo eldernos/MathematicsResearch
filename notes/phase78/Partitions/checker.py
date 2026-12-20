@@ -12,7 +12,11 @@ Sections (each prints PASS lines; any failure raises SystemExit(1)):
   D  thin layouts: growing-gap repair (Theorem 6.1), tower blocks, LS-19 layout
   E  repair identity on a truncated toy (independent algebraic check)
   F  hostile example: residues 1 mod 4 give log(2)/2 + arctan(1/3)
-  G  cost of charging binary patterns against the Phase 76 menus (Prop. 8.1)
+  G  arithmetic of Prop. 8.1: two-radius Phase 76 sample space vs restriction count
+  (finite arithmetic only; no universal inference is checked or implied)
+
+Every check is an explicit `check(...)` call, never `assert`, so `python3 -O`
+runs exactly the same checks.
 
 Replay:  python3 -I -B checker.py > out.txt && diff out.txt expected_output.txt
 """
@@ -20,6 +24,8 @@ from fractions import Fraction as Fr
 import sys
 
 FAILS = []
+WINDOW_CALLS = [0]
+WINDOW_START_BAD = []
 
 
 def check(cond, label):
@@ -78,11 +84,17 @@ def serves(m, n, k):
 
 
 def window(n, k):
-    """All odd m serving cut n, found by exact search around m ~ n + log3(m)."""
+    """All odd m serving cut n.  The scan starts at m0 = max(1, n-30) (made odd).
+    Since m*3^m increases with m, no odd m < m0 serves n as soon as m0 - 2 fails
+    the upper inequality 9*3^n <= m*3^m; this is verified explicitly at every call
+    (WINDOW_START_BAD), so the result is the complete window for every n tested."""
     out = []
     m = max(1, n - 30)
     if m % 2 == 0:
         m += 1
+    WINDOW_CALLS[0] += 1
+    if m >= 3 and below_high(m - 2, n):
+        WINDOW_START_BAD.append((n, k))
     # 3^n a_m is decreasing in m, so scan upward until it drops below the window
     while above_low(m, n, k):
         if below_high(m, n):
@@ -168,14 +180,16 @@ def section_B():
                 bad.append(j)
         last = max(bad) if bad else None
         check(last is None or last < 4, f"G={G}, k={kk}: windows j in [4,420) contain {G // 2} consecutive odds (last failure j={last})")
-        # a chain with all gaps exactly G (the extreme case) meets every window j in [4,420)
+        # chains with all gaps exactly G started at each odd residue in [1, G] (the extreme
+        # case among chains starting at the beginning); arbitrary delayed chains are covered
+        # by the e-gap argument of Corollary 4.3, not by this finite check
         hit = True
         for start in range(1, G + 1, 2):
             chain = set(range(start, 6 * kk * 420, G))
             for j in range(4, 420):
                 if not any(m in chain for m in window(kk * j, kk)):
                     hit = False
-        check(hit, f"G={G}, k={kk}: every arithmetic chain of odd integers with gap G meets every window j in [4,420)")
+        check(hit, f"G={G}, k={kk}: every progression of odd integers with difference G started in [1,G] meets every window j in [4,420) (delayed chains: proof only)")
 
 
 # ---------------------------------------------------------------- C
@@ -271,12 +285,16 @@ def layout_growing_gap(Xmax, marks_by_stage, label_of_group=lambda k: 2 * k + 1)
     """Theorem 6.1 layout on a finite prefix.  marks_by_stage[s] = list of marks of
     stage s for labels 0..len-1 (column l gets the l-th mark of each stage s>=l).
     Residual elements are grouped within each tower range: group k takes the next
-    min(max(1,rho), k+1) residual elements of range rho and goes to label j(k)."""
+    min(max(1,rho), k+1) residual elements of range rho and goes to label j(k).
+    Returns (owner, groups, fixture_ok); fixture_ok records the explicit checks
+    that every mark is odd and exceeds T_{s+1}, and that j(k) >= k."""
     owner = {}
     cols = {}
+    fixture_ok = True
     for s, ms in marks_by_stage.items():
         for l, m in enumerate(ms):
-            assert m > tower(s + 1) and m % 2 == 1
+            if not (m > tower(s + 1) and m % 2 == 1):
+                fixture_ok = False
             owner[m] = l
             cols.setdefault(l, []).append(m)
     groups = []
@@ -298,10 +316,11 @@ def layout_growing_gap(Xmax, marks_by_stage, label_of_group=lambda k: 2 * k + 1)
         groups.append(cur)
     for kk, g in enumerate(groups):
         lab = label_of_group(kk)
-        assert lab >= kk
+        if not lab >= kk:
+            fixture_ok = False
         for m in g:
             owner[m] = lab
-    return owner, groups
+    return owner, groups, fixture_ok
 
 
 def thin_ok(owner, Xmax):
@@ -325,6 +344,8 @@ def births_of(owner, Xmax):
 
 
 def usable_density(births, k, jlo, jhi, r_max=4):
+    """Usable cuts kj for j in [jlo, jhi); run densities over complete run starts
+    j in [jlo, jhi - r] only."""
     bs = set(births)
     U = []
     for j in range(jlo, jhi):
@@ -341,11 +362,14 @@ def usable_density(births, k, jlo, jhi, r_max=4):
 def section_D():
     print("== D  thin layouts")
     Xmax = 200001
-    # hostile marks: consecutive odd integers just above tower(s+1), K_s = s+1
+    # hostile marks: consecutive odd integers just above tower(s+1), K_s = s+1.
+    # They satisfy the size condition mark > T_{s+1}, one mark per label l <= s per
+    # stage, but NOT the arithmetic conditions of the actual Phase 76 marks.
     marks = {0: [3], 1: [5, 7], 2: [17, 19, 21], 3: [65537, 65539, 65541, 65543]}
-    owner, groups = layout_growing_gap(Xmax, marks)
+    owner, groups, fx = layout_growing_gap(Xmax, marks)
+    check(fx, "fixture: every mark of stage s is odd and exceeds T_(s+1); group labels j(k) = 2k+1 >= k")
     allodd = all(m in owner for m in range(1, Xmax + 1, 2))
-    check(allodd, f"growing-gap layout covers every odd m <= {Xmax} exactly once")
+    check(allodd, f"growing-gap layout assigns every odd m <= {Xmax} to a class (coverage; uniqueness by construction of the owner map)")
     ok, where = thin_ok(owner, Xmax)
     check(ok, f"growing-gap layout: count(D_l, X) <= max(1, L(X)) for all X <= {Xmax} (first failure {where})")
     # the class containing 1 needs the max(1, .) at X=1
@@ -357,8 +381,9 @@ def section_D():
         L = logstar(X)
         hi_ok = True
         if L >= 3:
-            # bound of Theorem 6.1(iii):  X/(2(L-1)) + log2 X + 2L^2 + 2
-            hi = Fr(X, 2 * (L - 1)) + X.bit_length() + 2 * L * L + 2
+            # full bound of Theorem 6.1(3):  X/(2(L-1)) + log2 X + 2L^2 + 2L + 2, tested
+            # with floor(log2 X) = bit_length - 1 <= log2 X, hence a stricter test
+            hi = Fr(X, 2 * (L - 1)) + (X.bit_length() - 1) + 2 * L * L + 2 * L + 2
             hi_ok = bX <= hi
         check(bX >= lo and hi_ok, f"X={X}: births {bX} >= ceil(odd(X)/max(1,L)) = {lo}" + (" and within the Theorem 6.1 upper bound" if L >= 3 else ""))
     # gaps in range 5 between consecutive births (finite measurement of structure)
@@ -371,13 +396,14 @@ def section_D():
     jhi = (Xmax - 40) // k
     dens, runs = usable_density(births, k, jlo, jhi)
     below = all(runs[r] < (1 - Fr(1, 3 ** k)) ** (r + 1) for r in range(4))
-    check(below, f"k=6: run densities {[round(float(x), 4) for x in runs]} lie below (1-3^-6)^r on this window (finite measurement)")
+    check(below, f"k=6: run densities {[round(float(x), 4) for x in runs]} (r=1..4, complete run starts, cuts 6j with {jlo}<=j<{jhi}) lie below (1-3^-6)^r (finite measurement)")
     # inside one tower range the births are 2L-periodic, so k = 2L+2 makes every cut usable;
     # Theorem 4.2 sees this range only through a limsup over L -> infinity
     k = 12
     dens, runs = usable_density(births, k, 70000 // k + 2, (Xmax - 40) // k)
     check(dens == 1, "k=12=2L+2 inside range L=5: every lattice cut usable (finite range; the limsup hypothesis is decided only as L grows)")
-    # contrast: LS-19 layout (one residual element per J-class): births = residual
+    # contrast: LS-19 layout (one residual element per J-class).  Version 1: residual
+    # rank n alone in its own class, i.e. J avoiding the four visible column labels.
     owner19 = {}
     for s, ms in marks.items():
         for l, m in enumerate(ms):
@@ -389,7 +415,21 @@ def section_D():
             n += 1
     b19 = births_of(owner19, Xmax)
     dens, runs = usable_density(b19, 6, 70000 // 6 + 2, (Xmax - 40) // 6)
-    check(dens == 1, f"LS-19 layout: every lattice cut (k=6) in (70000,{Xmax}) is usable; density {dens}")
+    jl, jh = 70000 // 6 + 2, (Xmax - 40) // 6
+    check(dens == 1, f"LS-19 layout, J avoiding the column labels: every cut 6j, {jl}<=j<{jh}, is usable; density {dens}")
+    # Version 2: J = {2n+1}, residual rank n merged into label 2n+1 (meets columns 1, 3)
+    owner19b = {}
+    for s, ms in marks.items():
+        for l, m in enumerate(ms):
+            owner19b[m] = l
+    n = 0
+    for m in range(1, Xmax + 1, 2):
+        if m not in owner19b:
+            owner19b[m] = 2 * n + 1
+            n += 1
+    b19b = births_of(owner19b, Xmax)
+    dens, runs = usable_density(b19b, 6, jl, jh)
+    check(dens == 1, f"LS-19 layout, J = odd labels (rank n into label 2n+1): every cut 6j, {jl}<=j<{jh}, is usable; density {dens}")
     # tower-block partition without columns
     ownerT = {}
     older = []
@@ -416,7 +456,7 @@ def section_D():
     ok, where = thin_ok(ownerT, Xmax)
     check(ok, f"tower-block partition: thin through {Xmax} (first failure {where})")
     D0 = sorted(mm for mm in ownerT if ownerT[mm] == ownerT[1])
-    check(D0[:4] == [1, 3, 5, 17], f"tower-block partition: class of 1 begins {D0[:5]} (one new member per range; next is 65537 = F_4)")
+    check(D0[:5] == [1, 3, 5, 17, 65537], f"tower-block partition: class of 1 begins {D0[:5]} (one new member per range from range 2 on; 65537 = F_4)")
 
 
 # ---------------------------------------------------------------- E
@@ -424,7 +464,8 @@ def section_E():
     print("== E  repair identity on a truncated toy (exact)")
     N = 301
     marks = {0: [3], 1: [5, 7], 2: [17, 19, 21]}
-    owner, groups = layout_growing_gap(N, marks)
+    owner, groups, fx = layout_growing_gap(N, marks)
+    check(fx, "fixture (toy): marks odd and above T_(s+1); group labels j(k) >= k")
     labels = sorted(set(owner.values()))
     J = [2 * k + 1 for k in range(len(groups))]
     cols = {}
@@ -447,14 +488,16 @@ def section_E():
     core = sum(((c(l) - aval) * U(cols.get(l, set())) for l in labels), Fr(0))
     q = sum(((c(J[k]) - aval) * U(groups[k]) for k in range(len(groups)) if k < 5), Fr(0))
     check(lhs == aval * total + core + q, "Sum c_l U(D_l) = a*U(Odd) + Sum (c_l-a) U(col_l) + q, q a finite sum over 5 groups")
-    # alternating pattern on J: the leftover is a sum over all groups, not a finite correction
+    # alternating pattern on J as in README 5.2: c = 1 on j(0), j(2), j(4), ... (even
+    # J-indices), 0 on j(1), j(3), ... and 0 off J.  The leftover is a subsum over all
+    # even-indexed groups, not a finite correction (finite decomposition check only).
     def calt(l):
-        return (J.index(l) % 2) if l in J else 0
+        return (1 - J.index(l) % 2) if l in J else 0
     lhs2 = sum((calt(l) * U(D[l]) for l in labels), Fr(0))
     rest = lhs2 - sum((calt(l) * U(cols.get(l, set())) for l in labels), Fr(0))
     contrib = [k for k in range(len(groups)) if calt(J[k])]
     check(rest == sum((U(groups[k]) for k in contrib), Fr(0)) and len(contrib) > 5,
-          f"alternating on J: residual part is the subsum over {len(contrib)} groups (grows with N)")
+          f"alternating on J (c=1 on even J-indices): residual part is the subsum over {len(contrib)} groups (grows with N)")
 
 
 # ---------------------------------------------------------------- F
@@ -486,24 +529,36 @@ def section_F():
 
 # ---------------------------------------------------------------- G
 def section_G():
-    print("== G  charging binary patterns against the Phase 76 menus")
-    R = 32
-    p = 31
-    # menu size at a stage: candidates u = 1 + 6p(p-1)t <= p^(2R)
-    B = (p ** (2 * R) - 1) // (6 * p * (p - 1)) + 1
-    check(B <= p ** (2 * R), "stage 1 menu has at most p^(2R) candidates")
-    # Lean construction (stair): K_s = s+1; one stage plus lookahead: K_1 + K_2 <= 5 picks
-    log2_Omega_upper = 5 * (p ** (2 * R)).bit_length()
-    # smallest shell of stage 1: M = 2^(16 R^2) = 2^16384, L(M)=5
-    e = 16 * R * R
-    check(tower(4) < 2 ** e and logstar(tower(4) + 1) == 5 and e < 65536, "M = 2^16384 has L(M) = 5 (T_4 = 65536 < M <= T_5)")
-    # births <= M in any thin partition: >= ceil(M/2)/5 = 2^16383/5 (rounded up)
+    print("== G  Prop. 8.1 arithmetic: two-radius sample space vs restriction count")
+    # Lean (Phase76Partition.stair): width(s) = min(s+1, stair(s+1)) = s+1, stages from s=0.
+    widths = [min(s + 1, (s + 1) + 1) for s in range(2)]
+    check(widths == [1, 2], "stair widths at stages 0 and 1 are 1 and 2")
+    # stage 0: radius 32, primeAt 0 = 31; |entries(p,R)| = (p^(2R)-1)//(6p(p-1)) + 1 <= p^(2R)
+    R0, p0 = 32, 31
+    choices0 = (p0 ** (2 * R0) - 1) // (6 * p0 * (p0 - 1)) + 1
+    check(choices0 <= p0 ** (2 * R0) < 2 ** 318, "stage 0: |choices(0)| <= 31^64 < 2^318")
+    # stage 1: radius 2^32, prime p' with 5 <= p' <= 2^32, |choices(1)| <= p'^(2*2^32) <= 2^(32*2^33).
+    # Symbolic: log2|choices(1)| <= 2*2^32*log2(2^32) = 32*2^33 (exact integer, no menu materialized).
+    log2_choices1 = 2 * 2 ** 32 * 32
+    check(log2_choices1 == 32 * 2 ** 33, "stage 1: log2|choices(1)| <= 2*2^32*32 = 32*2^33 (radius 2^32, p' <= 2^32)")
+    # width-K picks are injective K-tuples: at most |choices|^K
+    log2_Omega = 318 + widths[1] * log2_choices1
+    check(log2_Omega == 549755814206 and log2_Omega < 2 ** 40,
+          f"two draws (widths 1, 2): log2|Omega| < 318 + 2*32*2^33 = {log2_Omega} < 2^40")
+    # first shell exponent of stage 0: M = 2^(16 R^2) = 2^16384; T_4 < M < 2M < T_5
+    e = 16 * R0 * R0
+    check(e == 16384 and tower(4) < 2 ** e and e + 1 < 65536 and logstar(tower(4) + 1) == 5,
+          "M = 2^16384: T_4 = 65536 < M < 2M <= T_5 = 2^65536, so L(M) = L(2M) = 5")
+    # Lemma 3.1: beta(M) >= ceil(ceil(M/2)/5) = ceil(2^16383/5) > 2^16380
     births_lb = -(-(2 ** (e - 1)) // 5)
-    check(births_lb.bit_length() > 16380, f"log2(#binary restrictions at the first shell) >= {births_lb.bit_length() - 1} bits")
-    check(births_lb > 10 ** 100 * log2_Omega_upper, f"log2|Omega| <= {log2_Omega_upper}, i.e. the menus are smaller by a factor 2^(2^16380) at least")
-    # per-test Phase 76 bound 2K/B + p^-4R vs required 2^-(births): log2 of the deficit
-    deficit_bits = births_lb - 4 * R * 5  # p^-4R >= 2^-(4R*5) since p < 32
-    check(deficit_bits > 0, "union bound over binary restrictions fails at stage 1: 2^births * p^-4R > 1")
+    check(births_lb > 2 ** 16380, "beta(M) >= ceil(2^16383/5) > 2^16380 for every thin partition")
+    # direct comparison of exponents: beta(M) > 2^16380 > 2^40 > log2|Omega|
+    check(births_lb > 2 ** 16380 > 2 ** 40 > log2_Omega,
+          "log2 #restrictions = beta(M) > 2^16380 > 2^40 > log2|Omega|  (finite arithmetic only)")
+    # direct per-restriction charging of the Phase 76 bound: 31^-128 > 2^-640, so
+    # 2^beta(2M) * 31^-128 > 2^(beta(M) - 640) > 2^(2^16380 - 640)
+    check(p0 ** (4 * R0) < 2 ** 640 and births_lb - 640 > 2 ** 16380 - 640 > 0,
+          "2^beta(2M) * 31^-128 > 2^(2^16380 - 640): direct per-restriction charging of Lemma 2 fails (finite arithmetic only)")
 
 
 def main():
@@ -514,6 +569,9 @@ def main():
     section_E()
     section_F()
     section_G()
+    print("== bookkeeping")
+    check(not WINDOW_START_BAD,
+          f"window scans: at all {WINDOW_CALLS[0]} calls the index below the scan start fails 9*3^n <= m*3^m (complete windows)")
     if FAILS:
         print("FAILED:", len(FAILS))
         for f in FAILS:
