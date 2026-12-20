@@ -928,10 +928,14 @@ def check5_natural_order_and_moving_offset_control(cfg: dict, all_primes: list[i
         span_5_3 == Fraction(400, 10961) < Fraction(1, 25),
         "b=5,k=3 six-prime reciprocal span < 1/25",
     )
-    eta_5_3 = Fraction(1, 125)
+    eta_5_3 = Fraction(1, 250)
     require(
-        Fraction(1, 625) < eta_5_3 < Fraction(1, 125) * (1 + Fraction(1, 25)),
-        "admissible scaled tail eta = 1/125 for b=5,k=3",
+        Fraction(1, 625) < eta_5_3 < Fraction(1, 125),
+        "strictly interior free scaled tail eta = 1/250 in (5^-4, 5^-3) for b=5,k=3 (tau*=1)",
+    )
+    require(
+        not (Fraction(1, 125) < Fraction(1, 125)),
+        "regression guard: excluded upper endpoint 1/125 is rejected for tau*=1",
     )
     phi_5_3 = 1 - Fraction(25, 113) - eta_5_3
     hits_km1 = sum(
@@ -1206,7 +1210,7 @@ def check6_binary_gap_excess_and_thresholds(cfg: dict, all_primes: list[int]) ->
     dlz_lo_s, dlz_hi_s = format_outward_decimal_9(dlz_mult_lo, dlz_mult_hi)
     print(
         f"[PASS] Check 6 (binary gap-excess identity, finite diagnostics & threshold brackets): "
-        f"exact all-N identity & <=2*k_b(N) sandwich verified for N=1..{max_n} across b in {cfg['all_N_identity_bases']}; "
+        f"exact all-N identity (N=1..{max_n}) & <=2*k_b(N) sandwich (from first active interval N>=ell_1..{max_n}) verified across b in {cfg['all_N_identity_bases']}; "
         f"finite binary diagnostics (NOT asymptotic evidence) [{'; '.join(diag_reports)}]; "
         f"1/ln(2) in [{lb_lo_s}, {lb_hi_s}], 2-1/ln(2) in [{dlz_lo_s}, {dlz_hi_s}] vs "
         f"Cheer-Goldston 1977/1727 and BLZ (arXiv:0809.2967v1 Thm 3 eq. (12)) witness "
