@@ -98,6 +98,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-18](#ls-18) | An obstruction from bounded gaps between first indices | Lean | II |
 | [LS-19](#ls-19) | A thin partition for all prescribed patterns and their stabilizing extensions | Lean | II |
 | [LS-20](#ls-20) | Exchangeable color orderings and moments over the remaining pool | Lean | II |
+| [LS-22](#ls-22) | Growing-gap thin repair and limitation of size-only obstructions | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -284,6 +285,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-458](#gf-458) ★ | Global structure of excluded rational Lambert frequencies: odd-denominator attainment, bounded-2-adic finiteness, all-depth stratum finiteness, exact 71-rational E^(1) and 118 exclusions | Lean + written deduction |  |
 | [GF-472](#gf-472) ★ | Quadratic Pisot β-expansion nonnormality for reciprocal Fibonacci, Lucas and Pell sums, and Sylvester-radix exact digit law for Cahen's constant | Written proof |  |
 | [GF-481](#gf-481) ★ | Universal adjacent-bit repulsion for coprime digit sieves and the simply normal 111-free Fermat-free binary constant ξ_F | Written proof |  |
+| [GF-591](#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Lean + written deduction |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -754,7 +756,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-585](#gf-585) | A signed-product criterion on a covering set of ternary cuts | Lean |  |
 | [GF-586](#gf-586) | Half-interval switches and a winding criterion | Lean |  |
 | [GF-587](#gf-587) | Sharp support tests from six bins on the true logarithm split | Lean |  |
+| [GF-589](#gf-589) | Uniform count of exceptional multipliers in every translated interval | Lean + written deduction |  |
+| [GF-590](#gf-590) | Normality of concatenated reciprocal-prime blocks and exponential-collision converse | Lean + written deduction |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
+| [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
 | [CR-03](#cr-03) | Two positive normal numbers with an irrational nonnormal sum, in every base | Lean | III |
@@ -807,6 +812,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-439](#gf-439) | Discrepancy limits on total digit-program indices | Written proof |  |
 | [GF-446](#gf-446) | Matched free-skeleton and logarithmic non-repetition obstructions for the base-six Stoneham gap | Written proof |  |
 | [GF-453](#gf-453) | Elementary cross-clearance matched-model limitation, consecutive-level rigidity and single-real digit splice for α₃,₅ in base six | Written proof |  |
+| [GF-588](#gf-588) | Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -2597,6 +2603,7 @@ Given a sequence of translations, one partition of all odd logarithm terms into 
 - **Asserts:** every prefix, limit law
 - **Phase:** Phase 76
 - **Improved by:** [LS-19](#ls-19)
+- **Used by:** [LS-21](#ls-21)
 - **Related:** [LS-15](#ls-15)
 
 <a id="ls-17"></a>
@@ -2649,6 +2656,7 @@ For any lists of real translations and bounded integer patterns, one partition a
 - **Asserts:** limit law
 - **Phase:** Phase 77
 - **Improves:** [LS-16](#ls-16)
+- **Used by:** [LS-21](#ls-21) · [LS-22](#ls-22)
 - **Related:** [LS-15](#ls-15)
 
 <a id="ls-20"></a>
@@ -2666,6 +2674,23 @@ Under exchangeable draws, for a fixed color multiset on r ≥ 4 positions with e
 - **Proof:** [Results.md](../notes/phase77/Results.md)
 - **Phase:** Phase 77
 - **Related:** [LS-19](#ls-19) · [LS-11](#ls-11)
+
+<a id="ls-22"></a>
+
+### LS-22 · Growing-gap thin repair and limitation of size-only obstructions
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For every prescribed countable real translation list, infinite label set R and countable list of bounded integer patterns, there exists a partition of the positive odd integers into infinite thin classes (count at most max(1, log* X)) preserving the diagonal selection, rational identity (with finite group extras) and base-3m normality family of LS-19 while achieving birth count β(X) ≤ X/(2(log* X − 1)) + log₂ X + 2(log* X)² + 2 log* X + 2 for log* X ≥ 3, defeating the binary steering hypothesis for all k, r with a compact upper-box-dimension-zero binary residual image. Moreover, for any zero-density birth set and prescribed countable translation list, independent uniform weights w_t in [a_{m_t}, (65/64)a_{m_t}] almost surely make every nonempty binary subsum plus every listed translation normal in every integer base b ≥ 2.
+
+**Scope.** Paper proof from the kernel-verified Phase 76 staircase column facts and classical Weyl/Hoeffding/Borel–Cantelli estimates. The random-weight barrier rules out universal refutations based solely on birth positions, the three steering size inequalities and fixed listed translations; the all-thin target and Q79 remain open.
+
+- **Proof:** [README.md](../notes/phase78/Partitions/README.md) · [Results.md](../notes/phase78/Results.md)
+- **Asserts:** limit law, almost every number
+- **Phase:** Phase 78
+- **Computation:** [checker.py](../notes/phase78/Partitions/checker.py)
+- **Uses:** [LS-19](#ls-19)
+- **Related:** [LS-15](#ls-15) · [LS-21](#ls-21)
 
 <a id="gf-126"></a>
 
@@ -6241,6 +6266,25 @@ For the actual binary divisibility-chain Lambert 1-frequency spectrum *S* ⊂ (1
 - **Phase:** Phase 52
 - **Computation:** [phase52_w1_wildcard_sonnet.py](../scripts/phase52_w1_wildcard_sonnet.py)
 - **Related:** [GF-28](#gf-28) · [GF-456](#gf-456) · [GF-472](#gf-472)
+
+<a id="gf-591"></a>
+
+### GF-591 · Shifted reciprocal-prime blocks: nonnormality in every base at least three
+
+**Evidence:** Lean + written deduction · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+Placing each prime's k_b(p)-digit reciprocal block B_b(p) at fractional places p + k_b(p) through p + 2k_b(p) − 1 defines T_b = ∑_p B_b(p) b^(−(p+2k_b(p)−1)). Every site outside the left-extended union carries canonical digit 0 (strictly even at b = 2), giving lim inf f_N(T_b; 0^L) ≥ δ_b = max(0, 1 − 1/log b) for every fixed L ≥ 1 and D⁻(T_b; b) ≥ δ_b. Thus T_b is simply nonnormal in every base b ≥ 4 (decimal δ₁₀ > 0.565705518 > 1/10) and nonnormal in every base b ≥ 3 (ternary T₃ via 000, δ₃ > 0.08976 > 1/27). For shortened lengths ⌊α log_b p⌋, overlap deflation via small prime gaps keeps D⁻(T_{b,α}; b) > 0 at and slightly past α = log b. The discarded-tail remainder R_b = P_b − T_b is isolated explicitly.
+
+**Scope.** Finite shifted-carry isolation, discarded-tail partial-sum identity and uncovered zero-run counting are kernel-verified in Phase78PrimeBlocks.lean. Asymptotic lower densities use PNT, and overlap deflation at α = log b uses Goldston–Pintz–Yıldırım (2011, Theorem 1). Simple normality of T₃ in base 3 and both simple and full normality of T₂ in base 2 remain open for full block lengths.
+
+- **Lean:** [`finite_shifted_carry_lt_inv_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L455) · [`discarded_tail_partial_sum_eq`](../NormalityChecker/Phase78PrimeBlocks.lean#L605) · [`uncovered_zero_run_card_ge`](../NormalityChecker/Phase78PrimeBlocks.lean#L627)
+- **Fully qualified:** `NormalityChecker.Phase78PrimeBlocks.finite_shifted_carry_lt_inv_base`, `NormalityChecker.Phase78PrimeBlocks.discarded_tail_partial_sum_eq`, `NormalityChecker.Phase78PrimeBlocks.uncovered_zero_run_card_ge`
+- **Proof:** [README.md](../notes/phase78/Primes/README.md) · [Results.md](../notes/phase78/Results.md)
+- **Asserts:** eventually
+- **Phase:** Phase 78
+- **External inputs:** Prime Number Theorem (Montgomery–Vaughan 2007, Theorem 6.9) for Theorem 3.3 and Proposition 4.1; Goldston–Pintz–Yıldırım (2011, Theorem 1, arXiv:1103.3986v1) for Proposition 4.2.
+- **Computation:** [check_prime_blocks.py](../notes/phase78/Primes/check_prime_blocks.py)
+- **Related:** [GF-590](#gf-590) · [CC-70](#cc-70)
 
 ## Rational-orbit certificates
 
@@ -14808,7 +14852,7 @@ Let p+q√2=(1+√2)ˡ, P=pq, j=⌊log₃P⌋ and t=3ʲ. For every l ≥ 2 the f
 - **Asserts:** every prefix
 - **Phase:** Phase 71
 - **Computation:** [check.py](../notes/phase71/Pell/check.py)
-- **Used by:** [GF-573](#gf-573) · [GF-579](#gf-579)
+- **Used by:** [GF-573](#gf-573) · [GF-579](#gf-579) · [GF-588](#gf-588)
 - **Related:** [GF-502](#gf-502) · [GF-569](#gf-569) · [GF-570](#gf-570)
 
 <a id="gf-572"></a>
@@ -14844,7 +14888,7 @@ At the rows of GF-571 put a = {tp/q}, τ = t/P and ε = (−1)ˡ. For each real 
 - **Phase:** Phase 71
 - **External inputs:** Birkhoff pointwise ergodic theorem and bounded martingale convergence
 - **Uses:** [GF-571](#gf-571)
-- **Used by:** [GF-574](#gf-574)
+- **Used by:** [GF-574](#gf-574) · [GF-588](#gf-588)
 - **Related:** [GF-197](#gf-197)
 
 <a id="gf-574"></a>
@@ -14863,6 +14907,7 @@ Use a, τ, ε and P as in GF-573. Fix a finite prime set containing 3 and let b*
 - **External inputs:** Schlickewei’s p-adic Subspace Theorem in Bilu, Theorem 2.3 Corvaja and Zannier, Proposition 2, (2.8) for the order step
 - **Computation:** [check.py](../notes/phase71/Pell/check.py)
 - **Uses:** [GF-573](#gf-573)
+- **Used by:** [GF-588](#gf-588)
 - **Related:** [GF-571](#gf-571)
 
 <a id="gf-575"></a>
@@ -14897,6 +14942,7 @@ For p+q√2=(1+√2)ˡ at l ≥ 3 let j = ⌊log₃(pq)⌋ and a = {3ʲ⁻³p/q}
 - **Proof:** [Quadratic.md](../notes/phase72/Quadratic.md)
 - **Asserts:** infinitely often
 - **Phase:** Phase 72
+- **Used by:** [GF-588](#gf-588)
 - **Related:** [GF-571](#gf-571) · [GF-569](#gf-569)
 
 <a id="gf-577"></a>
@@ -15087,6 +15133,44 @@ Split the odd series of log 2 at indices 3ⁱ5ʲ. Add the two sixth-bin indices 
 - **Phase:** Phase 77
 - **Related:** [GF-586](#gf-586)
 
+<a id="gf-589"></a>
+
+### GF-589 · Uniform count of exceptional multipliers in every translated interval
+
+**Evidence:** Lean + written deduction · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For every integer base b ≥ 2, irrational real x, interval I of M ≥ 1 consecutive positive integers, and finite list F of nonempty forbidden base-b words, the number E of multipliers m in I whose base-b expansion eventually avoids every word in F satisfies E ≤ min(M, A_F(k)) whenever bᵏ ≥ (b + 1)M (and bᵏ ≥ (b + 1)(M − 1) for M ≥ 2), in particular at k = 1 + ⌊log_b((b + 1)M)⌋. For one digit in base b ≥ 3 this gives E ≤ (b − 1)(b + 1)^α M^α with sharp exponent α = log_b(b − 1) attained via ∑_{j≥3} b^(−j!) and its complement; for b = 2 every positive multiple has both digits recurrent (E = 0). For any non-extinct forbidden language of growth rate ρ, E = O_{b,F}((1 + log M)^(s−1) M^(log_b ρ)), giving uniform density-one recurrence for fixed word lengths.
+
+**Scope.** The simultaneous cut, finite injection, subword-offset bridge, forbidden-word interval counts, deduplicated union bound, single-digit (b − 1)^k bound and binary recurrence are kernel-verified in Phase78Multipliers.lean. The real-exponent form, factorial sharpness construction and automaton growth bound are proved on paper. Historical priority relative to Alon–Peres (1992) and GF-505 remains open.
+
+- **Lean:** [`common_cut`](../NormalityChecker/Phase78Multipliers.lean#L63) · [`cut_card`](../NormalityChecker/Phase78Multipliers.lean#L220) · [`eventual_card`](../NormalityChecker/Phase78Multipliers.lean#L280) · [`wordAt_subword`](../NormalityChecker/Phase78Multipliers.lean#L296) · [`interval_avoid_card_log`](../NormalityChecker/Phase78Multipliers.lean#L432) · [`eventual_avoid_any_card`](../NormalityChecker/Phase78Multipliers.lean#L440) · [`interval_avoid_digit_card_log`](../NormalityChecker/Phase78Multipliers.lean#L567) · [`binary_exceptional_card_eq_zero`](../NormalityChecker/Phase78Multipliers.lean#L682)
+- **Fully qualified:** `NormalityChecker.Phase78Multipliers.common_cut`, `NormalityChecker.Phase78Multipliers.cut_card`, `NormalityChecker.Phase78Multipliers.eventual_card`, `NormalityChecker.Phase78Multipliers.wordAt_subword`, `NormalityChecker.Phase78Multipliers.interval_avoid_card_log`, `NormalityChecker.Phase78Multipliers.eventual_avoid_any_card`, `NormalityChecker.Phase78Multipliers.interval_avoid_digit_card_log`, `NormalityChecker.Phase78Multipliers.binary_exceptional_card_eq_zero`
+- **Proof:** [README.md](../notes/phase78/Multipliers/README.md) · [Results.md](../notes/phase78/Results.md)
+- **Asserts:** every prefix, eventually, infinitely often
+- **Phase:** Phase 78
+- **External inputs:** Elementary real-exponent conversion, factorial-gap sharpness construction and Fekete/automaton rational generating function bound on paper (Alon–Peres 1992, Corollary 7.2, cited for comparison only).
+- **Computation:** [check.py](../notes/phase78/Multipliers/check.py)
+- **Related:** [GF-505](#gf-505)
+
+<a id="gf-590"></a>
+
+### GF-590 · Normality of concatenated reciprocal-prime blocks and exponential-collision converse
+
+**Evidence:** Lean + written deduction · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For every integer base b ≥ 2, concatenating the k_b(p)-digit reciprocal blocks B_b(p) = ⌊b^(2k_b(p)−1)/p⌋ mod b^(k_b(p)) in increasing prime order yields a base-b normal number C_b^rec. Each length class has at most b integer preimages per block (prime multiplicity 1 in binary and at most ⌈b/2⌉ for b ≥ 3, k ≥ 2), and any subexponential multiplicity cap M(k) = exp(o(k)) suffices. Conversely, for every b ≥ 2 and c > 0 there exists a nonuniformly computable nonincreasing prime block family with values in [b^(k−1), b^k − 2] (k ≥ 2) and multiplicity cap ⌈e^(ck)⌉ whose concatenation fails simple normality in base b.
+
+**Scope.** Finite block dichotomy, carry-free margin, ≤ b preimage cap, binary prime injectivity and prefix-crossing bounds are kernel-verified in Phase78PrimeBlocks.lean. Asymptotic normality and the exponential-collision converse are paper proofs using Chebyshev/PNT and Hoeffding's inequality. No claim is transferred to BC-48 or to the full prime subseries.
+
+- **Lean:** [`blockVal_dichotomy`](../NormalityChecker/Phase78PrimeBlocks.lean#L99) · [`blockVal_le_pow_sub_two`](../NormalityChecker/Phase78PrimeBlocks.lean#L115) · [`card_blockVal_preimage_le_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L204) · [`blockVal_two_injOn_prime`](../NormalityChecker/Phase78PrimeBlocks.lean#L266) · [`prefix_word_count_sub_internal_le`](../NormalityChecker/Phase78PrimeBlocks.lean#L381)
+- **Fully qualified:** `NormalityChecker.Phase78PrimeBlocks.blockVal_dichotomy`, `NormalityChecker.Phase78PrimeBlocks.blockVal_le_pow_sub_two`, `NormalityChecker.Phase78PrimeBlocks.card_blockVal_preimage_le_base`, `NormalityChecker.Phase78PrimeBlocks.blockVal_two_injOn_prime`, `NormalityChecker.Phase78PrimeBlocks.prefix_word_count_sub_internal_le`
+- **Proof:** [README.md](../notes/phase78/Primes/README.md) · [Results.md](../notes/phase78/Results.md)
+- **Asserts:** limit law
+- **Phase:** Phase 78
+- **External inputs:** Prime Number Theorem / Chebyshev prime bounds (Montgomery–Vaughan 2007, Theorem 6.9) and Hoeffding's inequality (1963, §4); Pollack–Vandehey (2015) cited for prior comparison.
+- **Computation:** [check_prime_blocks.py](../notes/phase78/Primes/check_prime_blocks.py)
+- **Related:** [CC-70](#cc-70)
+
 ## Counterexamples and impossibility results
 
 <a id="ls-08"></a>
@@ -15112,6 +15196,23 @@ be the shifted rational prefix of order two. Then ⌊log₇ 186⌋ = 2, the orde
 - **Asserts:** finite range
 - **Phase:** Checkpoint 10
 - **Related:** [LS-02](#ls-02)
+
+<a id="ls-21"></a>
+
+### LS-21 · Binary steering obstruction for thin logarithm partitions
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Let (D_i) be any partition of the positive odd integers with at least two classes, x any real translation and k ≥ 3. If the lattice cuts kj served by class minima contain length-r runs whose starts have upper density strictly exceeding (1 − 3^(−k))^r, then some nonempty proper binary union S makes x + U(E_S) nonnormal in base 3^k. Consequently a chain of births with even gaps at most G gives a failing nonempty proper binary union in base 3^(G+2) (binary LS-18), and every partition built by the LS-16 (posted Theorem 3) and LS-19 single-repair proofs fails even simple normality for some nonempty proper binary union at x = 0 in base 729.
+
+**Scope.** Paper proof using the kernel-verified column facts (T) of Phase 77 for the LS-16 and LS-19 corollaries. Uses coefficients in {0, 1} only and never post-selects the translation; does not refute the all-thin target for growing-gap partitions.
+
+- **Proof:** [README.md](../notes/phase78/Partitions/README.md) · [Results.md](../notes/phase78/Results.md)
+- **Asserts:** limit law
+- **Phase:** Phase 78
+- **Computation:** [checker.py](../notes/phase78/Partitions/checker.py)
+- **Uses:** [LS-16](#ls-16) · [LS-19](#ls-19)
+- **Related:** [LS-15](#ls-15) · [LS-18](#ls-18)
 
 <a id="mw-06"></a>
 
@@ -16028,6 +16129,24 @@ For α<sub>3,5</sub> in base 6 at level *k* ≥ 2 (*q* = 5<sup>*k*</sup>, *D* = 
 - **Computation:** [phase48_c_stoneham_crossing_astra.py](../scripts/phase48_c_stoneham_crossing_astra.py)
 - **Uses:** [GF-444](#gf-444) · [GF-445](#gf-445)
 - **Related:** [GF-365](#gf-365) · [GF-446](#gf-446)
+
+<a id="gf-588"></a>
+
+### GF-588 · Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test
+
+**Evidence:** Written proof · **Subject:** [Ternary quadratic digits, Pell equations and the Cantor set](groups.md#ternary-quadratic)
+
+On the true Pell scales of √2, one grid sequence simultaneously satisfies uniform residue marginals within each parity, every fixed GF-573 projection law, two-coefficient GF-574 separation, o(j) prefix matches across (b, τ, w), exact reduced denominators and Controls §1 congruences, yet avoids the middle-third event at offset 0 on all sufficiently late rows (violating consecutive updates, and hitting offset 1 on relative lower density at least 1/6 of odd rows; a lifted variant avoids both offsets). By contrast, one common tape with short prefixes and eventual avoidance at both covering offsets contradicts a uniform even-row marginal. On the genuine positive sign of GF-576 at i = j − 3, growing row intervals with limiting mean at most 3 suffice for recurrence of digit 2 in √2.
+
+**Scope.** Paper proof using the kernel-verified reader GF-571/GF-576, GF-573, GF-574 and GF-519. The surrogate breaks consecutive updates and changes the exact-zero lattice; no unconditional arbitrarily late success on a genuine Pell coordinate is earned.
+
+- **Proof:** [README.md](../notes/phase78/Pell/README.md) · [Results.md](../notes/phase78/Results.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 78
+- **External inputs:** Schlickewei–Bilu Subspace Theorem (Bilu 2008, arXiv:0907.2098, Theorem 2.3) and Corvaja–Zannier (2003/2005, arXiv:math/0311030v2, Proposition 2, eq. 2.8), via GF-574 and GF-519.
+- **Computation:** [check.py](../notes/phase78/Pell/check.py)
+- **Uses:** [GF-571](#gf-571) · [GF-573](#gf-573) · [GF-574](#gf-574) · [GF-576](#gf-576)
+- **Related:** [GF-519](#gf-519) · [GF-583](#gf-583)
 
 ## Manuscripts
 

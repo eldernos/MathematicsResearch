@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 309 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 77; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 311 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 77; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
 | [Limitations of a proof mechanism](#proof-mechanism-limitation) | 101 |
-| [Limitations of the available information](#information-limitation) | 125 |
+| [Limitations of the available information](#information-limitation) | 127 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 30 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -4263,6 +4263,43 @@ The 309 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** NormalityChecker.Phase76Adversary.universal_background_refuted instantiates this argument for the odd logarithm terms.
 - **Results:** [LS-18](results.md#ls-18) · [LS-19](results.md#ls-19)
 - **Sources:** [Phase76Adversary.lean](../NormalityChecker/Phase76Adversary.lean) · [Results.md](../notes/phase76/Results.md)
+
+<a id="ba-310"></a>
+
+### BA-310 · Joint Pell grid marginals, fixed projections and two-coefficient separation still permit offset-0 avoidance
+
+**Evidence:** Paper proof · **Target:** Recurring ordinary ternary ones at offset 0 of 2√2 (and hence outer trits of √2).
+
+**Blocked mechanism.** Deducing offset-0 hits from uniform parity marginals, fixed GF-573 projections, two-coefficient GF-574 separation, o(j) prefixes, exact reduced denominators and Controls §1 congruences without consecutive updates.
+
+**Statement.** On the true Pell scales of √2, a single grid sequence J simultaneously satisfies all of those single-row observations and still avoids the middle-third event at offset 0 on every sufficiently late row (and a lifted variant avoids both covering offsets 0 and 1).
+
+**Witness or bound.** Sieved small multipliers k = 1 + Mn = P^{o(1)} on the initialized residue with gcd(k(2k − 1), q) = 1 and prescribed lift residue R mod M.
+
+**To bypass.** Retain consecutive row updates (or a common tape across both offsets) together with the initialized numerator and both adjacent denominators, or control a genuine signed average across neighboring rows.
+
+- **Lean scope:** The exact Pell reader is kernel-verified in Phase71Pell and Phase72Parity; the sieved surrogate J and two-offset incompatibility are paper proofs with finite checks in notes/phase78/Pell/check.py.
+- **Results:** [GF-588](results.md#gf-588)
+- **Benchmarks:** [BC-01](constants/bc-01.md)
+- **Sources:** [README.md](../notes/phase78/Pell/README.md) · [check.py](../notes/phase78/Pell/check.py)
+
+<a id="ba-311"></a>
+
+### BA-311 · Birth positions and the three steering size inequalities cannot refute thin normal partitions at density zero
+
+**Evidence:** Paper proof · **Target:** Refuting an all-thin partition of the odd logarithm series for all nonempty proper binary unions.
+
+**Blocked mechanism.** Adaptive binary steering or any universal obstruction using only the birth set, fixed countable translations, and the three size bounds a_m ≤ w(m) ≤ (9/8)a_m and later-born total ≤ (65/512)a_m.
+
+**Statement.** Thin partitions can have birth density zero (LS-22), and for any zero-density birth set and prescribed countable translation list, independent uniform weights in [a_{m_t}, (65/64)a_{m_t}] satisfy all three inequalities yet almost surely make every nonempty binary subsum plus every listed translation normal in every integer base b ≥ 2.
+
+**Witness or bound.** Grouped growing-gap thin repair (β(X) = O(X/log* X)) paired with the continuous random-weight model w_t = a_{m_t}(1 + θ_t/64).
+
+**To bypass.** Use arithmetic structure of the actual class sums beyond those three size inequalities (such as disjointness or the fixed total sum ln 2).
+
+- **Lean scope:** Uses the kernel-verified Phase 76 column facts (T) for the grouped construction; the random-weight barrier is a paper proof.
+- **Results:** [LS-21](results.md#ls-21) · [LS-22](results.md#ls-22)
+- **Sources:** [README.md](../notes/phase78/Partitions/README.md) · [checker.py](../notes/phase78/Partitions/checker.py)
 
 <a id="actual-restriction"></a>
 

@@ -84,6 +84,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 76](#phase-76) |  | 5 | 7 |
 | [Phase 77](#phase-77) |  | 4 | 5 |
 | [After Phase 77 · Consolidation and proof index](#after-phase-77) | 2026-12-16 | 0 | 0 |
+| [Phase 78](#phase-78) |  | 6 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -999,3 +1000,15 @@ tag [`research-phase77`](https://github.com/eldernos/MathematicsResearch/tree/re
 The interval after Phase 77 integrated the Lean modules of Phases 73–77, registered the twenty results, and added an offline proof index with bounded proof search, with no benchmark status changed.
 
 2026-12-16 · 26 commits [`480efeef`…`48c36885`](https://github.com/eldernos/MathematicsResearch/compare/480efeef5f0245f7e87590a4a9b4e9111715f04e~1...48c368852ae5cb5ae2f9336eab583d2d94b0880f)
+
+<a id="phase-78"></a>
+
+## Phase 78
+
+Uniform exceptional-multiplier interval counts (kernel-verified core), reciprocal-prime placement normality vs. base-b ≥ 3 nonnormality (kernel-verified finite core), a joint Pell grid countermodel and two-cut incompatibility, and thin-partition steering vs. growing-gap size-only barriers.
+
+[notes/phase78](../notes/phase78) · [reviews/phase78](../reviews/phase78)
+
+**Results:** [GF-588](results.md#gf-588) · [GF-589](results.md#gf-589) · [GF-590](results.md#gf-590) · [GF-591](results.md#gf-591) · [LS-21](results.md#ls-21) · [LS-22](results.md#ls-22)
+
+**Lean modules first added:** [Phase78Multipliers](../NormalityChecker/Phase78Multipliers.lean) · [Phase78PrimeBlocks](../NormalityChecker/Phase78PrimeBlocks.lean)

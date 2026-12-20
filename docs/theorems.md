@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5336 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5365 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2151 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2180 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -7772,6 +7772,49 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase77Tag.poly_wit_ne_zero`](../NormalityChecker/Phase77Tag.lean#L908) |  |
 | [`Phase77Tag.polyRecurs_iff`](../NormalityChecker/Phase77Tag.lean#L921) [GF-586](results.md#gf-586) | **Centered-polygon equivalence for all cuts (every real).** Nonzero closed centered polygons on arbitrarily late cuts exist iff switches recur iff both outer… |
 | [`Phase77Tag.polyRecurs_half_iff`](../NormalityChecker/Phase77Tag.lean#L945) [GF-586](results.md#gf-586) | **Half-scale polygons and the middle digit (every real).** Nonzero closed centered polygons of `x/2` on arbitrarily late cuts exist iff the digit `1` of `x`… |
+
+### Phase78Multipliers
+
+[`NormalityChecker/Phase78Multipliers.lean`](../NormalityChecker/Phase78Multipliers.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase78Multipliers.common_cut`](../NormalityChecker/Phase78Multipliers.lean#L63) [GF-589](results.md#gf-589) | **C1.** For irrational `x`, `Q ≥ 1` and every start `N`, some cut `n ≥ N` separates `q b^n x` from every integer by more than `1/((b+1)Q)` for all `1 ≤ q ≤… |
+| [`Phase78Multipliers.common_cut_strict`](../NormalityChecker/Phase78Multipliers.lean#L186) | **C1, strict form.** Irrationality removes the equality case. |
+| [`Phase78Multipliers.cut_card`](../NormalityChecker/Phase78Multipliers.lean#L220) [GF-589](results.md#gf-589) | **C2, one cut.** Multipliers of diameter `≤ Q` whose length-`k` codes at a separating cut lie in `A` number at most `\|A\|`, when `b^k ≥ (b+1) Q`. |
+| [`Phase78Multipliers.eventual_card`](../NormalityChecker/Phase78Multipliers.lean#L280) [GF-589](results.md#gf-589) | **C2, eventual form.** If every multiplier in `S` (diameter `≤ Q`, `x` irrational) has its length-`k` code in `A` at all late cuts, then `\|S\| ≤ \|A\|`. |
+| [`Phase78Multipliers.wordAt_subword`](../NormalityChecker/Phase78Multipliers.lean#L296) [GF-589](results.md#gf-589) | **Subword bridge (all reals, leading zeros kept).** For `i + L ≤ k`, the length-`L` word at cut `n + i` is the offset-`i` subword of the length-`k` word at… |
+| [`Phase78Multipliers.mem_avoidingCodes`](../NormalityChecker/Phase78Multipliers.lean#L347) |  |
+| [`Phase78Multipliers.avoidingCodes_mono`](../NormalityChecker/Phase78Multipliers.lean#L353) |  |
+| [`Phase78Multipliers.eventually_mem_avoidingCodes`](../NormalityChecker/Phase78Multipliers.lean#L361) | A multiplier that eventually avoids every word of `F` eventually has its length-`k` code in `avoidingCodes b k F`. |
+| [`Phase78Multipliers.eventual_avoid_finset_card`](../NormalityChecker/Phase78Multipliers.lean#L380) | Finite-set form: multipliers of diameter `≤ Q`, each eventually avoiding every word of `F`, number at most `\|avoidingCodes b k F\|` once `b^k ≥ (b+1) Q`. |
+| [`Phase78Multipliers.interval_avoid_card`](../NormalityChecker/Phase78Multipliers.lean#L403) | **C2 for intervals.** For `S ⊆ {H, …, H + M - 1}` consisting of multipliers that eventually avoid every word of `F`, and `b^k ≥ (b+1) M`: `\|S\| ≤ min (M,… |
+| [`Phase78Multipliers.interval_avoid_card_pred`](../NormalityChecker/Phase78Multipliers.lean#L415) | Sharper form for `M ≥ 2`: only `b^k ≥ (b+1) (M - 1)` is needed. |
+| [`Phase78Multipliers.lt_pow_one_add_log`](../NormalityChecker/Phase78Multipliers.lean#L425) | The displayed choice `k = 1 + ⌊log_b ((b+1) M)⌋` satisfies `b^k > (b+1) M`. |
+| [`Phase78Multipliers.interval_avoid_card_log`](../NormalityChecker/Phase78Multipliers.lean#L432) [GF-589](results.md#gf-589) | **C2 with the displayed `k = 1 + ⌊log_b((b+1)M)⌋`.** |
+| [`Phase78Multipliers.eventual_avoid_any_card`](../NormalityChecker/Phase78Multipliers.lean#L440) [GF-589](results.md#gf-589) | **Union bound.** Multipliers eventually avoiding *at least one* word of `F` number at most `min (M, ∑_{p ∈ F} \|avoidingCodes b k {p}\|)`. |
+| [`Phase78Multipliers.card_avoidingCodes_digit`](../NormalityChecker/Phase78Multipliers.lean#L496) | Exact count for a single forbidden digit: `(b-1)^k` codes of length `k` avoid it. |
+| [`Phase78Multipliers.interval_avoid_digit_card`](../NormalityChecker/Phase78Multipliers.lean#L557) | **C3 upper bound.** Multipliers in an interval eventually avoiding one digit `a < b` number at most `min (M, (b-1)^k)` for any admissible `k`. |
+| [`Phase78Multipliers.interval_avoid_digit_card_log`](../NormalityChecker/Phase78Multipliers.lean#L567) [GF-589](results.md#gf-589) | The same with the displayed `k = 1 + ⌊log_b((b+1)M)⌋`. |
+| [`Phase78Multipliers.binary_digit_frequently`](../NormalityChecker/Phase78Multipliers.lean#L593) | In base two, every positive multiple of an irrational has each digit infinitely often. |
+| [`Phase78Multipliers.binary_digit_frequently'`](../NormalityChecker/Phase78Multipliers.lean#L666) | Frequently form of `binary_digit_frequently`. |
+| [`Phase78Multipliers.binary_exceptional_eq_empty`](../NormalityChecker/Phase78Multipliers.lean#L672) | **C3, binary case.** The set of positive multipliers that eventually avoid a binary digit is empty, so every such exceptional set has cardinality `0`. |
+| [`Phase78Multipliers.binary_exceptional_card_eq_zero`](../NormalityChecker/Phase78Multipliers.lean#L682) [GF-589](results.md#gf-589) | Cardinality form of `binary_exceptional_eq_empty`. |
+
+### Phase78PrimeBlocks
+
+[`NormalityChecker/Phase78PrimeBlocks.lean`](../NormalityChecker/Phase78PrimeBlocks.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase78PrimeBlocks.blockVal_dichotomy`](../NormalityChecker/Phase78PrimeBlocks.lean#L99) [GF-590](results.md#gf-590) | **Base-power dichotomy** (Lemma 1.1(2)). |
+| [`Phase78PrimeBlocks.blockVal_le_pow_sub_two`](../NormalityChecker/Phase78PrimeBlocks.lean#L115) [GF-590](results.md#gf-590) | **Exclusion of `(b-1)^k`** (Lemma 1.1(3)): for `k ≥ 2` every block is `≤ b^k - 2`. |
+| [`Phase78PrimeBlocks.card_blockVal_preimage_le_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L204) [GF-590](results.md#gf-590) | **Lemma 2.1.** Within a length class `[b^(k-1), b^k)` every value of `blockVal` is taken at most `b` times (sharp: `b = 2, k = 4` gives `{13, 14}`). |
+| [`Phase78PrimeBlocks.blockVal_two_injOn_prime`](../NormalityChecker/Phase78PrimeBlocks.lean#L266) [GF-590](results.md#gf-590) | **Binary injectivity** (Lemma 2.1(1)): within a length class `[2^(k-1), 2^k)` the map `blockVal 2` is injective on primes. |
+| [`Phase78PrimeBlocks.prefix_word_count_sub_internal_le`](../NormalityChecker/Phase78PrimeBlocks.lean#L381) [GF-590](results.md#gf-590) | **Lemma 2.3** (finite form). |
+| [`Phase78PrimeBlocks.finite_shifted_carry_lt_inv_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L455) [GF-591](results.md#gf-591) | **Lemma 3.1** (finite carry bound). |
+| [`Phase78PrimeBlocks.discarded_tail_partial_sum_eq`](../NormalityChecker/Phase78PrimeBlocks.lean#L605) [GF-591](results.md#gf-591) | **Proposition 5.1** (finite partial sums). |
+| [`Phase78PrimeBlocks.uncovered_zero_run_card_ge`](../NormalityChecker/Phase78PrimeBlocks.lean#L627) [GF-591](results.md#gf-591) | **Uncovered zero-run bound** (D-5, finite). |
 
 ### PositivePowerRadix
 

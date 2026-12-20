@@ -22,17 +22,17 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 93 | 4 | 25 | 64 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 10 | 0 | 3 | 6 | 1 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 12 | 0 | 5 | 6 | 1 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
-| [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 36 | 12 | 6 | 16 | 2 |
+| [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 37 | 12 | 6 | 17 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 22 | 5 | 7 | 8 | 2 |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 144 | 18 | 30 | 96 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 15 | 1 | 7 | 7 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 16 | 1 | 8 | 7 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 21 | 9 | 1 | 11 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 23 | 9 | 1 | 13 | 0 |
 
 <a id="addition"></a>
 
@@ -562,6 +562,8 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-549](results.md#gf-549) ★ | Exact even-base parity-contrast threshold Π_crit(b) = (b − 2)/(2(b − 1)) (kernel-verified upper bound and algebraic core; Banach extremal measure, computable irrational witness, and two-sided beyond-P excess bounds, BA-301) | Lean + written deduction | eventually |
 | [GF-558](results.md#gf-558) ★ | Resolution of Phase 64 Q4.4: kernel-verified sharp parity excess law lim_{δ→0+} η_b(δ) log_b(1/δ)/δ = 1/(bm) (η'_b(0+) = 0), single-orbit = invariant-measure parity frontier, and strict base-4 one-step Markov ceiling (< 0.307) | Lean + written deduction | eventually |
 | [GF-564](results.md#gf-564) | Exact Takagi-type discrepancy profile Φ_{b,y} of Champernowne's constant (BC-47), exact limit interval [min F_b, max F_b], exact block-end constants β_b (2 ≤ b ≤ 16), and base-10 limsup/liminf enclosures | Written proof | eventually, limit law |
+| [GF-590](results.md#gf-590) | Normality of concatenated reciprocal-prime blocks and exponential-collision converse | Lean + written deduction | limit law |
+| [GF-591](results.md#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Lean + written deduction | eventually |
 
 <a id="euler-number"></a>
 
@@ -679,6 +681,7 @@ One signed inequality on arbitrarily late Pell rows would prove that a specified
 | [GF-583](results.md#gf-583) | Paired Pell cuts and a shifted-grid digit test | Lean | infinitely often |
 | [GF-585](results.md#gf-585) | A signed-product criterion on a covering set of ternary cuts | Lean | infinitely often |
 | [GF-586](results.md#gf-586) | Half-interval switches and a winding criterion | Lean | infinitely often |
+| [GF-588](results.md#gf-588) | Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test | Written proof | eventually, limit law |
 
 <a id="pi-log2-discrepancy"></a>
 
@@ -887,6 +890,7 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-544](results.md#gf-544) ★ † | Multi-base explicit log log N discrepancy lower rates via Evertse–Ferretti (max(R_2, R_3) ≫ log log N eventually, max(R_6, R_{12}) ≫ log log N cofinally; > 30.5x / > 58x tightened; Yaroshevskaya Dec 2026 primary-text audit with priority strictly withheld), zero-external-input trough-depth desert & forced desert-left-edge peaks, (6, 12) terminal-burst countermodels, and Diophantine transfer vs. stretched-exponential countermodel (BA-293) | Written proof | eventually, infinitely often |
 | [GF-553](results.md#gf-553) † | Multi-base spanning-tree (6, 10, 15) upgrade (+37.54%), (6, 12) forward/reverse limsup split (0.40066 Lean-level / 0.68956 paper-level), O(log* X) deep-trough ceiling, and volumetric simplex-vs-box obstruction (BA-299) | Written proof | eventually, infinitely often |
 | [GF-560](results.md#gf-560) ★ † | Kernel-verified joint digit affine-span recurrence, MuStarLE proportional windows, chain-overlap transfer, sparse obstruction, exact x + y cancellation, and explicit Prop-parameterized Schanuel/curve-period applications | Lean | infinitely often, moving window |
+| [GF-589](results.md#gf-589) | Uniform count of exceptional multipliers in every translated interval | Lean + written deduction | every prefix, eventually, infinitely often |
 
 <a id="certificates"></a>
 
@@ -1043,6 +1047,8 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-18](results.md#ls-18) | An obstruction from bounded gaps between first indices | Lean | limit law |
 | [LS-19](results.md#ls-19) | A thin partition for all prescribed patterns and their stabilizing extensions | Lean | limit law |
 | [LS-20](results.md#ls-20) | Exchangeable color orderings and moments over the remaining pool | Lean |  |
+| [LS-21](results.md#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | limit law |
+| [LS-22](results.md#ls-22) | Growing-gap thin repair and limitation of size-only obstructions | Written proof | limit law, almost every number |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

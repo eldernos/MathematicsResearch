@@ -2,7 +2,7 @@
 
 # State of the project
 
-What is proved, by subject, through Phase 77. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
+What is proved, by subject, through Phase 78. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
 
 Evidence labels follow the [verification guide](verification.md). A result marked † rests on a source not yet published after refereeing ([external sources](external-inputs.md)). Cross-model review is not independent human peer review.
 
@@ -22,17 +22,17 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 93 | [CC-51](results.md#cc-51) Word probabilities for five Lambert series |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | [CC-67](results.md#cc-67) Total variation after one and several independent jumps |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | [CC-55](results.md#cc-55) Thin supports and complements in Erdős problem 257 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 10 | [GF-390](results.md#gf-390) Irrational Bernoulli discrepancy maximizers and effective enclosures |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 12 | [GF-390](results.md#gf-390) Irrational Bernoulli discrepancy maximizers and effective enclosures |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | [GF-559](results.md#gf-559) Kernel-verified general-denominator Euler floors (Appendix B1), GF-469 linear 2-adic sharpening (sharp cutoffs 16/32), uniform variable-lag exclusions across even bases (Appendix B2), and n ≥ 449 signed decimal 418/5 transfer |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | [GF-512](results.md#gf-512) Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6 |
-| [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 36 | [GF-567](results.md#gf-567) A square-root alternative for equal outer pairs and middle trits |
+| [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 37 | [GF-567](results.md#gf-567) A square-root alternative for equal outer pairs and middle trits |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 22 | [GF-501](results.md#gf-501) Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 144 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
-| [21 · Several bases and simultaneous digits](#several-bases) | 15 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
+| [21 · Several bases and simultaneous digits](#several-bases) | 16 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
 | [24 · Beyond the main families](#beyond-families) | 42 | [GF-336](results.md#gf-336) Composite Kempner ladders and periodic Stern or Gould weights |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 21 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 23 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
 
 <a id="addition"></a>
 
@@ -1005,6 +1005,8 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 
 **Further results and their history**
 
+- [GF-591](results.md#gf-591) Shifted reciprocal-prime blocks: nonnormality in every base at least three (Lean + written deduction · Phase 78)
+- [GF-590](results.md#gf-590) Normality of concatenated reciprocal-prime blocks and exponential-collision converse (Lean + written deduction · Phase 78)
 - [GF-389](results.md#gf-389) Finite-cycle rational Markov discrepancy and exact-order disjunctivity (Lean + written deduction · Phase 45)
 - [GF-434](results.md#gf-434) Rational Markov discrepancy with subunit edge multipliers (Written proof · Phase 46)
 - [GF-435](results.md#gf-435) An exact octal Markov discrepancy of 23/56 (Exact computation · Phase 46)
@@ -1181,6 +1183,7 @@ In the first N fractional ternary digits of √2 or the golden ratio, let C be t
 - [GF-572](results.md#gf-572) Optimal disjoint cosine drops on initialized Pell blocks (Lean · Phase 71)
 - [GF-370](results.md#gf-370) Ternary lifting and lag constraints for powers of two (Lean + written deduction · Phase 45)
 - [GF-480](results.md#gf-480) Sixth-band balanced-ternary alternation, two-of-three ternary-1 dichotomy, exact Zeckendorf descent under tripling, and finite-state cycle shadowing for φ and √2 (Written proof · Phase 52)
+- [GF-588](results.md#gf-588) Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test (Written proof · Phase 78)
 - [GF-574](results.md#gf-574) Multiplicative separation and short repetitions on Pell rows (Written proof · Phase 71)
 - [GF-570](results.md#gf-570) A signed square-root test from two quadratic carries (Written proof · Phase 70)
 - [GF-473](results.md#gf-473) Exact Ostrowski/Zeckendorf base-b digit automata for φ and √2, harmonic ternary-1 orbit inequality, and finite-state window-relaxation barrier (Written proof · Phase 51)
@@ -1471,6 +1474,7 @@ With zero external inputs across all core theorems (131,901 exact checks): (1) *
 - [GF-484](results.md#gf-484) Exact sharp minimum translate moduli (m = 7, 13, 7; irrational 5, 7, 4), moving-origin π/π² exclusion to 2^(8s/45) and 2^(4s/15), sharp radix-descent constant, and sharp D⁻(π; 16) < 1/3 third-digit threshold ★ (Written proof · Phase 53)
 - [GF-492](results.md#gf-492) Universal all-base pair constant 1/2 (1/m for m shifts), cross-radix shift 1/19, K_b-isometry and rational-division transfers, pinned β_{b,k}, exact m ∈ {5,7,9,11} A₁/A₂ minimax constants, and base-3 p = 7 exclusion ★ (Written proof · Phase 54)
 - [GF-491](results.md#gf-491) Universal base-3 triple (x, 4x, 7x) three-digit recurrence, Marcovecchio logarithmic bounds for ln 2, anchored (L_q, S_{q−1}) Theorem A steering exclusion through q = 243, linear O(D) joint-word collapse, and paired-log engine scorer ★ (Written proof · Phase 54)
+- [GF-589](results.md#gf-589) Uniform count of exceptional multipliers in every translated interval (Lean + written deduction · Phase 78)
 
 <a id="certificates"></a>
 
@@ -1751,3 +1755,5 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [GF-270](results.md#gf-270) Disproof of R_G ≥ M_G, two-term dyadic group classification, sharp overlap/open-group polylog synthesis (μ = Ω = 2, C_t ≤ 1), universal Ω ≤ 2 squared-log floor and partition trade-offs (Written proof · Phase 42)
 - [GF-248](results.md#gf-248) Odd-denominator conservation of the unfinished aggregate, the 0.72 N compression barrier and the positional bound \|U_N\| ≥ (1 − o(1)) N / log N (Written proof · Phase 41)
 - [GF-247](results.md#gf-247) Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) (Written proof · Phase 41)
+- [LS-22](results.md#ls-22) Growing-gap thin repair and limitation of size-only obstructions (Written proof · Phase 78)
+- [LS-21](results.md#ls-21) Binary steering obstruction for thin logarithm partitions (Written proof · Phase 78)

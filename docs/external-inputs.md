@@ -11,7 +11,7 @@ Some registered results combine a proof in this repository with a theorem from a
 | Preprints not yet published after refereeing | 18 | 46 |
 | Public claims without a paper | 3 | 4 |
 | Withdrawn | 0 | 0 |
-| Published after refereeing | 16 | 20 |
+| Published after refereeing | 17 | 22 |
 
 ## Preprints not yet published after refereeing
 
@@ -247,7 +247,7 @@ DOI (conference version) from arXiv metadata, confirmed by Crossref; the journal
 
 Reference from arXiv metadata. The registry attributes the cited Theorem 2.3 to Schlickewei and Bilu (2008).
 
-**Results resting on it:** [GF-536](results.md#gf-536)
+**Results resting on it:** [GF-536](results.md#gf-536) · [GF-588](results.md#gf-588)
 
 <a id="corvaja-zannier-2003"></a>
 
@@ -257,7 +257,7 @@ Reference from arXiv metadata. The registry attributes the cited Theorem 2.3 to 
 
 Reference from Crossref (online 2004, hence the registry's year); published numbering not compared with the cited version.
 
-**Results resting on it:** [GF-514](results.md#gf-514) · [GF-532](results.md#gf-532)
+**Results resting on it:** [GF-514](results.md#gf-514) · [GF-532](results.md#gf-532) · [GF-588](results.md#gf-588)
 
 <a id="ggpy-2006"></a>
 
@@ -288,6 +288,16 @@ Reference from Crossref; published numbering not compared with the cited version
 DOI from arXiv metadata; reference from Crossref.
 
 **Results resting on it:** [GF-226](results.md#gf-226)
+
+<a id="gpy-2011"></a>
+
+### D. A. Goldston; J. Pintz; C. Y. Yıldırım, *Positive proportion of small gaps between consecutive primes*
+
+**Source:** [arXiv:1103.3986v1](https://arxiv.org/abs/1103.3986v1) · **Last checked:** 2026-12-20 · **Published:** Publ. Math. Debrecen 79 (2011), 433–444 · **DOI:** [10.5486/PMD.2011.5092](https://doi.org/10.5486/PMD.2011.5092)
+
+Theorem 1 verified directly on both arXiv v1 and the published journal text (pp. 433–434) during Phase 78 Package D review.
+
+**Results resting on it:** [GF-591](results.md#gf-591)
 
 <a id="granville-soundararajan-1999"></a>
 

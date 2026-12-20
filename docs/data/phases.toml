@@ -2149,6 +2149,6 @@ title = "Phase 78"
 headline = "Uniform exceptional-multiplier interval counts (kernel-verified core), reciprocal-prime placement normality vs. base-b ≥ 3 nonnormality (kernel-verified finite core), a joint Pell grid countermodel and two-cut incompatibility, and thin-partition steering vs. growing-gap size-only barriers."
 review = "review/phases/78.html"
 folders = ["notes/phase78", "reviews/phase78"]
-receipts = ["reviews/phase78/Verification.md"]
+receipts = []
 lean_modules = ["Phase78Multipliers", "Phase78PrimeBlocks"]
 results = ["GF-588", "GF-589", "GF-590", "GF-591", "LS-21", "LS-22"]

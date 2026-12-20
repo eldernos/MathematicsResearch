@@ -139,6 +139,8 @@ modules = [
   "Phase77Original",
   "Phase77Score",
   "Phase77Tag",
+  "Phase78Multipliers",
+  "Phase78PrimeBlocks",
   "AdaptiveLogarithmBounds", "ChebyshevPoleApproximation", "WeightedLambertIdentities",
   "TaylorInnovationTails", "LambertTransitionWindows", "SignedLambertAsymmetry", "HankelDeterminants", "LambertDisjunctivity", "PositivePowerRadix", "Base256Lambert", "PellOstrowskiOrbit",
   "ErdosBorweinArrivals", "GaussianLogarithmRelations", "LogarithmPrimaryCharacters",
