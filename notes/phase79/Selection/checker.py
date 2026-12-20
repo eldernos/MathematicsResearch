@@ -8,12 +8,16 @@ Sections
   A  tower T_j, the count L(X) and the comparison used for empty intervals
   B  B1: tail, admissible-restriction counts, entropy bound, injectivity,
          the asymmetry certificate (no binary subsum representation),
-         and the slow-tail negative control (coefficients 1/m^2)
+         and the slow-tail negative controls (coefficients 1/m^2: singletons,
+         and the separation step for the full image at r = 2)
   C  B2 at the initial scale N = 16 (A = 1280, B = 4096): corrections,
          ratios, box-dimension tail, all 64 admissible restrictions, named
          sign cases and the selected-index-in-the-gap negative control
-  D  B2 at later scales by exponent and modular arithmetic, and the digit
-         mass of the B2 coefficients (negative control for Theorem B3')
+  D  B2 at later scales by exponent and modular arithmetic, the digit
+         mass of the B2 coefficients (negative control for Theorem B3'),
+         the nonterminating variant (failure of the repeated witness and the
+         exact grid property of the single-encoding witness at N = 16), and
+         the reduced denominator of U({5,7,9})
   E  B3 and Theorem B3' (digit mass): square windows, tail bound, the
          averaged-tail identity, hostile masses with long tails and carries
   F  cost comparison: forced count j along N_j versus L(N_j)
@@ -153,7 +157,8 @@ for N in (10, 20, 50, 100, 200, 400):
         lhs = sum(comb(N, i) for i in range(k + 1))
         rhs = Fr(N, k) ** k * (1 + Fr(k, N)) ** N
         check(lhs <= rhs, "entropy N=%d k=%d" % (N, k))
-out("entropy: sum_{i<=k} C(N,i) <= (N/k)^k (1+k/N)^N <= (eN/k)^k checked on a grid of (N,k)")
+out("entropy: sum_{i<=k} C(N,i) <= (N/k)^k (1+k/N)^N checked exactly on a grid of (N,k); "
+    "the further step to (eN/k)^k uses 1+x <= e^x and is not checked")
 
 # B.4 injectivity of U on all subsets: 9 a_{m+2} <= a_m, so later terms total <= a_m/8 < a_m
 for m in range(1, 200, 2):
@@ -190,8 +195,22 @@ gaps_ok = all(pts[i] - pts[i + 1] >= eps for i in range(len(pts) - 1))
 check(gaps_ok, "1/m^2 points eps-separated")
 Ncount = len(pts)
 check(Ncount ** 4 >= 1 / eps, "covering number >= eps^(-1/4) at this scale")
-out("slow-tail control: %d points 1/m^2 (odd 3<=m<=%d) pairwise >= eps apart, eps = 1/%d^2 - 1/%d^2; "
-    "N(eps)^4 >= 1/eps (exponent -> 1/3 as M grows)" % (Ncount, M, M, M + 2))
+out("slow-tail control (singletons only): %d points 1/m^2 (odd 3<=m<=%d) pairwise >= eps apart, "
+    "eps = 1/%d^2 - 1/%d^2; N(eps)^4 >= 1/eps at this one scale" % (Ncount, M, M, M + 2))
+
+# B.7 full admissible image for 1/m^2: one odd index in [M_i, 2M_i] for i = 1, 2,
+# M_1 = 17 (L(17) = 4 >= 2), M_2 = ceil(10 M_1^{3/2}); all sums > 1/(4 M_2^3) apart
+M1 = 17
+M2 = isqrt(100 * M1 ** 3 - 1) + 1           # ceil(sqrt(100 M1^3)) = ceil(10 M1^{3/2})
+check(M2 == 701 and (M2 - 1) ** 2 < 100 * M1 ** 3 <= M2 ** 2, "M_2 = ceil(10 M_1^{3/2})")
+lev1 = [m for m in range(M1, 2 * M1 + 1) if m % 2 == 1]
+lev2 = [m for m in range(M2, 2 * M2 + 1) if m % 2 == 1]
+check(L(M1) >= 2 and all(L(m) >= 2 for m in lev2), "two-level choices admissible")
+sums = sorted(Fr(1, m1 * m1) + Fr(1, m2 * m2) for m1 in lev1 for m2 in lev2)
+sep = Fr(1, 4 * M2 ** 3)
+check(all(sums[i + 1] - sums[i] > sep for i in range(len(sums) - 1)), "two-level sums separated")
+out("slow-tail full image, r=2: %d admissible two-element sums (M_1=%d, M_2=%d) pairwise > 1/(4 M_2^3) apart; "
+    "upper box dimension 1 of the full image is the paper limit r -> infinity, not checked" % (len(sums), M1, M2))
 
 # ============================================================ Section C
 out("== C. B2 at the initial scale N = 16 ==")
@@ -271,8 +290,10 @@ for F in restr16:
     ones_max = max(ones_max, sum(1 for x in dg if x == 1))
     stats["eta=0" if eta0 == 0 else ("eta<0" if eta0 < 0 else "eta>0")] += 1
 check(ones_max <= A, "ones through B-h at most A")
+check(stats == {"eta=0": 4, "eta<0": 60, "eta>0": 0}, "exact-part sign split 4/60/0")
 out("64 admissible restrictions at N=16: exact part eta0 = 0 in %d, < 0 in %d, > 0 in %d; "
-    "|eta0| + 3^{A-B} < 3^{-(B-A-h)} = 3^-%d in all; places %d..%d constant; max ones in places 1..%d = %d <= A = %d"
+    "|eta0| + 3^{A-B} < 3^{-(B-A-h)} = 3^-%d in all (any tail beyond B, bounded, not computed); "
+    "places %d..%d of the exact part constant; max ones in places 1..%d = %d <= A = %d"
     % (stats["eta=0"], stats["eta<0"], stats["eta>0"], B - A - h, A + 1, P, P, ones_max, A))
 out("fraction of ones through B-h at most A/(B-h) = %s" % Fr(A, P))
 
@@ -280,6 +301,8 @@ out("fraction of ones through B-h at most A/(B-h) = %s" % Fr(A, P))
 named = [("empty", []), ("{3}", [3]), ("{3,4099}", [3, 4099]), ("{5}", [5]),
          ("{9}", [9]), ("{5,7,11}", [5, 7, 11]), ("gap {5,21}", [5, 21])]
 rvals = {}
+signs = {}
+want_sign = {"empty": 0, "{3}": 1, "{3,4099}": -1, "{5}": -1, "{9}": 1, "{5,7,11}": -1}
 for name, Dset in named:
     for m in Dset:
         check(sum(1 for x in Dset if x <= m) <= L(m), "admissible %s" % name)
@@ -303,12 +326,16 @@ for name, Dset in named:
         out("  %-10s selected 21 in (16,4096]: places A+1..B-h contain %d zeros, %d ones, %d twos (claim not applicable)"
             % (name, run.count(0), ones_run, run.count(2)))
         continue
+    signs[name] = sign
+    check(sign == want_sign[name], "expected sign %s" % name)
     want = 0 if sign >= 0 else 2
     check(all(x == want for x in run), "named run %s" % name)
     window = "".join(map(str, dg[A - 4:A])) + "|" + "".join(map(str, dg[A:A + 6]))
     out("  %-10s sign(eta)=%+d  places A-3..A | A+1..A+6: %s" % (name, sign, window))
 check(rvals["{3}"] == rvals["{3,4099}"], "same grid point r for {3} and {3,4099}")
-out("  {3} and {3,4099} share r_N and lie on opposite sides of the grid point (borrow changes places <= A)")
+check(signs["{3}"] == 1 and signs["{3,4099}"] == -1, "opposite sides of the grid point")
+out("  signs asserted (+1 from eta0 = 0 and future encodings F > 0); {3} and {3,4099} share r_N and lie "
+    "on opposite sides of the grid point (borrow changes places <= A)")
 
 # ============================================================ Section D
 out("== D. B2 at later scales (exponent and modular arithmetic) ==")
@@ -376,6 +403,36 @@ for m in (5, 7, 11, 25, 27, 35):
     samp.append("%d:%d/%d,%d/%d" % (m, rm, mp, em, mp))
     check((rm == 0) == (mp == 1) and (em == 0) == (mp == 1), "scale 3 sample m=%d" % m)
 out("scale 3 (N=2^36) samples m:{3^A a_m}, 3^B e: " + " ".join(samp))
+# nonterminating variant delta'_{N,m} = 3^-A {3^A a_m}
+# (1) repeated witness fails: at D = {5}, j = 2 the old scale-1 correction scaled by 3^{A_2}
+r1 = (2 * pow(3, A - 5, 5)) % 5                      # {3^{A_1} a_5} = r1/5
+old = (pow(3, A2 - A, 5) * r1) % 5                   # {3^{A_2} delta'_{16,5}} = old/5
+check(A2 % 4 == 0 and old == 4 and (2 * pow(3, A2 - 5, 5)) % 5 == 4, "old residue 4/5 at j=2")
+# (2) single encoding at N = 16: matched differences lie on 3^-A Z exactly
+ok_grid = True
+for m in odd_upto(N - 1):
+    dprime = frac_part(a(m) * 3 ** A) / 3 ** A
+    diff = Fr(1, 3 ** ((N + m - 1) ** 2)) + dprime - a(m)
+    if (diff * 3 ** A).denominator != 1:
+        ok_grid = False
+check(ok_grid, "single-encoding matched differences on 3^-A Z")
+ok64 = True
+for F in restr16:
+    z = sum((Fr(1, 3 ** ((N + m - 1) ** 2)) + frac_part(a(m) * 3 ** A) / 3 ** A - a(m) for m in F), Fr(0))
+    if (z * 3 ** A).denominator != 1:
+        ok64 = False
+check(ok64, "single encoding: all 64 restrictions exactly on 3^-A Z")
+# control: with the truncated corrections the matched difference keeps the rounding e_{N,m}
+check(all(((Fr(1, 3 ** ((N + m - 1) ** 2)) + Fr(dnum[m], 3 ** B) - a(m)) * 3 ** A).denominator != 1
+          for m in (5, 7, 11, 13, 15)), "truncated corrections leave an off-grid rounding")
+out("nonterminating variant: repeated witness fails at D={5}, j=2 ({3^{A_2} delta'_{16,5}} = %d/5); "
+    "single encoding puts every matched difference for odd m<=15 and all 64 restrictions exactly on 3^-A Z "
+    "(tails beyond B bounded in the proof, not computed); control: truncated corrections stay off that grid "
+    "for m = 5, 7, 11, 13, 15" % old)
+# reduced denominator of U({5,7,9}) after removing threes (LS-22 residual image, Section 5.3)
+q579 = (a(5) + a(7) + a(9)).denominator
+check(three_free(q579)[1] == 35, "U({5,7,9}) three-free denominator 35")
+out("U({5,7,9}): three-free part of the reduced denominator = %d" % three_free(q579)[1])
 
 # ============================================================ Section E
 out("== E. B3 and the digit-mass criterion ==")
@@ -441,7 +498,8 @@ check(max(mu_h2.values()) >= 16, "carries: large multiplicity at one position")
 out("hostile masses: tails = 3^-k^2 + 3^-(k^2+2^k) (last place unbounded); "
     "carries = 3^-k^2 + 2*3^-q(k), q(k) the least power of 4 >= 4k^2 (max multiplicity %d)" % max(mu_h2.values()))
 check(digits(Fr(1, 2), 1, 50) == [1] * 50, "1/2 = 0.111..._3")
-out("control: y = 1/2 has digit mass density 1 yet x + 1/2 is normal for normal x (criterion sufficient, not necessary)")
+out("control: places 1..50 of y = 1/2 are all 1 (digit mass density 1); normality of x + 1/2 is Phase 75 "
+    "Lemma 2 (rational translation), not tested here")
 
 # ============================================================ Section F
 out("== F. Cost along the B2 scales ==")
