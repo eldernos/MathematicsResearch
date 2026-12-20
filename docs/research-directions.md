@@ -1,10 +1,12 @@
 # Research directions after Phase 77
 
-*Research questions and proposed tests · 16 December 2026*
+*Research questions and proposed tests · 19 December 2026*
 
 Can we prove that **one specified digit recurs infinitely often** in a familiar constant in a base of at least three? A first target is the digit 1 in the ternary expansion of ln 2. We would also count a proof for a different named digit, constant or base as progress. A prediction about an unspecified digit has a different meaning. In any infinite digit string over a finite alphabet at least one digit must recur.
 
 The [research frontier](research-frontier.md) records results by phase. This page suggests what to try next. The [benchmark tables](benchmarks/progress.md), [open problems](open-problems.md) and [result registry](results.md) give the current evidence and scope.
+
+The [roadmap for Phases 78–83](research-roadmap.md) pairs the named-digit problem with a second question. **Which arithmetic properties can we recover by changing how a number is represented?** Start with [the same reciprocal-prime blocks in different positions](prime-representations.md). Then compare [multipliers, joint digit tails, algebraic bases and analytic series](representation-geometry.md). A theorem about algebraic degree, independence or the cost of conversion can stand on its own even when the digit question stays open.
 
 ## 1. Test the original logarithm
 

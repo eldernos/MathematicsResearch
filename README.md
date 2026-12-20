@@ -14,7 +14,7 @@ The [kernel-verified equivalence](NormalityChecker/AdditionSpectrum.lean#L1486) 
 
 **[Assess the results](https://eldernos.github.io/MathematicsResearch/results/)** · **[Use a method or tool](https://eldernos.github.io/MathematicsResearch/tools/)** · **[Learn the concepts](https://eldernos.github.io/MathematicsResearch/learn/)** · [Search](https://eldernos.github.io/MathematicsResearch/search/) · [Catalogue](https://eldernos.github.io/MathematicsResearch/catalogue/) · [Research site](https://eldernos.github.io/MathematicsResearch/) · [Verify](#reproduce-and-review)
 
-[State of the project](docs/state.md) · [Research directions](docs/research-directions.md) · [Three preprints through Phase 77](docs/phase77.md) · [Offline proof search](docs/engine/proof/README.md)
+[State of the project](docs/state.md) · [Research directions](docs/research-directions.md) · [Roadmap for Phases 78–83](docs/research-roadmap.md) · [Three preprints through Phase 77](docs/phase77.md) · [Offline proof search](docs/engine/proof/README.md)
 
 The project began with an attempt to understand the binary digits of ln 2 through the arithmetic of its rational approximations. It grew into a study of when arithmetic structure forces or prevents normality, pursued through the four objectives below: prove normality, prove nonnormality, describe digit distributions exactly, and prove that given methods cannot succeed. Each claim carries an evidence label, and [verification](docs/verification.md) explains how each kind is checked.
 
