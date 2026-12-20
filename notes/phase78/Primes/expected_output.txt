@@ -12,7 +12,7 @@ T_10     first 20 digits: 0.00530201000090760058
 Base b= 2 (1 <= k <= 14): max_int_mult=2 <= 2 (witness k=4, block='1001', n=[13, 14]); max_prime_mult=1 (witness k=2, block='00', p=[2])
 Base b= 3 (1 <= k <=  8): max_int_mult=3 <= 3 (witness k=4, block='1002', n=[73, 74, 75]); max_prime_mult=2 (witness k=7, block='1001021', p=[2087, 2089])
 Base b=10 (1 <= k <=  4): max_int_mult=10 <= 10 (witness k=3, block='102', n=[971, 972, 973, 974, 975, 976, 977, 978, 979, 980]); max_prime_mult=3 (witness k=4, block='1214', p=[8231, 8233, 8237])
-Verified Lemma 2.2 exact prefix decomposition (overlapping words, partial classes, incomplete final block, crossing starts) for b in {2,3,10}, L in {1,2,3}, all 1 <= N <= 180.
+Verified Lemma 2.3 prefix decomposition (sum-of-minima & coarse crossing bounds, orbit-vs-interior gap) on 3 words per base for b in {2,3,10} (L in {1,2,3}), all 1 <= N <= 180.
 
 === CHECK 3: Exact discarded-tail identity R_b = P_b - T_b & negative control ===
 Verified exact Fraction identity sum_{p<=80} (1/(p b^p) - B_b(p) b^{-(p+2k-1)}) = 1_{b prime} b^{-(b+1)} + sum_{p<=80, p not| b} ((b^{2k-1} mod p)/p) b^{-(p+2k-1)} for b in {2,3,4,5,6,10}.
@@ -27,19 +27,19 @@ Ternary T_3 places 1..40: 0.0010001210000220000120100101000100012100
 Decimal T_10 places 103..114: '099970094317' (101->'990' at 104..106 + 103->'970' at 106..108 -> '99970'; gap 0 at 109; 107->'934' at 110..112 + 109->'917' at 112..114 -> '94317').
 Decimal carry witness into unplaced site: twin primes 10007->'99930' (10012..10016) and 10009->'99910' (10014..10018) force d_10011(T_10) = 1 even though e(9973)=9980 < 10011 < 10012=a(10007).
 Deliberate-collision controls: 3x'90' at starts 3,4,5 -> 0.009990 (vs 0.909090 concatenated); 3x'95' at starts 3,4,5 -> 0.010545 (carry reaches a_1-1=2, never a_1-2=1); b=2 strictness negative control reaches {2^0 x} = 1/2 (d_1=1) if B_j <= 2^k-1 is relaxed to B_j <= 2^k.
-Hostile exponential-collision control (b=2, 2<=k<=11, 3004 digits): verified exact finite binomial-KL inequality; sample 75%-zero pool needed max multiplicity 6 through k=11, yielding finite prefix zero fraction 2239/3004 > 37/50 > 1/2 (illustrative of proved asymptotic lower bound > 1/2).
+Hostile exponential-collision control (Theorem 2.5 at b=2, c=1/2, t=1/8, 2<=k<=12, 6064 digits): verified 84 exact binomial-KL inequalities, range [2^(k-1), 2^k-2], nonincreasing order, and cap max M_k = 3 <= ceil(e^(k/2)); illustrative finite prefix zero fraction 3928/6064 > 7/12 > 1/2.
 
 === CHECK 5: Certified rational threshold intervals across bases & finite diagnostics ===
 Certified rational brackets (0 floating-point trust):
-  b= 2: 693147180/1000000000 < log(2) < 693147181/1000000000 < 1 => bound = 0 < 1/2 (INCONCLUSIVE)
-  b= 3: 89760773/1000000000 < 1-1/log(3) < 89760774/1000000000 < 1/3 => >0 proved, simple normality INCONCLUSIVE
-  b= 4: 1/4 < 278652479/1000000000 < 1-1/log(4) < 278652480/1000000000 => SIMPLE NONNORMALITY SETTLED (all b >= 4)
-  b=10: 1/10 < 565705518/1000000000 < 1-1/log(10) < 565705519/1000000000 => SIMPLE NONNORMALITY SETTLED (D^- > 465705518/1000000000)
+  b= 2: 693147180/1000000000 < log(2) < 693147181/1000000000 < 1 => delta_2 = 0 < 1/2 (simple & full normality OPEN)
+  b= 3: 1/27 < 89760773/1000000000 < 1-1/log(3) < 89760774/1000000000 < 1/9 < 1/3 => FULL NONNORMALITY SETTLED via 0^3 (D^- > 89760773/10^9); simple normality OPEN
+  b= 4: 1/4 < 278652479/1000000000 < 1-1/log(4) < 278652480/1000000000 => SIMPLE & FULL NONNORMALITY SETTLED (all b >= 4; D^-(T_4;4) > 278652479/10^9)
+  b=10: 1/10 < 565705518/1000000000 < 1-1/log(10) < 565705519/1000000000 => SIMPLE & FULL NONNORMALITY SETTLED (D^-(T_10;10) > 565705518/10^9)
 
-Finite-prefix diagnostic at N = 1000 (STRICTLY FINITE MEASUREMENTS; inconclusive for b=2,3 asymptotics):
-  b= 2: M_N=1457, M_N^clip=1435, |U_N|= 906, |U_N^ext|= 937, N-|U_N^ext|=  63, actual Z_N= 534 (Z_N/N = 534/1000 vs 1/b = 1/2)
-  b= 3: M_N= 958, M_N^clip= 947, |U_N|= 758, |U_N^ext|= 825, N-|U_N^ext|= 175, actual Z_N= 473 (Z_N/N = 473/1000 vs 1/b = 1/3)
-  b= 4: M_N= 760, M_N^clip= 755, |U_N|= 652, |U_N^ext|= 749, N-|U_N^ext|= 251, actual Z_N= 498 (Z_N/N = 498/1000 vs 1/b = 1/4)
-  b=10: M_N= 475, M_N^clip= 473, |U_N|= 446, |U_N^ext|= 580, N-|U_N^ext|= 420, actual Z_N= 585 (Z_N/N = 585/1000 vs 1/b = 1/10)
+Finite-prefix Lemma 3.2, uncovered-run, and 0^L diagnostic at N = 1000 (STRICTLY FINITE MEASUREMENTS; inconclusive for b=2 normality and b=3 simple normality):
+  b= 2: M_N=1457, M_N^clip=1435, M_N^ext_clip=1602, #U_N= 906, #U_N^ext= 937, N-#U_N^ext=  63 (runs=22 <= 169), Z_N= 534, N*f_N(000)=161
+  b= 3: M_N= 958, M_N^clip= 947, M_N^ext_clip=1114, #U_N= 758, #U_N^ext= 825, N-#U_N^ext= 175 (runs=50 <= 169), Z_N= 473, N*f_N(000)=185
+  b= 4: M_N= 760, M_N^clip= 755, M_N^ext_clip= 922, #U_N= 652, #U_N^ext= 749, N-#U_N^ext= 251 (runs=65 <= 169), Z_N= 498, N*f_N(000)=213
+  b=10: M_N= 475, M_N^clip= 473, M_N^ext_clip= 641, #U_N= 446, #U_N^ext= 580, N-#U_N^ext= 420 (runs=100 <= 169), Z_N= 585, N*f_N(000)=328
 
 ALL PHASE 78 PACKAGE D CHECKS PASSED.

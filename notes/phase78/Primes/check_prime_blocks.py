@@ -303,6 +303,11 @@ def check_2_preimage_multiplicity() -> None:
                 require(len(ps) <= b, f"prime multiplicity exceeded b at b={b}, k={k}")
                 if b == 2:
                     require(len(ps) == 1, f"binary prime map failed injectivity at k={k}, ps={ps}")
+                if b >= 3 and k >= 2:
+                    require(
+                        len(ps) <= (b + 1) // 2,
+                        f"prime multiplicity exceeded ceil(b/2) at b={b}, k={k}",
+                    )
                 if len(ps) > max_prime_mult:
                     max_prime_mult = len(ps)
                     max_prime_witness = (k, digits_to_str(pad_base_b(val, k, b)), ps)
@@ -312,7 +317,7 @@ def check_2_preimage_multiplicity() -> None:
             f"max_prime_mult={max_prime_mult} (witness k={max_prime_witness[0]}, block='{max_prime_witness[1]}', p={max_prime_witness[2]})"
         )
 
-    # 2b. Exhaustive check of Lemma 2.2 (overlapping words, partial length classes, incomplete final blocks, crossing starts)
+    # 2b. Check of Lemma 2.3 (overlapping words, partial length classes, incomplete final blocks, crossing starts)
     primes_600 = primes_up_to(600)
     for b, test_words in [
         (2, [[0], [0, 0], [1, 0, 1]]),
@@ -351,17 +356,21 @@ def check_2_preimage_multiplicity() -> None:
                 internal_sum = sum(block_nu[: j_idx - 1])
                 k_j = lengths[j_idx - 1]
                 diff_orbit = orbit_hits - internal_sum
+                sharper_cap = sum(min(lengths[m], lw - 1) for m in range(j_idx - 1)) + (
+                    n_cut - cum_s[j_idx - 1]
+                )
+                coarse_cap = (j_idx - 1) * (lw - 1) + k_j
                 require(
-                    0 <= diff_orbit <= (j_idx - 1) * (lw - 1) + k_j,
-                    f"Lemma 2.2 orbit decomposition failed at b={b}, w={w}, N={n_cut}",
+                    0 <= diff_orbit <= sharper_cap <= coarse_cap,
+                    f"Lemma 2.3 orbit decomposition failed at b={b}, w={w}, N={n_cut}",
                 )
                 require(
                     0 <= orbit_hits - prefix_hits <= lw - 1,
                     f"orbit vs prefix count gap exceeded L-1 at b={b}, w={w}, N={n_cut}",
                 )
     print(
-        "Verified Lemma 2.2 exact prefix decomposition (overlapping words, partial classes, incomplete final block, "
-        "crossing starts) for b in {2,3,10}, L in {1,2,3}, all 1 <= N <= 180."
+        "Verified Lemma 2.3 prefix decomposition (sum-of-minima & coarse crossing bounds, orbit-vs-interior gap) "
+        "on 3 words per base for b in {2,3,10} (L in {1,2,3}), all 1 <= N <= 180."
     )
 
 
@@ -489,7 +498,7 @@ def check_4_overlaps_carries_and_controls() -> None:
     toy_carry = Fraction(95, 10**4) + Fraction(95, 10**5) + Fraction(95, 10**6)
     require(toy_carry == Fraction(10545, 10**6), "toy carry into a_1 - 1")
     # Binary strictness negative control at i = 1:
-    # Valid max blocks B_j = 2^k - 1 (k=2, B_j=3) at distinct starts a = 3, 4, ..., 12 give < 1/2 (d_1 = 0).
+    # Valid max blocks B_j = 2^k - 1 (k=2, B_j=3) at distinct starts a = 3, 4, ..., 14 give < 1/2 (d_1 = 0).
     # Hypothetical unclipped blocks B_j = 2^k = 4 at starts a = 3..infinity sum to 4 * 2^-4 / (1 - 1/2) = 1/2 (d_1 = 1!).
     bin_valid = sum((Fraction(3, 2 ** (a + 1)) for a in range(3, 15)), Fraction(0))
     bin_unclipped_inf = Fraction(4, 2**4) / (1 - Fraction(1, 2))
@@ -500,8 +509,12 @@ def check_4_overlaps_carries_and_controls() -> None:
         "b=2 strictness negative control reaches {2^0 x} = 1/2 (d_1=1) if B_j <= 2^k-1 is relaxed to B_j <= 2^k."
     )
 
-    # 4e. Hostile exponential-collision control: check the exact finite binomial-KL lower bound
-    # binom(m, r) * (b - 1)^(m - r) >= b^m / (m + 1) * (p/q)^r * ((1-p)/(1-q))^(m-r)
+    # 4e. Hostile exponential-collision control (Theorem 2.5):
+    # (i) check the exact finite binomial-KL lower bound
+    #     binom(m, r) * (b - 1)^(m - r) >= b^m / (m + 1) * (p/q)^r * ((1-p)/(1-q))^(m-r),
+    # (ii) run the exact nonincreasing rational-t construction of Theorem 2.5 for b = 2, c = 1/2 < log 2
+    #      (eta = 1/12, rational t = 1/8 in (eta, 2*eta), threshold K_0 = 6) across 2 <= k <= 12,
+    #      verifying range [2^(k-1), 2^k - 2], nonincreasing order, and cap M_k <= ceil(e^(c*k)).
     from math import comb
 
     for b in [2, 3, 10]:
@@ -516,38 +529,73 @@ def check_4_overlaps_carries_and_controls() -> None:
                     * (((1 - p) / (1 - q)) ** (m - r))
                 )
                 require(lhs >= rhs_exact_kl, f"exact binomial-KL bound failed at b={b}, m={m}, r={r}")
-    # Concrete finite demonstration in binary (b=2) with bias q >= 3/4 on middle bits for k = 6..11:
+
     primes_4096 = primes_up_to(4095)
     hostile_digits: list[int] = []
-    max_ratio_check = Fraction(0)
-    for k in range(2, 12):
+    max_mult_seen = 0
+    # Lower bound e > 1 + 1 + 1/2 + 1/6 + 1/24 + 1/120 = 163/60 certifies M_k^2 < (163/60)^k < e^k => M_k <= ceil(e^(k/2)).
+    e_lo = Fraction(163, 60)
+    for k in range(2, 13):
         pk = [p for p in primes_4096 if 2 ** (k - 1) <= p < 2**k]
-        if k < 6:
-            # Identity on finite initial classes (multiplicity 1)
-            for p in pk:
-                hostile_digits.extend(pad_base_b(p, k, 2))
+        class_images: list[list[int]] = []
+        if k == 2:
+            # Theorem 2.5 base case (b, k) = (2, 2): P_2 = {2, 3} -> '10' (value 2 in [2, 2]).
+            class_images = [[1, 0] for _ in pk]
+        elif k < 6:
+            # Theorem 2.5 finite classes 3 <= k < K_0: strictly decreasing injection into [2^(k-1), 2^k - 2].
+            top_val = (2**k) - 2
+            class_images = [pad_base_b(top_val - idx, k, 2) for idx, _ in enumerate(pk)]
         else:
+            # Theorem 2.5 large classes k >= K_0 = 6 with rational t = 1/8 in (1/12, 1/6):
+            # exact r = ceil((1/2 + 1/8) * m) = ceil(5*m / 8) zeros in middle m = k - 2 bits,
+            # ordered in decreasing lexicographic order inside {1} x {0, 1}^(k-2) x {0}.
             m = k - 2
-            r_min = (3 * m + 3) // 4  # >= 75% zeros in middle m bits
+            r_exact = (5 * m + 7) // 8
             pool: list[list[int]] = []
-            for mask in range(2**m):
+            for mask in range((2**m) - 1, -1, -1):
                 mid = pad_base_b(mask, m, 2)
-                if mid.count(0) >= r_min:
+                if mid.count(0) == r_exact:
                     pool.append([1] + mid + [0])
-            mult_k = (len(pk) + len(pool) - 1) // len(pool)
-            for idx, _ in enumerate(pk):
-                hostile_digits.extend(pool[idx // mult_k])
-            max_ratio_check = max(max_ratio_check, Fraction(mult_k, 1))
+            require(len(pool) == comb(m, r_exact), "exact pool size binom(m, r)")
+            mult_k = max(1, (len(pk) + len(pool) - 1) // len(pool))
+            class_images = [pool[idx // mult_k] for idx in range(len(pk))]
+
+        # Verify Theorem 2.5(1)-(2) invariants on every class 2 <= k <= 12:
+        vals = [digits_to_int(img, 2) for img in class_images]
+        require(
+            all(len(img) == k and (2 ** (k - 1)) <= v <= (2**k) - 2 for img, v in zip(class_images, vals)),
+            f"Theorem 2.5 range [2^(k-1), 2^k - 2] violated at k={k}",
+        )
+        require(
+            all(vals[i] >= vals[i + 1] for i in range(len(vals) - 1)),
+            f"Theorem 2.5 nonincreasing order violated at k={k}",
+        )
+        if k >= 6:
+            require(
+                all(img[0] == 1 and img[-1] == 0 for img in class_images),
+                f"Theorem 2.5 boundary digits 1..0 violated at k={k}",
+            )
+        counts_by_val: dict[int, int] = {}
+        for v in vals:
+            counts_by_val[v] = counts_by_val.get(v, 0) + 1
+        class_mult = max(counts_by_val.values())
+        require(
+            Fraction(class_mult * class_mult, 1) < (e_lo**k),
+            f"Theorem 2.5 exponential cap M_k <= ceil(e^(k/2)) violated at k={k}",
+        )
+        max_mult_seen = max(max_mult_seen, class_mult)
+        for img in class_images:
+            hostile_digits.extend(img)
+
     z_hostile = hostile_digits.count(0)
     require(
-        Fraction(z_hostile, len(hostile_digits)) > Fraction(74, 100),
-        "hostile zero fraction check",
+        Fraction(z_hostile, len(hostile_digits)) > Fraction(7, 12),
+        "hostile zero fraction must exceed 1/2 + eta = 7/12 on tested prefix",
     )
     print(
-        f"Hostile exponential-collision control (b=2, 2<=k<=11, {len(hostile_digits)} digits): "
-        f"verified exact finite binomial-KL inequality; sample 75%-zero pool needed max multiplicity {int(max_ratio_check)} "
-        f"through k=11, yielding finite prefix zero fraction {z_hostile}/{len(hostile_digits)} > 37/50 > 1/2 "
-        "(illustrative of proved asymptotic lower bound > 1/2)."
+        f"Hostile exponential-collision control (Theorem 2.5 at b=2, c=1/2, t=1/8, 2<=k<=12, {len(hostile_digits)} digits): "
+        f"verified 84 exact binomial-KL inequalities, range [2^(k-1), 2^k-2], nonincreasing order, and cap max M_k = {max_mult_seen} <= ceil(e^(k/2)); "
+        f"illustrative finite prefix zero fraction {z_hostile}/{len(hostile_digits)} > 7/12 > 1/2."
     )
 
 
@@ -563,13 +611,20 @@ def check_5_base_thresholds_and_diagnostics() -> None:
         Fraction(693147180, 1000000000) < log2_lo < log2_hi < Fraction(693147181, 1000000000),
         "log 2 nine-digit bracket",
     )
-    # b = 3: 89760773/1000000000 < 1 - 1/log(3) < 89760774/1000000000 < 1/3
+    # b = 3: 1/27 < 89760773/1000000000 < 1 - 1/log(3) < 89760774/1000000000 < 1/9 < 1/3
     require(Fraction(1) < log3_lo and log3_hi < Fraction(3, 2), "1 < log 3 < 3/2")
+    require((Fraction(11, 4) ** 13) < (3**12), "elementary (11/4)^13 < 3^12 => log 3 > 13/12")
     lb3_lo = 1 - Fraction(1, log3_lo)
     lb3_hi = 1 - Fraction(1, log3_hi)
     require(
-        Fraction(89760773, 1000000000) < lb3_lo < lb3_hi < Fraction(89760774, 1000000000) < Fraction(1, 3),
-        "ternary nine-digit bracket",
+        Fraction(1, 27)
+        < Fraction(89760773, 1000000000)
+        < lb3_lo
+        < lb3_hi
+        < Fraction(89760774, 1000000000)
+        < Fraction(1, 9)
+        < Fraction(1, 3),
+        "ternary nine-digit & L=3 full-nonnormality bracket",
     )
 
     # b = 4: 1/4 < 278652479/1000000000 < 1 - 1/log(4) < 278652480/1000000000
@@ -590,17 +645,36 @@ def check_5_base_thresholds_and_diagnostics() -> None:
     )
 
     print("Certified rational brackets (0 floating-point trust):")
-    print("  b= 2: 693147180/1000000000 < log(2) < 693147181/1000000000 < 1 => bound = 0 < 1/2 (INCONCLUSIVE)")
-    print("  b= 3: 89760773/1000000000 < 1-1/log(3) < 89760774/1000000000 < 1/3 => >0 proved, simple normality INCONCLUSIVE")
-    print("  b= 4: 1/4 < 278652479/1000000000 < 1-1/log(4) < 278652480/1000000000 => SIMPLE NONNORMALITY SETTLED (all b >= 4)")
-    print("  b=10: 1/10 < 565705518/1000000000 < 1-1/log(10) < 565705519/1000000000 => SIMPLE NONNORMALITY SETTLED (D^- > 465705518/1000000000)")
+    print("  b= 2: 693147180/1000000000 < log(2) < 693147181/1000000000 < 1 => delta_2 = 0 < 1/2 (simple & full normality OPEN)")
+    print(
+        "  b= 3: 1/27 < 89760773/1000000000 < 1-1/log(3) < 89760774/1000000000 < 1/9 < 1/3 => "
+        "FULL NONNORMALITY SETTLED via 0^3 (D^- > 89760773/10^9); simple normality OPEN"
+    )
+    print(
+        "  b= 4: 1/4 < 278652479/1000000000 < 1-1/log(4) < 278652480/1000000000 => "
+        "SIMPLE & FULL NONNORMALITY SETTLED (all b >= 4; D^-(T_4;4) > 278652479/10^9)"
+    )
+    print(
+        "  b=10: 1/10 < 565705518/1000000000 < 1-1/log(10) < 565705519/1000000000 => "
+        "SIMPLE & FULL NONNORMALITY SETTLED (D^-(T_10;10) > 565705518/10^9)"
+    )
 
-    # Finite prefix diagnostics (N = 1000) for b = 2, 3, 4, 10 comparing union vs multiplicity vs actual Z_N
+    # Finite prefix diagnostics (N = 1000) for b = 2, 3, 4, 10 checking all of Lemma 3.2 and uncovered-run 0^L bounds
     n_diag = 1000
     primes_diag = primes_up_to(n_diag + 50)
-    print(f"\nFinite-prefix diagnostic at N = {n_diag} (STRICTLY FINITE MEASUREMENTS; inconclusive for b=2,3 asymptotics):")
+    primes_le_n = [p for p in primes_diag if p <= n_diag]
+    pi_n = len(primes_le_n)
+    require(pi_n == 168, "pi(1000) must equal 168")
+    primorial_n = 1
+    for p in primes_le_n:
+        primorial_n *= p
+    print(
+        f"\nFinite-prefix Lemma 3.2, uncovered-run, and 0^L diagnostic at N = {n_diag} "
+        "(STRICTLY FINITE MEASUREMENTS; inconclusive for b=2 normality and b=3 simple normality):"
+    )
     for b in [2, 3, 4, 10]:
-        digs, _ = certified_prefix_digits_Tb(b, n_diag, primes_diag)
+        digs_ext, _ = certified_prefix_digits_Tb(b, n_diag + 4, primes_diag)
+        digs = digs_ext[:n_diag]
         z_n = digs.count(0)
         u_raw: set[int] = set()
         u_ext: set[int] = set()
@@ -614,19 +688,72 @@ def check_5_base_thresholds_and_diagnostics() -> None:
                 m_full += k
             ov_raw = [pos for pos in range(a_p, e_p + 1) if 1 <= pos <= n_diag]
             ov_ext = [pos for pos in range(a_p - 1, e_p + 1) if 1 <= pos <= n_diag]
+            if p > n_diag:
+                require(not ov_raw and not ov_ext, f"p={p} > N intersected 1..N at b={b}")
             u_raw.update(ov_raw)
             u_ext.update(ov_ext)
             m_clip += len(ov_raw)
             m_ext_clip += len(ov_ext)
-            # Check end-effect bound 0 <= M_N - M_N^clip <= (2 k_b(N) - 1) * k_b(N) at end of loop
+
         kb_n = base_length(n_diag, b)
-        require(0 <= m_full - m_clip <= (2 * kb_n - 1) * kb_n, f"end-effect bound failed at b={b}")
+        # Lemma 3.2(1)-(2) raw and extended union, multiplicity, and clipping bounds:
+        require(len(u_raw) <= m_clip <= m_full, f"raw union vs multiplicity inequality failed at b={b}")
+        require(
+            len(u_ext) <= m_ext_clip <= m_full + pi_n,
+            f"extended union vs multiplicity inequality failed at b={b}",
+        )
+        require(0 <= m_full - m_clip <= (2 * kb_n - 1) * kb_n, f"raw end-effect bound failed at b={b}")
+        require(
+            0 <= (m_full + pi_n) - m_ext_clip <= (2 * kb_n - 1) * (kb_n + 1),
+            f"extended end-effect bound failed at b={b}",
+        )
         require(z_n >= n_diag - len(u_ext), f"Z_N >= N - |U_ext| failed at b={b}")
-        require(len(u_raw) <= m_clip <= m_full, f"union vs multiplicity inequality failed at b={b}")
+        # Lemma 3.2(3) exact integer primorial equivalent of theta(N)/log(b) < M_N(b) <= theta(N)/log(b) + pi(N):
+        require(
+            (b ** (m_full - pi_n)) <= primorial_n < (b**m_full),
+            f"Lemma 3.2(3) theta(N)/log(b) bracket failed at b={b}",
+        )
+        require(
+            (b ** max(0, len(u_ext) - 2 * pi_n)) <= primorial_n,
+            f"Lemma 3.2(3) extended union theta bound failed at b={b}",
+        )
+
+        # Uncovered zero runs and 0^L word counts (1 <= L <= 4):
+        uncovered = sorted(set(range(1, n_diag + 1)) - u_ext)
+        runs: list[tuple[int, int]] = []
+        for pos in uncovered:
+            require(digs[pos - 1] == 0, f"uncovered site {pos} nonzero at b={b}")
+            if not runs or pos > runs[-1][1] + 1:
+                runs.append((pos, pos))
+            else:
+                runs[-1] = (runs[-1][0], pos)
+        require(
+            sum(v - u + 1 for u, v in runs) == n_diag - len(u_ext),
+            f"uncovered run length sum mismatch at b={b}",
+        )
+        require(len(runs) <= pi_n + 1, f"uncovered run count exceeded pi(N)+1 at b={b}")
+        orbit_counts: dict[int, int] = {}
+        for lw in (1, 2, 3, 4):
+            z_word = [0] * lw
+            orbit_0l = sum(1 for s in range(n_diag) if digs_ext[s : s + lw] == z_word)
+            interior_0l = sum(1 for s in range(n_diag - lw + 1) if digs[s : s + lw] == z_word)
+            run_lb = sum(max(0, (v - u + 1) - (lw - 1)) for u, v in runs)
+            coarse_run_lb = (n_diag - len(u_ext)) - (lw - 1) * (pi_n + 1)
+            require(
+                orbit_0l
+                >= interior_0l
+                >= run_lb
+                >= (n_diag - len(u_ext)) - (lw - 1) * len(runs)
+                >= coarse_run_lb,
+                f"uncovered-run 0^{lw} bound failed at b={b}",
+            )
+            orbit_counts[lw] = orbit_0l
+        require(orbit_counts[1] == z_n, f"orbit 0^1 must equal Z_N at b={b}")
+
         print(
-            f"  b={b:2d}: M_N={m_full:4d}, M_N^clip={m_clip:4d}, |U_N|={len(u_raw):4d}, "
-            f"|U_N^ext|={len(u_ext):4d}, N-|U_N^ext|={n_diag - len(u_ext):4d}, actual Z_N={z_n:4d} "
-            f"(Z_N/N = {z_n}/1000 vs 1/b = 1/{b})"
+            f"  b={b:2d}: M_N={m_full:4d}, M_N^clip={m_clip:4d}, M_N^ext_clip={m_ext_clip:4d}, "
+            f"#U_N={len(u_raw):4d}, #U_N^ext={len(u_ext):4d}, N-#U_N^ext={n_diag - len(u_ext):4d} "
+            f"(runs={len(runs):2d} <= {pi_n + 1}), Z_N={z_n:4d}, N*f_N(000)={orbit_counts[3]:3d}"
         )
 
 
