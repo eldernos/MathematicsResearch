@@ -234,6 +234,7 @@ roots = [
   "NormalityChecker.Phase76UnionForms",
   "NormalityChecker.Phase77Exchange",
   "NormalityChecker.Phase77Repair",
+  "NormalityChecker.Phase80SelectorWindow",
 ]
 
 [[lean_lib]]
@@ -399,6 +400,8 @@ roots = [
   "NormalityChecker.Phase79GridRuns",
   "NormalityChecker.Phase79LambertTransfer",
   "NormalityChecker.Phase79TailsTransfer",
+  "NormalityChecker.Phase80LambertObservables",
+  "NormalityChecker.Phase80PrimeOrder",
   "NormalityChecker.PositivePowerRadix",
   "NormalityChecker.PositiveSummation",
   "NormalityChecker.PowerSumPeeling",

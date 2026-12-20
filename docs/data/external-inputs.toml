@@ -535,3 +535,17 @@ published_ref = "Publ. Math. Debrecen 79 (2011), 433–444"
 doi = "10.5486/PMD.2011.5092"
 checked = 2026-12-20
 notes = "Theorem 1 verified directly on both arXiv v1 and the published journal text (pp. 433–434) during Phase 78 Package D review."
+
+[[source]]
+key = "ding-li-zhang-2026"
+authors = "Yuchen Ding; Hongze Li; Zihan Zhang"
+title = "Almost additive complements and cancellation between divisor sums of adjacent dimensions"
+identifier = "arXiv:2612.11137v2"
+url = "https://arxiv.org/abs/2612.11137v2"
+kind = "arxiv"
+arxiv = "2612.11137"
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-20
+notes = "Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026). Theorem 1.4 (p. 4) and §7.3 count deduction checked on v2; full §§2–5 sieve proof not independently re-proved here. All consequences in GF-596 are strictly conditional."

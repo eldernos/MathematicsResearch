@@ -268,3 +268,6 @@ public import NormalityChecker.Phase78PrimeBlocks
 public import NormalityChecker.Phase79GridRuns
 public import NormalityChecker.Phase79LambertTransfer
 public import NormalityChecker.Phase79TailsTransfer
+public import NormalityChecker.Phase80LambertObservables
+public import NormalityChecker.Phase80PrimeOrder
+public import NormalityChecker.Phase80SelectorWindow

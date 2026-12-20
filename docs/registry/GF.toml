@@ -10652,3 +10652,84 @@ inputs = ["Classical Diophantine approximation bounds (Schmidt LNM 785, Wirsing 
 input_sources = []
 computation = ["notes/phase79/Bases/check_bases.py"]
 related = ["GF-589"]
+
+[[result]]
+id = "GF-595"
+title = "Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations"
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["almost-every", "limit-law"]
+status = "lean+paper"
+statement = "For every integer base b ≥ 2, order the primes within each base-b length class k_b(p) = k and form the continuing reciprocal-prime sum U_b(σ) = ∑_{j ≥ 1} b^(−S_{j−1}) b^(k_j − 1) / p_j where S_J = ∑_{j=1}^J k_j. Every finite partial sum has exact reduced denominator D_J = ∏_{p_j ∤ b} p_j, the continuing future tail lies in (b⁻¹ b^(−S_j), τ_j b^(−S_j)) with carry factor τ_j ≤ 1 + b^(−2), and arbitrary-offset circle branching gives the cylinder bound sup_{|𝒞| ≤ b^(−n)} ℙ(π(U_b) ∈ 𝒞) ≤ b^(−n + O_b(n log log n / log n)) across all cuts n ≥ 3. Comparable-resolution two-cell transfer proves that U_b(σ) is almost surely normal in every integer base g ≥ 2 under both uniform intra-class permutations and restricted permutations fixing the first ⌊√k⌋ base-b digits (cylinder bound b^(−n + O_b(n / √(log n))), handling sparse, empty and singleton buckets unconditionally). Increasing natural prime order U_b^nat remains open in every base g ≥ 2."
+scope = "The cumulative length cumLen, finite continuing sum, exact reduced denominator product, two-sided finite tail bounds (with Nodup), reciprocal arc span < 1/(b^(k−1) − 1), falling-factorial inequality and multinomial entropy-loss bound are kernel-verified in Phase80PrimeOrder.lean. Chebyshev/PNT prime counts, all-offset circle branching, radix transfer, Borel–Cantelli absolute normality, and the natural-order incoming offset identity / decoupled slot-by-slot control are paper proofs with exact checks in notes/phase80/Primes/check_prime_order.py. Strictly separates permuted sums from natural prime order U_b^nat and from BC-48."
+lean = ["NormalityChecker.Phase80PrimeOrder.cumLen", "NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum", "NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime", "NormalityChecker.Phase80PrimeOrder.finite_continuing_tail_bounds", "NormalityChecker.Phase80PrimeOrder.reciprocal_arc_span_lt", "NormalityChecker.Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial", "NormalityChecker.Phase80PrimeOrder.multinomial_entropy_loss_le_pow"]
+proof = ["notes/phase80/Primes/README.md", "notes/phase80/Results.md"]
+inputs = ["Chebyshev's prime lower bound / Prime Number Theorem and Borel–Cantelli lemma on paper."]
+input_sources = []
+computation = ["notes/phase80/Primes/check_prime_order.py"]
+depends_on = ["GF-590"]
+related = ["GF-591", "GF-593", "GF-596", "CC-70"]
+
+[[result]]
+id = "GF-596"
+title = "Full-length binary prime-block gap-excess identity, 1/log 2 threshold audit, and conditional binary nonnormality of T_2"
+topic = "discrepancy"
+group = "extremal-measures"
+quantifiers = ["every-prefix", "eventually"]
+status = "lean+paper"
+statement = "For the full-length binary shifted reciprocal-prime blocks T_2 of GF-591: (1) unconditionally, the exact uncovered-site count |G_N(2)| equals ∑_{p_m < N} ((p_{m+1} − p_m) − (k_2(p_m) + 1))_+ up to O(log N) boundary/length-jump error, giving exact asymptotic equivalence between positive uncovered lower density δ_2^uncov > 0 and positive lower-density excess above λ_bin = 1 / log 2; Cheer–Goldston (1987) and Bugeaud–Luca–Zudilin (TAMS 2010) fall short by > 0.297336294, and bounded record-gap clusters (K G_max = o(X)) and single primorial progressions contribute zero lower density; (2) conditionally on Theorem 1.4 of Ding–Li–Zhang (arXiv:2612.11137v2, unrefereed preprint), δ_2^uncov ≥ c_DLZ = (c(2)/2)(2 − 1/log 2) > 0, so liminf f_N(T_2; 0^L) ≥ c_DLZ for every L ≥ 1, D⁻(T_2; 2) ≥ c_DLZ (base-2 nonnormality of T_2, without claiming simple nonnormality), and the symmetric conditional transfer of GF-593 holds nonvacuously on the full-length binary pair (P_2, R_2)."
+scope = "The exact monotone-interval uncovered-site cardinality identity is kernel-verified in Phase80PrimeOrder.lean; the asymptotic 1/log 2 equivalence, BLZ/Cheer–Goldston shortfall audit and zero-density cluster/progression barrier are unconditional paper proofs. Part (2) is strictly conditional on the unrefereed preprint Ding–Li–Zhang (arXiv:2612.11137v2, Theorem 1.4), whose full sieve proof is not independently re-proved here; base-2 normality of P_2 and R_2 stays open and zero benchmark statuses change."
+lean = ["NormalityChecker.Phase80PrimeOrder.monotone_intervals_uncovered_card_eq"]
+proof = ["notes/phase80/Primes/README.md", "notes/phase80/Results.md"]
+inputs = ["Y. Ding, H. Li and Z. Zhang, Almost additive complements and cancellation between divisor sums of adjacent dimensions, arXiv:2612.11137v2 (14 Dec 2026, unrefereed preprint), Theorem 1.4 (p. 4), for part (2).", "Prime Number Theorem, Baker–Harman–Pintz (2001) and Iwaniec (1978) for part (1)."]
+input_sources = ["ding-li-zhang-2026"]
+computation = ["notes/phase80/Primes/check_prime_order.py"]
+depends_on = ["GF-591", "GF-593"]
+related = ["GF-595"]
+
+[[result]]
+id = "GF-597"
+title = "Matched-height radical bases: counting exponent 2, Farey-neighbour impossibility for powers, Liouville separation and reflection disambiguation"
+topic = "classical"
+group = "several-bases"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For fixed integer k ≥ 2 and real 1 < a < b, the matched-height radical family β = (p/q)^(1/k) ∈ (a, b) with primitive minimal polynomial q X^k − p (naive height p ≤ T) has count N_F(T) = (3/π²)(a^(−k) − b^(−k)) T² + O_k(T log T) (counting exponent 2, beating Phase 79's exponent-1 rational translates by Θ(T)) and limsup zero-run score S^F(x) = μ_pow,k(x^k). No two distinct positive ℓ-th powers (ℓ ≥ 2) are Farey neighbours (for positive coprime integers, X^ℓ − Y^ℓ ≥ 1 + ℓ ≥ 3, whereas composite 8/1 and 9/1 are neighbours), forcing μ_sq(x²) ≥ 2 for irrational x² and 1 for rational x²; explicit Liouville witnesses separate μ(x²) = ∞ with μ_sq(x²) ≤ 3 from μ_sq(y_B) = ∞. Capelli's criterion classifies irreducibility of q X^k − p, and upper-approximant reflection t ↦ A − t strictly distinguishes the working base A − β (same zero-run law) from the reflected approximant family A − (p/q)^(1/2) (whose exponent can jump, e.g. from 1 to 2 at A = 3)."
+scope = "Paper proof with exact finite checks in notes/phase80/Bases/check_bases80.py (1,742,878 exact checks, zero asserts). Extends GF-594 without proving β-normality for any classical constant."
+proof = ["notes/phase80/Bases/README.md", "notes/phase80/Results.md"]
+inputs = ["Elementary coprime lattice counting, Capelli's theorem and classical continued-fraction theory on paper."]
+input_sources = []
+computation = ["notes/phase80/Bases/check_bases80.py"]
+depends_on = ["GF-594"]
+related = ["GF-589", "GF-598"]
+
+[[result]]
+id = "GF-598"
+title = "Golden-mean greedy shift: exact Parry cylinder masses, non-commutation, naive GF-589 refutation and restricted separation analogues"
+topic = "classical"
+group = "several-bases"
+quantifiers = ["every-prefix", "limit-law", "almost-every"]
+status = "paper"
+statement = "For the golden-mean greedy shift T(x) = {φ x} on [0, 1) (φ = (1 + √5)/2): (1) every admissible finite cylinder [ε_1 … ε_n] (no 11) has exact Parry invariant mass φ^(3 − n − ε_1 − ε_n) / (φ + 2) and non-commutation defect T(M_m x) − M_m(T x) ≡ −φ ⌊m x⌋ (mod 1); (2) both naive forms of GF-589 fail at β = φ (the power form fails on every x ∈ ℚ(√5), and the orbit form fails on terminating points and on the 3-cycle x = (φ − 1)/2 at Q = 5, 21, 22); (3) three restricted separation analogues survive: G1 separates distinct integer multiples m x mod 1 by ≥ 1 / (3 Q²) for all x ∉ ℚ(√5) (sharp), G2 gives ≥ 1 / (9 Q⁴) across all non-terminating x, and G3 gives ≥ 1 / (4 Q) for Lebesgue-almost every x via Rényi–Parry ergodicity."
+scope = "Paper proof with exact arithmetic checks in notes/phase80/Bases/check_bases80.py; G3 uses classical published Rényi–Parry ergodicity and Birkhoff's ergodic theorem as standard external input. Records structural properties of the golden-mean β-shift without changing the benchmark status of BC-04 (φ)."
+proof = ["notes/phase80/Bases/README.md", "notes/phase80/Results.md"]
+inputs = ["Rényi (1957) and Parry (1960) ergodicity of the golden-mean β-shift with Birkhoff's ergodic theorem for G3."]
+input_sources = []
+computation = ["notes/phase80/Bases/check_bases80.py"]
+depends_on = ["GF-594"]
+related = ["GF-589", "GF-597"]
+
+[[result]]
+id = "GF-599"
+title = "Wallis–exponential Cauchy-product deformation for pi/e: sharp coefficient laws, super-exponential reduced denominators and infinite-monodromy exclusion"
+topic = "classical"
+group = "classical-constants"
+quantifiers = ["limit-law", "eventually"]
+status = "paper"
+statement = "Pairing the Wallis-integral series F(z) (radius of convergence 2, F(1) = π/2) with the two-parameter rational exponential deformation B_{t,s}(z) yields 2(B_{t,s} F)(1) = π/e for every (t, s) ∈ ℚ² with exact rational Cauchy-product coefficients c_n and partial sums S_n. Strictly separating endpoint value from coefficient asymptotics: (1) c_n / a_n → B(2) = t + (1 − t) e^(−2) with sharp universal summability exponent 1/2, and n(c_n / a_n − B(2)) → B'(2) = t + s − e^(−2) with sharp universal summability exponent 3/2, while minimal recurrence order 2 fails to remain invariant across deformations; (2) for every fixed A > 1, both reduced denominators satisfy min(den(c_n), den(S_n)) > Aⁿ outside O_{t,s,A}(1) exceptions per dyadic interval, so den(S_n)|π/(2e) − S_n| → ∞ outside O(log N) indices; (3) infinite monodromy excludes the family from Siegel E/G-function classes and from Fischler–Rivoal (2016) Definition 4 (and 2024 JNT Theorem 1/4 scope), independently of algebraic independence of π and e."
+scope = "Paper proof with exact rational and outward-rounded finite checks through degree 256 across 7 parameter pairs (including non-integer (1/3, −5/7)) in notes/phase80/Analytic/check.py. Changes no benchmark status for BC-08 (π) or BC-16 (e) and yields no irrationality measure or digit bound for π/e."
+proof = ["notes/phase80/Analytic/README.md", "notes/phase80/Results.md"]
+inputs = ["Classical complex-analytic singularity analysis, Wallis integral, and Fischler–Rivoal (2016, 2024) definitions cited for scope exclusion only."]
+input_sources = []
+computation = ["notes/phase80/Analytic/check.py"]
+related = ["CC-08", "CC-09"]

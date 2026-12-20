@@ -2253,6 +2253,8 @@ run_cmd do
     `NormalityChecker.Phase79GridRuns,
     `NormalityChecker.Phase79LambertTransfer,
     `NormalityChecker.Phase79TailsTransfer,
+    `NormalityChecker.Phase80LambertObservables,
+    `NormalityChecker.Phase80PrimeOrder,
     `NormalityChecker.PositivePowerRadix,
     `NormalityChecker.PositiveSummation,
     `NormalityChecker.PowerSumPeeling,

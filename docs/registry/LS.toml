@@ -525,3 +525,53 @@ input_sources = []
 computation = ["notes/phase79/Selection/checker.py"]
 depends_on = ["LS-12"]
 related = ["LS-23", "GF-593"]
+
+[[result]]
+id = "LS-25"
+title = "Uniform base-3 and powers-of-3 normality over any compact zero-box-dimension background via one zero-density selector"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean+paper"
+statement = "For every nonempty compact set C ⊂ ℝ of upper box dimension zero, there exists an infinite odd-index selector D ⊆ 𝒪 \\ {1} of zero asymptotic density (d_D(X) = o(X)) such that y − U(D) is normal in base 3 and in every power 3ᵗ (t ≥ 1) uniformly over y ∈ C: for every nonzero integer h, sup_{y ∈ C} |N⁻¹ ∑_{n < N} e(h · 3ⁿ (y − U(D)))| → 0, and every finite word in base 3ᵗ attains its uniform frequency uniformly on C."
+scope = "The finite cut identity u_{n − 3K} = l_n, retained odd-index bijection and shell containment, tsum geometric tail bounds, Bernoulli characteristic-function squared modulus and product decay, net Lipschitz transfer and shell-to-prefix Weyl passage are kernel-verified in Phase80SelectorWindow.lean (paired with Correlations.normal_of_fourier). Azuma–Hoeffding concentration, union bounds over 3^(−4N)-nets, and Borel–Cantelli existence are paper proofs independently checked in reviews/phase80/A-independent.md and A-review.md."
+lean = ["NormalityChecker.Phase80SelectorWindow.upperCut_sub_three_mul", "NormalityChecker.Phase80SelectorWindow.retainedIndex_bijOn", "NormalityChecker.Phase80SelectorWindow.card_retained", "NormalityChecker.Phase80SelectorWindow.tailSum_bounds", "NormalityChecker.Phase80SelectorWindow.scaled_tail_window", "NormalityChecker.Phase80SelectorWindow.norm_prod_bernoulliFactor_le", "NormalityChecker.Phase80SelectorWindow.norm_phase_net_le", "NormalityChecker.Phase80SelectorWindow.tendsto_norm_mean_of_shells"]
+proof = ["notes/phase80/Selector/README.md", "notes/phase80/Results.md"]
+inputs = ["Azuma–Hoeffding inequality and first Borel–Cantelli lemma on paper."]
+input_sources = []
+computation = ["notes/phase80/Selector/checker.py"]
+depends_on = ["LS-12", "LS-23"]
+related = ["LS-24", "LS-26", "LS-27"]
+
+[[result]]
+id = "LS-26"
+title = "All-integer-bases moving-window uniform zero-density selector and effectivity dichotomy for compact zero-box-dimension backgrounds"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean+paper"
+statement = "For every nonempty compact set C ⊂ ℝ of upper box dimension zero, a single infinite odd-index selector D ⊆ 𝒪 \\ {1} with d_D(X) = o(X) makes y − U(D) normal in every integer base b ≥ 2 uniformly over y ∈ C (for each fixed b ≥ 2 and nonzero integer h, sup_{y ∈ C} |N⁻¹ ∑_{n < N} e(h · bⁿ (y − U(D)))| → 0). Effectively, there exists a nonempty compact zero-box-dimension C admitting no computable odd-index selector D making y − U(D) simply normal in base 3 for all y ∈ C, whereas any C equipped with an effective sequence of small rational 3^(−4N)-covers admits a computable zero-density selector with uniform normality in every base b ≥ 2."
+scope = "The moving-window base B(x) = 2⌊(x − 1)/2⌋, cut nesting B(x) + 4K ≤ B(x + 8Kα), retained-window cardinality and scaled net Lipschitz comparison are kernel-verified in Phase80SelectorWindow.lean. The probabilistic multi-base union bound, computable-selector diagonalization y_i = U(D_i) − U_i(D_i), and effective derandomization are paper proofs audited by a third provider in reviews/phase80/A-allbases-recheck.md."
+lean = ["NormalityChecker.Phase80SelectorWindow.windowBase", "NormalityChecker.Phase80SelectorWindow.windowBase_cut_nesting", "NormalityChecker.Phase80SelectorWindow.retained_of_even", "NormalityChecker.Phase80SelectorWindow.card_retained_windowBase", "NormalityChecker.Phase80SelectorWindow.norm_phase_net_le_of_scale"]
+proof = ["notes/phase80/Selector/README.md", "notes/phase80/Results.md"]
+inputs = ["Azuma–Hoeffding inequality, Borel–Cantelli lemma and standard Turing-enumeration diagonalization on paper."]
+input_sources = []
+computation = ["notes/phase80/Selector/checker.py"]
+depends_on = ["LS-25"]
+related = ["LS-23", "LS-27"]
+
+[[result]]
+id = "LS-27"
+title = "Selection-cost laws for {0}, Q + Z, C_gamma and the LS-22 residual image, A-route floors, and carry-over thin grouping"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "For odd-index logarithm selectors D ⊆ 𝒪: (1) for every unbounded nondecreasing budget β, a power-of-5 selector D = {5^(f(i))} satisfies d_D(X) ≤ min(β(X), log₅ X) for all real X ≥ 1 and makes y − U(D) base-3 normal for every y ∈ ℚ + 𝒵 (while every bounded budget produces a rational sum); (2) exact two-sided 3^(−4N)-net entropies satisfy ⌊√(4N − 1)⌋ ln 2 ≤ H_r(C_γ) ≤ ⌈2√N⌉ ln 2 and H_r(Ψ) ≍ 2 ln 2 · N / L(4N) (0.277258 ≤ H_r(Ψ)/N ≤ 0.277259 for 21 ≤ r ≤ 160), yielding via LS-25/LS-26 all-base uniform zero-density costs Θ(X (ln ln X)^θ / ln X) (0 < θ ≤ 1) for C_γ and Θ(X ln L / √L), Θ(X (ln L)² / L), Θ(X (ln L)^(3/4) / L) for Ψ, while the A-route method faces universal floors ω(X / ln X) and ω(X / L); (3) the LS-22 dictionary U(E_S) = U(col_{S\\J}) + Ψ^full(s), disjointness mark cap ≤ L(L − 1)/2, circular-union enclosure dimension ≥ ln 2 / (2 ln 3), carry-over thin grouping (41,638 full late groups out of 41,640) and thin-layout entropy floor ≫ N / log* N separate thin-partition obstacles from Phase 79 cancellation witnesses."
+scope = "Paper proof with 734 exact finite checks in notes/phase80/Costs/checker.py. Part (1) uses classical published Korobov (1990, Theorem 1) and Bailey–Crandall (2002, Theorem 4.8 / Corollary 4.9(v)) combined with LS-24 Lemma 4.2, superseding Phase 79 §5.1 / §7(2). Optimal cost for C_γ between Ω(log log X) (LS-23) and O(X (ln ln X)^θ / ln X), Q79 for Ψ, and the all-thin partition target remain open."
+proof = ["notes/phase80/Costs/README.md", "notes/phase80/Results.md"]
+inputs = ["N. M. Korobov (1990), Theorem 1, and D. H. Bailey & R. E. Crandall (2002), Theorem 4.8 and Corollary 4.9(v), verified on scanned originals for part (1)."]
+input_sources = []
+computation = ["notes/phase80/Costs/checker.py"]
+depends_on = ["LS-22", "LS-23", "LS-24", "LS-25", "LS-26"]
+related = ["LS-12", "LS-21"]

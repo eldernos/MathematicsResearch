@@ -21,3 +21,4 @@ import NormalityChecker.Phase76Union
 import NormalityChecker.Phase76UnionForms
 import NormalityChecker.Phase77Exchange
 import NormalityChecker.Phase77Repair
+import NormalityChecker.Phase80SelectorWindow

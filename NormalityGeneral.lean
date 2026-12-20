@@ -101,6 +101,8 @@ import NormalityChecker.Phase78PrimeBlocks
 import NormalityChecker.Phase79GridRuns
 import NormalityChecker.Phase79LambertTransfer
 import NormalityChecker.Phase79TailsTransfer
+import NormalityChecker.Phase80LambertObservables
+import NormalityChecker.Phase80PrimeOrder
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

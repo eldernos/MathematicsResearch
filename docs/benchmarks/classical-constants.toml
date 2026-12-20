@@ -104,7 +104,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Binary D⁺(φ) < 1 holds exactly when, for some K, a positive lower density of n have least Zeckendorf index k(2ⁿ) ≤ K (CC-07)."
-registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567"]
+registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -210,7 +210,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The first N binary digits contain at least a constant times log N transitions, from the finite irrationality exponent μ(π) ≤ 7.1032, far below positive density."
-registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320", "GF-403", "GF-406", "GF-465", "GF-469", "GF-470", "GF-476", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563"]
+registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320", "GF-403", "GF-406", "GF-465", "GF-469", "GF-470", "GF-476", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-599"]
 external_sources = [
   "Lambert 1761: π is irrational",
   "Lindemann 1882: π is transcendental",
@@ -410,7 +410,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The irrationality exponent is μ(e) = 2, and from μ = 2 alone one can deduce only about log N binary transitions among the first N digits."
-registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194", "GF-205", "GF-247", "GF-261", "GF-276", "GF-320", "GF-322", "GF-403", "GF-406", "GF-464", "GF-469", "GF-476", "GF-482", "GF-489", "GF-490", "GF-494", "GF-499", "GF-501", "GF-503", "GF-510", "GF-516", "GF-522", "GF-528", "GF-534", "GF-540", "GF-543", "GF-547", "GF-548", "GF-550", "GF-556", "GF-559", "GF-560", "GF-561", "GF-566", "GF-575", "GF-584"]
+registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194", "GF-205", "GF-247", "GF-261", "GF-276", "GF-320", "GF-322", "GF-403", "GF-406", "GF-464", "GF-469", "GF-476", "GF-482", "GF-489", "GF-490", "GF-494", "GF-499", "GF-501", "GF-503", "GF-510", "GF-516", "GF-522", "GF-528", "GF-534", "GF-540", "GF-543", "GF-547", "GF-548", "GF-550", "GF-556", "GF-559", "GF-560", "GF-561", "GF-566", "GF-575", "GF-584", "GF-599"]
 external_sources = [
   "Euler 1744: continued fraction e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …], proving irrationality (and implying μ(e) = 2)",
   "Hermite 1873: e is transcendental",

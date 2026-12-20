@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 809
-count_representation_synthesis = 192
-count_transfer_tool = 170
+total = 818
+count_representation_synthesis = 196
+count_transfer_tool = 173
 count_cancellation_rationalization = 72
-count_limitation = 106
+count_limitation = 108
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4061,3 +4061,48 @@ reason = "Uniform normality under sparse ternary perturbations and o(X) digit-ma
 id = "CC-71"
 category = "transfer_tool"
 reason = "Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series."
+
+[[entry]]
+id = "LS-25"
+category = "representation_synthesis"
+reason = "Uniform base-3 and powers-of-3 normality over any compact zero-box-dimension background via one zero-density selector."
+
+[[entry]]
+id = "LS-26"
+category = "representation_synthesis"
+reason = "All-integer-bases moving-window uniform zero-density selector and effectivity dichotomy for compact zero-box-dimension backgrounds."
+
+[[entry]]
+id = "LS-27"
+category = "limitation"
+reason = "Selection-cost laws for {0}, Q + Z, C_gamma and LS-22 residual image, A-route method floors, and carry-over thin grouping."
+
+[[entry]]
+id = "GF-595"
+category = "representation_synthesis"
+reason = "Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations."
+
+[[entry]]
+id = "GF-596"
+category = "transfer_tool"
+reason = "Full-length binary prime-block gap-excess identity, 1/log 2 threshold audit, and conditional binary nonnormality/transfer via Ding-Li-Zhang."
+
+[[entry]]
+id = "GF-597"
+category = "representation_synthesis"
+reason = "Matched-height radical bases: counting exponent 2, Farey-neighbour impossibility for powers, Liouville separation and reflection disambiguation."
+
+[[entry]]
+id = "GF-598"
+category = "transfer_tool"
+reason = "Golden-mean greedy shift: exact Parry cylinder masses, non-commutation, naive GF-589 refutation and restricted separation analogues."
+
+[[entry]]
+id = "GF-599"
+category = "limitation"
+reason = "Wallis-exponential Cauchy-product deformation for pi/e: sharp coefficient laws, super-exponential reduced denominators and infinite-monodromy exclusion."
+
+[[entry]]
+id = "CC-72"
+category = "transfer_tool"
+reason = "Effective Lambert observable ledgers, universal word-TV and W_1 floors, coarse-modulus aliasing, and strided CC-71 transfer for CC-69."

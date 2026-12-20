@@ -2164,3 +2164,15 @@ folders = ["notes/phase79", "reviews/phase79"]
 receipts = []
 lean_modules = ["Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer"]
 results = ["GF-592", "GF-593", "GF-594", "LS-23", "LS-24", "CC-71"]
+
+[[phase]]
+key = "phase-80"
+kind = "phase"
+number = 80
+title = "Phase 80"
+headline = "One zero-density selector gives all-base uniform normality on every compact zero-box-dimension set (Lean-supported), paired with selection-cost laws, almost-sure absolute normality for permuted continuing prime reciprocals and conditional full-binary T₂ nonnormality, matched-height radical/golden-mean shift bounds, Wallis–exponential π/e exclusions, and effective Lambert observables with strided CC-69 transfer."
+review = "review/phases/80.html"
+folders = ["notes/phase80", "reviews/phase80"]
+receipts = []
+lean_modules = ["Phase80LambertObservables", "Phase80PrimeOrder", "Phase80SelectorWindow"]
+results = ["LS-25", "LS-26", "LS-27", "GF-595", "GF-596", "GF-597", "GF-598", "GF-599", "CC-72"]
