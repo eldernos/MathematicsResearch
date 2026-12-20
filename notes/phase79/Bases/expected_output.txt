@@ -11,6 +11,7 @@ exact-power cases verified: 234
 decimal(12 digits) evaluation of the log formula at r=b^-m, b in {3,5,7}, m=1..60: wrong in 47 of 180 cases; exact comparison wrong in 0
 beta = x: greedy expansion is 10.000... (r = 0, no first nonzero digit), formula undefined, excluded
 necessity of x<beta^2: beta=cbrt2, x=beta+1/2 has integer digits 100; formula gives L= 2 but actual zero run is 7
+necessity of the cap r<beta^2-beta in Lemma 1(3): beta=sqrt2, r=3/5 lies in [beta^-2,beta^-1) but x=beta+r>beta^2: integer digits 100, actual zero run 12 (not m-1=1)
 necessity of x-beta<1: beta=9/5, x=29/10 has integer digits 11 (not 10)
 window x=sqrt2, A=3: lower edge 2^(1/4)=1.1892.. (1.189 fails, 1.190 passes); upper edge A-sqrt(A-x)=1.7407.. (1.74 passes, 1.7408 fails)
 == S2 reflection t -> A - t: naive height comparison ==
@@ -60,9 +61,9 @@ cubic x=cbrt2, d=1: exact convergents of the continued fraction (Q(cbrt2) arithm
   cf of cbrt2 begins [1, 3, 1, 5, 1, 1, 4, 1] ; w_1^*(cbrt2)=1 by Roth (external)
   finite search, all primitive real quadratics with 10<=H<=30 (certified lower bounds -log|x-alpha|/log H):
     (8,5,-19) H=19 exponent>=3.383
-    (27,-11,-29) H=29 exponent>=3.360
-    (13,-14,-3) H=14 exponent>=3.355
-  Schmidt Cor. 1E (external): w_2^*(cbrt2)=2, i.e. S_2=3 asymptotically; this finite search does not certify it
+    (27,-11,-29) H=29 exponent>=3.359
+    (13,-14,-3) H=14 exponent>=3.354
+  external: w_2^*(cbrt2)=2 (Davenport-Schmidt 1967 for >=, Liouville for <=), i.e. S_2=3 asymptotically; this finite search does not certify it
 transcendental x=e, d=1 (Euler continued fraction [2;1,2,1,1,4,...]; A=4):
   k=0 p/q=2/1 (below): L=0, H(alpha)=2, score=0.0000
   k=2 p/q=8/3 (below): L=3, H(alpha)=8, score=1.4150
@@ -79,17 +80,17 @@ Liouville x=1+sum_{k>=1}10^-k!, d=1, base beta_n = n-th truncation:
   n=1: H=11, L=48, score=1.9079, -log r/log H >= 1.9204 (certified), heuristic limit n+1=2
   n=2: H=111, L=132, score=2.9250, -log r/log H >= 2.9335 (certified), heuristic limit n+1=3
   n=3: H=1110001, L=529, score=3.9661, -log r/log H >= 3.9700 (certified), heuristic limit n+1=4
-  n=4: H=1110001000000000000000001, L=2647, score=4.9894, -log r/log H >= 4.9906 (certified), heuristic limit n+1=5
+  n=4: H=1110001000000000000000001, L=2647, score=4.9894, -log r/log H >= 4.9905 (certified), heuristic limit n+1=5
   mu=infinity (Liouville 1844/1851, external); table shows growth only
 finite-run control: sqrt2 (degree 2), x_C rational (60 digits), x_B = sqrt2 + 1e-60*Lambda (Liouville perturbation, transcendental):
-  identical zero runs for all 15 Pell bases below sqrt2 with q <= 10^12: [22, 32, 42, 52, 63, 73] ...
+  identical zero runs for all 15 Pell bases below sqrt2 with q <= 10^12: [12, 22, 32, 42, 52, 63] ...
   x_A: S_d=2 (all d>=1); x_C: S_d=1 (all d); x_B: S_2=infinity via translates r_n+sqrt2 (below); none of this is visible in the finite runs
   translate alpha_1 = 10^-60*lambda_1+sqrt2: L=411, H has 123 digits, score=0.5058, heuristic (60+(n+1)!)/(2(60+n!))=0.5082
   translate alpha_2 = 10^-60*lambda_2+sqrt2: L=438, H has 125 digits, score=0.5304, heuristic (60+(n+1)!)/(2(60+n!))=0.5323
   translate alpha_3 = 10^-60*lambda_3+sqrt2: L=558, H has 133 digits, score=0.6348, heuristic (60+(n+1)!)/(2(60+n!))=0.6364
 == S4 restricted families ==
 units t^2-a t+-1 with a root in [1/10,10], |a|<=300 scanned: 37 pairs; max |a| = 10 (proof: |a| <= M+1/delta = 20)
-  nearest unit of degree<=2 to x=sqrt2: distance >= 0.204 (a constant, no sequence approaches x)
+  nearest unit of degree<=2 to x=sqrt2: distance >= 0.203 (a constant, no sequence approaches x)
   nearest unit of degree<=2 to x=3/2: distance >= 0.118 (a constant, no sequence approaches x)
   nearest unit of degree<=2 to x=e: distance >= 0.100 (a constant, no sequence approaches x)
 Q(sqrt2) units +-(1+sqrt2)^k: consecutive ratio 1+sqrt2=2.414..., so every compact subset of (0,inf) contains finitely many
@@ -111,7 +112,7 @@ translate family alpha=p/q+sqrt2 near x=e (A=4), y=e-sqrt2, p/q the continued-fr
     translate H~10^4 vs rational H~10^3 at error <= 10^-4: log-height ratio 1.534
     translate H~10^5 vs rational H~10^3 at error <= 10^-6: log-height ratio 1.676
     translate H~10^8 vs rational H~10^4 at error <= 10^-8: log-height ratio 1.885
-target x=1/3+sqrt2 (quadratic): every alpha=p/q+sqrt2 with p/q!=1/3 has r=|1/3-p/q|>=1/(3q), H~2q^2: exponent -> 1/2, while d=1 convergents give 2
+target x=1/3+sqrt2 (quadratic): every alpha=p/q+sqrt2 with p/q!=1/3 has r=|1/3-p/q|>=1/(3q), H~(17/9)q^2: exponent -> 1/2, while d=1 convergents give 2
   q=1001: exponent log(3q)/log H = 0.5540
   q=1000001: exponent log(3q)/log H = 0.5276
   q=1000000001: exponent log(3q)/log H = 0.5185

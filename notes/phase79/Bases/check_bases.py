@@ -6,7 +6,7 @@ Decimal logarithms appear only in lines marked 'display'.  No `assert` is used,
 so `python3 -I -B` and `python3 -I -B -O` must print byte-identical output.
 Finite computations below are finite measurements, not proofs of any limsup.
 """
-from decimal import Decimal, getcontext
+from decimal import Decimal, getcontext, ROUND_FLOOR
 from fractions import Fraction as Fr
 from math import comb, gcd, isqrt
 from itertools import product
@@ -274,6 +274,27 @@ def d3(v):
     return format(v.quantize(Decimal("0.001")), "f")
 
 
+def floor_d4(v):
+    """Display of a certified LOWER bound: rounds toward -infinity (never up).
+
+    The 1e-30 guard absorbs the <1e-38 error of 40-digit Decimal logarithms.
+    Every printed '>=' bound goes through floor_d3/floor_d4; d3/d4 (round half
+    even) are used only for measured scores and the like, never for a bound.
+    """
+    return format((v - Decimal("1e-30")).quantize(Decimal("0.0001"), rounding=ROUND_FLOOR), "f")
+
+
+def floor_d3(v):
+    return format((v - Decimal("1e-30")).quantize(Decimal("0.001"), rounding=ROUND_FLOOR), "f")
+
+
+def floor_fr3(fr):
+    """Exact floor to 3 decimals of a nonnegative Fraction (a certified lower bound)."""
+    fr = Fr(fr)
+    k = (fr.numerator * 1000) // fr.denominator
+    return f"{k // 1000}.{k % 1000:03d}"
+
+
 K1 = Field("Q", [0, 1], 0, 0)
 K2 = Field("Q(sqrt2)", [-2, 0, 1], 1, 2)
 K3 = Field("Q(cbrt2)", [-2, 0, 0, 1], 1, 2)
@@ -320,7 +341,7 @@ def section1():
                 require(ints == [1, 0], "leading digits not 10")
                 require(lead_zeros(frac) == L, "greedy zero run differs from k_min")
                 require(frac[L] >= 1)
-                # logarithmic formula, evaluated in 60-digit Decimal away from integer ties
+                # logarithmic formula, evaluated in 40-digit Decimal away from integer ties
                 rd = Decimal(r.approx(260).numerator) / Decimal(r.approx(260).denominator)
                 bd = dln(b.approx(260))
                 t = -rd.ln() / bd
@@ -395,6 +416,15 @@ def section1():
     require((x - beta).cmp(E(K1, 1)) > 0 and (beta * beta - x).sign() > 0)
     ints, frac = greedy(x, beta, 6)
     require(ints == [1, 1])
+    # Lemma 1(3) holds only on [beta^-m, min(beta^-m+1, beta^2-beta)): beta=sqrt2, m=2, r=3/5
+    beta, r = X2, E(K1, Fr(3, 5))
+    rr = E(K2, Fr(3, 5))
+    require(rr.cmp(beta.inv().pw(2)) >= 0 and rr.cmp(beta.inv()) < 0)
+    x = beta + rr
+    require((x - beta * beta).sign() > 0)
+    ints, frac = greedy(x, beta, 20)
+    require(ints == [1, 0, 0] and lead_zeros(frac) == 12)
+    say("necessity of the cap r<beta^2-beta in Lemma 1(3): beta=sqrt2, r=3/5 lies in [beta^-2,beta^-1) but x=beta+r>beta^2: integer digits 100, actual zero run 12 (not m-1=1)")
     say("necessity of x-beta<1: beta=9/5, x=29/10 has integer digits 11 (not 10)")
 
     # (f) explicit windows for x=sqrt2, A=3
@@ -631,6 +661,13 @@ def section3():
                 Ln = run_rat(r_lo.numerator, r_lo.denominator, bfr.numerator, bfr.denominator)
                 Lm = run_rat(r_hi.numerator, r_hi.denominator, bfr.numerator, bfr.denominator)
                 require(Ln == Lm, "interval straddles a cell boundary")
+                # independent route: the greedy algorithm itself, in exact Q(sqrt2) arithmetic
+                if sign_ < 0:
+                    gx, gb = X2, E(K2, bfr)
+                else:
+                    gx, gb = E(K2, 3) - X2, E(K2, bfr)
+                gints, gfrac = greedy(gx, gb, Ln + 2)
+                require(gints == [1, 0] and lead_zeros(gfrac) == Ln, "greedy zero run differs on Pell row")
                 H = p if sign_ < 0 else max(p, q)
                 sc, e, _ = score_row(Ln, bfr, H, r_lo, r_hi)
                 if i in (2, 4, 6, 8):
@@ -714,8 +751,8 @@ def section3():
     best.sort(reverse=True)
     say("  finite search, all primitive real quadratics with 10<=H<=30 (certified lower bounds -log|x-alpha|/log H):")
     for e_lo, H, a, b, c, sg in best[:3]:
-        say(f"    ({a},{b},{c}) H={H} exponent>={d3(e_lo)}")
-    say("  Schmidt Cor. 1E (external): w_2^*(cbrt2)=2, i.e. S_2=3 asymptotically; this finite search does not certify it")
+        say(f"    ({a},{b},{c}) H={H} exponent>={floor_d3(e_lo)}")
+    say("  external: w_2^*(cbrt2)=2 (Davenport-Schmidt 1967 for >=, Liouville for <=), i.e. S_2=3 asymptotically; this finite search does not certify it")
 
     # e with d=1, A=4
     say("transcendental x=e, d=1 (Euler continued fraction [2;1,2,1,1,4,...]; A=4):")
@@ -769,7 +806,7 @@ def section3():
         Lm = run_rat(r_hi.numerator, r_hi.denominator, Nn, Dn)
         require(Ln == Lm)
         sc, e, _ = score_row(Ln, b, Nn, r_lo, r_hi)
-        say(f"  n={n}: H={Nn}, L={Ln}, score={d4(sc)}, -log r/log H >= {d4(e)} (certified), heuristic limit n+1={n + 1}")
+        say(f"  n={n}: H={Nn}, L={Ln}, score={d4(sc)}, -log r/log H >= {floor_d4(e)} (certified), heuristic limit n+1={n + 1}")
     say("  mu=infinity (Liouville 1844/1851, external); table shows growth only")
 
     # finite plateau: three numbers, identical runs
@@ -794,7 +831,7 @@ def section3():
         require(len(Ls) == 1, "runs differ")
         runs.append((q, Ls.pop()))
         p, q = 3 * p + 4 * q, 2 * p + 3 * q
-    say("  identical zero runs for all", len(runs), "Pell bases below sqrt2 with q <= 10^12:", [L for _, L in runs[1:7]], "...")
+    say("  identical zero runs for all", len(runs), "Pell bases below sqrt2 with q <= 10^12:", [L for _, L in runs[:6]], "...")
     say("  x_A: S_d=2 (all d>=1); x_C: S_d=1 (all d); x_B: S_2=infinity via translates r_n+sqrt2 (below); none of this is visible in the finite runs")
     # translates of x_B
     for n in range(1, 4):
@@ -849,7 +886,7 @@ def section4():
             if best is None or dist < best:
                 best = dist
         require(best > Fr(1, 10))
-        say(f"  nearest unit of degree<=2 to x={name}: distance >= {d3(Decimal(best.numerator) / Decimal(best.denominator))} (a constant, no sequence approaches x)")
+        say(f"  nearest unit of degree<=2 to x={name}: distance >= {floor_fr3(best)} (a constant, no sequence approaches x)")
     # units of a fixed field: powers of the fundamental unit are a geometric progression
     s_lo, s_hi = sqrt2_iv(40)
     eps0 = 1 + s_lo
@@ -945,7 +982,7 @@ def section4():
         ratio = Decimal(H).ln() / Decimal(Hm).ln()
         say(f"    translate H~10^{len(str(H)) - 1} vs rational H~10^{len(str(Hm)) - 1} at error <= 10^-{int((-dln(eps) / Decimal(10).ln()).to_integral_value(rounding='ROUND_FLOOR'))}: log-height ratio {d3(ratio)}")
     # translate score of a rational translate target: x = r0 + sqrt2 is quadratic but translates fail
-    say("target x=1/3+sqrt2 (quadratic): every alpha=p/q+sqrt2 with p/q!=1/3 has r=|1/3-p/q|>=1/(3q), H~2q^2: exponent -> 1/2, while d=1 convergents give 2")
+    say("target x=1/3+sqrt2 (quadratic): every alpha=p/q+sqrt2 with p/q!=1/3 has r=|1/3-p/q|>=1/(3q), H~(17/9)q^2: exponent -> 1/2, while d=1 convergents give 2")
     for q in (10 ** 3 + 1, 10 ** 6 + 1, 10 ** 9 + 1):
         p = (q - 1) // 3 if (q - 1) % 3 == 0 else (q + 1) // 3
         require(abs(3 * p - q) == 1)
