@@ -1,0 +1,72 @@
+{
+  "package": "Phase 80 Wave 1 Package C (Prime order and the full binary gap)",
+  "check1_denominators": {
+    "bases": [2, 3, 4, 5, 6, 10, 12, 30],
+    "max_J": 35,
+    "comparison_bases": [2, 3, 6, 10],
+    "comparison_X": 60
+  },
+  "check2_small_pools": {
+    "binary_classes": [2, 3, 4, 5],
+    "binary_max_prefix_n": 30,
+    "ternary_classes": [1, 2, 3],
+    "ternary_max_prefix_n": 16
+  },
+  "check3_branching": {
+    "bases_and_max_k": [
+      [2, 9],
+      [3, 6],
+      [4, 5],
+      [5, 4],
+      [6, 4],
+      [10, 3]
+    ]
+  },
+  "check4_transfer_and_restricted": {
+    "radix_pairs": [
+      [2, 3],
+      [2, 10],
+      [3, 2],
+      [3, 10],
+      [10, 2],
+      [10, 3]
+    ],
+    "exhaustive_g_word_len_max": 5,
+    "boundary_g_word_len_max": 12,
+    "restricted_bases_and_max_k": [
+      [2, 16],
+      [3, 10],
+      [5, 7],
+      [7, 4],
+      [10, 5]
+    ]
+  },
+  "check5_natural_order_and_control": {
+    "bases": [2, 3, 10],
+    "max_J": 25
+  },
+  "check6_binary_gaps": {
+    "all_N_identity_bases": [2, 3, 4, 10],
+    "all_N_identity_max_N": 5000,
+    "binary_diagnostic_checkpoints": [1000, 10000, 50000, 100000],
+    "log2_taylor_terms": 45,
+    "blz_unconditional": {
+      "ell": 12,
+      "omega_num": 2491,
+      "omega_den": 2250,
+      "nu_num": 666856,
+      "nu_den": 1000000,
+      "B_num": 3454,
+      "B_den": 1000
+    },
+    "blz_conditional_ktuple": {
+      "ell": 10,
+      "omega_num": 39943,
+      "omega_den": 30000,
+      "nu_num": 23435,
+      "nu_den": 100000,
+      "B_num": 1,
+      "B_den": 1
+    }
+  }
+}
