@@ -1,0 +1,60 @@
+== A. B1 sources: hypotheses for the constructed exponents ==
+A.1 exact identity U(D) = 2*sum 1/(5^f 3^(5^f)) on 4 exponent lists; 5^f odd > 1
+A.2 Korobov Thm 1 with p=5, q=3 (coprime), lambda_v = f(v+1), mu_v = 5^lambda_v >= p^lambda_v
+A.3 Bailey-Crandall Thm 4.8 (i) increments nondecreasing from n_0 = 0; (ii) gamma = 2/3:
+    (5^d - 1)^3 >= 5^(2d) checked for 1 <= d <= 200; paper proof for all d >= 1
+A.4 least e with 5^e > 2^65536 is 28225; L(5^e) tabulated exactly
+== B. B1 construction and all-prefix counts ==
+B  log*                   f = 1, 2, 3, 4, 7, 28225  [stops at i=7 (e_i > 200000)]
+B  log* o log*            f = 1, 2, 7  [stops at i=4 (e_i > 200000)]
+B  log* o log* o log*     f = 1, 7  [stops at i=3 (e_i > 200000)]
+B  floor log2 log2        f = 1, 2, 4, 7, 14, 28, 56, ...  [stops at i=19 (e_i > 200000)]
+B  delayed log*           f = 43, 28225  [stops at i=3 (e_i > 200000)]
+B  linear X               f = 1, 2, 3, 4, 5, 6, 7, ...  [i <= 40]
+B  bounded min(log*,4)    f = 1, 2, 3, 4  [stops at i=5 (e_i > 200000)]
+B  bounded 2              f = 1, 2  [stops at i=3 (e_i > 200000)]
+B.1 all-prefix bound d_D(X) <= beta(X): exact at every jump; brute force X <= 200000
+== C. B1 negative controls: bounded budget -> finite D -> rational ==
+C  D=[5]              preperiod   5  period   4  missing word of length 2: 00
+C  D=[5, 25]          preperiod  25  period  20  missing word of length 3: 000
+C  D=[3, 5, 7]        preperiod   7  period  12  missing word of length 3: 000
+C  D=[5, 25, 125, 625] preperiod 625  period 500  missing word of length 6: 000000
+C.1 each missing word has frequency 0, so U(D) and -U(D) mod 1 are not normal (also by sign -1)
+== D. B2(i): terminating rapid-decay set C_gamma at precision 3^(-4N), N = 3^r ==
+D  r= 1  3*ln2 <= H_r <= 4*ln2
+D  r= 2  5*ln2 <= H_r <= 6*ln2
+D  r= 5  31*ln2 <= H_r <= 32*ln2
+D  r=10  485*ln2 <= H_r <= 486*ln2
+D  r=20  118097*ln2 <= H_r <= 118098*ln2
+D  r=40  6973568801*ln2 <= H_r <= 6973568802*ln2
+D  r=60  411782264189297*ln2 <= H_r <= 411782264189298*ln2
+D.1 A1 envelope: sqrt(3^s/(H_s+s+1)) >= s/4 for 1 <= s <= 400 (paper: all s >= 10)
+    so the proposed schedule is K_r = max(3, floor(r/4)), and K_r <= r/4 for r >= 12
+D.2 K_r(H_r+ln N+1)/N <= 0.00579 at r=12 and <= 0.000000003976 at r=40
+D.3 shell sums: sum_{t<=s} 3^t p_t <= (3/2)3^s ln(y)/y + (ln3/6)3^ceil(s/2), y = s/8-1, 40 <= s <= 300
+D.4 a.s. bounds for X in [3^s, 3^(s+1)), s in [40,300] (after the random index s_0):
+    2*envelope / (X lnlnX/lnX) <= 16.813 ;  (mu_{s-1}/2) / (X lnlnX/lnX) >= 0.1533
+== E. B2(ii): the actual LS-22 grouped image Psi ==
+E.1 group-start count K(X) of the actual Psi: exact formula checked for all X <= 400001
+E  r=  9  0.335005 <= H_r/N <= 0.335041   (X - X' = 11)
+E  r= 10  0.296502 <= H_r/N <= 0.296515   (X - X' = 12)
+E  r= 20  0.277259 <= H_r/N <= 0.277260   (X - X' = 22)
+E  r= 50  0.277258 <= H_r/N <= 0.277259   (X - X' = 52)
+E  r=100  0.277258 <= H_r/N <= 0.277259   (X - X' = 102)
+E  r=160  0.277258 <= H_r/N <= 0.277259   (X - X' = 162)
+E.2 for 9 <= r <= 160: 0.277258 <= H_r/N <= 0.335041, so K_r(H_r+ln N+1)/N > 4/5 whenever K_r >= 3
+    the A1 condition holds only in the tower limit; A's envelope equals its floor 3 there
+E.3 Phase 78 bounds (X/2 - L^2)/L <= K(X) <= (X+1)/(2(L-1)) + log2 X + L + 2 bracket the exact count
+E.4 schedule K_r = max(3, isqrt(L(4*3^r))): leading A1 term 2 ln2 K_r/(L-1) <= 0.3697 (L=16), 0.1401 (L=100), 0.0139 (L=10000), 0.0014 (L=1000000)
+    A-route cost for Psi: Theta(X ln K/K) with K ~ sqrt(log* X); never below X ln log*X / log*X
+== F. B3 controls ==
+F.1 U(D_i0) + Phi(s) = U(all) - Phi(1-s) on a truncated 5-class partition (16 patterns)
+F.2 (7/8)a_m separation for all 32640 pairs of unions of the first 8 LS-22 groups
+F.3 carry-over rule: thin at every element through 400001; 41637 late groups all of size L(last);
+    any two late groups give count > L(X); 3 groups straddle a range boundary
+F.4 removing 5: LS-22 rule changes only groups 2,3 (range 3); carry-over changes all 2500 later groups
+F.5 enclosure {U(Res) - U(F)}: 2^#(odd in [3,n-c_n]) points > 2*3^-n apart, c_n = O(log n);
+    upper box dimension >= ln2/(2 ln3) = 0.3154
+
+checks: 865  failures: 0
+ALL CHECKS PASSED
