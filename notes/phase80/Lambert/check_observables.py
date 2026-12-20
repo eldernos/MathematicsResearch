@@ -217,17 +217,25 @@ def section_f1_ledger(delta_star):
     cell_hi = one_minus_q_hi ** res_depth
 
     eps_obs_A = Q(1, 1000)
-    e_a_smooth = Q(2) * cell_hi            # (a) undoing two-sided eta-Lipschitz smoothing (radius 2^-D)
+    # Repaired full-residue averaged combined collar: fixing offset r and conditioning on any raw y,
+    # as j ranges uniformly over Z/dZ (d = 3^99), 2^(r+n) * c_j ranges over one evenly spaced coset
+    # of spacing 1/d. The combined raw-model closed 2*eta collar has rotated length 4 * 2^(-m) with
+    # m = D - r - n >= 9838, so its residue-averaged mass is at most 4 * 2^(-9838) + 1/d for EVERY
+    # background measure mu (atomless or atomic), covering (a) smoothing, (c) endpoints/mesh, and
+    # (e) depth-D carry simultaneously (while L=2 covers binary read-ahead exactly: 999+163<=2000).
+    collar_A_full = Q(4, 1 << res_depth) + Q(1, D_RES)
+    require(collar_A_full < Q(2, D_RES), "full-residue collar < 2/d")
+    # Unaveraged per-fiber conservative bound: a rotated arc of length 4 * 2^(-m) can meet at most
+    # 5 depth-m dyadic cells (even for atomless mu), giving <= 5 * (1001/1002)^9838.
+    collar_A_5cell = Q(5) * cell_hi
     e_b_alias = Q(0)                       # (b) full modulus d_0 = 3^99 retained
-    e_c_endpt_cons = cell_hi               # (c) endpoint mass (0 by atomlessness; <= cell_hi without it)
     e_d_offsets = Q(0)                     # (d) all k = 1000 offsets included
-    e_e_carry = Q(2) * cell_hi             # (e) depth-D carry collar (|y_j - y_tilde_j| < 2^-D; L=2 exact for bits)
     N_onset_floor = 4_000_000
     e_f_rem = Q(K - 1, N_onset_floor)      # (f) incomplete last block <= 999 / N
 
-    total_A_atomless = eps_obs_A + e_a_smooth + e_b_alias + Q(0) + e_d_offsets + e_e_carry + e_f_rem
-    total_A_cons = eps_obs_A + e_a_smooth + e_b_alias + e_c_endpt_cons + e_d_offsets + e_e_carry + e_f_rem
-    require(total_A_atomless < total_A_cons < delta_star, "Observable A ledger exceeds Delta_*")
+    total_A_full = eps_obs_A + collar_A_full + e_b_alias + e_d_offsets + e_f_rem
+    total_A_5cell = eps_obs_A + collar_A_5cell + e_b_alias + e_d_offsets + e_f_rem
+    require(total_A_full < total_A_5cell < delta_star, "Observable A ledger exceeds Delta_*")
 
     # Compare with Phase 79 joint TV at D = 10000:
     cell_p79 = one_minus_q_hi ** (10000 - (K - 1) - n_max)
@@ -256,9 +264,10 @@ def section_f1_ledger(delta_star):
     total_B_163 = e_a_B_lip + e_a_B_collar + e_c_B
     require(total_B_163 < delta_star, "Observable B ledger exceeds Delta_*")
 
-    # Optimal W1 threshold at binding length n = 162: 2^{(n+3)/2} sqrt(W1) + 2/3^100 < Delta_*
+    # Optimal W1 threshold at binding length n = 162 alone: 2^{(n+3)/2} sqrt(W1) + 2/3^100 < Delta_*
     # i.e. W1 < (Delta_* - 2/3^100)^2 / 2^{n+3}.
     W1_opt_162 = (delta_star - e_c_B) ** 2 / Q(1 << (n_bind + 3))
+    require(Q(5447, 1000 * 10**56) < W1_opt_162 < Q(5448, 1000 * 10**56), "W1_opt strict bracket")
     # Verify with eta = sqrt(W1_opt_162 / 2^{163}) that error equals Delta_*:
     # Also compute explicit CC-68 model-truncation interval widths (item (g)):
     width_162 = Q(CC68_ENCLOSURES_E8[162][1] - CC68_ENCLOSURES_E8[162][0], 10**8)
@@ -280,20 +289,20 @@ def section_f1_ledger(delta_star):
           f"total <= {fmt_dec(total_p79, 8, ROUND_CEILING)} < {fmt_dec(delta_star, 8, ROUND_FLOOR)}")
     print(f"  Observable A (aligned smoothed/BL, d0=3^99, D=11000, N>=4e6):")
     print(f"    input eps_obs          = {fmt_dec(eps_obs_A, 8, ROUND_CEILING)}")
-    print(f"    (a) undo smoothing     <= {fmt_dec(e_a_smooth, 8, ROUND_CEILING)}")
+    print(f"    (a,c,e) combined collar<= {fmt_sci_out(collar_A_full, 4, ROUND_CEILING)} "
+          f"(full-res avg 4*2^-9838+1/3^99, any mu; L=2 bits exact)")
+    print(f"    (a,c,e) 5-cell fiber   <= {fmt_dec(collar_A_5cell, 8, ROUND_CEILING)} (unaveraged 5*(1001/1002)^9838)")
     print(f"    (b) modulus aliasing   = 0.00000000 (d0=3^99; see F2 for d0=3^s, s<=98)")
-    print(f"    (c) endpoint mass      = 0 (atomless) or <= {fmt_dec(e_c_endpt_cons, 8, ROUND_CEILING)} (no atomlessness)")
-    print(f"    (d) phase offsets      = 0 (all 1000 offsets; even-only shifts G(u_162) by >={fmt_dec(omit_odd_jump, 8, ROUND_FLOOR)})")
-    print(f"    (e) read-ahead/carry   <= {fmt_dec(e_e_carry, 8, ROUND_CEILING)} (L=2 bits exact; D=11000 carry)")
+    print(f"    (d) phase offsets      = 0 (all 1000 offsets; pure-grid even-only jump >={fmt_dec(omit_odd_jump, 8, ROUND_FLOOR)})")
     print(f"    (f) incomplete block   <= {fmt_dec(e_f_rem, 8, ROUND_CEILING)}")
     print(f"    (g) CC-68 model width  = {fmt_dec(width_162, 8, ROUND_CEILING)} (guard 4/(k*2^5)={fmt_dec(guard_tail_g5, 8, ROUND_CEILING)}, "
           f"mesh 1/(2*3^99)<={fmt_sci_out(mesh_err, 4, ROUND_CEILING)}; pre-charged in Delta_*)")
-    print(f"    TOTAL A (atomless)     <= {fmt_dec(total_A_atomless, 8, ROUND_CEILING)} < {fmt_dec(delta_star, 8, ROUND_FLOOR)}")
-    print(f"    TOTAL A (conservative) <= {fmt_dec(total_A_cons, 8, ROUND_CEILING)} < {fmt_dec(delta_star, 8, ROUND_FLOOR)}")
-    print(f"    standard d_BL req (A)  <= {fmt_sci_out(d_bl_req_A, 4, ROUND_FLOOR)} (sufficient)")
+    print(f"    TOTAL A (full-res avg) <= {fmt_dec(total_A_full, 8, ROUND_CEILING)} < {fmt_dec(delta_star, 8, ROUND_FLOOR)}")
+    print(f"    TOTAL A (5-cell fiber) <= {fmt_dec(total_A_5cell, 8, ROUND_CEILING)} < {fmt_dec(delta_star, 8, ROUND_FLOOR)}")
+    print(f"    standard d_BL req (A)  <= {fmt_sci_out(d_bl_req_A, 4, ROUND_FLOOR)} (sufficient; <= 10^-3/(1+2^11000))")
     print(f"  Observable B (direct shifted-circle W1, uniform n<=163, eta=1/(1500*2^164)):")
     print(f"    W1_req (n<=163)        <= {fmt_sci_out(W1_req_B_163, 4, ROUND_FLOOR)} (sufficient)")
-    print(f"    W1_opt (n=162)         in [{fmt_sci_out(W1_opt_162, 4, ROUND_FLOOR)}, {fmt_sci_out(W1_opt_162, 4, ROUND_CEILING)}]")
+    print(f"    W1_opt (n=162 alone)   in ({fmt_sci_out(W1_opt_162, 4, ROUND_FLOOR)}, {fmt_sci_out(W1_opt_162, 4, ROUND_CEILING)})")
     print(f"    (a) lip + collar       <= {fmt_dec(e_a_B_lip + e_a_B_collar, 8, ROUND_CEILING)}")
     print(f"    (c) endpoint/mesh      <= {fmt_sci_out(e_c_B, 4, ROUND_CEILING)}")
     print(f"    (b,d,e,f)              = 0")
@@ -332,9 +341,11 @@ def section_f2_obstructions(delta_star, W1_opt_162):
     N_q_test = (Q_MOD * 999) // 2000
     require(2 * N_q_test < Q_MOD, "quantization domain")
     w1_lb_at_test = (Q(1) - Q(2 * N_q_test, Q_MOD)) ** 2 / Q(8 * N_q_test)
-    require(w1_lb_at_test > W1_opt_162, "W1 quantization check")
+    w1_opt_ceil_rat = Q(5448, 1000 * 10**56)
+    require(W1_opt_162 < w1_opt_ceil_rat < w1_lb_at_test, "W1 quantization check")
+    require(fmt_sci_out(W1_opt_162, 4, ROUND_CEILING) == "5.448e-56", "W1_opt ceiling label")
     print(f"  2.3 W1 quantization floor: at N = floor(0.4995*3^100) >= {fmt_sci_out(Q(N_q_test), 6, ROUND_FLOOR)}, "
-          f"W1 >= {fmt_sci_out(w1_lb_at_test, 4, ROUND_FLOOR)} > W1_opt = {fmt_sci_out(W1_opt_162, 4, ROUND_CEILING)}")
+          f"W1 >= {fmt_sci_out(w1_lb_at_test, 4, ROUND_FLOOR)} > {fmt_sci_out(W1_opt_162, 4, ROUND_CEILING)} >= W1_opt(162)")
 
     # 2.4 Lipschitz blindness of shifted law lambda vs unshifted law mu:
     # W1(lambda, U_T) <= 5 / (12 * 3^100); unshifted W1(mu, U_T) >= (1 - 2*pi*4/1000) / (2*pi).
@@ -368,14 +379,20 @@ def section_f2_obstructions(delta_star, W1_opt_162):
             exps_sm.add((k_sm * j_star + r) % (2 * d_sm))
     require(len(coarse_seen) == s_sm and len(exps_sm) <= 2 * s_sm + k_sm - 2, "small lift support")
 
-    # Exact lower bounds for Pi_1^(s) at s = 98, 97, 96, 95, 94 (with guard g = 1):
+    # Exact lower bounds for Pi_1^(s) at every claimed broken crossing (with guard g = 1):
     # Pr(E_{n,g}) >= exp(-(n+g)/1000) * (1 - 4 / (1000 * 2^g)).
     print("  2.5 Coarser-modulus measure-separation witnesses Pi_1^(s) (distance 0 on (Z/3^s Z) x T):")
     witness_cases = [
         (98, 162, 80),
         (97, 160, 70),
+        (97, 162, 80),
         (96, 159, 50),
+        (96, 160, 70),
+        (96, 162, 80),
         (95, 158, 25),
+        (95, 159, 50),
+        (95, 160, 70),
+        (95, 162, 80),
         (94, 157, 10),
     ]
     g_w = 1
@@ -388,8 +405,10 @@ def section_f2_obstructions(delta_star, W1_opt_162):
         thr = Q(pct_broken, 100)
         sep_lo = tv_lb - true_hi
         require(tv_lb > thr and true_hi < thr, (s, n_test, pct_broken))
-        print(f"    s={s} (d0=3^{s}), n={n_test}: TV(Pi_0)<={fmt_dec(true_hi, 8, ROUND_CEILING)} < {pct_broken}% "
-              f"< {fmt_dec(tv_lb, 6, ROUND_FLOOR)} <= TV(Pi_1^({s})), sep >= {fmt_dec(sep_lo, 6, ROUND_FLOOR)}")
+        if s == 94 and n_test == 157:
+            require(tv_lb > Q(80, 100), "s=94 n=157 breaks all five crossings by n-monotonicity")
+        print(f"    s={s} (d0=3^{s}), n={n_test}: TV(p_{n_test}(Pi_0),U)<={fmt_dec(true_hi, 8, ROUND_CEILING)} < {pct_broken}% "
+              f"< {fmt_dec(tv_lb, 6, ROUND_FLOOR)} <= TV(p_{n_test}(Pi_1^({s})),U), sep >= {fmt_dec(sep_lo, 6, ROUND_FLOOR)}")
 
     # 2.6 Explicit Measure-Separation Witness 2: c-bit collapse (lambda_0, lambda_1) for W1 / d_BL.
     # Collapse every block of 2^c consecutive n-bit cells to its first cell:
@@ -401,28 +420,45 @@ def section_f2_obstructions(delta_star, W1_opt_162):
     require(tv_c3 > Q(80, 100) and tv_c1 > Q(10, 100), "collapse thresholds")
     print(f"  2.6 W1/BL collapse witnesses:")
     print(f"    n=162, c=3: W1(lambda_0,lambda_1) <= {fmt_sci_out(w1_c3_162, 4, ROUND_CEILING)}, "
-          f"TV(lambda_0)<=0.79840387 < 0.80 < 0.875000 <= TV(lambda_1)")
+          f"TV(p_162(lambda_0),U)<=0.79840387 < 0.80 < 0.875000 <= TV(p_162(lambda_1),U)")
     print(f"    n=157, c=1: W1(lambda_0,lambda_1) <= {fmt_sci_out(w1_c1_157, 4, ROUND_CEILING)}, "
-          f"TV(lambda_0)<=0.04740865 < 0.10 < 0.500000 <= TV(lambda_1)")
+          f"TV(p_157(lambda_0),U)<=0.04740865 < 0.10 < 0.500000 <= TV(p_157(lambda_1),U)")
 
     # 2.7 Feasible named observable inequality: n = 10 short-word TV transfer from W1.
-    # For n = 10: V_10(p_10) <= 3*2^10 / (8*3^100) + 1 / (2*3^99) (CC-66 Thm A.1).
+    # For n = 10: V_10(p_10) <= 3*2^10 / (8*3^100) + 1 / (2*3^99) = 385.5 / Q (CC-66 Thm A.1).
     # Taking eta = 1 / (200 * 2^11) and W1 <= 1 / (40000 * 2^11) = 1 / 81920000:
-    # |V_10(p_hat) - V_10(p_10)| <= 1/200 + 1/200 + 2/3^100 = 1/100 + 2/3^100.
+    # |V_10(p_hat) - V_10(p_10)| <= 1/200 + 1/200 + 2/3^100 = 1/100 + 2/3^100,
+    # and adding the exact unrounded V_10(p_10) bound before rounding gives
+    # V_10(p_hat) <= 1/100 + 775 / (2 * 3^100) < 0.010001.
     n_feas = 10
     v10_lim_hi = Q(3 * (1 << n_feas), 8 * Q_MOD) + Q(1, 2 * M_MOD)
     eta_10 = Q(1, 200 * (1 << (n_feas + 1)))
     w1_req_10 = eta_10 / Q(200)
+    require(w1_req_10 == Q(1, 81_920_000), "exact n=10 W1 threshold")
     err_10_hi = w1_req_10 / eta_10 + Q(1 << (n_feas + 1)) * eta_10 + Q(2, Q_MOD)
-    # Exact quantization floor check: verify (1 - 2*N/Q)^2 / (8*N) > w1_req_10 at N = 10239999.
-    n_q_feas = 10_240_000
-    w1_q_prev = (Q(1) - Q(2 * (n_q_feas - 1), Q_MOD)) ** 2 / Q(8 * (n_q_feas - 1))
-    require(w1_q_prev > w1_req_10, "exact quantization floor at n=10")
-    require(err_10_hi < Q(10001, 1000000), "feasible n=10 error")
+    v10_abs_hi = err_10_hi + v10_lim_hi
+    require(v10_abs_hi == Q(1, 100) + Q(775, 2 * Q_MOD), "exact unrounded absolute V_10 bound")
+    require(err_10_hi < v10_abs_hi < Q(10001, 1000000), "feasible n=10 error & absolute bound")
+
+    def w1_quant_lb(N):
+        return (Q(1) - Q(2 * N, Q_MOD)) ** 2 / Q(8 * N)
+
+    # Exact quantization floor for exact threshold 1/81920000: crosses between 10239999 and 10240000.
+    n_q_exact = 10_240_000
+    require(w1_quant_lb(n_q_exact - 1) > w1_req_10 >= w1_quant_lb(n_q_exact), "exact quantization floor at n=10")
+    # Exact quantization floor for printed downward-rounded sufficient input 1.220e-8: crosses between 10245901 and 10245902.
+    w1_req_10_printed = Q(122, 10**10)
+    require(w1_req_10_printed < w1_req_10, "printed n=10 W1 is strictly sufficient")
+    require(fmt_sci_out(w1_req_10, 4, ROUND_FLOOR) == "1.220e-8", "printed n=10 W1 label")
+    n_q_printed = 10_245_902
+    require(w1_quant_lb(n_q_printed - 1) > w1_req_10_printed >= w1_quant_lb(n_q_printed),
+            "printed-input quantization floor at n=10")
     print(f"  2.7 Feasible named observable (n=10 short-word TV from W1):")
     print(f"    limiting V_10(p_10) <= {fmt_sci_out(v10_lim_hi, 4, ROUND_CEILING)}")
-    print(f"    W1 <= {fmt_sci_out(w1_req_10, 4, ROUND_FLOOR)} => |V_10(p_hat) - V_10(p_10)| <= {fmt_dec(err_10_hi, 6, ROUND_CEILING)} "
-          f"(exact quantization floor N >= {n_q_feas})")
+    print(f"    W1 <= 1/81920000 (sufficient: {fmt_sci_out(w1_req_10, 4, ROUND_FLOOR)}) => "
+          f"|V_10(p_hat) - V_10(p_10)| <= {fmt_dec(err_10_hi, 6, ROUND_CEILING)}, "
+          f"V_10(p_hat) <= {fmt_dec(v10_abs_hi, 6, ROUND_CEILING)}")
+    print(f"    quantization floors: N >= {n_q_exact} (exact 1/81920000), N >= {n_q_printed} (printed 1.220e-8)")
 
 
 def section_f3_controls():
@@ -480,24 +516,46 @@ def section_f3_controls():
 
     # 3.4 Control 3: Delayed convergence defeats TV, W1, and d_BL simultaneously!
     # x_H = 2^{-H} / 3 has limiting law nu = (delta_{1/3} + delta_{2/3})/2 (zero model error),
-    # yet for N = H, all H iterates lie in (0, 1/6], so:
+    # yet for N = H, all H iterates lie in (0, 1/6].
+    # Unclipped d_T(y, [0, 1/6]) attains global maximum 5/12 at y = 7/12; clipping to 1/3 gives
+    # f(y) = min(1/3, d_T(y, [0, 1/6])), which is 1-Lipschitz, 0 on [0, 1/6], and satisfies
+    # ||f||_inf = 1/3, f(1/3) = 1/6, f(2/3) = 1/3, yielding:
     #   zero-bit error = 1/2,  W1(lambda_hat_H, nu) >= 1/4,  d_BL(lambda_hat_H, nu) >= 3/16.
     def dist_T(a, b):
         d = (a - b) % Q(1)
         return min(d, Q(1) - d)
 
+    def dist_to_arc_0_sixth(y):
+        y = y % Q(1)
+        if Q(0) <= y <= Q(1, 6):
+            return Q(0)
+        return min(dist_T(y, Q(0)), dist_T(y, Q(1, 6)))
+
+    def f_clipped(y):
+        return min(Q(1, 3), dist_to_arc_0_sixth(y))
+
+    # Verify global maximum of unclipped distance at 7/12 is 5/12, and clipped f has ||f||_inf = 1/3
+    # and is 1-Lipschitz on all piecewise-linear vertices (multiples of 1/12):
+    require(dist_to_arc_0_sixth(Q(7, 12)) == Q(5, 12), "unclipped max at 7/12 is 5/12")
+    require(f_clipped(Q(7, 12)) == Q(1, 3), "clipped value at 7/12 is 1/3")
+    grid_12 = [Q(j, 12) for j in range(12)]
+    require(max(f_clipped(y) for y in grid_12) == Q(1, 3), "clipped global sup on vertices")
+    for a in grid_12:
+        require(Q(0) <= f_clipped(a) <= Q(1, 3), ("clipped range", a))
+        for b in grid_12:
+            require(abs(f_clipped(a) - f_clipped(b)) <= dist_T(a, b), ("1-Lip", a, b))
+
     for H in (2, 10, 100):
         pts = [Q(1 << i, 3 * (1 << H)) for i in range(H)]
-        require(all(Q(0) < y <= Q(1, 6) for y in pts), ("delay range", H))
-        # Test function f(y) = min_{z in [0, 1/6]} d_T(y, z) is 1-Lipschitz, 0 on [0, 1/6], <= 1/3 everywhere.
-        f_at_1_3 = min(dist_T(Q(1, 3), Q(0)), dist_T(Q(1, 3), Q(1, 6)))
-        f_at_2_3 = min(dist_T(Q(2, 3), Q(0)), dist_T(Q(2, 3), Q(1, 6)))
+        require(all(Q(0) < y <= Q(1, 6) and f_clipped(y) == Q(0) for y in pts), ("delay range", H))
+        f_at_1_3 = f_clipped(Q(1, 3))
+        f_at_2_3 = f_clipped(Q(2, 3))
         require(f_at_1_3 == Q(1, 6) and f_at_2_3 == Q(1, 3), "delay f values")
         w1_delay_lb = (f_at_1_3 + f_at_2_3) / Q(2)
         bl_delay_lb = w1_delay_lb / (Q(1) + Q(1, 3))
         require(w1_delay_lb == Q(1, 4) and bl_delay_lb == Q(3, 16), "delay bounds")
     print("  3.2-3.4 Controls OK: omitted offset (1 vs 1/2), stride 2 ({1} vs {1,2} mod 3) & stride 3 (index 3 mod 3^100), "
-          "delayed x_H=2^-H/3 (bit_err=1/2, W1>=1/4, d_BL>=3/16 for H=2,10,100)")
+          "delayed x_H=2^-H/3 via clipped f=min(1/3,d_T(.,[0,1/6])) (unclipped max 5/12 at 7/12; bit_err=1/2, W1>=1/4, d_BL>=3/16)")
 
 
 def factors(n):
