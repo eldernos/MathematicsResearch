@@ -723,7 +723,7 @@ def sec_liouville():
         with localcontext() as c:
             c.prec = 90
             ub = 1 + num_hi / lnQ_lo + MARG
-        say("  %2d   10^(%d)   %s" % (j, factorial(j) - 2 * factorial(j - 1), ce(ub, 4)))
+        say("  %2d   10^(%d)/9   %s" % (j, factorial(j) - 2 * factorial(j - 1), ce(ub, 4)))
     say("   the bounds decrease to 3 (limit 1 + 2/(1-2/j)); therefore mu_sq(y) <= 3 while s_j are rationals (squares) with exponent -> infinity: mu(y) = infinity")
     for j in (4, 5):
         require(9 * 10 ** (4 * factorial(j)) < 10 ** factorial(j + 1), "delta_j < 1/(2 den^2): s_j is a convergent of y (Legendre)")
@@ -734,7 +734,7 @@ def sec_liouville():
     terms = cf_rational(P, Q)
     cv = convergents(terms)
     sq_idx = [(n, p, q) for n, (p, q) in enumerate(cv) if issq(p) and issq(q) and q > 1]
-    say("   proxy s_6 (den 10^1440): %d partial quotients; convergents that are rational squares: %d" % (len(terms), len(sq_idx)))
+    say("   proxy s_6 (den 10^1440): %d partial quotients; convergents that are rational squares (with q > 1): %d" % (len(terms), len(sq_idx)))
     prev_sq_check = {}
     for j in range(1, 6):
         Uj_, Dj_ = xj[j]
@@ -1185,7 +1185,7 @@ def sec_golden():
                 rhs = (m * ((2 * x0) % 1)) % 1
                 require(lhs == rhs)
                 n2 += 1
-    say("control: for the integer base 2, T_2 M_m = M_m T_2 for the same %d pairs (digit shift commutes with integer multiplication; this is the identity shift(n+i) = fract(b^i shift n) used by GF-589)" % n2)
+    say("control: for the integer base 2, T_2 M_m = M_m T_2 for the same %d pairs (digit shift commutes with integer multiplication; used in cut_card of Phase78Multipliers.lean for GF-589)" % n2)
     # rational base 3/2: raw power orbit is not a greedy orbit
     xr = Fr(1, 2)
     br = Fr(3, 2)
@@ -1209,7 +1209,7 @@ def sec_golden():
     for n in range(2, 80):
         z = epow(PHI, n + 1) - E(L[n + 1])
         require(z == -epow(PSI, n + 1), "phi^m - L_m = -psi^m")
-        require((PHI + ONE).val() * abs(z.val()) < 1)
+        require(elt_lt((PHI + ONE) * (z if z.sgn() >= 0 else -z), ONE))
     say("x = phi: |phi^n x - L_{n+1}| = phi^-(n+1) and (phi+1)|phi^n x - L_{n+1}| = phi^(1-n) < 1 for 2 <= n <= 79 (exact in Q(sqrt5)); the cut inequality of GF-589 fails for every n >= 2 with q = 1")
     # (b) all of Q(sqrt5): power form
     say("(R1) power form, x in Q(sqrt5) with D = lcm of denominators of (a, b) in x = a + b phi: ||D phi^n x|| = D |psi^n x'| -> 0")
@@ -1400,7 +1400,7 @@ def sec_golden_positive():
         ev += S // fct
     consts["e-2"] = (ev - 2 * S - 1000, ev - 2 * S + 1000)
     ND = 2500
-    say("Finite measurement: first %d greedy phi-digits (certified: x enclosed in an interval of width 4e-720 whose endpoints give identical digits; digit loss is 0.209 per step)" % ND)
+    say("Finite measurement: first %d greedy phi-digits (certified: x enclosed in intervals of widths <= 2e-716 whose endpoints give identical digits; digit loss is 0.209 per step)" % ND)
     words = ["0", "1", "00", "01", "10", "000", "001", "010", "100", "101"]
     for nm, (lo, hi) in consts.items():
         dl = greedy_digits_int(lo, S, ND)
