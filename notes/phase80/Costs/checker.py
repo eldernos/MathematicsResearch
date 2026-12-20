@@ -6,26 +6,38 @@ lo < ln(k) < hi obtained from decimal.Decimal.ln (correctly rounded at 60
 significant digits) widened by 10^-50.  Printed inequality bounds are rounded
 outward (ROUND_FLOOR for lower bounds, ROUND_CEILING for upper bounds).  Every
 check is an explicit call to check(), never `assert`, so `python3 -O` performs
-the same checks.
+the same checks; a self-check parses this file and fails if it contains an
+assert statement.
 
 Sections
   A  B1 sources: hypotheses of Korobov (1990, Thm 1) and Bailey-Crandall
      (Thm 4.8 / Cor 4.9(v)) for the constructed exponents; exact series identity
   B  B1 construction: exponents f(i) for test budgets, all-prefix counts
-     (exact at every jump and by brute force on integers X <= 10^6)
+     (exact at every jump generated below the search cap e <= 200000, and by
+     brute force on integers X <= 200000).  L(0) = 0 in the compositions; the
+     double logarithm is clipped, max(0, floor(log2 log2 X)), 0 for X < 4.
+     A stop is search exhaustion at the cap; the bounded-budget obstruction
+     itself is a paper proof.
   C  B1 negative controls: bounded budgets give finite D, rational U(D),
-     eventually periodic expansions with a missing word
+     eventually periodic expansions with a word absent from the periodic part
   D  B2(i): the terminating rapid-decay set C_gamma of LS-23 at precision
-     3^(-4N): two-sided net entropy, the A1 envelope, the A-route count
+     3^(-4N): two-sided net entropy, the A1 envelope, deterministic shell-sum
+     bounds for the A-route count
   E  B2(ii): the actual LS-22 grouped image Psi below 2^256: exact group
-     count, two-sided net entropy, the A1 ratio at floor K = 3, the
-     asymptotic bound and a schedule of order sqrt(log*)
+     count, two-sided net entropy for 1 <= r <= 160, the decimal interval on
+     21 <= r <= 160 with a regression at r = 20, the A1 ratio at the floor
+     K = 3, the group-count bounds at six X, four sample values of the leading
+     entropy term for each of three schedules, and finite monotonicity checks
+     of those schedules and probabilities
   F  B3: dictionary identity, separation of binary class sums, carry-over
-     grouping (thinness, full late groups), regrouping after removing a
-     residual element, and the positive-dimension enclosure
+     grouping (thinness at every observed element, closure of the final
+     group, full late groups), regrouping after removing a residual element
+     (with the rank displacement of equal-index groups), and the cutoff
+     arithmetic of the enclosure (the dimension bound is a paper proof)
 Finite computations certify only their finite statements.
 """
 
+import ast
 import sys
 from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
 from fractions import Fraction as Fr
@@ -46,6 +58,15 @@ def check(cond, label):
 def out(s):
     sys.stdout.write(s + "\n")
 
+
+# ---------------------------------------------------------------- self-check
+try:
+    with open(__file__, encoding="utf-8") as _fh:
+        _TREE = ast.parse(_fh.read())
+    _NASSERT = sum(1 for _n in ast.walk(_TREE) if isinstance(_n, ast.Assert))
+except (OSError, NameError, SyntaxError):
+    _NASSERT = None
+check(_NASSERT == 0, "checker contains no assert statement")
 
 # ---------------------------------------------------------------- utilities
 T = [1, 2, 4, 16, 65536, 2 ** 65536]          # T_0..T_5
@@ -267,7 +288,9 @@ fL, sL = make_f(BUDGETS[0][2], 40)
 check(fL == [1, 2, 3, 4, 7, E_STAR] and sL == 7, "log*: f = 1,2,3,4,7,28225; e_7 beyond range")
 fLL, sLL = make_f(BUDGETS[1][2], 40)
 check(fLL == [1, 2, 7] and sLL == 4, "log* o log*: f = 1,2,7")
-out("B.1 all-prefix bound d_D(X) <= beta(X): exact at every jump; brute force X <= %d" % BRUTE)
+out("B.1 all-prefix bound d_D(X) <= beta(X): exact at every jump generated below the cap;")
+out("    brute force X <= %d; a stop is search exhaustion at e <= %d, not a proof" % (BRUTE, EMAX))
+out("    conventions: L(0) = 0 in the compositions; floor log2 log2 X clipped at 0 (0 for X < 4)")
 
 # ===================================================================== C
 out("== C. B1 negative controls: bounded budget -> finite D -> rational ==")
@@ -317,11 +340,12 @@ for Dl in ([5], [5, 25], [3, 5, 7], [5, 25, 125, 625]):
                 missing = t
                 break
         check(periodic, "eventual period %s sign %d" % (Dl, sign))
-        check(missing is not None, "missing word %s sign %d" % (Dl, sign))
+        check(missing is not None, "word absent from the period %s sign %d" % (Dl, sign))
         if sign == 1:
-            out("C  D=%-16s preperiod %3d  period %3d  missing word of length %d: %s"
+            out("C  D=%-16s preperiod %3d  period %3d  absent from the period, length %d: %s"
                 % (Dl, v, P, r, "".join(map(str, missing))))
-out("C.1 each missing word has frequency 0, so U(D) and -U(D) mod 1 are not normal (also by sign -1)")
+out("C.1 a word absent from the periodic part has limiting frequency 0, though it may occur in the")
+out("    preperiod (00 begins the expansion for D=[5]); so U(D), -U(D) mod 1 are not normal (sign -1 too)")
 
 # ===================================================================== D
 out("== D. B2(i): terminating rapid-decay set C_gamma at precision 3^(-4N), N = 3^r ==")
@@ -407,9 +431,11 @@ for t in range(1, 301):
 for s in range(40, 301):
     y_num = s - 8                                 # y = (s-8)/8
     lny_hi = ln_int(y_num)[1] - ln_int(8)[0]
+    lny_lo = ln_int(y_num)[0] - ln_int(8)[1]
     E = Fr(3, 2) * 3 ** s * lny_hi * 8 / y_num + (LN3[1] / 3) * 3 ** ((s + 1) // 2) / 2
-    Su = SU[s]
-    check(Su <= E, "C_gamma shell-sum envelope s=%d" % s)
+    E_lo = Fr(3, 2) * 3 ** s * lny_lo * 8 / y_num + (LN3[0] / 3) * 3 ** ((s + 1) // 2) / 2
+    Su = SU[s]                      # upper bracket of the shell sum
+    check(Su <= E_lo, "C_gamma shell-sum envelope s=%d (upper sum <= lower envelope)" % s)
     # normalize: 2*E(s) against X lnlnX/lnX at X = 3^s (minimum over the shell for s >= 40)
     lnX_hi = s * LN3[1]
     lnX_lo = s * LN3[0]
@@ -425,10 +451,12 @@ for s in range(40, 301):
     c_lo = (mu_lo / 2) / (3 ** (s + 1) * lnlnX1_hi / lnX1_lo)
     minc = c_lo if minc is None else min(minc, c_lo)
 out("D.3 shell sums: sum_{t<=s} 3^t p_t <= (3/2)3^s ln(y)/y + (ln3/6)3^ceil(s/2), y = s/8-1, 40 <= s <= 300")
-out("D.4 a.s. bounds for X in [3^s, 3^(s+1)), s in [40,300] (after the random index s_0):")
+out("    certified as upper bracket of the sum <= lower bracket of the envelope at all 261 values of s")
+out("D.4 deterministic normalized bounds for X in [3^s, 3^(s+1)), s in [40,300]; Lemma 3.4 uses them")
+out("    a.s. only once s-1 >= s_0(omega), adding the finite initial cost C_0(omega) to the upper one:")
 out("    2*envelope / (X lnlnX/lnX) <= %s ;  (mu_{s-1}/2) / (X lnlnX/lnX) >= %s"
     % (dec_ceil(maxc, 3), dec_floor(minc, 4)))
-check(maxc < 40 and minc > Fr(1, 100), "C_gamma A-route cost is Theta(X lnlnX/lnX) on the range")
+check(maxc < 40 and minc > Fr(1, 100), "C_gamma shell-sum constants on the range")
 
 # ===================================================================== E
 out("== E. B2(ii): the actual LS-22 grouped image Psi ==")
@@ -510,58 +538,135 @@ check(4 * 3 ** 160 < 2 ** 256 < 4 * 3 ** 161, "r <= 160 keeps 4N < 2^256")
 rat_lo = None
 rat_hi = None
 fail_floor = True
-for r in range(9, 161):
+ok_c = True
+ok_tail = True
+ok_int = True
+DEC_LO, DEC_HI, DEC_HI20 = Fr(277258, 10 ** 6), Fr(277259, 10 ** 6), Fr(277260, 10 ** 6)
+for r in range(1, 161):
     N = 3 ** r
     X = 4 * N
-    # X' : largest X' with 7*3^(X-X') > 8*X'  (so (7/8) a_m > 2*3^(-X) for group starts m <= X')
+    # c_X: least c >= 1 with 7*3^c > 8(X-c); then (7/8) a_m > 2*3^(-X) for every start m <= X' = X-c
     c = 1
     while not (7 * 3 ** c > 8 * (X - c)):
         c += 1
     Xp = X - c
     check(7 * 3 ** (X - Xp) > 8 * Xp and not (7 * 3 ** (c - 1) > 8 * (X - c + 1)),
           "separation cutoff r=%d" % r)
-    # tail beyond group starts <= X: all members > X, total <= (9/8) a_{X+1} < 3^-X
-    # (9/8) a_{X+1} < 3^-X  iff  18 * 3^X < 8 (X+1) 3^(X+1)  iff  18 < 24 (X+1)
-    check(18 < 24 * (X + 1), "tail beyond X r=%d" % r)
+    if c != r + 2:
+        ok_c = False
+    # untouched terms: all integers m > X, sum_{m>X} 2/(m 3^m) <= 3^-X/(X+1); scaled by 3^X:
+    # (2/((X+1)*3)) * 1/(1-1/3) = 1/(X+1) < 1
+    if not (Fr(2, (X + 1) * 3) * Fr(3, 2) == Fr(1, X + 1) < 1):
+        ok_tail = False
     Hlo = Kpsi(Xp) * LN2[0]
     Hhi = Kpsi(X) * LN2[1]
     lo, hi = Hlo / N, Hhi / N
-    rat_lo = lo if rat_lo is None else min(rat_lo, lo)
-    rat_hi = hi if rat_hi is None else max(rat_hi, hi)
+    if r >= 9:
+        rat_lo = lo if rat_lo is None else min(rat_lo, lo)
+        rat_hi = hi if rat_hi is None else max(rat_hi, hi)
     # A1 ratio at the floor K = 3 is at least 3*H_r/N
     if 3 * lo <= Fr(4, 5):
         fail_floor = False
-    if r in (9, 10, 20, 50, 100, 160):
+    if r >= 21 and not (DEC_LO <= lo and hi <= DEC_HI):
+        ok_int = False
+    if r == 20:
+        lo20, hi20 = lo, hi
+    if r in (1, 9, 10, 20, 21, 50, 100, 160):
         out("E  r=%3d  %s <= H_r/N <= %s   (X - X' = %d)" % (r, dec_floor(lo, 6), dec_ceil(hi, 6), c))
-check(fail_floor, "A1 ratio with K_r >= 3 exceeds 4/5 for every 9 <= r <= 160")
-out("E.2 for 9 <= r <= 160: %s <= H_r/N <= %s, so K_r(H_r+ln N+1)/N > 4/5 whenever K_r >= 3"
-    % (dec_floor(rat_lo, 6), dec_ceil(rat_hi, 6)))
-out("    the A1 condition holds only in the tower limit; A's envelope equals its floor 3 there")
+check(ok_c, "c_X = r + 2 at X = 4*3^r for 1 <= r <= 160")
+check(ok_tail, "untouched tail below 3^-X/(X+1) for 1 <= r <= 160")
+check(fail_floor, "A1 ratio with K_r >= 3 exceeds 4/5 for every 1 <= r <= 160")
+check(ok_int, "0.277258 <= H_r/N <= 0.277259 for every 21 <= r <= 160")
+check(lo20 > DEC_HI and hi20 < DEC_HI20, "regression r=20: 0.277259 < H_20/N < 0.277260")
+out("E.2 X' = X - c_X with c_X = r + 2 for 1 <= r <= 160; 3 H_r/N > 4/5 for all 1 <= r <= 160, so")
+out("    K_r(H_r+ln N+1)/N > 4/5 whenever K_r >= 3, and sqrt(3^r/(H_r+r+1)) < sqrt(15/4) < 3")
+out("    for 9 <= r <= 160: %s <= H_r/N <= %s" % (dec_floor(rat_lo, 6), dec_ceil(rat_hi, 6)))
+out("    for 21 <= r <= 160: 0.277258 <= H_r/N <= 0.277259 (both endpoints tested at every r)")
+out("    regression r=20: lower bracket %s > 0.277259, upper bracket %s < 0.277260"
+    % (dec_floor(lo20, 12), dec_ceil(hi20, 12)))
 
-# Asymptotic two-sided bound (paper): for L = L(4N) >= 3,
-#   ((4N-c)/2 - L^2)/L * ln2 <= H_r <= ln2 ((4N+1)/(2(L-1)) + log2(4N) + L + 2)
-# Check the upper bound formula against the exact count on the computable range (L = 5).
+# Group-count bounds (paper): for L = L(X) >= 3,
+#   (X/2 - L^2)/L <= K(X) <= (X+1)/(2(L-1)) + log2 X + L + 2
+# tested with X/2 itself and with floor(log2 X) = bitlength - 1 <= log2 X (the stronger test).
 ok = True
 for X in (65537, 100001, 400001, 4 * 3 ** 20, 4 * 3 ** 100, 4 * 3 ** 160):
     Lx = L(X)
-    ub = Fr(X + 1, 2 * (Lx - 1)) + (X.bit_length()) + Lx + 2
-    lb = (Fr(X - 1, 2) - Lx * Lx) / Lx
+    ub = Fr(X + 1, 2 * (Lx - 1)) + (X.bit_length() - 1) + Lx + 2
+    lb = (Fr(X, 2) - Lx * Lx) / Lx
     if not (lb <= Kpsi(X) <= ub):
         ok = False
-check(ok, "Phase 78 group-count bounds bracket the exact K(X) at six X")
-out("E.3 Phase 78 bounds (X/2 - L^2)/L <= K(X) <= (X+1)/(2(L-1)) + log2 X + L + 2 bracket the exact count")
+check(ok, "group-count bounds bracket the exact K(X) at six X")
+out("E.3 (X/2 - L^2)/L <= K(X) <= (X+1)/(2(L-1)) + floor(log2 X) + L + 2 at six X (L = 5)")
 
-# Schedule K_r = max(3, floor(sqrt(L))) with L = L(4*3^r): leading A1 term 2 ln2 sqrt(L)/(L-1)
+# Schedules for Psi (u = L(4*3^r)): K = max(3, floor(u/psi(u))), q = phi(K)/K.
+#   S1: psi = sqrt u, phi = ln      S2: psi = ln u, phi = ln      S3: psi = (ln u)^(1/4), phi = sqrt ln
+# Floors are certified from ln brackets; an ambiguous floor raises.
+
+
+def floor_div_ln(u, power_num, power_den):
+    """floor(u / (ln u)^(power_num/power_den)) for integer u >= 3, certified."""
+    lo, hi = ln_int(u)
+    mid = (lo + hi) / 2
+    # K <= u/(ln u)^a  iff  K^den * (ln u)^num <= u^den; bisect with the midpoint, then certify
+    a_, b_ = 0, u
+    while b_ - a_ > 1:
+        m_ = (a_ + b_) // 2
+        if m_ ** power_den * mid ** power_num <= u ** power_den:
+            a_ = m_
+        else:
+            b_ = m_
+    K = a_
+    if not (K ** power_den * hi ** power_num <= u ** power_den
+            and (K + 1) ** power_den * lo ** power_num > u ** power_den):
+        raise ValueError("ambiguous floor")
+    return K
+
+
+def K_S(name, u):
+    if u < 3:
+        return 3
+    if name == "S1":
+        return max(3, isqrt(u))
+    if name == "S2":
+        return max(3, floor_div_ln(u, 1, 1))
+    return max(3, floor_div_ln(u, 1, 4))
+
+
 tab = []
-for Lv in (16, 100, 10 ** 4, 10 ** 6):
-    Kr = max(3, isqrt(Lv))
-    lead = 2 * LN2[1] * Kr / (Lv - 1)
-    tab.append((Lv, Kr, lead))
-check(all(tab[i][2] > tab[i + 1][2] for i in range(len(tab) - 1)) and tab[-1][2] < Fr(2, 1000),
-      "leading A1 term decreases to 0 along L")
-out("E.4 schedule K_r = max(3, isqrt(L(4*3^r))): leading A1 term 2 ln2 K_r/(L-1) <= "
-    + ", ".join("%s (L=%d)" % (dec_ceil(t[2], 4), t[0]) for t in tab))
-out("    A-route cost for Psi: Theta(X ln K/K) with K ~ sqrt(log* X); never below X ln log*X / log*X")
+for name in ("S1", "S2", "S3"):
+    for Lv in (16, 100, 10 ** 4, 10 ** 6):
+        Kr = K_S(name, Lv)
+        lead = 2 * LN2[1] * Kr / (Lv - 1)
+        tab.append((name, Lv, Kr, lead))
+ok = True
+for name in ("S1", "S2", "S3"):
+    seq = [t[3] for t in tab if t[0] == name]
+    if not all(seq[i] > seq[i + 1] for i in range(len(seq) - 1)):
+        ok = False
+check(ok, "four sampled leading entropy terms decrease along L for S1, S2, S3")
+# monotonicity of K in u (3 <= u <= 300) and of q = phi(K)/K in K (3 <= K <= 300)
+ok = True
+for name in ("S1", "S2", "S3"):
+    ks = [K_S(name, u) for u in range(3, 301)]
+    if not all(ks[i] <= ks[i + 1] for i in range(len(ks) - 1)):
+        ok = False
+check(ok, "K = max(3, floor(u/psi(u))) nondecreasing for 3 <= u <= 300 (S1, S2, S3)")
+ok = True
+for K in range(3, 300):
+    l0, l1 = ln_int(K), ln_int(K + 1)
+    # ln K/K > ln(K+1)/(K+1)  and  sqrt(ln K)/K > sqrt(ln(K+1))/(K+1) (squared)
+    if not ((K + 1) * l0[0] > K * l1[1] and (K + 1) ** 2 * l0[0] > K * K * l1[1]):
+        ok = False
+check(ok, "ln K/K and sqrt(ln K)/K strictly decreasing for 3 <= K <= 300")
+check(LN3[1] / 3 < Fr(1, 2) and LN3[1] < Fr(9, 4), "q <= 1/2 at K = 3 for phi = ln and sqrt ln")
+out("E.4 schedules for Psi, u = L(4*3^r), K = max(3, floor(u/psi(u))), q = phi(K)/K: four samples")
+out("    each of the leading entropy term 2 ln2 K/(L-1) (upper brackets):")
+for name, desc in (("S1", "psi = sqrt u,     phi = ln     "), ("S2", "psi = ln u,       phi = ln     "),
+                   ("S3", "psi = (ln u)^1/4, phi = sqrt ln")):
+    out("    %s %s: " % (name, desc)
+        + ", ".join("%s (L=%d, K=%d)" % (dec_ceil(t[3], 4), t[1], t[2]) for t in tab if t[0] == name))
+out("    paper: costs Theta(X ln L/sqrt L), Theta(X (ln L)^2/L), Theta(X (ln L)^(3/4)/L); floors")
+out("    omega(X ln L/L) when q = ln K/K and omega(X/L) for every law of A's family (Prop. 3.6)")
 
 # ===================================================================== F
 out("== F. B3 controls ==")
@@ -601,21 +706,39 @@ out("F.2 (7/8)a_m separation for all 32640 pairs of unions of the first 8 LS-22 
 GC = simulate_groups(XS, carry=True)
 check(GC[0] == [1] and GC[1] == [3, 5] and GC[2] == [7, 9, 11] and GC[3] == [13, 15, 17, 19],
       "carry-over first groups {1},{3,5},{7,9,11},{13,15,17,19}")
+
+
+def carry_closed(k, g):
+    """Carry-over group g = g_k is closed iff its size reached the cap at its last element."""
+    return len(g) >= min(max(1, range_of(g[-1])), k + 1)
+
+
 ok_thin = True
-for k, g in enumerate(GC[:-1]):
+for k, g in enumerate(GC):                       # every observed element, final group included
     for c, m in enumerate(g, start=1):
         # elements of g_k up to X = m number c; need c <= min(max(1, L(m)), k+1)
         if c > min(max(1, range_of(m)), k + 1):
             ok_thin = False
-check(ok_thin, "carry-over group counts <= min(max(1,L(X)), k+1) at every element")
-late = [g for k, g in enumerate(GC[:-1]) if k + 1 >= range_of(g[-1]) and g[-1] > 4]
+check(ok_thin, "carry-over group counts <= min(max(1,L(X)), k+1) at every observed element")
+closed = [carry_closed(k, g) for k, g in enumerate(GC)]
+check(all(closed[:-1]), "every carry-over group but possibly the last is closed")
+final_closed = closed[-1]
+late = [g for k, g in enumerate(GC) if k >= 1 and closed[k] and k + 1 >= range_of(g[-1])]
 check(all(len(g) == range_of(g[-1]) for g in late), "carry-over late groups have size L(last)")
+check(len(late) == 41638 and final_closed and len(GC) == 41640
+      and GC[-1] == [399993, 399995, 399997, 399999, 400001],
+      "41640 groups through 400001, the last closed; 41638 full late groups")
 two_late_bad = all(len(late[i]) + len(late[i + 1]) > L(late[i + 1][-1]) for i in range(len(late) - 1))
-check(two_late_bad, "two late groups in one set exceed log* at the later group's end")
+check(two_late_bad, "consecutive late groups in one set exceed log* at the later group's end")
 cross = [g for g in GC if range_of(g[0]) != range_of(g[-1])]
-out("F.3 carry-over rule: thin at every element through %d; %d late groups all of size L(last);"
-    % (XS, len(late)))
-out("    any two late groups give count > L(X); %d groups straddle a range boundary" % len(cross))
+check(len(cross) == 3, "three carry-over groups straddle a range boundary")
+out("F.3 carry-over rule through %d: %d groups, thin at every observed element; the last group"
+    % (XS, len(GC)))
+out("    %s is %s" % (GC[-1], "closed (complete)" if final_closed else "open"))
+out("    %d late groups (k >= 1, closed, k+1 >= L(last)), all of size L(last); neighbouring late"
+    % len(late))
+out("    pairs give count > L(X) (fullness gives every pair on paper); %d groups straddle a range boundary"
+    % len(cross))
 
 # F.4 regrouping after removing one residual element (5).
 #   LS-22 rule: the change is confined to the tower range of the removed element.
@@ -629,7 +752,11 @@ C5 = simulate_groups(20001, removed=frozenset([5]), carry=True)
 Cb = simulate_groups(20001, carry=True)
 same = sum(1 for k in range(1, min(len(C5), len(Cb)) - 1) if C5[k] == Cb[k])
 check(same == 0, "carry-over rule: removing 5 changes every later group")
-out("F.4 removing 5: LS-22 rule changes only groups 2,3 (range 3); carry-over changes all %d later groups"
+# rank displacement (paper induction): the last element of g'_k exceeds that of g_k for k >= 1
+disp = all(C5[k][-1] > Cb[k][-1] for k in range(1, min(len(C5), len(Cb)) - 1))
+check(disp, "carry-over rule: last element of g'_k > last element of g_k for k >= 1")
+out("F.4 removing 5 (X <= 20001): LS-22 rule changes only groups 2,3 (range 3); carry-over changes all")
+out("    %d same-index groups compared (final partial group excluded), each ending strictly later"
     % (min(len(C5), len(Cb)) - 2))
 
 # F.5 enclosure: subsets F of the odd integers in [3, n'] give points > 2*3^-n apart
@@ -642,8 +769,10 @@ for n in range(20, 2001):
     if not (7 * 3 ** (n - npr) > 8 * npr):
         ok = False
 check(ok, "separation cutoff for the enclosure, 20 <= n <= 2000")
-out("F.5 enclosure {U(Res) - U(F)}: 2^#(odd in [3,n-c_n]) points > 2*3^-n apart, c_n = O(log n);")
-out("    upper box dimension >= ln2/(2 ln3) = %s" % dec_floor(LN2[0] / (2 * LN3[1]), 4))
+DIMLB = LN2[0] / (2 * LN3[1])
+check(DIMLB > Fr(3154, 10000), "ln2/(2 ln3) > 0.3154")
+out("F.5 enclosure cutoff c_n: exit inequality rechecked for 20 <= n <= 2000 (separation and dimension")
+out("    are paper proofs); upper box dimension >= ln2/(2 ln3) > %s" % dec_floor(DIMLB, 4))
 
 out("")
 out("checks: %d  failures: %d" % (CHECKS, FAILS))
