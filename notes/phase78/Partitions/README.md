@@ -303,12 +303,12 @@ diff out.txt expected_output.txt                  # no output
 python3 -I -B -O checker.py | diff - expected_output.txt
 ```
 
-Recorded outcome on 20 December 2026: exit status 0 under Python 3.13.13 and 3.12.2, with and without `-O`. All three outputs are byte-identical to `expected_output.txt`, which has 75 lines and ends with `ALL CHECKS PASSED`. The run takes about 1 s.
+Recorded outcome on 20 December 2026: exit status 0 under Python 3.13.13 and 3.12.2, with and without `-O`. All three outputs match `expected_output.txt` after normalizing line endings (Windows writes CRLF to a redirected stdout; the committed file and Linux output use LF). The file has 75 lines and ends with `ALL CHECKS PASSED`. The run takes about 1 s.
 
 | File | SHA-256 |
 |---|---|
 | `checker.py` | `96bcf7101c1f14cb722f0a02edc87853a82078c6d487fb621db3b2f1eba6186a` |
-| `expected_output.txt` | `34a9148bf20ecc7a95bf2dcaec9219f356eddaa15462be596be17afab0c53852` |
+| `expected_output.txt` (LF line endings, as committed) | `e59ac796e1875b6a63701a466c77245994ca641d502055c4eab72c5b93514e67` |
 
 Sections of the checker: A, constants of Lemma 4.1 with a negative control; B, the windows (4.1); C, steering with exact rationals, with two controls; D, the layouts of Example 3.3, Theorem 6.1 and LS-19; E, the repair identity; F, the $\arctan$ identity with its control; G, Proposition 8.1. The line `INFO` in §C records a finite measurement only: a fixed non-adaptive union has 1 zero base-729 digit at the same 77 cuts.
 
