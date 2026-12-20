@@ -1,0 +1,223 @@
+== 1. The family F: beta = sqrt(p/q), gcd(p,q) = 1, p > q >= 1, p/q not a square
+reduced pairs 1<=q<p<=300: 27397 ; nonsquare ratios: 27302 ; distinct beta^2 values: 27397 ; discriminant 4pq nonsquare iff ratio nonsquare: yes
+reflection t -> 3 - t: K(2,3) = 13 ; H(3-beta)/H(beta) over all nonsquare pairs p<=200 lies in [ 2/5 , 1591/200 ] subset [1/13, 13]; linear coefficient 2Aq nonzero, so 3-beta is a quadratic irrational that is NOT a square root of a rational: the reflected family is a different family
+
+== 2. Counting at matched height (counting exponent 2 for F against 1 for the Phase 79 translates)
+inherited Phase 79 translate counts in [1,3] for H <= 10^2..10^5: [32, 307, 3051, 30557] (reproduced exactly)
+Moebius-sieve count equals brute-force count of nonsquare reduced pairs for T = 60, 200, 400 on I = [3/2, 3]
+I = [3/2, 3]; predicted leading constant (3/pi^2)(a^-2 - b^-2) = 1/pi^2 = 0.101321
+      T     N_F(T)   N_F/T^2   N_T(T)   N_T/T   N_F/N_T   (N_F/N_T)/T
+    100      1007   0.10070       24  0.2400     41.96   0.41958
+   1000    101296   0.10130      231  0.2310    438.51   0.43851
+  10000  10131496   0.10131     2278  0.2278   4447.54   0.44475
+ 100000 1013206771   0.10132    22766  0.2277  44505.26   0.44505
+N_T(T) <= (b-a+1) T verified in each row (exact integer comparison); the ratio N_F/N_T grows like T
+
+higher roots F_k = {(p/q)^(1/k) : qX^k - p irreducible} on I = [3/2, 3]: count of reduced pairs with p<=T
+   k   T        N_Fk     N_Fk/T^2  predicted c_k=(3/pi^2)(a^-k-b^-k)   excluded l-th powers
+   2   20000  40528095    0.10132      0.10132                   2033
+   3   20000  31523349    0.07881      0.07881                     77
+   4   20000  22514730    0.05629      0.05629                   2032
+   5   20000  15511571    0.03878      0.03878                      7
+   6   20000  10506267    0.02627      0.02627                   1660
+the counting exponent is 2 for every k (excluded pairs number O(T), unrestricted degree-k numbers have exponent k+1)
+
+== 3. No two positive rational squares are Farey neighbours (consecutive convergents cannot both be squares)
+all (a,b,c,d) in [1,30]^4: |c^2 b^2 - a^2 d^2| = |cb-ad|(cb+ad) >= cb+ad >= 2 whenever nonzero; determinant +-1 occurs 0 times; smallest nonzero |det| = 3
+min over 1<=Y<X<60 of X^l - Y^l for l = 2..7: {2: 3, 3: 7, 4: 15, 5: 31, 6: 63, 7: 127} (= 2^l - 1 at X=2, Y=1; never 1)
+conclusion for l-th powers (l>=2): c^l b^l - a^l d^l = +-1 forces a = 0; hence no two positive l-th powers are Farey neighbours
+Farey neighbours (square, cube) with numerators and denominators <= 200: 1/9 (square) ~ 1/8 (cube); 9/1 (square) ~ 8/1 (cube)
+so for k = 6 (excluded set = squares U cubes) two consecutive convergents CAN both be excluded, e.g. y = [8; 1, ...] has convergents 8/1 and 9/1
+convergents of [8;1,2,3]: [(8, 1), (9, 1), (26, 3), (87, 10)]  -> 8/1 is a cube, 9/1 is a square
+
+== 4. Controls: zero-run score with the WORKING BASE beta (H = p = numerator of beta^2; display columns)
+x = sqrt 2 (x^2 = 2 rational; beta = x itself is the excluded exact match); beta = sqrt((2q-1)/q) < x:
+         p            q         L   sigma     e
+        2001         1001    22   1.0023   1.0456
+      200001       100001    36   1.0222   1.0284
+   200000001    100000001    56   1.0154   1.0181
+2000000000001 1000000000001    82   1.0033   1.0122
+the proved value is S = 1 (error |2 - p/q| = 1/q, H = p ~ 2q): scores tend to 1 from above (finite rows)
+x = 3/2 (x^2 = 9/4 is a rational square; x is rational, so no beta in F equals x): beta = sqrt(p/q), 4p - 9q = -1 (Farey neighbours of 9/4, never squares):
+         p            q         L   sigma     e
+        2252         1001    23   1.2079   1.2169
+      225002       100001    34   1.1186   1.1358
+   225000002    100000001    51   1.0752   1.0870
+2250000000002 1000000000001    74   1.0549   1.0589
+again S = 1: |9/4 - p/q| = 1/(4q) and H = p ~ 9q/4
+Farey neighbours (2q+1)/q of 2 that are squares for q<40: [(9, 4)] -> excluded; infinitely many neighbours remain (squares never are neighbours of squares)
+x = 2^(1/3), y = x^2 = 4^(1/3): certified continued fraction [1;1,1,2,2,1,3,2,3,1,3,1...] (389 terms)
+lower approximants beta = sqrt(p/q) < x from nonsquare convergents of y:
+        p           q        L   sigma     e
+         100           63    43   2.1571   2.2018
+         781          492    59   2.0466   2.0651
+        3805         2397    72   2.0179   2.0316
+      148195        93357   104   2.0182   2.0185
+      760227       478913   119   2.0304   2.0381
+upper approximants beta > x, reflected with A = 3: working base is 3 - beta, r = beta - x:
+         227          143    22   2.2464   2.2662
+        1008          635    27   2.1626   2.2251
+        4813         3032    36   2.3518   2.4073
+      153008        96389    46   2.1344   2.1450
+S^F(2^(1/3)) = mu_sq(4^(1/3)) lies in [2, 3] elementarily (Liouville) and equals 2 by Roth (External input); S for the cubic family F_3 is 1 (x^3 = 2 rational, exact match excluded)
+x = e (named transcendental input), y = e^2: certified partial quotients (114 terms) equal Euler's pattern [7; 2,1,1,3,18, 5,1,1,6,30, 8,1,1,9,42, ...]
+   pattern: a_{5m-4..5m} = (3m-1, 1, 1, 3m, 12m+6); partial quotients grow linearly, so log a_{n+1}/log q_n -> 0 and mu(e^2) = 2 (External input: Euler 1737; the pattern is verified here only for the printed terms)
+lower approximants beta = sqrt(p/q) < e from nonsquare convergents of e^2:
+        p              q         L   sigma     e
+          12288            1663    17   1.8054   1.8315
+          27007            3655    19   1.8620   1.9585
+        5329837          721315    30   1.9369   1.9897
+       48145294         6515757    33   1.8655   1.9088
+      866792053       117307548    42   2.0408   2.0697
+squares among the first 114 convergents of e^2: 0
+S^F(e) = mu_sq(e^2) = 2: mu_sq(y) <= mu(y) = 2 and mu_sq(y) >= 2 for irrational y (Lemma in section 3); printed rows are finite measurements
+
+== 5. Designed Liouville examples
+A. x = 1 + sum_k 10^(-k!) : x_j = U_j/10^(j!) in lowest terms for j = 1..6 (U_j = 1 mod 10); s_j = x_j^2 has denominator 10^(2 j!)
+   for every rational r = p/q (lowest terms) with r != s_j:  |r - s_j| >= 1/(q 10^(2 j!)), and 0 < y - s_j < 4.5 * 10^-((j+1)!)  (exact, tail <= (10/9) 10^-(j+1)!)
+   hence |y - r| >= 1/(2 q 10^(2 j!)) whenever q <= Q_j := 10^((j+1)! - 2 j!)/9;  exponent bound on (Q_{j-1}, Q_j]:
+   j   Q_{j-1}   upper bound for -ln|y-r|/ln q on (Q_{j-1}, Q_j]  [1 + (ln 2 + 2 j! ln 10)/ln Q_{j-1}, rounded up]
+   4   10^(12)   5.3729
+   5   10^(72)   4.3824
+   6   10^(480)   4.0067
+   7   10^(3600)   3.8009
+   8   10^(30240)   3.6668
+   9   10^(282240)   3.5715
+  10   10^(2903040)   3.5001
+  11   10^(32659200)   3.4445
+  12   10^(399168000)   3.4001
+  13   10^(5269017600)   3.3637
+  14   10^(74724249600)   3.3334
+   the bounds decrease to 3 (limit 1 + 2/(1-2/j)); therefore mu_sq(y) <= 3 while s_j are rationals (squares) with exponent -> infinity: mu(y) = infinity
+   Legendre: 4.5 * 10^-((j+1)!) < 1/(2 * 10^(4 j!)) holds exactly for j = 4, 5 (and for every j >= 4 since (j+1)! > 4 j! + 1), so s_j is a convergent of y for j >= 4
+   proxy s_6 (den 10^1440): 1693 partial quotients; convergents that are rational squares: 3
+   s_1 is not a convergent of the proxy (needs (j+1)! > 4 j! + 1)
+   s_2 is not a convergent of the proxy (needs (j+1)! > 4 j! + 1)
+   s_3 is not a convergent of the proxy (needs (j+1)! > 4 j! + 1)
+   s_4 is convergent #102: q = 10^48, next partial quotient has 24 digits, exponent -ln|y-s_4|/ln q = 2.493
+   s_5 is convergent #402: q = 10^240, next partial quotient has 240 digits, exponent -ln|y-s_5|/ln q = 2.999
+   max over NONSQUARE convergents with 10^3 < q <= 10^48 of -ln|y - p/q|/ln q (finite measurement, proxy s_6): 2.269 at convergent #9 (q has 4 digits)
+   max over NONSQUARE convergents with 10^48 < q <= 10^240 of -ln|y - p/q|/ln q (finite measurement, proxy s_6): 2.141 at convergent #293 (q has 169 digits)
+   max over NONSQUARE convergents with 10^240 < q <= 10^480 of -ln|y - p/q|/ln q (finite measurement, proxy s_6): 2.001 at convergent #404 (q has 480 digits)
+   the exponent of s_j as an approximation of y is (j+1)!/(2 j!) = (j+1)/2 up to O(1/ln q) (error ~ 10^-(j+1)!, q = 10^(2 j!)): unbounded, but it is carried by rational squares only
+
+B. y = 1 + sum_k 3^-(k!+1) (Liouville); truncations y_j = U_j/3^(j!+1) are NONSQUARE rationals (j >= 2: odd exponent j!+1 in the denominator; j = 1: 10/9 has nonsquare numerator):
+   j     q = 3^(j!+1)   exponent lower bound (floor)  [error y - y_j in (3^-((j+1)!+1), 2*3^-((j+1)!+1))]
+   1   3^2   0.999
+   2   3^3   1.999
+   3   3^7   3.428
+   4   3^25   4.799
+   5   3^121   5.950
+   6   3^721   6.990
+   exponents -> infinity, so mu_sq(y_B) = infinity and S^F(sqrt(y_B)) = infinity with every approximant in the family
+
+== 6. Higher roots beta = (p/q)^(1/k): irreducibility (Capelli), height after reduction, repeated representations
+7707 triples (k in 2..8, coprime 1<=q<p<=60): degree of beta from the exponent vector equals degree from the integer k-th-root test; qX^k - p irreducible iff p/q is not an l-th power for each prime l | k (Capelli; -4y^4 cannot occur for p/q > 0)
+   k  p/q      g  deg  reduced polynomial (primitive)            height  naive qX^k-p height  certificate
+   3   2/1   1    3  1 X^3 - 2                                       2          2  irreducible mod 7 (Capelli)
+   3   8/1   3    1  1 X - 2                                         2          8  factor 1 X - 2
+   3  27/8   3    1  2 X - 3                                         3         27  factor 2 X - 3
+   4   4/1   2    2  1 X^2 - 2                                       2          4  factor 1 Y - 2, Y = X^2
+   4   2/1   1    4  1 X^4 - 2                                       2          2  irreducible mod 5 (Capelli)
+   4   9/4   2    2  2 X^2 - 3                                       3          9  factor 2 Y - 3, Y = X^2
+   4 81/16   4    1  2 X - 3                                         3         81  factor 2 X - 3
+   6   4/1   2    3  1 X^3 - 2                                       2          4  factor 1 Y - 2, Y = X^3
+   6   8/1   3    2  1 X^2 - 2                                       2          8  factor 1 Y - 2, Y = X^2
+   6  36/1   2    3  1 X^3 - 6                                       6         36  factor 1 Y - 6, Y = X^3
+   6  12/1   1    6  1 X^6 - 12                                     12         12  irreducible mod 7 (Capelli)
+   6  64/1   6    1  1 X - 2                                         2         64  factor 1 X - 2
+   5  32/1   5    1  1 X - 2                                         2         32  factor 1 X - 2
+   5   3/2   1    5  2 X^5 - 3                                       3          3  irreducible mod 11 (Capelli)
+repeated representations: beta = (p/q)^(1/k) with qX^k-p irreducible determines (p,q) uniquely for fixed k, and the families F_k (k = 2..6, p<=40) are pairwise disjoint (degree k): 0 collisions
+a reducible choice reduces the degree and the height: (6; 36/1) gives beta = 6^(1/3), height 6 instead of 36
+
+== 7. Golden mean: greedy map, admissible words, Parry measure
+endpoint convention: T(x) = phi x - floor(phi x) on [0,1); 1 = 0.11 (greedy, finite; 1 is outside [0,1)), quasi-greedy 1 = 0.(10)^oo; 1/phi = 0.1 = 0.0(10)^oo (second form not greedy)
+admissible words: no factor 11 and no tail (10)^oo; number of admissible words of length n = Fibonacci: 2,3,5,8,13,21,34,55,89
+Perron-Frobenius operator fixes h(x) = c (1 + phi^-1 [x < phi^-1]) with c = (phi+2)/5 (exact at six test points of both branches); mu[0,1/phi) = 0.723607, mu[1/phi,1) = 1/(phi+2) = 0.276393
+cylinder mass formula  mu[w] = phi^(3 - n - [w_1=1] - [w_n=1]) / (phi+2)  verified exactly in Q(sqrt5) for all admissible w, n <= 12 (integral of h over the cylinder interval; Markov chain P(0->1) = phi^-2, P(0->0) = phi^-1, P(1->0) = 1, stationary (phi^2, 1)/(phi+2))
+invariance mu[w] = sum over admissible d of mu[d w] verified exactly for all admissible w of length <= 10
+   word     Parry mass        value     equipartition 2^-n
+   0      phi^2/(phi+2)     0.72361     0.50000
+   1      phi^0/(phi+2)     0.27639     0.50000
+   00     phi^1/(phi+2)     0.44721     0.25000
+   01     phi^0/(phi+2)     0.27639     0.25000
+   10     phi^0/(phi+2)     0.27639     0.25000
+   000    phi^0/(phi+2)     0.27639     0.12500
+   001    phi^-1/(phi+2)    0.17082     0.12500
+   010    phi^0/(phi+2)     0.27639     0.12500
+   100    phi^-1/(phi+2)    0.17082     0.12500
+   101    phi^-2/(phi+2)    0.10557     0.12500
+Lebesgue measure of {d_n = 1} for n = 1..12 (exact cylinder lengths) versus the stationary Parry value 1/(phi+2) = 0.27639:
+   0.3820 0.2361 0.2918 0.2705 0.2786 0.2755 0.2767 0.2763 0.2764 0.2764 0.2764 0.2764
+   (Lebesgue measure is not T-invariant: the marginal converges to the Parry value, and frequencies along an orbit are governed by mu, not by 1/2)
+
+== 8. Orbit iteration T^n x versus reduction fract(phi^n x), and integer multiplication M_m x = fract(m x)
+x = 1/2:  n  T^n(x)   fract(phi^n x)  equal
+   0  0.50000  0.50000  yes
+   1  0.80902  0.80902  yes
+   2  0.30902  0.30902  yes
+   3  0.50000  0.11803  NO
+   4  0.80902  0.42705  NO
+   5  0.30902  0.54508  NO
+   6  0.50000  0.97214  NO
+   7  0.80902  0.51722  NO
+   8  0.30902  0.48936  NO
+T^n x = phi^n x - P_n with P_n = sum_k d_k phi^(n-k) in Z[phi] (not in Z): the orbit and fract(phi^n x) differ from n = 3 on
+T(M_m x) - M_m(T x) = -phi floor(m x) (mod 1): exact for 216 pairs (x = a/b, b<9, m<7); T and M_m commute exactly when floor(m x) = 0 (74 of 216 pairs)
+control: for the integer base 2, T_2 M_m = M_m T_2 for the same 216 pairs (digit shift commutes with integer multiplication; this is the identity shift(n+i) = fract(b^i shift n) used by GF-589)
+rational base 3/2, x = 1/2: 0: T=1/2 raw=1/2; 1: T=3/4 raw=3/4; 2: T=1/8 raw=1/8; 3: T=3/16 raw=11/16 (differ); 4: T=9/32 raw=17/32 (differ); 5: T=27/64 raw=51/64 (differ); 6: T=81/128 raw=89/128 (differ)
+so the raw power orbit fract(beta^n x) is not the greedy beta-orbit: Lemma R (rational base, Phase 79) concerns the raw sequence ||q beta^n x||, not greedy beta-expansions
+
+== 9. GF-589 at beta = phi: refutation families
+x = phi: |phi^n x - L_{n+1}| = phi^-(n+1) and (phi+1)|phi^n x - L_{n+1}| = phi^(1-n) < 1 for 2 <= n <= 79 (exact in Q(sqrt5)); the cut inequality of GF-589 fails for every n >= 2 with q = 1
+(R1) power form, x in Q(sqrt5) with D = lcm of denominators of (a, b) in x = a + b phi: ||D phi^n x|| = D |psi^n x'| -> 0
+   x                    D    n=10         n=20         n=30     first n with ||D phi^n x|| < 1/(3 D^2)
+   0+1phi               1  5.02e-03     4.09e-05     3.32e-07     2
+   1/2+0phi             2  8.13e-03     6.61e-05     5.37e-07     6
+   1/3+1/3phi           3  3.11e-03     2.53e-05     2.05e-07     5
+   0+1/7phi             7  5.02e-03     4.09e-05     3.32e-07     10
+   -1/9+2/9phi          9  1.82e-02     1.48e-04     1.20e-06     14
+   5/4+-3/8phi          8  9.64e-02     7.84e-04     6.37e-06     17
+hence for every x in Q(sqrt5) and every Q >= D(x) the power-form cut fails for all large n: no cut exists (for every positive threshold)
+(R2) orbit form, terminating x: all 120 irrational elements a + b phi (|a|<=100, 1<=|b|<=60) of Z[phi] in (0,1) have a finite greedy expansion (T^n x = 0 for n >= length; longest length 11)
+   so ||q T^n x|| = 0 for every q and every n >= length: the naive orbit cut fails for EVERY Q >= 1 and N >= length(x); x = 1/phi = 0.1, phi^-2 = 0.01 are irrational (over Q)
+(R3) 350 start points (u + v phi)/D in [0,1), D <= 6: every orbit is eventually periodic (T^n x lies in (1/D)Z[phi] with bounded conjugate); distinct cycles found: 8
+   threshold test: Q is BAD for a cycle if no cycle point z satisfies ||q z|| >= 1/(phi^2 Q) for all q <= Q
+   length  contains rational  smallest point (decimal)         bad Q <= 30   G2 threshold 1/(9Q^4) met for all Q <= 30
+       1   zero only         0.00000                                 [1, 2, 3, 4, 5, 6]... (30 values) no (x terminates)
+       3   yes               0.30902                                 [5, 21, 22]                    yes
+       4   no                0.17082                                 []                             yes
+       6   yes               0.21353                                 []                             yes
+       6   yes               0.05902                                 []                             yes
+       8   yes               0.07869                                 []                             yes
+      20   yes               0.04721                                 []                             yes
+      24   yes               0.03934                                 []                             yes
+witness: x = (phi-1)/2 = 1/(2 phi) is irrational over Q; T^n x runs through the 3-cycle (001)^oo = {(phi-1)/2, 1/2, phi/2} forever (x = 0.(001)^oo).
+   Q = 5, threshold 1/(phi^2 Q) = 0.07639:
+      z = 0.30902: q = 3 gives ||q z|| = 0.07295 < threshold
+      z = 0.50000: q = 2 gives ||q z|| = 0.00000 < threshold
+      z = 0.80902: q = 5 gives ||q z|| = 0.04508 < threshold
+   hence for x = (phi-1)/2, Q = 5 and every N the inequality ||q T^n x|| >= 1/(phi^2 Q) fails for some q <= 5 at every n >= N: the naive linear-constant orbit theorem is false for a non-terminating x (and Q = 21, 22 fail too)
+
+== 10. Restricted analogues that hold, with finite support
+Theorem G1 (power form): number of n in [0,200) at which ALL q <= Q satisfy ||q phi^n x|| >= 1/(3 Q^2)  (finite measurement)
+   x            Q=1   Q=2   Q=4   Q=8   Q=16   Q=32   last such n < 200
+   sqrt2         73   151   178   187    198    198   199
+   pi            66   154   172   187    191    198   199
+   e             69   151   158   189    196    199   199
+   sqrt3         67   141   172   189    194    198   199
+   sqrt5          2     6    10    12     15     19   18
+   phi/3         75   150     7     9     13     16   15
+   1/7          100   175   176    10     12     16   16
+   for x in Q(sqrt5) and Q >= D(x) (D = 1, 3, 7 for sqrt5, phi/3, 1/7) only finitely many n are good; for x outside Q(sqrt5) a large proportion of n is good (Theorem G1 guarantees at least one n >= N for every N and Q)
+Finite measurement: first 2500 greedy phi-digits (certified: x enclosed in an interval of width 4e-720 whose endpoints give identical digits; digit loss is 0.209 per step)
+   sqrt2-1 = 0.01000001010010100100000001010000000001010101010101...
+      freq/Parry:  0: 0.7276/0.7236  1: 0.2724/0.2764  00: 0.4554/0.4472  01: 0.2725/0.2764  10: 0.2721/0.2764  000: 0.2866/0.2764  001: 0.1689/0.1708  010: 0.2722/0.2764  100: 0.1689/0.1708  101: 0.1033/0.1056
+   pi-3 = 0.00001010100100010101010000010100100001001010001000...
+      freq/Parry:  0: 0.7164/0.7236  1: 0.2836/0.2764  00: 0.4326/0.4472  01: 0.2837/0.2764  10: 0.2837/0.2764  000: 0.2530/0.2764  001: 0.1793/0.1708  010: 0.2838/0.2764  100: 0.1793/0.1708  101: 0.1045/0.1056
+   e-2 = 0.10001000010010000000010000100010000100100100000101...
+      freq/Parry:  0: 0.7344/0.7236  1: 0.2656/0.2764  00: 0.4690/0.4472  01: 0.2653/0.2764  10: 0.2657/0.2764  000: 0.2954/0.2764  001: 0.1733/0.1708  010: 0.2654/0.2764  100: 0.1737/0.1708  101: 0.0921/0.1056
+      (equipartition would give 1/2 for the digit 1; the observed frequency tracks the Parry mass 0.2764; finite digit counts are measurements, never evidence of normality)
+
+== 11. exact requirements evaluated without failure: 1742878
