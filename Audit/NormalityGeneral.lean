@@ -2248,6 +2248,8 @@ run_cmd do
     `NormalityChecker.Phase77Original,
     `NormalityChecker.Phase77Score,
     `NormalityChecker.Phase77Tag,
+    `NormalityChecker.Phase78Multipliers,
+    `NormalityChecker.Phase78PrimeBlocks,
     `NormalityChecker.PositivePowerRadix,
     `NormalityChecker.PositiveSummation,
     `NormalityChecker.PowerSumPeeling,

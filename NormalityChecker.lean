@@ -263,3 +263,5 @@ public import NormalityChecker.Phase77Original
 public import NormalityChecker.Phase77Repair
 public import NormalityChecker.Phase77Score
 public import NormalityChecker.Phase77Tag
+public import NormalityChecker.Phase78Multipliers
+public import NormalityChecker.Phase78PrimeBlocks

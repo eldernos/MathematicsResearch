@@ -96,6 +96,8 @@ import NormalityChecker.Phase75Product
 import NormalityChecker.Phase77Original
 import NormalityChecker.Phase77Score
 import NormalityChecker.Phase77Tag
+import NormalityChecker.Phase78Multipliers
+import NormalityChecker.Phase78PrimeBlocks
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

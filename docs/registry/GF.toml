@@ -10542,3 +10542,67 @@ scope = "Kernel-verified implications only. All three packet hypotheses are open
 lean = ["NormalityChecker.Phase77Original.direct", "NormalityChecker.Phase77Original.both_outer", "NormalityChecker.Phase77Original.middle", "NormalityChecker.Phase77Original.log_identity", "NormalityChecker.Phase77Score.margin_sharp", "NormalityChecker.Phase77Score.variance_identity", "NormalityChecker.Phase77Score.pool_upper_frequency"]
 proof = ["notes/phase77/Results.md"]
 related = ["GF-586"]
+
+[[result]]
+id = "GF-588"
+title = "Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test"
+topic = "counterexamples"
+group = "ternary-quadratic"
+quantifiers = ["eventually", "limit-law"]
+status = "paper"
+statement = "On the true Pell scales of √2, one grid sequence simultaneously satisfies uniform residue marginals within each parity, every fixed GF-573 projection law, two-coefficient GF-574 separation, o(j) prefix matches across (b, τ, w), exact reduced denominators and Controls §1 congruences, yet avoids the middle-third event at offset 0 on all sufficiently late rows (violating consecutive updates, and hitting offset 1 on relative lower density at least 1/6 of odd rows; a lifted variant avoids both offsets). By contrast, one common tape with short prefixes and eventual avoidance at both covering offsets contradicts a uniform even-row marginal. On the genuine positive sign of GF-576 at i = j − 3, growing row intervals with limiting mean at most 3 suffice for recurrence of digit 2 in √2."
+scope = "Paper proof using the kernel-verified reader GF-571/GF-576, GF-573, GF-574 and GF-519. The surrogate breaks consecutive updates and changes the exact-zero lattice; no unconditional arbitrarily late success on a genuine Pell coordinate is earned."
+proof = ["notes/phase78/Pell/README.md", "notes/phase78/Results.md"]
+inputs = ["Schlickewei–Bilu Subspace Theorem (Bilu 2008, arXiv:0907.2098, Theorem 2.3) and Corvaja–Zannier (2003/2005, arXiv:math/0311030v2, Proposition 2, eq. 2.8), via GF-574 and GF-519."]
+input_sources = ["bilu-2008", "corvaja-zannier-2003"]
+computation = ["notes/phase78/Pell/check.py"]
+depends_on = ["GF-571", "GF-573", "GF-574", "GF-576"]
+related = ["GF-519", "GF-583"]
+
+[[result]]
+id = "GF-589"
+title = "Uniform count of exceptional multipliers in every translated interval"
+topic = "classical"
+group = "several-bases"
+quantifiers = ["every-prefix", "eventually", "infinitely-often"]
+status = "lean+paper"
+statement = "For every integer base b ≥ 2, irrational real x, interval I of M ≥ 1 consecutive positive integers, and finite list F of nonempty forbidden base-b words, the number E of multipliers m in I whose base-b expansion eventually avoids every word in F satisfies E ≤ min(M, A_F(k)) whenever bᵏ ≥ (b + 1)M (and bᵏ ≥ (b + 1)(M − 1) for M ≥ 2), in particular at k = 1 + ⌊log_b((b + 1)M)⌋. For one digit in base b ≥ 3 this gives E ≤ (b − 1)(b + 1)^α M^α with sharp exponent α = log_b(b − 1) attained via ∑_{j≥3} b^(−j!) and its complement; for b = 2 every positive multiple has both digits recurrent (E = 0). For any non-extinct forbidden language of growth rate ρ, E = O_{b,F}((1 + log M)^(s−1) M^(log_b ρ)), giving uniform density-one recurrence for fixed word lengths."
+scope = "The simultaneous cut, finite injection, subword-offset bridge, forbidden-word interval counts, deduplicated union bound, single-digit (b − 1)^k bound and binary recurrence are kernel-verified in Phase78Multipliers.lean. The real-exponent form, factorial sharpness construction and automaton growth bound are proved on paper. Historical priority relative to Alon–Peres (1992) and GF-505 remains open."
+lean = ["NormalityChecker.Phase78Multipliers.common_cut", "NormalityChecker.Phase78Multipliers.cut_card", "NormalityChecker.Phase78Multipliers.eventual_card", "NormalityChecker.Phase78Multipliers.wordAt_subword", "NormalityChecker.Phase78Multipliers.interval_avoid_card_log", "NormalityChecker.Phase78Multipliers.eventual_avoid_any_card", "NormalityChecker.Phase78Multipliers.interval_avoid_digit_card_log", "NormalityChecker.Phase78Multipliers.binary_exceptional_card_eq_zero"]
+proof = ["notes/phase78/Multipliers/README.md", "notes/phase78/Results.md"]
+inputs = ["Elementary real-exponent conversion, factorial-gap sharpness construction and Fekete/automaton rational generating function bound on paper (Alon–Peres 1992, Corollary 7.2, cited for comparison only)."]
+input_sources = []
+computation = ["notes/phase78/Multipliers/check.py"]
+related = ["GF-505"]
+
+[[result]]
+id = "GF-590"
+title = "Normality of concatenated reciprocal-prime blocks and exponential-collision converse"
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "lean+paper"
+statement = "For every integer base b ≥ 2, concatenating the k_b(p)-digit reciprocal blocks B_b(p) = ⌊b^(2k_b(p)−1)/p⌋ mod b^(k_b(p)) in increasing prime order yields a base-b normal number C_b^rec. Each length class has at most b integer preimages per block (prime multiplicity 1 in binary and at most ⌈b/2⌉ for b ≥ 3, k ≥ 2), and any subexponential multiplicity cap M(k) = exp(o(k)) suffices. Conversely, for every b ≥ 2 and c > 0 there exists a nonuniformly computable nonincreasing prime block family with values in [b^(k−1), b^k − 2] (k ≥ 2) and multiplicity cap ⌈e^(ck)⌉ whose concatenation fails simple normality in base b."
+scope = "Finite block dichotomy, carry-free margin, ≤ b preimage cap, binary prime injectivity and prefix-crossing bounds are kernel-verified in Phase78PrimeBlocks.lean. Asymptotic normality and the exponential-collision converse are paper proofs using Chebyshev/PNT and Hoeffding's inequality. No claim is transferred to BC-48 or to the full prime subseries."
+lean = ["NormalityChecker.Phase78PrimeBlocks.blockVal_dichotomy", "NormalityChecker.Phase78PrimeBlocks.blockVal_le_pow_sub_two", "NormalityChecker.Phase78PrimeBlocks.card_blockVal_preimage_le_base", "NormalityChecker.Phase78PrimeBlocks.blockVal_two_injOn_prime", "NormalityChecker.Phase78PrimeBlocks.prefix_word_count_sub_internal_le"]
+proof = ["notes/phase78/Primes/README.md", "notes/phase78/Results.md"]
+inputs = ["Prime Number Theorem / Chebyshev prime bounds (Montgomery–Vaughan 2007, Theorem 6.9) and Hoeffding's inequality (1963, §4); Pollack–Vandehey (2015) cited for prior comparison."]
+input_sources = []
+computation = ["notes/phase78/Primes/check_prime_blocks.py"]
+related = ["CC-70"]
+
+[[result]]
+id = "GF-591"
+title = "Shifted reciprocal-prime blocks: nonnormality in every base at least three"
+topic = "discrepancy"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "lean+paper"
+statement = "Placing each prime's k_b(p)-digit reciprocal block B_b(p) at fractional places p + k_b(p) through p + 2k_b(p) − 1 defines T_b = ∑_p B_b(p) b^(−(p+2k_b(p)−1)). Every site outside the left-extended union carries canonical digit 0 (strictly even at b = 2), giving lim inf f_N(T_b; 0^L) ≥ δ_b = max(0, 1 − 1/log b) for every fixed L ≥ 1 and D⁻(T_b; b) ≥ δ_b. Thus T_b is simply nonnormal in every base b ≥ 4 (decimal δ₁₀ > 0.565705518 > 1/10) and nonnormal in every base b ≥ 3 (ternary T₃ via 000, δ₃ > 0.08976 > 1/27). For shortened lengths ⌊α log_b p⌋, overlap deflation via small prime gaps keeps D⁻(T_{b,α}; b) > 0 at and slightly past α = log b. The discarded-tail remainder R_b = P_b − T_b is isolated explicitly."
+scope = "Finite shifted-carry isolation, discarded-tail partial-sum identity and uncovered zero-run counting are kernel-verified in Phase78PrimeBlocks.lean. Asymptotic lower densities use PNT, and overlap deflation at α = log b uses Goldston–Pintz–Yıldırım (2011, Theorem 1). Simple normality of T₃ in base 3 and both simple and full normality of T₂ in base 2 remain open for full block lengths."
+lean = ["NormalityChecker.Phase78PrimeBlocks.finite_shifted_carry_lt_inv_base", "NormalityChecker.Phase78PrimeBlocks.discarded_tail_partial_sum_eq", "NormalityChecker.Phase78PrimeBlocks.uncovered_zero_run_card_ge"]
+proof = ["notes/phase78/Primes/README.md", "notes/phase78/Results.md"]
+inputs = ["Prime Number Theorem (Montgomery–Vaughan 2007, Theorem 6.9) for Theorem 3.3 and Proposition 4.1; Goldston–Pintz–Yıldırım (2011, Theorem 1, arXiv:1103.3986v1) for Proposition 4.2."]
+input_sources = ["gpy-2011"]
+computation = ["notes/phase78/Primes/check_prime_blocks.py"]
+related = ["GF-590", "CC-70"]

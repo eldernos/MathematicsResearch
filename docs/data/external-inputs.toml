@@ -521,3 +521,17 @@ published_ref = ""
 doi = ""
 checked = 2026-12-17
 notes = "Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated)."
+
+[[source]]
+key = "gpy-2011"
+authors = "D. A. Goldston; J. Pintz; C. Y. Yıldırım"
+title = "Positive proportion of small gaps between consecutive primes"
+identifier = "arXiv:1103.3986v1"
+url = "https://arxiv.org/abs/1103.3986v1"
+kind = "arxiv"
+arxiv = "1103.3986"
+review_status = "published"
+published_ref = "Publ. Math. Debrecen 79 (2011), 433–444"
+doi = "10.5486/PMD.2011.5092"
+checked = 2026-12-20
+notes = "Theorem 1 verified directly on both arXiv v1 and the published journal text (pp. 433–434) during Phase 78 Package D review."

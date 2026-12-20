@@ -1,12 +1,19 @@
-# Research directions after Phase 77
+# Research directions after Phase 78
 
-*Research questions and proposed tests · 19 December 2026*
+*Research questions and proposed tests · 20 December 2026*
 
 Can we prove that **one specified digit recurs infinitely often** in a familiar constant in a base of at least three? A first target is the digit 1 in the ternary expansion of ln 2. We would also count a proof for a different named digit, constant or base as progress. A prediction about an unspecified digit has a different meaning. In any infinite digit string over a finite alphabet at least one digit must recur.
 
 The [research frontier](research-frontier.md) records results by phase. This page suggests what to try next. The [benchmark tables](benchmarks/progress.md), [open problems](open-problems.md) and [result registry](results.md) give the current evidence and scope.
 
 The [roadmap for Phases 78–83](research-roadmap.md) pairs the named-digit problem with a second question. **Which arithmetic properties can we recover by changing how a number is represented?** Start with [the same reciprocal-prime blocks in different positions](prime-representations.md). Then compare [multipliers, joint digit tails, algebraic bases and analytic series](representation-geometry.md). A theorem about algebraic degree, independence or the cost of conversion can stand on its own even when the digit question stays open.
+
+**Phase 78 updates ([handoff](../notes/phase78/Results.md)).** Four Phase 78 studies sharpened the boundary across these tracks:
+
+- *Recurrence & Pell controls ([GF-588](results.md#gf-588), [BA-310](barriers.md#ba-310)):* One grid sequence simultaneously matches uniform parity marginals, every fixed GF-573 projection law, two-coefficient GF-574 separation, *o*(*j*) prefixes, exact reduced denominators and Controls §1 congruences while avoiding the offset-0 middle event (breaking consecutive updates); by contrast, a single common tape with short prefixes and two-offset avoidance contradicts a uniform even-row marginal. On the genuine positive sign of GF-576 at *i* = *j* − 3, growing intervals with limiting mean at most 3 suffice for recurrence of digit 2 in √2. No unconditional late success was earned in Phase 78; the two-phase recurrence stop-rule decision is due at the close of Phase 79.
+- *Thin logarithm partitions ([LS-21](results.md#ls-21), [LS-22](results.md#ls-22), [BA-311](barriers.md#ba-311)):* Binary steering refutes every LS-16 (posted Theorem 3) and LS-19 single-repair partition in base 729 at *x* = 0, while a growing-gap thin repair escapes all fixed steering hypotheses and a continuous random-weight model proves no universal refutation can use only zero-density births, the three steering size inequalities and fixed listed translations. Phase 79 handoff (`Q79`): for a fixed compact set *C* ⊂ ℝ of upper box dimension zero (first concrete case: *C* = {∑ *s*<sub>*k*</sub> γ<sub>*k*</sub>} with γ<sub>*k*+1</sub> ≤ 3<sup>−2*k*</sup> γ<sub>*k*</sub>), does one *D* ⊆ 𝒪 with *d*<sub>*D*</sub>(*X*) ≤ log* *X* make *y* − *U*(*D*) normal in base 3 for every *y* ∈ *C*?
+- *Exceptional multipliers ([GF-589](results.md#gf-589)):* The uniform translated-interval bound *E*<sub>*F*</sub>(*I*, *x*) ≤ min(*M*, *A*<sub>*F*</sub>(*k*)) (*b*<sup>*k*</sup> ≥ (*b* + 1)*M*, kernel-verified in [Phase78Multipliers.lean](../NormalityChecker/Phase78Multipliers.lean)) with sharp single-digit exponent log<sub>*b*</sub>(*b* − 1) and automaton growth bound is ready for reuse on nearby algebraic bases in Phase 79.
+- *Reciprocal-prime placements ([GF-590](results.md#gf-590), [GF-591](results.md#gf-591)):* Holding the *k*<sub>*b*</sub>(*p*)-digit reciprocal blocks fixed, concatenation *C*<sub>*b*</sub><sup>rec</sup> is normal in every base *b* ≥ 2 (with an exponential-collision converse), while logarithm-shifted placement *T*<sub>*b*</sub> has *D*⁻(*T*<sub>*b*</sub>; *b*) ≥ max(0, 1 − 1/log *b*), settling simple nonnormality for every *b* ≥ 4 and full nonnormality for every *b* ≥ 3 (leaving simple ternary and binary normality open) and isolating the discarded-tail remainder *R*<sub>*b*</sub> = *P*<sub>*b*</sub> − *T*<sub>*b*</sub> for Phase 79.
 
 ## 1. Test the original logarithm
 
