@@ -15,6 +15,19 @@
 - Maintain the permanent benchmark suite in `docs/benchmarks/classical-constants.toml` (fixed 50-constant roster `BC-01`…`BC-50`) and `docs/benchmarks/arithmetic-families.toml` (format and mechanical checks in `docs/benchmarks/SCHEMA.md`). Never add, remove, replace or renumber constants in the 50-constant roster; change a benchmark status only when a registered result or named published theorem establishes it, never from finite computations, conditional theorems, heuristics or cross-model reviews.
 - Strictly separate evidence labels (`Kernel-verified`, `Lean-supported paper proof`, `Paper proof`, `Finite certificate`, `Conditional`, `External input`, `Open`), treat finite digit statistics as finite measurements only, and state explicitly that cross-model review is not independent human peer review.
 
+# Closing a Phase
+
+Work through every step before the phase branch is pushed; `python3 scripts/portal.py check` fails on most omissions.
+
+1. Register each new result in `docs/registry/<FAMILY>.toml` and list it, with any new Lean module, under the phase in `docs/data/phases.toml`; give the phase its `review`, `folders` and `receipts` fields. Add each result that names a benchmark in its title or statement to that benchmark's `registry_ids`, unless it is a finite computation; change a benchmark status only as the benchmark rules above allow.
+2. After Lean changes, on Hail: `python3 scripts/lean_units.py sync` and `check`, `lake build`, then `NORMALITY_UPDATE_THEOREM_INDEX=1 lake env lean scripts/readme_theorems.lean`.
+3. Run `python3 scripts/portal.py build`. It regenerates the state of the project, the chronology, the constant pages and the phase card `notes/phaseNN/README.md` when the folder has no hand-written entry file. Then build the site with `python3 scripts/site.py build --strict --out site` and run `python3 scripts/site_acceptance.py site`.
+4. Update the hand-written living document `docs/research-directions.md` (the state page is generated), and any hand-written count the phase made stale; label a count that describes an earlier phase with that phase or date.
+5. Update the running review as `review/README.md` describes: append the phase's commits to `review/commits.tsv`, write `review/phases/NN.html`, revise the affected sections, run `python3 review/build.py --pdf` and then `python3 review/build.py --check`.
+6. Run `python3 scripts/check_external_inputs.py --online` and act on its report: when an outside source has been published, compare the cited theorem with the published version before changing its `review_status`.
+7. Commit, then refresh the proof-index lock against that commit with `python3 scripts/refresh_proof_sources.py apply . <commit> --write` and commit the lock.
+8. On Hail, run `scripts/verify.sh` and `python3 -B -m unittest discover -s scripts -p "test_*.py"`, then commit the receipt `reviews/phaseNN/Verification.md` with the commands, the commit and the results.
+
 # Build and Test Environment
 
 - On Windows hosts, use the remote Linux build and test server `Hail` over SSH (host alias `hail` in `~/.ssh/config`, not WSL) for Lean 4 builds (`lake build`, `Audit.lean`, `leanchecker`, `readme_theorems.lean`), LaTeX manuscript builds, and Linux test/verification runs (`scripts/verify.sh`). Do not use WSL for builds or tests.

@@ -2833,6 +2833,21 @@ def check_phases(ids, errors):
         errors.append(f"{where}: Lean module {m} is not listed under any phase")
 
 
+def check_drift(results, errors):
+    """Stale totals in hand-written pages, benchmark lists missing a result that names the benchmark, and posted
+    preprints missing from the paper manifest (scripts/drift_checks.py)."""
+    import drift_checks
+    c_data, f_data = load_benchmarks()
+    facts = {"registered results": len(results), "Lean declarations": len(load_manifest()[1]),
+             "library modules": sum(len(u["modules"]) for u in lean_units.load_units()),
+             "barriers": len(tomllib.loads((ROOT / "docs/atlas/barriers.toml").read_text(encoding="utf-8")).get("barrier", [])),
+             "posted preprints": len(tomllib.loads((ROOT / "papers/alphaxiv-records.toml").read_text(encoding="utf-8")).get("record", [])),
+             "benchmark constants": len(c_data.get("constant", [])), "arithmetic families": len(f_data.get("family", []))}
+    errors.extend(drift_checks.stale_counts(ROOT, facts))
+    errors.extend(drift_checks.benchmark_mentions(results, c_data, f_data))
+    errors.extend(drift_checks.posted_preprints(ROOT))
+
+
 def cmd_check(args):
     errors, warnings = [], []
     files = derived(False)
@@ -2855,6 +2870,7 @@ def cmd_check(args):
     check_readme_figures(errors)
     check_figure_sources(errors)
     errors.extend(lean_units.check() + lean_units.check_generated())
+    check_drift(registered, errors)
     if not args.skip_figures:
         check_figures(errors)
     pending = sorted({w.split("missing target ", 1)[1].lstrip("./") for w in warnings if "missing target" in w})
