@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 314 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 79; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 319 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 80; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 102 |
-| [Limitations of the available information](#information-limitation) | 128 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 104 |
+| [Limitations of the available information](#information-limitation) | 130 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 31 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 32 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -1938,6 +1938,43 @@ The 314 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [CC-71](results.md#cc-71) · [GF-594](results.md#gf-594)
 - **Benchmarks:** [BC-37](constants/bc-37.md) · [BC-38](constants/bc-38.md) · [BC-39](constants/bc-39.md)
 - **Sources:** [README.md](../notes/phase79/Lambert/README.md) · [README.md](../notes/phase79/Bases/README.md) · [check_bases.py](../notes/phase79/Bases/check_bases.py)
+
+<a id="ba-315"></a>
+
+### BA-315 · Effectivity obstruction, A-route selection-cost floors, and thin-layout entropy/circularity barriers
+
+**Evidence:** Paper proof · **Target:** Computable zero-density logarithm selectors over arbitrary compact zero-box-dimension sets, sub-(X/ln X) costs via the Package A shell-net route, or low-entropy thin-partition enclosures.
+
+**Blocked mechanism.** Derandomizing Package A without an effective cover oracle, pushing the independent-shell union-bound method below ω(X/ln X) (or ω(X/L) on thin layouts), or enclosing circular LS-22 unions in upper box dimension zero.
+
+**Statement.** Diagonalization y_i = U(D_i) − U_i(D_i) produces a nonempty compact set C of upper box dimension zero admitting no computable odd-index selector for base-3 simple normality (LS-26). On any compact C, Package A's shell-net route has method floor ω(X/ln X) (strengthening to ≫ X ln ln X / ln X under q = ln K / K), and on any thin layout it has floor ω(X/L) (strengthening to ω(X ln L / L)); moreover, thin layouts satisfy a universal net-entropy floor ≫ N / log* N and circular LS-22 unions have enclosure dimension ≥ ln 2 / (2 ln 3) > 0 (LS-27).
+
+**Witness or bound.** Computable-selector diagonalization C; exact 3^(−4N)-net entropy bounds for C_γ and Ψ (734 exact checks in notes/phase80/Costs/checker.py); circular-union dimension ≥ ln 2 / (2 ln 3).
+
+**To bypass.** Supply an effective small rational 3^(−4N)-cover sequence for computable selection, and move beyond independent-shell union bounds to adaptive or arithmetic selection to beat ω(X/ln X) or ω(X/L).
+
+- **Lean scope:** The moving-window cut nesting and net Lipschitz core of LS-25/LS-26 are kernel-verified in Phase80SelectorWindow.lean; the effectivity diagonalization, A-route method floors and thin-layout entropy barriers are paper proofs.
+- **Results:** [LS-26](results.md#ls-26) · [LS-27](results.md#ls-27)
+- **Sources:** [README.md](../notes/phase80/Selector/README.md) · [README.md](../notes/phase80/Costs/README.md) · [checker.py](../notes/phase80/Costs/checker.py)
+
+<a id="ba-318"></a>
+
+### BA-318 · Representation-dependent coefficient asymptotics, super-exponential reduced denominators and infinite monodromy for pi/e
+
+**Evidence:** Paper proof · **Target:** Proving irrationality, irrationality measures, E/G-function membership, or digit bounds for π/e from Wallis–exponential Cauchy-product deformations.
+
+**Blocked mechanism.** Inferring representation-independent endpoint arithmetic from coefficient ratios c_n / a_n, controlling partial-sum errors with reduced denominators den(S_n), or applying Siegel E/G-function or Fischler–Rivoal (2016) Definition 4 theorems to the Wallis–exponential family.
+
+**Statement.** Along the rational two-parameter deformation 2(B_{t,s} F)(1) = π/e, the leading coefficient ratio c_n / a_n → t + (1 − t) e^(−2) and first correction B'(2) = t + s − e^(−2) depend freely on (t, s) while minimal recurrence order 2 fails invariance. For every A > 1, min(den(c_n), den(S_n)) > Aⁿ outside O_{t,s,A}(1) exceptions per dyadic interval, forcing den(S_n)\|π/(2e) − S_n\| → ∞ off O(log N) indices. Moreover, infinite monodromy excludes the family from E/G classes and from Fischler–Rivoal (2016) Definition 4 without assuming algebraic independence of π and e.
+
+**Witness or bound.** Exact rational recurrence and reduced-denominator verification through degree 256 across 7 parameter pairs including non-integer (1/3, −5/7) in notes/phase80/Analytic/check.py.
+
+**To bypass.** Construct finite-monodromy (e.g. G-function or Padé) approximations with sub-exponential reduced denominators beating the convergence radius error.
+
+- **Lean scope:** none (paper proof with exact rational and outward-rounded finite checks in notes/phase80/Analytic/check.py)
+- **Results:** [GF-599](results.md#gf-599)
+- **Benchmarks:** [BC-08](constants/bc-08.md) · [BC-16](constants/bc-16.md)
+- **Sources:** [README.md](../notes/phase80/Analytic/README.md) · [check.py](../notes/phase80/Analytic/check.py)
 
 <a id="information-limitation"></a>
 
@@ -4339,6 +4376,43 @@ The 314 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Benchmarks:** [BC-01](constants/bc-01.md)
 - **Sources:** [README.md](../notes/phase79/Pell/README.md) · [check.py](../notes/phase79/Pell/check.py)
 
+<a id="ba-316"></a>
+
+### BA-316 · Decoupled moving-offset obstruction for natural prime order and zero-density limit of bounded record-gap clusters and single primorial progressions
+
+**Evidence:** Lean-supported paper proof · **Target:** Proving normality of natural-order continuing reciprocal-prime sum U_b^nat from slot-by-slot offset bounds, or proving positive full-length binary uncovered density δ_2^uncov > 0 from record-gap constructions or single primorial progressions.
+
+**Blocked mechanism.** Transferring permuted-order normality directly to deterministic natural prime order via decoupled slot-by-slot offsets, or converting sparse record prime gaps (K G_max = o(X)) or a single Erdős–Rankin primorial residue class into positive lower density above λ_bin = 1/log 2.
+
+**Statement.** In natural prime order U_b^nat, the incoming fractional offset Φ_{j−1} varies deterministically with j, and decoupled slot-by-slot artificial offsets can force leading zeros without violating per-slot bounds (GF-595). For full-length binary shifted prime blocks T_2, Cheer–Goldston and BLZ fall short of λ_bin = 1/log 2 by > 0.297336294, any gap subfamily with K(X) G_max(X) = o(X) (including Maynard/FGKT/FGKMT record gaps) contributes zero lower density, and periodic translates of one primorial residue class with composite run H ≥ log_2 X contribute at most H/P(y) + min(H, G_max)/X → 0 (GF-596).
+
+**Witness or bound.** Exact incoming offset formula Φ_{j−1} and decoupled slot-by-slot control (binary orbit defect 4 y_1 − y_2 = 2/3); certified shortfall > 0.297336294 and Iwaniec primorial bound H/P(y) ≪ y² e^(−(1+o(1))y) → 0.
+
+**To bypass.** Control the genuine coupled orbit correlation between Φ_{j−1} and b^(k_j − 1)/p_j mod 1 for U_b^nat; for δ_2^uncov > 0, average over growing unions of sieve residue classes yielding positive lower-density prime gaps > (1/log 2) log p (as conditionally supplied by Ding–Li–Zhang arXiv:2612.11137v2 Theorem 1.4).
+
+- **Lean scope:** Phase80PrimeOrder.lean kernel-verifies the finite reduced-denominator, tail, arc-span, entropy-loss and exact uncovered-site cardinality identities; the decoupled slot-by-slot control and zero-density cluster/progression bounds are paper proofs.
+- **Results:** [GF-595](results.md#gf-595) · [GF-596](results.md#gf-596)
+- **Sources:** [README.md](../notes/phase80/Primes/README.md) · [Phase80PrimeOrder.lean](../NormalityChecker/Phase80PrimeOrder.lean) · [check_prime_order.py](../notes/phase80/Primes/check_prime_order.py)
+
+<a id="ba-319"></a>
+
+### BA-319 · Universal word-TV and W_1 sample-size floors, coarse-modulus aliasing, c-bit collapse and non-divisor stride obstructions for Lambert crossings
+
+**Evidence:** Lean-supported paper proof · **Target:** Achieving feasible finite sampling onsets for CC-68 crossings at n = 162 via direct word TV, circle W_1 or coarse 3^s residue moduli, or deducing base-2^ℓ simple nonnormality of CC-69 from overlapping CC-71 when ℓ ∤ k.
+
+**Blocked mechanism.** Estimating 162-bit empirical word TV or direct circle W_1 from fewer than ~10⁴⁷ samples, lowering the 3⁹⁹ residue modulus to any 3ˢ (s ≤ 98), comparing fixed-reference words without Haar variation, or applying overlapping CC-71 directly to base-2^ℓ digits when ℓ does not divide k.
+
+**Statement.** Every empirical n-bit word distribution on N starts has TV(μ̂_N, u_n) ≥ 1 − N / 2ⁿ (kernel-verified in empirical_wordTV_ge_one_sub, forcing N ≥ 1.16920 × 10⁴⁸ at n = 162), direct circle W_1 quantization forces N > 2.57431 × 10⁴⁷, explicit coarse-modulus aliasing witnesses exist for every 3ˢ (0 ≤ s ≤ 98), and c-bit collapse pairs defeat fixed-reference bounds. Separately, the periodic sequence (00011110)^∞ proves overlapping CC-71 cannot force base-2^ℓ simple nonnormality when ℓ ∤ k.
+
+**Witness or bound.** Kernel-verified empirical_wordTV_ge_one_sub; W_1 quantization floor 2.57431 × 10⁴⁷; explicit 3ˢ aliasing witnesses (0 ≤ s ≤ 98) and (00011110)^∞ counterexample in notes/phase80/Lambert/check_observables.py.
+
+**To bypass.** For CC-68 onsets, supply an effective quantitative rate on a coarser observable (such as Observable A/B in CC-72) or a smaller-j crossing; for CC-69 base-2^ℓ simple nonnormality, use the kernel-verified strided super-block transfer Phase80LambertObservables.strided_overlapping_of_offsetMass.
+
+- **Lean scope:** NormalityChecker/Phase80LambertObservables.lean kernel-verifies empirical_wordTV_ge_one_sub and the strided bypass; the W_1 floor, 3^s aliasing witnesses, c-bit collapse pairs and (00011110)^∞ counterexample are paper proofs with finite checks.
+- **Results:** [CC-72](results.md#cc-72)
+- **Benchmarks:** [BC-37](constants/bc-37.md) · [BC-38](constants/bc-38.md) · [BC-39](constants/bc-39.md)
+- **Sources:** [README.md](../notes/phase80/Lambert/README.md) · [Phase80LambertObservables.lean](../NormalityChecker/Phase80LambertObservables.lean) · [check_observables.py](../notes/phase80/Lambert/check_observables.py)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -5778,6 +5852,25 @@ The 314 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** NormalityChecker/Phase79GridRuns.lean kernel-verifies the finite grid-to-digit-run theorem, digit-1 frequency bound, scale/slot arithmetic and adjacent ratio bound; compactness, box dimension, infinite-scale cancellation and the log-log cost bound are paper proofs.
 - **Results:** [LS-23](results.md#ls-23) · [LS-24](results.md#ls-24)
 - **Sources:** [README.md](../notes/phase79/Selection/README.md) · [Phase79GridRuns.lean](../NormalityChecker/Phase79GridRuns.lean) · [checker.py](../notes/phase79/Selection/checker.py)
+
+<a id="ba-317"></a>
+
+### BA-317 · Farey-neighbour impossibility for positive powers, Liouville square-approximation separation, and golden-mean failure of naive GF-589
+
+**Evidence:** Paper proof · **Target:** Proving μ_sq(x²) = ∞ directly from μ(x²) = ∞, realizing positive ℓ-th powers as Farey neighbours, or transferring integer-base GF-589 directly to the golden-mean greedy shift β = φ.
+
+**Blocked mechanism.** Using Farey-neighbour parity or ordinary irrationality exponent μ(x²) to force rational-square approximants, or importing integer-base mod-1 multiplication commutation into the non-integer Parry shift T(x) = {φ x}.
+
+**Statement.** For every integer ℓ ≥ 2, distinct positive ℓ-th powers satisfy X^ℓ − Y^ℓ ≥ 1 + ℓ ≥ 3 and are never Farey neighbours (unlike composite 8/1 and 9/1), forcing μ_sq(x²) ≥ 2 for irrational x² while explicit Liouville witnesses realize μ(x²) = ∞ with μ_sq(x²) ≤ 3 (GF-597). At β = φ, T(M_m x) − M_m(T x) ≡ −φ ⌊m x⌋ (mod 1) breaks commutation, refuting naive GF-589 in power form on every x ∈ ℚ(√5) and in orbit form on terminating points and on the 3-cycle (φ − 1)/2 at Q = 5, 21, 22 (GF-598).
+
+**Witness or bound.** Explicit Liouville witness with μ(x²) = ∞ and μ_sq(x²) ≤ 3; 3-cycle x = (φ − 1)/2 failing orbit-form GF-589 at Q = 5, 21, 22 (1,742,878 exact checks in notes/phase80/Bases/check_bases80.py).
+
+**To bypass.** Restrict golden-mean separation to x ∉ ℚ(√5) (giving G1: 1/(3Q²)), non-terminating x (giving G2: 1/(9Q⁴)), or generic x via Rényi–Parry ergodicity (giving G3: 1/(4Q) a.e.).
+
+- **Lean scope:** none (paper proof with 1,742,878 exact checks in notes/phase80/Bases/check_bases80.py)
+- **Results:** [GF-597](results.md#gf-597) · [GF-598](results.md#gf-598)
+- **Benchmarks:** [BC-04](constants/bc-04.md)
+- **Sources:** [README.md](../notes/phase80/Bases/README.md) · [check_bases80.py](../notes/phase80/Bases/check_bases80.py)
 
 <a id="equivalence-reformulation"></a>
 

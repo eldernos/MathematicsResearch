@@ -541,7 +541,7 @@ inputs = ["Azuma–Hoeffding inequality and first Borel–Cantelli lemma on pape
 input_sources = []
 computation = ["notes/phase80/Selector/checker.py"]
 depends_on = ["LS-12", "LS-23"]
-related = ["LS-24", "LS-26", "LS-27"]
+related = ["LS-24"]
 
 [[result]]
 id = "LS-26"
@@ -552,13 +552,13 @@ quantifiers = ["limit-law"]
 status = "lean+paper"
 statement = "For every nonempty compact set C ⊂ ℝ of upper box dimension zero, a single infinite odd-index selector D ⊆ 𝒪 \\ {1} with d_D(X) = o(X) makes y − U(D) normal in every integer base b ≥ 2 uniformly over y ∈ C (for each fixed b ≥ 2 and nonzero integer h, sup_{y ∈ C} |N⁻¹ ∑_{n < N} e(h · bⁿ (y − U(D)))| → 0). Effectively, there exists a nonempty compact zero-box-dimension C admitting no computable odd-index selector D making y − U(D) simply normal in base 3 for all y ∈ C, whereas any C equipped with an effective sequence of small rational 3^(−4N)-covers admits a computable zero-density selector with uniform normality in every base b ≥ 2."
 scope = "The moving-window base B(x) = 2⌊(x − 1)/2⌋, cut nesting B(x) + 4K ≤ B(x + 8Kα), retained-window cardinality and scaled net Lipschitz comparison are kernel-verified in Phase80SelectorWindow.lean. The probabilistic multi-base union bound, computable-selector diagonalization y_i = U(D_i) − U_i(D_i), and effective derandomization are paper proofs audited by a third provider in reviews/phase80/A-allbases-recheck.md."
-lean = ["NormalityChecker.Phase80SelectorWindow.windowBase", "NormalityChecker.Phase80SelectorWindow.windowBase_cut_nesting", "NormalityChecker.Phase80SelectorWindow.retained_of_even", "NormalityChecker.Phase80SelectorWindow.card_retained_windowBase", "NormalityChecker.Phase80SelectorWindow.norm_phase_net_le_of_scale"]
+lean = ["NormalityChecker.Phase80SelectorWindow.windowBase_step", "NormalityChecker.Phase80SelectorWindow.windowBase_cut_nesting", "NormalityChecker.Phase80SelectorWindow.retained_of_even", "NormalityChecker.Phase80SelectorWindow.card_retained_windowBase", "NormalityChecker.Phase80SelectorWindow.norm_phase_net_le_of_scale"]
 proof = ["notes/phase80/Selector/README.md", "notes/phase80/Results.md"]
 inputs = ["Azuma–Hoeffding inequality, Borel–Cantelli lemma and standard Turing-enumeration diagonalization on paper."]
 input_sources = []
 computation = ["notes/phase80/Selector/checker.py"]
 depends_on = ["LS-25"]
-related = ["LS-23", "LS-27"]
+related = ["LS-23"]
 
 [[result]]
 id = "LS-27"

@@ -8,7 +8,7 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 18 | 46 |
+| Preprints not yet published after refereeing | 19 | 47 |
 | Public claims without a paper | 3 | 4 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
@@ -72,6 +72,16 @@ No journal reference found on arXiv.
 The arXiv title is B′. Neither arXiv nor Crossref shows a journal version (checked 17 December 2026).
 
 **Results resting on it:** [CC-64](results.md#cc-64) · [CC-66](results.md#cc-66)
+
+<a id="ding-li-zhang-2026"></a>
+
+### Yuchen Ding; Hongze Li; Zihan Zhang, *Almost additive complements and cancellation between divisor sums of adjacent dimensions*
+
+**Source:** [arXiv:2612.11137v2](https://arxiv.org/abs/2612.11137v2) · **Last checked:** 2026-12-20
+
+Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026). Theorem 1.4 (p. 4) and §7.3 count deduction checked on v2; full §§2–5 sieve proof not independently re-proved here. All consequences in GF-596 are strictly conditional.
+
+**Results resting on it:** [GF-596](results.md#gf-596)
 
 <a id="dusart-2010"></a>
 

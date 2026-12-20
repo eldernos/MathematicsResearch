@@ -9,11 +9,11 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 58 |
 | [BC-02](constants/bc-02.md) | √3 | algebraic | open | open | open | open | open | barrier proved | 16 |
 | [BC-03](constants/bc-03.md) | √5 | algebraic | open | open | open | open | open | barrier proved | 25 |
-| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 49 |
+| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 50 |
 | [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 7 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
-| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 44 |
+| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 45 |
 | [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 104 |
 | [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 9 |
 | [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 7 |
@@ -21,7 +21,7 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 5 |
 | [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 0 |
 | [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 46 |
+| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 47 |
 | [BC-17](constants/bc-17.md) | 1/e | exponential and bessel | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-18](constants/bc-18.md) | e² | exponential and bessel | open | open | open | open | open | no barrier recorded | 4 |
 | [BC-19](constants/bc-19.md) | Γ(1/4) | exponential and bessel | open | open | open | open | open | no barrier recorded | 0 |

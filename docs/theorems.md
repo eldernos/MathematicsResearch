@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5399 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5444 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 506 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 540 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2198 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2209 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3068,6 +3068,47 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase79GridRuns.digit_mass_weight_le_tail`](../NormalityChecker/Phase79GridRuns.lean#L174) [LS-24](results.md#ls-24) | Mass beyond the cutoff is discounted geometrically. |
 | [`Phase79GridRuns.digit_mass_sum_le`](../NormalityChecker/Phase79GridRuns.lean#L181) [LS-24](results.md#ls-24) | Theorem 4.3 for a finite set of places. |
 | [`Phase79GridRuns.turn_sum_le_digit_mass`](../NormalityChecker/Phase79GridRuns.lean#L200) [LS-24](results.md#ls-24) | Theorem 4.3, finite-support version of the circle-distance estimate. |
+
+### Phase80SelectorWindow
+
+[`NormalityChecker/Phase80SelectorWindow.lean`](../NormalityChecker/Phase80SelectorWindow.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase80SelectorWindow.upperCut_sub_three_mul`](../NormalityChecker/Phase80SelectorWindow.lean#L48) [LS-25](results.md#ls-25) | The consecutive-cut identity `u_{n-3K} = l_n`: along a progression of spacing `3K` each upper field is contained in the next lower field. |
+| [`Phase80SelectorWindow.upperCut_sub_three_mul_nat`](../NormalityChecker/Phase80SelectorWindow.lean#L54) | Natural-number form of the consecutive-cut identity. |
+| [`Phase80SelectorWindow.three_mul_le_pow`](../NormalityChecker/Phase80SelectorWindow.lean#L62) | `3 r ≤ 3 ^ r`, the only growth estimate that the shell containments use. |
+| [`Phase80SelectorWindow.lowerCut_ge`](../NormalityChecker/Phase80SelectorWindow.lean#L73) | The lower cut lies above `3 ^ r / 2` at every index `n ≥ 3 ^ r`, for `4 K ≤ r`. |
+| [`Phase80SelectorWindow.upperCut_lt`](../NormalityChecker/Phase80SelectorWindow.lean#L82) | The upper cut lies below `3 ^ (r + 1)` at every index `n < 3 ^ (r + 1)`. |
+| [`Phase80SelectorWindow.cuts_in_shell`](../NormalityChecker/Phase80SelectorWindow.lean#L91) | Both cuts stay inside the shell: `3 ^ r / 2 ≤ l_n` and `u_n < 3 ^ (r + 1)` whenever `3 ^ r ≤ n < 3 ^ (r + 1)` and `K ≤ r / 4`. |
+| [`Phase80SelectorWindow.retained_eq_window`](../NormalityChecker/Phase80SelectorWindow.lean#L107) | The retained set is the set of odd integers in `(l_n, n - r]`. |
+| [`Phase80SelectorWindow.retained_odd`](../NormalityChecker/Phase80SelectorWindow.lean#L113) |  |
+| [`Phase80SelectorWindow.retainedIndex_mem`](../NormalityChecker/Phase80SelectorWindow.lean#L117) |  |
+| [`Phase80SelectorWindow.retainedIndex_injective`](../NormalityChecker/Phase80SelectorWindow.lean#L123) |  |
+| [`Phase80SelectorWindow.exists_retainedIndex`](../NormalityChecker/Phase80SelectorWindow.lean#L128) |  |
+| [`Phase80SelectorWindow.mem_retained_iff`](../NormalityChecker/Phase80SelectorWindow.lean#L137) | Characterisation by offsets: `m = s - j` with `0 ≤ j < 2K` and `j ≡ s + 1 (mod 2)`. |
+| [`Phase80SelectorWindow.retained_eq_image`](../NormalityChecker/Phase80SelectorWindow.lean#L147) | The retained set is the image of `Fin K` under the parametrisation. |
+| [`Phase80SelectorWindow.retainedIndex_bijOn`](../NormalityChecker/Phase80SelectorWindow.lean#L154) [LS-25](results.md#ls-25) | The odd integers in `(s - 2K, s]` are in bijection with `Fin K`. |
+| [`Phase80SelectorWindow.card_retained`](../NormalityChecker/Phase80SelectorWindow.lean#L162) [LS-25](results.md#ls-25) | Exactly `K` odd integers lie in `(s - 2K, s]`. |
+| [`Phase80SelectorWindow.retained_mem_range`](../NormalityChecker/Phase80SelectorWindow.lean#L168) | Shell crossing: every retained index at `n ∈ [3 ^ r, 3 ^ (r + 1))` lies in `[3 ^ (r - 1), 3 ^ (r + 1))`. |
+| [`Phase80SelectorWindow.retained_mem_shell`](../NormalityChecker/Phase80SelectorWindow.lean#L192) | The two shells: every retained index lies in shell `r - 1` or shell `r`. |
+| [`Phase80SelectorWindow.tailSum_bounds`](../NormalityChecker/Phase80SelectorWindow.lean#L242) [LS-25](results.md#ls-25) | Tail bound for `0 ≤ ε ≤ 1`: `0 ≤ ∑_{m > u} ε_m 2/(m 3^m) ≤ 1 / ((u + 1) 3^u)`. |
+| [`Phase80SelectorWindow.scaled_tail_le`](../NormalityChecker/Phase80SelectorWindow.lean#L286) | A2, first inequality: `3^n ∑_{m>u} ε_m 2/(m 3^m) ≤ 3^(n-u)/(u+1)` for `u ≤ n`. |
+| [`Phase80SelectorWindow.scaled_tail_window`](../NormalityChecker/Phase80SelectorWindow.lean#L300) [LS-25](results.md#ls-25) | A2: at `u_n = n - r + K` with `3 ^ r ≤ n` and `4 K ≤ r`, the scaled tail is at most `3 ^ (r - K) / (u_n + 1) ≤ 2 · 3 ^ (-K)`. |
+| [`Phase80SelectorWindow.norm_sq_bernoulliFactor`](../NormalityChecker/Phase80SelectorWindow.lean#L323) | The squared modulus is `1 - 4 p (1 - p) sin²(π z)`. |
+| [`Phase80SelectorWindow.norm_bernoulliFactor_le`](../NormalityChecker/Phase80SelectorWindow.lean#L349) | The exponential bound for `0 ≤ p ≤ 1/2`: `\|1 - p + p e(z)\| ≤ exp(-p sin²(π z))`. |
+| [`Phase80SelectorWindow.norm_prod_bernoulliFactor_le`](../NormalityChecker/Phase80SelectorWindow.lean#L366) [LS-25](results.md#ls-25) | The product over a finite index set: if `p₀ ≤ p m ≤ 1/2` on `S` and `p₀ ≥ 0`, then `\|∏_{m∈S} (1 - p_m + p_m e(z_m))\| ≤ exp(-p₀ ∑_{m∈S} sin²(π z_m))`. |
+| [`Phase80SelectorWindow.norm_phase_net_le`](../NormalityChecker/Phase80SelectorWindow.lean#L380) [LS-25](results.md#ls-25) | The phase Lipschitz bound at a scale `h b^n`: `\|e(h b^n (y - U)) - e(h b^n (y₀ - U))\| ≤ 2π \|h\| b^n \|y - y₀\|`. |
+| [`Phase80SelectorWindow.norm_phase_net_le_of_scale`](../NormalityChecker/Phase80SelectorWindow.lean#L391) [LS-26](results.md#ls-26) | The net comparison of A4: if `b^n ≤ 3^(3N)` and `\|y - y₀\| ≤ 3^(-4N)`, the phases differ by at most `2π\|h\| 3^(-N)`. |
+| [`Phase80SelectorWindow.windowBase_even`](../NormalityChecker/Phase80SelectorWindow.lean#L417) |  |
+| [`Phase80SelectorWindow.windowBase_step`](../NormalityChecker/Phase80SelectorWindow.lean#L422) [LS-26](results.md#ls-26) | The base point advances by at least `4K` over a step `8 K α` with `α > 1/2`. |
+| [`Phase80SelectorWindow.windowBase_step_three`](../NormalityChecker/Phase80SelectorWindow.lean#L434) | Moving-window nesting: `B(x + 8Kα) - B(x) ≥ 3K`. |
+| [`Phase80SelectorWindow.windowBase_cut_nesting`](../NormalityChecker/Phase80SelectorWindow.lean#L442) [LS-26](results.md#ls-26) | Moving-window nesting of the cuts: `B(x + 8Kα) - 2K ≥ B(x) + K`, so the upper cut at `x` is at most the lower cut at `x + 8Kα`. |
+| [`Phase80SelectorWindow.retained_of_even`](../NormalityChecker/Phase80SelectorWindow.lean#L449) [LS-26](results.md#ls-26) | For an even base point the retained odd indices are `B - (2 i + 1)`, `i < K`. |
+| [`Phase80SelectorWindow.card_retained_windowBase`](../NormalityChecker/Phase80SelectorWindow.lean#L461) [LS-26](results.md#ls-26) | The exact odd count of the moving window: `{B - (2 i + 1) : i < K}` has `K` elements and is the set of odd integers in `(B - 2K, B]`. |
+| [`Phase80SelectorWindow.norm_sum_range_le_of_shells`](../NormalityChecker/Phase80SelectorWindow.lean#L500) | A4, passage to all prefixes: if every shell `[3^r, 3^(r+1))` with `r ≥ R₀` has all of its partial sums of norm at most `δ 3^r`, then for every `M ≥ 3^R₀`… |
+| [`Phase80SelectorWindow.eventually_norm_mean_le`](../NormalityChecker/Phase80SelectorWindow.lean#L529) | The `limsup` form: with `ε > 0`, eventually `‖(1/M) ∑_{n<M} f n‖ ≤ (3/2) δ + ε`. |
+| [`Phase80SelectorWindow.tendsto_norm_mean_of_shells`](../NormalityChecker/Phase80SelectorWindow.lean#L557) [LS-25](results.md#ls-25) | If shell sums are eventually at most `δ 3^r` for every `δ > 0`, the Cesàro means tend to zero in norm. |
 
 ### Polylog
 
@@ -7870,6 +7911,31 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase79TailsTransfer.shortened_difference`](../NormalityChecker/Phase79TailsTransfer.lean#L256) [GF-593](results.md#gf-593) | Finite (4.4). |
 | [`Phase79TailsTransfer.shortBlock_five`](../NormalityChecker/Phase79TailsTransfer.lean#L268) [GF-593](results.md#gf-593) | At 5 the full numerator is 6 at place 10. |
 | [`Phase79TailsTransfer.shortened_difference_ge`](../NormalityChecker/Phase79TailsTransfer.lean#L274) [GF-593](results.md#gf-593) | The witness at 5 forces a strictly larger remainder on every prefix containing it. |
+
+### Phase80LambertObservables
+
+[`NormalityChecker/Phase80LambertObservables.lean`](../NormalityChecker/Phase80LambertObservables.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase80LambertObservables.strided_complete_blocks`](../NormalityChecker/Phase80LambertObservables.lean#L117) [CC-72](results.md#cc-72) | Exact strided complete-super-block identity (generalizes `complete_blocks`). |
+| [`Phase80LambertObservables.strided_overlapping_of_offsetMass`](../NormalityChecker/Phase80LambertObservables.lean#L149) [CC-72](results.md#cc-72) | Strided aligned-to-progression transfer from cellwise super-block `AlignedLaw` and per-offset marginal `a₀` (generalizes `overlapping_of_offsetMass`). |
+| [`Phase80LambertObservables.not_simplyNormal_two_pow_of_prog_pair`](../NormalityChecker/Phase80LambertObservables.lean#L195) [CC-72](results.md#cc-72) | Non-simple-normality in base `2^ℓ` (`ℓ ≥ 2`) from `progWordFreq 2 ℓ 0 x 0 → p₀ ≠ 1/4`. |
+| [`Phase80LambertObservables.empirical_wordTV_ge_one_sub`](../NormalityChecker/Phase80LambertObservables.lean#L258) [CC-72](results.md#cc-72) | Universal empirical word-TV support lower bound (Theorem 3.1). |
+| [`Phase80LambertObservables.finite_cc71_tv_transfer`](../NormalityChecker/Phase80LambertObservables.lean#L391) [CC-72](results.md#cc-72) | Exact finite-sample `CC-71` total-variation contraction: the first `N` binary word law is within the aligned base-`2^k` law's total variation, plus `(N mod k)… |
+
+### Phase80PrimeOrder
+
+[`NormalityChecker/Phase80PrimeOrder.lean`](../NormalityChecker/Phase80PrimeOrder.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime`](../NormalityChecker/Phase80PrimeOrder.lean#L64) [GF-595](results.md#gf-595) | The reduced denominator contains each prime away from the base once. |
+| [`Phase80PrimeOrder.finite_continuing_tail_bounds`](../NormalityChecker/Phase80PrimeOrder.lean#L171) [GF-595](results.md#gf-595) | The first term alone exceeds the lower bound. |
+| [`Phase80PrimeOrder.reciprocal_arc_span_lt`](../NormalityChecker/Phase80PrimeOrder.lean#L188) [GF-595](results.md#gf-595) | Span of two ordered candidates in one lifted reciprocal arc. |
+| [`Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial`](../NormalityChecker/Phase80PrimeOrder.lean#L218) [GF-595](results.md#gf-595) | Factorwise comparison of falling factorials, including zero draws. |
+| [`Phase80PrimeOrder.multinomial_entropy_loss_le_pow`](../NormalityChecker/Phase80PrimeOrder.lean#L229) [GF-595](results.md#gf-595) | The multinomial loss for prescribed bucket sizes, allowing zero sizes and an empty index set. |
+| [`Phase80PrimeOrder.monotone_intervals_uncovered_card_eq`](../NormalityChecker/Phase80PrimeOrder.lean#L268) [GF-596](results.md#gf-596) | Exact gap count in `[1,N]` for a nonempty family of active intervals. |
 
 ### PositivePowerRadix
 

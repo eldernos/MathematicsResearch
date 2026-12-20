@@ -86,6 +86,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [After Phase 77 · Consolidation and proof index](#after-phase-77) | 2026-12-16 | 0 | 0 |
 | [Phase 78](#phase-78) |  | 6 | 2 |
 | [Phase 79](#phase-79) |  | 6 | 3 |
+| [Phase 80](#phase-80) |  | 9 | 3 |
 
 <a id="checkpoint-1"></a>
 
@@ -1025,3 +1026,15 @@ Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) c
 **Results:** [GF-592](results.md#gf-592) · [GF-593](results.md#gf-593) · [GF-594](results.md#gf-594) · [LS-23](results.md#ls-23) · [LS-24](results.md#ls-24) · [CC-71](results.md#cc-71)
 
 **Lean modules first added:** [Phase79GridRuns](../NormalityChecker/Phase79GridRuns.lean) · [Phase79LambertTransfer](../NormalityChecker/Phase79LambertTransfer.lean) · [Phase79TailsTransfer](../NormalityChecker/Phase79TailsTransfer.lean)
+
+<a id="phase-80"></a>
+
+## Phase 80
+
+One zero-density selector gives all-base uniform normality on every compact zero-box-dimension set (Lean-supported), paired with selection-cost laws, almost-sure absolute normality for permuted continuing prime reciprocals and conditional full-binary T₂ nonnormality, matched-height radical/golden-mean shift bounds, Wallis–exponential π/e exclusions, and effective Lambert observables with strided CC-69 transfer.
+
+[notes/phase80](../notes/phase80) · [reviews/phase80](../reviews/phase80)
+
+**Results:** [LS-25](results.md#ls-25) · [LS-26](results.md#ls-26) · [LS-27](results.md#ls-27) · [GF-595](results.md#gf-595) · [GF-596](results.md#gf-596) · [GF-597](results.md#gf-597) · [GF-598](results.md#gf-598) · [GF-599](results.md#gf-599) · [CC-72](results.md#cc-72)
+
+**Lean modules first added:** [Phase80LambertObservables](../NormalityChecker/Phase80LambertObservables.lean) · [Phase80PrimeOrder](../NormalityChecker/Phase80PrimeOrder.lean) · [Phase80SelectorWindow](../NormalityChecker/Phase80SelectorWindow.lean)

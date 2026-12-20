@@ -10658,11 +10658,11 @@ id = "GF-595"
 title = "Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations"
 topic = "classical"
 group = "extremal-measures"
-quantifiers = ["almost-every", "limit-law"]
+quantifiers = ["limit-law", "almost-every"]
 status = "lean+paper"
 statement = "For every integer base b ≥ 2, order the primes within each base-b length class k_b(p) = k and form the continuing reciprocal-prime sum U_b(σ) = ∑_{j ≥ 1} b^(−S_{j−1}) b^(k_j − 1) / p_j where S_J = ∑_{j=1}^J k_j. Every finite partial sum has exact reduced denominator D_J = ∏_{p_j ∤ b} p_j, the continuing future tail lies in (b⁻¹ b^(−S_j), τ_j b^(−S_j)) with carry factor τ_j ≤ 1 + b^(−2), and arbitrary-offset circle branching gives the cylinder bound sup_{|𝒞| ≤ b^(−n)} ℙ(π(U_b) ∈ 𝒞) ≤ b^(−n + O_b(n log log n / log n)) across all cuts n ≥ 3. Comparable-resolution two-cell transfer proves that U_b(σ) is almost surely normal in every integer base g ≥ 2 under both uniform intra-class permutations and restricted permutations fixing the first ⌊√k⌋ base-b digits (cylinder bound b^(−n + O_b(n / √(log n))), handling sparse, empty and singleton buckets unconditionally). Increasing natural prime order U_b^nat remains open in every base g ≥ 2."
 scope = "The cumulative length cumLen, finite continuing sum, exact reduced denominator product, two-sided finite tail bounds (with Nodup), reciprocal arc span < 1/(b^(k−1) − 1), falling-factorial inequality and multinomial entropy-loss bound are kernel-verified in Phase80PrimeOrder.lean. Chebyshev/PNT prime counts, all-offset circle branching, radix transfer, Borel–Cantelli absolute normality, and the natural-order incoming offset identity / decoupled slot-by-slot control are paper proofs with exact checks in notes/phase80/Primes/check_prime_order.py. Strictly separates permuted sums from natural prime order U_b^nat and from BC-48."
-lean = ["NormalityChecker.Phase80PrimeOrder.cumLen", "NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum", "NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime", "NormalityChecker.Phase80PrimeOrder.finite_continuing_tail_bounds", "NormalityChecker.Phase80PrimeOrder.reciprocal_arc_span_lt", "NormalityChecker.Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial", "NormalityChecker.Phase80PrimeOrder.multinomial_entropy_loss_le_pow"]
+lean = ["NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime", "NormalityChecker.Phase80PrimeOrder.finite_continuing_tail_bounds", "NormalityChecker.Phase80PrimeOrder.reciprocal_arc_span_lt", "NormalityChecker.Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial", "NormalityChecker.Phase80PrimeOrder.multinomial_entropy_loss_le_pow"]
 proof = ["notes/phase80/Primes/README.md", "notes/phase80/Results.md"]
 inputs = ["Chebyshev's prime lower bound / Prime Number Theorem and Borel–Cantelli lemma on paper."]
 input_sources = []
@@ -10723,8 +10723,8 @@ related = ["GF-589", "GF-597"]
 id = "GF-599"
 title = "Wallis–exponential Cauchy-product deformation for pi/e: sharp coefficient laws, super-exponential reduced denominators and infinite-monodromy exclusion"
 topic = "classical"
-group = "classical-constants"
-quantifiers = ["limit-law", "eventually"]
+group = "denominators"
+quantifiers = ["eventually", "limit-law"]
 status = "paper"
 statement = "Pairing the Wallis-integral series F(z) (radius of convergence 2, F(1) = π/2) with the two-parameter rational exponential deformation B_{t,s}(z) yields 2(B_{t,s} F)(1) = π/e for every (t, s) ∈ ℚ² with exact rational Cauchy-product coefficients c_n and partial sums S_n. Strictly separating endpoint value from coefficient asymptotics: (1) c_n / a_n → B(2) = t + (1 − t) e^(−2) with sharp universal summability exponent 1/2, and n(c_n / a_n − B(2)) → B'(2) = t + s − e^(−2) with sharp universal summability exponent 3/2, while minimal recurrence order 2 fails to remain invariant across deformations; (2) for every fixed A > 1, both reduced denominators satisfy min(den(c_n), den(S_n)) > Aⁿ outside O_{t,s,A}(1) exceptions per dyadic interval, so den(S_n)|π/(2e) − S_n| → ∞ outside O(log N) indices; (3) infinite monodromy excludes the family from Siegel E/G-function classes and from Fischler–Rivoal (2016) Definition 4 (and 2024 JNT Theorem 1/4 scope), independently of algebraic independence of π and e."
 scope = "Paper proof with exact rational and outward-rounded finite checks through degree 256 across 7 parameter pairs (including non-integer (1/3, −5/7)) in notes/phase80/Analytic/check.py. Changes no benchmark status for BC-08 (π) or BC-16 (e) and yields no irrationality measure or digit bound for π/e."
