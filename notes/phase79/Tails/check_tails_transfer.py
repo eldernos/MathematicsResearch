@@ -304,7 +304,7 @@ def check_1_remainder_decomposition() -> None:
     )
     print(
         "Prime-base exceptional terms b^{-(b+1)} confirmed: 1/8 (b=2), 1/81 (b=3), 1/15625 (b=5), 1/5764801 (b=7); "
-        "each shifts {b^n R_b} only for 0 <= n <= b and vanishes modulo 1 for all n >= b+1."
+        "at X=100, each shifts {b^n R_{b,<=100}} for 0 <= n <= b and vanishes modulo 1 across b+1 <= n <= b+11."
     )
     print("Composite-base proper prime divisors contribute 0 remainder: p=2 in b=4; p in {2,3} in b=6; p in {2,5} in b=10.")
 
@@ -360,9 +360,22 @@ def check_2_uncovered_runs_trimming_and_boundaries() -> None:
                     lean_lb <= len(h_filter) <= len(g_nm) <= g_n_card,
                     f"trimming sandwich failed at b={b}, N={n_cut}, m={m}",
                 )
-                # Final incomplete interval difference |G_N^(m)| - |H_{N, 2m+1}| is at most m:
+                # Final incomplete interval difference |G_N^(m)| - |H_{N, 2m+1}| is at most m
+                # (attained iff an uncovered run [u_t, v_t] satisfies u_t <= N - 2m + 1 and v_t >= N + m):
                 diff_end = len(g_nm) - len(h_filter)
                 require(0 <= diff_end <= m, f"final incomplete interval gap exceeded m at b={b}, N={n_cut}, m={m}")
+                if b == 2 and n_cut == 1 and m == 1:
+                    # Non-attainment control: first uncovered run is [1, 2] with v_1 = 2 >= N + m = 2,
+                    # yet u_1 = 1 > 0 = N - 2m + 1, so both sets are empty and diff_end == 0 < m.
+                    require(
+                        (1 not in ext_union_1050)
+                        and (2 not in ext_union_1050)
+                        and (3 in ext_union_1050)
+                        and len(h_filter) == 0
+                        and len(g_nm) == 0
+                        and diff_end == 0,
+                        "non-attainment endpoint control at (b=2, N=1, m=1)",
+                    )
                 if b == 10 and m == 2 and diff_end == m and len(incomplete_witnesses) < 2:
                     incomplete_witnesses.append((b, n_cut, m, len(h_filter), len(g_nm)))
 
@@ -384,7 +397,8 @@ def check_2_uncovered_runs_trimming_and_boundaries() -> None:
     print(
         f"Final incomplete interval witness (b={w0[0]}, N={w0[1]}, m={w0[2]}): "
         f"interior Lean filter |H_{{N,2m+1}}| = {w0[3]} vs infinite-set slice |G_N^(m)| = {w0[4]} "
-        f"(difference {w0[4] - w0[3]} = m from uncovered run continuing past N)."
+        f"(difference {w0[4] - w0[3]} = m with u_t <= N-2m+1 and v_t >= N+m; "
+        "non-attainment control (2,1,1) has [1,2] uncovered, |G_1^(1)|=|H_{1,3}|=0)."
     )
     for b in (3, 10):
         u_1000 = {
@@ -435,6 +449,7 @@ def check_3_circular_proximity_and_two_way_transfer() -> None:
     print("\n=== CHECK 3: Circular proximity, cut-at-zero endpoint control & both transfer directions ===")
     n_max = 300
     primes_cut = primes_up_to(360)
+    skipped_thin_cylinders = 0
 
     for b in (3, 4, 10):
         p_orb, r_orb, t_orb = certified_orbit_enclosures(b, n_max, primes_cut)
@@ -477,6 +492,7 @@ def check_3_circular_proximity_and_two_way_transfer() -> None:
 
             for u_iv, v_iv in cylinders:
                 if v_iv - u_iv <= 2 * eps_m:
+                    skipped_thin_cylinders += 1
                     continue
                 u_in = u_iv + eps_m
                 v_in = v_iv - eps_m
@@ -513,10 +529,13 @@ def check_3_circular_proximity_and_two_way_transfer() -> None:
                         f"R->P prefix count inequality failed at b={b}, m={m}, N={n+1}",
                     )
 
-    # Explicit cut-at-zero wrap-around witness showing why BOTH endpoints must be trimmed by eps_m:
-    # Take cylinder I_0 = [0, 1/10) and I_9 = [9/10, 1) in base 10 with 0 < eta = 1/500 < eps_1 = 1/900? Use eta = 1/2000 < 1/900:
+    # At b=3, m=1, 2*eps_1 = 2*(1/(2*9)) = 1/9 equals the width of the 9 two-digit ternary cylinders (all others have width > 2*eps_m):
+    require(skipped_thin_cylinders == 9, f"expected 9 skipped width==2*eps_1 ternary L=2 cylinders, got {skipped_thin_cylinders}")
+
+    # Synthetic cut-at-zero wrap-around witness showing that omitting either endpoint margin CAN send points outside [u, v):
+    # On decimal first/last cylinders I_0 = [0, 1/10) and I_9 = [9/10, 1) with 0 < eta = 1/2000 < eps_1(10) = 1/900:
     eta_demo = Fraction(1, 2000)
-    eps1_10 = Fraction(1, 900)
+    require(0 < eta_demo < Fraction(1, 900), "eta_demo must lie in (0, eps_1(10))")
     r_near_one = Fraction(3999, 4000)  # in I_9 = [9/10, 1), NOT in [9/10 + eps_1, 1 - eps_1)
     p_wrapped = frac_part(r_near_one + eta_demo)  # wraps across 1 equiv 0 to 1/4000 in I_0!
     require(
@@ -532,17 +551,29 @@ def check_3_circular_proximity_and_two_way_transfer() -> None:
 
     print(
         "Verified circular proximity 0 <= {b^n T_b} < b^{-(m+1)}/(b-1) on A_m(b) and BOTH all-prefix transfer "
-        "inequalities (P_b -> R_b and R_b -> P_b) across every prefix 1 <= N <= 300, m in {1,2,3,4}, b in {3,4,10}."
+        "inequalities (P_b -> R_b and R_b -> P_b) across every prefix 1 <= N <= 300, m in {1,2,3,4}, b in {3,4,10} "
+        "on tested L=1,2 cylinders with width > 2*eps_m (9 ternary L=2 cylinders skipped at m=1 where width = 2*eps_1 = 1/9)."
     )
     print(
-        "Cut-at-zero wrap-around control confirmed: {b^n R} = 3999/4000 in I_9 with eta = 1/2000 < 1/900 wraps "
-        "{b^n P} = 1/4000 into I_0 (and inversely I_0 -> I_9), proving necessity of shrinking BOTH cylinder endpoints."
+        "Synthetic cut-at-zero wrap-around witness confirmed: r = 3999/4000 in I_9 with eta = 1/2000 < 1/900 wraps "
+        "frac(r + eta) = 1/4000 into I_0 (and inversely p = 1/4000 in I_0 wraps to 3999/4000 in I_9)."
     )
 
 
 def check_4_shortened_binary_blocks() -> None:
     print("\n=== CHECK 4: Shortened binary block pairs (T_{2,alpha}, R_{2,alpha}) for 0 < alpha < log 2 ===")
     log2_lo, log2_hi = log_certified_interval(2)
+    _, log5_hi = log_certified_interval(5)
+    # Uniform p = 5 positivity witness in (4.4): log 5 < 2 forces alpha * log_2(5) < 2 for all 0 < alpha < log 2,
+    # hence ell_alpha(5) in {0, 1}, B_2(5) = 6, e_2(5) = 10, omitted p=5 value in {6, 2}, contribution >= 2 * 2^-10 = 1/512:
+    b5_full, k5_full = block_value_mod(5, 2)
+    require(
+        log5_hi < 2
+        and (b5_full, k5_full) == (6, 3)
+        and Fraction(b5_full, 1 << 10) == Fraction(3, 512)
+        and Fraction(b5_full % (1 << (k5_full - 1)), 1 << 10) == Fraction(1, 512),
+        "uniform p=5 strictness witness setup",
+    )
     primes_120 = primes_up_to(120)
     primes_560 = primes_up_to(560)
 
@@ -583,11 +614,17 @@ def check_4_shortened_binary_blocks() -> None:
                 mid_bits = b_full % (1 << s_drop)
                 diff_middle_formula += Fraction(mid_bits, 1 << e_full)
 
+        _, _, ell5 = shortened_binary_block(5, a_num, a_den)
+        p5_contrib = Fraction(6, 1 << 10) if ell5 == 0 else Fraction(6 % (1 << (3 - ell5)), 1 << 10)
+        require(
+            ell5 in (0, 1) and p5_contrib >= Fraction(1, 512),
+            f"p=5 witness contribution below 1/512 at alpha={alpha}",
+        )
         r_alpha_120 = p2_120 - t_alpha_120
         require(r_alpha_120 == r_alpha_formula, f"R_{{2,alpha}} decomposition failed at alpha={alpha}")
         require(
-            r_alpha_120 - r2_full_120 == t2_full_120 - t_alpha_120 == diff_middle_formula > 0,
-            f"R_{{2,alpha}} - R_2 positive difference failed at alpha={alpha}",
+            r_alpha_120 - r2_full_120 == t2_full_120 - t_alpha_120 == diff_middle_formula >= p5_contrib >= Fraction(1, 512),
+            f"R_{{2,alpha}} - R_2 >= 1/512 lower bound failed at alpha={alpha}",
         )
 
         # Carry isolation (< 1/3 < 1/2) on 1..300 and two-way all-prefix cylinder transfer on 1..300:
@@ -676,9 +713,9 @@ def check_4_shortened_binary_blocks() -> None:
         hi_9 = (delta_hi * (10**9)).numerator // (delta_hi * (10**9)).denominator + 1
         print(
             f"  alpha = {a_num}/{a_den}: inactive primes (ell=0) = {inactive_primes}; "
-            f"R_{{2,alpha,<=120}} > R_{{2,<=120}} verified; "
-            f"uncovered in 1..300 = {uncov_300}/300 (buffer carries={carry_into_buffer_count}); "
-            f"delta_{{2,alpha}} in ({lo_9}/10^9, {hi_9}/10^9)."
+            f"R_{{2,alpha,<=120}} - R_{{2,<=120}} >= 1/512 (p=5 term {p5_contrib}); "
+            f"uncovered in 1..300 = {uncov_300}/300 (diag buffer t_lo>=1/2: {carry_into_buffer_count}); "
+            f"m=3 transfer verified; delta_{{2,alpha}} in ({lo_9}/10^9, {hi_9}/10^9)."
         )
 
 
@@ -762,26 +799,35 @@ def check_5_negative_controls() -> None:
             z_small_hits += 1
         if yn < Fraction(1, 10):
             y_zero_digit_hits += 1
-    # Lower bound on D_100(z10; 10) by testing [0, 1/90 + 1/10^6):
-    disc_z_lb = Fraction(z_small_hits, 100) - Fraction(1, 90)
+    # Supremum lower bound on D_100(z10; 10) from testing [0, 1/90 + eta) as eta -> 0+ (yielding 9/10 - 1/90 = 8/9),
+    # and concrete single-interval excess at eta = 1/10^6 (yielding 8/9 - 1/10^6 > delta_10):
+    disc_z_sup_lb = Fraction(z_small_hits, 100) - Fraction(1, 90)
+    disc_z_concrete = disc_z_sup_lb - Fraction(1, 10**6)
     require(
         Fraction(z_small_hits, 100) == Fraction(9, 10)
-        and disc_z_lb == Fraction(8, 9) > Fraction(565705519, 10**9)
+        and disc_z_sup_lb == Fraction(8, 9)
+        and disc_z_concrete > Fraction(565705519, 10**9)
         and y_zero_digit_hits == 0,
         "carry-free adversarial decimal sum control",
     )
     print(
-        "  Carry-free adversarial translation control (b=10, N=100): x is 2-uniform, "
-        "{10^n z} <= 1/90 on 9/10 of starts (interval excess 8/9 > delta_10), "
+        "  Carry-free adversarial periodic control (b=10, N=100): x is 2-uniform, "
+        "{10^n z} <= 1/90 on 9/10 of starts (supremum excess 8/9 > delta_10 as eta -> 0+), "
         "yet y = x + z has ZERO occurrences of digit 0 (f_100(y; 0) = 0)!"
     )
 
 
 def check_6_thresholds_and_logarithm_separation() -> None:
-    print("\n=== CHECK 6: Rational transfer constants & explicit separation of ln 2, P_2, and C_2^rec ===")
+    print("\n=== CHECK 6: Rational transfer constants & finite partial-sum split of ln 2 ===")
+    log2_lo, log2_hi = log_certified_interval(2)
     log3_lo, log3_hi = log_certified_interval(3)
     log10_lo, log10_hi = log_certified_interval(10)
 
+    require(
+        Fraction(693147180, 10**9) < log2_lo < log2_hi < Fraction(693147181, 10**9) and log2_hi < 1,
+        "log(2) nine-digit bracket",
+    )
+    d2 = Fraction(0)  # max(0, 1 - 1/log 2) = 0 since 1/log 2 > 1
     d3_lo, d3_hi = 1 - Fraction(1, log3_lo), 1 - Fraction(1, log3_hi)
     d10_lo, d10_hi = 1 - Fraction(1, log10_lo), 1 - Fraction(1, log10_hi)
     require(
@@ -800,8 +846,13 @@ def check_6_thresholds_and_logarithm_separation() -> None:
         Fraction(434294481, 10**9) < 1 - d10_hi < 1 - d10_lo < Fraction(434294482, 10**9),
         "1 - delta_10 nine-digit bracket",
     )
-    # Naive discrepancy deduction b^-L - (1 - delta_b) is strictly negative even at L = 1:
-    require(Fraction(1, 3) < 1 - d3_hi and Fraction(1, 10) < 1 - d10_hi, "1/b < 1 - delta_b")
+    # Guaranteed discrepancy bound b^-L - (1 - delta_b) with 1 - delta_b = min(1, 1/log b) is strictly negative even at L = 1:
+    require(
+        Fraction(1, 2) < 1 - d2 == 1 < Fraction(1, log2_hi)
+        and Fraction(1, 3) < 1 - d3_hi
+        and Fraction(1, 10) < 1 - d10_hi,
+        "1/b < min(1, 1/log b) = 1 - delta_b",
+    )
 
     # Explicit partial-sum separation of ln 2 through n <= 120:
     ln2_120 = sum((Fraction(1, n * (1 << n)) for n in range(1, 121)), Fraction(0))
@@ -833,8 +884,12 @@ def check_6_thresholds_and_logarithm_separation() -> None:
         "1 - delta_3  = 1/log(3)  in (910239226/10^9, 910239227/10^9) > 1/3."
     )
     print(
-        "Separation of ln 2 confirmed: sum_{n<=120} 1/(n 2^n) = 1/2 + P_{2,<=120} + K_{2,<=120}^comp, "
-        "and composite extended blocks [n+k_2(n)-1, n+2k_2(n)-1] cover 100% of places 6..120 (0 uncovered gaps)."
+        "Binary  (b= 2): log(2) in (693147180/10^9, 693147181/10^9), "
+        "delta_2 = 0, 1 - delta_2 = min(1, 1/log(2)) = 1 > 1/2."
+    )
+    print(
+        "Finite ln 2 split confirmed: sum_{n<=120} 1/(n 2^n) = 1/2 + P_{2,<=120} + K_{2,<=120}^comp, "
+        "and nominal composite extended blocks [n+k_2(n)-1, n+2k_2(n)-1] cover 100% of places 6..120 (0 uncovered gaps)."
     )
 
 
