@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "claim_id": "Phase 80 E finite replay",
+  "repository": {
+    "commit": "63decaf191c64a138313b4275d2ddebb36ac5ca3",
+    "dirty": true
+  },
+  "command": "set -eu\nwork=$(mktemp -d /tmp/phase80-E.XXXXXXXX)\ntrap 'rm -f -- \"$work/check.py\" \"$work/expected_output.txt\" \"$work/plain\" \"$work/opt\"; rmdir \"$work\"' EXIT\ncd \"$work\"\ntar -xf - check.py expected_output.txt\npython3 --version\nuname -sm\nsha256sum check.py expected_output.txt\npython3 -I -B check.py > plain\npython3 -I -B -O check.py > opt\ncmp expected_output.txt plain\ncmp expected_output.txt opt\ncmp plain opt\nsha256sum plain opt check.py expected_output.txt\ntail -1 plain",
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.14.4"
+      }
+    ],
+    "hardware": "Hail Linux x86_64"
+  },
+  "mathematics": {
+    "assertion_tested": "Convolution and recurrence agree. Exact denominator divisibility and tail containment hold. Sample errors decrease and scaled residuals exceed one.",
+    "coefficient_domain": "Rationals",
+    "conventions": "Ordinary coefficients, inclusive upper index. Decimal interval endpoints rounded out.",
+    "inputs": [
+      "Embedded constants only"
+    ],
+    "bounds": {
+      "t": [
+        0,
+        1
+      ],
+      "s": [
+        0,
+        1,
+        -1
+      ],
+      "n": [
+        0,
+        256
+      ],
+      "samples": [
+        16,
+        64,
+        256
+      ]
+    },
+    "non_claims": [
+      "No infinite limit or digit law inferred."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-20T21:28:55.716082+00:00",
+    "runtime_seconds": 3.3376356000080705,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "notes/phase80/Analytic/expected_output.txt",
+      "sha256": "b6ca8bb6a89732398b61f9087529989de1e191cebb9632b0a8aa42ee33883102",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    "Both Python modes agree bytewise with expected output",
+    "Input hashes identical before and after",
+    "Empty stderr"
+  ],
+  "result": "PASS 6 cases, n=0..256, samples=(16, 64, 256)",
+  "residual_risks": [
+    "Reference shares the Wallis identity. No independent proof verification."
+  ],
+  "input_artifacts": [
+    {
+      "path": "notes/phase80/Analytic/check.py",
+      "sha256": "9d0dd5389f43c3f9148e3beb21014d724185bac8a7f7b2ab61539cc7dbab6776",
+      "sha256_after": "9d0dd5389f43c3f9148e3beb21014d724185bac8a7f7b2ab61539cc7dbab6776"
+    }
+  ],
+  "declared_results": [
+    "notes/phase80/Analytic/expected_output.txt"
+  ]
+}
