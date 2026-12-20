@@ -2,7 +2,9 @@
 
 *Proposed programme · 19 December 2026 · Starting point [78231391](https://github.com/eldernos/MathematicsResearch/commit/7823139193cb44a1836ba78dd343b43c3e3334b5) on main, after Phase 77 and the documentation audit.*
 
-**[Phase 79 dispatch instructions](phase79-dispatch.md)** cover five assignments, independent review and Hail closeout. The [Q79 proof packet](phase79-q79.md) gives two proposed counterexamples and a positive control for review.
+**[Phase 80 dispatch instructions](phase80-dispatch.md)** assign six studies. Start with the [zero-density selector proof packet](phase80-selector.md). Phase 79 refuted a universal log-star budget. Phase 80 asks whether a budget depending on the compact set can always be sublinear. The initialized recurrence route is paused.
+
+[Phase 79 results and handoff](../notes/phase79/Results.md) · [Phase 79 instructions](phase79-dispatch.md) · [Original Q79 packet](phase79-q79.md)
 
 [Phase 78 results and handoff](../notes/phase78/Results.md) · [Original Phase 78 instructions](phase78-dispatch.md)
 
@@ -25,7 +27,7 @@ The first mathematical question in each row has priority. The paired study can p
 | --- | --- | --- | --- |
 | 78 | Which combinations of Pell observations still permit avoidance? Can the thin-partition quantifiers be strengthened? | Bound exceptional multipliers and compare the first two [prime constructions](prime-representations.md#one-block-two-placements). | Specify the largest data class actually excluded, or the constraint that defeats the model. Select one partition conjecture and one audited counting lemma for reuse. |
 | 79 | Attack growing gaps and cost at zero background. Isolate the Lambert transfer in Lean. | Restore [reciprocal tails](prime-representations.md#restore-the-tails) and test [nearby algebraic bases](representation-geometry.md#algebraic-bases). | Decide which tail or approximation statements hold uniformly. Apply the two-phase recurrence rule. |
-| 80 | Seek a partition theorem in another radix or a finite-prefix Lambert rate. | Test [prime order](prime-representations.md#change-only-the-order) and [analytic deformations of π/e](representation-geometry.md#analytic-representations). | Has a partition or rate result reached the registry? Which observable survives changing the formula? |
+| 80 | Test one [zero-density selector](phase80-selector.md) per compact background, quantify its cost and seek an effective Lambert observable. | Study [prime order](prime-representations.md#change-only-the-order), [algebraic bases](representation-geometry.md#algebraic-bases) and [analytic deformations of π/e](representation-geometry.md#analytic-representations). | Which budgets and radices are proved? Which observable survives changing the formula? |
 | 81 | Test one ternary Stoneham mode on the true sections. Start the four missing constant dossiers. | Prove or refute [joint tail coverage](representation-geometry.md#joint-tails) for two coordinates before general dimension. | Identify the exact implication from mode to digit count and from coverage to independence. Record each missing hypothesis separately. |
 | 82 | Pursue an unconditional bound for a classical input and the product or modular cases below. | Connect algebraic approximation to coverage rates. Test one [conversion](representation-geometry.md#conversion-and-the-search-engine) on genuine inputs. | Did a BC-01–BC-26 result change? Separately, did a degree, independence or conversion theorem distinguish two inputs? |
 | 83 | Reconcile proofs, dependencies, benchmarks and manuscripts. | Compare controls with the original constants and decide which representation studies merit a continuing programme. | Publish a second review with results, limitations and specific restart conditions. Keep unresolved questions visible. |
