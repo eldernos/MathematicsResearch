@@ -1,0 +1,16 @@
+r=12 K=3 first=(531423, 531432) last=(1594304, 1594313)
+r=13 K=3 first=(1594304, 1594313) last=(4782949, 4782958)
+r=16 K=4 first=(43046697, 43046709) last=(129140138, 129140150)
+r=24 K=6 first=(282429536445, 282429536463) last=(847288609406, 847288609424)
+r=41 K=10 first=(36472996377170786342, 36472996377170786372) last=(109418989131512359147, 109418989131512359177)
+r=80 K=20 first=(147808829414345923316083210206383297481, 147808829414345923316083210206383297541) last=(443426488243037769948249630619149892682, 443426488243037769948249630619149892742)
+cuts, parity, shell, tail and replacement checked at 24 starts
+n=27 h=1 retained sin^2 sum in [0.74225531, 1.01867212]
+n=33 h=1 retained sin^2 sum in [0.68489892, 1.00000000]
+two-step conditional laws agree on 36 histories
+n=28 h=-2 retained sin^2 sum in [0.68181172, 1.67219629]
+n=34 h=-2 retained sin^2 sum in [1.86874799, 2.00000000]
+two-step conditional laws agree on 36 histories
+negative controls: overlap m=25, fixed width, coarse net, large width
+other-base cuts and spacing checked at 82654 starts
+ALL FINITE CHECKS PASSED
