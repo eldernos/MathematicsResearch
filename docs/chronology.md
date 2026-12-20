@@ -85,6 +85,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 77](#phase-77) |  | 4 | 5 |
 | [After Phase 77 · Consolidation and proof index](#after-phase-77) | 2026-12-16 | 0 | 0 |
 | [Phase 78](#phase-78) |  | 6 | 2 |
+| [Phase 79](#phase-79) |  | 6 | 3 |
 
 <a id="checkpoint-1"></a>
 
@@ -1012,3 +1013,15 @@ Uniform exceptional-multiplier interval counts (kernel-verified core), reciproca
 **Results:** [GF-588](results.md#gf-588) · [GF-589](results.md#gf-589) · [GF-590](results.md#gf-590) · [GF-591](results.md#gf-591) · [LS-21](results.md#ls-21) · [LS-22](results.md#ls-22)
 
 **Lean modules first added:** [Phase78Multipliers](../NormalityChecker/Phase78Multipliers.lean) · [Phase78PrimeBlocks](../NormalityChecker/Phase78PrimeBlocks.lean)
+
+<a id="phase-79"></a>
+
+## Phase 79
+
+Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) cost vs. o(X) digit-mass uniformity (kernel-verified finite core), symmetric conditional prime-tail transfer (kernel-verified finite core), explicit Lean Lambert transfer interface, algebraic-base zero-run/height study, and formal stop-rule pause of the recurrence route.
+
+[notes/phase79](../notes/phase79) · [reviews/phase79](../reviews/phase79)
+
+**Results:** [GF-592](results.md#gf-592) · [GF-593](results.md#gf-593) · [GF-594](results.md#gf-594) · [LS-23](results.md#ls-23) · [LS-24](results.md#ls-24) · [CC-71](results.md#cc-71)
+
+**Lean modules first added:** [Phase79GridRuns](../NormalityChecker/Phase79GridRuns.lean) · [Phase79LambertTransfer](../NormalityChecker/Phase79LambertTransfer.lean) · [Phase79TailsTransfer](../NormalityChecker/Phase79TailsTransfer.lean)

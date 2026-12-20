@@ -19,20 +19,20 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 7 | 12 | 0 |
 | [10 · Theta series, modular forms and partition products](#theta-modular) | 22 | 1 | 6 | 12 | 3 |
 | [11 · Character Lambert series](#character-lambert) | 11 | 0 | 7 | 4 | 0 |
-| [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 93 | 4 | 25 | 64 | 0 |
+| [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 94 | 5 | 25 | 64 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 12 | 0 | 5 | 6 | 1 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 13 | 0 | 6 | 6 | 1 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
-| [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 37 | 12 | 6 | 17 | 2 |
+| [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 22 | 5 | 7 | 8 | 2 |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 144 | 18 | 30 | 96 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 16 | 1 | 8 | 7 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 17 | 1 | 8 | 8 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 23 | 9 | 1 | 13 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 25 | 9 | 3 | 13 | 0 |
 
 <a id="addition"></a>
 
@@ -422,6 +422,7 @@ Five related Lambert sums have a positive limiting frequency for every binary wo
 | [CC-60](results.md#cc-60) † | Strict dependence of discrepancy and entropy on the stretch | Written proof | limit law |
 | [CC-62](results.md#cc-62) † | Alternating order of the fourth-divisor zero frequencies | Written proof | limit law |
 | [CC-69](results.md#cc-69) † | Fair binary digits with biased pairs in a signed Lambert sum | Written proof | limit law |
+| [CC-71](results.md#cc-71) | Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series | Lean | every prefix, limit law |
 | [GF-28](results.md#gf-28) | Certified Erdős–Borwein correlation-order lower bound, plus Erdős–Borwein E_+, badly-approximable K_2 barrier and five-constant reconnaissance | Lean + written deduction | finite range |
 | [GF-35](results.md#gf-35) | Arithmetic correlations, elementary uniform divisor bound, iterated 2-adic peeling and Liouville mod-4 law for E and E_+, ln 2 BBP band law & Glaisher–Wieferich congruence, and 35-constant missing-estimate map | Lean + written deduction | eventually |
 | [GF-36](results.md#gf-36) ★ | Kernel-verified dense digit-mass transfer, simple nonnormality of E(2^k) for k ≥ 3, Senge–Straus non-dyadic barrier, and signed transition-count transfer for E_+(2^k) and cubic L_±(2^k) | Lean + written deduction | eventually |
@@ -564,6 +565,7 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-564](results.md#gf-564) | Exact Takagi-type discrepancy profile Φ_{b,y} of Champernowne's constant (BC-47), exact limit interval [min F_b, max F_b], exact block-end constants β_b (2 ≤ b ≤ 16), and base-10 limsup/liminf enclosures | Written proof | eventually, limit law |
 | [GF-590](results.md#gf-590) | Normality of concatenated reciprocal-prime blocks and exponential-collision converse | Lean + written deduction | limit law |
 | [GF-591](results.md#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Lean + written deduction | eventually |
+| [GF-593](results.md#gf-593) | Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer | Lean + written deduction | every prefix, limit law |
 
 <a id="euler-number"></a>
 
@@ -682,6 +684,7 @@ One signed inequality on arbitrarily late Pell rows would prove that a specified
 | [GF-585](results.md#gf-585) | A signed-product criterion on a covering set of ternary cuts | Lean | infinitely often |
 | [GF-586](results.md#gf-586) | Half-interval switches and a winding criterion | Lean | infinitely often |
 | [GF-588](results.md#gf-588) | Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test | Written proof | eventually, limit law |
+| [GF-592](results.md#gf-592) | Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity | Written proof | eventually, infinitely often |
 
 <a id="pi-log2-discrepancy"></a>
 
@@ -891,6 +894,7 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-553](results.md#gf-553) † | Multi-base spanning-tree (6, 10, 15) upgrade (+37.54%), (6, 12) forward/reverse limsup split (0.40066 Lean-level / 0.68956 paper-level), O(log* X) deep-trough ceiling, and volumetric simplex-vs-box obstruction (BA-299) | Written proof | eventually, infinitely often |
 | [GF-560](results.md#gf-560) ★ † | Kernel-verified joint digit affine-span recurrence, MuStarLE proportional windows, chain-overlap transfer, sparse obstruction, exact x + y cancellation, and explicit Prop-parameterized Schanuel/curve-period applications | Lean | infinitely often, moving window |
 | [GF-589](results.md#gf-589) | Uniform count of exceptional multipliers in every translated interval | Lean + written deduction | every prefix, eventually, infinitely often |
+| [GF-594](results.md#gf-594) | Greedy β-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589 | Written proof | limit law |
 
 <a id="certificates"></a>
 
@@ -1049,6 +1053,8 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-20](results.md#ls-20) | Exchangeable color orderings and moments over the remaining pool | Lean |  |
 | [LS-21](results.md#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | limit law |
 | [LS-22](results.md#ls-22) | Growing-gap thin repair and limitation of size-only obstructions | Written proof | limit law, almost every number |
+| [LS-23](results.md#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | every prefix, limit law |
+| [LS-24](results.md#ls-24) | Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion | Lean + written deduction | limit law |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

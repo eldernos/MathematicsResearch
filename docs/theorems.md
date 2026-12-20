@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5365 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5399 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 490 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 506 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2180 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2198 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3045,6 +3045,29 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase77Repair.computableSets_countable`](../NormalityChecker/Phase77Repair.lean#L535) | Computable subsets of `ℕ` form a countable set. |
 | [`Phase77Repair.odd_sets_uncountable`](../NormalityChecker/Phase77Repair.lean#L547) [LS-19](results.md#ls-19) | Uncountably many free choices: nonempty sets of odd labels. |
 | [`Phase77Repair.computable`](../NormalityChecker/Phase77Repair.lean#L577) [LS-19](results.md#ls-19) | **Computable inputs.** One all-thin partition makes every computable bounded nonconstant integer pattern and every computable nonempty proper union normal… |
+
+### Phase79GridRuns
+
+[`NormalityChecker/Phase79GridRuns.lean`](../NormalityChecker/Phase79GridRuns.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase79GridRuns.digit_zero_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L44) [LS-23](results.md#ls-23) | Lemma 3.3, including a terminating expansion at the grid point. |
+| [`Phase79GridRuns.digit_two_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L56) [LS-23](results.md#ls-23) | Lemma 3.3, borrowing one unit when the signed residual is negative. |
+| [`Phase79GridRuns.digit_ne_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L70) [LS-23](results.md#ls-23) | Neither sign allows a one in the run. |
+| [`Phase79GridRuns.count_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L80) [LS-23](results.md#ls-23) | All occurrences of digit one in the prefix must start before the cut. |
+| [`Phase79GridRuns.freq_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L92) [LS-23](results.md#ls-23) | The finite frequency estimate following Lemma 3.3. |
+| [`Phase79GridRuns.scale_bounds`](../NormalityChecker/Phase79GridRuns.lean#L101) [LS-23](results.md#ls-23) | The next block starts beyond this block, and the leading squares precede both cuts. |
+| [`Phase79GridRuns.slot_gap`](../NormalityChecker/Phase79GridRuns.lean#L111) [LS-23](results.md#ls-23) | Every slot up to the block's last possible index leaves more than a quarter of its squared index between its leading place and the first cut. |
+| [`Phase79GridRuns.adjacent_ratio`](../NormalityChecker/Phase79GridRuns.lean#L118) [LS-23](results.md#ls-23) | Only the lower envelope at the current index and the upper envelope at the next index are needed, including when crossing a block boundary. |
+| [`Phase79GridRuns.phase_add_bound`](../NormalityChecker/Phase79GridRuns.lean#L129) [LS-24](results.md#ls-24) | Lemma 4.2, before reducing the perturbation modulo one. |
+| [`Phase79GridRuns.phase_add_turn_bound`](../NormalityChecker/Phase79GridRuns.lean#L135) [LS-24](results.md#ls-24) | Integer frequencies permit removing the nearest integer, even across a carry. |
+| [`Phase79GridRuns.weyl_mean_add_bound`](../NormalityChecker/Phase79GridRuns.lean#L144) [LS-24](results.md#ls-24) | The finite Cesàro estimate of Lemma 4.2 for the two complex Weyl means. |
+| [`Phase79GridRuns.digit_mass_weight`](../NormalityChecker/Phase79GridRuns.lean#L157) [LS-24](results.md#ls-24) | Theorem 4.3, the exact contribution of one unit of mass at place `p`. |
+| [`Phase79GridRuns.digit_mass_weight_le_half`](../NormalityChecker/Phase79GridRuns.lean#L167) [LS-24](results.md#ls-24) | Mass at or before the cutoff costs at most one half per unit. |
+| [`Phase79GridRuns.digit_mass_weight_le_tail`](../NormalityChecker/Phase79GridRuns.lean#L174) [LS-24](results.md#ls-24) | Mass beyond the cutoff is discounted geometrically. |
+| [`Phase79GridRuns.digit_mass_sum_le`](../NormalityChecker/Phase79GridRuns.lean#L181) [LS-24](results.md#ls-24) | Theorem 4.3 for a finite set of places. |
+| [`Phase79GridRuns.turn_sum_le_digit_mass`](../NormalityChecker/Phase79GridRuns.lean#L200) [LS-24](results.md#ls-24) | Theorem 4.3, finite-support version of the circle-distance estimate. |
 
 ### Polylog
 
@@ -7815,6 +7838,38 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase78PrimeBlocks.finite_shifted_carry_lt_inv_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L455) [GF-591](results.md#gf-591) | **Lemma 3.1** (finite carry bound). |
 | [`Phase78PrimeBlocks.discarded_tail_partial_sum_eq`](../NormalityChecker/Phase78PrimeBlocks.lean#L605) [GF-591](results.md#gf-591) | **Proposition 5.1** (finite partial sums). |
 | [`Phase78PrimeBlocks.uncovered_zero_run_card_ge`](../NormalityChecker/Phase78PrimeBlocks.lean#L627) [GF-591](results.md#gf-591) | **Uncovered zero-run bound** (D-5, finite). |
+
+### Phase79LambertTransfer
+
+[`NormalityChecker/Phase79LambertTransfer.lean`](../NormalityChecker/Phase79LambertTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase79LambertTransfer.alignedLaw_of_all_cells`](../NormalityChecker/Phase79LambertTransfer.lean#L35) [CC-71](results.md#cc-71) | An all-cells aligned limit implies the weaker cellwise `AlignedLaw` premise. |
+| [`Phase79LambertTransfer.complete_blocks`](../NormalityChecker/Phase79LambertTransfer.lean#L65) [CC-71](results.md#cc-71) | Exact complete-block identity: holds for every `M`, including offsets near the right edge of a block that read ahead into the following block (`k - 1 + n ≤ k… |
+| [`Phase79LambertTransfer.remainder_bound`](../NormalityChecker/Phase79LambertTransfer.lean#L82) [CC-71](results.md#cc-71) | Dropping a final incomplete block of `R` starts costs at most `R / (A + R)`. |
+| [`Phase79LambertTransfer.wordFreq_shift_one_bound`](../NormalityChecker/Phase79LambertTransfer.lean#L109) [CC-71](results.md#cc-71) | Exchanging start `0` for start `M` (one-based `1..M` vs zero-based `0..M-1` frequency conventions) changes a length-`M` average by at most `1 / M`. |
+| [`Phase79LambertTransfer.overlapping`](../NormalityChecker/Phase79LambertTransfer.lean#L154) [CC-71](results.md#cc-71) | Overlapping binary word-frequency limit from the explicit cellwise `AlignedLaw` premise; no invariance or probability normalization of `p` is required. |
+| [`Phase79LambertTransfer.overlapping_of_offsetMass`](../NormalityChecker/Phase79LambertTransfer.lean#L188) [CC-71](results.md#cc-71) | Overlapping binary word-frequency limit from separate arithmetic (`AlignedLaw`) and per-offset-marginal (`OffsetMass`) arguments. |
+
+### Phase79TailsTransfer
+
+[`NormalityChecker/Phase79TailsTransfer.lean`](../NormalityChecker/Phase79TailsTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase79TailsTransfer.boundary_telescope`](../NormalityChecker/Phase79TailsTransfer.lean#L31) [GF-593](results.md#gf-593) | The restricted sum of increments costs one bound per transition and two endpoints. |
+| [`Phase79TailsTransfer.runStarts_image`](../NormalityChecker/Phase79TailsTransfer.lean#L66) [GF-593](results.md#gf-593) | Translation by `m` reaches exactly the centers whose right margin fits in the prefix. |
+| [`Phase79TailsTransfer.trimmedCenters_card`](../NormalityChecker/Phase79TailsTransfer.lean#L85) [GF-593](results.md#gf-593) | The bounds in (3.1), together with the at most `m` extra centers at the right edge. |
+| [`Phase79TailsTransfer.fract_coupling`](../NormalityChecker/Phase79TailsTransfer.lean#L122) [GF-593](results.md#gf-593) | Subtraction and addition stay in the same representatives in `[0,1)`, even if `u = 0` or `v = 1`. |
+| [`Phase79TailsTransfer.prefix_coupling`](../NormalityChecker/Phase79TailsTransfer.lean#L146) [GF-593](results.md#gf-593) | Equations (3.5a) and (3.5b) for any selected subset of a prefix. |
+| [`Phase79TailsTransfer.shortBlock_full`](../NormalityChecker/Phase79TailsTransfer.lean#L181) [GF-593](results.md#gf-593) | At full length this is exactly the term used in `discarded_tail_partial_sum_eq`. |
+| [`Phase79TailsTransfer.shortBlock_eq`](../NormalityChecker/Phase79TailsTransfer.lean#L188) [GF-593](results.md#gf-593) | For odd primes dropping low bits agrees with the floor in (4.1). |
+| [`Phase79TailsTransfer.shortened_partial_sum_eq`](../NormalityChecker/Phase79TailsTransfer.lean#L228) [GF-593](results.md#gf-593) | Finite decomposition (4.3) for arbitrary retained lengths, including zero. |
+| [`Phase79TailsTransfer.shortBlock_loss`](../NormalityChecker/Phase79TailsTransfer.lean#L236) [GF-593](results.md#gf-593) | The exact lost value in (4.4), including the case where no bit was retained. |
+| [`Phase79TailsTransfer.shortened_difference`](../NormalityChecker/Phase79TailsTransfer.lean#L256) [GF-593](results.md#gf-593) | Finite (4.4). |
+| [`Phase79TailsTransfer.shortBlock_five`](../NormalityChecker/Phase79TailsTransfer.lean#L268) [GF-593](results.md#gf-593) | At 5 the full numerator is 6 at place 10. |
+| [`Phase79TailsTransfer.shortened_difference_ge`](../NormalityChecker/Phase79TailsTransfer.lean#L274) [GF-593](results.md#gf-593) | The witness at 5 forces a strictly larger remainder on every prefix containing it. |
 
 ### PositivePowerRadix
 

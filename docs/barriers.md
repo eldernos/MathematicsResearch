@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 311 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 78; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 314 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 79; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 101 |
-| [Limitations of the available information](#information-limitation) | 127 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 102 |
+| [Limitations of the available information](#information-limitation) | 128 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 30 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 31 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -1919,6 +1919,25 @@ The 311 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-559](results.md#gf-559) · [GF-561](results.md#gf-561)
 - **Benchmarks:** [BC-16](constants/bc-16.md)
 - **Sources:** [w1-e2-euler-lags-astra.md](../notes/phase65/w1-e2-euler-lags-astra.md) · [w2-ex-e1e2-astra.md](../notes/phase65/w2-ex-e1e2-astra.md) · [r2-ex-e1e2-review-neon.md](../notes/phase65/r2-ex-e1e2-review-neon.md)
+
+<a id="ba-314"></a>
+
+### BA-314 · Qualitative Lambert convergence gives no computable sampling onset and integer-base multiplier separation fails at irrational bases
+
+**Evidence:** Paper proof · **Target:** Computable sampling onsets for CC-68 crossings from qualitative aligned laws, and non-integer β-expansion transfer of GF-589's multiplier separation.
+
+**Blocked mechanism.** Inferring a finite sampling rate from qualitative limiting word frequencies plus zero model error, or importing integer-base mod-1 multiplication identities into non-integer greedy β-expansions.
+
+**Statement.** Prepending H arbitrary bits preserves every limiting word law while delaying any finite test to N > H (and the formal 1/1000 joint TV target on residue modulus 3⁹⁹ forces M ≥ 0.999·3⁹⁹ ≈ 1.7·10⁴⁷); separately, fract(φ·fract(3/2)) − fract(3φ/2) = 2 − φ ≠ 0 and β = x = φ violates GF-589's common_cut conclusion for every n ≥ 2.
+
+**Witness or bound.** Prefix delay H on periodic 0101…; empirical residue TV ≥ 1 − M/3⁹⁹; exact Pisot trace convergence (φ + 1)\|φⁿ·φ − L_{n+1}\| = φ^(1−n) < 1 for all n ≥ 2.
+
+**To bypass.** For Lambert onsets, supply an effective quantitative distribution bound on a coarser statistic/modulus; for non-integer bases, replace integer mod-1 scaling with a Parry-measure shift separation (rational u/v already separates at threshold 1/((u + v)Q)).
+
+- **Lean scope:** CC-71's finite aligned-to-overlapping transfer is kernel-verified in Phase79LambertTransfer.lean; the onset delay, 3⁹⁹ TV threshold and non-integer GF-589 counterexamples are paper proofs with finite checks in notes/phase79/Lambert/check.py and notes/phase79/Bases/check_bases.py.
+- **Results:** [CC-71](results.md#cc-71) · [GF-594](results.md#gf-594)
+- **Benchmarks:** [BC-37](constants/bc-37.md) · [BC-38](constants/bc-38.md) · [BC-39](constants/bc-39.md)
+- **Sources:** [README.md](../notes/phase79/Lambert/README.md) · [README.md](../notes/phase79/Bases/README.md) · [check_bases.py](../notes/phase79/Bases/check_bases.py)
 
 <a id="information-limitation"></a>
 
@@ -4301,6 +4320,25 @@ The 311 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [LS-21](results.md#ls-21) · [LS-22](results.md#ls-22)
 - **Sources:** [README.md](../notes/phase78/Partitions/README.md) · [checker.py](../notes/phase78/Partitions/checker.py)
 
+<a id="ba-312"></a>
+
+### BA-312 · Grid rigidity and update-only Pell controls supply no signed upper bound for ternary recurrence
+
+**Evidence:** Paper proof · **Target:** Arbitrarily late strict successes T_ℓ < 3 or limiting block mean < 3 + 33/64 for recurring ternary digit 2 of √2.
+
+**Blocked mechanism.** Deducing a signed upper score estimate from exact q-grid membership, consecutive circle updates, or complete residue averaging.
+
+**Statement.** Update errors below 1/(12q) on every sufficiently late q-grid edge force eventual equality with the genuine Pell sequence, yet supply no signed upper bound on T_ℓ; conversely, changed-initial-point controls obey the exact consecutive circle update with opposite asymptotic signs (and their q-grid roundings keep edge error < 5/q), while averaging over all u mod q discards the initialized numerator.
+
+**Witness or bound.** Changed-initial-point sequences with 02/20 blocks keeping T ≥ 3 (even parity) or Y < −1/8 (odd parity), and rounded q-grid versions with edge error < 5/q.
+
+**To bypass.** New arithmetic input coupling the initialized numerator u = 3^(j−3)p mod q jointly to the transition q' = p + q (for instance, growing disjoint pair runs with mean pair sum liminf < 7 + 1/32, or direct cofinal strict successes).
+
+- **Lean scope:** The underlying Pell reader is kernel-verified in Phase72Parity; the rigidity threshold, changed-start controls and signed gap bounds are paper proofs with finite checks in notes/phase79/Pell/check.py.
+- **Results:** [GF-592](results.md#gf-592)
+- **Benchmarks:** [BC-01](constants/bc-01.md)
+- **Sources:** [README.md](../notes/phase79/Pell/README.md) · [check.py](../notes/phase79/Pell/check.py)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -5722,6 +5760,24 @@ The 311 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proof with 21,123 exact checks; the logarithmic multiplier contraction, finite-N fixed-point floor, and base-3 Cantor doubling identity are kernel-verified in NormalityChecker.Phase60Bridges)
 - **Results:** [GF-529](results.md#gf-529)
 - **Sources:** [w1-w-wildcard-neon.md](../notes/phase60/w1-w-wildcard-neon.md) · [r1-w-review-sol.md](../notes/phase60/r1-w-review-sol.md) · [r1-w-recheck-sol.md](../notes/phase60/r1-w-recheck-sol.md) · [r1-w-final-sol.md](../notes/phase60/r1-w-final-sol.md) · [phase60_w1_w_neon.py](../scripts/phase60_w1_w_neon.py)
+
+<a id="ba-313"></a>
+
+### BA-313 · Pre-committed compact zero-box-dimension backgrounds refute uniform log* selection and force Ω(log log X) cost
+
+**Evidence:** Lean-supported paper proof · **Target:** Uniform base-3 normality of y − U(D) across all points y of an arbitrary pre-fixed compact set C of upper box dimension zero using one log*-admissible odd-index selector D.
+
+**Blocked mechanism.** Assuming that fixing an uncountable zero-box-dimension background C before choosing D (bypassing post-selection BA-309) or imposing rapid geometric decay 0 < γ_{k+1} ≤ 3^(−2k) γ_k suffices for a log*-admissible selector.
+
+**Statement.** Both the universal admissible image C = {U(D)} and a fixed rapid-decay binary subsum set C_γ (with γ_k = 3^(−k²) + δ_{N,m}, γ_k 3^(k²) → 1, upper box dimension 0, and liminf M(X)/X = 0) refute uniform log*-selection; any selector D making y − U(D) simply normal in base 3 for all y ∈ C_γ must satisfy d_D(X) > log₃(log₂(X)/4) − j₀(D) for all X ≥ 16.
+
+**Witness or bound.** Terminating rapid-decay construction at scales N₁ = 16, N_{j+1} = N_j³, A = 5N², B = N³, locking places A + 1 through B − h to all 0s or all 2s on infinitely many empty scales.
+
+**To bypass.** Restrict the background beyond upper box dimension zero and geometric decay—for example, cumulative digit mass M(X) = o(X) (LS-24), which yields a positive uniform theorem via a single LS-12 selector.
+
+- **Lean scope:** NormalityChecker/Phase79GridRuns.lean kernel-verifies the finite grid-to-digit-run theorem, digit-1 frequency bound, scale/slot arithmetic and adjacent ratio bound; compactness, box dimension, infinite-scale cancellation and the log-log cost bound are paper proofs.
+- **Results:** [LS-23](results.md#ls-23) · [LS-24](results.md#ls-24)
+- **Sources:** [README.md](../notes/phase79/Selection/README.md) · [Phase79GridRuns.lean](../NormalityChecker/Phase79GridRuns.lean) · [checker.py](../notes/phase79/Selection/checker.py)
 
 <a id="equivalence-reformulation"></a>
 

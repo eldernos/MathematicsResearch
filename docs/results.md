@@ -99,6 +99,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-19](#ls-19) | A thin partition for all prescribed patterns and their stabilizing extensions | Lean | II |
 | [LS-20](#ls-20) | Exchangeable color orderings and moments over the remaining pool | Lean | II |
 | [LS-22](#ls-22) | Growing-gap thin repair and limitation of size-only obstructions | Written proof | II |
+| [LS-24](#ls-24) | Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion | Lean + written deduction | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -286,6 +287,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-472](#gf-472) ★ | Quadratic Pisot β-expansion nonnormality for reciprocal Fibonacci, Lucas and Pell sums, and Sylvester-radix exact digit law for Cahen's constant | Written proof |  |
 | [GF-481](#gf-481) ★ | Universal adjacent-bit repulsion for coprime digit sieves and the simply normal 111-free Fermat-free binary constant ξ_F | Written proof |  |
 | [GF-591](#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Lean + written deduction |  |
+| [GF-593](#gf-593) | Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer | Lean + written deduction |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -451,6 +453,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-68](#cc-68) | Five first crossings for a translated Lambert sum | Written proof |  |
 | [CC-69](#cc-69) | Fair binary digits with biased pairs in a signed Lambert sum | Written proof |  |
 | [CC-70](#cc-70) | First-order discrepancy of the prime decimal | Written proof |  |
+| [CC-71](#cc-71) | Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series | Lean |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -758,8 +761,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-587](#gf-587) | Sharp support tests from six bins on the true logarithm split | Lean |  |
 | [GF-589](#gf-589) | Uniform count of exceptional multipliers in every translated interval | Lean + written deduction |  |
 | [GF-590](#gf-590) | Normality of concatenated reciprocal-prime blocks and exponential-collision converse | Lean + written deduction |  |
+| [GF-592](#gf-592) | Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity | Written proof |  |
+| [GF-594](#gf-594) | Greedy β-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589 | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
+| [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | II |
 | [MW-06](#mw-06) | Nonzero periodic weights with a vanishing phase | Lean | II |
 | [MW-07](#mw-07) | Rational weights with discrepancy exactly two thirds | Lean | II |
 | [CR-03](#cr-03) | Two positive normal numbers with an irrational nonnormal sum, in every base | Lean | III |
@@ -2533,7 +2539,7 @@ For any countable list of real x, one nonempty set D of positive odd indices exc
 - **Proof:** [Results.md](../notes/phase75/Results.md)
 - **Asserts:** every prefix, limit law
 - **Phase:** Phase 75
-- **Used by:** [LS-13](#ls-13) · [LS-15](#ls-15)
+- **Used by:** [LS-13](#ls-13) · [LS-15](#ls-15) · [LS-23](#ls-23) · [LS-24](#ls-24)
 - **Related:** [LS-11](#ls-11)
 
 <a id="ls-13"></a>
@@ -2690,7 +2696,28 @@ For every prescribed countable real translation list, infinite label set R and c
 - **Phase:** Phase 78
 - **Computation:** [checker.py](../notes/phase78/Partitions/checker.py)
 - **Uses:** [LS-19](#ls-19)
+- **Used by:** [LS-23](#ls-23)
 - **Related:** [LS-15](#ls-15) · [LS-21](#ls-21)
+
+<a id="ls-24"></a>
+
+### LS-24 · Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion
+
+**Evidence:** Lean + written deduction · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Let D be the log*-admissible selector given by LS-12 at the constant list 0, so −U(D) is normal in every base 3ᵗ (t ≥ 1). Write 𝒵 for the set of reals y whose Cesàro circle distance X⁻¹ ∑_{n < X} ‖3ⁿ y‖ tends to 0. Adding any element of ℚ + 𝒵 preserves full base-3 normality, so this single selector D makes y − U(D) normal in every base 3ᵗ for every y ∈ ℚ + 𝒵. In particular, for any nonnegative coefficient sequence with cumulative ternary digit mass M(X) = o(X), every binary subsum y ∈ C_γ lies in 𝒵 (covering γ_k = 3^(−k²) and γ_k = O(3^(−k²)) terminating by k² + o(k) with arbitrary overlaps and carries). The condition M(X) = o(X) cannot be weakened to liminf M(X)/X = 0 (witnessed by LS-23's B2, which has liminf M(X)/X = 0 and M(B_j) ≥ B_j/2), and is sufficient rather than necessary (witnessed by sparse differences 3^(−A_j) − 3^(−B_j)).
+
+**Scope.** The finite Weyl exponential perturbation bound, Cesàro turn-distance inequality, exact geometric weight identity and finite-support carry-allowing turn-sum bound are kernel-verified in Phase79GridRuns.lean. The infinite-series passage, rational-shift extension and bases 3ᵗ transfer (from kernel-verified LS-12) are paper proofs with finite checks in notes/phase79/Selection/checker.py.
+
+- **Lean:** [`phase_add_bound`](../NormalityChecker/Phase79GridRuns.lean#L129) · [`phase_add_turn_bound`](../NormalityChecker/Phase79GridRuns.lean#L135) · [`weyl_mean_add_bound`](../NormalityChecker/Phase79GridRuns.lean#L144) · [`digit_mass_weight`](../NormalityChecker/Phase79GridRuns.lean#L157) · [`digit_mass_weight_le_half`](../NormalityChecker/Phase79GridRuns.lean#L167) · [`digit_mass_weight_le_tail`](../NormalityChecker/Phase79GridRuns.lean#L174) · [`digit_mass_sum_le`](../NormalityChecker/Phase79GridRuns.lean#L181) · [`turn_sum_le_digit_mass`](../NormalityChecker/Phase79GridRuns.lean#L200)
+- **Fully qualified:** `NormalityChecker.Phase79GridRuns.phase_add_bound`, `NormalityChecker.Phase79GridRuns.phase_add_turn_bound`, `NormalityChecker.Phase79GridRuns.weyl_mean_add_bound`, `NormalityChecker.Phase79GridRuns.digit_mass_weight`, `NormalityChecker.Phase79GridRuns.digit_mass_weight_le_half`, `NormalityChecker.Phase79GridRuns.digit_mass_weight_le_tail`, `NormalityChecker.Phase79GridRuns.digit_mass_sum_le`, `NormalityChecker.Phase79GridRuns.turn_sum_le_digit_mass`
+- **Proof:** [README.md](../notes/phase79/Selection/README.md) · [Results.md](../notes/phase79/Results.md)
+- **Asserts:** limit law
+- **Phase:** Phase 79
+- **External inputs:** Weyl equidistribution criterion (already kernel-verified in FourierTest/Correlations) and infinite-series passage on paper.
+- **Computation:** [checker.py](../notes/phase79/Selection/checker.py)
+- **Uses:** [LS-12](#ls-12)
+- **Related:** [LS-23](#ls-23) · [GF-593](#gf-593)
 
 <a id="gf-126"></a>
 
@@ -6284,7 +6311,28 @@ Placing each prime's k_b(p)-digit reciprocal block B_b(p) at fractional places p
 - **Phase:** Phase 78
 - **External inputs:** Prime Number Theorem (Montgomery–Vaughan 2007, Theorem 6.9) for Theorem 3.3 and Proposition 4.1; Goldston–Pintz–Yıldırım (2011, Theorem 1, arXiv:1103.3986v1) for Proposition 4.2.
 - **Computation:** [check_prime_blocks.py](../notes/phase78/Primes/check_prime_blocks.py)
+- **Used by:** [GF-593](#gf-593)
 - **Related:** [GF-590](#gf-590) · [CC-70](#cc-70)
+
+<a id="gf-593"></a>
+
+### GF-593 · Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer
+
+**Evidence:** Lean + written deduction · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For every integer base b ≥ 2, write P_b = ∑_p 1/(p bᵖ), T_b for the shifted finite reciprocal-prime blocks of GF-591, R_b = P_b − T_b (retaining b^(−(b+1)) when b is prime), and δ_b = max(0, 1 − 1/log b). If one member of (P_b, R_b) is base-b normal, then every weak-* limit measure of the other's base-b orbit dominates δ_b λ, every fixed base-b word w of length L has lower frequency liminf f_N(·; w) ≥ δ_b b^(−L), and D⁺(·; b) ≤ 1 − δ_b (non-vacuous for all b ≥ 3, including decimal δ₁₀ > 0.565705518 and ternary δ₃ > 0.089760773). In binary, shortening each prime block to ⌊α log₂ p⌋ bits for any fixed 0 < α < log 2 yields the same symmetric conditional transfer on (P₂, R_{2,α}) with δ_{2,α} = 1 − α/log 2 > 0, strict carry isolation < 1/3 outside Ũ(2, α), and uniform strict separation R_{2,α} − R₂ ≥ 1/512 witnessed at p = 5.
+
+**Scope.** The finite boundary-telescoping inequality, trimmed-run bijection and cardinality bounds, cut-at-zero two-way fractional-part coupling, prefix-count transfer, and finite shortened-binary decomposition with the sharp 1/512 witness at p = 5 are kernel-verified in Phase79TailsTransfer.lean. Infinite-series passage, ergodic restriction on o(N)-boundary start sets, carry bounds and PNT densities are paper proofs; standalone bounds on P_b, R_b or R_{2,α} remain conditional on unproved normality premises.
+
+- **Lean:** [`boundary_telescope`](../NormalityChecker/Phase79TailsTransfer.lean#L31) · [`runStarts_image`](../NormalityChecker/Phase79TailsTransfer.lean#L66) · [`trimmedCenters_card`](../NormalityChecker/Phase79TailsTransfer.lean#L85) · [`fract_coupling`](../NormalityChecker/Phase79TailsTransfer.lean#L122) · [`prefix_coupling`](../NormalityChecker/Phase79TailsTransfer.lean#L146) · [`shortBlock_full`](../NormalityChecker/Phase79TailsTransfer.lean#L181) · [`shortBlock_eq`](../NormalityChecker/Phase79TailsTransfer.lean#L188) · [`shortened_partial_sum_eq`](../NormalityChecker/Phase79TailsTransfer.lean#L228) · [`shortBlock_loss`](../NormalityChecker/Phase79TailsTransfer.lean#L236) · [`shortened_difference`](../NormalityChecker/Phase79TailsTransfer.lean#L256) · [`shortBlock_five`](../NormalityChecker/Phase79TailsTransfer.lean#L268) · [`shortened_difference_ge`](../NormalityChecker/Phase79TailsTransfer.lean#L274)
+- **Fully qualified:** `NormalityChecker.Phase79TailsTransfer.boundary_telescope`, `NormalityChecker.Phase79TailsTransfer.runStarts_image`, `NormalityChecker.Phase79TailsTransfer.trimmedCenters_card`, `NormalityChecker.Phase79TailsTransfer.fract_coupling`, `NormalityChecker.Phase79TailsTransfer.prefix_coupling`, `NormalityChecker.Phase79TailsTransfer.shortBlock_full`, `NormalityChecker.Phase79TailsTransfer.shortBlock_eq`, `NormalityChecker.Phase79TailsTransfer.shortened_partial_sum_eq`, `NormalityChecker.Phase79TailsTransfer.shortBlock_loss`, `NormalityChecker.Phase79TailsTransfer.shortened_difference`, `NormalityChecker.Phase79TailsTransfer.shortBlock_five`, `NormalityChecker.Phase79TailsTransfer.shortened_difference_ge`
+- **Proof:** [README.md](../notes/phase79/Tails/README.md) · [Results.md](../notes/phase79/Results.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 79
+- **External inputs:** Prime Number Theorem (Montgomery–Vaughan 2007, Theorem 6.9) for uncovered-interval lower densities. Billingsley (1999, Theorems 2.1 and 5.1) for weak-* compactness and continuity-set convergence on the circle.
+- **Computation:** [check_tails_transfer.py](../notes/phase79/Tails/check_tails_transfer.py)
+- **Uses:** [GF-591](#gf-591)
+- **Related:** [GF-590](#gf-590) · [OP-01](#op-01) · [LS-24](#ls-24)
 
 ## Rational-orbit certificates
 
@@ -9515,6 +9563,24 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 - **Provisional:** This result rests on a source not yet published after refereeing: Christopher Anderson, alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1) (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
 - **Computation:** [verify.py](../notes/phase76/prime-first-order/Primes/verify.py) · [Constants.py](../notes/phase76/prime-first-order/Primes/Constants.py) · [AllDigits.py](../notes/phase76/prime-first-order/Primes/AllDigits.py) · [Tighter.py](../notes/phase76/prime-first-order/Primes/Tighter.py)
 - **Related:** [GF-564](#gf-564)
+
+<a id="cc-71"></a>
+
+### CC-71 · Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series
+
+**Evidence:** Lean · **Subject:** [Erdős–Borwein and five dense Lambert laws](groups.md#erdos-borwein-lambert)
+
+For any real x, integers k ≥ 1, L, n, v with k − 1 + n ≤ kL, and real table p on Fin ((2ᵏ)ᴸ): (1) wordFreq 2 n x v (kM) equals the exact finite weighted sum of base-2ᵏ aligned word frequencies against the k-offset score (complete_blocks), and dropping R final starts changes the frequency by at most R/(A + R) (remainder_bound), while exchanging starts 1..M for 0..M − 1 costs at most 1/M (wordFreq_shift_one_bound); (2) assuming only the explicit cellwise premise AlignedLaw on nonzero-score cells, wordFreq 2 n x v converges to ∑_w p(w) score(w) (overlapping), and to a whenever each of the k offsets has marginal sum a under p (overlapping_of_offsetMass).
+
+**Scope.** Kernel-verified implication in NormalityChecker/Phase79LambertTransfer.lean using standard axioms only; no arithmetic aligned-law convergence or doubling invariance is postulated. The accompanying note notes/phase79/Lambert/README.md audits Ringer 2612.01141v1 (confirming Corollary 3.13, Lemma 3.7, Theorem 3.6), traces six Lambert rows to BC-37, BC-38, BC-39, EOP-06 and CC-69, gives an independent paper re-derivation of atomlessness and full support, and derives a formal sufficient Phase 80 TV budget (0.0015 < 0.00159613) while noting that its 3⁹⁹ residue coordinate forces M ≥ 0.999·3⁹⁹.
+
+- **Lean:** [`alignedLaw_of_all_cells`](../NormalityChecker/Phase79LambertTransfer.lean#L35) · [`complete_blocks`](../NormalityChecker/Phase79LambertTransfer.lean#L65) · [`remainder_bound`](../NormalityChecker/Phase79LambertTransfer.lean#L82) · [`wordFreq_shift_one_bound`](../NormalityChecker/Phase79LambertTransfer.lean#L109) · [`overlapping`](../NormalityChecker/Phase79LambertTransfer.lean#L154) · [`overlapping_of_offsetMass`](../NormalityChecker/Phase79LambertTransfer.lean#L188)
+- **Fully qualified:** `NormalityChecker.Phase79LambertTransfer.alignedLaw_of_all_cells`, `NormalityChecker.Phase79LambertTransfer.complete_blocks`, `NormalityChecker.Phase79LambertTransfer.remainder_bound`, `NormalityChecker.Phase79LambertTransfer.wordFreq_shift_one_bound`, `NormalityChecker.Phase79LambertTransfer.overlapping`, `NormalityChecker.Phase79LambertTransfer.overlapping_of_offsetMass`
+- **Proof:** [README.md](../notes/phase79/Lambert/README.md) · [Results.md](../notes/phase79/Results.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 79
+- **Computation:** [check.py](../notes/phase79/Lambert/check.py)
+- **Related:** [CC-51](#cc-51) · [CC-52](#cc-52) · [CC-67](#cc-67) · [CC-68](#cc-68) · [CC-69](#cc-69)
 
 <a id="sy-08"></a>
 
@@ -14942,7 +15008,7 @@ For p+q√2=(1+√2)ˡ at l ≥ 3 let j = ⌊log₃(pq)⌋ and a = {3ʲ⁻³p/q}
 - **Proof:** [Quadratic.md](../notes/phase72/Quadratic.md)
 - **Asserts:** infinitely often
 - **Phase:** Phase 72
-- **Used by:** [GF-588](#gf-588)
+- **Used by:** [GF-588](#gf-588) · [GF-592](#gf-592)
 - **Related:** [GF-571](#gf-571) · [GF-569](#gf-569)
 
 <a id="gf-577"></a>
@@ -15171,6 +15237,40 @@ For every integer base b ≥ 2, concatenating the k_b(p)-digit reciprocal blocks
 - **Computation:** [check_prime_blocks.py](../notes/phase78/Primes/check_prime_blocks.py)
 - **Related:** [CC-70](#cc-70)
 
+<a id="gf-592"></a>
+
+### GF-592 · Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity
+
+**Evidence:** Written proof · **Subject:** [Ternary quadratic digits, Pell equations and the Cantor set](groups.md#ternary-quadratic)
+
+For ℓ ≥ 3, p + q√2 = (1 + √2)^ℓ, j = ⌊log₃(pq)⌋, i = j − 3, a₃ = {3ⁱp/q} and T_ℓ = 7 sin(2π a₃) + 4 cos(4π a₃): (1) every two successive rows obey max(|T_ℓ − 3|, |T_{ℓ+1} − 3|) > 1/400, so growing blocks with liminf mean below 3 + 1/800 force arbitrarily late strict successes; (2) eventual omission of digit 2 in ternary √2 forces ∑_{ℓ∈I}(T_ℓ − 3) ≥ (33N − 31)/64 on late blocks of length N, with the nine-trit finite form 64 ∑_{ℓ∈I}(T_ℓ − 3) ≥ 33N − 31 − 8361 C where C counts distinct digit-2 positions in [i_m + 1, i_n + 9], so a liminf block mean strictly below 3 + 33/64 forces recurring digit 2; (3) any q-grid sequence b_ℓ = m_ℓ/q_ℓ whose adjacent update error satisfies ‖b' − K b + ε h‖ < 1/(12q) on every sufficiently late edge satisfies b_ℓ = a_ℓ eventually, whereas rounded changed-initial-point controls achieve error < 5/q with opposite score signs.
+
+**Scope.** Paper proof using the kernel-verified reader GF-576 and GF-588 controls, plus finite exact certificates in notes/phase79/Pell/check.py (36 interval exclusions, 509 genuine updates and 130,305 subintervals of rows 3–512). Earns no unconditional arbitrarily late success on a genuine Pell, logarithm or Padé coordinate; pauses the recurrence route at Phase 79 close under the two-phase stop rule.
+
+- **Proof:** [README.md](../notes/phase79/Pell/README.md) · [Results.md](../notes/phase79/Results.md)
+- **Asserts:** eventually, infinitely often
+- **Phase:** Phase 79
+- **Computation:** [check.py](../notes/phase79/Pell/check.py)
+- **Uses:** [GF-576](#gf-576) · [GF-588](#gf-588)
+- **Related:** [GF-571](#gf-571) · [GF-573](#gf-573) · [GF-583](#gf-583)
+
+<a id="gf-594"></a>
+
+### GF-594 · Greedy β-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For real x > 1 and β > 1, the greedy β-expansion of x begins 10. iff max(√x, x − 1) < β < x, with initial fractional zero run L = ⌈−log(x − β)/log β⌉ − 1 (constant m − 1 on [β^(−m), min(β^(−m+1), β² − β))); upper approximants reflect via t ↦ A − t to working base A − β, with naive primitive polynomial height changing by at most the sharp factor K(d, A) = max_j ∑_{i≥j} C(i, j) A^(i−j) attained by 1 + t + … + tᵈ. The resulting limsup score along real algebraic approximants of degree ≤ d and H ≥ 2 reformulates 1 + w_d^{*,ℝ}(x) (equal to 1 + w_d*(x) for d ≤ 2). Real quadratic units are locally finite away from {0, ∞} (distance ≥ 0.203 from √2), while rational translates p/q + √2 have log-height cost 2 (score μ(x − √2)/2, counting exponent γ = 1). Finally, GF-589's integer-base separation lemma fails in non-integer bases (fract(φ·fract(3/2)) ≠ fract(3φ/2), and β = x = φ violates common_cut for all n ≥ 2), while rational bases u/v admit separation at threshold 1/((u + v)Q).
+
+**Scope.** Paper proof with exact finite certificates in notes/phase79/Bases/check_bases.py. The limsup translation to Koksma's exponent is explicitly labeled a classical reformulation, not a new theorem; realness of external degree d ≥ 3 lower-bound approximants and β-normality remain open.
+
+- **Proof:** [README.md](../notes/phase79/Bases/README.md) · [Results.md](../notes/phase79/Results.md)
+- **Asserts:** limit law
+- **Phase:** Phase 79
+- **External inputs:** Classical Diophantine approximation bounds (Schmidt LNM 785, Wirsing 1961, Davenport–Schmidt 1967, Sprindžuk 1969, Bugeaud 2002) cited for context and comparison only.
+- **Computation:** [check_bases.py](../notes/phase79/Bases/check_bases.py)
+- **Related:** [GF-589](#gf-589)
+
 ## Counterexamples and impossibility results
 
 <a id="ls-08"></a>
@@ -15213,6 +15313,26 @@ Let (D_i) be any partition of the positive odd integers with at least two classe
 - **Computation:** [checker.py](../notes/phase78/Partitions/checker.py)
 - **Uses:** [LS-16](#ls-16) · [LS-19](#ls-19)
 - **Related:** [LS-15](#ls-15) · [LS-18](#ls-18)
+
+<a id="ls-23"></a>
+
+### LS-23 · Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost
+
+**Evidence:** Lean + written deduction · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Q79 as posed is false, and so is its rapid-decay subcase 0 < γ_{k+1} ≤ 3^(−2k) γ_k: (1) the image C = {U(D) : D admissible} of all log*-admissible odd-index selectors is a fixed compact asymmetric Cantor set of upper box dimension 0 (not a binary subsum set C_γ) defeating every admissible D via y = U(D) ∈ C, extending to any fixed sublinear budget β(X) = o(X); (2) fixing N₁ = 16, N_{j+1} = N_j³, A = 5N², B = N³ and γ_k = 3^(−k²) + δ_{N,m} on slots k = N + m − 1 yields a single compact binary subsum set C_γ with γ_k 3^(k²) → 1, 0 < γ_{k+1} < 3^(−2k) γ_k and upper box dimension 0 such that every admissible D admits one witness y_D ∈ C_γ satisfying |y_D − U(D) − r_N 3^(−A)| ≤ (N/2 + 1) 3^(−B) at infinitely many empty scales, locking places A + 1 through B − h to all 0s or all 2s and defeating even simple normality in base 3; (3) any D ⊆ 𝒪 making y − U(D) simply normal in base 3 for all y ∈ C_γ satisfies d_D(X) > log₃(log₂(X)/4) − j₀(D) for all X ≥ 16, eventually dominating log* X.
+
+**Scope.** The finite grid-to-digit-run theorem (both signs, borrowing and negative inputs), digit-1 frequency bound ≤ A/(A + M), scale/slot inequalities and adjacent decay envelope are kernel-verified in Phase79GridRuns.lean. Compactness, upper box dimension 0, Cantor asymmetry, infinite-scale cancellation, the log-log cost bound and the single-encoding nonterminating variant are paper proofs with 3,575 exact checks in notes/phase79/Selection/checker.py. Whether any D serves C_γ at all, the optimal cost for {0}, Q79 for the LS-22 residual image Ψ, and the all-thin partition target remain open.
+
+- **Lean:** [`digit_zero_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L44) · [`digit_two_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L56) · [`digit_ne_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L70) · [`count_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L80) · [`freq_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L92) · [`scale_bounds`](../NormalityChecker/Phase79GridRuns.lean#L101) · [`slot_gap`](../NormalityChecker/Phase79GridRuns.lean#L111) · [`adjacent_ratio`](../NormalityChecker/Phase79GridRuns.lean#L118)
+- **Fully qualified:** `NormalityChecker.Phase79GridRuns.digit_zero_of_grid`, `NormalityChecker.Phase79GridRuns.digit_two_of_grid`, `NormalityChecker.Phase79GridRuns.digit_ne_one_of_grid`, `NormalityChecker.Phase79GridRuns.count_one_of_grid`, `NormalityChecker.Phase79GridRuns.freq_one_of_grid`, `NormalityChecker.Phase79GridRuns.scale_bounds`, `NormalityChecker.Phase79GridRuns.slot_gap`, `NormalityChecker.Phase79GridRuns.adjacent_ratio`
+- **Proof:** [README.md](../notes/phase79/Selection/README.md) · [Results.md](../notes/phase79/Results.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 79
+- **External inputs:** Elementary Weyl/Fourier criteria, tower-function induction and exact binary-subsum construction on paper.
+- **Computation:** [checker.py](../notes/phase79/Selection/checker.py)
+- **Uses:** [LS-12](#ls-12) · [LS-22](#ls-22)
+- **Related:** [LS-14](#ls-14) · [LS-24](#ls-24)
 
 <a id="mw-06"></a>
 
@@ -16146,6 +16266,7 @@ On the true Pell scales of √2, one grid sequence simultaneously satisfies unif
 - **External inputs:** Schlickewei–Bilu Subspace Theorem (Bilu 2008, arXiv:0907.2098, Theorem 2.3) and Corvaja–Zannier (2003/2005, arXiv:math/0311030v2, Proposition 2, eq. 2.8), via GF-574 and GF-519.
 - **Computation:** [check.py](../notes/phase78/Pell/check.py)
 - **Uses:** [GF-571](#gf-571) · [GF-573](#gf-573) · [GF-574](#gf-574) · [GF-576](#gf-576)
+- **Used by:** [GF-592](#gf-592)
 - **Related:** [GF-519](#gf-519) · [GF-583](#gf-583)
 
 ## Manuscripts

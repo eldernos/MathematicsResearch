@@ -6,7 +6,7 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 
 | ID | Constant | Category | Normality | Simple normality | Disjunctivity | Discrepancy | Digit frequencies | Barriers | Results |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 57 |
+| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 58 |
 | [BC-02](constants/bc-02.md) | √3 | algebraic | open | open | open | open | open | barrier proved | 16 |
 | [BC-03](constants/bc-03.md) | √5 | algebraic | open | open | open | open | open | barrier proved | 25 |
 | [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 49 |
