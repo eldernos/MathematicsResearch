@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 77"
+status_as_of = "Phase 78"
 category_count = 5
-record_count = 309
+record_count = 311
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates

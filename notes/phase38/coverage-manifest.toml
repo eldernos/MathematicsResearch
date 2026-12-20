@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 797
-count_representation_synthesis = 188
-count_transfer_tool = 166
+total = 803
+count_representation_synthesis = 191
+count_transfer_tool = 167
 count_cancellation_rationalization = 72
-count_limitation = 102
+count_limitation = 104
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4001,3 +4001,33 @@ reason = "A thin partition for all prescribed patterns and their stabilizing ext
 id = "LS-20"
 category = "transfer_tool"
 reason = "Exchangeable color orderings and moments over the remaining pool."
+
+[[entry]]
+id = "GF-588"
+category = "limitation"
+reason = "Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test."
+
+[[entry]]
+id = "GF-589"
+category = "transfer_tool"
+reason = "Uniform count of exceptional multipliers in every translated interval."
+
+[[entry]]
+id = "GF-590"
+category = "representation_synthesis"
+reason = "Normality of concatenated reciprocal-prime blocks and exponential-collision converse."
+
+[[entry]]
+id = "GF-591"
+category = "representation_synthesis"
+reason = "Shifted reciprocal-prime blocks: nonnormality in every base at least three."
+
+[[entry]]
+id = "LS-21"
+category = "limitation"
+reason = "Binary steering obstruction for thin logarithm partitions."
+
+[[entry]]
+id = "LS-22"
+category = "representation_synthesis"
+reason = "Growing-gap thin repair and limitation of size-only obstructions."

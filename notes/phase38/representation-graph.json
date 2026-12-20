@@ -10798,6 +10798,49 @@
       "bypass_conditions": "Specify the translations before the partition, or restrict the allowable dependence on the summands.",
       "evidence_level": "Kernel-verified",
       "lean_scope": "NormalityChecker.Phase76Adversary.universal_background_refuted instantiates this argument for the odd logarithm terms."
+    },
+    {
+      "id": "BA-310",
+      "kind": "barrier",
+      "label": "Joint Pell grid marginals, fixed projections and two-coefficient separation still permit offset-0 avoidance",
+      "atlas_id": "BA-310",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-588"
+      ],
+      "expansion_ids": [
+        "EA-01"
+      ],
+      "benchmarks": [
+        "BC-01"
+      ],
+      "target_property": "Recurring ordinary ternary ones at offset 0 of 2√2 (and hence outer trits of √2).",
+      "blocked_mechanism": "Deducing offset-0 hits from uniform parity marginals, fixed GF-573 projections, two-coefficient GF-574 separation, o(j) prefixes, exact reduced denominators and Controls §1 congruences without consecutive updates.",
+      "statement": "On the true Pell scales of √2, a single grid sequence J simultaneously satisfies all of those single-row observations and still avoids the middle-third event at offset 0 on every sufficiently late row (and a lifted variant avoids both covering offsets 0 and 1).",
+      "witness_or_bound": "Sieved small multipliers k = 1 + Mn = P^{o(1)} on the initialized residue with gcd(k(2k − 1), q) = 1 and prescribed lift residue R mod M.",
+      "bypass_conditions": "Retain consecutive row updates (or a common tape across both offsets) together with the initialized numerator and both adjacent denominators, or control a genuine signed average across neighboring rows.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "The exact Pell reader is kernel-verified in Phase71Pell and Phase72Parity; the sieved surrogate J and two-offset incompatibility are paper proofs with finite checks in notes/phase78/Pell/check.py."
+    },
+    {
+      "id": "BA-311",
+      "kind": "barrier",
+      "label": "Birth positions and the three steering size inequalities cannot refute thin normal partitions at density zero",
+      "atlas_id": "BA-311",
+      "category": "information_limitation",
+      "registry_ids": [
+        "LS-21",
+        "LS-22"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Refuting an all-thin partition of the odd logarithm series for all nonempty proper binary unions.",
+      "blocked_mechanism": "Adaptive binary steering or any universal obstruction using only the birth set, fixed countable translations, and the three size bounds a_m ≤ w(m) ≤ (9/8)a_m and later-born total ≤ (65/512)a_m.",
+      "statement": "Thin partitions can have birth density zero (LS-22), and for any zero-density birth set and prescribed countable translation list, independent uniform weights in [a_{m_t}, (65/64)a_{m_t}] satisfy all three inequalities yet almost surely make every nonempty binary subsum plus every listed translation normal in every integer base b ≥ 2.",
+      "witness_or_bound": "Grouped growing-gap thin repair (β(X) = O(X/log* X)) paired with the continuous random-weight model w_t = a_{m_t}(1 + θ_t/64).",
+      "bypass_conditions": "Use arithmetic structure of the actual class sums beyond those three size inequalities (such as disjointness or the fixed total sum ln 2).",
+      "evidence_level": "Paper proof",
+      "lean_scope": "Uses the kernel-verified Phase 76 column facts (T) for the grouped construction; the random-weight barrier is a paper proof."
     }
   ],
   "edges": [
