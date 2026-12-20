@@ -83,8 +83,8 @@ is trivial. For the empty list $E_F=M$.
 
 For failure of simultaneous recurrence, **at least one** listed word
 occurs only finitely often. This is a union of singleton exceptional
-sets, of size at most $\min(M,\sum_{w\in F} A_{\{w\}}(k))$ (zero for
-the empty list). For example in base three the factorial construction
+sets, of size at most $\min(M,\sum_{w\in F_{\mathrm{distinct}}} A_{\{w\}}(k))$ (zero for
+the empty list), where $F_{\mathrm{distinct}}$ deduplicates $F$ so the bound is invariant under repetitions. For example in base three the factorial construction
 below with $m=1$ misses 2 but repeats 1, distinguishing the two tests
 for the list of digits 1 and 2.
 
@@ -100,7 +100,7 @@ $$
 For $b=2$ the count is zero. Avoiding either digit eventually would
 give a constant tail and a rational multiple, impossible for $m>0$.
 
-Fix $b\ge3$ and put $z=\sum_{j\ge3} b^{-j!}$. Its expansion has
+Fix $b\ge2$ and put $z=\sum_{j\ge3} b^{-j!}$. Its expansion has
 infinitely many ones with unbounded intervening zero runs, so cannot
 be eventually periodic. Rational expansions are eventually periodic
 by repetition of long-division remainders. For each **fixed** $m>0$
@@ -113,7 +113,7 @@ elsewhere, sum to strictly less than one grid unit by comparison with
 the all-$(b-1)$ tail. There is no carry into the prefix or between
 copies, and infinitely many gaps ensure this is the canonical expansion.
 
-Consequently for every $h\ge1$ and $a\ne0$ the exact count on
+Consequently, for $b\ge3$, every $h\ge1$ and $a\ne0$, the exact count on
 $[1,b^h-1]$ for $z$ is $(b-1)^h-1$. Each padded string avoiding $a$
 works except the all-zero multiplier, and a digit present in the
 string recurs in every late copy. For $a=0$ use $x=1-z$ instead.
@@ -156,7 +156,7 @@ $E\le b^{t-1} R (b+1)^{\log_b R} M^{\log_b R}$ by the same split.
 For empty $F$ use $\rho=b$. A pure power at the limiting exponent
 for $A$ need not hold, as 01 shows.
 
-Here is also a polynomial correction for a finite list. Let
+Here is also a polynomial correction for a finite list in the non-extinct case ($A(t)>0$ for all $t$, so $\rho\ge1$). Let
 $d=\max(\{1\}\cup\{|w|:w\in F\})$. Use all allowed strings of
 length at most $d-1$ as states, starting empty. Append a digit,
 reject if a forbidden suffix appears, then retain the last at most
@@ -258,11 +258,13 @@ bridge remains open.
 (PowerShell, local and Hail respectively).
 
 ~~~powershell
-python -B notes/phase78/Multipliers/check.py
-Get-Content -Raw notes/phase78/Multipliers/check.py | ssh hail "python3 -B -"
+python -I -B notes/phase78/Multipliers/check.py
+python -I -B -O notes/phase78/Multipliers/check.py
+Get-Content -Raw notes/phase78/Multipliers/check.py | ssh hail "python3 -I -B -"
+Get-Content -Raw notes/phase78/Multipliers/check.py | ssh hail "python3 -I -B -O -"
 ~~~
 
-Both exited 0 with the same output.
+All four exited 0 with the same output.
 
 ~~~text
 successor pairs 197536 separated cuts 118636
