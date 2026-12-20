@@ -2,6 +2,8 @@
 
 *Proposed programme · 19 December 2026 · Starting point [78231391](https://github.com/eldernos/MathematicsResearch/commit/7823139193cb44a1836ba78dd343b43c3e3334b5) on main, after Phase 77 and the documentation audit.*
 
+**[Phase 78 dispatch instructions](phase78-dispatch.md)** include the coordinator prompt, four research assignments, review criteria and Hail closeout.
+
 **What can be learned about a number by changing its representation?** Keep a named digit of an unchanged classical constant as a demanding test. Also pursue results on irrationality, transcendence, algebraic independence and the information needed to recover them. For instance, changing the positions of reciprocal-prime blocks can change their digit law. Changing the degree of the allowed bases may instead reveal the algebraic degree of the same target.
 
 This is the working plan following the [review's six tracks](../review/sections/60-roadmap.html). The review records the earlier recommendation. The [research directions](research-directions.md) give the precise tests on the original numbers. The [state page](state.md) and [registry](results.md) record what has been established. **All proposed claims and experiments below and in the two accompanying notes are Open unless a result or external source is cited for that precise claim.** Phase numbers indicate order of work.
