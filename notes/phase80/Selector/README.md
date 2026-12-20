@@ -49,7 +49,7 @@ not independent human peer review.
 
 ## A1. Nets, the law and all-prefix counts
 
-Write $N=3^r$ for integers $r\ge1$. Let $H_r$ be the natural logarithm
+Write $N=3^r$ for integers $r\ge1$. Throughout this note $\log$ denotes the natural logarithm (never $\log_2$; using $\log_2$ at $K_s=3$ would give $\log_2 3/3\approx0.528>1/2$ and break the A2 bound $2p_m(1-p_m)\ge p_m$). Let $H_r$ be the natural logarithm
 of the least cardinality of a net in $C$ of closed radius $3^{-4N}$.
 A finite net exists by compactness. For that least cardinality the
 covering tuples form a nonempty compact subset of a finite power of
@@ -68,16 +68,18 @@ a_s=\min\left(\frac{s}{4},\sqrt{\frac{3^s}{H_s+s+1}}\right),
 ~~~
 
 Both entries tend to infinity, hence every sufficiently late tail is
-above any given bound. The tail infima increase weakly, even for
-irregular entropy growth. Eventually $K_r\le a_r$, so $K_r\le r/4$ and
+above any given bound. Choose $r_1\ge12$ so that $\lfloor\inf_{s\ge r}a_s\rfloor\ge3$
+for all $r\ge r_1$; the finitely many earlier shells $r<r_1$ form the fixed
+initial segment absorbed at the end of A4. For all $r\ge r_1$, the tail infima
+increase weakly (even for irregular entropy growth), $K_r\le a_r\le r/4$, and
 $K_r(H_r+\log N+1)/N=O(\sqrt{(H_r+r+1)/N})\to0$. This use of the
 **future** entropy of $C$ can be noneffective.
 
 On the countable product space take independent Bernoulli variables
-$\xi_m$ on odd $m\ge3$ with means
+$\xi_m$ on odd $m\ge3$ with means (using the natural logarithm $\ln$)
 
 ~~~math
-p_m=q_s=\frac{\log K_s}{K_s}\quad(3^s\le m<3^{s+1}).
+p_m=q_s=\frac{\ln K_s}{K_s}\quad(3^s\le m<3^{s+1}).
 ~~~
 
 Set all other bits and their means to zero, and let $D$ select the ones.
@@ -292,7 +294,10 @@ inferring equidistribution on a subsequence from an unrestricted mean.
 ### All integer bases by a moving window
 
 Here is a separate proof for each integer $b\ge2$. Put
-$\alpha=\log_3 b>1/2$, $x=\alpha n$ and use the shell $N\le x<3N$.
+$\alpha=\log_3 b>1/2$, $x=\alpha n$ and use the rescaled shell $N\le x<3N$.
+Rescaling the observation shell to $N\le\alpha n<3N$ keeps $b^n=3^x<3^{3N}$
+throughout shell $r$, which is why the same $3^{-4N}$-net suffices for every
+base $b\ge2$ (including $b>3$ such as $b=10$).
 Its length in observation indices is at most $4N+1$. Use the same
 $N,K,p$, law and net. Set
 
@@ -320,12 +325,13 @@ $O_{b,h}(NK^{3/2})$, enough for $o(N)$ exceptional starts.
 Let $Q=\lfloor\sqrt N\rfloor$. By putting the $Q+1$ fractional
 parts of $i\alpha/2$, $0\le i\le Q$, into $Q$ equal bins, take
 $1\le q\le Q$ and $a\in\mathbb Z$ with $|q\alpha-2a|\le2/Q$.
-On a residue class $n\equiv d\bmod q$ the $v$ mesh has step
+On a residue class $n\equiv d\bmod q$ (writing $n=d+qk$) the $v$ mesh has step
 $\Delta=\alpha q/N$, and $\theta$ is exactly the representative in
 $[0,2)$ of $c+Av$ modulo 2, where
 
 ~~~math
-c=2ad/q-r,\qquad A=(\alpha-2a/q)N/\alpha .
+c=2ad/q-r,\qquad A=(\alpha-2a/q)N/\alpha,\qquad
+c+Av=\frac{2ad}{q}-r+x-\frac{2an}{q}=x-r-2ak\equiv x-r\pmod2.
 ~~~
 
 In particular $\Delta(1+|A|)=O_b(N^{-1/2})$.
@@ -339,23 +345,24 @@ and on each smooth piece
 T'=T\,g(v),\qquad g(v)=A\log 3-1/v,\qquad g'(v)=1/v^2\ge1/9.
 ~~~
 
-**Integral.** If $|A|\ge2$, then $|g|\ge |A|/2$. Change variables
+**Integral.** Uniformly in the offset $c$, if $|A|\ge2$, then $|g|\ge |A|/2$. Change variables
 on each monotone piece. The integral of $|F_1|^2$ over $[1/3,9]$
 is at most $9K$ by periodicity and orthogonality. Thus each piece
 costs $O(K/|A|)$, or $O(K)$ altogether. If $|A|<2$, the set
 $|g|<K^{-1/2}$ has length at most $18K^{-1/2}$. There $G\le K^2$.
 Off this set there are boundedly many monotone pieces with
 $|T'|\ge K^{-1/2}/3$, so the same substitution gives total
-$O(K^{3/2})$. This estimate includes the possible stationary point.
+$O(K^{3/2})$, again uniformly in $c$. This estimate includes the possible stationary point.
 
 **Discrete sum.** On smooth pieces $|G'|=O_h(K9^K(1+|A|))$,
 and each reset contributes at most $2K^2$ to total variation, even
 if a sample lands exactly there. Thus the variation on $[1,3]$ is
 $O_h((1+|A|)K9^K)$. The difference between $\Delta$ times the
 mesh sum and the integral is at most $\Delta$ times the variation
-plus $2\Delta K^2$ for the ends. Indeed, integrate the oscillation
-on each full mesh cell and bound the two leftover lengths by
-$\Delta$ each. The error is $O_{b,h}(K9^K/\sqrt N)=O_{b,h}(K)$.
+plus $3\Delta K^2$ for the ends (including any last sample cell that
+extends past $v=3$). Indeed, integrate the oscillation
+on each full mesh cell inside $[1,3]$ and bound the leftover boundary
+and last-cell contributions by at most $3\Delta K^2$ total. The error is $O_{b,h}(K9^K/\sqrt N)=O_{b,h}(K)$.
 Summing over the $q$ residues uses $q/\Delta=N/\alpha$, proving
 the asserted bound. In particular only $O_{b,h}(N/\sqrt K)$
 starts exceed the $K/2$ threshold. A3 now gives a total conditional
@@ -548,7 +555,10 @@ equality test.
 The minimum tends to zero uniformly over earlier choices. Indeed
 for any fixed positive tolerance the concentration bound of the
 moving-window proof holds conditional on all earlier shells.
-Its constants in the centered estimate use only $\alpha>1/2$,
+Every "eventually" threshold and constant in the moving-window
+concentration estimate (progression length, $8K\alpha-2\ge3K$,
+cut bounds, $4N+1$ observations, and dropped-start count) depends
+only on $\alpha=\log_3 b>1/2$ and is therefore uniform over $2\le b\le r$,
 so the additional union costs at most $2r^2$. The resulting
 probability tends to zero by the entropy condition. The relative
 count test also fails with probability tending to zero by

@@ -8,7 +8,7 @@ from sys import stdout
 SAMPLES = (16, 64, 256)
 LIMIT = max(SAMPLES)
 FAC = [factorial(j) for j in range(LIMIT + 1)]
-CASES = [(t, s) for t in (0, 1) for s in (0, 1, -1)]
+CASES = [(Q(t), Q(s)) for t in (0, 1) for s in (0, 1, -1)] + [(Q(1, 3), Q(-5, 7))]
 
 
 def need(ok, context):
@@ -76,9 +76,10 @@ def run(t, s, a, h, exp, ref):
     b = [(1+t)*exp[k] - t*at(exp, k-1) + (poly[k] if k < 3 else 0)
          for k in range(LIMIT + 1)]
     bound = 27*(1+4*abs(t)) + sum(abs(v)*3**j for j, v in enumerate(poly))
+    d_clear = lcm(t.denominator, s.denominator)
     total, common = Q(0), 1
     old = None
-    emit(f"t={t} s={s} B2={interval(bl, bu)} derivative={interval(dl, du)} M={bound}")
+    emit(f"t={t} s={s} d={d_clear} B2={interval(bl, bu)} derivative={interval(dl, du)} M={bound}")
     for n in range(LIMIT + 1):
         common = lcm(common, 2*n, 2*n+1) if n else 1
         c = sum(b[k]*a[n-k] for k in range(n+1))
@@ -86,7 +87,7 @@ def run(t, s, a, h, exp, ref):
         from_h += sum(v*at(a, n-j) for j, v in enumerate(poly))
         need(c == from_h, ("convolution", t, s, n))
         total += c
-        need((FAC[n]*common) % lcm(c.denominator, total.denominator) == 0,
+        need((d_clear*FAC[n]*common) % lcm(c.denominator, total.denominator) == 0,
              ("denominators", t, s, n))
         need(abs(c) <= bound*a[n], ("coefficient", n))
         radius = Q(bound, 2**n)
