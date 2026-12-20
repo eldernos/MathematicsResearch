@@ -385,6 +385,7 @@ def count_intersecting_histories_mod1(
     counts: dict[int, int] = {}
     for lo, hi in intervals:
         # Scale by b^n: open interval (lo * grid, hi * grid)
+        require((hi - lo) * grid < 1, "tail enclosure width must be smaller than b^(-n)")
         # Integer cell c is hit iff (c, c + 1) intersects (lo * grid, hi * grid),
         # i.e. c < hi * grid and c + 1 > lo * grid.
         # Strict inequality c + 1 > lo * grid <=> c >= floor(lo * grid)
@@ -392,7 +393,7 @@ def count_intersecting_histories_mod1(
         # Strict inequality c < hi * grid <=> c <= ceil(hi * grid) - 1
         c_max = (hi.numerator * grid + hi.denominator - 1) // hi.denominator - 1
         require(c_min <= c_max, "open interval must hit at least one cell")
-        require(c_max - c_min <= 2, "tail enclosure width must be smaller than b^(-n)")
+        require(c_max - c_min <= 1, "open interval narrower than b^(-n) hits at most 2 cells")
         seen_mod: set[int] = set()
         for c in range(c_min, c_max + 1):
             seen_mod.add(c % grid)
@@ -410,12 +411,17 @@ def check2_small_pools_with_carries(cfg: dict, all_primes: list[int]) -> None:
         "expected binary class sizes [2, 2, 2, 5]",
     )
     bin_intervals: list[tuple[Fraction, Fraction]] = []
-    # Also track the two carry-exceedance witnesses at b = 2:
-    # (a) j=0 with p_1=2, p_2=3 => U_2 > 1
-    # (b) j=1 with p_1=3, p_2=2 => Tail_1 > 2^(-S_1) = 1/4 while U_2 < 1
+    # Also track the two carry-exceedance witnesses at b = 2 and the (3, 2, 7, 5) regression:
+    # (a) j=0 with p_1=2, p_2=3 => U_2 > 7/6 > 1
+    # (b) j=0 with p_1=3, p_2=2 => 91/96 < 206249/215040 < U_2 < 104521/107520 < 47/48 < 1,
+    #     with prefix (3, 2, 7, 5) satisfying U_2 < 103177/107520 < 29/30
+    # (c) j=1 with p_1=3, p_2=2 => Tail_1 > 163/560 > 1/4 = 2^(-S_1)
     min_u2_when_p1_eq_2 = Fraction(10, 1)
     max_u2_when_p1_eq_2 = Fraction(0, 1)
+    min_u2_when_p1_eq_3 = Fraction(10, 1)
     max_u2_when_p1_eq_3 = Fraction(0, 1)
+    max_u2_when_3275 = Fraction(0, 1)
+    count_3275 = 0
     min_tail1_when_32 = Fraction(10, 1)
     max_tail1_when_32 = Fraction(0, 1)
 
@@ -443,8 +449,14 @@ def check2_small_pools_with_carries(cfg: dict, all_primes: list[int]) -> None:
                 max_u2_when_p1_eq_2 = hi
         else:
             require(seq[0] == 3, "p_1 in binary must be 2 or 3")
+            if lo < min_u2_when_p1_eq_3:
+                min_u2_when_p1_eq_3 = lo
             if hi > max_u2_when_p1_eq_3:
                 max_u2_when_p1_eq_3 = hi
+            if seq[:4] == [3, 2, 7, 5]:
+                count_3275 += 1
+                if hi > max_u2_when_3275:
+                    max_u2_when_3275 = hi
             if seq[1] == 2:
                 t1_lo = lo - first_term
                 t1_hi = hi - first_term
@@ -454,16 +466,68 @@ def check2_small_pools_with_carries(cfg: dict, all_primes: list[int]) -> None:
                     max_tail1_when_32 = t1_hi
 
     require(len(bin_intervals) == 960, "960 binary prefix permutations")
+    require(count_3275 == 240, "240 histories extending (3, 2, 7, 5)")
+    # Direct 4-term envelope on (3, 2, 7, 5): alpha_4 + 2^-10 = 103177/107520 < 29/30
+    u2_3275_env_hi = (
+        Fraction(2, 3)
+        + Fraction(1, 4)
+        + Fraction(1, 28)
+        + Fraction(1, 160)
+        + Fraction(1, 1024)
+    )
+    require(
+        u2_3275_env_hi == Fraction(103177, 107520)
+        and max_u2_when_3275 < u2_3275_env_hi < Fraction(29, 30),
+        "(3, 2, 7, 5) regression witness U_2 < 103177/107520 < 29/30",
+    )
     require(
         Fraction(7, 6) < min_u2_when_p1_eq_2 and max_u2_when_p1_eq_2 < Fraction(5, 4),
         "p_1=2 witness 7/6 < U_2 < 5/4",
     )
-    require(max_u2_when_p1_eq_3 < Fraction(1, 1), "p_1=3 witness U_2 < 1")
+    require(
+        Fraction(91, 96) < Fraction(206249, 215040) < min_u2_when_p1_eq_3
+        and max_u2_when_p1_eq_3 < Fraction(104521, 107520) < Fraction(47, 48) < Fraction(1, 1),
+        "p_1=3 repaired two-sided witness 206249/215040 < U_2 < 104521/107520 < 1",
+    )
     require(
         Fraction(1, 4) < Fraction(163, 560) < min_tail1_when_32
         and max_tail1_when_32 < Fraction(5, 16),
         "p_1=3,p_2=2 witness 1/4 < Tail_1 < 5/16 = (1 + 2^-2)*2^-S_1",
     )
+
+    # Finite telescoping tail lemma test (Lean Target 2 with tail.Nodup + [2,2] duplicate control)
+    def finite_tail_val(b_val: int, s_j: int, tail_seq: list[int]) -> Fraction:
+        s_cur = s_j
+        tot = Fraction(0, 1)
+        for q in tail_seq:
+            kq = base_length(q, b_val)
+            tot += Fraction(b_val ** (kq - 1), q * (b_val**s_cur))
+            s_cur += kq
+        return tot
+
+    require(
+        finite_tail_val(2, 0, [2, 2]) == Fraction(5, 4),
+        "duplicate tail [2, 2] hits tau = 5/4 showing tail.Nodup is necessary",
+    )
+    nodup_tail_checks = 0
+    sample_primes = [2, 3, 5, 7, 11]
+    for b_t in (2, 3, 4, 5, 6):
+        for s_j in (0, 2, 5):
+            for r_len in (1, 2, 3, 4):
+                for tail_tup in itertools.permutations(sample_primes, r_len):
+                    tail_list = list(tail_tup)
+                    t_val = finite_tail_val(b_t, s_j, tail_list)
+                    tau_val = (
+                        Fraction(1, 1) + Fraction(1, b_t * b_t)
+                        if b_t in tail_list
+                        else Fraction(1, 1)
+                    )
+                    scale = Fraction(1, b_t**s_j)
+                    require(
+                        Fraction(1, b_t) * scale < t_val < tau_val * scale,
+                        f"finite_continuing_tail_bounds failed at b={b_t}, S_j={s_j}, tail={tail_list}",
+                    )
+                    nodup_tail_checks += 1
 
     bin_class_sizes = [0, 2, 2, 2, 5]
     max_bin_ratio = Fraction(0, 1)
@@ -515,13 +579,16 @@ def check2_small_pools_with_carries(cfg: dict, all_primes: list[int]) -> None:
         )
 
     u2_lo_s, u2_hi_s = format_outward_decimal_9(min_u2_when_p1_eq_2, max_u2_when_p1_eq_2)
+    u2_3_lo_s, u2_3_hi_s = format_outward_decimal_9(min_u2_when_p1_eq_3, max_u2_when_p1_eq_3)
     t1_lo_s, t1_hi_s = format_outward_decimal_9(min_tail1_when_32, max_tail1_when_32)
     print(
-        f"[PASS] Check 2 (exhaustive small-pool permutations & carries): "
+        f"[PASS] Check 2 (exhaustive small-pool enclosures & carries): "
         f"binary 960 histories (S_11=43, n=1..{cfg['binary_max_prefix_n']}, "
-        f"max exact/bound={max_bin_ratio}), p_1=2 wrap witness U_2 in [{u2_lo_s}, {u2_hi_s}] subset (7/6, 5/4), "
-        f"p_1=3,p_2=2 tail-exceedance witness Tail_1 in [{t1_lo_s}, {t1_hi_s}] subset (1/4, 5/16); "
-        f"ternary 720 histories (S_9=22, n=1..{cfg['ternary_max_prefix_n']}), max U_3 < 47/54 < 1"
+        f"max enclosure_upper/bound={max_bin_ratio}), p_1=2 wrap witness U_2 in [{u2_lo_s}, {u2_hi_s}] subset (7/6, 5/4), "
+        f"p_1=3 range [{u2_3_lo_s}, {u2_3_hi_s}] subset (206249/215040, 104521/107520) (with (3,2,7,5) < 103177/107520 < 29/30), "
+        f"p_1=3,p_2=2 Tail_1 in [{t1_lo_s}, {t1_hi_s}] subset (1/4, 5/16); "
+        f"ternary 720 histories (S_9=22, n=1..{cfg['ternary_max_prefix_n']}), max U_3 < 47/54 < 1; "
+        f"{nodup_tail_checks} Nodup finite-tail checks (+ [2,2] duplicate control)"
     )
 
 
@@ -712,31 +779,51 @@ def check4_radix_transfer_and_restricted(cfg: dict, all_primes: list[int]) -> No
             )
             if m_k >= 1:
                 require(q_k**m_k < b ** (s_k * m_k), "Q_k^m_k < b^(s_k * m_k) strict inequality")
+            else:
+                require(
+                    (b, k) == (2, 1) and multinom == 1 == q_k**m_k == b ** (s_k * m_k),
+                    "empty class (b,k)=(2,1) attains non-strict 0 <= 0 in (3.4)",
+                )
             # Lower-bound ingredient: prod_u (m_{k,u}!) <= b^((k - s_k) * m_k)
             require(
                 prod_fact <= b ** ((k - s_k) * m_k),
                 "prod(m_{k,u}!) <= b^((k - s_k)*m_k) failed",
             )
 
-            # Partial-prefix multinomial check across all 1 <= R <= m_k
-            running_r = 0
-            completed_fact_prod = 1
-            for c in sizes:
-                for r_star in range(1, c + 1):
-                    running_r += 1
-                    partial_fact_prod = completed_fact_prod * math.factorial(r_star)
-                    r_fact = math.factorial(running_r)
-                    require(r_fact % partial_fact_prod == 0, "partial multinomial integrality")
-                    require(
-                        (r_fact // partial_fact_prod) <= (q_k**running_r),
-                        "partial multinomial <= Q_k^R failed",
-                    )
-                    partial_cuts_checked += 1
-                completed_fact_prod *= math.factorial(c)
-            require(running_r == m_k, "partial sweep total R == m_k")
+            # Partial-prefix multinomial check across all 1 <= R <= m_k under 5 bucket orders
+            # (including hostile empty-first / singleton-first / reverse orders)
+            u_sorted = sorted(bucket_counts)
+            candidate_orders = [
+                sizes,
+                list(reversed(sizes)),
+                sorted(sizes),
+                sorted(sizes, reverse=True),
+                [bucket_counts[u] for u in u_sorted if u % 2 == 1]
+                + [bucket_counts[u] for u in u_sorted if u % 2 == 0],
+            ]
+            for ordered_sizes in candidate_orders:
+                running_r = 0
+                partial_multinom = 1
+                q_pow_r = 1
+                for c in ordered_sizes:
+                    for r_star in range(1, c + 1):
+                        running_r += 1
+                        q_pow_r *= q_k
+                        scaled = partial_multinom * running_r
+                        require(scaled % r_star == 0, "partial multinomial integrality")
+                        partial_multinom = scaled // r_star
+                        require(
+                            partial_multinom <= q_pow_r,
+                            "partial multinomial <= Q_k^R failed",
+                        )
+                        partial_cuts_checked += 1
+                require(
+                    running_r == m_k and partial_multinom == multinom,
+                    "partial sweep total R == m_k and full multinomial cross-check",
+                )
             bucket_classes_checked += 1
 
-            if (b, k) in ((2, 4), (2, 9), (2, 16), (3, 9), (7, 1), (10, 4)):
+            if (b, k) in ((2, 1), (2, 4), (2, 9), (2, 16), (3, 9), (7, 1), (10, 4)):
                 highlight_rows.append(
                     f"(b={b},k={k},s={s_k},m={m_k},Q={q_k}:empty={n_empty},single={n_single})"
                 )
@@ -744,7 +831,7 @@ def check4_radix_transfer_and_restricted(cfg: dict, all_primes: list[int]) -> No
     print(
         f"[PASS] Check 4 (radix transfer & restricted sqrt(k)-prefix buckets): "
         f"{cover_checks} cylinder covers (max cells={max_cells_needed} <= 2); "
-        f"{bucket_classes_checked} (b,k) bucket partitions & {partial_cuts_checked} partial cuts verified "
+        f"{bucket_classes_checked} (b,k) bucket partitions & {partial_cuts_checked} partial cuts across 5 bucket orders verified "
         f"(empty={total_empty_buckets}, singleton={total_singleton_buckets}, 2..b sparse={total_sparse_buckets}); "
         f"samples {' '.join(highlight_rows)}"
     )
@@ -830,16 +917,57 @@ def check5_natural_order_and_moving_offset_control(cfg: dict, all_primes: list[i
                 break
         require(first_diff != -1, f"expected U_b^nat and C_b^rec to diverge on prefix for b={b}")
 
+    # Adversarial fixed-offset span control at (b, k) = (5, 3):
+    # Six primes in P_3(5) land in [0, 5^-(3-1)) = [0, 1/25) (6 > b=5, <= b^2=25),
+    # whereas k-digit resolution [0, 1/125) with tail envelope (5^-4, 5^-3) caps at <= 3 <= b=5.
+    cls_5_3 = prime_length_class(5, 3, all_primes)
+    six_primes = [97, 101, 103, 107, 109, 113]
+    require(all(p in cls_5_3 for p in six_primes), "six primes must lie in P_3(5)")
+    span_5_3 = Fraction(25, 97) - Fraction(25, 113)
+    require(
+        span_5_3 == Fraction(400, 10961) < Fraction(1, 25),
+        "b=5,k=3 six-prime reciprocal span < 1/25",
+    )
+    eta_5_3 = Fraction(1, 125)
+    require(
+        Fraction(1, 625) < eta_5_3 < Fraction(1, 125) * (1 + Fraction(1, 25)),
+        "admissible scaled tail eta = 1/125 for b=5,k=3",
+    )
+    phi_5_3 = 1 - Fraction(25, 113) - eta_5_3
+    hits_km1 = sum(
+        1 for p in cls_5_3 if Fraction(0, 1) <= frac_part(phi_5_3 + Fraction(25, p) + eta_5_3) < Fraction(1, 25)
+    )
+    require(
+        6 <= hits_km1 <= 25 and hits_km1 > 5,
+        f"b=5,k=3 (k-1)-digit fixed-offset hits={hits_km1} must exceed b=5 and obey <= b^2=25",
+    )
+    pts_5_3 = [frac_part(Fraction(25, p)) for p in cls_5_3]
+    arc_k_5_3 = Fraction(1, 125) + (Fraction(1, 1) - Fraction(1, 5)) * Fraction(1, 125)
+    hits_k_max = exact_circle_window_max(pts_5_3, arc_k_5_3)
+    require(hits_k_max <= 3 <= 5, "b=5,k=3 full k-digit envelope cap <= (b+1)/2 = 3 <= b")
+
+    # Orbit-inconsistency witness in binary natural order (p_1=2, p_2=3, k_1=k_2=2):
+    # Artificial local remainders y_1 = Tail_1^nat and y_2 = 4 * Tail_2^nat satisfy
+    # 4*y_1 - y_2 = 4*(2/(3*4) + Tail_2^nat) - 4*Tail_2^nat = 2/3 (not an integer!).
+    orbit_defect_b2 = 4 * Fraction(2, 3 * 4)
+    require(
+        orbit_defect_b2 == Fraction(2, 3) and orbit_defect_b2.denominator != 1,
+        "binary artificial slot remainders cannot form one real orbit (4*y_1 - y_2 = 2/3)",
+    )
+
     print(
-        f"[PASS] Check 5 (natural-order incoming offsets & adversarial moving-offset control): "
-        f"{control_slots_checked} slots verified across b in {bases}; "
+        f"[PASS] Check 5 (natural-order incoming offsets & moving-offset scope controls): "
+        f"{control_slots_checked} slots verified across b in {bases}, "
+        f"b=5,k=3 (k-1)-digit witness hits={hits_km1} in (5, 25] (k-digit max={hits_k_max} <= 5), "
+        f"binary orbit defect 4*y_1-y_2=2/3; "
         f"first certified digit divergence U_b^nat vs C_b^rec at {', '.join(first_diff_places)}"
     )
 
 
 def blz_delta(ell: int, omega: Fraction, lam: Fraction) -> Fraction:
     """Return Delta_{ell, omega}(lam)^(ell - 1) = (lam/2 - 1/4)^ell / R_{ell+1, omega}(lam)
-    from equations (4) and (6) of Bazzanella-Languasco-Zaccagnini (arXiv:0809.2967v1).
+    from equations (6) and (7) of Bazzanella-Languasco-Zaccagnini (arXiv:0809.2967v1;
+    published Trans. Amer. Math. Soc. 362 (2010), (1.6)-(1.7)).
     """
     require(ell >= 2 and omega > 1 and lam > Fraction(1, 2), "blz_delta domain")
     stirling = [[0] * (ell + 2) for _ in range(ell + 2)]
@@ -865,7 +993,8 @@ def blz_delta(ell: int, omega: Fraction, lam: Fraction) -> Fraction:
 
 def blz_delta_tilde(ell: int, omega: Fraction, lam: Fraction) -> Fraction:
     """Conditional k-tuple counterpart tilde_Delta_{ell, omega}(lam)^(ell - 1)
-    from equations (7) and (8) of arXiv:0809.2967v1.
+    from equations (8) and (9) under assumption (18) of arXiv:0809.2967v1
+    (published (1.8)-(1.9)).
     """
     require(ell >= 2 and omega > 1 and lam > 0, "blz_delta_tilde domain")
     stirling = [[0] * (ell + 2) for _ in range(ell + 2)]
@@ -882,11 +1011,12 @@ def blz_delta_tilde(ell: int, omega: Fraction, lam: Fraction) -> Fraction:
 
 
 def blz_lambda_formula(delta_val: Fraction, nu: Fraction, b_const: Fraction) -> Fraction:
-    """Equation (11) of arXiv:0809.2967v1:
-    lambda(Delta) = (1 - Delta)^(-1) * (1 - nu * Delta + (1 - Delta)^2 / (2 * B)).
-    Note derivative d/dDelta is (1 - nu)/(1 - Delta)^2 - 1/(2*B) > 0 whenever 1 - nu > 1/(2*B),
-    i.e. nu < 1 - 1/(2*B), which is strictly satisfied on the domain (1/2, 1 - 1/(2*B))
-    and (0, 1/2) for B = 1! Hence lambda(Delta) is STRICTLY INCREASING in Delta!
+    """Right endpoint of equation (12) / interval (13) of arXiv:0809.2967v1 (published (1.12)-(1.13)):
+    lambda_*(Delta) = (1 - Delta)^(-1) * (1 - nu * Delta + (1 - Delta)^2 / (2 * B)).
+    In Theorem 3 eq. (10), c_2(B, lambda) > 0 holds for lambda strictly below lambda_*(Delta)
+    (at lambda = lambda_*(Delta) the squared numerator of c_2 vanishes for that witness; eq. (11)
+    in BLZ is the second moment of prime gaps). Derivative d/dDelta is (1 - nu)/(1 - Delta)^2 - 1/(2*B) > 0
+    whenever nu < 1 - 1/(2*B), satisfied on (1/2, 1 - 1/(2*B)) and on (0, 1/2) for B = 1.
     """
     require(0 < delta_val < 1, "delta_val in (0, 1)")
     require(1 - nu > Fraction(1, 2) / b_const, "monotonicity domain nu < 1 - 1/(2B)")
@@ -961,11 +1091,11 @@ def check6_binary_gap_excess_and_thresholds(cfg: dict, all_primes: list[int]) ->
                     0 <= len_jump_delta <= lens_ext[m_ptr - 1] - lens_ext[0] <= base_length(n, b) - 1,
                     f"length-jump telescoping bound failed at b={b}, N={n}",
                 )
-                # Sandwich against E_b^comp(N) + (N - e_{pi(N)})_+
+                # Sandwich against E_b^comp(N) + (N - e_{pi(N)})_+: repaired bound <= 2 * k_b(N)
                 tail_pi = max(0, n - es_ext[pi_ptr - 1]) if pi_ptr >= 1 else n
                 diff_sandwich = abs(uncov_running - (comp_pure_excess + tail_pi))
                 require(
-                    diff_sandwich <= 2 * base_length(n, b) + 2,
+                    diff_sandwich <= 2 * base_length(n, b),
                     f"completed-gap sandwich failed at b={b}, N={n}: diff={diff_sandwich}",
                 )
 
@@ -1056,15 +1186,31 @@ def check6_binary_gap_excess_and_thresholds(cfg: dict, all_primes: list[int]) ->
     )
     require(blz_c_lo > lam_bin_hi, "conditional k-tuple threshold strictly exceeds 1/ln(2)")
 
+    # Ding-Li-Zhang (arXiv:2612.11137v2 Thm 1.4, external preprint input) C=2 multiplier bracket:
+    # 2 - 1/ln(2) in (0.557304959, 0.557304960) > 0, and for X >= 128 (X/2 >= 64 = 2^6),
+    # (2 - 1/ln(2)) * ln(X/2) - 2 >= 12*ln(2) - 8 > 0.317766 > 0.
+    dlz_mult_lo = Fraction(2, 1) - lam_bin_hi
+    dlz_mult_hi = Fraction(2, 1) - lam_bin_lo
+    require(
+        Fraction(557304959, 10**9) < dlz_mult_lo < dlz_mult_hi < Fraction(557304960, 10**9),
+        "Ding-Li-Zhang C=2 gap-excess multiplier 2 - 1/ln(2) bracket",
+    )
+    require(
+        12 * ln2_lo - 8 > Fraction(317766, 10**6),
+        "positivity of (2 - 1/ln(2))*ln(X/2) - 2 for all X >= 128",
+    )
+
     lb_lo_s, lb_hi_s = format_outward_decimal_9(lam_bin_lo, lam_bin_hi)
     bu_lo_s, bu_hi_s = format_outward_decimal_9(blz_u_lo, blz_u_hi)
     bc_lo_s, bc_hi_s = format_outward_decimal_9(blz_c_lo, blz_c_hi)
+    dlz_lo_s, dlz_hi_s = format_outward_decimal_9(dlz_mult_lo, dlz_mult_hi)
     print(
-        f"[PASS] Check 6 (binary gap-excess identity, finite diagnostics & BLZ thresholds): "
-        f"exact all-N identity & sandwich verified for N=1..{max_n} across b in {cfg['all_N_identity_bases']}; "
+        f"[PASS] Check 6 (binary gap-excess identity, finite diagnostics & threshold brackets): "
+        f"exact all-N identity & <=2*k_b(N) sandwich verified for N=1..{max_n} across b in {cfg['all_N_identity_bases']}; "
         f"finite binary diagnostics (NOT asymptotic evidence) [{'; '.join(diag_reports)}]; "
-        f"1/ln(2) in [{lb_lo_s}, {lb_hi_s}] vs Cheer-Goldston 1977/1727 and BLZ (arXiv:0809.2967v1 Thm 3) "
-        f"unconditional [{bu_lo_s}, {bu_hi_s}] (shortfall > 0.297336294) vs conditional k-tuple [{bc_lo_s}, {bc_hi_s}]"
+        f"1/ln(2) in [{lb_lo_s}, {lb_hi_s}], 2-1/ln(2) in [{dlz_lo_s}, {dlz_hi_s}] vs "
+        f"Cheer-Goldston 1977/1727 and BLZ (arXiv:0809.2967v1 Thm 3 eq. (12)) witness "
+        f"[{bu_lo_s}, {bu_hi_s}] (shortfall > 0.297336294) & k-tuple witness [{bc_lo_s}, {bc_hi_s}]"
     )
 
 
