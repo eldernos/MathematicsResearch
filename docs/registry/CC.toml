@@ -1519,3 +1519,17 @@ input_sources = ["anderson-2026"]
 inputs = ["Christopher Anderson, First-order discrepancy of the Copeland–Erdős decimal, alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1 (2026).", "Prime number theorem, Siegel–Walfisz, Vaughan’s exponential sum estimate and the Erdős–Turán inequality."]
 computation = ["notes/phase76/prime-first-order/Primes/verify.py", "notes/phase76/prime-first-order/Primes/Constants.py", "notes/phase76/prime-first-order/Primes/AllDigits.py", "notes/phase76/prime-first-order/Primes/Tighter.py"]
 related = ["GF-564"]
+
+[[result]]
+id = "CC-71"
+title = "Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series"
+topic = "classical"
+group = "erdos-borwein-lambert"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean"
+statement = "For any real x, integers k ≥ 1, L, n, v with k − 1 + n ≤ kL, and real table p on Fin ((2ᵏ)ᴸ): (1) wordFreq 2 n x v (kM) equals the exact finite weighted sum of base-2ᵏ aligned word frequencies against the k-offset score (complete_blocks), and dropping R final starts changes the frequency by at most R/(A + R) (remainder_bound), while exchanging starts 1..M for 0..M − 1 costs at most 1/M (wordFreq_shift_one_bound); (2) assuming only the explicit cellwise premise AlignedLaw on nonzero-score cells, wordFreq 2 n x v converges to ∑_w p(w) score(w) (overlapping), and to a whenever each of the k offsets has marginal sum a under p (overlapping_of_offsetMass)."
+scope = "Kernel-verified implication in NormalityChecker/Phase79LambertTransfer.lean using standard axioms only; no arithmetic aligned-law convergence or doubling invariance is postulated. The accompanying note notes/phase79/Lambert/README.md audits Ringer 2612.01141v1 (confirming Corollary 3.13, Lemma 3.7, Theorem 3.6), traces six Lambert rows to BC-37, BC-38, BC-39, EOP-06 and CC-69, gives an independent paper re-derivation of atomlessness and full support, and derives a formal sufficient Phase 80 TV budget (0.0015 < 0.00159613) while noting that its 3⁹⁹ residue coordinate forces M ≥ 0.999·3⁹⁹."
+lean = ["NormalityChecker.Phase79LambertTransfer.alignedLaw_of_all_cells", "NormalityChecker.Phase79LambertTransfer.complete_blocks", "NormalityChecker.Phase79LambertTransfer.remainder_bound", "NormalityChecker.Phase79LambertTransfer.wordFreq_shift_one_bound", "NormalityChecker.Phase79LambertTransfer.overlapping", "NormalityChecker.Phase79LambertTransfer.overlapping_of_offsetMass"]
+proof = ["notes/phase79/Lambert/README.md", "notes/phase79/Results.md"]
+computation = ["notes/phase79/Lambert/check.py"]
+related = ["CC-51", "CC-52", "CC-67", "CC-68", "CC-69"]

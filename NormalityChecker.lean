@@ -265,3 +265,6 @@ public import NormalityChecker.Phase77Score
 public import NormalityChecker.Phase77Tag
 public import NormalityChecker.Phase78Multipliers
 public import NormalityChecker.Phase78PrimeBlocks
+public import NormalityChecker.Phase79GridRuns
+public import NormalityChecker.Phase79LambertTransfer
+public import NormalityChecker.Phase79TailsTransfer

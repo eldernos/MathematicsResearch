@@ -98,6 +98,9 @@ import NormalityChecker.Phase77Score
 import NormalityChecker.Phase77Tag
 import NormalityChecker.Phase78Multipliers
 import NormalityChecker.Phase78PrimeBlocks
+import NormalityChecker.Phase79GridRuns
+import NormalityChecker.Phase79LambertTransfer
+import NormalityChecker.Phase79TailsTransfer
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

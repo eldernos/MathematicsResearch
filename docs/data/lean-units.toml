@@ -146,7 +146,7 @@ modules = [
   "Phase73Graph", "Phase73Recurrence", "Phase73Results", "Phase73Sharp",
   "Phase73Transfer", "Phase74Allocation", "Phase74Blind", "Phase74Grid",
   "Phase74Pair", "Phase75Product", "Phase77Original", "Phase77Score",
-  "Phase77Tag", "Phase78Multipliers", "Phase78PrimeBlocks", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
+  "Phase77Tag", "Phase78Multipliers", "Phase78PrimeBlocks", "Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
   "PrimePowerGrid", "ProtectedPole", "RadixWidthLaw", "ReciprocalPeriodicity",
   "RepresentationSynthesis", "RetirementDenominator", "SignedBorrowClosure", "SignedLambertAsymmetry",
   "TaylorInnovationTails", "ToeplitzDeterminants",

@@ -10606,3 +10606,49 @@ inputs = ["Prime Number Theorem (Montgomery–Vaughan 2007, Theorem 6.9) for The
 input_sources = ["gpy-2011"]
 computation = ["notes/phase78/Primes/check_prime_blocks.py"]
 related = ["GF-590", "CC-70"]
+
+[[result]]
+id = "GF-592"
+title = "Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity"
+topic = "classical"
+group = "ternary-quadratic"
+quantifiers = ["eventually", "infinitely-often"]
+status = "paper"
+statement = "For ℓ ≥ 3, p + q√2 = (1 + √2)^ℓ, j = ⌊log₃(pq)⌋, i = j − 3, a₃ = {3ⁱp/q} and T_ℓ = 7 sin(2π a₃) + 4 cos(4π a₃): (1) every two successive rows obey max(|T_ℓ − 3|, |T_{ℓ+1} − 3|) > 1/400, so growing blocks with liminf mean below 3 + 1/800 force arbitrarily late strict successes; (2) eventual omission of digit 2 in ternary √2 forces ∑_{ℓ∈I}(T_ℓ − 3) ≥ (33N − 31)/64 on late blocks of length N, with the nine-trit finite form 64 ∑_{ℓ∈I}(T_ℓ − 3) ≥ 33N − 31 − 8361 C where C counts distinct digit-2 positions in [i_m + 1, i_n + 9], so a liminf block mean strictly below 3 + 33/64 forces recurring digit 2; (3) any q-grid sequence b_ℓ = m_ℓ/q_ℓ whose adjacent update error satisfies ‖b' − K b + ε h‖ < 1/(12q) on every sufficiently late edge satisfies b_ℓ = a_ℓ eventually, whereas rounded changed-initial-point controls achieve error < 5/q with opposite score signs."
+scope = "Paper proof using the kernel-verified reader GF-576 and GF-588 controls, plus finite exact certificates in notes/phase79/Pell/check.py (36 interval exclusions, 509 genuine updates and 130,305 subintervals of rows 3–512). Earns no unconditional arbitrarily late success on a genuine Pell, logarithm or Padé coordinate; pauses the recurrence route at Phase 79 close under the two-phase stop rule."
+proof = ["notes/phase79/Pell/README.md", "notes/phase79/Results.md"]
+computation = ["notes/phase79/Pell/check.py"]
+depends_on = ["GF-576", "GF-588"]
+related = ["GF-571", "GF-573", "GF-583"]
+
+[[result]]
+id = "GF-593"
+title = "Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer"
+topic = "discrepancy"
+group = "extremal-measures"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "For every integer base b ≥ 2, write P_b = ∑_p 1/(p bᵖ), T_b for the shifted finite reciprocal-prime blocks of GF-591, R_b = P_b − T_b (retaining b^(−(b+1)) when b is prime), and δ_b = max(0, 1 − 1/log b). If one member of (P_b, R_b) is base-b normal, then every weak-* limit measure of the other's base-b orbit dominates δ_b λ, every fixed base-b word w of length L has lower frequency liminf f_N(·; w) ≥ δ_b b^(−L), and D⁺(·; b) ≤ 1 − δ_b (non-vacuous for all b ≥ 3, including decimal δ₁₀ > 0.565705518 and ternary δ₃ > 0.089760773). In binary, shortening each prime block to ⌊α log₂ p⌋ bits for any fixed 0 < α < log 2 yields the same symmetric conditional transfer on (P₂, R_{2,α}) with δ_{2,α} = 1 − α/log 2 > 0, strict carry isolation < 1/3 outside Ũ(2, α), and uniform strict separation R_{2,α} − R₂ ≥ 1/512 witnessed at p = 5."
+scope = "The finite boundary-telescoping inequality, trimmed-run bijection and cardinality bounds, cut-at-zero two-way fractional-part coupling, prefix-count transfer, and finite shortened-binary decomposition with the sharp 1/512 witness at p = 5 are kernel-verified in Phase79TailsTransfer.lean. Infinite-series passage, ergodic restriction on o(N)-boundary start sets, carry bounds and PNT densities are paper proofs; standalone bounds on P_b, R_b or R_{2,α} remain conditional on unproved normality premises."
+lean = ["NormalityChecker.Phase79TailsTransfer.boundary_telescope", "NormalityChecker.Phase79TailsTransfer.runStarts_image", "NormalityChecker.Phase79TailsTransfer.trimmedCenters_card", "NormalityChecker.Phase79TailsTransfer.fract_coupling", "NormalityChecker.Phase79TailsTransfer.prefix_coupling", "NormalityChecker.Phase79TailsTransfer.shortBlock_full", "NormalityChecker.Phase79TailsTransfer.shortBlock_eq", "NormalityChecker.Phase79TailsTransfer.shortened_partial_sum_eq", "NormalityChecker.Phase79TailsTransfer.shortBlock_loss", "NormalityChecker.Phase79TailsTransfer.shortened_difference", "NormalityChecker.Phase79TailsTransfer.shortBlock_five", "NormalityChecker.Phase79TailsTransfer.shortened_difference_ge"]
+proof = ["notes/phase79/Tails/README.md", "notes/phase79/Results.md"]
+inputs = ["Prime Number Theorem (Montgomery–Vaughan 2007, Theorem 6.9) for uncovered-interval lower densities.", "Billingsley (1999, Theorems 2.1 and 5.1) for weak-* compactness and continuity-set convergence on the circle."]
+input_sources = []
+computation = ["notes/phase79/Tails/check_tails_transfer.py"]
+depends_on = ["GF-591"]
+related = ["GF-590", "OP-01", "LS-24"]
+
+[[result]]
+id = "GF-594"
+title = "Greedy β-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589"
+topic = "classical"
+group = "several-bases"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For real x > 1 and β > 1, the greedy β-expansion of x begins 10. iff max(√x, x − 1) < β < x, with initial fractional zero run L = ⌈−log(x − β)/log β⌉ − 1 (constant m − 1 on [β^(−m), min(β^(−m+1), β² − β))); upper approximants reflect via t ↦ A − t to working base A − β, with naive primitive polynomial height changing by at most the sharp factor K(d, A) = max_j ∑_{i≥j} C(i, j) A^(i−j) attained by 1 + t + … + tᵈ. The resulting limsup score along real algebraic approximants of degree ≤ d and H ≥ 2 reformulates 1 + w_d^{*,ℝ}(x) (equal to 1 + w_d*(x) for d ≤ 2). Real quadratic units are locally finite away from {0, ∞} (distance ≥ 0.203 from √2), while rational translates p/q + √2 have log-height cost 2 (score μ(x − √2)/2, counting exponent γ = 1). Finally, GF-589's integer-base separation lemma fails in non-integer bases (fract(φ·fract(3/2)) ≠ fract(3φ/2), and β = x = φ violates common_cut for all n ≥ 2), while rational bases u/v admit separation at threshold 1/((u + v)Q)."
+scope = "Paper proof with exact finite certificates in notes/phase79/Bases/check_bases.py. The limsup translation to Koksma's exponent is explicitly labeled a classical reformulation, not a new theorem; realness of external degree d ≥ 3 lower-bound approximants and β-normality remain open."
+proof = ["notes/phase79/Bases/README.md", "notes/phase79/Results.md"]
+inputs = ["Classical Diophantine approximation bounds (Schmidt LNM 785, Wirsing 1961, Davenport–Schmidt 1967, Sprindžuk 1969, Bugeaud 2002) cited for context and comparison only."]
+input_sources = []
+computation = ["notes/phase79/Bases/check_bases.py"]
+related = ["GF-589"]

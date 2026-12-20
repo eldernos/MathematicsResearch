@@ -2152,3 +2152,15 @@ folders = ["notes/phase78", "reviews/phase78"]
 receipts = []
 lean_modules = ["Phase78Multipliers", "Phase78PrimeBlocks"]
 results = ["GF-588", "GF-589", "GF-590", "GF-591", "LS-21", "LS-22"]
+
+[[phase]]
+key = "phase-79"
+kind = "phase"
+number = 79
+title = "Phase 79"
+headline = "Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) cost vs. o(X) digit-mass uniformity (kernel-verified finite core), symmetric conditional prime-tail transfer (kernel-verified finite core), explicit Lean Lambert transfer interface, algebraic-base zero-run/height study, and formal stop-rule pause of the recurrence route."
+review = "review/phases/79.html"
+folders = ["notes/phase79", "reviews/phase79"]
+receipts = []
+lean_modules = ["Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer"]
+results = ["GF-592", "GF-593", "GF-594", "LS-23", "LS-24", "CC-71"]

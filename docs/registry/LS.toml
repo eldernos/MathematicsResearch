@@ -491,3 +491,37 @@ proof = ["notes/phase78/Partitions/README.md", "notes/phase78/Results.md"]
 computation = ["notes/phase78/Partitions/checker.py"]
 depends_on = ["LS-19"]
 related = ["LS-15", "LS-21"]
+
+[[result]]
+id = "LS-23"
+title = "Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost"
+topic = "counterexamples"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "Q79 as posed is false, and so is its rapid-decay subcase 0 < γ_{k+1} ≤ 3^(−2k) γ_k: (1) the image C = {U(D) : D admissible} of all log*-admissible odd-index selectors is a fixed compact asymmetric Cantor set of upper box dimension 0 (not a binary subsum set C_γ) defeating every admissible D via y = U(D) ∈ C, extending to any fixed sublinear budget β(X) = o(X); (2) fixing N₁ = 16, N_{j+1} = N_j³, A = 5N², B = N³ and γ_k = 3^(−k²) + δ_{N,m} on slots k = N + m − 1 yields a single compact binary subsum set C_γ with γ_k 3^(k²) → 1, 0 < γ_{k+1} < 3^(−2k) γ_k and upper box dimension 0 such that every admissible D admits one witness y_D ∈ C_γ satisfying |y_D − U(D) − r_N 3^(−A)| ≤ (N/2 + 1) 3^(−B) at infinitely many empty scales, locking places A + 1 through B − h to all 0s or all 2s and defeating even simple normality in base 3; (3) any D ⊆ 𝒪 making y − U(D) simply normal in base 3 for all y ∈ C_γ satisfies d_D(X) > log₃(log₂(X)/4) − j₀(D) for all X ≥ 16, eventually dominating log* X."
+scope = "The finite grid-to-digit-run theorem (both signs, borrowing and negative inputs), digit-1 frequency bound ≤ A/(A + M), scale/slot inequalities and adjacent decay envelope are kernel-verified in Phase79GridRuns.lean. Compactness, upper box dimension 0, Cantor asymmetry, infinite-scale cancellation, the log-log cost bound and the single-encoding nonterminating variant are paper proofs with 3,575 exact checks in notes/phase79/Selection/checker.py. Whether any D serves C_γ at all, the optimal cost for {0}, Q79 for the LS-22 residual image Ψ, and the all-thin partition target remain open."
+lean = ["NormalityChecker.Phase79GridRuns.digit_zero_of_grid", "NormalityChecker.Phase79GridRuns.digit_two_of_grid", "NormalityChecker.Phase79GridRuns.digit_ne_one_of_grid", "NormalityChecker.Phase79GridRuns.count_one_of_grid", "NormalityChecker.Phase79GridRuns.freq_one_of_grid", "NormalityChecker.Phase79GridRuns.scale_bounds", "NormalityChecker.Phase79GridRuns.slot_gap", "NormalityChecker.Phase79GridRuns.adjacent_ratio"]
+proof = ["notes/phase79/Selection/README.md", "notes/phase79/Results.md"]
+inputs = ["Elementary Weyl/Fourier criteria, tower-function induction and exact binary-subsum construction on paper."]
+input_sources = []
+computation = ["notes/phase79/Selection/checker.py"]
+depends_on = ["LS-12", "LS-22"]
+related = ["LS-14", "LS-24"]
+
+[[result]]
+id = "LS-24"
+title = "Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean+paper"
+statement = "Let D be the log*-admissible selector given by LS-12 at the constant list 0, so −U(D) is normal in every base 3ᵗ (t ≥ 1). Write 𝒵 for the set of reals y whose Cesàro circle distance X⁻¹ ∑_{n < X} ‖3ⁿ y‖ tends to 0. Adding any element of ℚ + 𝒵 preserves full base-3 normality, so this single selector D makes y − U(D) normal in every base 3ᵗ for every y ∈ ℚ + 𝒵. In particular, for any nonnegative coefficient sequence with cumulative ternary digit mass M(X) = o(X), every binary subsum y ∈ C_γ lies in 𝒵 (covering γ_k = 3^(−k²) and γ_k = O(3^(−k²)) terminating by k² + o(k) with arbitrary overlaps and carries). The condition M(X) = o(X) cannot be weakened to liminf M(X)/X = 0 (witnessed by LS-23's B2, which has liminf M(X)/X = 0 and M(B_j) ≥ B_j/2), and is sufficient rather than necessary (witnessed by sparse differences 3^(−A_j) − 3^(−B_j))."
+scope = "The finite Weyl exponential perturbation bound, Cesàro turn-distance inequality, exact geometric weight identity and finite-support carry-allowing turn-sum bound are kernel-verified in Phase79GridRuns.lean. The infinite-series passage, rational-shift extension and bases 3ᵗ transfer (from kernel-verified LS-12) are paper proofs with finite checks in notes/phase79/Selection/checker.py."
+lean = ["NormalityChecker.Phase79GridRuns.phase_add_bound", "NormalityChecker.Phase79GridRuns.phase_add_turn_bound", "NormalityChecker.Phase79GridRuns.weyl_mean_add_bound", "NormalityChecker.Phase79GridRuns.digit_mass_weight", "NormalityChecker.Phase79GridRuns.digit_mass_weight_le_half", "NormalityChecker.Phase79GridRuns.digit_mass_weight_le_tail", "NormalityChecker.Phase79GridRuns.digit_mass_sum_le", "NormalityChecker.Phase79GridRuns.turn_sum_le_digit_mass"]
+proof = ["notes/phase79/Selection/README.md", "notes/phase79/Results.md"]
+inputs = ["Weyl equidistribution criterion (already kernel-verified in FourierTest/Correlations) and infinite-series passage on paper."]
+input_sources = []
+computation = ["notes/phase79/Selection/checker.py"]
+depends_on = ["LS-12"]
+related = ["LS-23", "GF-593"]

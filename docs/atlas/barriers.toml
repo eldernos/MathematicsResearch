@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 78"
+status_as_of = "Phase 79"
 category_count = 5
-record_count = 311
+record_count = 314
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -5010,3 +5010,51 @@ bypass_conditions = "Use arithmetic structure of the actual class sums beyond th
 evidence_level = "Paper proof"
 lean_scope = "Uses the kernel-verified Phase 76 column facts (T) for the grouped construction; the random-weight barrier is a paper proof."
 sources = ["notes/phase78/Partitions/README.md", "notes/phase78/Partitions/checker.py"]
+
+[[barrier]]
+id = "BA-312"
+name = "Grid rigidity and update-only Pell controls supply no signed upper bound for ternary recurrence"
+category = "information_limitation"
+registry_ids = ["GF-592"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01"]
+target_property = "Arbitrarily late strict successes T_ℓ < 3 or limiting block mean < 3 + 33/64 for recurring ternary digit 2 of √2."
+blocked_mechanism = "Deducing a signed upper score estimate from exact q-grid membership, consecutive circle updates, or complete residue averaging."
+statement = "Update errors below 1/(12q) on every sufficiently late q-grid edge force eventual equality with the genuine Pell sequence, yet supply no signed upper bound on T_ℓ; conversely, changed-initial-point controls obey the exact consecutive circle update with opposite asymptotic signs (and their q-grid roundings keep edge error < 5/q), while averaging over all u mod q discards the initialized numerator."
+witness_or_bound = "Changed-initial-point sequences with 02/20 blocks keeping T ≥ 3 (even parity) or Y < −1/8 (odd parity), and rounded q-grid versions with edge error < 5/q."
+bypass_conditions = "New arithmetic input coupling the initialized numerator u = 3^(j−3)p mod q jointly to the transition q' = p + q (for instance, growing disjoint pair runs with mean pair sum liminf < 7 + 1/32, or direct cofinal strict successes)."
+evidence_level = "Paper proof"
+lean_scope = "The underlying Pell reader is kernel-verified in Phase72Parity; the rigidity threshold, changed-start controls and signed gap bounds are paper proofs with finite checks in notes/phase79/Pell/check.py."
+sources = ["notes/phase79/Pell/README.md", "notes/phase79/Pell/check.py"]
+
+[[barrier]]
+id = "BA-313"
+name = "Pre-committed compact zero-box-dimension backgrounds refute uniform log* selection and force Ω(log log X) cost"
+category = "transfer_counterexample"
+registry_ids = ["LS-23", "LS-24"]
+expansion_ids = []
+benchmarks = []
+target_property = "Uniform base-3 normality of y − U(D) across all points y of an arbitrary pre-fixed compact set C of upper box dimension zero using one log*-admissible odd-index selector D."
+blocked_mechanism = "Assuming that fixing an uncountable zero-box-dimension background C before choosing D (bypassing post-selection BA-309) or imposing rapid geometric decay 0 < γ_{k+1} ≤ 3^(−2k) γ_k suffices for a log*-admissible selector."
+statement = "Both the universal admissible image C = {U(D)} and a fixed rapid-decay binary subsum set C_γ (with γ_k = 3^(−k²) + δ_{N,m}, γ_k 3^(k²) → 1, upper box dimension 0, and liminf M(X)/X = 0) refute uniform log*-selection; any selector D making y − U(D) simply normal in base 3 for all y ∈ C_γ must satisfy d_D(X) > log₃(log₂(X)/4) − j₀(D) for all X ≥ 16."
+witness_or_bound = "Terminating rapid-decay construction at scales N₁ = 16, N_{j+1} = N_j³, A = 5N², B = N³, locking places A + 1 through B − h to all 0s or all 2s on infinitely many empty scales."
+bypass_conditions = "Restrict the background beyond upper box dimension zero and geometric decay—for example, cumulative digit mass M(X) = o(X) (LS-24), which yields a positive uniform theorem via a single LS-12 selector."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker/Phase79GridRuns.lean kernel-verifies the finite grid-to-digit-run theorem, digit-1 frequency bound, scale/slot arithmetic and adjacent ratio bound; compactness, box dimension, infinite-scale cancellation and the log-log cost bound are paper proofs."
+sources = ["notes/phase79/Selection/README.md", "NormalityChecker/Phase79GridRuns.lean", "notes/phase79/Selection/checker.py"]
+
+[[barrier]]
+id = "BA-314"
+name = "Qualitative Lambert convergence gives no computable sampling onset and integer-base multiplier separation fails at irrational bases"
+category = "proof_mechanism_limitation"
+registry_ids = ["CC-71", "GF-594"]
+expansion_ids = []
+benchmarks = ["BC-37", "BC-38", "BC-39"]
+target_property = "Computable sampling onsets for CC-68 crossings from qualitative aligned laws, and non-integer β-expansion transfer of GF-589's multiplier separation."
+blocked_mechanism = "Inferring a finite sampling rate from qualitative limiting word frequencies plus zero model error, or importing integer-base mod-1 multiplication identities into non-integer greedy β-expansions."
+statement = "Prepending H arbitrary bits preserves every limiting word law while delaying any finite test to N > H (and the formal 1/1000 joint TV target on residue modulus 3⁹⁹ forces M ≥ 0.999·3⁹⁹ ≈ 1.7·10⁴⁷); separately, fract(φ·fract(3/2)) − fract(3φ/2) = 2 − φ ≠ 0 and β = x = φ violates GF-589's common_cut conclusion for every n ≥ 2."
+witness_or_bound = "Prefix delay H on periodic 0101…; empirical residue TV ≥ 1 − M/3⁹⁹; exact Pisot trace convergence (φ + 1)|φⁿ·φ − L_{n+1}| = φ^(1−n) < 1 for all n ≥ 2."
+bypass_conditions = "For Lambert onsets, supply an effective quantitative distribution bound on a coarser statistic/modulus; for non-integer bases, replace integer mod-1 scaling with a Parry-measure shift separation (rational u/v already separates at threshold 1/((u + v)Q))."
+evidence_level = "Paper proof"
+lean_scope = "CC-71's finite aligned-to-overlapping transfer is kernel-verified in Phase79LambertTransfer.lean; the onset delay, 3⁹⁹ TV threshold and non-integer GF-589 counterexamples are paper proofs with finite checks in notes/phase79/Lambert/check.py and notes/phase79/Bases/check_bases.py."
+sources = ["notes/phase79/Lambert/README.md", "notes/phase79/Bases/README.md", "notes/phase79/Bases/check_bases.py"]

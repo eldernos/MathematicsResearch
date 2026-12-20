@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 803
-count_representation_synthesis = 191
-count_transfer_tool = 167
+total = 809
+count_representation_synthesis = 192
+count_transfer_tool = 170
 count_cancellation_rationalization = 72
-count_limitation = 104
+count_limitation = 106
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4031,3 +4031,33 @@ reason = "Binary steering obstruction for thin logarithm partitions."
 id = "LS-22"
 category = "representation_synthesis"
 reason = "Growing-gap thin repair and limitation of size-only obstructions."
+
+[[entry]]
+id = "GF-592"
+category = "limitation"
+reason = "Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity."
+
+[[entry]]
+id = "GF-593"
+category = "transfer_tool"
+reason = "Symmetric conditional transfer between reciprocal-prime sum and discarded tails, plus shortened binary transfer."
+
+[[entry]]
+id = "GF-594"
+category = "representation_synthesis"
+reason = "Greedy beta-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589."
+
+[[entry]]
+id = "LS-23"
+category = "limitation"
+reason = "Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with log-log selection cost."
+
+[[entry]]
+id = "LS-24"
+category = "transfer_tool"
+reason = "Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion."
+
+[[entry]]
+id = "CC-71"
+category = "transfer_tool"
+reason = "Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series."
