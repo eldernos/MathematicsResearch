@@ -1,0 +1,75 @@
+== A  constants of the steering lemma
+PASS sum_{i>=1} 9^-i -> 1/8 (partial sums below 1/8)
+PASS a_(m+2i) <= a_m 9^-i for m=1, i<30
+PASS a_(m+2i) <= a_m 9^-i for m=3, i<30
+PASS a_(m+2i) <= a_m 9^-i for m=5, i<30
+PASS a_(m+2i) <= a_m 9^-i for m=99, i<30
+PASS a_(m+2i) <= a_m 9^-i for m=1001, i<30
+PASS k=3: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=4: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=5: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=6: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=7: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=8: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=9: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=10: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=11: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS k=12: separation v in [1.0477*3^-k, 0.2782] avoids double hit
+PASS negative control: constant 1 in place of 6/5 loses separation under T<=65a/512
+PASS window ratio < 3^k, so each birth serves at most one lattice cut
+PASS 3^k * lower end = 6/5 > 2/9 (selected births increase with the cut)
+== B  lattice windows
+PASS k=6: windows 6j (3<=j<520) each contain two consecutive odd m (last failure j=None)
+PASS k=6: windows of distinct cuts are disjoint and ordered
+PASS k=6: no birth serves two lattice cuts (checked j<60)
+PASS G=2, k=4: windows j in [4,420) contain 1 consecutive odds (last failure j=None)
+PASS G=2, k=4: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=4, k=6: windows j in [4,420) contain 2 consecutive odds (last failure j=None)
+PASS G=4, k=6: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=6, k=8: windows j in [4,420) contain 3 consecutive odds (last failure j=None)
+PASS G=6, k=8: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=8, k=10: windows j in [4,420) contain 4 consecutive odds (last failure j=None)
+PASS G=8, k=10: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+PASS G=10, k=12: windows j in [4,420) contain 5 consecutive odds (last failure j=None)
+PASS G=10, k=12: every arithmetic chain of odd integers with gap G meets every window j in [4,420)
+== C  steering on a finite prefix (exact rationals)
+PASS x=0: no cut had both options bad (77 steered cuts, births <= 461)
+PASS x=0: digit d_(n/6+1) != 0 in base 729 at all 77 steered cuts, for every continuation
+PASS x=0: union nonempty (class of 1 in) and proper (class of 3 out)
+PASS x=1/7: no cut had both options bad (77 steered cuts, births <= 461)
+PASS x=1/7: digit d_(n/6+1) != 0 in base 729 at all 77 steered cuts, for every continuation
+PASS x=1/7: union nonempty (class of 1 in) and proper (class of 3 out)
+PASS x=-5/11: no cut had both options bad (77 steered cuts, births <= 461)
+PASS x=-5/11: digit d_(n/6+1) != 0 in base 729 at all 77 steered cuts, for every continuation
+PASS x=-5/11: union nonempty (class of 1 in) and proper (class of 3 out)
+PASS negative control: birth m=41 below its window (cut n=36) leaves both options with digit 0 when y0=0
+INFO finite measurement: the union of births = 1 mod 4 has 1 zero base-729 digits at the 77 cuts
+== D  thin layouts
+PASS growing-gap layout covers every odd m <= 200001 exactly once
+PASS growing-gap layout: count(D_l, X) <= max(1, L(X)) for all X <= 200001 (first failure None)
+PASS X=1: L(1)=0, the class of 1 uses the allowance max(1,0)=1
+PASS X=16: births 4 >= ceil(odd(X)/max(1,L)) = 3 and within the Theorem 6.1 upper bound
+PASS X=1000: births 128 >= ceil(odd(X)/max(1,L)) = 125 and within the Theorem 6.1 upper bound
+PASS X=65536: births 8195 >= ceil(odd(X)/max(1,L)) = 8192 and within the Theorem 6.1 upper bound
+PASS X=70000: births 8641 >= ceil(odd(X)/max(1,L)) = 7000 and within the Theorem 6.1 upper bound
+PASS X=100000: births 11641 >= ceil(odd(X)/max(1,L)) = 10000 and within the Theorem 6.1 upper bound
+PASS X=200001: births 21641 >= ceil(odd(X)/max(1,L)) = 20001 and within the Theorem 6.1 upper bound
+PASS range 5 (L=5) beyond 70000: consecutive births are exactly 10 = 2L apart (gaps [10])
+PASS k=6: run densities [0.4351, 0.0351, 0.0, 0.0] lie below (1-3^-6)^r on this window (finite measurement)
+PASS k=12=2L+2 inside range L=5: every lattice cut usable (finite range; the limsup hypothesis is decided only as L grows)
+PASS LS-19 layout: every lattice cut (k=6) in (70000,200001) is usable; density 1
+PASS tower-block partition: thin through 200001 (first failure None)
+PASS tower-block partition: class of 1 begins [1, 3, 5, 17, 65537] (one new member per range; next is 65537 = F_4)
+== E  repair identity on a truncated toy (exact)
+PASS Sum c_l U(D_l) = a*U(Odd) + Sum (c_l-a) U(col_l) + q, q a finite sum over 5 groups
+PASS alternating on J: residual part is the subsum over 19 groups (grows with N)
+== F  hostile example: residues 1 mod 4
+PASS sum_{m=1 mod 4} 2/(m 3^m) agrees with log(2)/2 + arctan(1/3) to 1e-150 (certified intervals)
+PASS negative control: residues 3 mod 4 give log(2)/2 - arctan(1/3)
+== G  charging binary patterns against the Phase 76 menus
+PASS stage 1 menu has at most p^(2R) candidates
+PASS M = 2^16384 has L(M) = 5 (T_4 = 65536 < M <= T_5)
+PASS log2(#binary restrictions at the first shell) >= 16380 bits
+PASS log2|Omega| <= 1590, i.e. the menus are smaller by a factor 2^(2^16380) at least
+PASS union bound over binary restrictions fails at stage 1: 2^births * p^-4R > 1
+ALL CHECKS PASSED
