@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Exact integer and certified rational-interval verification suite for
-Phase 82, Wave 1, Package E (Prime-order entropy and deterministic correlations).
+Phase 82, Package E (Prime-order entropy and deterministic correlations).
 
 All computations use Python standard-library exact `int` and `fractions.Fraction`
 arithmetic with zero floating-point literals, zero `float(...)` calls, zero
 `ast.Div` (`/`) operations, and zero `assert` statements (enforced by Check 5's
-embedded AST self-audit). Execution is deterministic and byte-identical under
-`python3 -I -B` and `python3 -I -B -O`.
+embedded AST self-audit). Direct algebraic/separated-interval certifications
+(`upper_lhs <= lower_rhs`), interval-consistency cross-checks, and finite
+component/Weyl diagnostics are explicitly distinguished. Execution is
+deterministic and byte-identical under `python3 -I -B` and `python3 -I -B -O`.
 """
 
 import ast
@@ -411,6 +413,10 @@ def check1_pool_abundance(cfg: dict, all_primes: list[int], ln2_lo: Fraction, ln
             primorial *= x
         require(primorial <= (4 ** (x - 1)), "Erdos-Kalmar primorial bound failed")
 
+    # Universal reverse-Markov lower bound log(2) / (24 - log(2)) > 1/35 at tau_k^(0) = y_k / (6*k)
+    lb_35 = fdiv(ln2_lo, Fraction(24, 1) - ln2_lo)
+    require(lb_35 > Fraction(1, 35), "ln(2) / (24 - ln(2)) > 1/35 failed")
+
     for k in range(min_k, max_k + 1):
         s_k, y_k, pools = binary_half_pools(k, all_primes)
         q_k = len(pools)
@@ -418,7 +424,7 @@ def check1_pool_abundance(cfg: dict, all_primes: list[int], ln2_lo: Fraction, ln
         require(q_k == (1 << (s_k - 1)) if s_k >= 1 else 1, "Q_k formula mismatch")
         require(q_k * y_k == (1 << (k - 1)) if k >= 2 else 1, "Q_k * y_k == 2^(k-1) mismatch")
 
-        # 1. Elementary all-k >= 2 class prime lower bound: k * m_k >= 2^(k-1) >= 2^k / 6
+        # 1. Finite class prime lower bound on tested range: k * m_k >= 2^(k-1) >= 2^k / 6
         require(k * m_k >= (1 << (k - 1)), f"k * m_k >= 2^(k-1) failed at k={k}")
         require(6 * k * m_k >= (1 << k), f"m_k >= 2^k / (6*k) failed at k={k}")
 
@@ -427,20 +433,23 @@ def check1_pool_abundance(cfg: dict, all_primes: list[int], ln2_lo: Fraction, ln
         # Equivalent to: (2^k - 6*k)^2 >= 36 * k^2 * 2^k and 2^k > 6*k.
         if k >= erdos_k0:
             lhs_lin = (1 << k) - 6 * k
-            require(lhs_lin > 0 and lhs_lin * lhs_lin >= 36 * k * k * (1 << k), "Erdos binomial explicit k>=13 bound")
+            rhs_sq = 36 * k * k * (1 << k)
+            if k == 13:
+                require(lhs_lin * lhs_lin == 65836996 and rhs_sq == 49840128, "k=13 exact Erdos test integers")
+            require(lhs_lin > 0 and lhs_lin * lhs_lin >= rhs_sq, "Erdos binomial explicit k>=13 bound")
 
         if k >= 3:
-            # 3. Montgomery-Vaughan sharp Brun-Titchmarsh upper bound per pool:
+            # 3. Montgomery-Vaughan (1973, Thm. 2, eq. (1.10) at q=a=1) strict Brun-Titchmarsh upper bound:
             # m_{k, u} < 2 * y_k / ((k - s_k) * ln 2) <= (4 / ln 2) * (y_k / k).
-            # Using certified upper bound ln2_hi ensures strict m_{k, u} * (k - s_k) * ln2_lo < 2 * y_k
-            # -> check stronger direction with ln2_hi: m_{k, u} * (k - s_k) * ln2_hi < 2 * y_k!
             bt_cap_strict = fdiv(2 * y_k, (k - s_k) * ln2_hi)
             bt_cap_asymp = fdiv(4 * y_k, k * ln2_hi)
             require(bt_cap_strict <= bt_cap_asymp, "Brun-Titchmarsh cap monotonicity")
 
             mean_m = Fraction(m_k, q_k)
             tau = fdiv(mean_m, 2)
+            tau_0 = Fraction(y_k, 6 * k)
             large_count = 0
+            large_count_0 = 0
             max_pool = 0
             for u, p_list in pools.items():
                 mu_sz = len(p_list)
@@ -448,14 +457,18 @@ def check1_pool_abundance(cfg: dict, all_primes: list[int], ln2_lo: Fraction, ln
                 require(Fraction(mu_sz, 1) < bt_cap_strict, f"Brun-Titchmarsh pool bound failed at k={k}, u={u}")
                 if Fraction(mu_sz, 1) >= tau:
                     large_count += 1
+                if Fraction(mu_sz, 1) >= tau_0:
+                    large_count_0 += 1
                 if mu_sz > max_pool:
                     max_pool = mu_sz
                 pool_checks += 1
 
-            # 4. Exact finite reverse-Markov large-pool abundance inequality:
-            # |L_k(tau)| / Q_k >= (mean_m - tau) / (M_cap - tau)
+            # 4. Exact finite reverse-Markov large-pool abundance inequalities at both tau_k^(0) and mean_m / 2:
             m_cap = fdiv(4 * y_k, k * ln2_lo)
             require(Fraction(max_pool, 1) < m_cap, "M_cap upper bound")
+            emp_frac_0 = Fraction(large_count_0, q_k)
+            require(emp_frac_0 >= lb_35 and emp_frac_0 > Fraction(1, 35), "Proposition 1.2(2) >1/35 bound failed")
+
             rev_markov_rhs = fdiv(mean_m - tau, m_cap - tau)
             emp_frac = Fraction(large_count, q_k)
             require(emp_frac >= rev_markov_rhs and rev_markov_rhs > Fraction(1, 14), "reverse-Markov pool abundance")
@@ -472,8 +485,8 @@ def check1_pool_abundance(cfg: dict, all_primes: list[int], ln2_lo: Fraction, ln
     return (
         f"[PASS] Check 1 (E1 pool abundance & reverse-Markov bounds): "
         f"{class_checks} binary classes (k={min_k}..{max_k}) & {pool_checks} pools verified; "
-        f"all-k m_k>=2^(k-1)/k, Erdos binomial k>={erdos_k0}, Brun-Titchmarsh m_{{k,u}}<2y_k/((k-s_k)ln2); "
-        f"{last_summary}"
+        f"all tested k m_k>=2^(k-1)/k & |L_k(y_k/(6k))|/Q_k>1/35, Erdos binomial k>={erdos_k0}, "
+        f"Brun-Titchmarsh m_{{k,u}}<2y_k/((k-s_k)ln2); {last_summary}"
     )
 
 
@@ -493,10 +506,11 @@ def check2_conditional_fourier(
     }
     classes_to_scan = sorted(set(cfg["exact_pool_classes"]) | {fk for fk, _fu in feat_map})
 
-    # 1. Conditional factorization E[e(h * Phi_end) | Phi_start] = e(h * 2^(m*k) * Phi_start) * Psi_{k,u}(h)
-    # and invariance of |Psi_{k,u}(h)| across incoming offsets Phi_start, plus single-pair cosine bound (A1.1)
-    # and (3/4 + (1/4)|zeta|^2) bound!
+    # 1. Exhaustive exact recurrence vs closed-form pool transition across ALL m! permutations of every tested pool,
+    # separated upper<=lower certification of Theorem 1.3(1) for m >= 3, and exact algebraic swap equality for m == 2.
     pool_evals = 0
+    strict_pair_evals = 0
+    exact_m2_evals = 0
     factor_checks = 0
     sample_reports: list[str] = []
 
@@ -523,75 +537,117 @@ def check2_conditional_fourier(
             perms = list(itertools.permutations(p_list))
             require(len(perms) == math.factorial(m), "permutation count")
             z_phases = [pool_phase_z(k, perm) for perm in perms]
+            n_k = (1 << (2 * k - 1)) * ((1 << k) - 1)
 
-            # Verify exact recurrences perm-by-perm against closed-form Z_{k, u}(perm) across incoming offsets
+            # Verify exact last-pair swap phase difference on adjacent lexicographic permutations perms[0], perms[1]
+            require(
+                perms[0][:-2] == perms[1][:-2] and perms[0][-2:] == (perms[1][-1], perms[1][-2]),
+                "adjacent lexicographic transposition structure",
+            )
+            require(
+                frac_part((z_phases[0] - z_phases[1]) - (Fraction(n_k, perms[0][-2]) - Fraction(n_k, perms[0][-1]))) == 0,
+                "exact last-pair swap phase identity failed",
+            )
+
+            # Verify exact recurrences perm-by-perm against closed-form Z_{k, u}(perm) across ALL m! permutations
+            scale_mk = 1 << (m * k)
             for phi_in in inc_offsets:
-                scale_mk = 1 << (m * k)
-                for perm, z_val in zip(perms[: min(12, len(perms))], z_phases[: min(12, len(perms))]):
+                rot_base = Fraction(scale_mk, 1) * phi_in
+                for perm, z_val in zip(perms, z_phases):
                     phi_run = phi_in
                     for p_cur in perm:
                         phi_run = frac_part(Fraction(1 << k, 1) * (phi_run + Fraction(1 << (k - 1), p_cur)))
-                    phi_closed = frac_part(Fraction(scale_mk, 1) * phi_in + z_val)
+                    phi_closed = frac_part(rot_base + z_val)
                     require(phi_run == phi_closed, "pool outgoing offset recurrence vs closed form mismatch")
                     factor_checks += 1
 
-            # Evaluate Psi_{k, u}(h) and single-pair swap bounds across frequencies
-            n_k = (1 << (2 * k - 1)) * ((1 << k) - 1)
+            # Evaluate Psi_{k, u}(h) and single-pair swap / quadratic bounds across frequencies
+            num_pairs = (m * (m - 1)) // 2
             active_freqs = feat_map[(k, u)] if is_featured else freqs
             for h in active_freqs:
                 h_phases = [frac_part(Fraction(h, 1) * z_val) for z_val in z_phases]
                 psi_re, psi_im, psi_abs = mean_fourier_bracket(h_phases, pi_lo, pi_hi, trig_pairs, dyadic_bits)
 
-                # Check complex interval factorization against incoming offset phi_in = 3/7 on h = 1 (m <= 4 or featured)
+                # Exact rational phase factorization at phi_test = 3/7 plus complex interval-consistency cross-check
                 if h == 1 and (m <= 4 or is_featured):
                     phi_test = inc_offsets[2]
                     out_phases = [
-                        frac_part(Fraction(h * (1 << (m * k)), 1) * phi_test + Fraction(h, 1) * z_val)
+                        frac_part(Fraction(h * scale_mk, 1) * phi_test + Fraction(h, 1) * z_val)
                         for z_val in z_phases
                     ]
+                    for z_val, out_p in zip(z_phases, out_phases):
+                        require(
+                            out_p == frac_part(Fraction(h, 1) * frac_part(Fraction(scale_mk, 1) * phi_test + z_val)),
+                            "exact rational h-phase factorization failed",
+                        )
                     out_re, out_im, out_abs = mean_fourier_bracket(out_phases, pi_lo, pi_hi, trig_pairs, dyadic_bits)
                     rot_c, rot_s = cos_sin_2pi_bracket(
-                        Fraction(h * (1 << (m * k)), 1) * phi_test, pi_lo, pi_hi, trig_pairs, dyadic_bits
+                        Fraction(h * scale_mk, 1) * phi_test, pi_lo, pi_hi, trig_pairs, dyadic_bits
                     )
                     prod_re, prod_im = complex_iv_mul((rot_c, rot_s), (psi_re, psi_im))
                     require(
                         max(out_re[0], prod_re[0]) <= min(out_re[1], prod_re[1])
-                        and max(out_im[0], prod_im[0]) <= min(out_im[1], prod_im[1]),
-                        "conditional Fourier factorization interval overlap failed",
-                    )
-                    require(
-                        max(out_abs[0], psi_abs[0]) <= min(out_abs[1], psi_abs[1]),
-                        "conditional Fourier modulus invariance failed",
+                        and max(out_im[0], prod_im[0]) <= min(out_im[1], prod_im[1])
+                        and max(out_abs[0], psi_abs[0]) <= min(out_abs[1], psi_abs[1]),
+                        "conditional Fourier factorization interval-consistency check failed",
                     )
 
-                # Single-pair swap upper bound: |Psi_{k,u}(h)| <= (1/(m(m-1))) sum_{p!=q} |cos(pi*h*(g_k(p)-g_k(q)))|
-                # <= 3/4 + (1/4)*|zeta|^2 where zeta = (1/m) sum_{p} e(h * g_k(p))
+                # Certified [pair_bound_lo, pair_bound_hi] over unordered pairs p_a < p_b:
+                pair_cos_lo = Fraction(0, 1)
                 pair_cos_hi = Fraction(0, 1)
-                for p_a in p_list:
-                    for p_b in p_list:
-                        if p_a == p_b:
-                            continue
-                        # |cos(pi * x)| = |cos(2 * pi * (x / 2))|
+                for idx_a in range(m):
+                    p_a = p_list[idx_a]
+                    for p_b in p_list[idx_a + 1 :]:
                         half_diff = fdiv(Fraction(h * n_k, p_a) - Fraction(h * n_k, p_b), 2)
                         c_iv, _ = cos_sin_2pi_bracket(half_diff, pi_lo, pi_hi, trig_pairs, dyadic_bits)
-                        abs_c_hi = -c_iv[0] if -c_iv[0] >= c_iv[1] else c_iv[1]
+                        abs_c_lo = max(Fraction(0, 1), c_iv[0], -c_iv[1])
+                        abs_c_hi = max(-c_iv[0], c_iv[1])
+                        pair_cos_lo += abs_c_lo
                         pair_cos_hi += abs_c_hi
-                pair_bound_hi = fdiv(pair_cos_hi, m * (m - 1))
+                pair_bound_lo = fdiv(pair_cos_lo, num_pairs)
+                pair_bound_hi = fdiv(pair_cos_hi, num_pairs)
 
                 theta_phases = [frac_part(Fraction(h * n_k, p_a)) for p_a in p_list]
                 z_re, z_im, _ = mean_fourier_bracket(theta_phases, pi_lo, pi_hi, trig_pairs, dyadic_bits)
-                _, z_sq_hi = iv_abs_sq_bracket(z_re, z_im)
+                z_sq_lo, z_sq_hi = iv_abs_sq_bracket(z_re, z_im)
+                quad_bound_lo = Fraction(3, 4) + fdiv(z_sq_lo, 4)
                 quad_bound_hi = Fraction(3, 4) + fdiv(z_sq_hi, 4)
+                require(quad_bound_lo <= quad_bound_hi, "quadratic bracket order")
 
-                # Certified lower bound of RHS must not be exceeded by certified lower bound of |Psi|
-                require(psi_abs[0] <= pair_bound_hi and psi_abs[0] <= quad_bound_hi, "pair-swap bound violated")
+                # Direct separated upper<=lower certification against quadratic bound for ALL 83 cases:
+                require(
+                    pair_bound_hi <= quad_bound_lo and psi_abs[1] <= quad_bound_lo,
+                    "separated upper<=lower quadratic bound failed",
+                )
+                if m == 2:
+                    # For m = 2, the two permutations form a single transposition pair, so |Psi| == pair_bound algebraically
+                    require(
+                        frac_part(
+                            Fraction(h, 1) * (z_phases[0] - z_phases[1])
+                            - (Fraction(h * n_k, p_list[0]) - Fraction(h * n_k, p_list[1]))
+                        )
+                        == 0,
+                        "m=2 exact algebraic swap equality failed",
+                    )
+                    require(
+                        max(psi_abs[0], pair_bound_lo) <= min(psi_abs[1], pair_bound_hi),
+                        "m=2 norm vs pair interval consistency failed",
+                    )
+                    exact_m2_evals += 1
+                else:
+                    # For m >= 3, certify strict separated upper<=lower inequality psi_abs[1] <= pair_bound_lo
+                    require(psi_abs[1] <= pair_bound_lo, "m>=3 separated upper<=lower pair-swap bound failed")
+                    strict_pair_evals += 1
+
                 pool_evals += 1
 
                 if (k, u, h) in ((7, 6, 1), (8, 13, 1), (10, 18, 1)):
                     lo_s, hi_s = format_outward_decimal_6(psi_abs[0], psi_abs[1])
                     sample_reports.append(f"(k={k},u={u},m={m},h={h}):[{lo_s},{hi_s}]")
 
-    # 2. Finite rational support obstruction: exact D_{k, u}-periodicity and Parseval floor >= 1 / m!
+    require(pool_evals == strict_pair_evals + exact_m2_evals, "pool evaluation partition mismatch")
+
+    # 2. Finite rational support obstruction: exact least period D_{k, u} and Parseval floor >= 1 / m!
     pk, pu = cfg["periodicity_pool_k_u"]
     _, _, p_pools = binary_half_pools(pk, all_primes)
     per_list = p_pools[pu]
@@ -603,13 +659,10 @@ def check2_conditional_fourier(
     per_z = [pool_phase_z(pk, perm) for perm in per_perms]
     atom_counts: dict[Fraction, int] = {}
     for z_val in per_z:
-        scaled = z_val * d_ku
-        require(scaled.denominator == 1, "D_{k, u} * Z_{k, u} must be an exact integer")
+        require(z_val.denominator == d_ku, "every atom must have exact reduced denominator D_{k, u}")
         atom_counts[z_val] = atom_counts.get(z_val, 0) + 1
-        # At h = q * D_{k, u}, every phase q * D_{k, u} * z_val is an integer -> Psi(q * D_{k, u}) == 1
         for q_mult in (1, -1, 2, 5):
             require(frac_part(Fraction(q_mult * d_ku, 1) * z_val) == 0, "Psi(q * D_{k,u}) == 1 phase")
-        # Periodicity: (h + D_{k, u}) * z_val == h * z_val (mod 1)
         for h_base in (1, 3, 7):
             require(
                 frac_part(Fraction(h_base + d_ku, 1) * z_val) == frac_part(Fraction(h_base, 1) * z_val),
@@ -622,7 +675,8 @@ def check2_conditional_fourier(
         "distinct CRT pool atoms & exact Parseval floor 1/m!",
     )
 
-    # 3. Inline Kusmin-Landau second-difference bound & Fejer arc majorant verification
+    # 3. Finite component checks for Theorem 1.3(2)-(3): non-vacuous Kusmin-Landau second-difference sums
+    # (including terminal increment n = X + L_2 - 1 and separated sum_abs_hi <= 1/Lambda_- < L_2) & Fejer arc majorant.
     kl_checks = 0
     for k_kl, u_kl, xi_kl, d1_kl, d2_kl in cfg["kusmin_landau_cases"]:
         s_kl = k_kl // 2
@@ -642,49 +696,55 @@ def check2_conditional_fourier(
 
         lam_minus = Fraction(2 * xi_kl * d1_kl * d2_kl, 1 << k_kl)
         lam_plus = Fraction(48 * xi_kl * d1_kl * d2_kl, 1 << k_kl)
-        require(lam_plus <= Fraction(1, 2), "Kusmin-Landau lambda_+ <= 1/2 domain")
+        require(lam_plus < Fraction(1, 2), "Kusmin-Landau lambda_+ < 1/2 domain")
         prev_abs_delta: Fraction | None = None
         phases_kl: list[Fraction] = []
         for idx_n in range(n_len):
             n_cur = x_start + idx_n
             phases_kl.append(d2_func(n_cur))
-            if idx_n + 1 < n_len:
-                delta_n = d2_func(n_cur + 1) - d2_func(n_cur)
-                require(delta_n < 0, "second-difference step must be negative")
-                abs_d = -delta_n
-                require(lam_minus <= abs_d <= lam_plus, "second-difference derivative bracket")
-                if prev_abs_delta is not None:
-                    require(abs_d < prev_abs_delta, "strict monotonicity of |delta_n|")
-                prev_abs_delta = abs_d
+            # Check EVERY increment 0 <= idx_n < n_len, including terminal n = X + L_2 - 1
+            delta_n = d2_func(n_cur + 1) - d2_func(n_cur)
+            require(delta_n < 0, "second-difference step must be negative")
+            abs_d = -delta_n
+            require(lam_minus <= abs_d < lam_plus, "second-difference derivative bracket")
+            if prev_abs_delta is not None:
+                require(abs_d < prev_abs_delta, "strict monotonicity of |delta_n|")
+            prev_abs_delta = abs_d
 
         re_kl, im_kl, abs_kl = mean_fourier_bracket(phases_kl, pi_lo, pi_hi, trig_pairs, dyadic_bits)
         _ = (re_kl, im_kl)
-        sum_abs_lo = abs_kl[0] * n_len
+        sum_abs_hi = abs_kl[1] * n_len
         kl_cap = fdiv(1, lam_minus)
-        require(sum_abs_lo <= kl_cap, "Kusmin-Landau 1/Lambda_- upper bound violated")
+        require(kl_cap < Fraction(n_len, 1), "Kusmin-Landau cap must be non-vacuous (< n_len)")
+        require(sum_abs_hi <= kl_cap, "Kusmin-Landau separated sum_abs_hi <= 1/Lambda_- bound violated")
         kl_checks += 1
 
-    # Fejer arc majorant: 1_{||x||_T < 1/(2*M)} <= (5 / (2*M)) * K_M(x) across rational grid
+    # Fejer arc majorant component check: exact square-convolution nonnegativity + interior grid majorant > 1
     m_fej, grid_n = cfg["fejer_majorant_M_and_grid"]
+    for ell_signed in range(-(m_fej - 1), m_fej):
+        conv_cnt = sum(1 for a_i in range(m_fej) for b_i in range(m_fej) if a_i - b_i == ell_signed)
+        require(conv_cnt == m_fej - abs(ell_signed), "Fejer kernel square-convolution nonnegativity identity")
     delta_fej = Fraction(1, 2 * m_fej)
+    arc_nodes = 0
     for g_idx in range(grid_n):
         x_pt = Fraction(g_idx, grid_n)
-        # Evaluate (5 / (2*M)) * sum_{|l| < M} (1 - |l|/M) cos(2*pi*l*x_pt)
         acc_lo = Fraction(1, 1)
         for ell in range(1, m_fej):
             weight = Fraction(m_fej - ell, m_fej)
             c_iv, _ = cos_sin_2pi_bracket(Fraction(ell, 1) * x_pt, pi_lo, pi_hi, trig_pairs, dyadic_bits)
             acc_lo += 2 * weight * c_iv[0]
         maj_lo = fdiv(5, 2 * m_fej) * acc_lo
-        # Certified upper bound of K_M must be >= 0, and inside ||x|| < delta must satisfy >= 1
         if circ_dist(x_pt) < delta_fej:
             require(maj_lo > Fraction(1, 1), "Fejer majorant >= 1 on arc failed")
+            arc_nodes += 1
+    require(arc_nodes == 19, "expected 19 interior arc nodes on 160-grid at M=8")
 
     return (
         f"[PASS] Check 2 (E1 conditional outgoing-offset Fourier law & rational-support barrier): "
-        f"{pool_evals} (pool,h) norms & {factor_checks} incoming-offset factorizations verified; "
-        f"D_{{7,4}}={d_ku} periodicity & Parseval=1/{m_fact} exact; "
-        f"{kl_checks} Kusmin-Landau & grid-{grid_n} Fejer majorants certified; samples {' '.join(sample_reports)}"
+        f"{pool_evals} (pool,h) bounds ({strict_pair_evals} m>=3 upper<=lower + {exact_m2_evals} m=2 exact swap) "
+        f"& {factor_checks} all-perm transitions verified; D_{{7,4}}={d_ku} least-period & Parseval=1/{m_fact} exact; "
+        f"{kl_checks} non-vacuous Kusmin-Landau & {arc_nodes}/{grid_n}-node Fejer component checks; "
+        f"samples {' '.join(sample_reports)}"
     )
 
 
@@ -696,29 +756,30 @@ def check3_entropy_obstructions_and_bridge(
     trig_pairs: int,
     dyadic_bits: int,
 ) -> str:
-    # 1. Exact shift-non-invariance T_2(K_{1/2}) cap K_{1/2} == empty:
-    # Recall K_{1/2} subset (1/6, 1/4) cup (91/96, 47/48).
-    # Under T_2(x) = {2*x}:
-    # - Branch (2, 3) in (19/96, 11/48) maps to (19/48, 11/24), strictly between 1/4 = 12/48 and 91/96!
-    # - Branch (3, 2) in (91/96, 47/48) maps to {2*x} = 2*x - 1 in (43/48, 23/24) = (86/96, 92/96) -> wait!
-    #   Notice (86/96, 92/96) CAN overlap (91/96, 47/48), whereas the (2, 3) branch is ALWAYS in K_{1/2}
-    #   (since P_{2, 1} = {2, 3} is a single pool at alpha = 1/2!) and maps into (19/48, 11/24) disjoint from K_{1/2},
-    #   proving T_2(K_{1/2}) is NOT a subset of K_{1/2}! Let's verify exact intervals on (2, 3, 5, 7)!
+    # 1. Exact shift-1 escape T_2(K_{1/2}) not subset K_{1/2}:
+    # Every completion of admissible prefix (2, 3, 5, 7) has alpha_4 = 4103/3360 ({alpha_4} = 743/3360) and
+    # Tail_4 in (2^(-11), 2^(-10)), so {U_2} lies in I cap K_{1/2} with I = (47657/215040, 23881/107520) subset (1/6, 1/4),
+    # while T_2({U_2}) = 2*{U_2} lies in 2*I = (47657/107520, 23881/53760) subset (1/4, 91/96), disjoint from K_{1/2}.
     p_b1 = cfg["non_invariance_branch_p1_2"] + [5, 7]
     s_b1 = [0, 2, 4, 7, 10]
     alpha4 = sum(
         (Fraction(1 << (base_length(p_b1[i], 2) - 1), p_b1[i] * (1 << s_b1[i])) for i in range(4)),
         Fraction(0, 1),
     )
-    # Tail_4 in (2^(-11), 2^(-10)), so {U_2} = U_2 - 1 in (alpha4 - 1 + 2^(-11), alpha4 - 1 + 2^(-10))
+    require(alpha4 == Fraction(4103, 3360) and frac_part(alpha4) == Fraction(743, 3360), "alpha4 exact 4103/3360")
     u_lo = alpha4 - Fraction(1, 1) + Fraction(1, 1 << 11)
     u_hi = alpha4 - Fraction(1, 1) + Fraction(1, 1 << 10)
-    require(Fraction(1, 6) < u_lo < u_hi < Fraction(1, 4), "(2,3,5,7) cylinder inside K_{1/2} lower component")
+    require(
+        u_lo == Fraction(47657, 215040)
+        and u_hi == Fraction(23881, 107520)
+        and Fraction(1, 6) < u_lo < u_hi < Fraction(1, 4),
+        "(2,3,5,7) cylinder interval I inside (1/6, 1/4)",
+    )
     t2_lo = 2 * u_lo
     t2_hi = 2 * u_hi
-    require(Fraction(1, 4) < t2_lo < t2_hi < Fraction(91, 96), "T_2(K_{1/2}) escapes K_{1/2} at shift t=1")
+    require(Fraction(1, 4) < t2_lo < t2_hi < Fraction(91, 96), "T_2(I cap K_{1/2}) escapes K_{1/2} at shift t=1")
 
-    # 2. Exact all-shift intra-pool phase identity (E2-exact) across classes 2..5:
+    # 2. Exact all-shift intra-pool phase identity (2.4) across classes 2..5 (using reversed pool orderings):
     shift_checks = 0
     phi_in = Fraction(0, 1)
     for k in cfg["intra_pool_expansion_classes"]:
@@ -726,7 +787,6 @@ def check3_entropy_obstructions_and_bridge(
         for _u, p_list in pools.items():
             if not p_list:
                 continue
-            # Test reversed intra-pool ordering as a concrete Omega_{1/2} permutation
             perm = list(reversed(p_list))
             phi_pool_start = phi_in
             phi_slot = phi_pool_start
@@ -740,28 +800,36 @@ def check3_entropy_obstructions_and_bridge(
                         intra_sum += Fraction(1 << exp_i, perm[i_prev - 1])
                     cur_term = Fraction(1 << (k - 1 + r), pi_q)
                     expanded_phase = frac_part(dilated_pool_term + intra_sum + cur_term)
-                    require(direct_phase == expanded_phase, "(E2-exact) intra-pool all-shift expansion failed")
+                    require(direct_phase == expanded_phase, "(2.4) intra-pool all-shift expansion failed")
                     shift_checks += 1
                 phi_slot = frac_part(Fraction(1 << k, 1) * (phi_slot + Fraction(1 << (k - 1), pi_q)))
             phi_in = phi_slot
 
-    # 3. Decoupled controls A1 (BA-316 full slot-by-slot cancellation on Omega_{1/2}) & A2 (pool-prefix top-half lock):
-    # - A1: tilde_Phi_{j-1} = {-2^(k-1)/p_j} cancels 2^(k-1)/p_j mod 1 at every shift, forcing k-1 leading 0s per slot
-    #   while violating orbit consistency (4*y_1 - y_2 = 2/3 not in Z on (2, 3));
-    # - A2: pool-boundary uniform offset on (1/D)Z/Z has EXACT zero Fourier modes for 0 < |h| < D, while intra-pool
-    #   decoupled pool-only offset Phi^{half} = {2^(-(s_k - 1)) - 2^(s_k - 1) / u} lands {Phi^{half} + 2^(k-1)/p + eta_j}
-    #   strictly inside (0, 2^(-(s_k - 2))) for EVERY prime p in pool u and EVERY future tail eta_j in (0, 2^(-k)] (k >= 4)!
-    y1_a1 = Fraction(1, 6)  # leading term of Tail_1 on (2, 3, ...) satisfies 4*y_1 - y_2 == 2/3
+    # 3. Decoupled controls A1 (BA-316 slot cancellation) & A2 (decoupled pool-boundary uniform / top-half zero buffer):
+    y1_a1 = Fraction(1, 6)
     require(frac_part(Fraction(2, 3)) == Fraction(2, 3) and y1_a1 * 4 == Fraction(2, 3), "A1 orbit recurrence defect 2/3")
     for p_a1 in prime_length_class(2, 5, all_primes):
         tilde_phi = frac_part(-Fraction(1 << 4, p_a1))
         require(frac_part(tilde_phi + Fraction(1 << 4, p_a1)) == 0, "A1 slot cancellation")
 
+    # Certify exact vanishing of uniform torsion Fourier modes 1 <= h < D via uniform subgroup coset multiplicity
+    # (plus interval-consistency enclosure cross-check):
     d_mod: int = cfg["pool_boundary_modulus"]
     for h_mode in range(1, d_mod):
+        g_div = math.gcd(h_mode, d_mod)
+        ord_sub = d_mod // g_div
+        require(ord_sub >= 2, "nontrivial subgroup order >= 2")
+        res_hist: dict[int, int] = {}
+        for a in range(d_mod):
+            r_mod = (h_mode * a) % d_mod
+            res_hist[r_mod] = res_hist.get(r_mod, 0) + 1
+        require(
+            len(res_hist) == ord_sub and all(cnt == g_div for cnt in res_hist.values()),
+            "exact uniform subgroup coset partition for geometric-sum vanishing",
+        )
         grid_phases = [Fraction(h_mode * a, d_mod) for a in range(d_mod)]
         re_g, im_g, _ = mean_fourier_bracket(grid_phases, pi_lo, pi_hi, trig_pairs, dyadic_bits)
-        require(re_g[0] <= 0 <= re_g[1] and im_g[0] <= 0 <= im_g[1], "uniform torsion zero Fourier mode")
+        require(re_g[0] <= 0 <= re_g[1] and im_g[0] <= 0 <= im_g[1], "torsion mode interval-consistency check")
 
     half_cancel_primes = 0
     for k in cfg["half_cancel_classes"]:
@@ -774,7 +842,6 @@ def check3_entropy_obstructions_and_bridge(
             phi_half = frac_part(shift_buf - Fraction(1 << (s_k - 1), u))
             for p in p_list:
                 base_rem = frac_part(phi_half + Fraction(1 << (k - 1), p))
-                # Must satisfy 0 < base_rem < base_rem + tail_cap < 2^(-(s_k - 2)), locking s_k - 2 leading 0s!
                 require(
                     Fraction(0, 1) < base_rem and base_rem + tail_cap < top_zeros_cap,
                     f"Phi^half top-(s_k-2) zeros lock failed at k={k}, u={u}, p={p}",
@@ -782,8 +849,6 @@ def check3_entropy_obstructions_and_bridge(
                 half_cancel_primes += 1
 
     # 4. Classwise-uniform rational control B (Phi^haar = (p - 2^(k-1)) / 2^(k-1)) across Omega_{1/2}:
-    # At pool midpoint cut u_mid = 3 * 2^(s_k - 2) (s_k >= 2, k >= 4), EVERY realization sigma in Omega_{1/2}
-    # has identical prefix prime set [2, 3 * 2^(k-2)) cap P, preserving the 2/3 midpoint skew deterministically!
     haar_summaries: list[str] = []
     for k in cfg["haar_pool_midpoint_classes"]:
         s_k, y_k, pools = binary_half_pools(k, all_primes)
@@ -791,9 +856,6 @@ def check3_entropy_obstructions_and_bridge(
         u_mid = 3 * (1 << (s_k - 2))
         require(u_mid * y_k == 3 * (1 << (k - 2)), "exact pool boundary at 3 * 2^(k-2)")
 
-        # Every pool u < u_mid has 100% of its primes with Phi^haar < 1/2; every pool u >= u_mid has > 1/2;
-        # and EVERY prime in P_k(2) forces slot-start bit 0 even with future tail 2^(-k), while alpha=0
-        # marginal expectation at any intra-class cut R equals the unskewed class average!
         scale_prev = 1 << (k - 1)
         tail_cap_h = Fraction(1, 1 << k)
         cls_lt_count = 0
@@ -812,8 +874,6 @@ def check3_entropy_obstructions_and_bridge(
                     cls_lt_count += 1
                 else:
                     require(phi_h > Fraction(1, 2), "second-half odd pool prime must have Phi^haar > 1/2")
-        # Contrast: under alpha = 0 uniform permutation of P_k(2), expected fraction < 1/2 in first R_mid draws
-        # equals exact class proportion cls_lt_count / cls_tot_count (~ 1/2), whereas under alpha = 1/2 it is 1!
         r_mid_draws = sum(len(pools[u]) for u in pools if u < u_mid)
         require(
             r_mid_draws == cls_lt_count and Fraction(cls_lt_count, cls_tot_count) < Fraction(3, 5),
@@ -847,7 +907,8 @@ def check3_entropy_obstructions_and_bridge(
             )
             haar_summaries.append(f"k={k}:mid={mid_lt}/{mid_tot}_vs_end={end_lt}/{end_tot}")
 
-    # 5. Exhaustive verification of aligned <= sliding block counts (c_w^al <= c_w^sl) and Fejer digit bridge
+    # 5. Exhaustive verification of aligned <= sliding block counts on (2,10), (3,9), (4,8)
+    # and separated upper<=lower evaluation of Fejer convolution polynomials P_M^-(x) <= 1_{[1/2,1)}(x) <= P_M^+(x)
     al_sl_checks = 0
     for l_blk, m_len in cfg["aligned_vs_sliding_cases"]:
         q_blk = m_len // l_blk
@@ -870,24 +931,58 @@ def check3_entropy_obstructions_and_bridge(
                 )
             al_sl_checks += 1
 
-    # Verify Fejer convolution minorant/majorant uncertainty 2*delta + 1/(4*M*delta) == sqrt(2)/sqrt(M)
-    # in squared rational form (2*delta + 1/(4*M*delta))^2 == 2/M at delta^2 = 1/(8*M) and test minorant <= 1_{[1/2,1)}
+    inv_pi_iv = (fdiv(1, pi_hi), fdiv(1, pi_lo))
+    c8_hi = fdiv(2, pi_lo) * sum((Fraction(9 - h, 9 * h) for h in range(1, 9)), Fraction(0, 1))
+    require(c8_hi < Fraction(31, 25), "c_8 < 1.24 bound failed")
+
+    grid_g: int = cfg["fejer_bridge_grid"]
+    fejer_poly_checks = 0
     for h0 in cfg["fejer_bridge_bandwidths"]:
         m_deg = h0 + 1
-        # Choose rational delta close to 1 / sqrt(8 * m_deg) via sqrt_fraction_bracket
         d_lo, _ = sqrt_fraction_bracket(Fraction(1, 8 * m_deg), Fraction(1, 8 * m_deg), 10**4)
         require(Fraction(0, 1) < d_lo < Fraction(1, 4), "Fejer bridge delta range")
         err_val = 2 * d_lo + fdiv(1, 4 * m_deg * d_lo)
-        # At h0 = 8 (m_deg = 9), uncertainty floor must already be strictly < 1/2!
         if h0 >= 8:
-            require(err_val < Fraction(1, 2), "Fejer bandwidth H0=8 uncertainty < 1/2 failed")
+            require(err_val < Fraction(1, 2), "Fejer bandwidth H0>=8 smoothing allowance < 1/2 failed")
+
+        w0 = Fraction(1, 4) - d_lo
+        tail_allow = fdiv(1, 4 * m_deg * d_lo)
+        coeff_ivs: list[tuple[Fraction, Fraction]] = []
+        for h in range(1, h0 + 1):
+            _, sin_hw_iv = cos_sin_2pi_bracket(Fraction(h, 1) * w0, pi_lo, pi_hi, trig_pairs, dyadic_bits)
+            scale_h = Fraction(2 * (m_deg - h), m_deg * h)
+            coeff_iv = iv_mul((scale_h * sin_hw_iv[0], scale_h * sin_hw_iv[1]), inv_pi_iv)
+            cap_h = fdiv(scale_h, pi_lo)
+            require(max(-coeff_iv[0], coeff_iv[1]) <= cap_h + Fraction(1, 1 << 40), "Fejer polynomial mode bound")
+            coeff_ivs.append(coeff_iv)
+
+        base_mean = (2 * w0, 2 * w0)
+        for g_idx in range(grid_g):
+            x_pt = Fraction(g_idx, grid_g)
+            g_minus_iv = base_mean
+            g_comp_iv = base_mean
+            for h, coeff_iv in enumerate(coeff_ivs, start=1):
+                c_min_iv, _ = cos_sin_2pi_bracket(
+                    Fraction(h, 1) * (x_pt - Fraction(3, 4)), pi_lo, pi_hi, trig_pairs, dyadic_bits
+                )
+                c_cmp_iv, _ = cos_sin_2pi_bracket(
+                    Fraction(h, 1) * (x_pt - Fraction(1, 4)), pi_lo, pi_hi, trig_pairs, dyadic_bits
+                )
+                g_minus_iv = iv_add(g_minus_iv, iv_mul(coeff_iv, c_min_iv))
+                g_comp_iv = iv_add(g_comp_iv, iv_mul(coeff_iv, c_cmp_iv))
+            p_min_hi = g_minus_iv[1] - tail_allow
+            q_min_hi = g_comp_iv[1] - tail_allow
+            p_maj_lo = Fraction(1, 1) - q_min_hi
+            ind_val = Fraction(1, 1) if x_pt >= Fraction(1, 2) else Fraction(0, 1)
+            require(p_min_hi <= ind_val <= p_maj_lo, f"Fejer minorant<=1_I<=majorant failed at H0={h0}, x={x_pt}")
+            fejer_poly_checks += 1
 
     return (
         f"[PASS] Check 3 (E2 non-invariance, obstructions, controls & Fejer bridge): "
-        f"T_2(2,3,5,7) in ({t2_lo},{t2_hi}) disjoint from K_{{1/2}}; "
+        f"T_2(I cap K_{{1/2}}) in ({t2_lo},{t2_hi}) disjoint from K_{{1/2}}; "
         f"{shift_checks} all-shift intra-pool expansions; "
-        f"Control A2 ({half_cancel_primes} primes locked to s_k-2 leading 0s despite D={d_mod} zero pool modes); "
-        f"Control B ({' '.join(haar_summaries)}); {al_sl_checks} aligned<=sliding string checks"
+        f"Control A2 ({half_cancel_primes} primes buffered despite exact D={d_mod} zero pool modes); "
+        f"Control B ({' '.join(haar_summaries)}); {al_sl_checks} aligned<=sliding & {fejer_poly_checks} Fejer poly checks"
     )
 
 
@@ -909,7 +1004,6 @@ def check4_coupled_weyl_comparison(
 
     # 1. Compare top-half & bottom-half single-slot kernel |K_{2, k, 1}^{(alpha)}(1, r)| across alpha = 0, 1/2, 1
     # retaining incoming phase Phi_{M_{k-1}}:
-    # E[T_{2, k, 1}(1, r) | Phi_{M_{k-1}}] = e(2^r * Phi_{M_{k-1}}) * K_{2, k, 1}^{(alpha)}(1, r).
     k0_r2_str = ""
     khalf_r2_str = ""
     for r in shifts_cmp:
@@ -921,11 +1015,8 @@ def check4_coupled_weyl_comparison(
         _, _, abs_ahalf = mean_fourier_bracket(phases_ahalf, pi_lo, pi_hi, trig_pairs, dyadic_bits)
         _, _, abs_a1 = mean_fourier_bracket(phases_a1, pi_lo, pi_hi, trig_pairs, dyadic_bits)
 
-        # At alpha = 1, single deterministic prime gives modulus 1
         require(abs_a1[0] <= Fraction(1, 1) <= abs_a1[1], "alpha=1 kernel modulus 1")
 
-        # At alpha = 1/2, for top-half shifts 0 <= r <= s_k - 3 (s_10 = 5 -> r in {0, 1, 2}),
-        # frozen prefix locks |K^{(1/2)}| close to 1 (> 9/10 at r <= 2 for k=10), whereas alpha=0 decays!
         if r <= s_cmp - 3:
             require(abs_ahalf[0] > Fraction(9, 10), f"alpha=1/2 top-half frozen kernel failed at r={r}")
         if r == 2:
@@ -935,11 +1026,10 @@ def check4_coupled_weyl_comparison(
             k0_r2_str = f"[{lo0},{hi0}]"
             khalf_r2_str = f"[{loh},{hih}]"
 
-    # 1b. Exhaustive 3-regime comparison (alpha = 0: 120 perms, alpha = 1/2: 12 perms, alpha = 1: 1 perm)
-    # of the full class-5 all-shift coupled mixed Weyl average E_{P_alpha}[(1/5) sum_{r=0}^4 M_{2,5}(1, r) | Phi_6^nat]
-    # retaining the exact deterministic pre-class incoming phase Phi_6^nat!
+    # 1b. Exhaustive 3-regime comparison (alpha = 0: 120 perms, alpha = 1/2: 12 perms, alpha = 1: 1 perm):
+    # modulus of the conditional expectation E_{P_alpha}[(1/5) sum_{r=0}^4 M_{2,5}(1, r) | Phi_6^nat].
     phi_pre5 = Fraction(0, 1)
-    for p_pre in all_primes[:6]:  # primes < 16: 2, 3, 5, 7, 11, 13
+    for p_pre in all_primes[:6]:
         kp_pre = base_length(p_pre, 2)
         phi_pre5 = frac_part(Fraction(1 << kp_pre, 1) * (phi_pre5 + Fraction(1 << (kp_pre - 1), p_pre)))
     _, _, pools5 = binary_half_pools(5, all_primes)
@@ -961,8 +1051,9 @@ def check4_coupled_weyl_comparison(
         _, _, abs5 = mean_fourier_bracket(all_phases5, pi_lo, pi_hi, trig_pairs, dyadic_bits)
         lo5, hi5 = format_outward_decimal_6(abs5[0], abs5[1])
         reg5_strs.append(f"a={lbl}:[{lo5},{hi5}]")
+
     # 2. Deterministic natural prime order (alpha = 1): evaluate coupled mixed Weyl terms M_{2, k}^{nat}(1; r)
-    # retaining the exact deterministic incoming phase Phi_{M_{k-1}}^{nat} across multiple shifts r!
+    # retaining the exact deterministic incoming phase Phi_{M_{k-1}}^{nat} across multiple shifts r.
     max_nat_k = max(cfg["natural_mixed_classes"])
     off_primes: list[int] = []
     off_res: list[int] = []
@@ -979,7 +1070,6 @@ def check4_coupled_weyl_comparison(
         acc_im_lo = {r: Fraction(0, 1) for r in shifts_to_eval}
         acc_im_hi = {r: Fraction(0, 1) for r in shifts_to_eval}
 
-        # Verify triangular decomposition from class-start residues on class k <= 8
         cls_start_primes = list(off_primes)
         cls_start_res = list(off_res)
 
@@ -997,8 +1087,6 @@ def check4_coupled_weyl_comparison(
                 require(frac_part(tri_sum) == phi_direct, "E3 retained pre-class phase triangular identity")
 
             for r in shifts_to_eval:
-                # Phase is 2^r * Phi_{j-1} + 2^(k - 1 + r) / p
-                # Notice 2^r * sum (r_i / p_i) == sum ((r_i * 2^r mod p_i) / p_i) (mod 1)!
                 mult_r = 1 << r
                 sum_lo = 0
                 sum_hi = 0
@@ -1054,8 +1142,9 @@ def check4_coupled_weyl_comparison(
                 alo, ahi = format_outward_decimal_6(abs_iv[0], abs_iv[1])
                 nat_shift_reports.append(f"r={r}:[{alo},{ahi}]")
 
-    # 3. Lag-1 truncation failure control: Phi_{j-1}^{nat} - Phi_{j-1}^{lag1} == {2^{k_j} * Phi_{j-2}^{nat}} (mod 1)
-    # has exact reduced denominator prod_{2 <= i <= j-2} p_i across all 4 <= j <= max_J!
+    # 3. Lag-1 exact non-deletion control: {Phi_{j-1}^{nat} - Phi_{j-1}^{lag1}} == {2^{k_{j-1}} * Phi_{j-2}^{nat}}
+    # has exact reduced denominator prod_{2 <= i <= j-2} p_i across all 4 <= j <= max_J (exact arithmetic non-deletion,
+    # while individual residues can still cancel nearly mod 1, e.g. 1/1000 < ||Delta_41^(1)||_T < 11/10000 at j = 42).
     lag_max_j: int = cfg["lag1_truncation_max_J"]
     nat_ps = all_primes[:lag_max_j]
     phi_hist: list[Fraction] = [Fraction(0, 1)]
@@ -1066,7 +1155,6 @@ def check4_coupled_weyl_comparison(
     lag1_checks = 0
     expected_den = 1
     for j_slot in range(4, lag_max_j + 1):
-        # j_slot is 1-based; p_{j_slot - 2} has 0-based index j_slot - 3
         p_newly_old = nat_ps[j_slot - 3]
         if p_newly_old != 2:
             expected_den *= p_newly_old
@@ -1077,9 +1165,15 @@ def check4_coupled_weyl_comparison(
         expected_rem = frac_part(Fraction(1 << k_prev, 1) * phi_hist[j_slot - 2])
         require(diff_mod1 == expected_rem, "lag-1 phase remainder identity failed")
         require(diff_mod1.denominator == expected_den and diff_mod1 != 0, "lag-1 omitted history denominator collapse")
+        if j_slot == 42:
+            cd42 = circ_dist(diff_mod1)
+            require(
+                Fraction(1, 1000) < cd42 < Fraction(11, 10000),
+                "j=42 near-cancellation witness for non-deletion vs metric distance",
+            )
         lag1_checks += 1
 
-    # 4. All-shift tail-free coupled Weyl evaluation tilde_W_N(1; U_2^nat) up to J = 32 slots
+    # 4. All-shift tail-free coupled Weyl evaluation tilde_W_N(1; U_2^nat) up to J = 32 slots (finite diagnostic)
     j_weyl: int = cfg["all_shift_weyl_J"]
     weyl_phases: list[Fraction] = []
     for idx_j in range(j_weyl):
@@ -1092,7 +1186,7 @@ def check4_coupled_weyl_comparison(
     w_lo, w_hi = format_outward_decimal_6(w_abs[0], w_abs[1])
 
     return (
-        f"[PASS] Check 4 (E3 coupled mixed Weyl term across alpha=0,1/2,1 & lag-1 barrier, finite diagnostics only): "
+        f"[PASS] Check 4 (E3 coupled mixed Weyl term across alpha=0,1/2,1 & lag-1 non-deletion, finite diagnostics only): "
         f"k=5_allshift({' '.join(reg5_strs)}); "
         f"k={k_cmp},r=2 |K^(0)|={k0_r2_str} vs frozen |K^(1/2)|={khalf_r2_str} vs |K^(1)|=1; "
         f"M_{{2,{max_nat_k}}}^nat(1;r) ({' '.join(nat_shift_reports)}); "

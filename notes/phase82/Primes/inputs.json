@@ -1,5 +1,5 @@
 {
-  "package": "Phase 82 Wave 1 Package E (Prime-order entropy and deterministic correlations)",
+  "package": "Phase 82 Package E (Prime-order entropy and deterministic correlations)",
   "construction_radix": 2,
   "target_alpha": [1, 2],
   "sieve_limit": 300000,
@@ -28,9 +28,9 @@
     ],
     "periodicity_pool_k_u": [7, 4],
     "kusmin_landau_cases": [
-      [9, 8, 1, 2, 2],
-      [10, 16, 1, 3, 2],
-      [12, 32, 2, 4, 3]
+      [12, 32, 3, 4, 3],
+      [13, 32, 4, 5, 4],
+      [14, 64, 5, 6, 5]
     ],
     "fejer_majorant_M_and_grid": [8, 160]
   },
@@ -46,7 +46,8 @@
       [3, 9],
       [4, 8]
     ],
-    "fejer_bridge_bandwidths": [4, 8, 16]
+    "fejer_bridge_bandwidths": [4, 8, 16],
+    "fejer_bridge_grid": 60
   },
   "check4_coupled_weyl_comparison": {
     "kernel_comparison_k": 10,
