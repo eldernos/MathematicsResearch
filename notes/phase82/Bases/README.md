@@ -183,7 +183,7 @@ Local (Windows, Python 3.12) and **Hail** (`ssh -o BatchMode=yes hail`, Linux 7.
 | file | SHA-256 |
 |---|---|
 | check_bases82.py | `fd08622a82a971d11376c936e6b2b563ce44845dc4228150e702323d52586cd8` |
-| inputs.json | `c2f924e0ef1f40c1240f2af045c980098d6868d74f576a9caf0afcfdc255e7f2` |
+| inputs.json | `d7651158b5798f96dc4a6470e5cda40e178ad24f9dff621673fb767fff709e21` |
 | expected_output.txt | `b51e419f0bf3a32d1843932111ad3e793983d48fde320d322221b4ed17184291` |
 
-The SHA-256 of this README is reported in the hand-off message, not here (it would be circular). `git ls-remote`-style cleanliness check on Hail after the run: `ls -d /tmp/p82-f1-rep.* | wc -l` printed 0.
+The SHA-256 of this README is reported in the hand-off message, not here (it would be circular). Cleanup check on Hail after the run: `ls -d /tmp/p82-f1-rep.* | wc -l` printed 0.
