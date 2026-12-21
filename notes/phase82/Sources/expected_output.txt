@@ -1,13 +1,13 @@
 SECTION 1: F3a PRIMARY-VERSION AUDIT, SIEVE BUDGETS & DYADIC SHELLS
-  primary versions (2026-12-21): ringer-2026=preprint v1 (v2=404, 0 Crossref); ding-li-zhang-2026=preprint v2 (Huixi Li, v3=404, 0 Crossref); OpenAI2026=unrefereed-preprint (folder unchanged at adc7f1241b42)
-  threshold 1/ln(2) in [1.442695040, 1.442695041]; refereed one-sided shortfalls: CG(1977/1727) gap >= 0.297935, BLZ(2008/2010) gap >= 0.297336
-  sieve support vs BV (sigma < 1/2): OpenAI tau=1/8 -> 2*tau=1/4 < 1/2, 4*tau=1/2 (not < 1/2), 6*tau=3/4 < 1 unmarked; DLZ tau=1/16 -> 4*tau=1/4 < 1/2 (central theta(n) on U, Z^4)
+  fixture check (inputs.json 2026-12-21 provenance fields, no live fetch): ringer-2026=preprint v1 (v2=404, 0 Crossref); ding-li-zhang-2026=preprint v2 (Huixi Li, v3=404, 0 Crossref); OpenAI2026=unrefereed-preprint (folder unchanged at adc7f1241b42)
+  threshold 1/ln(2) in [1.442695040, 1.442695041]; unconditional one-sided endpoint shortfalls: CG(1977/1727) gap >= 0.297935, BLZ(2008/2010 fixed-param) gap >= 0.297336
+  sieve support vs BV (sigma < 1/2): OpenAI tau=1/8 -> 2*tau=1/4 < 1/2, 4*tau=1/2 (not < 1/2), 6*tau=3/4 < 1 unmarked; DLZ chooses tau=1/16 (admits 0 < tau < 1/8) -> 4*tau=1/4 < 1/2 (central theta(n) on U, Z^4)
   dyadic shell doubling (1 - 2^-R)*(2 - 1/ln 2): R=1 >= 0.278652479 (1x), R=6 >= 0.548597069 (63/32x), R=10 >= 0.556760715 (1023/512x), limit >= 0.557304959 (2x)
   finite Lean shell replay (X=50000): exact |G_X(2)|=6158 == formula 6158 >= 4-shell disjoint bound 1976 [(1, 254, 1016), (2, 121, 484), (3, 79, 316), (4, 40, 160)]; double-count control: right=24 <= physical=42 < naive-two-sided=54
   conditional T_2 scope: Lemma 3.3 proof-supplied c(2)<=1/4 => c_DLZ <= 0.069664, 2*c_DLZ <= 0.139327 << 1/2; control (1/2)delta_0+(1/2)lambda has D^-=1/2<1; periodic (000010111011)^inf has bits=(1/2,1/2), f(0000)=1/12>1/16 (D^- >= 1/48)
-SECTION 2: F3b EFFPUSH BUDGET, THREE-SCALE ARITHMETIC & PHASE-LOCKED CONTROL
+SECTION 2: F3b EFFPUSH BUDGET, SHORT-SCALE BARRIER & PHASE-LOCKED CONTROL
   CC-73 / EffPush budgets: collar=33497/11943936 <= 0.00280452; EffPush (eps_eq+eps_amb<=0.006, N_rem=999000) total <= 0.00980452 < 0.01 (N_0<10^12 iff M_0^push<10^9); synthetic i.i.d. N_0=50000000000 total <= 0.00959641, fail <= 2.396e-169
-  short-scale divisor barrier (N<=10^12, M<=10^9): 6-prime C_4=127401984/25025 proves d(n)<=1502<2^11 for all n<=10^9+2, so 0 < {2^(1000u) E(2^1000)} < 2^-989 on 100% of blocks (vs model P(T>=2^-989) >= 0.628051, P_mu(Y>=2^-989) >= 0.624051)
+  short-scale divisor barrier (N<=10^12, M<=10^9): 6-prime C_4=127401984/25025 (a>=5 ratio <= (7/6)^4/2=2401/2592<1) proves d(n)<=1502<2^11 for all n<=10^9+2, so 0 < {2^(1000u) E(2^1000)} < 2^-989 on 100% of blocks (vs model P(T>=2^-989) >= 0.628051, P_mu(Y>=2^-989) >= 0.624051)
   Ringer Prop. E.2 at W=729=3^6: L >= 3^600 (> 10^286), log X >= 3^600000 (> 10^286272) vs log(10^12) <= 27.6311; Prop. 3.4 cap at X=10^12 has e^3 < log(10^12) < e^4 => w/L_0 > sqrt(2)
   phase-locked sparse control x_adv = 1/2187 + 2^718/(2^1458-1): 1-bit density=1/1458 (< 0.000686 < 29/40000 = GF-36/2), diff_starts=21/1458, TV(p_adv, p_grid)=7/486 >= 0.01440329, TV(p_grid, p_10) <= 0.00319178 => TV(p_adv, p_10) >= 0.01121151 > 0.01
   diagnostic finite prefix on true E(2^1000)+3^-7 (M=729, N=729000; finite check only): max d(n)=30, changed_starts=8415/729000, TV(p_hat, p_grid) in [0.00280384, 0.00280385], V_10(p_hat) in [0.16884265, 0.16884266]
@@ -15,5 +15,5 @@ SECTION 3: F3c BC-24 vs P_2^prime vs BC-32 SEPARATION & CLEANUP INVENTORY
   P_2^prime = sum 1/(p*2^p) in [0.17408707, 0.17408708] (not in BC-01..BC-50)
   BC-24 = pi/(3*sqrt(3))    in [0.60459978, 0.60459979] (BC-24 - P_2^prime >= 0.43051271)
   BC-32 = 1/E_2 (P_2^part)  in [3.46274661, 3.46274662] (BC-32 - BC-24 >= 2.85814683)
-  BC-24 cleanup inventory verified: Group A (Wave 4 hand-edit)=2 files [docs/registry/CC.toml:1562, docs/atlas/barriers.toml:5212]; Group B (auto-regenerate)=4 files; Group C (historical preserve untouched)=3 files
+  fixture check (inputs.json BC-24 cleanup inventory, no repo scan): Group A (Wave 4 hand-edit)=2 files [docs/registry/CC.toml:1562, docs/atlas/barriers.toml:5212]; Group B (auto-regenerate)=4 files; Group C (historical preserve untouched)=3 files
 ALL PHASE 82 PACKAGE F3 CHECKS PASSED (ZERO ASSERTS, ZERO FLOATS, ZERO RAW DIVISIONS).

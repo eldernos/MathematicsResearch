@@ -1,10 +1,11 @@
-"""Certified exact zero-assert checker for Phase 82 Wave 1 · Package F3 (Sources).
+"""Certified exact zero-assert checker for Phase 82 · Package F3 (Sources).
 
 Covers:
-  - F3a: Primary-version audit of ringer-2026 (Hexagon 2612.01141v1),
+  - F3a: Fixture-field check for ringer-2026 (Hexagon 2612.01141v1),
          ding-li-zhang-2026 (arXiv:2612.11137v2, Huixi Li), and OpenAI2026
          (25 Sep 2026); Bombieri-Vinogradov sieve support budgets (tau = 1/8 vs
-         tau = 1/16) vs classical one-sided Cheer-Goldston / BLZ shortfall;
+         DLZ choice tau = 1/16 within 0 < tau < 1/8) vs classical unconditional
+         one-sided Cheer-Goldston / fixed-parameter BLZ shortfalls;
          exact dyadic-shell doubling inequality (Phase81RatesTransfer
          disjoint_shells_uncovered_card_ge) at diagnostic X = 50000 and
          two-sided double-counting negative control; conditional status of
@@ -12,17 +13,18 @@ Covers:
   - F3b: Strict separation of CC-73 synthetic i.i.d.-block onset (N_0 = 5*10^10)
          vs conditional EffPush budget vs unconditional arithmetic E(2^1000)+3^-7;
          elementary 6-prime divisor bound d(n) <= 1502 < 2^11 for all
-         1 <= n <= 10^9 + 2 proving y_u < 2^-989 throughout N <= 10^12 while
-         P_mu(Y >= 2^-989) > 0.62805; Ringer Prop. E.2 progression-modulus
-         threshold at W = 729 (log_10(log X) > 286272) and Prop. 3.4 cap;
-         exact zero-float enclosure TV(p_10^grid, p_10) <= 0.00332 paired with
-         the periodic phase-locked sparse negative control x_adv = 1/2187 +
-         2^718/(2^1458 - 1) (density 1/1458 < rho_1(E(2^1000))/2 yet
-         TV(p_10^adv, p_10) > 0.0110 > 0.01); and exact 1-cycle (M = 729,
+         1 <= n <= 10^9 + 2 (justified by successive-ratio decay (7/6)^4/2 < 1
+         for a >= 5) proving y_u < 2^-989 throughout N <= 10^12 while
+         P(T >= 2^-989) > 0.628051 and P_mu(Y >= 2^-989) > 0.624051; Ringer
+         Prop. E.2 progression-modulus threshold at W = 729 (log_10(log X) > 286272)
+         and Prop. 3.4 cap; exact zero-float enclosure TV(p_10^grid, p_10) <= 0.00319178
+         paired with the periodic phase-locked sparse negative control
+         x_adv = 1/2187 + 2^718/(2^1458 - 1) (density 1/1458 < 29/40000 = GF-36/2 yet
+         TV(p_10^adv, p_10) >= 0.01121151 > 0.01); and exact 1-cycle (M = 729,
          N = 729000) diagnostic empirical check on true E(2^1000) + 3^-7.
   - F3c: Exact outward rational brackets separating P_2^prime = sum 1/(p*2^p),
          BC-24 = L(1, chi_{-3}) = pi/(3*sqrt(3)), and BC-32 = P_2^part = 1/E_2,
-         plus programmatic integrity verification of the BC-24 Wave 4 cleanup
+         plus fixture-field integrity check of the BC-24 Wave 4 cleanup
          inventory (2 Group A source files, 4 Group B generated files, 3 Group C
          historical files preserved untouched).
 
@@ -374,7 +376,8 @@ def section1_f3a(cfg):
     require(is_hex40(o_src["folder_last_commit"]) and is_hex40(o_src["repo_main_head_checked"]), "OAI commits")
 
     lines.append(
-        "  primary versions (2026-12-21): ringer-2026=preprint v1 (v2=404, 0 Crossref); "
+        "  fixture check (inputs.json 2026-12-21 provenance fields, no live fetch): "
+        "ringer-2026=preprint v1 (v2=404, 0 Crossref); "
         "ding-li-zhang-2026=preprint v2 (Huixi Li, v3=404, 0 Crossref); "
         "OpenAI2026=unrefereed-preprint (folder unchanged at adc7f1241b42)"
     )
@@ -402,8 +405,8 @@ def section1_f3a(cfg):
     require(cg_gap_lo > Q(297935, 10**6) and blz_gap_lo > Q(297336, 10**6), "one-sided shortfall check")
     lines.append(
         f"  threshold 1/ln(2) in [{fmt_dec(lam_lo, 9, ROUND_FLOOR)}, {fmt_dec(lam_hi, 9, ROUND_CEILING)}]; "
-        f"refereed one-sided shortfalls: CG(1977/1727) gap >= {fmt_dec(cg_gap_lo, 6, ROUND_FLOOR)}, "
-        f"BLZ(2008/2010) gap >= {fmt_dec(blz_gap_lo, 6, ROUND_FLOOR)}"
+        f"unconditional one-sided endpoint shortfalls: CG(1977/1727) gap >= {fmt_dec(cg_gap_lo, 6, ROUND_FLOOR)}, "
+        f"BLZ(2008/2010 fixed-param) gap >= {fmt_dec(blz_gap_lo, 6, ROUND_FLOOR)}"
     )
 
     # 1.3 Sieve support budgets vs Bombieri-Vinogradov strict sigma < 1/2
@@ -414,7 +417,7 @@ def section1_f3a(cfg):
     lines.append(
         f"  sieve support vs BV (sigma < 1/2): OpenAI tau={tau_oai} -> 2*tau={2*tau_oai} < 1/2, "
         f"4*tau={4*tau_oai} (not < 1/2), 6*tau={6*tau_oai} < 1 unmarked; "
-        f"DLZ tau={tau_dlz} -> 4*tau={4*tau_dlz} < 1/2 (central theta(n) on U, Z^4)"
+        f"DLZ chooses tau={tau_dlz} (admits 0 < tau < 1/8) -> 4*tau={4*tau_dlz} < 1/2 (central theta(n) on U, Z^4)"
     )
 
     # 1.4 Dyadic shell doubling progression and finite Lean lemma replay at X = 50000
@@ -516,7 +519,7 @@ def section1_f3a(cfg):
 
 
 def section2_f3b(cfg):
-    lines = ["SECTION 2: F3b EFFPUSH BUDGET, THREE-SCALE ARITHMETIC & PHASE-LOCKED CONTROL"]
+    lines = ["SECTION 2: F3b EFFPUSH BUDGET, SHORT-SCALE BARRIER & PHASE-LOCKED CONTROL"]
     b = cfg["f3b_effpush_budget"]
     k = b["stretch_k"]
     j = b["shift_three_exp_j"]
@@ -573,23 +576,38 @@ def section2_f3b(cfg):
     # For every prime p >= 17 and a >= 1: a + 1 <= 2^a => (a+1)^4 <= 16^a < 17^a <= p^a.
     for a_chk in range(1, 20):
         require((a_chk + 1) ** 4 <= 16**a_chk < 17**a_chk, "prime >= 17 factor < 1")
+    # For every prime p >= 2 and every a >= 5, (a+2)/(a+1) <= 7/6 and p >= 2, so the successive
+    # ratio ((a+2)/(a+1))^4 / p <= (7/6)^4 / 2 = 2401/2592 < 1; hence each local maximum of
+    # (a+1)^4 / p^a is attained within 0 <= a <= 5.
+    succ_ratio_cap = qdiv(Q(7, 6) ** 4, 2)
+    require(succ_ratio_cap == Q(2401, 2592) and succ_ratio_cap < Q(1), "a >= 5 successive-ratio decay")
     small_primes = [2, 3, 5, 7, 11, 13]
     c4 = Q(1)
     for p in small_primes:
         best = Q(1)
+        best_a = 0
         pa = 1
-        for a in range(1, 25):
+        for a in range(1, 6):
             pa *= p
             val = Q((a + 1) ** 4, pa)
             if val > best:
                 best = val
+                best_a = a
+        require(0 <= best_a <= 5, "local maximum attained in 0 <= a <= 5")
         c4 *= best
+    require(c4 == Q(127401984, 25025), "exact C_4 value")
     n_max_blocks = n_cap // k + 2  # 10^9 + 2
     require(n_max_blocks == 1000000002, "block cap")
     require(c4 * n_max_blocks < Q(1503**4) and 1503 < 2048, "d(n) <= 1502 < 2^11 proof")
     # Tail from j >= 2: sum_{j>=2} d(u+j)/2^(1000 j) <= sum_{j>=2} (u+j)/2^(1000 j) < 1 / 2^1000
     # Hence for all 0 <= u < 10^9, 0 < {2^(1000 u) E(2^1000)} < 1503 / 2^1000 < 2^(-989)
     require(1503 * (1 << 989) < (1 << 1000), "1503/2^1000 < 2^-989")
+    # Mark-moment upper bound: E[odd(A_p + 1)] <= 1 + (2p - 1)/(p^2*(p - 1)); for p > 13,
+    # increments sum to <= 3*sum_{n>13} n^-2 <= 3/13, giving tail product <= 1/(1 - 3/13) = 13/10.
+    mark_mean_hi = Q(13, 10)
+    for p in small_primes:
+        mark_mean_hi *= Q(1) + Q(2 * p - 1, p * p * (p - 1))
+    require(mark_mean_hi < Q(4), "mark mean E[U] < 4 => E[T] < 4/1000")
     # Compare with Phase 69 model mu: P(T >= 2^-989) >= 1 - exp(-989/1000) and P(T >= 1) <= E[T] < 4/1000
     # Hence P_mu(Y = {T} >= 2^-989) >= P(2^-989 <= T < 1) >= (1 - exp(-989/1000)) - 4/1000 > 0.624051.
     _, exp989_hi = exp_neg_bounds(Q(989, 1000), odd_deg=25)
@@ -597,7 +615,8 @@ def section2_f3b(cfg):
     p_y_ge_989_lo = p_t_ge_989_lo - Q(4, 1000)
     require(p_t_ge_989_lo > Q(628051, 10**6) and p_y_ge_989_lo > Q(624051, 10**6), "model wake probability")
     lines.append(
-        f"  short-scale divisor barrier (N<=10^12, M<=10^9): 6-prime C_4={c4} proves d(n)<=1502<2^11 for all n<=10^9+2, "
+        f"  short-scale divisor barrier (N<=10^12, M<=10^9): 6-prime C_4={c4} "
+        f"(a>=5 ratio <= (7/6)^4/2={succ_ratio_cap}<1) proves d(n)<=1502<2^11 for all n<=10^9+2, "
         f"so 0 < {{2^(1000u) E(2^1000)}} < 2^-989 on 100% of blocks "
         f"(vs model P(T>=2^-989) >= {fmt_dec(p_t_ge_989_lo, 6, ROUND_FLOOR)}, "
         f"P_mu(Y>=2^-989) >= {fmt_dec(p_y_ge_989_lo, 6, ROUND_FLOOR)})"
@@ -721,9 +740,8 @@ def section2_f3b(cfg):
     require(tv_adv_grid == Q(7, 486), "exact TV(p_adv, p_grid) = 7/486")
     tv_adv_model_lo = tv_adv_grid - tv_grid_model_hi
     require(tv_adv_model_lo > eps_target, "adversarial sparse control breaks 0.01!")
-    # Binary 1-density of x_0^adv is 1/1458 < (1/2) * (29/20000) (GF-36) and < 52% of true rho_1(E(2^1000))
+    # Binary 1-density of x_0^adv is 1/1458 < (1/2) * (29/20000) (GF-36 upper bound)
     require(Q(1, p_ord) < Q(1, 2) * Q(29, 20000), "density < half of GF-36 29/20000")
-    require(Q(1, p_ord) < Q(52, 100) * Q(1339, 1000000), "density < 52% of true rho_1(E(2^1000))")
     lines.append(
         f"  phase-locked sparse control x_adv = 1/2187 + 2^{p_ord - adv_j0}/(2^{p_ord}-1): "
         f"1-bit density=1/{p_ord} (< 0.000686 < 29/40000 = GF-36/2), diff_starts={diff_starts}/{p_ord}, "
@@ -844,7 +862,7 @@ def section3_f3c(cfg):
         f"(BC-32 - BC-24 >= {fmt_dec(gap_32_24_lo, 8, ROUND_FLOOR)})"
     )
 
-    # 3.4 Cleanup inventory integrity check
+    # 3.4 Fixture-field check for BC-24 cleanup inventory (no repo scan)
     inv = c["cleanup_inventory"]
     ga = inv["group_a_current_source_fixes"]
     gb = inv["group_b_generated_regenerate"]
@@ -857,8 +875,8 @@ def section3_f3c(cfg):
     require(pa == {"docs/registry/CC.toml", "docs/atlas/barriers.toml"}, "Group A exact targets")
     require("notes/phase81/Rates/README.md" in pc and "reviews/phase81/Verification.md" in pc, "Group C historical preserved")
     lines.append(
-        f"  BC-24 cleanup inventory verified: Group A (Wave 4 hand-edit)={len(ga)} files "
-        f"[docs/registry/CC.toml:1562, docs/atlas/barriers.toml:5212]; "
+        f"  fixture check (inputs.json BC-24 cleanup inventory, no repo scan): "
+        f"Group A (Wave 4 hand-edit)={len(ga)} files [docs/registry/CC.toml:1562, docs/atlas/barriers.toml:5212]; "
         f"Group B (auto-regenerate)={len(gb)} files; Group C (historical preserve untouched)={len(gc)} files"
     )
     return lines

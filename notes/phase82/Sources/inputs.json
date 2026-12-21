@@ -97,10 +97,10 @@
         {"path": "docs/results.md", "lines": [9762], "generator": "scripts/portal.py build"},
         {"path": "docs/barriers.md", "lines": [2014], "generator": "scripts/portal.py build"},
         {"path": "docs/constants/bc-24.md", "lines": [47], "generator": "scripts/portal.py build"},
-        {"path": "review/Review.html", "lines": [688], "generator": "review/build.py --pdf"}
+        {"path": "review/Review.html", "lines": [688], "generator": "review/build.py --pdf", "note": "Embedded HTML evidence index; tracked Review.pdf text did not contain this pairing, and site/ is untracked build output"}
       ],
       "group_c_historical_preserve_untouched": [
-        {"path": "notes/phase81/Rates/README.md", "lines": [22, 28, 314, 315], "reason": "Historical Phase 81 package note; record erratum in Phase 82 handoff"},
+        {"path": "notes/phase81/Rates/README.md", "lines": [22, 314, 315], "roster_scope_mention_lines": [28], "reason": "Historical Phase 81 package note (line 28 is a roster-scope mention); record erratum in Phase 82 handoff"},
         {"path": "notes/phase81/Results.md", "lines": [95], "reason": "Historical Phase 81 integration handoff; record erratum in Phase 82 handoff"},
         {"path": "reviews/phase81/Verification.md", "lines": [70], "reason": "Immutable Phase 81 verification receipt"}
       ]
