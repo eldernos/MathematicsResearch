@@ -1,0 +1,68 @@
+{
+  "package": "Phase 81 Wave 1 Package G (Effective Lambert tests and external prime-gap audit)",
+  "g1_observable": {
+    "series": "E(2^1000) = sum_{r>=1} 1/(2^(1000*r) - 1)",
+    "stretch_k": 1000,
+    "shift_num": 1,
+    "shift_three_exp_j": 7,
+    "stride": 1,
+    "stride_offset": 0,
+    "word_len_n": 10,
+    "target_accuracy_num": 1,
+    "target_accuracy_den": 100,
+    "all_later_prefixes": true,
+    "quant_depth_D": 1025,
+    "series_extra_blocks": 2,
+    "sweep_prime_cut": 4000,
+    "sweep_grid_Q": 1000000000000000,
+    "sweep_guard": 8,
+    "sweep_lengths": [8, 9, 10, 11, 12, 13, 14],
+    "crossing_levels_pct": [10, 25, 50, 70, 80],
+    "model_onset_M0": 50000000,
+    "mcdiarmid_t_num": 1,
+    "mcdiarmid_t_den": 400,
+    "amb_t_num": 1,
+    "amb_t_den": 500,
+    "budget_cap_N": 1000000000000,
+    "cell_tv_test_depths": [1025, 2000, 10000],
+    "control_strides": [1, 2, 3],
+    "delay_H": 1000000000000,
+    "ringer_A0": 1000,
+    "ringer_W_graph": 10
+  },
+  "g2_audit": {
+    "primary_sources": {
+      "ringer_2026": {
+        "identifier": "Hexagon 2612.01141v1",
+        "date": "2026-12-10",
+        "review_status": "preprint",
+        "latest_version_checked": "v1 (v2 HTTP 404 on Hexagon; arXiv:2612.01141 unrelated; 0 Crossref journal hits)",
+        "pdf_sha256": "06c876abc267bcca5d74d520fce421464077db5432a3253a829be6d61201711c",
+        "repo_commit": "c71cbfc0124c4b0a50bb669d94f092af56ac11f6"
+      },
+      "ding_li_zhang_2026": {
+        "identifier": "arXiv:2612.11137v2",
+        "authors_primary_tex": "Yuchen Ding; Huixi Li; Zihan Zhang",
+        "v1_date_utc": "2026-12-07T13:58:43Z",
+        "v2_date_utc": "2026-12-14T10:49:18Z",
+        "review_status": "preprint",
+        "latest_version_checked": "v2 (v3 HTTP 404 on arXiv; arXiv DOI only; 0 Crossref journal hits)",
+        "v1_tex_sha256": "4279c3f815fd47e60ef96e02c7dd1e039b66781569e72e7ce2abbd2ca0fd879b",
+        "v2_tex_sha256": "1ca6cf343f833ef5db3f710dc595d14ae4b457f8aab9e5bcd3be2aa2c3aa1bb2"
+      },
+      "openai_prime_gaps_2026": {
+        "title": "Positive lower density of large prime gaps",
+        "date": "2026-09-25",
+        "review_status": "unrefereed-preprint",
+        "repo_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+        "pdf_sha256": "7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed"
+      }
+    },
+    "dlz_C": 2,
+    "dyadic_shells_tested": [1, 2, 3, 4, 5, 6],
+    "tau_openai": [1, 8],
+    "tau_dlz": [1, 16],
+    "diagnostic_prime_cutoff_X": 100000,
+    "separating_periodic_word": "000010111011"
+  }
+}
