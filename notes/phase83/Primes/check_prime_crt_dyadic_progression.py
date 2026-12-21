@@ -5,9 +5,10 @@ Phase 83, Wave 1, Package F2 (Prime-pool entropy and dyadic-frequency progressio
 All computations use Python standard-library exact `int` and `fractions.Fraction`
 arithmetic with zero floating-point literals, zero `float(...)` calls, zero
 `ast.Div` (`/`) operations, and zero `assert` statements (enforced by Check 6's
-embedded AST and LF self-audit). All trigonometric inequalities use strictly
-separated interval endpoints (`upper_lhs <= lower_rhs`). Execution is
-deterministic and byte-identical under `python3 -I -B` and `python3 -I -B -O`.
+embedded AST and LF self-audit). All inequality certifications use separated
+rational-interval endpoints (`upper_lhs <= lower_rhs` or `lower_lhs >= upper_rhs`),
+and complex expectation factorizations check real and imaginary interval overlap.
+Execution is deterministic and byte-identical under `python3 -I -B` and `python3 -I -B -O`.
 """
 
 import ast
@@ -432,9 +433,12 @@ def single_pair_bound_bracket(
     pairs: int,
     bits: int,
 ) -> tuple[Fraction, Fraction]:
-    """Certified interval for B_{k, u}^pair(h) = (1/(m(m-1))) sum_{p != q} |cos(pi*h*(g_k(p) - g_k(q)))|."""
+    """Certified interval for B_{k, u}^pair(h) = (1/(m(m-1))) sum_{p != q} |cos(pi*h*(g_k(p) - g_k(q)))|
+    (with neutral value 1 when m < 2).
+    """
     m = len(pool_primes)
-    require(m >= 2, "single_pair_bound_bracket requires m >= 2")
+    if m < 2:
+        return Fraction(1, 1), Fraction(1, 1)
     n_k = (1 << (2 * k - 1)) * ((1 << k) - 1)
     lo_acc = Fraction(0, 1)
     hi_acc = Fraction(0, 1)
@@ -487,19 +491,19 @@ def check_1_crt_adversarial_obstruction(
             require(rem_phase == expected_phase, "CRT reciprocal phase alignment identity")
             require(rem_phase < Fraction(1, 1 << (k - 1)), "CRT phase diameter bound")
 
-        # Theoretical lower bound: 1 - (pi^2 / 2) * 4^(-(k - 1))
-        th_floor = Fraction(1, 1) - fdiv(pi_hi * pi_hi, 2 * (1 << (2 * (k - 1))))
+        # Upper bound on theoretical floor 1 - (pi^2 / 2) * 4^(-(k - 1)) using pi_lo <= pi
+        th_floor_hi = Fraction(1, 1) - fdiv(pi_lo * pi_lo, 2 * (1 << (2 * (k - 1))))
         for u in sorted(pools):
             total_pools += 1
             P_u = pools[u]
             if len(P_u) >= 2:
                 nonsingleton_pools += 1
                 b_lo, _ = single_pair_bound_bracket(k, P_u, xi_1, pi_lo, pi_hi, pairs, bits)
-                require(b_lo >= th_floor, "separated single-pair CRT collapse bound failed")
+                require(b_lo >= th_floor_hi, "separated single-pair CRT collapse bound failed")
 
     require(mersenne_hits == 2, "expected Mersenne primes 31 (k=5) and 127 (k=7)")
 
-    # Constructive O(p) Dirichlet pigeonhole verification across classes up to k = 12
+    # Constructive O(p)-vector (O(r*p)-operation) Dirichlet pigeonhole verification across 5 specified (k, r) cases
     pigeonhole_primes = 0
     for case in cfg["dirichlet_pigeonhole_cases"]:
         k = case["k"]
@@ -553,9 +557,9 @@ def check_1_crt_adversarial_obstruction(
 
     return (
         f"[PASS] Check 1 (CRT adversarial frequency obstruction): "
-        f"{total_pools} pools ({nonsingleton_pools} nonsingleton, {mersenne_hits} Mersenne-prime pools) "
-        f"simultaneously obstructed on single-pair bound; {pigeonhole_primes} primes certified via O(p) "
-        f"Dirichlet pigeonhole; full-pool odd-CRT witnesses {' '.join(sample_tags)}"
+        f"{nonsingleton_pools}/{total_pools} nonsingleton pools ({mersenne_hits} Mersenne-prime pools) "
+        f"simultaneously obstructed on single-pair bound; {pigeonhole_primes} primes certified via O(p)-vector "
+        f"Dirichlet pigeonhole; pool-local odd-CRT witnesses {' '.join(sample_tags)}"
     )
 
 
@@ -580,7 +584,8 @@ def check_2_coset_bound_and_parseval_rarity(
         s = m // 2
         fact = math.factorial(m)
 
-        # Build (Z/2Z)^s action swapping (m - 2*ell + 1, m - 2*ell + 2) in 1-based indexing,
+        # Build free right-action G_s-orbits sigma * G_s (left cosets under identification with S_m)
+        # swapping (m - 2*ell + 1, m - 2*ell + 2) in 1-based indexing,
         # i.e. indices (m - 2*ell, m - 2*ell + 1) in 0-based indexing for ell = 1..s
         all_perms = list(itertools.permutations(P_u))
         atom_counts: dict[Fraction, int] = {}
@@ -672,7 +677,7 @@ def check_2_coset_bound_and_parseval_rarity(
 
     return (
         f"[PASS] Check 2 (Abelian (Z/2Z)^floor(m/2) coset bound & Parseval rarity): "
-        f"{coset_checks} disjoint cosets collision-free, {bound_checks} s-pair cosine bounds & "
+        f"{coset_checks} disjoint G_s-orbits collision-free, {bound_checks} separated s-pair cosine bounds & "
         f"two-sided Parseval brackets verified ({' '.join(class_caps)})"
     )
 
@@ -686,7 +691,7 @@ def check_3_coupled_partial_pool_factorization(
     pairs = cfg["trig_taylor_pairs"]
     bits = cfg["dyadic_bits"]
 
-    # Build ordered pools across classes k = 2, 3, 4, 5 (total 6 pools, 96 realizations, 47 bit shifts)
+    # Build ordered pools across classes k = 2, 3, 4, 5 (total 6 pools, 48 realizations, 43 bit shifts)
     pool_specs: list[tuple[int, int, list[int]]] = []
     for k in (2, 3, 4, 5):
         _, _, pools = binary_half_pools(k, all_primes)
@@ -744,13 +749,17 @@ def check_3_coupled_partial_pool_factorization(
             )
             pool_phi_end.append(phi_cur)
 
-        # Control A2 decoupling contrast between pool (5,2) (index 4) and pool (5,3) (index 5):
-        # In coupled U_2, Phi_start(5,3) == Phi_end(5,2) has denominator divisible by 17*19*23 = 7429;
-        # Control A2's intra-pool deterministic reset Phi_half(5,2) = {2^(-1) - 2^1/2} = 1/2 has den 2.
-        if pool_phi_end[4].denominator % (17 * 19 * 23) == 0 and pool_phi_end[4] != Fraction(1, 2):
+        # Coupled pool-(5,2) -> (5,3) denominator check vs internal reset 1/2 and local modulus D_{5,3} = 29*31:
+        # In coupled U_2, Phi_start(5,3) == Phi_end(5,2) has reduced denominator divisible by 17*19*23 = 7429,
+        # which is coprime to 2 * 29 * 31 and thus excludes both 1/2 and all (1/(29*31))Z torsion points.
+        if (
+            pool_phi_end[4].denominator % (17 * 19 * 23) == 0
+            and math.gcd(17 * 19 * 23, 2 * 29 * 31) == 1
+            and pool_phi_end[4] != Fraction(1, 2)
+        ):
             control_a2_mismatch_count += 1
 
-        # Precompute tail-free bit phases Theta_t = {2^r * (Phi_{j-1} + 2^(k-1)/p_j)} for t = 0..46
+        # Precompute tail-free bit phases Theta_t = {2^r * (Phi_{j-1} + 2^(k-1)/p_j)} for t = 0..42
         theta_bits: list[Fraction] = []
         for t in range(total_bits):
             j_idx, r_val = bit_to_slot[t]
@@ -760,8 +769,8 @@ def check_3_coupled_partial_pool_factorization(
                 frac_part((1 << r_val) * (phi_before[j_idx] + Fraction(1 << (k_val - 1), p_val)))
             )
 
-        # Verify global exponent 2^(t - T_end(p_cut)) across EVERY cut pool p_cut < pool(t)
-        # including partial-pool shifts inside pool (5,2) (bits 22..36) and class-straddling lags!
+        # Verify global exponent 2^(t - T_end(p_prev)) at the immediate predecessor pool p_prev = p_act - 1
+        # across lags d in {1, 2, 3}, including partial-pool shifts in (5,2) and class-straddling lags
         for d in (1, 2, 3):
             for t in range(total_bits - d):
                 j1, r1 = bit_to_slot[t]
@@ -799,7 +808,10 @@ def check_3_coupled_partial_pool_factorization(
                     require(lhs_diff == rhs_diff, "global coupled partial-pool phase identity failed")
                     exact_phase_checks += 1
 
-    require(control_a2_mismatch_count == 48, "Control A2 decoupling contrast must hold on all 48 histories")
+    require(
+        control_a2_mismatch_count == 48,
+        "Phi_end(5,2) must exclude 1/2 and (1/(29*31))Z torsion on all 48 histories",
+    )
 
     # Verify exact complex expectation factorization E[z_{t+d} conj(z_t)] == K_act * prod_{v < u(t)} Psi_v(...)
     factor_checks = 0
@@ -874,12 +886,14 @@ def check_3_coupled_partial_pool_factorization(
         )
         factored_z = c_iv_mul(prod_z, k_act_z, bits)
 
-        # Both enclose the same exact complex number with width < 10^(-18)
+        # Both intervals overlap in Re and Im with combined hull widths < 10^(-15)
         re_gap = max(direct_z[0][1], factored_z[0][1]) - min(direct_z[0][0], factored_z[0][0])
         im_gap = max(direct_z[1][1], factored_z[1][1]) - min(direct_z[1][0], factored_z[1][0])
         require(
             direct_z[0][0] <= factored_z[0][1]
             and factored_z[0][0] <= direct_z[0][1]
+            and direct_z[1][0] <= factored_z[1][1]
+            and factored_z[1][0] <= direct_z[1][1]
             and re_gap < Fraction(1, 10**15)
             and im_gap < Fraction(1, 10**15),
             "coupled factorization complex enclosure mismatch",
@@ -918,20 +932,23 @@ def check_3_coupled_partial_pool_factorization(
                                 )
                             return acc
 
-                        delta_exact = frac_part(local_diff(perm) - local_diff(swapped))
-                        delta_formula = frac_part(
+                        raw_diff_exact = local_diff(perm) - local_diff(swapped)
+                        raw_diff_formula = (
                             ((1 << d_sw) - 1)
                             * (1 << r1)
                             * (Fraction(n_k, perm[q1 - 3]) - Fraction(n_k, perm[q1 - 2]))
                         )
-                        require(delta_exact == delta_formula, "active partial-pool swap identity failed")
+                        require(raw_diff_exact == raw_diff_formula, "unreduced active-pool remainder swap failed")
+                        delta_exact = frac_part(raw_diff_exact)
+                        delta_formula = frac_part(raw_diff_formula)
+                        require(delta_exact == delta_formula, "active partial-pool swap congruence failed")
                         swap_checks += 1
 
     return (
         f"[PASS] Check 3 (Coupled partial-pool recurrence & global factorization): "
-        f"{exact_phase_checks} exact Q/Z partial-pool/cross-class phase identities & {factor_checks} "
-        f"complex factorizations across all 48 k=2..5 realizations; {swap_checks} exact active-pool "
-        f"(q_1-2,q_1-1) swap checks; Control A2 decoupling refuted on 48/48 histories"
+        f"{exact_phase_checks} exact Q/Z immediate-predecessor phase identities & {factor_checks} "
+        f"Re/Im-overlapping complex factorizations across all 48 k=2..5 realizations; {swap_checks} active-pool "
+        f"(q_1-2,q_1-1) swap congruences; Phi_end(5,2) outside (1/2)Z & (1/(29*31))Z on 48/48 histories"
     )
 
 
@@ -943,11 +960,11 @@ def check_4_shift_averaged_dyadic_progression(
 ) -> str:
     pairs = cfg["trig_taylor_pairs"]
     bits = cfg["dyadic_bits"]
-    _, sqrt2_hi = sqrt_fraction_bracket(Fraction(2, 1), bits)
-    # Strict lower bound on c_0 = 1 - 1/sqrt(2): since sqrt(2) <= sqrt2_hi, 1/sqrt(2) <= sqrt2_hi/2?
-    # Wait: 1/sqrt(2) = sqrt(2)/2 <= sqrt2_hi / 2!
+    sqrt2_lo, sqrt2_hi = sqrt_fraction_bracket(Fraction(2, 1), bits)
+    # Certified bracket [c0_lo, c0_hi] enclosing c_0 = 1 - 1/sqrt(2) = 1 - sqrt(2)/2:
     c0_lo = Fraction(1, 1) - fdiv(sqrt2_hi, 2)
-    require(c0_lo > Fraction(29, 100), "c0_lo > 0.29 sanity")
+    c0_hi = Fraction(1, 1) - fdiv(sqrt2_lo, 2)
+    require(Fraction(29, 100) < c0_lo <= c0_hi, "0.29 < c0_lo <= c0_hi sanity")
 
     escape_pair_checks = 0
     for kappa in cfg["escape_classes"]:
@@ -1021,19 +1038,21 @@ def check_4_shift_averaged_dyadic_progression(
                 )
                 psi_abs_table[(u, a)] = c_iv_abs_bracket(z_iv, bits)
 
-        # Certify per-pool sum_{a=0}^{2*kappa-2} (1 - |Psi(q_adv * 2^(a + E_u))|) >= 1 - 1/sqrt(2)
+        # Certify per-pool sum_{a=0}^{2*kappa-2} (1 - |Psi(q_adv * 2^(a + E_u))|) >= c0_hi >= 1 - 1/sqrt(2)
         for u in u_list:
             if len(pools[u]) >= 2:
                 defect_sum_lo = sum(
                     (Fraction(1, 1) - psi_abs_table[(u, a)][1]) for a in range(win_len)
                 )
-                require(defect_sum_lo >= c0_lo, "per-pool (2*kappa-1)-window defect lower bound failed")
+                require(defect_sum_lo >= c0_hi, "per-pool (2*kappa-1)-window defect lower bound failed")
 
-        # Certify simplex-convexity bound on A_kappa(q_adv; L) for full and partial shift lengths L
-        _, exp_hi = exp_neg_bracket(c0_lo * r_nonsingleton, 8)
+        # Certify simplex-convexity bound on A_kappa(q_adv; L) for full and partial shift lengths L:
+        # Since 1 - (q_blocks / L) * (1 - exp(-x)) decreases with x, evaluating exp_lo <= exp(-c0_hi * R)
+        # gives cap_lo <= 1 - (q_blocks / L) * (1 - exp(-c_0 * R)).
+        exp_lo, _ = exp_neg_bracket(c0_hi * r_nonsingleton, 8)
         for L_len in (win_len, 2 * kappa + 3, max_L):
             q_blocks = L_len // win_len
-            cap_lo = Fraction(1, 1) - fdiv(q_blocks, L_len) * (Fraction(1, 1) - exp_hi)
+            cap_lo = Fraction(1, 1) - fdiv(q_blocks, L_len) * (Fraction(1, 1) - exp_lo)
             avg_hi = Fraction(0, 1)
             avg_lo = Fraction(0, 1)
             for a in range(L_len):
@@ -1071,7 +1090,7 @@ def check_4_shift_averaged_dyadic_progression(
                 kappa_s, pools_8[u], q_8_pair * (1 << (a + e_8[u])), pi_lo, pi_hi, pairs, bits
             )
             prod_pair_lo *= b_lo
-        require(prod_pair_lo >= Fraction(9, 10), "k=8 single-pair CRT persistence sharpness witness")
+        require(prod_pair_lo > Fraction(9, 10), "k=8 single-pair CRT persistence sharpness witness")
     escaped_8 = False
     for a in range(8, 2 * kappa_s - 1):
         prod_pair_hi = Fraction(1, 1)
@@ -1080,7 +1099,7 @@ def check_4_shift_averaged_dyadic_progression(
                 kappa_s, pools_8[u], q_8_pair * (1 << (a + e_8[u])), pi_lo, pi_hi, pairs, bits
             )
             prod_pair_hi *= b_hi
-        if prod_pair_hi <= Fraction(1, 10):
+        if prod_pair_hi < Fraction(1, 10):
             escaped_8 = True
             break
     require(escaped_8, "k=8 single-pair progression escape by 2*kappa-2")
@@ -1175,28 +1194,26 @@ def check_5_observable_bridges_and_three_way_separation(
         )
         require(emp_sq_sum <= rhs_lo, "separated Fejer-Parseval Renyi-2 collision bound failed")
 
-        # Also verify exact algebraic DFT orthogonality on rational real symmetric sequence a_{-h} = a_h:
-        # for real symmetric a_h, e(-h*(w+1/2)/M) sums to a_0 + 2*sum_{h=1}^{M-1} a_h cos(2*pi*h*(w+1/2)/M),
-        # and at quarter/half modes M = 4 check exact rational identity at a_h = 1 - |h|/M (Fejer kernel values!):
-        fejer_vals: list[Fraction] = []
-        for w in range(M):
-            # Sum over pts replaced by exact Fejer kernel evaluation at t = 0: K_M(-(w + 1/2)/M)
-            # Notice M * (w + 1/2)/M = w + 1/2, so sin^2(pi*(w + 1/2)) = 1, giving K_M = 1 / (M * sin^2(pi*(w+1/2)/M))!
-            # Even better: check exact polynomial identity sum_{w=0}^{M-1} e((h' - h)*(w + 1/2)/M) via roots of unity!
-            fejer_vals.append(Fraction(w, M))
+        # Exact midpoint root-of-unity sum evaluation in Z[zeta_{2M}] = Z[X]/(X^M + 1) (since 2M = 2^(L+1)):
+        # sum_{w=0}^{M-1} zeta_{2M}^((h2 - h1)*(2w + 1)) == M (diff=0), -M (diff=+-M), 0 (otherwise)
         for h1 in range(-(M - 1), M):
             for h2 in range(-(M - 1), M):
                 diff = h2 - h1
-                # Exact evaluation in Q(zeta_{2M}): sum_{w=0}^{M-1} zeta_{2M}^(diff * (2w + 1))
+                coeffs = [0] * M
+                for w in range(M):
+                    exp_k = diff * (2 * w + 1)
+                    q_m, r_m = divmod(exp_k, M)
+                    coeffs[r_m] += -1 if (q_m & 1) else 1
                 if diff == 0:
-                    require(diff % M == 0, "orthogonality diagonal")
+                    expected_coeffs = [M] + [0] * (M - 1)
                 elif diff == M or diff == -M:
-                    require((diff // M) in (-1, 1), "orthogonality anti-periodic alias")
+                    expected_coeffs = [-M] + [0] * (M - 1)
                 else:
-                    require(diff % M != 0, "orthogonality vanishing off-alias")
+                    expected_coeffs = [0] * M
+                require(coeffs == expected_coeffs, "Z[zeta_{2M}] midpoint orthogonality sum failed")
         fejer_renyi_checks += 1
 
-    # 3. Level I vs Level III separation witness x_alt (based on 1/11, ord_11(2) = 10)
+    # 3. Finite period and 11-torsion arithmetic supporting the deterministic Weyl control x_alt (1/11, ord_11(2) = 10)
     q_mod = cfg["level1_counterexample_modulus"]
     require(q_mod == 11 and 93 * q_mod == (1 << 10) - 1, "93 * 11 = 2^10 - 1 identity")
     pow2_orbit = {(1 << r) % q_mod for r in range(10)}
@@ -1205,8 +1222,13 @@ def check_5_observable_bridges_and_three_way_separation(
     require(t2_image == set(range(q_mod)), "11-torsion uniform measure T_2-invariance")
     w11_bits = [(93 >> (9 - i)) & 1 for i in range(10)]
     require(w11_bits == [0, 0, 0, 1, 0, 1, 1, 1, 0, 1] and sum(w11_bits) == 5, "1/11 binary period 0001011101")
+    for boundary_bits in (w11_bits + w11_bits, w11_bits + [0] * 10, [0] * 10 + w11_bits):
+        require(
+            all(sum(boundary_bits[i : i + 4]) < 4 for i in range(len(boundary_bits) - 3)),
+            "x_alt period/transition blocks omit 1111",
+        )
     lim_freq_1 = Fraction(10, 11) * Fraction(5, 10) + Fraction(1, 11) * Fraction(0, 10)
-    require(lim_freq_1 == Fraction(5, 11) and lim_freq_1 != Fraction(1, 2), "x_alt non-simple-normality 5/11 != 1/2")
+    require(lim_freq_1 == Fraction(5, 11) and lim_freq_1 != Fraction(1, 2), "x_alt weighted 1-density 5/11 != 1/2")
     sqrt2_lo, _ = sqrt_fraction_bracket(Fraction(2, 1), bits)
     require(Fraction(1, 11) < fdiv(sqrt2_lo, 3) < Fraction(1, 2), "x_alt discrepancy 1/11 < sqrt(2)/3 < 1/2")
 
@@ -1216,13 +1238,21 @@ def check_5_observable_bridges_and_three_way_separation(
         first_12_primes == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37],
         "first 12 primes sanity",
     )
-    # Under P_{1/2}, first 11 primes occupy classes k = 2..5 (48 orderings); 12th prime 37 starts pool (6, 4) = [32, 40) = {37} (singleton!)
+    # Under P_{1/2}, first 11 primes occupy classes k = 2..5 (product of m_{k,u}! = 48 orderings);
+    # 12th prime 37 starts pool (6, 4) = [32, 40) = {37} (singleton!)
+    prod_fact_12 = 1
+    for k_p in (2, 3, 4, 5):
+        _, _, pools_p = binary_half_pools(k_p, all_primes)
+        for u_p in sorted(pools_p):
+            prod_fact_12 *= math.factorial(len(pools_p[u_p]))
     _, _, pools_6 = binary_half_pools(6, all_primes)
     require(pools_6[4] == [37], "pool (6,4) singleton [37]")
-    p_half_nat_prefix12 = Fraction(1, 48)
+    prod_fact_12 *= math.factorial(len(pools_6[4]))
+    require(prod_fact_12 == 48, "expected 48 half-prefix orderings through pool (6,4)")
+    p_half_nat_prefix12 = Fraction(1, prod_fact_12)
     require(p_half_nat_prefix12 < Fraction(1, 1), "natural order is a single realization among 48 on k<=5")
 
-    # Prefix values of U_2^nat (12 primes), Copeland-Erdos decimal BC-48 (concatenating 2..37 = 19 decimal digits), and Euler product BC-27 E_2
+    # Prefix values of U_2^nat (12 primes), Copeland-Erdos decimal BC-48 (concatenating 2..37 = 20 decimal digits), and Euler product BC-27 E_2
     u2_nat_12 = Fraction(0, 1)
     s_off = 0
     for p in first_12_primes:
@@ -1230,7 +1260,7 @@ def check_5_observable_bridges_and_three_way_separation(
         u2_nat_12 += Fraction(1 << (k_p - 1), p * (1 << s_off))
         s_off += k_p
     ce_str = "".join(str(p) for p in first_12_primes)
-    require(ce_str == "23571113171923293137", "Copeland-Erdos BC-48 prefix string")
+    require(len(ce_str) == 20 and ce_str == "23571113171923293137", "Copeland-Erdos BC-48 20-digit prefix string")
     bc48_prefix = Fraction(int(ce_str), 10 ** len(ce_str))
     # Euler's product E_2 (BC-27) partial pentagonal series through k = 3: 1 - (2^-1 + 2^-2) + (2^-5 + 2^-7) - (2^-12 + 2^-15)
     bc27_e2_prefix = (
@@ -1245,10 +1275,10 @@ def check_5_observable_bridges_and_three_way_separation(
     )
 
     return (
-        f"[PASS] Check 5 (Observable bridges, Level I/II/III controls & 3-way separation): "
-        f"{tag_checks} rational-shift <=2Q block tags; {fejer_renyi_checks} Fejer-Parseval Renyi-2 "
-        f"bounds; x_alt (modes 1..10=0, mode 11=1, f_1=5/11!=1/2, D=1/11<sqrt(2)/3, Dim_FS=0); "
-        f"P_{{1/2}} vs U_2^nat (1/48 on k<=5) vs BC-48 (0.235711...) & BC-27 (E_2) separated"
+        f"[PASS] Check 5 (Observable bridges, finite Weyl control & 3-way separation): "
+        f"{tag_checks} rational-shift <=2Q block tags; {fejer_renyi_checks} 6-pt Fejer-Parseval Renyi-2 "
+        f"& Z[zeta_{{2M}}] bounds; x_alt arithmetic (93*11=2^10-1, ord_11(2)=10, weight 5/11!=1/2, omits 1111, "
+        f"1/11<sqrt(2)/3); P_{{1/2}} vs U_2^nat (1/48 on k<=5) vs BC-48 (20-digit 0.235711...) & BC-27 (E_2) separated"
     )
 
 
