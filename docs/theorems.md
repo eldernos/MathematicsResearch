@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5444 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5478 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 540 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 557 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2209 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2226 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3109,6 +3109,30 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase80SelectorWindow.norm_sum_range_le_of_shells`](../NormalityChecker/Phase80SelectorWindow.lean#L500) | A4, passage to all prefixes: if every shell `[3^r, 3^(r+1))` with `r ≥ R₀` has all of its partial sums of norm at most `δ 3^r`, then for every `M ≥ 3^R₀`… |
 | [`Phase80SelectorWindow.eventually_norm_mean_le`](../NormalityChecker/Phase80SelectorWindow.lean#L529) | The `limsup` form: with `ε > 0`, eventually `‖(1/M) ∑_{n<M} f n‖ ≤ (3/2) δ + ε`. |
 | [`Phase80SelectorWindow.tendsto_norm_mean_of_shells`](../NormalityChecker/Phase80SelectorWindow.lean#L557) [LS-25](results.md#ls-25) | If shell sums are eventually at most `δ 3^r` for every `δ > 0`, the Cesàro means tend to zero in norm. |
+
+### Phase81BlockPartitions
+
+[`NormalityChecker/Phase81BlockPartitions.lean`](../NormalityChecker/Phase81BlockPartitions.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81BlockPartitions.normSq_sum_eq_sum_sum`](../NormalityChecker/Phase81BlockPartitions.lean#L54) [LS-29](results.md#ls-29) | The squared modulus of a finite complex sum as a double sum of real inner products. |
+| [`Phase81BlockPartitions.sum_powersetCard_normSq`](../NormalityChecker/Phase81BlockPartitions.lean#L65) [LS-29](results.md#ls-29) | The ordered-pair identity for `s`-subsets of `Fin w`: a point lies in `C(w-1, s-1)` of them and an ordered pair of distinct points in `C(w-2, s-2)`. |
+| [`Phase81BlockPartitions.avg_normSq_powersetCard`](../NormalityChecker/Phase81BlockPartitions.lean#L151) [LS-29](results.md#ls-29) | The normalised form for unit vectors: for a uniform `s`-subset `S` of `Fin w`, `E \|s⁻¹ ∑_{j ∈ S} z j\|² = \|μ\|² + ((w - s) / (s (w - 1))) (1 - \|μ\|²)` with `μ =… |
+| [`Phase81BlockPartitions.exists_frequent_value`](../NormalityChecker/Phase81BlockPartitions.lean#L231) [LS-29](results.md#ls-29) | A coefficient vector with entries in `[-H, H]` has a value that occurs at least `w / (2 H + 1)` times (pigeonhole over the `2 H + 1` possible values). |
+| [`Phase81BlockPartitions.sampling_loss_lt`](../NormalityChecker/Phase81BlockPartitions.lean#L257) [LS-29](results.md#ls-29) | The strict reciprocal loss bound of Proposition 3.3: if `w ≤ (2 H + 1) f`, then `(w - (f + 1)) / ((f + 1) (w - 1)) < (2 H + 1) / w`. |
+| [`Phase81BlockPartitions.shellLabel_lt`](../NormalityChecker/Phase81BlockPartitions.lean#L279) [LS-29](results.md#ls-29) |  |
+| [`Phase81BlockPartitions.shellLabel_inj_of_div_eq`](../NormalityChecker/Phase81BlockPartitions.lean#L287) [LS-29](results.md#ls-29) | Two slots in the same block with the same label coincide. |
+| [`Phase81BlockPartitions.card_shellLabel_block`](../NormalityChecker/Phase81BlockPartitions.lean#L308) [LS-29](results.md#ls-29) | Every full block contains each label exactly once. |
+| [`Phase81BlockPartitions.card_shellLabel_le`](../NormalityChecker/Phase81BlockPartitions.lean#L351) [LS-29](results.md#ls-29) | A label occurs at most `N / w + 1` times among the first `N` slots. |
+| [`Phase81BlockPartitions.exists_block_in_window`](../NormalityChecker/Phase81BlockPartitions.lean#L369) [LS-29](results.md#ls-29) | A window of `K ≥ 3 w` consecutive slots starting at `a` contains a block `[j w, j w + w)` aligned to the grid of multiples of `w`. |
+| [`Phase81BlockPartitions.two_mul_sum_Ico_pow_three`](../NormalityChecker/Phase81BlockPartitions.lean#L382) | The geometric sum `2 ∑_{a ≤ t < b} 3 ^ t + 3 ^ a = 3 ^ b`. |
+| [`Phase81BlockPartitions.sum_div_le_div_sum`](../NormalityChecker/Phase81BlockPartitions.lean#L391) | A sum of floors is at most the floor of the sum. |
+| [`Phase81BlockPartitions.shell_sum_le`](../NormalityChecker/Phase81BlockPartitions.lean#L399) [LS-29](results.md#ls-29) | The count of one class in the first `r` shells: `∑_{t ≤ r} (3 ^ t / w_t + 1)` is at most `r + (3 ^ (j + 1) - 3) / 2 + (3 ^ (r + 1) - 3 ^ (j + 1)) / (2… |
+| [`Phase81BlockPartitions.slot_partition`](../NormalityChecker/Phase81BlockPartitions.lean#L451) [LS-28](results.md#ls-28) | A slot `i` of the full-block region `[0, (N / w) w)` lies in exactly one block `[q w, (q + 1) w)` with `q < N / w`, and a slot outside the region lies in none. |
+| [`Phase81BlockPartitions.complete_block_retained`](../NormalityChecker/Phase81BlockPartitions.lean#L470) [LS-28](results.md#ls-28) | A complete block of width `w` lies inside the retained window of the moving cut `windowBase r x`: if the window starts at slot `a` of the odd shell origin… |
+| [`Phase81BlockPartitions.grid_endpoints`](../NormalityChecker/Phase81BlockPartitions.lean#L495) [LS-28](results.md#ls-28) | Rounding two endpoints `a ≤ b ≤ K` down to the grid `i K / J`, `0 ≤ i ≤ J`: the grid points `i ≤ j` lie below the endpoints and the total rounding loss is at… |
+| [`Phase81BlockPartitions.selected_prefix`](../NormalityChecker/Phase81BlockPartitions.lean#L549) [LS-28](results.md#ls-28) | The number of blocks `q < N / w` whose chosen slot `q w + pick q` lies in the prefix `[0, j)` is between `min (N / w) (j / w)` and `min (N / w) (⌈j / w⌉)`. |
 
 ### Polylog
 
@@ -7930,12 +7954,50 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime`](../NormalityChecker/Phase80PrimeOrder.lean#L64) [GF-595](results.md#gf-595) | The reduced denominator contains each prime away from the base once. |
-| [`Phase80PrimeOrder.finite_continuing_tail_bounds`](../NormalityChecker/Phase80PrimeOrder.lean#L171) [GF-595](results.md#gf-595) | The first term alone exceeds the lower bound. |
-| [`Phase80PrimeOrder.reciprocal_arc_span_lt`](../NormalityChecker/Phase80PrimeOrder.lean#L188) [GF-595](results.md#gf-595) | Span of two ordered candidates in one lifted reciprocal arc. |
-| [`Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial`](../NormalityChecker/Phase80PrimeOrder.lean#L218) [GF-595](results.md#gf-595) | Factorwise comparison of falling factorials, including zero draws. |
-| [`Phase80PrimeOrder.multinomial_entropy_loss_le_pow`](../NormalityChecker/Phase80PrimeOrder.lean#L229) [GF-595](results.md#gf-595) | The multinomial loss for prescribed bucket sizes, allowing zero sizes and an empty index set. |
+| [`Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime`](../NormalityChecker/Phase80PrimeOrder.lean#L64) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | The reduced denominator contains each prime away from the base once. |
+| [`Phase80PrimeOrder.finite_continuing_tail_bounds`](../NormalityChecker/Phase80PrimeOrder.lean#L171) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | The first term alone exceeds the lower bound. |
+| [`Phase80PrimeOrder.reciprocal_arc_span_lt`](../NormalityChecker/Phase80PrimeOrder.lean#L188) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | Span of two ordered candidates in one lifted reciprocal arc. |
+| [`Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial`](../NormalityChecker/Phase80PrimeOrder.lean#L218) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | Factorwise comparison of falling factorials, including zero draws. |
+| [`Phase80PrimeOrder.multinomial_entropy_loss_le_pow`](../NormalityChecker/Phase80PrimeOrder.lean#L229) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | The multinomial loss for prescribed bucket sizes, allowing zero sizes and an empty index set. |
 | [`Phase80PrimeOrder.monotone_intervals_uncovered_card_eq`](../NormalityChecker/Phase80PrimeOrder.lean#L268) [GF-596](results.md#gf-596) | Exact gap count in `[1,N]` for a nonempty family of active intervals. |
+
+### Phase81AnalyticDeform
+
+[`NormalityChecker/Phase81AnalyticDeform.lean`](../NormalityChecker/Phase81AnalyticDeform.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81AnalyticDeform.oddDoubleFactorial_pos`](../NormalityChecker/Phase81AnalyticDeform.lean#L48) [GF-604](results.md#gf-604) |  |
+| [`Phase81AnalyticDeform.wallis_pos`](../NormalityChecker/Phase81AnalyticDeform.lean#L51) [GF-604](results.md#gf-604) |  |
+| [`Phase81AnalyticDeform.fall_pos`](../NormalityChecker/Phase81AnalyticDeform.lean#L54) [GF-604](results.md#gf-604) |  |
+| [`Phase81AnalyticDeform.centeredCoeff_fall`](../NormalityChecker/Phase81AnalyticDeform.lean#L121) [GF-604](results.md#gf-604) | Exact normalized coefficient of a centered power. |
+| [`Phase81AnalyticDeform.centeredCoeff_diagonal`](../NormalityChecker/Phase81AnalyticDeform.lean#L126) [GF-604](results.md#gf-604) | At the first admissible index the falling factorial equals `j!`. |
+| [`Phase81AnalyticDeform.triangularCoeff_fall`](../NormalityChecker/Phase81AnalyticDeform.lean#L164) [GF-604](results.md#gf-604) | For a multiplier supported in degrees `0,…,K`, the entire convolution is a finite linear combination of its Taylor coefficients at 2. |
+| [`Phase81AnalyticDeform.triangularCoeff_derivatives`](../NormalityChecker/Phase81AnalyticDeform.lean#L182) [GF-604](results.md#gf-604) | In ordinary derivative coordinates the diagonal factor is `(2j - 1)!! |
+| [`Phase81AnalyticDeform.triangularCoeff_zero`](../NormalityChecker/Phase81AnalyticDeform.lean#L193) [GF-604](results.md#gf-604) | Order zero for a constant multiplier. |
+| [`Phase81AnalyticDeform.triangularCoeff_one`](../NormalityChecker/Phase81AnalyticDeform.lean#L199) [GF-604](results.md#gf-604) | Order one for an affine multiplier. |
+
+### Phase81JointTails
+
+[`NormalityChecker/Phase81JointTails.lean`](../NormalityChecker/Phase81JointTails.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81JointTails.finite_projection_of_scaled_constant`](../NormalityChecker/Phase81JointTails.lean#L26) [GF-601](results.md#gf-601) | A projection whose nonzero natural multiple is constant has finite image. |
+| [`Phase81JointTails.ternary_loss_telescope`](../NormalityChecker/Phase81JointTails.lean#L39) [GF-602](results.md#gf-602) | Exact telescope for the tripling loss, with arbitrary endpoint values. |
+| [`Phase81JointTails.ternary_outer_mode_one`](../NormalityChecker/Phase81JointTails.lean#L141) [GF-602](results.md#gf-602) | The positive real mode-one loss is bounded by the outer pair defects and the endpoint cost. |
+| [`Phase81JointTails.ternary_middle_mode_one`](../NormalityChecker/Phase81JointTails.lean#L157) [GF-602](results.md#gf-602) | The negative real mode-one loss is bounded by the middle pair defects and the endpoint cost. |
+
+### Phase81RatesTransfer
+
+[`NormalityChecker/Phase81RatesTransfer.lean`](../NormalityChecker/Phase81RatesTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81RatesTransfer.pushed_cc71_tv_transfer`](../NormalityChecker/Phase81RatesTransfer.lean#L117) [CC-73](results.md#cc-73) | Finite half-ℓ¹ transfer from aligned binary blocks to all starts, with the score inside the word sum and a single charge for the final incomplete block. |
+| [`Phase81RatesTransfer.strided_pushed_tv_transfer`](../NormalityChecker/Phase81RatesTransfer.lean#L135) [CC-73](results.md#cc-73) | Finite half-ℓ¹ transfer along `d * t + a` for `t < T`. |
+| [`Phase81RatesTransfer.missing_offsets_score_tv_le`](../NormalityChecker/Phase81RatesTransfer.lean#L160) [CC-73](results.md#cc-73) | Finite score-TV bound for a probability table when only the nonempty offset set `S` is retained. |
+| [`Phase81RatesTransfer.disjoint_shells_uncovered_card_ge`](../NormalityChecker/Phase81RatesTransfer.lean#L215) [CC-73](results.md#cc-73) | Finite lower bound for uncovered sites in `[1, N]` from disjoint sets of interior gap indices. |
 
 ### PositivePowerRadix
 

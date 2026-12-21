@@ -87,6 +87,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 78](#phase-78) |  | 6 | 2 |
 | [Phase 79](#phase-79) |  | 6 | 3 |
 | [Phase 80](#phase-80) |  | 9 | 3 |
+| [Phase 81](#phase-81) |  | 8 | 4 |
 
 <a id="checkpoint-1"></a>
 
@@ -1038,3 +1039,15 @@ One zero-density selector gives all-base uniform normality on every compact zero
 **Results:** [LS-25](results.md#ls-25) · [LS-26](results.md#ls-26) · [LS-27](results.md#ls-27) · [GF-595](results.md#gf-595) · [GF-596](results.md#gf-596) · [GF-597](results.md#gf-597) · [GF-598](results.md#gf-598) · [GF-599](results.md#gf-599) · [CC-72](results.md#cc-72)
 
 **Lean modules first added:** [Phase80LambertObservables](../NormalityChecker/Phase80LambertObservables.lean) · [Phase80PrimeOrder](../NormalityChecker/Phase80PrimeOrder.lean) · [Phase80SelectorWindow](../NormalityChecker/Phase80SelectorWindow.lean)
+
+<a id="phase-81"></a>
+
+## Phase 81
+
+One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all bases, discharging a uniform-density-zero partition normal on every proper union, bounded pattern and finite joint tuple (Lean-supported); paired with 1 − α prime-prefix dimension collapse, joint digit-tail equivalence and ternary Stoneham mode-1 reduction, exact μ_sq(x²) = 3 and Tribonacci separation, higher-order π/e deformations, and pushed Lambert onsets plus DLZ prime-gap doubling.
+
+[notes/phase81](../notes/phase81) · [reviews/phase81](../reviews/phase81)
+
+**Results:** [LS-28](results.md#ls-28) · [LS-29](results.md#ls-29) · [GF-600](results.md#gf-600) · [GF-601](results.md#gf-601) · [GF-602](results.md#gf-602) · [GF-603](results.md#gf-603) · [GF-604](results.md#gf-604) · [CC-73](results.md#cc-73)
+
+**Lean modules first added:** [Phase81AnalyticDeform](../NormalityChecker/Phase81AnalyticDeform.lean) · [Phase81BlockPartitions](../NormalityChecker/Phase81BlockPartitions.lean) · [Phase81JointTails](../NormalityChecker/Phase81JointTails.lean) · [Phase81RatesTransfer](../NormalityChecker/Phase81RatesTransfer.lean)

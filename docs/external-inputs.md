@@ -8,7 +8,7 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 19 | 47 |
+| Preprints not yet published after refereeing | 19 | 48 |
 | Public claims without a paper | 3 | 4 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
@@ -75,13 +75,13 @@ The arXiv title is B′. Neither arXiv nor Crossref shows a journal version (che
 
 <a id="ding-li-zhang-2026"></a>
 
-### Yuchen Ding; Hongze Li; Zihan Zhang, *Almost additive complements and cancellation between divisor sums of adjacent dimensions*
+### Yuchen Ding; Huixi Li; Zihan Zhang, *Almost additive complements and cancellation between divisor sums of adjacent dimensions*
 
 **Source:** [arXiv:2612.11137v2](https://arxiv.org/abs/2612.11137v2) · **Last checked:** 2026-12-20
 
-Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026). Theorem 1.4 (p. 4) and §7.3 count deduction checked on v2; full §§2–5 sieve proof not independently re-proved here. All consequences in GF-596 are strictly conditional.
+Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026; middle author Huixi Li verified on v2.tex lines 38–39 during Phase 81 Package G). Theorem 1.4, Lemma 3.3, §§4.2–5.2 (Proposition 5.2 Bombieri–Vinogradov, Corollary 5.1, τ = 1/16) and §7.3 audited on v2.tex; the sieve correlation proof remains an external preprint leaf and all consequences in GF-596 and CC-73 are strictly conditional.
 
-**Results resting on it:** [GF-596](results.md#gf-596)
+**Results resting on it:** [CC-73](results.md#cc-73) · [GF-596](results.md#gf-596)
 
 <a id="dusart-2010"></a>
 
@@ -135,7 +135,7 @@ Neither arXiv nor Crossref shows a journal version (checked 17 December 2026).
 
 **Source:** [Hexagon 2612.01141v1](https://hexagonmath.org/pdf/2612.01141v1) · **Last checked:** 2026-12-17
 
-**Results resting on it:** [CC-51](results.md#cc-51) · [CC-52](results.md#cc-52) · [CC-53](results.md#cc-53) · [CC-54](results.md#cc-54) · [CC-55](results.md#cc-55) · [CC-56](results.md#cc-56) · [CC-57](results.md#cc-57) · [CC-58](results.md#cc-58) · [CC-59](results.md#cc-59) · [CC-60](results.md#cc-60) · [CC-61](results.md#cc-61) · [CC-62](results.md#cc-62) · [CC-64](results.md#cc-64) · [CC-65](results.md#cc-65) · [CC-66](results.md#cc-66) · [CC-68](results.md#cc-68) · [CC-69](results.md#cc-69)
+**Results resting on it:** [CC-51](results.md#cc-51) · [CC-52](results.md#cc-52) · [CC-53](results.md#cc-53) · [CC-54](results.md#cc-54) · [CC-55](results.md#cc-55) · [CC-56](results.md#cc-56) · [CC-57](results.md#cc-57) · [CC-58](results.md#cc-58) · [CC-59](results.md#cc-59) · [CC-60](results.md#cc-60) · [CC-61](results.md#cc-61) · [CC-62](results.md#cc-62) · [CC-64](results.md#cc-64) · [CC-65](results.md#cc-65) · [CC-66](results.md#cc-66) · [CC-68](results.md#cc-68) · [CC-69](results.md#cc-69) · [CC-73](results.md#cc-73)
 
 <a id="tao-teravainen-2025"></a>
 

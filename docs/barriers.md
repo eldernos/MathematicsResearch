@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 319 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 80; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 324 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 81; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 104 |
-| [Limitations of the available information](#information-limitation) | 130 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 106 |
+| [Limitations of the available information](#information-limitation) | 132 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 32 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -1975,6 +1975,44 @@ The 319 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-599](results.md#gf-599)
 - **Benchmarks:** [BC-08](constants/bc-08.md) · [BC-16](constants/bc-16.md)
 - **Sources:** [README.md](../notes/phase80/Analytic/README.md) · [check.py](../notes/phase80/Analytic/check.py)
+
+<a id="ba-320"></a>
+
+### BA-320 · B-law Ω(X/ln X) method floor, diagonal ln 2 obstruction to pattern-uniform convergence, and wider-block cancellation failure outside W_n
+
+**Evidence:** Lean-supported paper proof · **Target:** Proving the all-thin log* X partition target 𝒯 via the B-law uniform block permutations, achieving pattern-uniform Weyl convergence without a fixed disagreement pair, or importing A §3 cancellation automatically to blocks extending beyond W_n.
+
+**Blocked mechanism.** Shrinking per-class counts below Ω(X/ln X) under schedule (S) (K_r ≤ r/4), omitting the fixed disagreement pair (u, v) or boundedness/base/frequency quantifiers from uniform Weyl convergence, or placing the selected block J_n outside W_n toward u_n.
+
+**Statement.** Under schedule (S) with K_r ≤ r/4, every class of the B-law partition satisfies d_{D_0}(X) ≥ Ω(X / ln X) (and ω(X / L) on any thin-layout image Ψ), preventing the B-law with this union bound from resolving the all-thin log* X target 𝒯. Moreover, for every outcome and every horizon some nonempty proper binary union has Weyl mean ≥ 1 − 2π ε at y = 0 while its complement tracks ln 2 (refuting convergence uniform over patterns without a fixed disagreement witness, unbounded H/h, or varying base; tails [L, ∞) require min_{i ≥ L} min D_i ≥ m_*), and choosing a wider block reaching beyond W_n toward u_n in base 3 forces \|M_n^(k)\| → 1 on a positive proportion of starts.
+
+**Witness or bound.** B-law lower count d_{D_0}(X) ≥ q_{r−1} ≫ X / ln X; diagonal complement tracking of ln 2 and jump-label witness (label 2 at 9, label 1 at 25, first safe L = 9); wider-block base-3 counterexample with 3^(n−m)/m ≤ 9 · 3^(−w/2) (114 exact checks in notes/phase81/Partitions/checker.py).
+
+**To bypass.** Move beyond uniform full-block permutations with schedule K_r ≤ r/4 to attack the all-thin target 𝒯 (or extend A §5's conditional second-moment bound to partitions on Ψ); fix the stratum (b, h, H, u, v) for uniform convergence; confine J_n inside W_n to inherit LS-28 §3.
+
+- **Lean scope:** Phase81BlockPartitions.lean kernel-verifies the finite shell-sum, block-in-window, and sampling-without-replacement core; the B-law method floor, diagonal ln 2 control, and wider-block counterexample are paper proofs with finite checks in notes/phase81/Partitions/checker.py.
+- **Results:** [LS-28](results.md#ls-28) · [LS-29](results.md#ls-29)
+- **Benchmarks:** [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase81/Partitions/README.md) · [Phase81BlockPartitions.lean](../NormalityChecker/Phase81BlockPartitions.lean) · [checker.py](../notes/phase81/Partitions/checker.py)
+
+<a id="ba-324"></a>
+
+### BA-324 · Raw cell-TV (≥ 0.050679) and calibrated W_1 obstructions below 10¹², delayed-orbit onset barrier, Ringer v1 non-effective resonant scope, and ½δ₀ + ½λ refutation of D⁻(T₂; 2) = 1
+
+**Evidence:** Lean-supported paper proof · **Target:** Certifying the 10-bit Lambert crossing of E(2¹⁰⁰⁰) + 3⁻⁷ below N = 10¹² via raw cell-TV or calibrated CC-72 W_1 bounds, extracting an unconditional onset from Ringer v1, or deducing D⁻(T₂; 2) = 1 or simple binary nonnormality of T₂ from positive uncovered density.
+
+**Blocked mechanism.** Pulling the offset-average pushforward score outside the ℓ¹ norm (finite_cc71_tv_transfer), invoking the optimized CC-72 W_1 upper bound under 1/(4√N) calibration, substituting X = 10¹² into Ringer v1 Theorem 3.6 / E.1 / Proposition 3.4, or upgrading liminf f_N(T₂; 0^L) ≥ 2 c_DLZ > 0 to D⁻ = 1 or 1-bit bias.
+
+**Statement.** Even after lowering (j, n) to (7, 10), for every x ∈ ℝ and every 1000 ≤ N ≤ 10¹², raw super-block cell-TV satisfies ≥ 0.050679 > 0.01 (and phased joint cell-TV ≥ 0.034285 at D = 1025, ≥ 0.192688 at D = 2000, ≥ 0.950790 at D = 10000 for both unshifted and shifted joint targets), while the optimized CC-72 W_1 upper bound requires W_1 ≤ 1.0076 × 10⁻⁸ (N ≥ 6.16 × 10¹⁴ under 1/(4√N) calibration). The delayed orbit x_H = 2^(−H)/3 at H = 10¹² has 1-bit TV = 1/2, W_1 ≥ 1/4, d_BL ≥ 3/16 despite zero model error, and Ringer 2612.01141v1 Theorem F.19 fails for E(2¹⁰⁰⁰) while Theorem 3.6 gives no effective resonant rate (Theorem E.1 gives J = 0 blocks and Proposition 3.4 gives w/L_0 > √2 at X = 10¹²). For T₂, ½δ₀ + ½λ_𝕋 has mass ½ + 2^(−L−1) on every zero cylinder yet extreme discrepancy ½ < 1, refuting D⁻(T₂; 2) = 1 from positive uncovered density alone, while DLZ's proof-supplied constant satisfies 2 c_DLZ ≤ 0.139327 ≪ 1/2 (leaving simple nonnormality open).
+
+**Witness or bound.** Raw cell-TV ≥ 0.050679; W_1 threshold ≤ 1.0076 × 10⁻⁸; delayed orbit x_H = 2^(−10¹²)/3; Ringer v1 Prop. 3.4 ratio w/L_0 > √2 at X = 10¹²; circle measure ½δ₀ + ½λ_𝕋 and period-12 fair-bit witness (000010111011)^∞ (exact zero-float checks in notes/phase81/Rates/check_rates.py).
+
+**To bypass.** Keep score inside ℓ¹ (Phase81RatesTransfer.pushed_cc71_tv_transfer) and supply an effective arithmetic pushed-score equidistribution rate EffPush for E(2¹⁰⁰⁰) + 3⁻⁷; for T₂ simple nonnormality, prove uncovered density > 1/2 or an independent 1-bit bias mechanism, and await peer review of DLZ arXiv:2612.11137v2.
+
+- **Lean scope:** Phase81RatesTransfer.lean kernel-verifies pushed_cc71_tv_transfer, strided_pushed_tv_transfer, missing_offsets_score_tv_le, and disjoint_shells_uncovered_card_ge; the raw cell-TV, W_1, delayed-orbit, Ringer v1, and ½δ₀ + ½λ_𝕋 obstructions are paper proofs with exact zero-float checks in notes/phase81/Rates/check_rates.py.
+- **Results:** [CC-73](results.md#cc-73)
+- **Benchmarks:** [BC-24](constants/bc-24.md) · [BC-37](constants/bc-37.md) · [BC-38](constants/bc-38.md) · [BC-39](constants/bc-39.md)
+- **Sources:** [README.md](../notes/phase81/Rates/README.md) · [Phase81RatesTransfer.lean](../NormalityChecker/Phase81RatesTransfer.lean) · [check_rates.py](../notes/phase81/Rates/check_rates.py)
 
 <a id="information-limitation"></a>
 
@@ -4413,6 +4451,43 @@ The 319 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Benchmarks:** [BC-37](constants/bc-37.md) · [BC-38](constants/bc-38.md) · [BC-39](constants/bc-39.md)
 - **Sources:** [README.md](../notes/phase80/Lambert/README.md) · [Phase80LambertObservables.lean](../NormalityChecker/Phase80LambertObservables.lean) · [check_observables.py](../notes/phase80/Lambert/check_observables.py)
 
+<a id="ba-321"></a>
+
+### BA-321 · Exact 1 − α prime-prefix dimension collapse, high-dimension nonnormal witnesses, and full-sequence midpoint skew (2/3 ≠ 1/2) of classwise Haar offsets
+
+**Evidence:** Lean-supported paper proof · **Target:** Proving dim_FS(U_b; g) > 1 − α or normality from prefix-pool cylinder bounds alone, or deducing full-sequence offset equidistribution for natural prime order U_b^nat from classwise Haar offset marginals.
+
+**Blocked mechanism.** Converting the exact all-cut cylinder exponent 1 − α (and exact measure/support dimension 1 − α) directly into normality, or using classwise Weyl equidistribution of Φ_{j−1}^haar as a surrogate for full-sequence natural-order offset cancellation.
+
+**Statement.** Permuting k-digit primes inside ⌊αk⌋-prefix pools collapses all four measure dimensions and support dimensions to exactly 1 − α (and varying s_k = k − ⌊log_b k⌋ collapses the exponent to 0 via uniform geometric interval width ≤ k), while explicit uniform allowed-L-block and biased binary Bernoulli(p) witnesses realize arbitrarily high Hausdorff/finite-state dimension yet fail simple normality in every integer radix g ≥ 2. Furthermore, classwise Haar offsets Φ_{j−1}^haar fail full-sequence Weyl equidistribution along intra-class prefix cuts x_k(t) = b^(k−1)(1 + (b − 1)t) with limiting proportion b t / (1 + (b − 1)t) > t below t (2/3 ≠ 1/2 at binary midpoints), while forcing lim_{k→∞} Im ℳ_{2,k}(1, 0; Φ^haar) ≥ 3/16 > 0.
+
+**Witness or bound.** Exact dimension collapse 1 − α; allowed-L-block zero frequency (g^(L−1) − 1)/(g^L − 1) < 1/g; binary midpoint skew 3330/5051 ≈ 2/3 vs class-end 3330/6542 ≈ 1/2 at k = 16 and Im ℳ_{2,k} ≥ 3/16 (verified in notes/phase81/Primes/check_prime_prefix_pools.py).
+
+**To bypass.** For 0 < α < 1, prove uniform decay of conditional post-pool Fourier coefficients across a bounded/slowly growing frequency range 0 < \|h\| ≤ H_k on the Brun–Titchmarsh positive proportion of large pools; for α = 1, establish cancellation of the all-shift tail-free coupled Weyl average across complete and partial classes.
+
+- **Lean scope:** Reuses Phase80PrimeOrder.lean for finite denominator/tail/entropy bounds; the exact 1 − α collapse, nonnormal high-dimension witnesses, and classwise Haar midpoint skew are paper proofs with zero-float exact checks in notes/phase81/Primes/check_prime_prefix_pools.py.
+- **Results:** [GF-600](results.md#gf-600)
+- **Sources:** [README.md](../notes/phase81/Primes/README.md) · [check_prime_prefix_pools.py](../notes/phase81/Primes/check_prime_prefix_pools.py)
+
+<a id="ba-323"></a>
+
+### BA-323 · Tribonacci 4-cycle linear-threshold refutation, threshold-only run-transfer counterexample, and Waldschmidt log log q finite-μ obstruction for e^π and 2^(√2)
+
+**Evidence:** Paper proof · **Target:** Proving linear 1/((1 + β)Q) orbit separation in the Tribonacci β-shift, deducing an absolute finite-N digit-transition onset from a threshold-only irrationality exponent without small-q control, or obtaining a finite irrationality exponent μ (and GF-501 bound) for e^π or 2^(√2) from Waldschmidt's linear-forms bound.
+
+**Blocked mechanism.** Extending the linear 1/((1 + β)Q) separation threshold to all non-terminating Tribonacci orbits, applying \|x − p/q\| > q^(−μ) for q ≥ 2^(n_0) to bound the first transition after n_0 when a constant run began earlier, and feeding B ≥ max log A_i into Waldschmidt (2004) Conjecture 4.15 / Waldschmidt (2000) Ch. 9.
+
+**Statement.** In the Tribonacci β-shift (β³ = β² + β + 1), the periodic 4-cycle containing 1/2 satisfies S(c, 4) = 0.087378… < 0.088050… = 1/(4(1 + β)), refuting the linear threshold at Q = 4. For binary digit transitions, x = 1/2 + 2^(−10000)√2 satisfies \|x − p/q\| > q^(−4) for every reduced p/q with q ≥ 2¹⁰ yet has 9,989 consecutive zeros after position 10 and zero transitions in [10, 9998], showing threshold-only bounds give only relative transition spacing from an already-located transition (while absolute onsets require a uniform max(q, 2^(n_0))^(−μ) bound, unverified in unread Bruiltet 2002). For BC-14 (e^π) and BC-15 (2^(√2)), setting the free multiplicative height bound B ≍ log q in Waldschmidt's linear-forms theorem gives an effective exp(−C log q log log q) measure (and Ω(log N / log log N) binary transitions), where the log B = log log q factor blocks finite μ and GF-501.
+
+**Witness or bound.** Tribonacci 4-cycle at Q = 4 (0.087378 < 0.088050); binary counterexample x = 1/2 + 2^(−10000)√2 (9,989 zeros past n_0 = 10); Waldschmidt free height B ≍ log q yielding q^(−C log log q) (14,090 exact checks in notes/phase81/Bases/check_bases81.py).
+
+**To bypass.** Use the degree-5 orbit bound 1/(18Q⁵) (T2) or a.e. 1/(4Q) (T3) for Tribonacci; verify Bruiltet (2002) primary text for uniform small-q bounds on Γ(1/4), Γ(1/3); prove a genuinely new finite irrationality measure removing log B = log log q for e^π and 2^(√2).
+
+- **Lean scope:** none (paper proof with 14,090 exact zero-assert checks in notes/phase81/Bases/check_bases81.py; External input for Bruiltet 2002 and Waldschmidt / Cijsouw measures)
+- **Results:** [GF-603](results.md#gf-603)
+- **Benchmarks:** [BC-14](constants/bc-14.md) · [BC-15](constants/bc-15.md) · [BC-19](constants/bc-19.md) · [BC-20](constants/bc-20.md)
+- **Sources:** [README.md](../notes/phase81/Bases/README.md) · [check_bases81.py](../notes/phase81/Bases/check_bases81.py)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -5871,6 +5946,25 @@ The 319 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-597](results.md#gf-597) · [GF-598](results.md#gf-598)
 - **Benchmarks:** [BC-04](constants/bc-04.md)
 - **Sources:** [README.md](../notes/phase80/Bases/README.md) · [check_bases80.py](../notes/phase80/Bases/check_bases80.py)
+
+<a id="ba-322"></a>
+
+### BA-322 · d-summand sharpness for joint digit tails and shifted-start cancellation collapse on ternary Stoneham sections
+
+**Evidence:** Lean-supported paper proof · **Target:** Covering 𝕋ᵈ with fewer than d independent copies of the joint tail set K under integer dilations, or proving positive ternary pair-defect lower density for α_{2,3} (EOP-01) from single-section or shift-averaged estimates.
+
+**Blocked mechanism.** Replacing the d-fold sumset S_d by S_{d−1} for algebraically independent tuples, or averaging/shifting the starting residue within a dyadic cycle on the ternary sections of α_{2,3}.
+
+**Statement.** An explicit sparse algebraically independent d-tuple has countably infinite disconnected accumulation set K ⊂ 𝕋ᵈ for which d summands in S_d are strictly necessary for density-one ε-dense dilations (S_{d−1} fails). Separately, on the ternary sections of the binary Stoneham number α_{2,3} (EOP-01), shifting the starting point within the same dyadic cycle can destroy mode-1 cancellation across a half-length prefix, showing that shift-invariant or multiplier-averaged estimates cannot settle the true initialized ternary orbit of α_{2,3}.
+
+**Witness or bound.** Sparse algebraically independent axis-aligned d-tuple requiring d summands; shifted-start half-length cancellation failure on ternary Stoneham sections (verified in notes/phase81/Joint/check.py).
+
+**To bypass.** Retain all d summands for general ℚ-independent tuples in GF-601; for EOP-01, prove a uniform gap from the mode-1 endpoint in at least one section of every bounded run of complete genuine sections of α_{2,3}.
+
+- **Lean scope:** Phase81JointTails.lean kernel-verifies finite_projection_of_scaled_constant, ternary_loss_telescope, ternary_outer_mode_one, and ternary_middle_mode_one; the d-summand sharpness example and shifted-start cancellation control are paper proofs with finite checks in notes/phase81/Joint/check.py.
+- **Results:** [GF-601](results.md#gf-601) · [GF-602](results.md#gf-602)
+- **Benchmarks:** [BC-49](constants/bc-49.md)
+- **Sources:** [README.md](../notes/phase81/Joint/README.md) · [Phase81JointTails.lean](../NormalityChecker/Phase81JointTails.lean) · [check.py](../notes/phase81/Joint/check.py)
 
 <a id="equivalence-reformulation"></a>
 

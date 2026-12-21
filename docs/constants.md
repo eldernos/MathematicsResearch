@@ -9,23 +9,23 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 58 |
 | [BC-02](constants/bc-02.md) | √3 | algebraic | open | open | open | open | open | barrier proved | 16 |
 | [BC-03](constants/bc-03.md) | √5 | algebraic | open | open | open | open | open | barrier proved | 25 |
-| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 50 |
+| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 51 |
 | [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 7 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
-| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 45 |
-| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 104 |
+| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 46 |
+| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 105 |
 | [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 9 |
 | [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 7 |
 | [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 4 |
 | [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 5 |
-| [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 47 |
+| [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 1 |
+| [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 1 |
+| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 48 |
 | [BC-17](constants/bc-17.md) | 1/e | exponential and bessel | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-18](constants/bc-18.md) | e² | exponential and bessel | open | open | open | open | open | no barrier recorded | 4 |
-| [BC-19](constants/bc-19.md) | Γ(1/4) | exponential and bessel | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-20](constants/bc-20.md) | Γ(1/3) | exponential and bessel | open | open | open | open | open | no barrier recorded | 0 |
+| [BC-19](constants/bc-19.md) | Γ(1/4) | exponential and bessel | open | open | open | open | open | no barrier recorded | 1 |
+| [BC-20](constants/bc-20.md) | Γ(1/3) | exponential and bessel | open | open | open | open | open | no barrier recorded | 1 |
 | [BC-21](constants/bc-21.md) | Continued-fraction constant [0; 1, 2, 3, …] | exponential and bessel | open | open | open | open | open | barrier proved | 1 |
 | [BC-22](constants/bc-22.md) | Apéry's constant ζ(3) | zeta and l values | open | open | open | open | open | barrier proved | 10 |
 | [BC-23](constants/bc-23.md) | L(1, χ_4) = π/4 | zeta and l values | open | open | open | open | open | no barrier recorded | 2 |
@@ -54,5 +54,5 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-46](constants/bc-46.md) | Liouville's constant | continued fraction and mahler | proved nonnormal | proved not simply normal | proved non disjunctive ◆ | maximal K b ◆ | exact law | resolved | 4 |
 | [BC-47](constants/bc-47.md) | Champernowne's constant | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 1 |
 | [BC-48](constants/bc-48.md) | Copeland–Erdős constant | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 1 |
-| [BC-49](constants/bc-49.md) | Binary Stoneham constant α(2, 3) | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 20 |
+| [BC-49](constants/bc-49.md) | Binary Stoneham constant α(2, 3) | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 21 |
 | [BC-50](constants/bc-50.md) | Stoneham product α(2, 3) α(2, 5) | synthetic classical | open | open | proved disjunctive ◆ | strict upper bound ◆ | nontrivial bound | barrier proved | 12 |
