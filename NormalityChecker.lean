@@ -278,3 +278,6 @@ public import NormalityChecker.Phase81RatesTransfer
 public import NormalityChecker.Phase82ExposureMartingale
 public import NormalityChecker.Phase82Extensions
 public import NormalityChecker.Phase82MovingWindow
+public import NormalityChecker.Phase83AnalyticAlgebraic
+public import NormalityChecker.Phase83FieldReduction
+public import NormalityChecker.Phase83ShellAssembly

@@ -239,6 +239,9 @@ roots = [
   "NormalityChecker.Phase82ExposureMartingale",
   "NormalityChecker.Phase82Extensions",
   "NormalityChecker.Phase82MovingWindow",
+  "NormalityChecker.Phase83AnalyticAlgebraic",
+  "NormalityChecker.Phase83FieldReduction",
+  "NormalityChecker.Phase83ShellAssembly",
 ]
 
 [[lean_lib]]

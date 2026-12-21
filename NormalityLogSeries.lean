@@ -26,3 +26,6 @@ import NormalityChecker.Phase81BlockPartitions
 import NormalityChecker.Phase82ExposureMartingale
 import NormalityChecker.Phase82Extensions
 import NormalityChecker.Phase82MovingWindow
+import NormalityChecker.Phase83AnalyticAlgebraic
+import NormalityChecker.Phase83FieldReduction
+import NormalityChecker.Phase83ShellAssembly

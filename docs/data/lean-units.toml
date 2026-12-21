@@ -84,6 +84,7 @@ modules = [
   "Phase76Pool", "Phase76Thin", "Phase76Union", "Phase76UnionForms",
   "Phase77Exchange", "Phase77Repair", "Phase80SelectorWindow", "Phase81BlockPartitions",
   "Phase82ExposureMartingale", "Phase82Extensions", "Phase82MovingWindow",
+  "Phase83AnalyticAlgebraic", "Phase83FieldReduction", "Phase83ShellAssembly",
 ]
 
 [[unit]]
