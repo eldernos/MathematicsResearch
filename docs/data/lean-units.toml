@@ -83,6 +83,7 @@ modules = [
   "Phase75Diagonal", "Phase76Adversary", "Phase76Avoid", "Phase76Partition",
   "Phase76Pool", "Phase76Thin", "Phase76Union", "Phase76UnionForms",
   "Phase77Exchange", "Phase77Repair", "Phase80SelectorWindow", "Phase81BlockPartitions",
+  "Phase82ExposureMartingale", "Phase82Extensions", "Phase82MovingWindow",
 ]
 
 [[unit]]

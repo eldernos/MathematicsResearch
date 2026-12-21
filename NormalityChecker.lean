@@ -275,3 +275,6 @@ public import NormalityChecker.Phase81AnalyticDeform
 public import NormalityChecker.Phase81BlockPartitions
 public import NormalityChecker.Phase81JointTails
 public import NormalityChecker.Phase81RatesTransfer
+public import NormalityChecker.Phase82ExposureMartingale
+public import NormalityChecker.Phase82Extensions
+public import NormalityChecker.Phase82MovingWindow

@@ -23,3 +23,6 @@ import NormalityChecker.Phase77Exchange
 import NormalityChecker.Phase77Repair
 import NormalityChecker.Phase80SelectorWindow
 import NormalityChecker.Phase81BlockPartitions
+import NormalityChecker.Phase82ExposureMartingale
+import NormalityChecker.Phase82Extensions
+import NormalityChecker.Phase82MovingWindow

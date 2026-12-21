@@ -236,6 +236,9 @@ roots = [
   "NormalityChecker.Phase77Repair",
   "NormalityChecker.Phase80SelectorWindow",
   "NormalityChecker.Phase81BlockPartitions",
+  "NormalityChecker.Phase82ExposureMartingale",
+  "NormalityChecker.Phase82Extensions",
+  "NormalityChecker.Phase82MovingWindow",
 ]
 
 [[lean_lib]]
