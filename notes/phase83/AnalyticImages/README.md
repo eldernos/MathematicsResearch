@@ -424,9 +424,7 @@ strictly below the magnitude and a prelisted box around $X$. B1 for
 the localized predecessor with $y=0,b=2,h=1$ forces a zero limit,
 yet every term is one. This uses **only the regular theorem**.
 Consequently $k=1$, and B1 for the original localized test yields
-the assertion for all output translations. The mixed derivative
-of $t_1t_2$ at the origin illustrates why checking pure powers of
-individual basis directions alone would miss a predecessor.
+the assertion for all output translations. The mixed derivative of $t_1t_2$ at the origin illustrates why checking pure powers of individual basis directions alone cannot locate the least nonzero derivative order (all pure powers vanish at the origin, though $\partial_1(t_1t_2)=t_2$ is itself regular; for $t_1t_2t_3$, every regular predecessor is mixed).
 
 ## 5. B5 · Scope controls (Paper proof)
 

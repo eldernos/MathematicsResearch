@@ -75,7 +75,7 @@ At resolution $\varepsilon=b^{-\ell}$ for positive integral $\ell$, $L=\lceil d 
 
 ## 2. A power saving for limit sums
 
-**Paper proof.** Put $n=\lfloor(\log_b M)/(2d+1)\rfloor\ge1$. Then
+**Paper proof.** For $M\ge b^{2d+1}$ put $n=\lfloor(\log_b M)/(2d+1)\rfloor\ge1$. Then
 
 ~~~math
 p_I\le 4\bigl(1+2(b+1)B^3\bigr)\exp(-n\tau^2/4).
@@ -141,7 +141,7 @@ For integral $a\ge0,n\ge2$ take $Q=b^a(b^{n-1}-1)$. The **single observed set** 
 \tau^{-2}\left(\frac1n+\frac{((12L+1)Q)^3}{2M}\right).
 ~~~
 
-Indeed use the square test of §1 directly with $q=b^i-b^j$ over the actual shifts. For $0<\eta<1$, take $n\ge2/(\eta\tau^2)$ and $M\ge ((12L+1)Q)^3/(\eta\tau^2)$. In this bound delaying the window by $a$ multiplies the multiplier threshold by $b^{3a}$. These are sufficient horizons and make no recurrence claim. Rescaling $X$ by $b^{-s}$ preserves independence but through any fixed time $T$ for $|m|\le C$ every coordinate is within $2Cb^{T-s}$ of zero. This retains the [BA-327 obstruction](../../../docs/atlas/barriers.toml) to discarding the arithmetic input.
+Indeed use the square test of §1 directly with $q=b^i-b^j$ over the actual shifts. For $0<\eta<1$, take $n\ge2/(\eta\tau^2)$ and $M\ge ((12L+1)Q)^3/(\eta\tau^2)$, giving failure fraction at most $\eta$. In this bound delaying the window by $a$ multiplies the multiplier threshold by $b^{3a}$. These are sufficient horizons and make no recurrence claim. Rescaling $X$ by $b^{-s}$ preserves independence but through any fixed time $T$ for $|m|\le C$ every coordinate is within $2Cb^{T-s}$ of zero. This retains the [BA-327 obstruction](../../../docs/atlas/barriers.toml) to discarding the arithmetic input.
 
 **Finite certificate.** For $b=2$, $\varepsilon=7/16$ the values are $L=4$, $A=25/32$, $W=3111/32$, $\tau=25/6222$. With $a=5$, $n=524288$ and $M=n(49Q)^3$ the upper bound is $29034963/163840000<1/4$. The checker verifies this 1,572,912-bit threshold and uses separate fourth-root brackets for each power on all 728 rows and 45 shift pairs in the first ten observations. It does not enumerate the full window or multiplier interval.
 

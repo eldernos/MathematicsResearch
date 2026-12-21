@@ -59,11 +59,12 @@ def lo(x, sig=4):
 
 # ---------------------------------------------------------------- section 0
 print("== 0. self-scan and logarithm brackets")
-with open(__file__, "r", encoding="utf-8") as fh:
-    SRC = fh.read()
+with open(__file__, "rb") as fh:
+    RAW_SRC = fh.read()
+SRC = RAW_SRC.decode("utf-8")
 TREE = ast.parse(SRC)
 check("0.1 no assert statements", not any(isinstance(n, ast.Assert) for n in ast.walk(TREE)))
-check("0.2 source has LF endings only", "\r" not in SRC)
+check("0.2 source has LF endings only", b"\r" not in RAW_SRC)
 
 
 def e_bracket():
@@ -351,11 +352,11 @@ for r in (40, 60, 80):
     k_fail = (num_lo / (J_lo(N) * LN2_LO)).__floor__()
     lhs_fail = rest(r, 1, 1, "lo") + (k_fail + 1) * J_lo(N) * LN2_LO
     lhs_ok = rest(r, 1, 1, "hi") + (k_up + 1) * J_up(N) * LN2_HI
-    check("C.2 r=%d certified pass at k_up and certified failure at k_fail" % r,
+    check("C.2 r=%d certified half-margin pass at k_up and half-margin loss at k_fail" % r,
           lhs_ok <= B < lhs_fail and k_up < k_fail)
-    check("C.3 r=%d k_fail <= 2 k_up + 2 (threshold located)" % r, k_fail <= 2 * k_up + 2)
+    check("C.3 r=%d k_fail <= 2 k_up + 2 (half-margin threshold located)" % r, k_fail <= 2 * k_up + 2)
     kups.append(k_up)
-    print("r=%d  K=%d w=%d  pass for k <= %d, union-bound exponent positive for k >= %d"
+    print("r=%d  K=%d w=%d  half-margin passes for k <= %d, half-margin lost for k >= %d"
           % (r, sched(r)[0], sched(r)[1], k_up, k_fail))
 check("C.4 the admissible parameter count grows with r (fixed k is eventually affordable)",
       kups[0] < kups[1] < kups[2])

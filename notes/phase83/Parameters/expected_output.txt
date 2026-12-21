@@ -10,9 +10,9 @@ k=5 r=10  log N(C^k,3^-4N)/log 3^4N <= 6.608e-3
 k=5 r=20  log N(C^k,3^-4N)/log 3^4N <= 2.719e-5
 k=5 r=40  log N(C^k,3^-4N)/log 3^4N <= 4.605e-10
 == C. one shell-failure exponent per test under (S): parameters cost (k+1)H_r
-r=40  K=10 w=3  pass for k <= 1215, union-bound exponent positive for k >= 1233
-r=60  K=15 w=5  pass for k <= 47872751, union-bound exponent positive for k >= 48566560
-r=80  K=20 w=6  pass for k <= 2120128602652, union-bound exponent positive for k >= 2150855104141
+r=40  K=10 w=3  half-margin passes for k <= 1215, half-margin lost for k >= 1233
+r=60  K=15 w=5  half-margin passes for k <= 47872751, half-margin lost for k >= 48566560
+r=80  K=20 w=6  half-margin passes for k <= 2120128602652, half-margin lost for k >= 2150855104141
 r=40  K(H_r+log N+1)/N <= 4.016e-9
 r=80  K(H_r+log N+1)/N <= 2.304e-18
 r=400  K(H_r+log N+1)/N <= 5.271e-94
