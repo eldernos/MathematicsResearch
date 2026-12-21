@@ -732,10 +732,12 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} [StandardBorelSpace Ω]
 
 /-- **From concentration to every prefix average, on one probability-one event.**
 Take the structural hypotheses of `ae_eventually_shell_centered_small`, a distinguished net
-index `j0 i r` whose observations read the global sequence `W i` from the start of shell `r`
-(`hW`), and the *conditional-mean control*: almost surely, for every test `i` and every
-`ε > 0`, eventually `∑_{n ≤ 4N} ‖E[Z_n | 𝒢_{l n}]‖ ≤ ε N`. (On paper this is
-`|A_n| ≤ |M_n(-1)|` together with the shell rate `shell_total_le`; it is **not** proved here.)
+index `j0 i r` whose observations read the global sequence `W i` on the actual starts of
+shell `r` (`hW`), and the *conditional-mean control* on those actual starts: almost surely,
+for every test `i` and every `ε > 0`, eventually
+`∑_{n < shellCut (α i) (r+1) - shellCut (α i) r} ‖E[Z_n | 𝒢_{l n}]‖ ≤ ε 3^r`.
+(On paper this is `|A_n| ≤ |M_n(-1)|` together with the shell rate `shell_total_le`; it is
+**not** proved here.)
 Then, on a single event of probability one, for every test `i` the averages
 `M⁻¹ ∑_{n<M} W i n` tend to zero. -/
 theorem ae_tendsto_prefix_avg_of_azuma {ι : Type*} [Countable ι] (𝒢 : Filtration ℕ mΩ)
@@ -751,9 +753,11 @@ theorem ae_tendsto_prefix_avg_of_azuma {ι : Type*} [Countable ι] (𝒢 : Filtr
     (hΛ : ∀ i r, Fintype.card (Λ i r) ≤ netSize i r * (2 * H i + 1) ^ (sch i).w r)
     (hnet : ∀ i r, (netSize i r : ℝ) ≤ Real.exp ((sch i).Hr r))
     (α : ι → ℝ) (hα : ∀ i, 1 / 2 ≤ α i) (j0 : ∀ i r, Λ i r) (W : ι → ℕ → Ω → ℂ)
-    (hW : ∀ i r n ω, Z i r (j0 i r) n ω = W i (shellCut (α i) r + n) ω)
+    (hW : ∀ i r n ω, n < shellCut (α i) (r + 1) - shellCut (α i) r →
+      Z i r (j0 i r) n ω = W i (shellCut (α i) r + n) ω)
     (hmean : ∀ᵐ ω ∂μ, ∀ i, ∀ ε : ℝ, 0 < ε → ∀ᶠ r : ℕ in atTop,
-      ∑ n ∈ range (4 * 3 ^ r + 1), ‖(μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω‖ ≤ ε * (3 : ℝ) ^ r) :
+      ∑ n ∈ range (shellCut (α i) (r + 1) - shellCut (α i) r),
+        ‖(μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω‖ ≤ ε * (3 : ℝ) ^ r) :
     ∀ᵐ ω ∂μ, ∀ i,
       Tendsto (fun M : ℕ => (M : ℂ)⁻¹ * ∑ n ∈ range M, W i n ω) atTop (𝓝 0) := by
   have h1 := ae_eventually_shell_centered_small (μ := μ) 𝒢 Λ Z l u sch H c netSize hl hnest hZm
@@ -766,14 +770,17 @@ theorem ae_tendsto_prefix_avg_of_azuma {ι : Type*} [Countable ι] (𝒢 : Filtr
       ∑ n ∈ range t, centered μ 𝒢 (l i r) (Z i r (j0 i r)) n ω +
         ∑ n ∈ range t, (μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω := by
     rw [← sum_add_distrib]
-    refine sum_congr rfl fun n _ => ?_
-    rw [← hW]
+    refine sum_congr rfl fun n hn => ?_
+    have hn' : n < shellCut (α i) (r + 1) - shellCut (α i) r :=
+      lt_of_lt_of_le (mem_range.mp hn) ht
+    rw [← hW i r n ω hn']
     unfold centered
     ring
   have hmean_t : ‖∑ n ∈ range t, (μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω‖ ≤
-      ∑ n ∈ range (4 * 3 ^ r + 1), ‖(μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω‖ :=
+      ∑ n ∈ range (shellCut (α i) (r + 1) - shellCut (α i) r),
+        ‖(μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω‖ :=
     (norm_sum_le _ _).trans
-      (sum_le_sum_of_subset_of_nonneg (range_mono ht') (fun _ _ _ => norm_nonneg _))
+      (sum_le_sum_of_subset_of_nonneg (range_mono ht) (fun _ _ _ => norm_nonneg _))
   rw [hsplit]
   calc _ ≤ ‖∑ n ∈ range t, centered μ 𝒢 (l i r) (Z i r (j0 i r)) n ω‖ +
         ‖∑ n ∈ range t, (μ[Z i r (j0 i r) n | 𝒢 (l i r n)]) ω‖ := norm_add_le _ _
@@ -827,27 +834,32 @@ theorem shell_rate_div_tendsto {α : ℝ} (hα : 0 < α) {K : ℕ → ℕ}
     have := div_le_div_of_nonneg_right this hα.le
     linarith
 
-/-- **Shell totals are eventually `o(N)`.** Along a schedule with `K_r → ∞`, `K_r ≤ r/4`,
-`1 ≤ K_r ≤ 5 w_r` and `|D| 9^{K_r} ≤ √(3^r)`, any observations that equal the block means on
-the safe starts and are at most one elsewhere have shell totals `≤ ε 3^r` for every `ε > 0`
-and all large `r`. -/
+/-- **Shell totals are eventually `o(N)`.** Along a schedule with `K_r → ∞` and eventually
+`K_r ≤ r/4`, `1 ≤ K_r ≤ 5 w_r`, and `|D| 9^{K_r} ≤ √(3^r)` (compatible with positive
+`Schedule.K_pos` and arbitrary nonzero `D` when `4 K_r` stays strictly below `r`), any
+observations that eventually equal the block means on safe starts and are at most one
+elsewhere have shell totals `≤ ε 3^r` for every `ε > 0` and all large `r`. -/
 theorem shell_total_eventually_small {α : ℝ} (hα : 1 / 2 ≤ α) {K w : ℕ → ℕ}
     (hK : Tendsto K atTop atTop) (hKr : ∀ᶠ r : ℕ in atTop, 4 * K r ≤ r)
-    (hw : ∀ r, 0 < w r) (hKw : ∀ r, K r ≤ 5 * w r) {D : ℤ} (hD : D ≠ 0)
-    (hDK : ∀ r, |(D : ℝ)| * 9 ^ K r ≤ √((3 : ℝ) ^ r)) (a b : ℕ → ℕ → ℕ)
-    (hab : ∀ r, ∀ n ∈ safeStarts α ((3 : ℝ) ^ r) r (K r), b r n = a r n + w r ∧ b r n ≤ K r)
+    (hw : ∀ᶠ r : ℕ in atTop, 0 < w r) (hKw : ∀ᶠ r : ℕ in atTop, K r ≤ 5 * w r)
+    {D : ℤ} (hD : D ≠ 0)
+    (hDK : ∀ᶠ r : ℕ in atTop, |(D : ℝ)| * 9 ^ K r ≤ √((3 : ℝ) ^ r)) (a b : ℕ → ℕ → ℕ)
+    (hab : ∀ᶠ r : ℕ in atTop,
+      ∀ n ∈ safeStarts α ((3 : ℝ) ^ r) r (K r), b r n = a r n + w r ∧ b r n ≤ K r)
     (M : ℕ → ℕ → ℝ)
-    (hM : ∀ r, ∀ n ∈ safeStarts α ((3 : ℝ) ^ r) r (K r),
-      M r n = blockMean r α D (w r) (a r) (b r) n)
-    (hM1 : ∀ r, ∀ n ∈ shellStarts α ((3 : ℝ) ^ r),
-      n ∉ safeStarts α ((3 : ℝ) ^ r) r (K r) → M r n ≤ 1)
+    (hM : ∀ᶠ r : ℕ in atTop,
+      ∀ n ∈ safeStarts α ((3 : ℝ) ^ r) r (K r), M r n = blockMean r α D (w r) (a r) (b r) n)
+    (hM1 : ∀ᶠ r : ℕ in atTop,
+      ∀ n ∈ shellStarts α ((3 : ℝ) ^ r),
+        n ∉ safeStarts α ((3 : ℝ) ^ r) r (K r) → M r n ≤ 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ r : ℕ in atTop, ∑ n ∈ shellStarts α ((3 : ℝ) ^ r), M r n ≤ ε * (3 : ℝ) ^ r := by
   have hα0 : 0 < α := by linarith
   have ht := (shell_rate_div_tendsto hα0 hK hKr).eventually (gt_mem_nhds hε)
-  filter_upwards [ht, hK.eventually_ge_atTop 1] with r h1 h2
-  have h := shell_total_le (r := r) (K := K r) (w := w r) rfl hα h2 (hw r) (hKw r) hD (hDK r)
-    (a r) (b r) (hab r) (M r) (hM r) (hM1 r)
+  filter_upwards [ht, hK.eventually_ge_atTop 1, hw, hKw, hDK, hab, hM, hM1] with
+    r h1 h2 hwr hKwr hDKr habr hMr hM1r
+  have h := shell_total_le (r := r) (K := K r) (w := w r) rfl hα h2 hwr hKwr hD hDKr
+    (a r) (b r) habr (M r) hMr hM1r
   have hN : (0 : ℝ) < 3 ^ r := by positivity
   rw [div_lt_iff₀ hN] at h1
   linarith
