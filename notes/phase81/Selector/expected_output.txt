@@ -1,0 +1,27 @@
+grid intervals=33741 empty=2200
+toy r=3 b=2 kept=54 dropped=32 nested=38
+toy r=3 b=3 kept=34 dropped=20 nested=6
+toy r=3 b=4 kept=27 dropped=16 nested=0
+toy r=3 b=5 kept=23 dropped=14 nested=0
+toy r=3 b=9 kept=17 dropped=10 nested=0
+toy r=3 b=10 kept=16 dropped=10 nested=0
+toy r=3 b=27 kept=11 dropped=7 nested=0
+toy r=4 b=2 kept=213 dropped=44 nested=185
+toy r=4 b=3 kept=134 dropped=28 nested=90
+toy r=4 b=4 kept=106 dropped=22 nested=56
+toy r=4 b=5 kept=92 dropped=18 nested=38
+toy r=4 b=9 kept=67 dropped=14 nested=9
+toy r=4 b=10 kept=64 dropped=13 nested=5
+toy r=4 b=27 kept=45 dropped=9 nested=0
+toy r=5 b=2 kept=704 dropped=66 nested=674
+toy r=5 b=3 kept=444 dropped=42 nested=390
+toy r=5 b=4 kept=352 dropped=33 nested=289
+toy r=5 b=5 kept=303 dropped=29 nested=236
+toy r=5 b=9 kept=222 dropped=21 nested=147
+toy r=5 b=10 kept=212 dropped=20 nested=136
+toy r=5 b=27 kept=148 dropped=14 nested=66
+rapid shells=320 sampled prefixes=1530 permutation widths=1..6
+formal laws=6 fresh outcomes=81 pair d=-3
+chunk length=6 ordered terms=2304 phases=769
+controls: straddle forced, Bernoulli floor, lag slack and cap failure
+PASS

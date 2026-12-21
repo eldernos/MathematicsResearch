@@ -1,0 +1,9 @@
+{
+  "bases": [2, 3, 4, 5, 9, 10, 27],
+  "toy_shells": [[3, 6], [4, 9], [5, 12]],
+  "width_cap": 64,
+  "grid_cap": 23,
+  "scale_cap": 320,
+  "permutation_cap": 6,
+  "pair": {"blocks": 5, "width": 3, "first": 27, "lower": 29, "upper": 45, "later": 51, "base": 2, "n": 75, "lag": 2, "h": -3}
+}
