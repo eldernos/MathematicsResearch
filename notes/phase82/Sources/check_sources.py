@@ -19,7 +19,7 @@ Covers:
          Prop. E.2 progression-modulus threshold at W = 729 (log_10(log X) > 286272)
          and Prop. 3.4 cap; exact zero-float enclosure TV(p_10^grid, p_10) <= 0.00319178
          paired with the periodic phase-locked sparse negative control
-         x_adv = 1/2187 + 2^718/(2^1458 - 1) (density 1/1458 < 29/40000 = GF-36/2 yet
+         x_adv = 1/2187 + 2^718/(2^1458 - 1) (perturbation 1-bit density 1/1458 < 29/40000 = GF-36/2 yet
          TV(p_10^adv, p_10) >= 0.01121151 > 0.01); and exact 1-cycle (M = 729,
          N = 729000) diagnostic empirical check on true E(2^1000) + 3^-7.
   - F3c: Exact outward rational brackets separating P_2^prime = sum 1/(p*2^p),
@@ -744,7 +744,7 @@ def section2_f3b(cfg):
     require(Q(1, p_ord) < Q(1, 2) * Q(29, 20000), "density < half of GF-36 29/20000")
     lines.append(
         f"  phase-locked sparse control x_adv = 1/2187 + 2^{p_ord - adv_j0}/(2^{p_ord}-1): "
-        f"1-bit density=1/{p_ord} (< 0.000686 < 29/40000 = GF-36/2), diff_starts={diff_starts}/{p_ord}, "
+        f"perturbation 1-bit density=1/{p_ord} (< 0.000686 < 29/40000 = GF-36/2), diff_starts={diff_starts}/{p_ord}, "
         f"TV(p_adv, p_grid)={tv_adv_grid} >= {fmt_dec(tv_adv_grid, 8, ROUND_FLOOR)}, "
         f"TV(p_grid, p_10) <= {fmt_dec(tv_grid_model_hi, 8, ROUND_CEILING)} => "
         f"TV(p_adv, p_10) >= {fmt_dec(tv_adv_model_lo, 8, ROUND_FLOOR)} > 0.01"
