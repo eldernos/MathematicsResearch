@@ -53,7 +53,7 @@ X=\sum_i v_iW_i,\qquad V=\mathrm{span}_{\mathbb R}\{v_i-v_0:i\ge0\},
 The log series at $\pm1/3$ give $\sum_m a_m=\ell$. Thus $X\in A$
 by absolute convergence for bounded columns.
 
-**Analytic theorem (B2–B4, Paper proof).** Prescribe before sampling any
+**Analytic theorem (B1–B4, Paper proof).** Prescribe before sampling any
 countable list of pairs $(U,f)$ with $U\subseteq\mathbb R^d$ open,
 $f:U\to\mathbb R$ real analytic, allowing varying finite $d$. On one
 probability-one event the following holds simultaneously for all
