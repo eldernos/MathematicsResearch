@@ -1,0 +1,27 @@
+isolation rho L rows mean mass: 2/5 4 80 39/50 197/10
+window start length Q-bits M-bits bad <= 7 16384 16390 32806 970225/4153344
+cubic row/shift certificates: 5360
+strict coverage on first 32 shifts for m = 1 2 3 7
+scaled zero-prefix controls through: 25 100 2000
+axes length exponent M-bits missed per sample: 4 16 40 8 8
+axes length exponent M-bits missed per sample: 16 40 90 8 8
+axes length exponent M-bits missed per sample: 64 136 284 8 8
+level start stop R%8 floor(mean * 1000000000 ) weight carry switched
+1 2 7 3 90625000 3 0 0
+2 7 20 3 71177849 8 0 0
+3 20 55 3 84257487 22 1 0
+4 55 158 3 90154968 71 1 1
+5 158 465 3 81408903 210 0 0
+6 465 1386 3 85199008 631 0 0
+7 1386 4147 3 84399549 1865 0 0
+8 4147 12427 3 83144057 5543 1 1
+9 12427 37265 1 83300072 16632 0 0
+shift depth, clipped length, section length: 0 12415 24838
+shift depth, clipped length, section length: 1 4135 24838
+shift depth, clipped length, section length: 2 1375 24838
+min of two-level maxima, scaled floor: 83300072
+last half-section start, stop, scaled floor: 12427 24846 82437948
+prefix outer Z delta00 delta22: 24846 19323 2 2 2
+prefix outer Z delta00 delta22: 37265 29058 2 2 2
+switched positions: [158, 12427]
+level 3 compatible codes, sparse cap: 64 1
