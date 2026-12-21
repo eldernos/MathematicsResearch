@@ -10817,3 +10817,84 @@ input_sources = []
 computation = ["notes/phase81/Analytic/check.py"]
 depends_on = ["GF-599"]
 related = ["CC-08", "CC-09"]
+
+
+[[result]]
+id = "GF-605"
+title = "Explicit finite-horizon joint torus coverage, cubic power-tuple window theorem, and O(1/log M) exceptional multiplier density in every fixed dimension"
+topic = "classical"
+group = "several-bases"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "Strengthening GF-601 in every fixed dimension d ≥ 1 and base b ≥ 2 at resolution ε > 0: (1) an explicit finite isolation test P(x) = (c − d + ∑ cos 2π x_i) ∏ J_L(x_i) (ρ = min(ε, 1/2), c = 8ρ², L = ⌈2d/c⌉, τ = A/(2W)) proves that whenever ‖q h · X‖ ≥ Δ(q) on nonzero rows H_0 (‖h‖_∞ ≤ L), the proportion of multipliers m in any M consecutive positive integers for which {m b^i X : a ≤ i < a + n} fails ε-coverage of 𝕋ᵈ is at most τ^(−2)(1/n + 1/(2 M Δ(Q))) (Q = b^(a+n−1) − b^a), holding unconditionally for the cubic power tuple (∛2, ∛4) (BC-05) with Δ(q) = ((12L + 1)q)^(−2) and conditionally from algebraic approximation measures (while zero-prefix rescalings b^(−s) X refute any uniform horizon over all ℚ-independent tuples); and (2) for every ×b-forward-invariant K ⊆ 𝕋ᵈ with h · K infinite for all h ∈ H_0 (including the limit set of any ℚ-independent tuple), at most d orbit segments x, bx, …, b^(n−1)x escaping bounded-denominator circle rationals (denominator ≤ B b^(dn), B = d · d! · Lᵈ) separate every row in H_0 by δ = r/B, improving GF-601's exceptional multiplier density for m S_d from O((log M)^(−1/d)) to the explicit bound τ^(−2)(4d/log_b M + 2(b + 1)B³/√M) = O_{b,d,ε}(1/log M) for M ≥ b^(8d) uniformly in K and interval start in every fixed dimension d (while sparse-axis sets keep d summands necessary and block one sample from serving all projections)."
+scope = "Paper proof independently audited ACCEPT / ACCEPT WITH MINOR REVISIONS (zero blocking findings) in reviews/phase82/D-review.md with exact zero-assert/zero-float rational checks in notes/phase82/Joint/check.py (80-row cubic test, 16,384-shift window bound < 1/4, two-axis 80-row separation). Optimality of the O(1/log M) rate remains Open; changes no benchmark status for BC-05 (∛2)."
+proof = ["notes/phase82/Joint/README.md", "notes/phase82/Results.md"]
+inputs = ["Elementary Fourier/Fejér isolation, Cramer determinant bounds, and norm-form lower bounds for ℚ(∛2) on paper."]
+input_sources = []
+computation = ["notes/phase82/Joint/check.py"]
+depends_on = ["GF-601"]
+related = ["GF-588", "GF-602", "GF-606"]
+
+[[result]]
+id = "GF-606"
+title = "Balanced ternary weight equivalence, O(3^(-L/96)) free-antecedent rarity, and fixed-depth shifted-start obstruction for ternary Stoneham outer pairs"
+topic = "classical"
+group = "stoneham-products"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "For the binary Stoneham constant α(2, 3) = ∑_{k ≥ 1} 1/(3ᵏ 2^(3ᵏ)) (BC-49, EOP-01) in base 3 on section cuts r_k = ⌊log₃(3ᵏ Q_k)⌋ (Q_k = 2^(3ᵏ), L_k = r_{k+1} − r_k): (1) the centered ternary recurrence y_{i+1} = 3y_i − c_i Q_k (c_i ∈ {−1, 0, 1}) makes B_k(j) = ∑ c_i 3^(j−1−i) the nearest integer to 3ʲ y_0/Q_k with balanced ternary weight W_k(j) = ∑ |c_i| satisfying W_k(j)/36 ≤ E_k(j) ≤ W_k(j)/4 + 1/8 for every cut; (2) positive outer-pair lower density liminf D_+(N)/N > 0 is equivalent to a bounded-gap positive lower bound on complete section energies E_k(L_k) ≥ η L_k, and equivalently on balanced ternary weights W_k(L_k) ≥ η′ L_k; (3) varying the antecedent A_{k−1} mod Q_{k−1} in its class 1 mod 8 makes exceptional low-energy starts (E_k(L_k)/L_k ≤ 1/2304) exponentially rare with fraction O(3^(−L_k/96)), while controlling the actual initialized seed remains the first missing inference; (4) the signed-suffix carry audit proves that trailing 2s never cross the section start (3^{L_k} > Q_k²) and certifies all 37,265 prefixes through level 9 within error 4(J + 1); and (5) varying A_{k−t} mod Q_{k−t} across any fixed depth t ≥ 1 of updates produces attainable residues forcing 00 prefixes of relative length j/L_k → 1/(2 · 3ᵗ) and total cosine loss < 1, ruling out uniform clipped-prefix savings from fixed-depth free antecedents."
+scope = "Paper proof audited in reviews/phase82/D-review.md with exact zero-assert/zero-float rational checks in notes/phase82/Joint/check.py (9 ternary levels, 37,265 prefixes, shifted-start depths 12,415 / 4,135 / 1,375 out of 24,838 at t = 0, 1, 2). EOP-01 remains Open and BC-49 status is unchanged."
+proof = ["notes/phase82/Joint/README.md", "notes/phase82/Results.md"]
+inputs = ["Elementary balanced-ternary telescoping, binomial generating-function bounds, and GF-602 mode-1 inequalities on paper."]
+input_sources = []
+computation = ["notes/phase82/Joint/check.py"]
+depends_on = ["GF-417", "GF-602", "ST-10"]
+related = ["GF-605"]
+
+[[result]]
+id = "GF-607"
+title = "Eventual half-prefix prime-pool Fourier contraction, K(1/2) escape, decoupled dimension-1/2 control, and conditional base-2 normality of permuted prime reciprocals"
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix", "eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "For the half-prefix permuted continuing reciprocal-prime sum U_2(σ) at α = 1/2 (extending GF-600): (1) every nonempty pool (k, u) has kernel Ψ_{k,u}(h) with exact least positive period D_{k,u} = ∏_{p ∈ P_{k,u}} p, elementary dyadic prime lower bound m_k ≥ 2^k/(6k) for all k ≥ 2, and unconditional large-pool abundance |L_k(y_k/(6k))|/Q_k > 1/35 for all k ≥ 3 (≥ 1/9 for large k via PNT, using Montgomery–Vaughan 1973 Theorem 2 eq. 1.10); (2) combining last-pair averaging, Weyl differencing, and Kusmin–Landau cotangent telescoping yields an eventual pool-kernel contraction |Ψ_{k,u}(h)| ≤ 1 − (1/484)(m_{k,u}/y_k)² across all 1 ≤ |h| ≤ 2^(⌊k/4⌋) for every k ≥ 1024 and every large pool (extensions beyond 1 ≤ ξ ≤ 2^(⌊k/2⌋) remain Open); (3) the compact support K_{1/2} is not T_2-invariant (witnessed at α_4(2, 3, 5, 7) = 4103/3360, where T_2 maps I ∩ K_{1/2} into (1/4, 91/96) ⊂ [0, 1) \\ K_{1/2}), and the decoupled pool-boundary-uniform Control A2 exhibits exact finite-state dimension dim_FS = Dim_FS = 1/2 despite exact bounded-frequency boundary vanishing (excluding black-box inference from decoupled boundary marginals alone); (4) uniform all-arc Fejér smoothing proves D⁺(U_2; 2) < 1/2 < 1 under an explicit fixed-bandwidth mode bound (H_0 = 8) and full base-2 normality under uniform dyadic equidistribution, while unconditional dim_FS(U_2; 2) > 1/2 stays Open; and (5) exact primorial denominators ∏_{i=2}^{j−d_0−1} p_i certify exact arithmetic lag non-deletion (without asymptotic metric separation, witnessed by near-cancellation 1/1000 < ‖Δ_{41}^(1)‖_𝕋 < 11/10000 at j = 42)."
+scope = "Paper proof audited in reviews/phase82/E-review.md and E-recheck-1.md (post-recheck-1 local fixes applied in notes/phase82/Primes/README.md) with 5-section exact zero-assert/zero-float/zero-raw-div checks in notes/phase82/Primes/check_prime_entropy_correlations.py (4,248 exact transitions, non-vacuous Kusmin–Landau cases, 180 Fejér polynomial nodes, Hail byte-identical). Uses Montgomery–Vaughan (1973, Theorem 2 eq. 1.10) and PNT as External input; natural prime order U_2^nat and BC-48 remain strictly separate and Open."
+proof = ["notes/phase82/Primes/README.md", "notes/phase82/Results.md"]
+inputs = ["H. L. Montgomery and R. C. Vaughan, The large sieve (Mathematika 20, 1973), Theorem 2 eq. (1.10), p. 121; classical Prime Number Theorem."]
+input_sources = []
+computation = ["notes/phase82/Primes/check_prime_entropy_correlations.py"]
+depends_on = ["GF-595", "GF-600"]
+related = ["GF-591", "GF-593", "GF-596"]
+
+[[result]]
+id = "GF-608"
+title = "General degree-d Pisot-free greedy-orbit separation 1/(C Q^(2d-1)), exact cubic Liouville exponent 3, and primary-source dossiers for BC-14, BC-15, BC-19, BC-20"
+topic = "classical"
+group = "several-bases"
+quantifiers = ["every-prefix", "eventually", "limit-law"]
+status = "paper"
+statement = "Extending GF-603 across algebraic bases, lacunary power exponents, and classical constant dossiers: (1) for every Pisot unit β of degree d ≥ 2 with greedy beta-shift T, every x ∈ [0, 1) \\ ℚ(β) obeys sharp power separation ‖q βⁿ x‖ ≥ 1/(C_d Q^d) (for all n ≥ 0, 1 ≤ q ≤ Q) and greedy-orbit separation ‖q T^m x‖ ≥ 1/(C_orb Q^(2d−1)) along infinitely many m (evaluating explicit constants across six Pisot bases including golden ratio φ (BC-04), plastic number ρ (BC-06), and Tetranacci, with periodic/terminating controls); (2) for superexponential Liouville series x = 1 + ∑ b^(−n_k) with n_{k+1}/n_k → ∞, the Padé convergent family proves μ_sq(x²) = 3 in every base b ≥ 2, and a new Range I–III Legendre convergent argument proves exact cubic exponent μ_cb(x³) = 3 for n_k = c · k! (with explicit onset j ≥ 9 for every b ≥ 2, c ≥ 1, while r ≥ 4 and exact geometric-growth exponents stay Open); and (3) primary-source verification of Bruiltet (2002, Acta Arith. 104, Theorem B′ and Corollary) and Waldschmidt (1978, §4.1 p. 456 and Theorem 4.6 p. 458) separates analytic height cutoffs from small-height extensions (certified Machin+Taylor enclosure of e^π = [23, 7, 9, 3, 1, 1, 591, …] and 8/3 enumeration for 2^√2), giving explicit binary transition onsets ≈ 10^18 for e^π (BC-14), ≈ 10^20 for 2^√2 (BC-15), ≈ 10^401 for Γ(1/4) (BC-19), and ≈ 10^409 for Γ(1/3) (BC-20), delayed base-10 threshold transfer for Γ(1/4) and Γ(1/3), and Ω(log N / log log N) binary switch counts for e^π and 2^√2."
+scope = "Paper proof audited in reviews/phase82/F1-review.md and F1-recheck-1.md (post-recheck-1 exact Fraction Machin+Taylor enclosure and wording fixes verified on Hail, 7,932 require checks in notes/phase82/Bases/check_bases82.py). Uses primary-source Bruiltet (2002) and Waldschmidt (1978) as External input (unread Cijsouw, Waldschmidt 2000 Ch. 9, and Matveev explicitly marked UNVERIFIED; unrefereed arXiv:2611.01711 excluded from claims). Changes zero benchmark statuses for BC-04, BC-06, BC-14, BC-15, BC-19, or BC-20."
+proof = ["notes/phase82/Bases/README.md", "notes/phase82/Results.md"]
+inputs = ["S. Bruiltet, D'une mesure d'approximation simultanée à une mesure d'irrationalité: le cas de Γ(1/4) et Γ(1/3), Acta Arith. 104 (2002), 243–281 (Theorem B′ and Corollary, primary PDF verified).", "M. Waldschmidt, Simultaneous approximation of numbers connected with the exponential function, J. Austral. Math. Soc. Ser. A 25 (1978), 466–478 / 447–459 (§4.1 p. 456, Theorem 4.1, Corollary 4.2, Theorem 4.6 p. 458, primary pages verified)."]
+input_sources = []
+computation = ["notes/phase82/Bases/check_bases82.py"]
+depends_on = ["GF-501", "GF-597", "GF-598", "GF-603"]
+related = ["GF-589", "GF-594"]
+
+[[result]]
+id = "GF-609"
+title = "Exact 3-adic partial-sum branch hitting criterion and low-degree Padé approximation audit for pi/e and Wallis-exponential deformations"
+topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix", "eventually", "limit-law"]
+status = "paper"
+statement = "Extending GF-604 for Wallis–exponential deformations B(z)F(z) at π/(2e) (BC-08, BC-16): (1) on each of the four simple 3-adic partial-sum root branches α = ρ + 3ξ (n ≡ 3, 6, 7, 8 mod 9) with least nonnegative representative r_k = [α]_k ∈ [0, 3ᵏ), a nonnegative index n satisfies simultaneous linear-depth hit v_3(n! U_n) ≥ c n and v_3(n − α) ≥ k if and only if r_k ≤ ⌊(k + ε − 1)/c⌋ (with spacing-only arguments refuted by explicit sparse ternary integers), while the late exact 2-adic denominator factor v_2(den(S_n)) = v_2(n!) holds specifically for partial sums S_n (whenever v_2(n!) > v_2(d)) and differs from the coefficient rows; (2) an eventual strict reverse inequality r_k > ⌊(k + ε − 1)/c⌋ for a single fixed 0 < c < 1/2 across all four branches would force q_n |S_n − π/(2e)| → ∞ for every fixed deformation (first missing arithmetic estimate remains Open); and (3) finite certification lifts all four 3-adic branches through 3^128 (confirming n = 3 alone qualifies at slopes 1/2, 1/4 and n = 3, 6 at slope 1/10 across 1 ≤ n < 2.83 × 10^60) and evaluates exact [m/m] direct and split Padé approximants at z = 1 through m = 24 (all scaled errors > 1; at m = 24 direct scaled error > 3.25 × 10^818 and split > 2.51 × 10^41)."
+scope = "Paper proof + Finite certificate audited 11/11 ACCEPT (zero blocking findings) in reviews/phase82/F2-review.md with exact zero-assert/zero-float rational checks in notes/phase82/Analytic/check.py. Independent of algebraic independence of π and e; changes no benchmark status for BC-08 (π) or BC-16 (e)."
+proof = ["notes/phase82/Analytic/README.md", "notes/phase82/Results.md"]
+inputs = ["Elementary 3-adic Hensel lifting, Wallis integral, and exact rational Machin+Taylor enclosures on paper."]
+input_sources = []
+computation = ["notes/phase82/Analytic/check.py"]
+depends_on = ["GF-599", "GF-604"]
+related = ["CC-08", "CC-09"]

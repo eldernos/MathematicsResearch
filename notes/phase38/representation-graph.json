@@ -11116,7 +11116,6 @@
       ],
       "expansion_ids": [],
       "benchmarks": [
-        "BC-24",
         "BC-37",
         "BC-38",
         "BC-39"
@@ -11128,6 +11127,122 @@
       "bypass_conditions": "Keep score inside ℓ¹ (Phase81RatesTransfer.pushed_cc71_tv_transfer) and supply an effective arithmetic pushed-score equidistribution rate EffPush for E(2¹⁰⁰⁰) + 3⁻⁷; for T₂ simple nonnormality, prove uncovered density > 1/2 or an independent 1-bit bias mechanism, and await peer review of DLZ arXiv:2612.11137v2.",
       "evidence_level": "Lean-supported paper proof",
       "lean_scope": "Phase81RatesTransfer.lean kernel-verifies pushed_cc71_tv_transfer, strided_pushed_tv_transfer, missing_offsets_score_tv_le, and disjoint_shells_uncovered_card_ge; the raw cell-TV, W_1, delayed-orbit, Ringer v1, and ½δ₀ + ½λ_𝕋 obstructions are paper proofs with exact zero-float checks in notes/phase81/Rates/check_rates.py."
+    },
+    {
+      "id": "BA-325",
+      "kind": "barrier",
+      "label": "Non-effectivity of almost-sure algebraic-independence partitions, adaptive post-sampled field obstruction, and P(R) frozen-intercept failure",
+      "atlas_id": "BA-325",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "LS-30",
+        "LS-31"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "target_property": "Producing a computable partition with simultaneous algebraic independence / nonlinear normality over a prescribed countable field F, extending transcendence to fields selected after sampling, or replacing exact intercept P(L_n) by frozen P(R) in nonlinear normality proofs.",
+      "blocked_mechanism": "Derandomizing LS-30/LS-31 without exact zero-testing in F (e.g. open algebraic independence of π and e), choosing F adaptively after drawing ω, or linearizing P(X_{u_n}) around R = X_{N−1} instead of keeping exact intercept P(L_n).",
+      "statement": "For the LS-29 block-permutation partition of ln 2: (1) LS-30 and LS-31 give explicit probability bounds but remain almost-sure existential results — no computable partition is constructed, and derandomizing over benchmark fields like ℚ(π, e, …) faces undecidable/open zero-testing; (2) choosing the coefficient field after sampling trivially breaks LS-30 and LS-31 (e.g. F = ℚ(W_0) makes x − W_0 vanish at W_0); (3) replacing exact intercept P(L_n) by frozen P(R) discards shell-r increments before l_n, so even for P(t) = t² on the regular single-label-0 indicator (R ≥ a_1 = 2/3) at x ≈ 2N we have b^n(L_n² − R²) > 3^x · (4/3) a_{N+2w−2} → ∞, destroying phase control; and (4) LS-29's least-label selection rule fails for vector labels with real projections because a column v_i ≠ c can satisfy g · (v_i − c) = 0, giving ξ = 0 and |M_n(0)| = 1.",
+      "witness_or_bound": "F = ℚ(W_0) post-sampled witness; P(t) = t² lost-intercept phase blowup |h 3^n(L² − R²)| > 1 (notes/phase82/Nonlinear/checker.py); 9 orthogonal-projection failure configurations (reviews/phase82/B-independent.md §4.2).",
+      "bypass_conditions": "Keep F prescribed before sampling; keep exact intercept P(L_n) with frozen slope ∇P(R) (Phase82Extensions.frozen_taylor) and the η/4 projected-label witness rule (Phase82Extensions.projected_label_gap); computable derandomization remains Open.",
+      "evidence_level": "Lean-supported paper proof",
+      "lean_scope": "Phase82Extensions.lean kernel-verifies frozen_taylor and projected_label_gap; the non-effectivity discussion, post-sampled field counterexample, and P(R) blowup are paper proofs with exact checks in notes/phase82/Independence/checker.py and notes/phase82/Nonlinear/checker.py."
+    },
+    {
+      "id": "BA-326",
+      "kind": "barrier",
+      "label": "Slower-width (S') endpoint floor ω(X/(L ln L)) at θ = 1, (S)-vs-(S') incompatibility on Ψ, and C_γ non-improvement under (S')",
+      "atlas_id": "BA-326",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "LS-32"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "target_property": "Achieving class count O(X / (L ln L)) on the LS-22 grouped image Ψ, preserving o(X/L) gains on Ψ simultaneously with schedule (S), or improving Θ(X / ln X) on C_γ via schedule (S').",
+      "blocked_mechanism": "Setting θ = 1 in schedule (S') for Ψ, requiring a single width sequence to satisfy both (S) and K_r ≍ L (ln L)^θ on Ψ, or applying K_r = o(r) of (S') on C_γ.",
+      "statement": "Under the LS-29 block-permutation law: (1) on Ψ, Ψ^co, and Ψ ∪ Ψ^co, schedule (S') requires K_r(H_r + ln N)/(N ln K_r) → 0 with H_r ≍ 2 ln 2 · N/L, which saturates at θ = 1 (K_r = o(L ln L)), imposing a method floor ω(X / (L ln L)) on every class (and still leaving the all-thin log* X regime unreachable); (2) any joint schedule satisfying both (S) (K_r H_r = o(N)) and (S') must have K_r = o(L) on Ψ, forfeiting the o(X/L) gain (while at K_r ≍ L(ln L)^θ, Package B's Azuma exponent fails by (ln L)^θ); and (3) on C_γ, schedule (S') forces K_r = o(r) and per-class cost ω(X / ln X), strictly worse than LS-29's Θ(X / ln X) at K_r = ⌊r/4⌋.",
+      "witness_or_bound": "Endpoint θ = 1 saturation and drift controls in notes/phase82/Costs/checker.py (§D.3); Azuma exponent mismatch factor (ln L)^θ in reviews/phase82/ABC-combined-review.md §1.",
+      "bypass_conditions": "For nonlinear normality at o(X/L) cost on Ψ, replace Azuma by the F_{N−1}-conditioned exponential-moment proof of reviews/phase82/ABC-combined-review.md §4 (currently held out pending builder write-up and blind reconstruction); beating ω(X / (L ln L)) or reaching log* X requires a new mechanism beyond block permutations.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof with 445 exact checks in notes/phase82/Costs/checker.py and independent audit in reviews/phase82/C-review.md, C-recheck-1.md, and ABC-combined-review.md)"
+    },
+    {
+      "id": "BA-327",
+      "kind": "barrier",
+      "label": "Zero-prefix obstruction to uniform joint-tail horizons, sparse-axis d-summand necessity, and fixed-depth shifted-start clipped-prefix failure for ternary Stoneham",
+      "atlas_id": "BA-327",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-605",
+        "GF-606"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-05",
+        "BC-49"
+      ],
+      "target_property": "Obtaining a uniform finite observation horizon over all ℚ-independent tuples X ∈ ℝᵈ, covering 𝕋ᵈ with fewer than d limit-set summands or one sample across all projections, or proving uniform positive clipped-prefix outer-pair savings for α(2, 3) from fixed-depth free antecedents.",
+      "blocked_mechanism": "Discarding Diophantine constants Δ(q) in finite-horizon coverage, reducing d summands in D2, or varying A_{k−t} mod Q_{k−t} at any fixed depth t ≥ 1 on clipped Stoneham sections.",
+      "statement": "For joint tails and ternary Stoneham α(2, 3): (1) rescaling any independent tuple X to b^(−s) X preserves ℚ-independence and the limit set yet keeps all shifts through T with multiplier ≤ B_0 within 2 B_0 b^(T−s) of zero, blocking any uniform finite-horizon coverage over all ℚ-independent tuples without Diophantine input; (2) on the sparse-axis set K = {0} ∪ {b^(−ℓ) e_j}, fewer than d summands miss a coordinate at distance 1/2 and one sample cannot separate both axes; and (3) for α(2, 3) (EOP-01), varying A_{k−t} in its class 1 mod 8 across any fixed depth t ≥ 1 produces attainable residues forcing 00 prefixes of relative length j/L_k → 1/(2 · 3ᵗ) and total cosine loss < 1 (level-9 depths 12,415 / 4,135 / 1,375 out of 24,838 for t = 0, 1, 2), ruling out uniform clipped-prefix savings from fixed-depth free antecedents (while the actual initialized seed stays uncontrolled).",
+      "witness_or_bound": "Rescaled tuple b^(−s)(∛2, ∛4); sparse-axis K; attainable residue R_k mod (8 Q_k / Q_{k−t}) (exact checks in notes/phase82/Joint/check.py).",
+      "bypass_conditions": "Supply explicit Diophantine lower bounds Δ(q) for finite-horizon coverage (as in GF-605 for (∛2, ∛4)); for EOP-01, control the actual initialized Stoneham seed A_k across consecutive complete sections (e.g. excluding W_k ≤ L_k/64 and W_{k+1} ≤ L_{k+1}/64 simultaneously).",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof audited in reviews/phase82/D-review.md with exact zero-assert checks in notes/phase82/Joint/check.py)"
+    },
+    {
+      "id": "BA-328",
+      "kind": "barrier",
+      "label": "K(1/2) escape witness, decoupled pool-boundary-uniform Control A2 (dim_FS = 1/2), and finite-lag near-cancellation for half-prefix permuted prime reciprocals",
+      "atlas_id": "BA-328",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-607"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Proving dim_FS(U_2; 2) > 1/2 or base-2 normality of half-prefix permuted prime reciprocals via T_2-invariance of K_{1/2}, decoupled pool-boundary equidistribution alone, or finite-lag primorial metric separation.",
+      "blocked_mechanism": "Treating K_{1/2} as T_2-invariant, inferring dim_FS > 1/2 or normality from bounded-frequency pool-boundary marginals plus intra-pool randomness without the coupled transition (1.1), or turning exact primorial denominators into asymptotic metric separation.",
+      "statement": "For the half-prefix permuted reciprocal-prime sum U_2(σ) at α = 1/2: (1) at α_4(2, 3, 5, 7) = 4103/3360, every completion in I ∩ K_{1/2} maps under T_2 into (1/4, 91/96) ⊂ [0, 1) \\ K_{1/2}, ruling out invariant-set arguments on K_{1/2}; (2) modifying o(N) bit indices (such as all O(N/log N) slot starts) leaves all limiting frequencies, D±, and dim_FS unchanged, and the decoupled pool-boundary-uniform model Control A2 achieves exact bounded-frequency boundary vanishing across 1 ≤ |h| < D_{k,u}* yet locks s_k − 2 top bits to 0 on every intra-pool draw q ≥ 2 (k ≥ 4), giving dim_FS = Dim_FS = 1/2 almost surely; and (3) exact primorial denominators certify arithmetic non-deletion only, not metric lower bounds (witnessed by near-cancellation 1/1000 < ‖Δ_{41}^(1)‖_𝕋 < 11/10000 at j = 42).",
+      "witness_or_bound": "α_4 = 4103/3360 escape witness; Control A2 deterministic offset Φ_{j−1}^half; j = 42 near-cancellation witness (exact checks in notes/phase82/Primes/check_prime_entropy_correlations.py).",
+      "bypass_conditions": "Use the actual coupled transition Φ_j = {2^{k_j} Φ_{j−1} + 2^{k_j−1}/p_j} across intra-pool draws to prove uniform dyadic equidistribution (Theorem 2.3(2)) or a coupled fixed-bandwidth mode bound (Theorem 2.3(1), H_0 = 8).",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof audited in reviews/phase82/E-review.md and E-recheck-1.md with exact zero-assert/zero-float checks in notes/phase82/Primes/check_prime_entropy_correlations.py)"
+    },
+    {
+      "id": "BA-329",
+      "kind": "barrier",
+      "label": "Height-parameter log log q obstruction for e^π and 2^√2, Bruiltet threshold gap for Γ(1/4) and Γ(1/3), and one-point additive 1/1458 / two-point barrier for pushed Lambert onsets",
+      "atlas_id": "BA-329",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-608",
+        "GF-609",
+        "CC-74"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-08",
+        "BC-14",
+        "BC-15",
+        "BC-16",
+        "BC-19",
+        "BC-20",
+        "BC-37",
+        "BC-38",
+        "BC-39"
+      ],
+      "target_property": "Extracting finite irrationality measures μ or linear binary transition density for e^π, 2^√2, Γ(1/4), Γ(1/3), certifying π/(2e) irrationality via low-degree Padé / 3-adic spacing alone, or deducing an unconditional N_0 < 10^12 EffPush onset for E(2^1000) + 3^(−7) from GF-36 sparsity or Ringer v1.",
+      "blocked_mechanism": "Applying Waldschmidt (1978) fixed-coefficient measures with B ≳ log q, applying Bruiltet (2002) Corollary below height 10^75 / 10^79, using 3-adic spacing without all-depth r_k lower bounds, or deducing pushed 10-bit TV ≤ 0.01 from GF-36 1-bit density or Ringer v1 Proposition E.2.",
+      "statement": "Across the Phase 82 classical-constant audits: (1) in Waldschmidt (1978) for e^π (BC-14) and 2^√2 (BC-15), the height condition B ≳ log q forces an extra log B = log log q factor, yielding only exp(−C log q log log q) and Ω(log N / log log N) binary switches (blocking finite μ and GF-501), while Bruiltet (2002) for Γ(1/4) (BC-19) and Γ(1/3) (BC-20) restricts the Corollary exponent 10^143 / 10^151 to ln H ≥ 10^75 / 10^79 (forcing uniform onsets ≈ 10^401 / 10^409, and finite μ alone still gives only Ω(log N) switches); (2) for Wallis–exponential deformations of π/(2e) (BC-08, BC-16), 3-adic hit spacing alone permits sparse ternary counterexamples achieving linear-depth hits, and direct/split [m/m] Padé approximants through m = 24 all have scaled errors > 1 (> 3.25 × 10^818 and > 2.51 × 10^41 at m = 24); and (3) for E(2^1000) + 3^(−7), an additive perturbation x_0^adv of 1-bit density 1/1458 < (1/2) · (29/20000) locked on phase 139 mod 2187 achieves TV(p_10^adv, p_10) ≥ 0.01121151 > 0.01 (blocking uniform density-only inference from GF-36 alone), while Ringer v1's Lemma as:twists uses ineffective Siegel–Walfisz and Proposition E.2 at W = 729 forces log X ≥ 3^600000 > 10^286272.",
+      "witness_or_bound": "Waldschmidt 1978 C_18 = 2^60, C_22 ≈ 4.0734 × 10^19; Bruiltet 2002 h_0 = 10^75, 10^79; sparse ternary hit sequences and m = 24 Padé scaled errors; phase-139 additive perturbation x_0^adv (density 1/1458) and L ≥ 3^600 (exact checks in Bases/check_bases82.py, Analytic/check.py, Sources/check_sources.py).",
+      "bypass_conditions": "Prove a genuinely finite irrationality measure for e^π or 2^√2 and threshold-free Corollary-grade bounds for Γ(1/4), Γ(1/3); prove an all-depth lower bound r_k > ⌊(k+ε−1)/c⌋ (c < 1/2) on all four 3-adic branches of π/(2e); supply an effective zero-Siegel-zero two-point/pair-collision estimate (or direct arithmetic pushed-score proof) for E(2^1000) + 3^(−7).",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proofs audited in reviews/phase82/F1-review.md, F1-recheck-1.md, F2-review.md, F3-review.md, F3-recheck-1.md with exact checks in check_bases82.py, Analytic/check.py, and check_sources.py)"
     }
   ],
   "edges": [

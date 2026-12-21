@@ -2188,3 +2188,16 @@ folders = ["notes/phase81", "reviews/phase81"]
 receipts = []
 lean_modules = ["Phase81AnalyticDeform", "Phase81BlockPartitions", "Phase81JointTails", "Phase81RatesTransfer"]
 results = ["LS-28", "LS-29", "GF-600", "GF-601", "GF-602", "GF-603", "GF-604", "CC-73"]
+
+
+[[phase]]
+key = "phase-82"
+kind = "phase"
+number = 82
+title = "Phase 82"
+headline = "Simultaneous transcendence, class-sum algebraic independence, and exact adaptive affine-rank classification on one log-2 partition (LS-30), simultaneous all-base polynomial and rational normality under schedule (S) without A3 (LS-31), and sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) under schedule (S') (LS-32) — backed by 98 new kernel-verified Lean 4 declarations across three modules — paired with O(1/log M) joint-tail multiplier coverage in every fixed dimension, balanced ternary Stoneham weight equivalence, eventual half-prefix prime-pool Fourier contraction, degree-d Pisot-free orbit separation and exact cubic Liouville exponent 3, 3-adic pi/e branch criteria, and primary-source external-preprint and BC-24 notation audits."
+review = "review/phases/82.html"
+folders = ["notes/phase82", "reviews/phase82"]
+receipts = []
+lean_modules = ["Phase82ExposureMartingale", "Phase82Extensions", "Phase82MovingWindow"]
+results = ["LS-30", "LS-31", "LS-32", "GF-605", "GF-606", "GF-607", "GF-608", "GF-609", "CC-74"]
