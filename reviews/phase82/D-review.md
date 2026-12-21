@@ -1,0 +1,100 @@
+# Phase 82 · Package D · Independent adversarial review
+
+**Verdict.** No blocking finding. The finite-horizon theorem (D1), the logarithmic multiplier bound for limit sets (D2) and the ternary reduction with its two limitation results (D3) all survive reconstruction. The decisive step in D2 is that every bad row at a sample is tied to a rational of denominator below *b*ⁿ by dividing by the nonzero difference *b*ⁱ−*b*ʲ. If the bad rows spanned the chosen row, a Cramer relation would then put a preimage of a bounded-denominator rational within *r* of the escape point, which is excluded. The sample never needs a simultaneous slab selection, so the exponent 1/*d* of GF-601 disappears. D3 does **not** move EOP-01 and does not claim to.
+
+| Claim | Verdict | Decisive step or first gap |
+| --- | --- | --- |
+| D1a. Finite isolation test (*P*, *A*, *W*, τ, *H*₀) | **ACCEPT** | Chord bound 1−cos 2π*t* ≥ 8‖*t*‖², constant term *c*−*d*/*L* |
+| D1b. Window theorem and tradeoff in start, length *n*, interval *M*, resolution, exceptional η | **ACCEPT** | Substitution *q* = *b*ⁱ−*b*ʲ ≤ *Q*, monotone Δ |
+| D1c. Unconditional cubic power tuple (α = ∛2, *d* = 2) | **ACCEPT** | Norm form *u*³+2*v*³+4*w*³−6*uvw* ≠ 0, factor bounds |
+| D1d. Algebraic approximation measure to polynomial-value bound | **ACCEPT** (label **Conditional** correct) | Gauss lemma, Cauchy root bound, height *U*(2+*U*)ᵈ |
+| D1e. Arbitrary zero-prefix obstruction | **ACCEPT** | Rational scaling *b*⁻ˢ*X* preserves independence and *K* |
+| D2a. At most *d* orbit-segment samples separate every row in *H*₀ | **ACCEPT** | Rank drop, Cramer bound *B*, denominator bound *D* |
+| D2b. Exceptional fraction *O*(1/log *M*) in every fixed *d*, uniform in *K* and interval start | **ACCEPT WITH MINOR REVISIONS** | State thresholds and constants (below); no mathematical gap |
+| D2c. Sparse-axis sharpness (*d* summands, *K* = {0}∪{*b*⁻ˡ*e*ⱼ}) and the impossibility of one sample for all projections | **ACCEPT** | Axes: at most one selected point per axis |
+| D3a. Balanced ternary weight, energy bounds *W*/36 ≤ *E* ≤ *W*/4+1/8 | **ACCEPT** | Telescoping *y*ᵢ₊₁ = 3*y*ᵢ−*c*ᵢ*Q* |
+| D3b. Equivalence (1) ⇔ (2) ⇔ (3) for outer-pair lower density | **ACCEPT** | Clipped-energy transfer costs *O*(*J*) |
+| D3c. Exponential rarity of low-energy antecedents, *O*(3^(−*L*/96)) | **ACCEPT** | Injectivity of *B*ₖ(*L*) on a translated grid |
+| D3d. Incomplete section and signed suffix audit | **ACCEPT WITH MINOR REVISIONS** | One sentence missing: no carry can cross the section start |
+| D3e. Shifted-start failure at every fixed depth *t* | **ACCEPT** | Change 8*v*·3^(…)*Q*ₖ/*Q*ₖ₋ₜ, reproduced exactly |
+| D3f. EOP-01 stays Open, BC-49 unchanged | **ACCEPT** | No benchmark file changed in this package |
+| Checker and Hail replay | **ACCEPT WITH MINOR REVISIONS** | Byte-identical in both modes; three presentation items |
+
+**Provenance and scope.** Independent review at the supplied target, `HEAD` 680d9dac783d2c9bd9080777fdf34117c8063d1d with tree c605404f730d9c58d40989999be36b8b0be7499f, verified before any edit. I read AGENTS.md, [dispatch §D](../../docs/phase82-dispatch.md#d--from-diophantine-information-to-joint-tail-coverage), the [Phase 82 note](../../notes/phase82/Joint/README.md), its checker, inputs and expected output, the [Phase 81 note](../../notes/phase81/Joint/README.md) (GF-601, GF-602) and the [Lean file](../../NormalityChecker/Phase81JointTails.lean). Evidence labels: **Paper proof** reconstruction, plus a separate **Finite certificate**. No Lean was run, none is claimed for Package D, and the cited file covers the earlier finite lemmas only. Cross-model review is not independent human peer review. Finite checks prove finite facts only.
+
+## D1 · Finite horizons
+
+**Isolation.** With ρ = min(ε,1/2), *c* = 8ρ², *L* = ⌈2*d*/*c*⌉ and *P*(*x*) = (*c*−*d*+Σcos 2π*x*ᵢ)∏*J*_L(*x*ᵢ), the first factor is ≤ *c*−*d*+(*d*−1)+cos 2π*x*ₖ ≤ 0 whenever ‖*x*ₖ‖ ≥ ρ, so *P* ≤ 0 off the open ρ-ball. The Fourier support is the rows of maximum norm ≤ *L*, because *J*_L has frequencies |*j*| < *L* and the cosine shifts by one. The constant term is (*c*−*d*)+*d*(1−1/*L*) = *c*−*d*/*L* ≥ *c*/2. The coefficient sum is at most (|*c*−*d*|+*d*)*L*ᵈ ≤ 2*dL*ᵈ (for *d* = 1, *c* ≤ 2 gives |*c*−1| ≤ 1). If a support fails to meet the open ball around a target *t*, then ∫*P*(·−*t*)dμ ≤ 0, so Σ*w*ₕ|μ̂(*h*)| ≥ *A*, and the weighted average exceeds *A*/*W* = 2τ. Every translate is handled, so no net and no net-size penalty enter. The strict inequality ‖·‖ < ρ ≤ ε is what coverage needs. **Accept.**
+
+**Window theorem.** For *i* > *j* in the window put *q* = *b*ⁱ−*b*ʲ ≤ *Q* = *b*^(*a*+*n*−1)−*b*ᵃ. Then ‖*q h*·*X*‖ ≥ Δ(*q*) ≥ Δ(*Q*) by monotonicity. The diagonal of the squared mean gives 1/*n*. Each of the fewer than *n*² off-diagonal terms is bounded by 1/(2*M*‖*t*‖), since |1−*e*(*t*)| = 2|sin π*t*| ≥ 4‖*t*‖ and the geometric numerator is at most 2. Markov on the weighted mean square gives the stated bound τ⁻²(1/*n*+1/(2*M*Δ(*Q*))). The thresholds *n* ≥ 2/(ητ²) and *M* ≥ 1/(ητ²Δ(*Q*)) give η/2+η/4 < η. The logarithmic rate for a power law at fixed *a* follows from *Q*ᵛ ≤ *b*^(*va*)√*M* when *n* = ⌊(log_b *M*)/(2*v*)⌋. The proof uses only *X*. **No dependence on the orbit closure, on the accumulation set or on recurrence enters.** The interval start is arbitrary, including *m* = 0 or negative *m*, which simply count as exceptions. **Accept.**
+
+**Cubic example.** The norm of *u*+*v*α+*w*α² is *u*³+2*v*³+4*w*³−6*uvw*, a nonzero integer for (*v*,*w*) ≠ 0 since 1, α, α² are ℚ-independent. Both conjugate factors have modulus ≤ |*u*|+2|*v*|+4|*w*| ≤ (6*L*+1)*q*+2*Lq*+4*Lq* = (12*L*+1)*q*, using |*p*| ≤ 6*Lq*+1/2, and the nearest integer *p* realizes the distance. Hence Δ(*q*) = ((12*L*+1)*q*)⁻² with κ = (12*L*+1)⁻², *v* = 2 (here *d* = 2, all cubic roots have modulus < 2, which is what the factor bound uses). **Accept.**
+
+**Conditional translation.** I rechecked each step. Cauchy gives |root| ≤ 1+*U* because the leading coefficient has modulus ≥ 1. A primitive irreducible factor has leading coefficient dividing that of *F*, and its coefficient sum is at most *U*(2+*U*)ᵈ. Distances multiply over roots with multiplicity, each at least min(1,ψ). The cubic ψ(*T*) = 1/(3*T*³(2+*T*)²((1+*T*)³+2)) also checks, via Res(*G*, *T*³−2) = *g*³∏(β³−2) and 1 ≤ *T*³·3(2+*T*)²|β−α|((1+*T*)³+2). The restriction "a real-root estimate alone is not enough for complex factors" is correct. **Accept.**
+
+**Zero prefix.** Replacing *X* by *b*⁻ˢ*X* preserves ℚ-independence with 1 and the limit set (the orbit is the same after a delay). All shifts through *T* with multiplier at most *B*₀ lie within 2*B*₀*b*^(*T*−*s*) of zero coordinatewise, so the sum of *d* observed points stays distant from (1/2,…,1/2) while 2*dB*₀*b*^(*T*−*s*) < 1/2−ε. This kills any uniform horizon over independent tuples for bounded multiplier sets. It does not contradict the window theorem, whose constants depend on κ, *v* of the tuple. **Accept.**
+
+## D2 · Limit sets (high-value target)
+
+**Reconstruction of the sample lemma.** Let *E* be the circle rationals of denominator ≤ *D* = *B* *b*^(*dn*), *B* = *d*·*d*!·*L*ᵈ. Distinct elements differ by at least *D*⁻², so the closed *r*-balls are disjoint for *r* = 1/(4(*b*+1)*D*²). Suppose an infinite forward-invariant set *Z* = *h*·*K* lies in their union. For *y* ∈ *Z* with center *e*(*y*) and signed error ε_y, the center of *by* is *b e*(*y*), since both lie in *E* and differ by at most (*b*+1)*r* = *D*⁻²/4. The error of *by* is exactly *b*ε_y because *br* < 1/2, so ε_y ≠ 0 would exceed *r* after finitely many steps. Thus *Z* ⊆ *E*, finite, a contradiction. This proves existence of *x* ∈ *K* with ‖*h*·*x* − *e*‖ > *r* for all *e* ∈ *E*.
+
+Call a row *g* bad if some pair of iterates is closer than δ = *r*/*B*. Then (*b*ⁱ−*b*ʲ)*g*·*x* is within δ of an integer, so *g*·*x* is within δ of a rational *y*_g of denominator dividing *b*ⁱ−*b*ʲ < *b*ⁿ. If the bad rows span *h* over ℚ, pick an independent subfamily *G*, |*G*| = *s* ≤ *d*, and *s* columns with nonzero minor. Cramer gives *q h* = Σ*a*_g *g* with *q* = |det| ≤ *s*!*L*ˢ and Σ|*a*_g| ≤ *s*·*s*!*L*ˢ ≤ *B*, both uniform. Then *q h*·*x* is within *B*δ = *r* of Σ*a*_g *y*_g, whose denominator divides ∏den(*y*_g) ≤ *b*^(*ns*). Some preimage under ×*q* has denominator ≤ *q b*^(*ns*) ≤ *D* and lies within *B*δ/*q* ≤ *r* of *h*·*x*. This contradicts the choice of *x*. The case that *h* itself is bad is the one-row version. Hence *h* ∉ span(bad), so the bad rows have strictly smaller rank, and at most *d* rounds (*d* samples) suffice. Nonprimitive rows and torsion are handled because *q* is arbitrary and the preimage count is by denominator, not by fiber size. **Accept.**
+
+**Why 1/*d* disappears.** The GF-601 argument needed one pool of points δ-separated in *every* surviving row, which forced a slab count growing like *n*ᵈ against (*k*+1)/3 pool points. Here the sample is a single orbit segment *x*, *bx*, …, *b*ⁿ⁻¹*x*, and a bad row is converted into a bounded-denominator rational relation. The dependence on *n* appears only through *D*, δ ≥ (4(*b*+1)*B*³)⁻¹ *b*^(−2*dn*), so *n* may be taken ≍ (log_b *M*)/(4*d*) and 1/δ ≤ 4(*b*+1)*B*³√*M*.
+
+**Fourier consequence.** Convolving at most *d* uniform samples (padded by point masses in *K*) and dilating by one common *m* gives a measure supported in *m* *S*_d. At each *h* ∈ *H*₀ the squared modulus is bounded pointwise in *m* by that of one factor with δ-separated projections, so no independence in *m* is used. The averaged bound is τ⁻²(1/*n*+1/(2*M*δ)) ≤ τ⁻²(4*d*/log_b *M* + 2(*b*+1)*B*³/√*M*) after rounding *n*. **Accept.** The constants depend only on (*b*, *d*, ε) through *L*, τ and *B*. They are uniform in the set *K* (any *K* satisfying "*h*·*K* infinite for all *h* ∈ *H*₀"), in the tuple and in the interval start.
+
+**Counterexample search (all failed to break the claim).**
+
+* *Two-line sets.* *K* = {0}∪{*b*⁻ˡ(1,1)}∪{*b*⁻ˡ(1,−1)}: every row has infinite image. Rows (1,−1) and (1,1) each vanish on one family, so exactly two samples are needed, as the rank argument predicts, and the lemma holds.
+* *Torsion.* *K* = {(*x*, *x*+*c*): *c* ∈ {1/3, 2/3}} is forward invariant for *b* = 2 and the row (−3,3) kills it. The row has norm 3, so it lies in *H*₀ only if *L* ≥ 3. For ε < 1/2 the hypothesis then fails (consistent with the converse direction, which needs independence), and for larger ε the row is outside *H*₀ and the theorem is not contradicted.
+* *Sparse-axis set.* Hypotheses hold for every nonzero row. The lemma returns one sample per axis, and the sharpness statement (fewer than *d* summands miss a coordinate, one sample cannot separate both axis rows because each axis holds at most one selected point and 0 shares a zero coordinate with every point) is exactly right.
+* *Limit sets of independent tuples.* The step "finite projection of *K* is forward invariant, so the orbit's error multiplies exactly by *b* and the image consists of rationals" is a restatement of the argument above. It forces *h*·*X* ∈ ℚ, contradicting independence.
+
+I found no limiting set that violates the logarithmic bound, and I do not believe one exists with *h*·*K* infinite for the finitely many rows in *H*₀. The rate is **not** claimed optimal (README: **Open**), and I have no lower bound.
+
+**Minor revisions for D2.** (i) State the large-*M* threshold explicitly (*n* ≥ 2, i.e. *M* ≥ *b*^(8*d*)) and that the implied constant is explicit as above. (ii) The sentence "dimension two: the second sample handles that entire direction at once" is shorthand for the same lemma applied to the rank-one bad set, not a statement that one row separating implies all proportional rows separate on the same sample. (iii) The finite certificate checks δ-separation on the two axis samples only, so "escape the rational grid" in the README should read "separate the active rows". **ACCEPT WITH MINOR REVISIONS.**
+
+## D3 · Ternary Stoneham
+
+**Weight criterion.** The recurrence *A*_{k+1} = 1+3*Q*ₖ²*A*ₖ, *R*ₖ = 3^(*r*ₖ−*k*)*A*ₖ mod *Q*ₖ and the initialized update reproduce (checked symbolically and by the checker's "transition" test). Oddness of *y* excludes ties, since 6*y*ᵢ ≡ 2 mod 4 while (2*c*±1)*Q* ≡ 0 mod 8. The telescoping *y*ⱼ = 3ʲ*y*₀−*Q*·*B*ₖ(*j*) shows *B*ₖ(*j*) is the nearest integer to 3ʲ*y*₀/*Q* and the *c*ᵢ are its unique balanced ternary digits. The bounds *W*/36 ≤ *E* ≤ *W*/4+1/8 are proved correctly (|*y*ᵢ|/*Q* > 1/6 on a nonzero digit, and Σ 2|*y*ᵢ|/*Q* ≤ *W*+1/2). I also tested them on 6,000 random odd starts at *Q* = 2⁸, 2⁹, 2²⁷ for all cuts up to 60 with exact rationals: no violation. **Accept.**
+
+**Equivalence.** The phase comparison costs less than one unit of squared distance per started section (Σ 2·3ⁿ/*d*ₖ₊₁ ≤ 3^(*r*ₖ₊₁)/*d*ₖ₊₁ ≤ 1, squared distance to zero is 1-Lipschitz) and *J* = *O*(1+log *N*) sections. Both directions of (1) ⇔ (2) go through as written: the preceding *H* complete sections have lengths at least a positive multiple of *N* depending on *H*, and the converse uses right endpoints of runs with all means below 1/*H* with prefix fraction ≤ 2⁻ᴴ. (2) ⇔ (3) follows from the energy bounds, with different constants. **Accept.** The equivalence concerns the outer family only.
+
+**Exponential rarity.** I verified: the antecedent class ≡ 1 mod 8 gives *Q*ₖ₋₁/8 starts; the map to *R*ₖ/*Q*ₖ is an affine image of a uniform grid of step 8/*Q*ₖ₋₁ (every power of 3 is a unit); centering preserves distance because real distance dominates circle distance; and distinctness of *B*ₖ(*L*) needs 8·3ᴸ/*Q*ₖ₋₁ > 1, true since *L* > log₃*Q*ₖ² (from ⌊·⌋ arithmetic: *x*ₖ₊₁−*x*ₖ = 1+log₃*Q*ₖ², and I confirmed 3ᴸ > *Q*ₖ² for *k* ≤ 8). The count Σ_{*j*≤*L*/64} C(*L*,*j*)2ʲ ≤ 16^(*L*/64)(9/8)ᴸ < 3^(10*L*/64) rests on 16·9⁶⁴ < 3¹⁰·8⁶⁴ (confirmed), and 1/6−10/64 = 1/96. **Accept.** The README is right that this counts *possible* antecedents. The true seed is one member of the family and could be exceptional at every level, so (2) is **not** established. The proposed sufficient test (exclude *W*ₖ ≤ *L*ₖ/64 and *W*ₖ₊₁ ≤ *L*ₖ₊₁/64 simultaneously for all large *k*) does imply (3) with *H* = 2.
+
+**Signed suffix.** I rechecked the carry formula (the tail is below the grid step 1/*Q*ₖ₊₁ because 2/(3*Q*²) < 1/*Q*, and *s* ≥ *k*+1 puts 3ˢ*P*ₖ₊₁ on that grid), the exact ±*Z* replacement inside the switched run, the seam enumeration (pivot start, run end, section seam) and the final pair at *N*+1. **Minor revision:** the text says the carry changes "at most one pivot" but never argues that the run of trailing twos cannot reach the section start (which would move digits of the previous section). One line suffices: all *L* section digits equal 2 would force *R*ₖ/*Q*ₖ ≥ 1−3^(−*L*) > 1−1/*Q*ₖ, impossible for 0 < *R*ₖ ≤ *Q*ₖ−1 since 3ᴸ > *Q*ₖ². The checker passes the bound 4(*J*+1) for all nine words at every *N* ≤ 37265, so the finite instance is covered, but the general proof should state it. **ACCEPT WITH MINOR REVISIONS.**
+
+**Shifted-start control.** Changing *A*ₖ₋ₜ by 8*v* changes *A*ₖ by 8*v*·3ᵗ*Q*ₖ/*Q*ₖ₋ₜ after the *t* updates (exponent recursion *e*_{s+1} = 2·3ˢ+*e*_s gives 3ˢ−1 for the power of *Q*ₖ₋ₜ), hence *R*ₖ by 8*v*·3^(*r*ₖ−(*k*−*t*))*Q*ₖ/*Q*ₖ₋ₜ. The residue *R*ₖ mod 8*Q*ₖ/*Q*ₖ₋ₜ is attainable and lies in (0, 8*Q*ₖ/*Q*ₖ₋ₜ). The first ⌊log₃*Q*ₖ₋ₜ⌋−4 phases stay below 8/243 < 1/9, so all pairs are 00 and the cosine loss is below one. The ratio tends to 1/(2·3ᵗ). I confirm the depths 12415, 4135 and 1375 of 24838 at level nine for *t* = 0, 1, 2. This shows that the cycle class and *t* free updates alone do not give a uniform saving on clipped prefixes. It says nothing about the actual start. **Accept.**
+
+**Status check.** `docs/benchmarks/open-problems.toml` and `classical-constants.toml` are not modified by the package commit, and EOP-01 remains `project_status = "Open"` and BC-49 `full_normality = "proved_normal"` (binary). Earlier differences against `main` are Phase 81 registry-id links only. No Phase 82 D statement promotes either.
+
+## Checker and Hail replay
+
+`check.py` contains no `assert`. Its helper `require` raises `ValueError`, so the checks survive `-O`. It uses only `fractions`, integer arithmetic, `math.comb` and `json`. Rationals and integer enclosures are used for the cube root (Newton iteration with strict bracket), the nearest-integer, norm and distance certificates, and the coverage cells (center error includes the cell radius and the enclosure width). I recomputed the isolation constants independently by a 64×64 FFT of *P*: *A* = 0.78 = 39/50, *W* = 19.7 = 197/10, no positive value outside the 2/5-ball, support within maximum norm 4 (76 nonzero rows among the 80 tested). The exceptional bound 3/(2*n*τ²) with τ = *A*/(2*W*) = 970225/4153344 < 1/4 for *n* = 16384 matches the expected output.
+
+**Finite certificate, Hail.** In a private `mktemp -d` directory (`/tmp/d82rev.SKwcjt`, since removed; no other `/tmp/d82rev.*` remains) on `hail` over `ssh -o BatchMode=yes`, Python 3.14.4, Linux 7.0.0-43-generic. Files were streamed from `git archive HEAD notes/phase82/Joint`, so LF blobs, and `.gitattributes` forces `eol=lf`. I did not touch `~/wave3b-timing` and did not use WSL.
+
+~~~sh
+python3 -I -B check.py >plain          # exit 0, 3.7 s
+python3 -I -B -O check.py >optimized   # exit 0, 3.8 s
+cmp plain optimized                    # identical
+cmp plain expected_output.txt          # identical
+cmp optimized expected_output.txt      # identical
+~~~
+
+SHA-256 of `plain`, `optimized` and `expected_output.txt` is `85b93e88006f8a99354804ef7899731e04560062a1185c207dc9236ced86acee`. Input SHA-256: `check.py` 07e23d09beaa77cbc038d733b11177372ae2e3b0b87390b7214071cb653086ea, `inputs.json` a6949e84a357ff510b5bded92fbde9ef2cf0faf3a0c225b913da323073ce4734. The local committed blob of `expected_output.txt` has the same digest.
+
+**Checker minor items.**
+
+1. The block labelled "Two quarter-period points" (the Gaussian-integer averages of |1+*i*^*m*|²/4, bound 1/2+2/length) corresponds to no claim in the README. Either document it or remove it.
+2. The torsion line `len({x % 6 for x in (1,4)}) == 2 and 2*1 % 6 == 2*4 % 6` checks two constants and does not exercise the lemma. The README should call it an illustration, as the rest of the "nonprimitive" discussion is a proof.
+3. The finite D1 coverage check covers the first 32 shifts for *m* = 1, 2, 3, 7 only, and the Fourier rows are certified for the first 12 shifts plus the extreme pair. The README states this correctly. Do not cite it as evidence about the interval of length *M* = *n*(49*Q*)².
+
+## Strongest surviving conclusions
+
+* **D1.** For a fixed (*b*, *d*, ε) and any tuple with a nonincreasing lower bound Δ for ‖*q h*·*X*‖ on the rows of *H*₀, the observed set {*m b*ⁱ*X*: *a* ≤ *i* < *a*+*n*} covers the torus at resolution ε for all but a proportion τ⁻²(1/*n*+1/(2*M*Δ(*Q*))) of any *M* consecutive multipliers. For *X* = (∛2, ∛4) this holds unconditionally with Δ(*q*) = ((12*L*+1)*q*)⁻². No uniform horizon over independent tuples exists, by zero prefixes.
+* **D2.** If *K* ⊆ 𝕋ᵈ is forward invariant under ×*b* and *h*·*K* is infinite for every nonzero row of maximum norm ≤ *L*, the proportion of *m* in any *M* consecutive integers with *m* *S*_d not ε-dense is *O*_{b,d,ε}(1/log *M*), uniformly in *K*. The rate is not shown optimal, *d* summands remain necessary, and a single sample cannot serve all projections.
+* **D3.** For the outer pair family on the actual ternary orbit, positive lower density is equivalent to a bounded-gap lower bound on the balanced ternary weight (or on the clipped section energy). Low-energy antecedents are exponentially rare for the free seed but the actual seed is not controlled, and positive energy fails for clipped prefixes with free seed at every fixed depth. EOP-01 remains **Open**.
+
+**Statement of limits.** The finite replay verifies the listed finite instances (80 rows, 16384 shifts, nine ternary levels, 37265 prefixes) and nothing beyond them. Cross-model review is not independent human peer review.
