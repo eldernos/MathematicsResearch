@@ -218,6 +218,59 @@ def part_a():
         require(is_sq(u * u) and is_sq(q), "s_j is a convergent square")
         say("    s_%d (square) has next partial quotient with %d digits; (j-3) j! = %d" % (j, len(str(t)), (j - 3) * factorial(j)))
     say("A5  verdict: mu(y) = infinity (squares s_j), mu_sq(y) = 3 exactly (r_j non-square, E_j -> 3; separation from the s_j gives <= 3); not 2")
+    # A6: the exponent 3 is attained by no single non-square fraction (Theorem 1(iv))
+    #   (analytic range) q > Q'_6: j >= 7, Q'_(j-1) < q <= Q'_j; case q^2 > 2*10^(2 j!) uses A2b; case q^2 <= 2*10^(2 j!)
+    #   uses the convergent gap q_(k+1) <= Q*_(j-1) and needs (Q'_(j-1))^2 >= 2 Q*_(j-1), i.e. 10^(j! - 6 (j-1)!) >= 81 * 4.6
+    gap = []
+    for j in range(7, 15):
+        ej = factorial(j) - 6 * factorial(j - 1)
+        require(ej >= 3, "(Q'_(j-1))^2 >= 2 Q*_(j-1) (up to the stated constants)")
+        gap.append("j=%d: %d" % (j, ej))
+    for j in (4, 5, 6):
+        require(summary[j][1] ** 2 > 2 * 10 ** (2 * factorial(j + 1)), "Q*_j > sqrt(2) 10^((j+1)!)")
+    say("A6  no non-square p/q (q >= 2) has |y - p/q| <= q^(-3).  Analytic range q > Q'_6 (j >= 7): exponent e_j = j! - 6 (j-1)! with e_j >= 3, so 10^(e_j) >= 1000 > 374 (j = 7..14; e_j = (j-6)(j-1)! increases): " + ", ".join(gap) + "; Q*_j > sqrt(2) 10^((j+1)!) for j = 4..6")
+    #   q = 2: y in (1.2321, 1.2322), the fractions p/2 (p odd) nearest to y are 1/2 and 3/2
+    f7_, f8_ = factorial(7), factorial(8)
+    ylo2 = Fr(Uj(3) ** 2, 10 ** (2 * 6))
+    yhi2 = Fr(Uj(3) + 1, 10 ** 6) ** 2
+    require(Fr(12321, 10000) < ylo2 and yhi2 < Fr(12322, 10000), "y in (1.2321, 1.2322)")
+    require(Fr(3, 2) - Fr(12322, 10000) > Fr(1, 8) and Fr(12321, 10000) - Fr(1, 2) > Fr(1, 8), "q = 2: |y - p/2| > 1/8")
+    #   finite range 3 <= q <= 10^3600 >= Q'_6: every p/q with |y - p/q| <= q^(-3) is a convergent of z = s_7 (Legendre, since
+    #   |z - p/q| <= q^(-3) + 5/T < 1/(2 q^2)), so it suffices to test the non-square convergents of s_7 with q <= 10^3600
+    Nn = Uj(7) ** 2
+    Dd = 10 ** (2 * f7_)
+    TT = 10 ** f8_
+    require(((Uj(8) + 1) ** 2 - Uj(7) ** 2 * 10 ** (2 * (f8_ - f7_))) * TT < 5 * 10 ** (2 * f8_), "0 < y - s_7 < 5*10^(-8!)")
+    require(Uj(8) ** 2 > Uj(7) ** 2 * 10 ** (2 * (f8_ - f7_)), "y > s_7")
+    BND = 10 ** 3600
+    require(10 ** (factorial(7) - 2 * factorial(6)) // 9 < BND, "Q'_6 < 10^3600")
+    a_, b_ = Nn, Dd
+    p0, q0, p1, q1 = 1, 0, a_ // b_, 1
+    a_, b_ = b_, a_ % b_
+    nconv = nsqc = 0
+    lDd = log10_int(Dd)
+    emax = Decimal(0)
+    emax_at = None
+    while q1 <= BND:
+        if q1 >= 3:
+            nconv += 1
+            if is_sq(p1) and is_sq(q1):
+                nsqc += 1
+            else:
+                aa = abs(Nn * q1 - p1 * Dd)
+                require(aa * q1 * q1 * TT - 5 * q1 ** 3 * Dd > Dd * TT, "|y - p/q| > q^(-3) for a non-square convergent of s_7")
+                lqe = log10_int(q1)
+                ex = (lqe[0] + lDd[0] - log10_int(aa)[1]) / lqe[1]
+                if ex > emax:
+                    emax = ex
+                    emax_at = (p1, q1)
+        if b_ == 0:
+            break
+        t_ = a_ // b_
+        a_, b_ = b_, a_ % b_
+        p0, q0, p1, q1 = p1, q1, t_ * p1 + p0, t_ * q1 + q0
+    say("A6b finite range 3 <= q <= 10^3600: %d convergents of z = s_7 in that range, %d of them rational squares (skipped), every other one has |z - p/q| - 5*10^(-8!) > q^(-3) exactly (0 < y - z < 5*10^(-8!)); largest exponent among them (display) %s at %s" % (nconv, nsqc, rd(emax, 4), "%d/%d" % emax_at if len(str(emax_at[1])) < 6 else "q with %d digits" % len(str(emax_at[1]))))
+    say("    so no reduced non-square p/q with q >= 2 has exponent >= 3, and the value 3 is not attained")
 
 
 # ==========================================================================
@@ -568,8 +621,7 @@ def part_b():
     pi = [u[i] * v[i] for i in range(3)]
     z = pi[0] + pi[1] + pi[2]
     p01 = v[1] * BINV                          # P(0 -> 1) = v1/(beta v0)
-    p12 = v[2] * BINV * (ONE * 1)              # P(1 -> 2) = v2/(beta v1)
-    p12 = (v[2] * BINV) * kinv_pos(v[1])
+    p12 = (v[2] * BINV) * kinv_pos(v[1])      # P(1 -> 2) = v2/(beta v1)
     mu1_markov = (pi[0] * p01 + pi[1] * p12) * kinv_pos(z)
     require(mu1_markov == ms[(1,)] * kinv_pos(Cn), "mu[1] from the Markov chain equals mu[1] from the density")
     say("B4e independent Markov-chain derivation (states = trailing ones, left/right Perron vectors u=(1,1/beta,1/beta^2), v=(1,1/beta+1/beta^2,1/beta)): mu[1] = %s agrees exactly with the density computation; Parry measure is the measure of maximal entropy log beta" % rd(mu1_markov.dec(), 6))
@@ -596,7 +648,8 @@ def part_b():
                 d1 = (BETA * Mx).floor()
                 TM = BETA * Mx - K(d1)
                 Tx = BETA * x - K((BETA * x).floor())
-                MT = BETA * mx - K((BETA * mx).floor())   # fract(m beta x) = fract(m Tx)
+                mTx = K(m_) * Tx
+                MT = mTx - K(mTx.floor())                 # M_m(Tx) = fract(m Tx) = fract(m beta x)
                 diff = TM - MT
                 # diff = -beta*floor(mx) mod 1
                 e = diff + BETA * K(fm)
@@ -943,17 +996,19 @@ def kinv_pos(x):
 def part_c():
     say("")
     say("=== PART C. Digit-transition arithmetic behind the four constant dossiers ===")
-    # Lemma: ||2^n x|| <= 2^(-L) for a run of L equal digits after position n.  Instance: e, n <= 1500.
+    # Lemma R (binary instance): ||2^n x|| <= 2^(-L) for a run of L equal digits after position n.  Instance: e, n <= 1500.
     NB = 3200
     SC = 1 << (NB + 64)
     tot = 0
     term = SC
-    k = 1
+    k = 0
     while term:
         tot += term
         k += 1
         term //= k
     e_int = tot                         # e * 2^(NB+64), error <= number of terms (< 2^10)
+    require(e_int >> (NB + 64) == 2, "integer part of e is 2 (the k = 0 term 1/0! is included)")
+    require(e_int >> (NB + 64 - 8) == 695, "floor(256 e) = 695")
     runs = []
     for n in range(0, 1500):
         # bits n+1.. of e = (e_int >> (NB+64-n-1-i)) & 1 ; use exact integer bits; the 64-bit guard exceeds the error 2^10
@@ -971,16 +1026,47 @@ def part_c():
         runs.append(L)
     nt = sum(1 for n in range(1, 1500) if (e_int >> (NB + 64 - n)) & 1 != (e_int >> (NB + 64 - n - 1)) & 1)
     say("C1  lemma instance: for e, every position n <= 1500: if the binary digits n+1..n+L coincide then ||2^n e|| <= 2^-L (checked on 3200 certified bits); longest run starting at any n <= 1500 is %d; binary transitions among the first 1500 positions: %d (a finite measurement)" % (max(runs), nt))
-    # transfer arithmetic: a measure |x - p/q| > q^-mu for q >= q0 gives a transition in every window [n, mu n] for n >= log2 q0
-    say("C2  transfer lemma (CC-04/CC-05 pattern, binary): if |x - p/q| > q^(-mu) for all q >= 2^(n0) then no run of equal binary digits starting after position n >= n0 has length L > (mu - 1) n.")
-    say("    Hence positions of transitions satisfy n_1 <= n0 + 1, n_(k+1) <= ceil(mu n_k) + 1, and the number of transitions among the first N positions is >= floor(log(N/(n0+1))/log(mu')) for any mu' >= mu + 1/n0.")
-    say("    Gamma(1/4), mu <= 10^143 (Bruiltet 2002, stated for h(p/q) >= 10^75, i.e. q >= exp(10^75); source text not read, see README):")
+    # C2a: run lemma in base b.  A run of L equal digits d after position n: u = {b^n x} = d (1 - b^-L)/(b-1) + b^-L w, w in [0, 1].
+    #      Then |u - d/(b-1)| <= b^-L, so x is within b^(-n-L) of m/((b-1) b^n); ||(b-1) b^n x|| <= (b-1) b^-L.  Extremes w = 0, 1.
+    cnt = 0
+    for b in range(2, 11):
+        Lr = 12
+        for d in range(b):
+            for w in (0, 1):
+                u = Fr(d, b - 1) * (1 - Fr(1, b ** Lr)) + Fr(w, b ** Lr)
+                require(abs(u - Fr(d, b - 1)) <= Fr(1, b ** Lr), "|u - d/(b-1)| <= b^-L")
+                v = (b - 1) * u
+                dv = abs(v - round(v))
+                require(dv <= Fr(b - 1, b ** Lr), "||(b-1) b^n x|| <= (b-1) b^-L")
+                cnt += 1
+    u5 = Fr(5, 9) * (1 - Fr(1, 10 ** 12))
+    require(min(u5, 1 - u5) > Fr(2, 5), "digit 5 in base 10: ||10^n x|| is about 4/9, not <= 10^-L")
+    say("C2a run lemma, base b: a run of L equal digits d after position n puts x within b^(-n-L) of a rational with denominator dividing (b-1) b^n, i.e. ||(b-1) b^n x|| <= (b-1) b^(-L) (exact check: %d cases b = 2..10, d = 0..b-1, tail 0 or 1, L = 12); only for b = 2 is this ||2^n x|| <= 2^-L.  For b = 10, d = 5: ||10^n x|| = 0.4444... is not <= 10^-L (so the base-b lemma needs the factor b - 1)" % cnt)
+    # C2b: anchored binary transfer.  At a transition t (d_t != d_(t+1)) the numerator m = floor(2^t x) + d_(t+1) is odd, so the reduced denominator is 2^t.
+    ntr = 0
+    for t in range(1, 1500):
+        dt = (e_int >> (NB + 64 - t)) & 1
+        dt1 = (e_int >> (NB + 64 - t - 1)) & 1
+        if dt != dt1:
+            m_ = (e_int >> (NB + 64 - t)) + dt1
+            require(m_ % 2 == 1, "numerator at a binary transition is odd")
+            ntr += 1
+    require(ntr == nt, "same transitions")
+    say("C2b anchored binary transfer (Lemma T1): if t >= n0 is a transition (d_t != d_(t+1)) then m = floor(2^t x) + d_(t+1) is odd, so the reduced denominator is exactly 2^t >= 2^(n0) (checked at all %d transitions of e below position 1500).  Under |x - p/q| > q^(-mu) for reduced q >= 2^(n0) only, the next transition satisfies t' < mu t, hence t_(k+1) < mu t_k and the number of transitions in (t_0, N] is >= floor(log(N/t_0)/log mu) for N >= t_0 (relative rate; t_0 itself is not controlled)" % ntr)
+    # C2c: why the threshold alone cannot locate the first transition (counterexample, hypothesis proved in README 3.0)
+    K2 = 10100
+    X = (1 << (K2 - 1)) + isqrt(2 << 200)          # x 2^10100, x = 1/2 + 2^(-10000) sqrt 2, floor, bits 1..10100 exact
+    xb = lambda pos: (X >> (K2 - pos)) & 1
+    require(xb(1) == 1 and all(xb(pos) == 0 for pos in range(2, 10000)) and xb(10000) == 1, "binary digits of the counterexample")
+    say("C2c counterexample to a threshold-only transfer: x = 1/2 + 2^(-10000) sqrt 2 (n0 = 10, mu = 4) satisfies |x - p/q| > q^(-4) for every reduced p/q with q >= 2^10 (proof in README), yet its binary digits 2..9999 are all 0 (exact check), so the only transitions are at positions 1 and 9999: no transition in [2, 9998] although mu n0 = 40")
+    say("C2d unconditional onset (Lemma T2): if |x - p/q| > max(q, 2^(n0))^(-mu) for ALL reduced p/q, then a run of L digits after any n >= n0 has L < (mu - 1) n, so the first transition t_1 >= n0 + 1 satisfies t_1 < mu n0, then t_(k+1) < mu t_k and t_k < mu^k n0")
+    say("    Gamma(1/4), mu <= 10^143 (Bruiltet 2002, as quoted: (q e)^(-mu), stated for h(p/q) >= 10^75, i.e. q >= exp(10^75) suffices since p/q > 1; source text not read, whether it is uniform below that height is UNVERIFIED):")
     lg2 = ln_int(2)
     n0_log10 = (Decimal(10) ** 75 / lg2[0]).log10()
-    mu_log10 = Decimal(143)
     for kk_ in (1, 2, 3, 10):
-        say("      N_%d (first N for which %d transitions are guaranteed) ~ 10^%s  [log10 N = log10 n0 + %d*143, n0 = 10^75/ln 2]" % (kk_, kk_, fl(n0_log10 + 143 * kk_, 2), kk_))
-    say("    Gamma(1/3), mu <= 10^151 for h(p/q) >= 10^79: N_k ~ 10^%s for k = 1; 10^%s for k = 3 (log10 n0 = %s)" % (fl(Decimal(79) + (Decimal(1) / lg2[0]).log10() + 151, 2), fl(Decimal(79) + (Decimal(1) / lg2[0]).log10() + 151 * 3, 2), fl(Decimal(79) + (Decimal(1) / lg2[0]).log10(), 2)))
+        say("      N_%d (k = %d transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^%s  [log10 N_k = log10 n0 + %d*143, n0 = 10^75/ln 2]" % (kk_, kk_, ce(n0_log10 + 143 * kk_, 2), kk_))
+    n0_log10_3 = (Decimal(10) ** 79 / lg2[0]).log10()
+    say("    Gamma(1/3), mu <= 10^151 for h(p/q) >= 10^79 (same caveat): N_k < 10^%s for k = 1; 10^%s for k = 3 (log10 n0 = %s, rounded up); the factor (q e)^(-mu) = q^(-mu (1 + 1/log q)) changes mu by a factor 1 + 10^(-75) resp. 10^(-79), invisible at this precision" % (ce(n0_log10_3 + 151, 2), ce(n0_log10_3 + 151 * 3, 2), ce(n0_log10_3, 2)))
     # GF-501 / Phase 55 section 1 transfer: liminf N(1 - D_N(x;b))/(log N)^2 >= 1/(log b * log mu(x)) for finite mu(x)
     l10hi = ln_int(10)[1]
     rows_c = []
@@ -988,15 +1074,19 @@ def part_c():
         for b in (2, 10):
             den = ln_int(b)[1] * e10 * l10hi          # upper bound of log b * log(10^e10)
             rows_c.append("%s, b = %d: coefficient >= %s" % (nm, b, fl(Decimal(1) / den, 6)))
-    say("C2b GF-501 transfer (Phase 55 section 1, External input = Bruiltet exponent): liminf N (1 - D_N)/(log N)^2 >= 1/(log b log mu); with mu <= 10^143 resp. 10^151 (rounded down): " + "; ".join(rows_c))
+    say("C2e GF-501 transfer (Phase 55 section 1, External input = Bruiltet exponent; asymptotic liminf, independent of C2b-C2d): liminf N (1 - D_N)/(log N)^2 >= 1/(log b log mu); with mu <= 10^143 resp. 10^151 (rounded down): " + "; ".join(rows_c))
     say("    e^pi and 2^sqrt2: mu(x) < infinity is not available, so the formula gives no coefficient (not even a positive one)")
-    say("    consequence: the bound is effective and gives Omega(log N) transitions for N >= N_1, but N_1 > 10^200: no finite computation, and no bound D_N <= 1 - c for any practical N, follows; a linear transition density (D_infinity < 1) is not obtained")
+    say("    consequence: the Gamma transfer is effective but, under the uniform bound, only from N_1 > 10^200 on: no finite computation, and no bound D_N <= 1 - c for any practical N, follows; a linear transition density (D_infinity < 1) is not obtained")
     # Waldschmidt condition data
-    say("C3  e^pi = (-1)^(-i) and 2^sqrt2 = exp(sqrt2 log 2): |theta - p/q| ~ |Lambda| with Lambda = beta_1 log alpha_1 - log(p/q): coefficients beta_1 = -i (resp. sqrt2) fixed, B = max h(beta_j) = O(1); alpha_2 = p/q has log A_2 >= log q.")
-    say("    Waldschmidt (Open Diophantine Problems, section 4.3, after Conjecture 4.15): the bound exp(-C ... (log A_1)...(log A_n)(log B + log D)(log D)) is proved in the rational case and, for algebraic coefficients, only when B >= max log A_j; here B >= log A_2 forces q <= exp(B) = O(1).")
-    for qq in (10, 10 ** 3, 10 ** 6, 10 ** 12):
-        say("      q = 10^%d : needs B >= log q = %s, available B = O(1)" % (len(str(qq)) - 1, rd(ln_int(qq)[0], 2)))
-    say("    so no q^(-C) bound follows from the cited theorem; finiteness of mu(e^pi), mu(2^sqrt2) is stated open in that survey (not located in any later source in this audit)")
+    say("C3  e^pi = (-1)^(-i) and 2^sqrt2 = exp(sqrt2 log 2): |theta - p/q| ~ |Lambda| with Lambda = beta_1 log alpha_1 - log(p/q): beta_1 = -i (resp. sqrt2) fixed, alpha_2 = p/q with log A_2 >= log q.")
+    say("    Waldschmidt (Open Diophantine Problems, section 4.3, after Conjecture 4.15): |Lambda| > exp(-C^n D^(n+2) (log A_1)...(log A_n)(log B + log D)(log D)); for algebraic coefficients one needs B >= max log A_j, where B is a FREE upper bound for the multiplicative heights of the beta_j (log B >= max h(beta_j)).")
+    say("    B := max(B_0, log q) is therefore admissible for every q (B >= log A_2), and the bound becomes |theta - p/q| > exp(-C (log q)(log log q)) = q^(-C log log q): an effective measure whose exponent C log log q is unbounded, so it does not give a finite irrationality exponent.  The factor log B = log log q is what blocks GF-501.")
+    for qq in (10, 10 ** 3, 10 ** 6, 10 ** 12, 10 ** 100):
+        lq_ = ln_int(qq)[0]
+        say("      q = 10^%d : B = log q = %s, log B = log log q = %s (display)" % (len(str(qq)) - 1, rd(lq_, 2), rd(lq_.ln(), 2)))
+    say("    dyadic q = 2^n: Lambda = (-i) log(-1) - log m + n log 2, beta_3 = n, so B = n (log B = log n = log log q) and log A_m ~ n log 2 <= B up to a constant: the same loss exp(-C n log n)")
+    say("    transition consequence (External input shape; C not extracted from a read source, no explicit onset claimed): at a transition t the reduced denominator is 2^t, so 2^(-t-L) >= |theta - p/q| > exp(-C t log t) gives t' <= C' t log t, hence log t_k = O(k log k) and Omega(log N / log log N) transitions among the first N positions; still no GF-501 coefficient and no D^+ < 1")
+    say("    finiteness of mu(e^pi), mu(2^sqrt2) is stated open in Waldschmidt (2004) sections 2.3, 4.3 (not located in any later source in this audit); neither benchmark changes status")
 
 
 def main():

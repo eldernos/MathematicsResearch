@@ -28,6 +28,9 @@ A4  continued fraction of the proxy s_7 = U_7^2/10^(10080): 8988 partial quotien
     s_5 (square) has next partial quotient with 240 digits; (j-3) j! = 240
     s_6 (square) has next partial quotient with 2160 digits; (j-3) j! = 2160
 A5  verdict: mu(y) = infinity (squares s_j), mu_sq(y) = 3 exactly (r_j non-square, E_j -> 3; separation from the s_j gives <= 3); not 2
+A6  no non-square p/q (q >= 2) has |y - p/q| <= q^(-3).  Analytic range q > Q'_6 (j >= 7): exponent e_j = j! - 6 (j-1)! with e_j >= 3, so 10^(e_j) >= 1000 > 374 (j = 7..14; e_j = (j-6)(j-1)! increases): j=7: 720, j=8: 10080, j=9: 120960, j=10: 1451520, j=11: 18144000, j=12: 239500800, j=13: 3353011200, j=14: 49816166400; Q*_j > sqrt(2) 10^((j+1)!) for j = 4..6
+A6b finite range 3 <= q <= 10^3600: 1693 convergents of z = s_7 in that range, 3 of them rational squares (skipped), every other one has |z - p/q| - 5*10^(-8!) > q^(-3) exactly (0 < y - z < 5*10^(-8!)); largest exponent among them (display) 2.9020 at 5/4
+    so no reduced non-square p/q with q >= 2 has exponent >= 3, and the value 3 is not attained
 
 === PART B. Tribonacci constant beta: x^3 = x^2 + x + 1 ===
 B1  beta in [1.8392, 1.8393] (certified), beta^-1 = beta^2 - beta - 1 = 0.5437, norm(beta) = 1 (a unit), disc(x^3-x^2-x-1) = -44
@@ -82,23 +85,29 @@ B9  Fibonacci remark (golden-mean orbit constant): the same argument gives, for 
 
 === PART C. Digit-transition arithmetic behind the four constant dossiers ===
 C1  lemma instance: for e, every position n <= 1500: if the binary digits n+1..n+L coincide then ||2^n e|| <= 2^-L (checked on 3200 certified bits); longest run starting at any n <= 1500 is 8; binary transitions among the first 1500 positions: 760 (a finite measurement)
-C2  transfer lemma (CC-04/CC-05 pattern, binary): if |x - p/q| > q^(-mu) for all q >= 2^(n0) then no run of equal binary digits starting after position n >= n0 has length L > (mu - 1) n.
-    Hence positions of transitions satisfy n_1 <= n0 + 1, n_(k+1) <= ceil(mu n_k) + 1, and the number of transitions among the first N positions is >= floor(log(N/(n0+1))/log(mu')) for any mu' >= mu + 1/n0.
-    Gamma(1/4), mu <= 10^143 (Bruiltet 2002, stated for h(p/q) >= 10^75, i.e. q >= exp(10^75); source text not read, see README):
-      N_1 (first N for which 1 transitions are guaranteed) ~ 10^218.15  [log10 N = log10 n0 + 1*143, n0 = 10^75/ln 2]
-      N_2 (first N for which 2 transitions are guaranteed) ~ 10^361.15  [log10 N = log10 n0 + 2*143, n0 = 10^75/ln 2]
-      N_3 (first N for which 3 transitions are guaranteed) ~ 10^504.15  [log10 N = log10 n0 + 3*143, n0 = 10^75/ln 2]
-      N_10 (first N for which 10 transitions are guaranteed) ~ 10^1505.15  [log10 N = log10 n0 + 10*143, n0 = 10^75/ln 2]
-    Gamma(1/3), mu <= 10^151 for h(p/q) >= 10^79: N_k ~ 10^230.15 for k = 1; 10^532.15 for k = 3 (log10 n0 = 79.15)
-C2b GF-501 transfer (Phase 55 section 1, External input = Bruiltet exponent): liminf N (1 - D_N)/(log N)^2 >= 1/(log b log mu); with mu <= 10^143 resp. 10^151 (rounded down): Gamma(1/4), b = 2: coefficient >= 0.004381; Gamma(1/4), b = 10: coefficient >= 0.001318; Gamma(1/3), b = 2: coefficient >= 0.004149; Gamma(1/3), b = 10: coefficient >= 0.001249
+C2a run lemma, base b: a run of L equal digits d after position n puts x within b^(-n-L) of a rational with denominator dividing (b-1) b^n, i.e. ||(b-1) b^n x|| <= (b-1) b^(-L) (exact check: 108 cases b = 2..10, d = 0..b-1, tail 0 or 1, L = 12); only for b = 2 is this ||2^n x|| <= 2^-L.  For b = 10, d = 5: ||10^n x|| = 0.4444... is not <= 10^-L (so the base-b lemma needs the factor b - 1)
+C2b anchored binary transfer (Lemma T1): if t >= n0 is a transition (d_t != d_(t+1)) then m = floor(2^t x) + d_(t+1) is odd, so the reduced denominator is exactly 2^t >= 2^(n0) (checked at all 760 transitions of e below position 1500).  Under |x - p/q| > q^(-mu) for reduced q >= 2^(n0) only, the next transition satisfies t' < mu t, hence t_(k+1) < mu t_k and the number of transitions in (t_0, N] is >= floor(log(N/t_0)/log mu) for N >= t_0 (relative rate; t_0 itself is not controlled)
+C2c counterexample to a threshold-only transfer: x = 1/2 + 2^(-10000) sqrt 2 (n0 = 10, mu = 4) satisfies |x - p/q| > q^(-4) for every reduced p/q with q >= 2^10 (proof in README), yet its binary digits 2..9999 are all 0 (exact check), so the only transitions are at positions 1 and 9999: no transition in [2, 9998] although mu n0 = 40
+C2d unconditional onset (Lemma T2): if |x - p/q| > max(q, 2^(n0))^(-mu) for ALL reduced p/q, then a run of L digits after any n >= n0 has L < (mu - 1) n, so the first transition t_1 >= n0 + 1 satisfies t_1 < mu n0, then t_(k+1) < mu t_k and t_k < mu^k n0
+    Gamma(1/4), mu <= 10^143 (Bruiltet 2002, as quoted: (q e)^(-mu), stated for h(p/q) >= 10^75, i.e. q >= exp(10^75) suffices since p/q > 1; source text not read, whether it is uniform below that height is UNVERIFIED):
+      N_1 (k = 1 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^218.16  [log10 N_k = log10 n0 + 1*143, n0 = 10^75/ln 2]
+      N_2 (k = 2 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^361.16  [log10 N_k = log10 n0 + 2*143, n0 = 10^75/ln 2]
+      N_3 (k = 3 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^504.16  [log10 N_k = log10 n0 + 3*143, n0 = 10^75/ln 2]
+      N_10 (k = 10 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^1505.16  [log10 N_k = log10 n0 + 10*143, n0 = 10^75/ln 2]
+    Gamma(1/3), mu <= 10^151 for h(p/q) >= 10^79 (same caveat): N_k < 10^230.16 for k = 1; 10^532.16 for k = 3 (log10 n0 = 79.16, rounded up); the factor (q e)^(-mu) = q^(-mu (1 + 1/log q)) changes mu by a factor 1 + 10^(-75) resp. 10^(-79), invisible at this precision
+C2e GF-501 transfer (Phase 55 section 1, External input = Bruiltet exponent; asymptotic liminf, independent of C2b-C2d): liminf N (1 - D_N)/(log N)^2 >= 1/(log b log mu); with mu <= 10^143 resp. 10^151 (rounded down): Gamma(1/4), b = 2: coefficient >= 0.004381; Gamma(1/4), b = 10: coefficient >= 0.001318; Gamma(1/3), b = 2: coefficient >= 0.004149; Gamma(1/3), b = 10: coefficient >= 0.001249
     e^pi and 2^sqrt2: mu(x) < infinity is not available, so the formula gives no coefficient (not even a positive one)
-    consequence: the bound is effective and gives Omega(log N) transitions for N >= N_1, but N_1 > 10^200: no finite computation, and no bound D_N <= 1 - c for any practical N, follows; a linear transition density (D_infinity < 1) is not obtained
-C3  e^pi = (-1)^(-i) and 2^sqrt2 = exp(sqrt2 log 2): |theta - p/q| ~ |Lambda| with Lambda = beta_1 log alpha_1 - log(p/q): coefficients beta_1 = -i (resp. sqrt2) fixed, B = max h(beta_j) = O(1); alpha_2 = p/q has log A_2 >= log q.
-    Waldschmidt (Open Diophantine Problems, section 4.3, after Conjecture 4.15): the bound exp(-C ... (log A_1)...(log A_n)(log B + log D)(log D)) is proved in the rational case and, for algebraic coefficients, only when B >= max log A_j; here B >= log A_2 forces q <= exp(B) = O(1).
-      q = 10^1 : needs B >= log q = 2.30, available B = O(1)
-      q = 10^3 : needs B >= log q = 6.91, available B = O(1)
-      q = 10^6 : needs B >= log q = 13.82, available B = O(1)
-      q = 10^12 : needs B >= log q = 27.63, available B = O(1)
-    so no q^(-C) bound follows from the cited theorem; finiteness of mu(e^pi), mu(2^sqrt2) is stated open in that survey (not located in any later source in this audit)
+    consequence: the Gamma transfer is effective but, under the uniform bound, only from N_1 > 10^200 on: no finite computation, and no bound D_N <= 1 - c for any practical N, follows; a linear transition density (D_infinity < 1) is not obtained
+C3  e^pi = (-1)^(-i) and 2^sqrt2 = exp(sqrt2 log 2): |theta - p/q| ~ |Lambda| with Lambda = beta_1 log alpha_1 - log(p/q): beta_1 = -i (resp. sqrt2) fixed, alpha_2 = p/q with log A_2 >= log q.
+    Waldschmidt (Open Diophantine Problems, section 4.3, after Conjecture 4.15): |Lambda| > exp(-C^n D^(n+2) (log A_1)...(log A_n)(log B + log D)(log D)); for algebraic coefficients one needs B >= max log A_j, where B is a FREE upper bound for the multiplicative heights of the beta_j (log B >= max h(beta_j)).
+    B := max(B_0, log q) is therefore admissible for every q (B >= log A_2), and the bound becomes |theta - p/q| > exp(-C (log q)(log log q)) = q^(-C log log q): an effective measure whose exponent C log log q is unbounded, so it does not give a finite irrationality exponent.  The factor log B = log log q is what blocks GF-501.
+      q = 10^1 : B = log q = 2.30, log B = log log q = 0.83 (display)
+      q = 10^3 : B = log q = 6.91, log B = log log q = 1.93 (display)
+      q = 10^6 : B = log q = 13.82, log B = log log q = 2.63 (display)
+      q = 10^12 : B = log q = 27.63, log B = log log q = 3.32 (display)
+      q = 10^100 : B = log q = 230.26, log B = log log q = 5.44 (display)
+    dyadic q = 2^n: Lambda = (-i) log(-1) - log m + n log 2, beta_3 = n, so B = n (log B = log n = log log q) and log A_m ~ n log 2 <= B up to a constant: the same loss exp(-C n log n)
+    transition consequence (External input shape; C not extracted from a read source, no explicit onset claimed): at a transition t the reduced denominator is 2^t, so 2^(-t-L) >= |theta - p/q| > exp(-C t log t) gives t' <= C' t log t, hence log t_k = O(k log k) and Omega(log N / log log N) transitions among the first N positions; still no GF-501 coefficient and no D^+ < 1
+    finiteness of mu(e^pi), mu(2^sqrt2) is stated open in Waldschmidt (2004) sections 2.3, 4.3 (not located in any later source in this audit); neither benchmark changes status
 
-checks passed: 11403 (exact comparisons; no assertion statements)
+checks passed: 14090 (exact comparisons; no assertion statements)
