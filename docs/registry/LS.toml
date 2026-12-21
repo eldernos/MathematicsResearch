@@ -661,3 +661,103 @@ input_sources = []
 computation = ["notes/phase82/Costs/checker.py"]
 depends_on = ["LS-22", "LS-28", "LS-29"]
 related = ["LS-30", "LS-31"]
+
+[[result]]
+id = "LS-33"
+title = "Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1: scalar equivalences, joint lattice classification, and exclusion of ln 2"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "On the common probability-one LS-30 ∩ LS-31 event under schedule (S) for a prescribed countable real field F ∋ ln 2 and compact zero-box-dimension background C (C_0 = C ∪ {0}), let P_ω be the Cantor prefix-path family of LS-30, K_0 = ℚ(P_ω), and K_1 = F(all bounded integer pattern sums): (1) P_ω is algebraically independent over F, so trdeg_ℚ K_0 = 2^(ℵ_0) and K_0 ∩ F = ℚ; (2) for every x ∈ K_0, irrationality, transcendence over ℚ, transcendence over F, normality in one integer base, and absolute normality are all equivalent, and every irrational x ∈ K_0 has y + x absolutely normal for all y ∈ C_0 (whereas simple normality in one base is not equivalent); (3) for every tuple (x_1, …, x_m) ∈ K_0^m, joint normality in one integer base, joint normality in every integer base, and ℚ-linear independence of 1, x_1, …, x_m are all equivalent; (4) deterministically for every partition outcome, dim_H K_0 = dim_P K_0 = dim_H K_1 = dim_P K_1 = 0 (meager Lebesgue-null F_σ, while every trace on a bounded interval with interior has box dimension 1); (5) ln 2 ∉ K_0, any field containing a complementary pair contains ln 2, and taking F to contain all computable reals yields K_0 containing no computable irrational and no computable partition in the event; and (6) every x ∈ K_1 \\ F is transcendental over F with y + x absolutely normal for all y ∈ C_0, joint normality in K_1 reduces to the returned lattice constants γ_i = λ_i · x ∈ F (so full K_0-type equivalence in K_1 holds iff every ℚ-independent tuple in F is jointly normal, containing normality of ln 2), and K_0 ⊊ F(P_ω) ⊊ K_1 with K_1 incomparable to the real closure of F(P_ω)."
+scope = "The finite-generator rational representation, denominator nonvanishing, ground-field descent, Irrational ↔ Transcendental ↔ IsAbsNormal equivalences, unconditional Irrational (Real.log 2) via positive integral recurrence, log_two_not_mem, and joint K_0/K_1 integer-row equivalences are kernel-verified in NormalityChecker/Phase83FieldReduction.lean (16 field declarations, audited PASS WITH MINOR NOTES in reviews/phase83/G3b-lean-review.md). The full A1–A2 deductions from LS-30/31 and deterministic dimension proofs are paper proofs audited blindly in reviews/phase83/A-independent.md and adversarially in A-review.md and ABCDE-combined-review.md with 39 exact Hail-replayed checks in notes/phase83/Fields/checker.py. Priority comparison (notes/phase83/Priority/README.md) records ambient bare-field existence in Kuba (arXiv:2612.24541v1 §6 Cor. 2, unrefereed comparison only, not a proof input) and Mycielski / Hirschfeldt–Jockusch–Schupp Thm 2.13; what is specific here is the fixed ln 2 series and post-selected pattern classes. Changes no benchmark status for BC-09 (ln 2)."
+lean = ["NormalityChecker.Phase83FieldReduction.finite_fraction", "NormalityChecker.Phase83FieldReduction.denominator_ne_zero", "NormalityChecker.Phase83FieldReduction.ground_field_descent", "NormalityChecker.Phase83FieldReduction.transcendental_iff_outside", "NormalityChecker.Phase83FieldReduction.outside_iff_nonconstant", "NormalityChecker.Phase83FieldReduction.image_of_outside", "NormalityChecker.Phase83FieldReduction.irrational_iff_transcendental", "NormalityChecker.Phase83FieldReduction.scalar_equivalences", "NormalityChecker.Phase83FieldReduction.irrational_not_mem", "NormalityChecker.Phase83FieldReduction.log_two_irrational", "NormalityChecker.Phase83FieldReduction.log_two_not_mem", "NormalityChecker.Phase83FieldReduction.independent_iff_irrational_rows", "NormalityChecker.Phase83FieldReduction.independent_iff_transcendental_rows", "NormalityChecker.Phase83FieldReduction.independent_iff_normal_rows", "NormalityChecker.Phase83FieldReduction.rows_iff_ground_rows"]
+proof = ["notes/phase83/Fields/README.md", "notes/phase83/Priority/README.md", "notes/phase83/Formal/README.md", "notes/phase83/Results.md"]
+inputs = ["L. Kuipers and H. Niederreiter (1974), Chapter 1 §6 Theorem 6.2 (multidimensional Weyl criterion); classical packing-dimension equality with modified upper box dimension; priority comparison only (not proof inputs): M. Kuba (arXiv:2612.24541v1, §6 Corollary 2) and Mycielski / Hirschfeldt–Jockusch–Schupp Theorem 2.13."]
+input_sources = []
+computation = ["notes/phase83/Fields/checker.py"]
+depends_on = ["LS-29", "LS-30", "LS-31"]
+related = ["LS-34", "LS-35", "LS-38"]
+
+[[result]]
+id = "LS-34"
+title = "Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "Fix before sampling a compact zero-box-dimension background C (C_0 = C ∪ {0}), a schedule (S) for C_0, and any countable list of pairs (U, f) with U ⊆ ℝ^d open and f : U → ℝ real-analytic (allowing varying finite d, closed under rational-direction partial derivatives). On one probability-one event under the LS-29 block-permutation law, simultaneously for all post-selected d, H ≥ 1, all bounded integer column sequences v_i ∈ [-H, H]^d, all matching tests (U, f) on the prescribed list, and all y ∈ C_0: (1) countable smooth localization onto rational boxes extends every local C² test globally across all permutation completions without affecting regular points; (2) affine chart restriction onto the attainable space A = (ln 2) v_0 + span_ℝ{v_i − v_0} and noncircular least-nonzero-derivative descent at y = 0 eliminate critical points whenever f is nonconstant on the connected component of A ∩ U containing X, forcing some directional derivative D_{v_i − v_0} f(X) ≠ 0; (3) consequently f(X) + y is absolutely normal in every integer base b ≥ 2 (including compositions, local analytic branches, and joint analytic tuples whose nonzero integer combinations are nonconstant on the component); and (4) combining this event with LS-35 unconditionally discharges hypothesis (H_B) for the countable (exp, ln)-closure R_1^(exp,log) \\ F_(exp,log) on one (S) event."
+scope = "The deterministic shell-rate assembly, Borel–Cantelli countable intersection, summability of shellFailureBound under Schedule (S), and shell-to-all-prefix passage (conditional on hmean) are kernel-verified in NormalityChecker/Phase83ShellAssembly.lean (27 decls, audited REVISE → PASS in G3a-lean-recheck-1.md); scalar noncircular derivative descent and smooth-cutoff jet agreement are kernel-verified in NormalityChecker/Phase83AnalyticAlgebraic.lean (3 Part II decls, audited PASS WITH MINOR NOTES in G3c-lean-review.md). The full B1–B4 proofs are paper proofs audited blindly in reviews/phase83/B-independent.md (556 Hail checks), adversarially in B-review.md, and jointly in ABCDE-combined-review.md with exact Hail-replayed checks in notes/phase83/AnalyticImages/checker.py. Does not cover flat C^∞ germs, adaptive/post-selected analytic functions, or unshifted input translations f(z + y) without a separate dictionary; changes no benchmark status."
+lean = ["NormalityChecker.Phase83ShellAssembly.shell_total_le", "NormalityChecker.Phase83ShellAssembly.summable_shellFailureBound", "NormalityChecker.Phase83ShellAssembly.ae_eventually_shell_centered_small", "NormalityChecker.Phase83ShellAssembly.ae_tendsto_prefix_avg_of_azuma", "NormalityChecker.Phase83ShellAssembly.shell_total_eventually_small", "NormalityChecker.Phase83AnalyticAlgebraic.derivative_descent", "NormalityChecker.Phase83AnalyticAlgebraic.iteratedDeriv_cutoff", "NormalityChecker.Phase83AnalyticAlgebraic.deriv_cutoff"]
+proof = ["notes/phase83/AnalyticImages/README.md", "notes/phase83/Formal/README.md", "notes/phase83/Results.md"]
+inputs = ["Y. Zhao (MIT 18.226, Fall 2022), Theorem 9.2.8 (Azuma–Hoeffding); L. Kuipers and H. Niederreiter (1974), Chapter 1 §6 Theorem 6.2 (multidimensional Weyl criterion); standard real-analytic identity theorem on connected open sets."]
+input_sources = []
+computation = ["notes/phase83/AnalyticImages/checker.py"]
+depends_on = ["LS-29", "LS-31"]
+related = ["LS-33", "LS-38"]
+
+[[result]]
+id = "LS-35"
+title = "Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "Fix before sampling a countable real-closed subfield F ⊂ ℝ containing ln 2 (necessarily containing ℝ_alg and hence √2 (BC-01), assuming no unknown relations among its generators), a compact zero-box-dimension background C (C_0 = C ∪ {0}), and a schedule (S). Let R(ω) = cl_alg(F(P_ω)) ∩ ℝ, R_1(ω) = cl_alg(K_1(ω)) ∩ ℝ, and R_alg(ω) = cl_alg(ℚ(P_ω)) ∩ ℝ. Unconditionally from LS-30 and LS-31 (with zero dependency on LS-34): (1) coordinate projection and Y-primitive irreducible minimal polynomials Φ(T, Y) = 0 admit a countable rational-box implicit-function atlas globally localized via tensor-product quintic smoothstep bumps; (2) Sylvester resultant elimination U Φ + V ∂_{T_j} Φ = Res_Y(Φ, ∂_{T_j} Φ) ≠ 0 eliminates critical points at first order on Ω_A without derivative descent; (3) on one probability-one event Ω_C, R(ω) ⊆ R_1(ω) are real-closed of transcendence degree 2^(ℵ_0) over F, every α ∈ R_1(ω) \\ F is transcendental over F with y + α absolutely normal for all y ∈ C_0, joint normality reduces to nonzero integer rows landing in F, and R_alg(ω) ∩ cl_alg(ℚ(ln 2)) = ℝ_alg (excluding ln 2 and √(ln 2)) with every transcendental element of R_alg(ω) yielding absolutely normal y + α; (4) deterministically whenever w_r = o(3^r), dim_H = dim_P = 0 for R, R_1, and the countable (exp, ln)-closures R^(exp,log), R_1^(exp,log) over F_(exp,log); and (5) combining Ω_C with LS-34 on one (S) event unconditionally discharges (H_B) so every α ∈ R_1^(exp,log)(ω) \\ F_(exp,log) has y + α absolutely normal for all y ∈ C_0 (whereas post-selected parameters c = (ln 2)/z give exp(cz) = 2 ∈ ℚ)."
+scope = "Bivariate partialT degree drop, characteristic-0 separability coprimality (partialY_coprime, partialT_coprime), Bézout elimination (exists_bezout_of_coprime), specialization nonvanishing, and algebraic_branch_derivative are kernel-verified in NormalityChecker/Phase83AnalyticAlgebraic.lean (9 Part I decls, audited PASS WITH MINOR NOTES in G3c-lean-review.md). Claims C1–C7 and C8(a,b,d) are paper proofs audited in reviews/phase83/C-review.md (repaired in cfbe9f70) with 52 exact Hail-replayed checks in notes/phase83/RealClosure/checker.py; C8(c) is discharged as a paper proof by combining LS-34 and LS-35 on one (S) event (audited in reviews/phase83/ABCDE-combined-review.md). Changes no benchmark status for BC-01 (√2) or BC-09 (ln 2)."
+lean = ["NormalityChecker.Phase83AnalyticAlgebraic.partialT_natDegree_lt", "NormalityChecker.Phase83AnalyticAlgebraic.partialY_ne_zero", "NormalityChecker.Phase83AnalyticAlgebraic.partialY_coprime", "NormalityChecker.Phase83AnalyticAlgebraic.partialT_coprime", "NormalityChecker.Phase83AnalyticAlgebraic.exists_bezout_of_coprime", "NormalityChecker.Phase83AnalyticAlgebraic.partialY_eval_ne_zero", "NormalityChecker.Phase83AnalyticAlgebraic.partialT_eval_ne_zero", "NormalityChecker.Phase83AnalyticAlgebraic.algebraic_branch_derivative"]
+proof = ["notes/phase83/RealClosure/README.md", "notes/phase83/Formal/README.md", "notes/phase83/Results.md"]
+inputs = ["Y. Zhao (MIT 18.226, Fall 2022), Theorem 9.2.8 (Azuma–Hoeffding); L. Kuipers and H. Niederreiter (1974), Chapter 1 §6 Theorem 6.2 (multidimensional Weyl criterion); Lindemann–Weierstrass (1882) for ln 2 ∉ cl_alg(ℚ) and exp(c) ∉ F in C8(a)."]
+input_sources = []
+computation = ["notes/phase83/RealClosure/checker.py"]
+depends_on = ["LS-29", "LS-30", "LS-31", "LS-34"]
+related = ["LS-33", "LS-38"]
+
+[[result]]
+id = "LS-36"
+title = "Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "Reconstructed strictly blind from Phase 81–82 §§1–6.1 without reading Phase 82 §7: for any countable real field F ∋ ln 2, nonempty compact zero-box-dimension set C (C_0 = C ∪ {0}), and original schedule (S) relative to C_0, on one probability-one event Ω* under the LS-29 block-permutation law, simultaneously for all post-selected bounded integer column tuples: (1) clearing coefficient denominators reduces every polynomial and rational function over the possibly uncountable field F(C) to a ratio of polynomials over F in (c, x) with c ∈ C^k; (2) (k + 1)-fold product nets multiply the per-shell test count by exp(k H_r), absorbed by the unchanged schedule (S) for each fixed k, proving affine-coordinate algebraic independence over F(C) and simultaneous all-base absolute normality of y + P(X), y + (P/Q)(X) off poles, and joint tuples over F(C) (defeating hostile post-selected parameter cancellations such as X = c); and (3) sharpness control S_0 = {all values of W_0} is compact of upper box dimension zero yet violates (S) for its own nets, proving (S) relative to C cannot be weakened to upper box dimension zero alone, and uniformity fails in parameter count k, pole distance, and separation threshold."
+scope = "Paper proof reconstructed strictly blind in notes/phase83/Parameters/README.md and independently audited ACCEPT WITH MINOR REVISIONS in reviews/phase83/D1-review.md (repaired in 29616329 with 128 exact Hail-replayed checks in notes/phase83/Parameters/checker.py). Extends and corroborates LS-31(5) with explicit Sturm-verified quintic Hermite derivative bounds and the S_0 dimension-zero counterexample; changes no benchmark status."
+proof = ["notes/phase83/Parameters/README.md", "notes/phase83/Results.md"]
+inputs = ["Y. Zhao (MIT 18.226, Fall 2022), Theorem 9.2.8 (Azuma–Hoeffding); L. Kuipers and H. Niederreiter (1974), Chapter 1 §6 Theorem 6.2 (multidimensional Weyl criterion)."]
+input_sources = []
+computation = ["notes/phase83/Parameters/checker.py"]
+depends_on = ["LS-29", "LS-31"]
+related = ["LS-37"]
+
+[[result]]
+id = "LS-37"
+title = "Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S')"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "Reconstructed strictly blind without reading Phase 82's combined-review stretch: for any countable real field F ∋ ln 2, nonempty compact zero-box-dimension background C (C_0 = C ∪ {0}), and slower-width schedule (S′) (K_r → ∞, K_r = o(r), K_r(H_r + ln N + 1)/(N ln K_r) → 0), on one probability-one event under the LS-29 block-permutation law — the same draw supporting LS-32's sub-(X/L) linear costs on Ψ — expanding both paired observations in a chunk around a common earlier lower cut L_n (preserving the b^j Taylor factor while handling the later intercept's dependence on the earlier permutation) and iterating conditional exponential moments across nine progressions proves simultaneously for all post-selected bounded integer column tuples: (1) affine-coordinate algebraic independence over F; (2) all-base absolute normality of y + P(X) and y + (P/Q)(X) off poles over F for all y ∈ C_0; and (3) joint all-base normality of finite polynomial and rational tuples whose nonzero integer combinations restrict to nonconstant functions on A."
+scope = "Paper proof reconstructed strictly blind in notes/phase83/SlowWidths/README.md and independently audited ACCEPT across all 7 claims in reviews/phase83/D2-review.md with exact Hail-replayed checks in notes/phase83/SlowWidths/checker.py. Lives on the slower-width (S′) law (distinct from the (S) event of LS-33–LS-36 and LS-38); the uncountable F(C) combination under (S′) (D1+D2) has a reviewer-level note in ABCDE-combined-review.md §3 and stays held out of the local manuscript. Changes no benchmark status."
+proof = ["notes/phase83/SlowWidths/README.md", "notes/phase83/Results.md"]
+inputs = ["L. Kuipers and H. Niederreiter (1974), Chapter 1 §6 Theorem 6.2 (multidimensional Weyl criterion)."]
+input_sources = []
+computation = ["notes/phase83/SlowWidths/checker.py"]
+depends_on = ["LS-29", "LS-31", "LS-32"]
+related = ["LS-36"]
+
+[[result]]
+id = "LS-38"
+title = "One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "Fix before sampling a countable real field F containing the 50-constant benchmark roster BC-01–BC-50 and ln 2, and draw one LS-29 partition under schedule (S). On the common probability-one LS-30 ∩ LS-31 event, simultaneously for every post-selected nonempty proper union sum z ∈ (0, ln 2) and every target a ∈ F: (1) Multiplicative factorization: for every a ≠ 0 (for example π = z · (π/z) (BC-08)), (z, a/z) is jointly absolutely normal in every integer base b ≥ 2; (2) Additive factorization: a = z + (a − z) has (z, a − z) jointly normal in base b if and only if a is normal in base b, and along every subsequence where the base-b orbit measures of a converge weakly to μ, the paired orbit measures of (z, a − z) converge weakly to Φ_*(λ ⊗ μ) with Φ(u, v) = (u, v − u) mod 1 (whose sum pushforward recovers μ exactly); (3) Quotient factorization: a = (az)/z has (az, z) jointly absolutely normal if a is irrational and jointly normal in no integer base if a = p/q is rational (row (q, −p) gives character 1, refuting (2z, z)); and (4) for every nonzero a, each pair generates F(z) over F (transcendence degree 1) and ℚ(a, z) over ℚ (transcendence degree 1 + trdeg_ℚ ℚ(a)) with explicit principal relation ideals."
+scope = "The multiplicative, additive, and quotient character-nonconstancy and irrational-row classifications are kernel-verified in NormalityChecker/Phase83FieldReduction.lean (4 Package E declarations, audited PASS WITH MINOR NOTES in G3b-lean-review.md). The full deductions, weak-limit pushforward proof, and relation-ideal classification are paper proofs independently audited ACCEPT across all 9 claims in reviews/phase83/E-review.md and verified compatible with A+B+C on one (S) event in ABCDE-combined-review.md, with exact Hail-replayed checks in notes/phase83/Factors/checker.py. Transfers and never determines the digit law of any target a ∈ F; changes zero benchmark statuses in BC-01–BC-50 (including BC-08 and BC-09)."
+lean = ["NormalityChecker.Phase83FieldReduction.product_character", "NormalityChecker.Phase83FieldReduction.additive_character", "NormalityChecker.Phase83FieldReduction.quotient_character", "NormalityChecker.Phase83FieldReduction.quotient_rows_iff_irrational"]
+proof = ["notes/phase83/Factors/README.md", "notes/phase83/Formal/README.md", "notes/phase83/Results.md"]
+inputs = ["L. Kuipers and H. Niederreiter (1974), Chapter 1 §6 Theorem 6.2 (multidimensional Weyl criterion)."]
+input_sources = []
+computation = ["notes/phase83/Factors/checker.py"]
+depends_on = ["LS-29", "LS-30", "LS-31"]
+related = ["LS-33", "LS-34", "LS-35"]

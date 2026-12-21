@@ -62,7 +62,7 @@ or the weaker form that forces at least one full section weight above its cap fo
 
 Write down the hostile controls first. Shifted starts and clipped prefixes already fail (BA-322, BA-327). Free-antecedent rarity does not exclude one fixed seed. Relaxing the caps to 22 and 71 keeps *v*<sub>*</sub> = 24 in the intersection. The centered carry need not equal a carry in ordinary ternary concatenation.
 
-**Stop after Phase 84** with one of three outcomes: a proof; an explicit integer sequence obeying the same recurrences and transition carries that lies in every intersection, registered as a limitation of the two-level test; or a written reduction to a named modular inequality, after which the item pauses. Testing further starts beyond *k* = 6 does not count as progress.
+**Stop after Phase 84** with one of three outcomes: a proof; an explicit integer sequence obeying the same recurrences and transition carries that lies in every intersection, registered as a limitation of the two-level test; or a written reduction to a *new* named modular inequality (not merely a restatement of Phase 83 F1's inverse-test inequalities), after which the item pauses. Testing further starts beyond *k* = 6 does not count as progress.
 
 ### 2. One all-thin partition for every proper union
 

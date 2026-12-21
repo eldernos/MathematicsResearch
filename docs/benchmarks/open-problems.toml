@@ -36,8 +36,8 @@ formal_conjectures = ""
 status_checked = "2026-12-04, literature search and the Phase 45 R4 review; primary papers not re-read in this phase"
 bc_ids = ["BC-49"]
 bf_ids = ["BF-01", "BF-02"]
-registry_ids = ["ST-08", "ST-10", "GF-363", "GF-364", "GF-416", "GF-417", "GF-602"]
-barrier_ids = ["BA-41", "BA-168", "BA-192", "BA-322"]
+registry_ids = ["ST-08", "ST-10", "GF-363", "GF-364", "GF-416", "GF-417", "GF-602", "GF-606", "GF-611"]
+barrier_ids = ["BA-41", "BA-168", "BA-192", "BA-322", "BA-327", "BA-331"]
 manuscripts = ["01-stoneham-polynomials-v2"]
 notes = ["notes/ternary-stoneham-complexity.md", "notes/phase45/w1-o1-open-problems-sol.md", "notes/phase45/w3-escalation-named-targets-sol.md", "notes/phase46/w1-bc-stoneham-transfer-sol.md", "notes/phase46/w3-escalation-sol.md"]
 

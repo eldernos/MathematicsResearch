@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 329 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 82; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 333 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 83; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 110 |
-| [Limitations of the available information](#information-limitation) | 133 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 113 |
+| [Limitations of the available information](#information-limitation) | 134 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2088,6 +2088,62 @@ The 329 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-608](results.md#gf-608) · [GF-609](results.md#gf-609) · [CC-74](results.md#cc-74)
 - **Benchmarks:** [BC-08](constants/bc-08.md) · [BC-14](constants/bc-14.md) · [BC-15](constants/bc-15.md) · [BC-16](constants/bc-16.md) · [BC-19](constants/bc-19.md) · [BC-20](constants/bc-20.md) · [BC-37](constants/bc-37.md) · [BC-38](constants/bc-38.md) · [BC-39](constants/bc-39.md)
 - **Sources:** [README.md](../notes/phase82/Bases/README.md) · [README.md](../notes/phase82/Analytic/README.md) · [README.md](../notes/phase82/Sources/README.md)
+
+<a id="ba-330"></a>
+
+### BA-330 · Partition-field scope barriers: ln 2 inside K_1 equivalences, computable-field non-effectivity, sqrt(2) in every real-closed field, post-selected exp(cz) = 2 collapse, S_0 entropy failure, and (2z, z) quotient obstruction
+
+**Evidence:** Lean-supported paper proof · **Target:** Extending full K_0 normality equivalences to K_1 or real-closed fields without ground-field exceptions, constructing a computable partition in the event over all computable reals, closing under uncountable/post-selected analytic parameters, weakening (S) relative to C to upper box dimension zero alone, or strengthening factor pairs to rational multiples.
+
+**Blocked mechanism.** Dropping the outside-F guard in K_1, R, or R^(exp,log), expecting a computable partition for F = all computable reals, post-selecting real parameters c = (ln 2)/z in exp(cz), replacing schedule (S) for C by dim_B(C) = 0 alone, or dropping the nonconstant-row guard in joint tuples.
+
+**Statement.** Across the Phase 83 partition-field extensions: (1) in K_1 (LS-33), extending A1(c)'s full joint equivalence holds iff every ℚ-independent tuple in F is jointly normal, which includes normality of ln 2 (BC-09), and taking F to contain all computable reals forces K_0 to contain no computable irrational and excludes every computable partition from the event; (2) every real-closed subfield of ℝ contains ℝ_alg ∋ √2 (BC-01), so real-closure normality (LS-35) applies only outside F and never touches √2; (3) post-selecting c = (ln 2)/z gives exp(cz) = 2 ∈ ℚ, destroying any common event for uncountable/adaptive analytic closures (LS-34, LS-35 C8(d)), and flat C^∞ germs or unshifted input translations f(z + y) lie outside the fixed analytic dictionary; (4) S_0 = {all values of W_0} is compact of upper box dimension zero yet violates schedule (S) for its own nets and contains W_0 surely, proving (S) relative to C is strictly required in LS-36; and (5) in LS-38, (2z, z) fails the integer row (1, −2) in every base, while additive (z, a − z) transfers and never decides the orbit law of a.
+
+**Witness or bound.** Complementary pair summing to ln 2; √2 ∈ ℝ_alg ⊆ R; exp(((ln 2)/z) z) = 2; compact zero-box-dimension S_0 violating (S); row (1, −2) on (2z, z) (verified in Fields/checker.py, RealClosure/checker.py, Parameters/checker.py, Factors/checker.py).
+
+**To bypass.** Keep the ground field F and countable analytic dictionary fixed before sampling, state normality strictly on elements outside F, keep schedule (S) relative to C, and separate computable derandomization over fixed countable F = ℚ(ln 2) from all-computable-reals independence.
+
+- **Lean scope:** Phase83FieldReduction.lean kernel-verifies log_two_irrational, log_two_not_mem, rows_iff_ground_rows, and quotient_rows_iff_irrational; the S_0 entropy counterexample, C8(d) post-selection collapse, and real-closure/analytic scope limits are paper proofs with exact Hail-replayed checks.
+- **Results:** [LS-33](results.md#ls-33) · [LS-34](results.md#ls-34) · [LS-35](results.md#ls-35) · [LS-36](results.md#ls-36) · [LS-37](results.md#ls-37) · [LS-38](results.md#ls-38)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase83/Fields/README.md) · [README.md](../notes/phase83/AnalyticImages/README.md) · [README.md](../notes/phase83/RealClosure/README.md) · [README.md](../notes/phase83/Parameters/README.md) · [README.md](../notes/phase83/Factors/README.md) · [Phase83FieldReduction.lean](../NormalityChecker/Phase83FieldReduction.lean)
+
+<a id="ba-332"></a>
+
+### BA-332 · Simultaneous odd-CRT multi-slot obstruction through terminal width r_A(k), single-pair majorant persistence, and 11-torsion fixed-bandwidth separation for prime pools
+
+**Evidence:** Paper proof · **Target:** Proving uniform coprime-frequency contraction (UDG_A) for half-prefix prime pools via single-pair or terminal-slot conditional-modulus averaging, or deducing simple normality or dim_FS > 0 from fixed-bandwidth Weyl decay.
+
+**Blocked mechanism.** Averaging single-pair or conditioned terminal-r-slot moduli across arbitrary coprime frequencies ξ, applying single-pair majorants on shift windows of length ≤ ⌊9κ/8⌋, or upgrading fixed-bandwidth Weyl vanishing to simple normality.
+
+**Statement.** In Phase 83 F2 for the half-prefix permuted reciprocal-prime sum U_2(σ): (1) explicit odd integers ξ_k^(1) and ξ_k^(r) coprime to 2 D_k simultaneously align all pools of class k, forcing single-pair majorants ≥ 1 − (π²/2) 4^(−(k−1)) and terminal-r-slot conditional moduli > 1 − 2 π² (r − 1)² / ⌊2^((k−1)/(r−1))⌋² (and the same full-pool bound when 2 ≤ m_{k,u} ≤ r), blocking any proof of (UDG_A) obtained solely by averaging terminal-r-slot conditional moduli through r_A(k) = 1 + ⌊(k − 1)/((A/2 + 2) log_2 k)⌋ (including every r = o(k / log k)); (2) under simultaneous CRT alignment, the single-pair majorant product stays ≥ 1 − 16 π² 2^(−κ/4) across 0 ≤ A ≤ ⌊9κ/8⌋ for all κ ≥ 8 with 2^κ − 1 ∉ ℙ; and (3) the irrational 11-torsion concatenation x_alt satisfies W_N(h; x_alt) → 0 for all 1 ≤ \|h\| ≤ 10 while having D(x_alt; 2) = 1/11, digit-1 frequency 5/11 ≠ 1/2, and dim_FS = Dim_FS = 0, separating fixed-bandwidth Weyl conclusions from simple normality, disjunctivity, and positive finite-state dimension.
+
+**Witness or bound.** Odd CRT witnesses at k = 3 (29 mod 70), pool (6, 5) (\|Ψ\| ∈ [0.995433, 0.995434]), pool (8, 14) (\|Ψ\| ∈ [0.980622, 0.980623]); 11-torsion witness x_alt (6-section exact checks in notes/phase83/Primes/check_prime_crt_dyadic_progression.py).
+
+**To bypass.** Use full-permanent anti-concentration on eventually large pools m_{k,u} ≫ k or multi-block dyadic-orbit revisit bounds improving A_κ(q; ℓ) to O_h(k^(−3)) along macroscopic intra-class shifts.
+
+- **Lean scope:** none (paper proof with exact Hail-replayed checks in notes/phase83/Primes/check_prime_crt_dyadic_progression.py, audited in reviews/phase83/F2-review.md and F2-recheck-1.md)
+- **Results:** [GF-612](results.md#gf-612)
+- **Sources:** [README.md](../notes/phase83/Primes/README.md) · [check_prime_crt_dyadic_progression.py](../notes/phase83/Primes/check_prime_crt_dyadic_progression.py)
+
+<a id="ba-333"></a>
+
+### BA-333 · Scale-by-scale quartic Gap-Lemma refutation, Farey proxy-denominator obstruction, 3-adic Hensel lift indistinguishability for pi/(2e), and qualitative-only pi/e transcendence
+
+**Evidence:** Paper proof · **Target:** Proving μ_4(x⁴) = 3 from scale-by-scale conditions or denominator-only gap bounds, inferring all-depth 3-adic r_k growth for π/(2e) from finite Hensel lifts or Padé transfers, or extracting an irrationality measure or digit rate for π/e from qualitative transcendence.
+
+**Blocked mechanism.** Assuming no reduced non-fourth-power p/q in [b^(3n/2), b^(2n)) violates \|U⁴/b^(4n) − p/q\| < q^(−3) under (E), (I)–(IV), bounding gap errors from denominator b^(4n) alone, extrapolating finite 3-adic lifts to all depths, or inferring numerical exponents from AlgebraicIndependent ℚ ![exp 1, π].
+
+**Statement.** In Phase 83 F3 and F4: (1) the scale-by-scale quartic Gap Lemma is refuted at b = 2, n = 3, s = 60, v = 186, U = 11 by the unique reduced non-fourth-power violator 168/47 ∈ [2^(9/2), 64) satisfying \|168/47 − 14641/4096\| = 1/(47·4096) < 47^(−3) despite (E) and (I)–(IV) holding; (2) Farey neighbours at q_0 = b^(3n/2) + 1 along even n attain exponents tending to 7/3, 3 (from below), and 11/3 for r = 2, 3, 4, obstructing gap proofs that use only the proxy denominator b^(4n) without arithmetic of U⁴; (3) for 3-adic partial-sum branches of π/(2e) (BC-08, BC-16), every finite 3-adic lift admits both an infinitely-hitting continuation a⁺ and an exponentially-growing continuation a⁻ (confirming Hensel circularity), and partial-sum denominators do not transfer to Padé orders m ≤ 24; and (4) qualitative transcendence of π/e deduced from OpenAI family 382 (openai-euler-pi-2026) supplies zero irrationality measure, transition count, or digit-distribution bound.
+
+**Witness or bound.** Exact violator 168/47 at b = 2, n = 3, U = 11; Farey neighbour q_0 = b^(3n/2) + 1; explicit continuations a⁺ and a⁻ past depth 128 (17,310 exact checks in notes/phase83/Arithmetic/check_f3.py; source checks in notes/phase83/Sources/check_sources.py).
+
+**To bypass.** Use arithmetic of the actual numerator U⁴ modulo b^(4n) for an eventual quartic gap estimate; prove a genuine 3-adic transcendence or approximation measure for an actual branch root of π/(2e) (or a separate matched-Padé denominator theorem); prove an explicit effective irrationality measure for π/e.
+
+- **Lean scope:** none (paper proof with exact Hail-replayed checks in notes/phase83/Arithmetic/check_f3.py and notes/phase83/Sources/check_sources.py, audited in reviews/phase83/F3-review.md, F3-recheck-1.md, and F4-review.md)
+- **Results:** [GF-613](results.md#gf-613) · [CC-75](results.md#cc-75)
+- **Benchmarks:** [BC-08](constants/bc-08.md) · [BC-14](constants/bc-14.md) · [BC-15](constants/bc-15.md) · [BC-16](constants/bc-16.md)
+- **Sources:** [README.md](../notes/phase83/Arithmetic/README.md) · [README.md](../notes/phase83/Sources/README.md) · [check_f3.py](../notes/phase83/Arithmetic/check_f3.py) · [check_sources.py](../notes/phase83/Sources/check_sources.py)
 
 <a id="information-limitation"></a>
 
@@ -4582,6 +4638,25 @@ The 329 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Benchmarks:** [BC-05](constants/bc-05.md) · [BC-49](constants/bc-49.md)
 - **Sources:** [README.md](../notes/phase82/Joint/README.md) · [check.py](../notes/phase82/Joint/check.py)
 
+<a id="ba-331"></a>
+
+### BA-331 · Sparse-axis resolution-exponent collapse for joint coverage and free-seed vs. initialized-seed Stoneham barrier
+
+**Evidence:** Paper proof · **Target:** Obtaining a resolution-independent power-saving exponent in joint multiplier coverage as ε → 0, or proving positive ternary outer-defect lower density for the actual initialized Stoneham constant α(2, 3) (EOP-01) from free-antecedent rarity alone.
+
+**Blocked mechanism.** Removing the resolution dependence τ(ε) from GF-610's power-saving exponent, or inferring exclusion of the single initialized Stoneham seed v_* from O(3^(−L_k/8)) free-grid rarity or relaxed-cap list intersections.
+
+**Statement.** In Phase 83 F1: (1) on the sparse-axis limit set K = {0} ∪ {b^(−j) e_i}, multipliers avoiding ℓ consecutive digits b − 1 force p_{[0,M)} ≥ M^(−log_b(2b)/R) with R = ⌊b^ℓ / 2⌋ at resolution ε = 1/(2 b^ℓ), proving that no power-saving exponent can stay bounded away from zero uniformly as ε → 0; and (2) for ternary α(2, 3) (BC-49, EOP-01), although low-weight antecedents on the last-update grid have exceptional fraction O(3^(−L_k/8)), the initialized seed v_* is one deterministic integer rather than a random grid point (and relaxing caps to observed weights 22 and 71 leaves v_* = 24 and all 64 candidates inside L_k ∩ L_{k+1}), so free-antecedent rarity alone cannot settle EOP-01.
+
+**Witness or bound.** Sparse-axis bound M^(−log_b(2b)/R); true seed v_* = 24 surviving relaxed caps 22 and 71 alongside all 64 candidates (exact Hail-replayed checks in notes/phase83/Joint/check.py).
+
+**To bypass.** Allow explicit resolution dependence in GF-610's power saving; for EOP-01, prove the direct two-level modular exclusion v_* ∉ L_k ∩ L_{k+1} at caps ⌊L_i/64⌋ for all large k.
+
+- **Lean scope:** none (paper proof and exact finite checks in notes/phase83/Joint/check.py, audited in reviews/phase83/F1-review.md)
+- **Results:** [GF-610](results.md#gf-610) · [GF-611](results.md#gf-611)
+- **Benchmarks:** [BC-49](constants/bc-49.md)
+- **Sources:** [README.md](../notes/phase83/Joint/README.md) · [check.py](../notes/phase83/Joint/check.py)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -4708,7 +4783,7 @@ The 329 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 **Blocked mechanism.** Searching for geometric insertion-ratio representations (λ > 1) with radix-primary / S-unit prefix denominators or globally bounded D-finite generating functions with subexponential coefficients
 
-**Statement.** Every representation with insertion ratio λ and denominator-rate parameter c satisfies the Pareto bound λ ≤ c μ(x) (attained by golden-ratio convergents at λ = 1, c = 1/2, μ = 2); consequently μ(ln 2) ≤ 3.574554 excludes every radix-primary ratio ≥ 4 (every Stoneham-like ratio), μ(e) = 2 excludes every ratio > 2, μ(π) ≤ 7.1032 excludes ≥ 8, and Ridout's theorem excludes every S-unit insertion ratio > 1 for algebraic irrationals (√2, √5, φ). Moreover, Pólya–Carlson / Fatou / Eisenstein force every irrational globally bounded D-finite series to have radius < 1 (exponential coefficient growth, hence exponential carries).
+**Statement.** Every representation with insertion ratio λ and denominator-rate parameter c satisfies the Pareto bound λ ≤ c μ(x) (attained by golden-ratio convergents at λ = 1, c = 1/2, μ = 2); consequently μ(ln 2) ≤ 3.574554 excludes every radix-primary ratio ≥ 4 (every Stoneham-like ratio), μ(e) = 2 excludes every ratio > 2, μ(π) < 7.103205334138 excludes ≥ 8, and Ridout's theorem excludes every S-unit insertion ratio > 1 for algebraic irrationals (√2, √5, φ). Moreover, Pólya–Carlson / Fatou / Eisenstein force every irrational globally bounded D-finite series to have radius < 1 (exponential coefficient growth, hence exponential carries).
 
 **Witness or bound.** Exact Pareto bound λ ≤ c μ(x); excluded radix-primary ratios: > 1 (algebraic), > 2 (e), ≥ 4 (ln 2), ≥ 6 (π^2, ζ(3)), ≥ 8 (π); Fatou radius 1/4 < 1 for √2 (EA-10/EA-11).
 

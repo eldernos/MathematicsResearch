@@ -55,7 +55,7 @@ Both are reproduced from the [Wave 1 inventory](inventory_baseline.md) without r
 
 ### 1.3 Phase 83 review state
 
-Thirteen package folders and eighteen review files exist under `notes/phase83/` and `reviews/phase83/`. The A, B, C, D1, D2 and E packages each had a Wave 2 review. The [combined review](../../../reviews/phase83/ABCDE-combined-review.md) confirms that every blocking or REVISE item was repaired (A `ccd028c6`; B/D1 `29616329`; C `cfbe9f70`), that the A+B+C+E proof graph is acyclic, and that A+B+C+E hold on one (S) event. D1 and D2 use different schedules and are not combined. F1 was accepted, with a threshold to state. F2 was revised and repaired against its review in `35d810c3`. F3 was repaired (`0c7ba1df`), rechecked (`db48b197`) and given final precision fixes (`c89bebd6`). F4 was reviewed in `F4-review.md`, and its minor repairs went into `29616329`. All three Lean modules passed independent audit.
+Thirteen package folders and twenty review files exist under `notes/phase83/` and `reviews/phase83/` (including `F2-recheck-1.md`, `PASS WITH MINOR NOTES`, and `H-review.md`). The A, B, C, D1, D2 and E packages each had a Wave 2 review. The [combined review](../../../reviews/phase83/ABCDE-combined-review.md) confirms that every blocking or REVISE item was repaired (A `ccd028c6`; B/D1 `29616329`; C `cfbe9f70`), that the A+B+C+E proof graph is acyclic, and that A+B+C+E hold on one (S) event. D1 and D2 use different schedules and are not combined. F1 was accepted, with a threshold to state. F2 was revised and repaired against its review in `35d810c3`. F3 was repaired (`0c7ba1df`), rechecked (`db48b197`) and given final precision fixes (`c89bebd6`). F4 was reviewed in `F4-review.md`, and its minor repairs went into `29616329`. All three Lean modules passed independent audit.
 
 ### 1.4 Proposed Phase 83 registrations, by package tag
 
@@ -79,9 +79,9 @@ A combined statement (A1 + A2(a)(b) + B + C1–C7 + C8(c) + E on one (S) event, 
 
 **Corrections to carry at integration** (none changes a statement's truth):
 
-1. `notes/phase83/RealClosure/README.md` cites ln 2 as `BC-10` in its header and §7.2. In the roster BC-09 is ln 2 and BC-10 is ln 3. Any P83-C row or link should use BC-09.
+1. `notes/phase83/RealClosure/README.md` cited ln 2 as `BC-10` in its header and §7.2 at base `35d810c3` (repaired to `BC-09` before integration in `be285734`). Keep `BC-09` for every `LS-35` registry row and link.
 2. The nine residual wording items of the [combined review §7](../../../reviews/phase83/ABCDE-combined-review.md#7-strongest-objections-and-integration-repair-list), including relabeling C8(c) from "Conditional" to "Paper proof (B + C8)".
-3. `review/sections/60-roadmap.html` still says that *e*<sup>π</sup>, 2<sup>√2</sup>, Γ(1/4) and Γ(1/3) "have no registered result at all". GF-603 and GF-608 now carry dossiers for all four, so the sentence is stale. The same section's "μ(π) ≤ 7.1032" needs the outward rounding in F4.
+3. `review/sections/60-roadmap.html` still says that *e*<sup>π</sup>, 2<sup>√2</sup>, Γ(1/4) and Γ(1/3) "have no registered result at all" and quotes "μ(π) ≤ 7.1032" (inward rounding). GF-603 and GF-608 carry dossiers for all four, and F4 supplies the outward form μ(π) < 7.103205334138. The same four constants also appear in historical Phase 72/77 wording in `review/sections/40-missed.html` and `review/sections/50-organization.html`, which should be explicitly distinguished as historical snapshots.
 4. The [F4 note](../Sources/README.md#πe-π-e-and-ln-2) lists inward-rounding sites for μ(π) in BC-08's notes, the survey, the atlases and one GF input. Correcting them edits notes and does not change a status.
 
 ### 1.5 Benchmark diff: links versus statuses
@@ -99,7 +99,7 @@ Phase 78–82 added `registry_ids` links on 15 rows (BC-01, 04, 05, 06, 08, 09, 
 | P83-E | the whole roster as the ground field; π (BC-08) in the manuscript example | Coordinator decision. Linking all 50 rows would be noise, so link BC-08 only if the registered statement keeps the π example. | none |
 | P83-F1 | BC-49 (actual α<sub>2,3</sub>); BF-01 mentioned for scope | BC-49 yes | none; EOP-01 stays Open |
 | P83-F2 | BC-48 and BC-27 named only to separate them | No (separation only) | none |
-| P83-F3 | BC-04, BC-06 (orbit constants); BC-08, BC-16 (π/(2*e*)) | Yes, except finite-only rows | none |
+| P83-F3 | BC-04 (φ), BC-06 (ρ) (orbit constants); BC-08 (π), BC-16 (*e*) (appearing in the off-roster representation π/(2*e*)) | Yes, except finite-only rows | none |
 | P83-F4 | BC-08, BC-14, BC-15, BC-16, BC-19, BC-20, BC-24, BC-32; BC-01 and BC-09 notes | Yes | none. Transcendence of π/*e* is not a distributional field, and π/*e* is not on the roster. |
 
 ### 1.6 Selected or synthetic controls versus intrinsic classical inputs

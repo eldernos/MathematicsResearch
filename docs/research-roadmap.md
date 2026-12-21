@@ -2,7 +2,9 @@
 
 *Proposed programme · 19 December 2026 · Starting point [78231391](https://github.com/eldernos/MathematicsResearch/commit/7823139193cb44a1836ba78dd343b43c3e3334b5) on main, after Phase 77 and the documentation audit.*
 
-**[Phase 83 dispatch instructions](phase83-dispatch.md)** cover eight packages. Test [fields, analytic images and factorizations](phase83-fields.md), complete the second programme review and [prepare a review-seeking preprint](phase83-preprint.md). The author decides whether to post. The initialized recurrence route stays paused.
+**[Phase 83 results and handoff](../notes/phase83/Results.md)** · [Phase 83 dispatch instructions](phase83-dispatch.md) · [Second programme review & Phase 84–89 proposed roadmap](../notes/phase83/Consolidation/proposed_roadmap.md) · [Manuscript status](../reviews/phase83/Publication.md)
+
+The Phases 78–83 programme completed at Phase 83 close. The [second programme review](../review/Review.html#roadmap) and [proposed Phases 84–89 roadmap](../notes/phase83/Consolidation/proposed_roadmap.md) record the track dispositions (keeping the initialized recurrence route `GF-592`/`BA-312` paused) and the five ranked Phase 84+ starting priorities.
 
 [Phase 82 results and handoff](../notes/phase82/Results.md) · [Phase 82 instructions](phase82-dispatch.md) · [Manuscript status](../reviews/phase82/Publication.md)
 

@@ -8,7 +8,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 637 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 686 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3234,6 +3234,76 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase82MovingWindow.moving_lacunary_le`](../NormalityChecker/Phase82MovingWindow.lean#L832) [LS-31](results.md#ls-31) | Moving lacunary sums after linearizing the denominator. |
 | [`Phase82MovingWindow.denominator_error`](../NormalityChecker/Phase82MovingWindow.lean#L883) | Pointwise linearization for the retained slot `m = B(x) - (2i+1)`, with `N = 3^r`. |
 | [`Phase82MovingWindow.denominator_sum_error`](../NormalityChecker/Phase82MovingWindow.lean#L928) [LS-31](results.md#ls-31) | The whole denominator error on any retained subinterval. |
+
+### Phase83AnalyticAlgebraic
+
+[`NormalityChecker/Phase83AnalyticAlgebraic.lean`](../NormalityChecker/Phase83AnalyticAlgebraic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase83AnalyticAlgebraic.partialT_natDegree_lt`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L42) [LS-35](results.md#ls-35) | The T-degree is the outer degree after exchanging the two variables. |
+| [`Phase83AnalyticAlgebraic.partialY_ne_zero`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L65) [LS-35](results.md#ls-35) | In characteristic zero, positive Y-degree gives a nonzero Y-derivative. |
+| [`Phase83AnalyticAlgebraic.partialY_coprime`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L69) [LS-35](results.md#ls-35) | The Y-partial is coprime to the curve polynomial over the fraction field F(T). |
+| [`Phase83AnalyticAlgebraic.partialT_coprime`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L76) [LS-35](results.md#ls-35) | The decrease in T-degree rules out divisibility even when Y-degrees agree. |
+| [`Phase83AnalyticAlgebraic.exists_bezout_of_coprime`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L90) [LS-35](results.md#ls-35) | A Bézout identity over F(T) clears to a nonzero polynomial in T alone. |
+| [`Phase83AnalyticAlgebraic.partialY_eval_ne_zero`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L126) [LS-35](results.md#ls-35) | At a transcendental T-coordinate, every root is simple in Y. |
+| [`Phase83AnalyticAlgebraic.partialT_eval_ne_zero`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L132) [LS-35](results.md#ls-35) | At a transcendental T-coordinate, an active T-partial cannot vanish at a root. |
+| [`Phase83AnalyticAlgebraic.algebraic_branch_derivative`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L162) [LS-35](results.md#ls-35) | Implicit differentiation on a neighborhood gives the quotient of the two partials and excludes a zero derivative at the transcendental coordinate. |
+| [`Phase83AnalyticAlgebraic.derivative_descent`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L187) [LS-34](results.md#ls-34) | B4 in one variable. |
+| [`Phase83AnalyticAlgebraic.iteratedDeriv_cutoff`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L208) [LS-34](results.md#ls-34) | B2. |
+| [`Phase83AnalyticAlgebraic.deriv_cutoff`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L216) [LS-34](results.md#ls-34) | B2. |
+
+### Phase83FieldReduction
+
+[`NormalityChecker/Phase83FieldReduction.lean`](../NormalityChecker/Phase83FieldReduction.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase83FieldReduction.finite_fraction`](../NormalityChecker/Phase83FieldReduction.lean#L45) [LS-33](results.md#ls-33) | A1(1). |
+| [`Phase83FieldReduction.denominator_ne_zero`](../NormalityChecker/Phase83FieldReduction.lean#L71) [LS-33](results.md#ls-33) | A1(1). |
+| [`Phase83FieldReduction.ground_field_descent`](../NormalityChecker/Phase83FieldReduction.lean#L78) [LS-33](results.md#ls-33) | A1(5), A2. |
+| [`Phase83FieldReduction.transcendental_iff_outside`](../NormalityChecker/Phase83FieldReduction.lean#L103) [LS-33](results.md#ls-33) | A1(2), A2. |
+| [`Phase83FieldReduction.outside_iff_nonconstant`](../NormalityChecker/Phase83FieldReduction.lean#L114) [LS-33](results.md#ls-33) | A1(2). |
+| [`Phase83FieldReduction.image_of_outside`](../NormalityChecker/Phase83FieldReduction.lean#L141) [LS-33](results.md#ls-33) | Conditional A2. |
+| [`Phase83FieldReduction.irrational_iff_transcendental`](../NormalityChecker/Phase83FieldReduction.lean#L150) [LS-33](results.md#ls-33) | A1(2). |
+| [`Phase83FieldReduction.scalar_equivalences`](../NormalityChecker/Phase83FieldReduction.lean#L156) [LS-33](results.md#ls-33) | Conditional A1(2). |
+| [`Phase83FieldReduction.irrational_not_mem`](../NormalityChecker/Phase83FieldReduction.lean#L169) [LS-33](results.md#ls-33) | A1(5). |
+| [`Phase83FieldReduction.log_two_irrational`](../NormalityChecker/Phase83FieldReduction.lean#L245) [LS-33](results.md#ls-33) | A1(5). |
+| [`Phase83FieldReduction.log_two_not_mem`](../NormalityChecker/Phase83FieldReduction.lean#L309) [LS-33](results.md#ls-33) | A1(5). |
+| [`Phase83FieldReduction.independent_iff_irrational_rows`](../NormalityChecker/Phase83FieldReduction.lean#L319) [LS-33](results.md#ls-33) | Clearing denominators on the entire relation includes the coefficient of 1. |
+| [`Phase83FieldReduction.independent_iff_transcendental_rows`](../NormalityChecker/Phase83FieldReduction.lean#L352) [LS-33](results.md#ls-33) | A1(3). |
+| [`Phase83FieldReduction.independent_iff_normal_rows`](../NormalityChecker/Phase83FieldReduction.lean#L362) [LS-33](results.md#ls-33) | Conditional A1(3). |
+| [`Phase83FieldReduction.rows_iff_ground_rows`](../NormalityChecker/Phase83FieldReduction.lean#L374) [LS-33](results.md#ls-33) | Conditional A2. |
+| [`Phase83FieldReduction.product_character`](../NormalityChecker/Phase83FieldReduction.lean#L418) [LS-38](results.md#ls-38) | E, product. |
+| [`Phase83FieldReduction.additive_character`](../NormalityChecker/Phase83FieldReduction.lean#L427) [LS-38](results.md#ls-38) | E, sum. |
+| [`Phase83FieldReduction.quotient_character`](../NormalityChecker/Phase83FieldReduction.lean#L445) [LS-38](results.md#ls-38) | E, quotient. |
+| [`Phase83FieldReduction.quotient_rows_iff_irrational`](../NormalityChecker/Phase83FieldReduction.lean#L468) [LS-38](results.md#ls-38) | E, quotient. |
+
+### Phase83ShellAssembly
+
+[`NormalityChecker/Phase83ShellAssembly.lean`](../NormalityChecker/Phase83ShellAssembly.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase83ShellAssembly.card_Ico_ceil_le`](../NormalityChecker/Phase83ShellAssembly.lean#L77) |  |
+| [`Phase83ShellAssembly.mem_shellStarts`](../NormalityChecker/Phase83ShellAssembly.lean#L86) |  |
+| [`Phase83ShellAssembly.card_shellStarts_le`](../NormalityChecker/Phase83ShellAssembly.lean#L99) | A shell has at most `4 N + 1` starts (`α ≥ 1/2`). |
+| [`Phase83ShellAssembly.card_unsafe_le`](../NormalityChecker/Phase83ShellAssembly.lean#L111) | **Safe-start exclusion count.** At most `(r + 2K + 1)/α + 1` starts of the shell violate `α n ≥ N + r + 2K + 1`. |
+| [`Phase83ShellAssembly.safe_slot_ge`](../NormalityChecker/Phase83ShellAssembly.lean#L133) | The retained slots of a safe start are at least `N`. |
+| [`Phase83ShellAssembly.nat_le_sqrt_three_pow`](../NormalityChecker/Phase83ShellAssembly.lean#L141) |  |
+| [`Phase83ShellAssembly.shell_block_mean_le`](../NormalityChecker/Phase83ShellAssembly.lean#L249) | **Deterministic shell rate.** Let `N = 3^r`, `α ≥ 1/2`, `D ≠ 0` an integer with `\|D\| 9^K ≤ √N`, and suppose that each safe start of the shell `N ≤ α n < 3 N`… |
+| [`Phase83ShellAssembly.shell_total_le`](../NormalityChecker/Phase83ShellAssembly.lean#L377) [LS-34](results.md#ls-34) | **Whole shell, dropped starts charged one.** If the observations `M n` agree with the block means on the safe starts and satisfy `M n ≤ 1` on the others, the… |
+| [`Phase83ShellAssembly.ae_eventually_notMem_of_summable`](../NormalityChecker/Phase83ShellAssembly.lean#L413) | **Borel–Cantelli in real form.** If the bad events `E r` have probabilities bounded by a summable sequence, then almost surely only finitely many of them occur. |
+| [`Phase83ShellAssembly.ae_forall_eventually_notMem`](../NormalityChecker/Phase83ShellAssembly.lean#L429) | **One common event for a countable family of tests.** Over a countable index (bases, nonzero frequencies, rational tolerances, test parameters) the… |
+| [`Phase83ShellAssembly.summable_shellFailureBound`](../NormalityChecker/Phase83ShellAssembly.lean#L460) [LS-34](results.md#ls-34) | **Summability under (S).** For every `ε > 0` and every `H`, the shell failure bounds are summable, hence Borel–Cantelli applies. |
+| [`Phase83ShellAssembly.ae_eventually_shell_centered_small`](../NormalityChecker/Phase83ShellAssembly.lean#L551) [LS-34](results.md#ls-34) | **From the Azuma shell bound to one probability-one event.** For a countable family `i` of tests (a base and a frequency, say), each with its own schedule… |
+| [`Phase83ShellAssembly.shellStarts_eq`](../NormalityChecker/Phase83ShellAssembly.lean#L602) |  |
+| [`Phase83ShellAssembly.shellCut_succ_sub_le`](../NormalityChecker/Phase83ShellAssembly.lean#L608) | The shell `r` has at most `4 · 3^r + 1` starts (`α ≥ 1/2`). |
+| [`Phase83ShellAssembly.tendsto_prefix_avg_of_shell_prefix_small`](../NormalityChecker/Phase83ShellAssembly.lean#L619) | **Shell prefixes to all prefixes.** Suppose that for every `ε > 0` there is `r₀` such that for every shell `r ≥ r₀` and every prefix of that shell, the… |
+| [`Phase83ShellAssembly.ae_tendsto_prefix_avg`](../NormalityChecker/Phase83ShellAssembly.lean#L715) | **Common event for the prefix averages.** If, almost surely and simultaneously for a family `i` of tests, the shell prefix sums are eventually below `ε 3^r`… |
+| [`Phase83ShellAssembly.ae_tendsto_prefix_avg_of_azuma`](../NormalityChecker/Phase83ShellAssembly.lean#L743) [LS-34](results.md#ls-34) | **From concentration to every prefix average, on one probability-one event.** Take the structural hypotheses of `ae_eventually_shell_centered_small`, a… |
+| [`Phase83ShellAssembly.shell_rate_div_tendsto`](../NormalityChecker/Phase83ShellAssembly.lean#L797) | **The shell rate and the exclusion count are `o(N)`.** If `K_r → ∞` and `K_r ≤ r/4` eventually, then `(shellConst α · N / K_r^{1/8} + (r + 2K_r + 1)/α + 1) /… |
+| [`Phase83ShellAssembly.shell_total_eventually_small`](../NormalityChecker/Phase83ShellAssembly.lean#L842) [LS-34](results.md#ls-34) | **Shell totals are eventually `o(N)`.** Along a schedule with `K_r → ∞` and eventually `K_r ≤ r/4`, `1 ≤ K_r ≤ 5 w_r`, and `\|D\| 9^{K_r} ≤ √(3^r)` (compatible… |
 
 ### Polylog
 

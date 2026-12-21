@@ -15,8 +15,8 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = ""
+checked = 2026-12-21
+notes = "v1 (10 Dec 2026, PDF SHA-256 06c876abc267bcca5d74d520fce421464077db5432a3253a829be6d61201711c); attempted v2 URL returned HTTP 404 (checked 21 December 2026, Phase 83 F4). Kept as preprint."
 
 [[source]]
 key = "bugeaud-2022"
@@ -29,8 +29,8 @@ arxiv = "2209.00275"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "The arXiv title is B′. Neither arXiv nor Crossref shows a journal version (checked 17 December 2026)."
+checked = 2026-12-21
+notes = "Published in Publ. Math. Debrecen 103 (2023), 499–533, DOI 10.5486/PMD.2023.9661 (arXiv journal fields remain blank). Kept as preprint until Theorem 1.1(1.2) is compared on an accessible published copy (Phase 83 F4)."
 
 [[source]]
 key = "anderson-2026"
@@ -57,8 +57,8 @@ arxiv = "2007.04290"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Neither arXiv nor Crossref shows a journal version (checked 17 December 2026)."
+checked = 2026-12-21
+notes = "Author publication list (item 42, https://users.utu.fi/ksmato/publications/) still marks this as a preprint, distinct from the multi-author Higher uniformity II (checked 21 December 2026, Phase 83 F4)."
 
 [[source]]
 key = "tao-teravainen-2025"
@@ -295,8 +295,8 @@ arxiv = "1202.6525"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "arXiv has a later version v3; the registry does not state which version it uses."
+checked = 2026-12-21
+notes = "Author's copy carries v3 stamp (June 2012, https://www.jjj.de/pub/arndt-lambert-2012.06.26.pdf); main Lambert identity is a Rogers–Fine instance and v3 addendum credits Agarwal (1993). Kept as preprint pending exact Gosper locator check in GF-284 (Phase 83 F4)."
 
 [[source]]
 key = "barnoff-2024"
@@ -393,7 +393,7 @@ arxiv = "2612.11441"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
+checked = 2026-12-21
 notes = ""
 
 [[source]]
@@ -421,7 +421,7 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
+checked = 2026-12-21
 notes = ""
 
 [[source]]
@@ -469,16 +469,16 @@ notes = "Used strictly as a Conditional / External-GRH input; URL inferred from 
 [[source]]
 key = "borwein-bradley-zeta21"
 authors = "Jonathan M. Borwein; David M. Bradley"
-title = "Row for 672 ζ(3) (carma Zeta21 preprint, page 6)"
-identifier = "carma Zeta21 preprint"
-url = ""
+title = "Thirty-two Goldbach Variations (carma Zeta21 / arXiv:math/0502034v2, §1.4 p. 6)"
+identifier = "carma Zeta21 preprint / arXiv:math/0502034v2"
+url = "https://carmamaths.org/resources/jon/Preprints/Papers/Published-InPress/Zeta21/z21.pdf#page=6"
 kind = "institutional"
-arxiv = ""
+arxiv = "math/0502034"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Exact title and URL not recorded in the registry."
+checked = 2026-12-21
+notes = "Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on both carma PDF and arXiv:math/0502034v2 §1.4 p. 6 (authors credit Broadhurst). Published in Int. J. Number Theory 2 (2006), 65–103, DOI 10.1142/S1793042106000383; kept as preprint until the published page/row is compared directly (Phase 83 F4)."
 
 [[source]]
 key = "moree-2008"
@@ -547,5 +547,33 @@ arxiv = "2612.11137"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-20
-notes = "Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026; middle author Huixi Li verified on v2.tex lines 38–39 during Phase 81 Package G). Theorem 1.4, Lemma 3.3, §§4.2–5.2 (Proposition 5.2 Bombieri–Vinogradov, Corollary 5.1, τ = 1/16) and §7.3 audited on v2.tex; the sieve correlation proof remains an external preprint leaf and all consequences in GF-596 and CC-73 are strictly conditional."
+checked = 2026-12-21
+notes = "Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026; middle author Huixi Li verified on v2.tex SHA-256 1ca6cf34... during Phase 81 Package G and re-verified in Phase 83 F4). Theorem 1.4, Lemma 3.3, §§4.2–5.2 (Proposition 5.2 Bombieri–Vinogradov, Corollary 5.1, τ = 1/16, c(2) ≤ 1/4) and §7.3 audited on v2.tex; the sieve correlation proof remains an external preprint leaf and all consequences in GF-596, CC-73, CC-74, and CC-75 are strictly conditional."
+
+[[source]]
+key = "openai-prime-gaps-2026"
+authors = "OpenAI"
+title = "Positive lower density of large prime gaps (25 Sep 2026)"
+identifier = "commit adc7f1241b42e322a6451854ab7e4b4c146bf78a"
+url = "https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf"
+kind = "repository"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-21
+notes = "434,255-byte PDF (SHA-256 7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed), separated from openai-math-2026 in Phase 83 F4. Theorem 1.1 and Lemmas 5.2–5.3 audited on primary PDF (ordinary Bombieri–Vinogradov, τ = 1/8, lower proportion on initial segments of prime indices with right gap > C log p_n). Unrefereed repository preprint."
+
+[[source]]
+key = "openai-euler-pi-2026"
+authors = "OpenAI"
+title = "Algebraic independence of e and π (family 382, EulerPi.lean)"
+identifier = "commit 0a7d702ba75db81ba09de7600adeefcd637588c1"
+url = "https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/EulerPi.lean"
+kind = "repository"
+arxiv = ""
+review_status = "unrefereed-claim"
+published_ref = ""
+doi = ""
+checked = 2026-12-21
+notes = "Direct Lean 4 declaration AlgebraicIndependent ℚ ![Real.exp 1, Real.pi] (family 382), separated from general openai-math-2026 in Phase 83 F4. Andrew Sutherland's 19 Dec 2026 verification report (https://math.mit.edu/~drew/schanuel/index.html#algebraicindependenceepi) records passing per-target standard-axiom/kernel checks and supplementary full-closure lean4lean replay (while single-process fresh Lean replay ran out of memory). External kernel-checking and refereed publication remain distinct facts."

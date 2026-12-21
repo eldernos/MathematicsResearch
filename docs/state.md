@@ -2,7 +2,7 @@
 
 # State of the project
 
-What is proved, by subject, through Phase 82. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
+What is proved, by subject, through Phase 83. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
 
 Evidence labels follow the [verification guide](verification.md). A result marked † rests on a source not yet published after refereeing ([external sources](external-inputs.md)). Cross-model review is not independent human peer review.
 
@@ -10,7 +10,7 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | --- | ---: | --- |
 | [01 · Addition and the geometry of discrepancy](#addition) | 12 | [OP-02](results.md#op-02) Uniform cubic realization with algebraically independent inputs |
 | [02 · Stoneham numbers and polynomial images](#stoneham) | 20 | [ST-05](results.md#st-05) Joint uniform distribution of distinct Stoneham powers |
-| [03 · The exceptional parameter, products and other radices](#stoneham-products) | 53 | [ST-10](results.md#st-10) Superlinear ternary word complexity of the binary Stoneham number |
+| [03 · The exceptional parameter, products and other radices](#stoneham-products) | 54 | [ST-10](results.md#st-10) Superlinear ternary word complexity of the binary Stoneham number |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | [LS-01](results.md#ls-01) Unsigned finite-support dichotomy |
 | [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | [CR-01](results.md#cr-01) Cyclotomic classification of finite combinations of Stoneham-type components |
 | [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 33 | [SY-05](results.md#sy-05) Liouville numbers with prescribed limiting discrepancy |
@@ -22,17 +22,17 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | [CC-51](results.md#cc-51) Word probabilities for five Lambert series |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | [CC-67](results.md#cc-67) Total variation after one and several independent jumps |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | [CC-55](results.md#cc-55) Thin supports and complements in Erdős problem 257 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 17 | [GF-390](results.md#gf-390) Irrational Bernoulli discrepancy maximizers and effective enclosures |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 18 | [GF-390](results.md#gf-390) Irrational Bernoulli discrepancy maximizers and effective enclosures |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | [GF-559](results.md#gf-559) Kernel-verified general-denominator Euler floors (Appendix B1), GF-469 linear 2-adic sharpening (sharp cutoffs 16/32), uniform variable-lag exclusions across even bases (Appendix B2), and n ≥ 449 signed decimal 418/5 transfer |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | [GF-512](results.md#gf-512) Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | [GF-567](results.md#gf-567) A square-root alternative for equal outer pairs and middle trits |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 22 | [GF-501](results.md#gf-501) Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 147 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
-| [21 · Several bases and simultaneous digits](#several-bases) | 23 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 148 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
+| [21 · Several bases and simultaneous digits](#several-bases) | 25 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
 | [24 · Beyond the main families](#beyond-families) | 42 | [GF-336](results.md#gf-336) Composite Kempner ladders and periodic Stern or Gould weights |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 33 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 39 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
 
 <a id="addition"></a>
 
@@ -235,6 +235,7 @@ Three infinite families of Stoneham polynomial degrees are covered: 3·2731^r, 4
 - [GF-170](results.md#gf-170) Exact 3-adic contact of normalized reciprocal Lambert coefficients (Written proof · Phase 35)
   - improves: [GF-155](results.md#gf-155) Limits of reciprocal coefficient recovery and exact modular depth controls (Written proof · Phase 34)
 - [ST-07](results.md#st-07) Transcendence of products of two independent Stoneham numbers (Written proof · Checkpoint 11)
+- [GF-611](results.md#gf-611) Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3) (Written proof · Phase 83)
 - [GF-606](results.md#gf-606) Balanced ternary weight equivalence, O(3^(-L/96)) free-antecedent rarity, and fixed-depth shifted-start obstruction for ternary Stoneham outer pairs (Written proof · Phase 82)
 - [GF-453](results.md#gf-453) Elementary cross-clearance matched-model limitation, consecutive-level rigidity and single-real digit splice for α₃,₅ in base six (Written proof · Phase 48)
 - [GF-446](results.md#gf-446) Matched free-skeleton and logarithmic non-repetition obstructions for the base-six Stoneham gap (Written proof · Phase 47)
@@ -1018,6 +1019,7 @@ For the decimal concatenating all primes, extreme interval discrepancy has order
 - [GF-591](results.md#gf-591) Shifted reciprocal-prime blocks: nonnormality in every base at least three (Lean + written deduction · Phase 78)
 - [GF-590](results.md#gf-590) Normality of concatenated reciprocal-prime blocks and exponential-collision converse (Lean + written deduction · Phase 78)
 - [GF-389](results.md#gf-389) Finite-cycle rational Markov discrepancy and exact-order disjunctivity (Lean + written deduction · Phase 45)
+- [GF-612](results.md#gf-612) Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges (Written proof · Phase 83)
 - [GF-607](results.md#gf-607) Eventual half-prefix prime-pool Fourier contraction, K(1/2) escape, decoupled dimension-1/2 control, and conditional base-2 normality of permuted prime reciprocals (Written proof · Phase 82)
 - [GF-434](results.md#gf-434) Rational Markov discrepancy with subunit edge multipliers (Written proof · Phase 46)
 - [GF-435](results.md#gf-435) An exact octal Markov discrepancy of 23/56 (Exact computation · Phase 46)
@@ -1311,7 +1313,7 @@ This achieves asymptotic denominator rate at most (ln 2)/(2 ln(1 + √2)) ≈ 0.
 - [GF-214](results.md#gf-214) Band-residue law, exact good-prime and full odd-denominator rates, minimal support and rate–height law for finite logarithm identities ★ (Lean + written deduction · Phase 39)
 - [GF-72](results.md#gf-72) Universal Frobenius quiet-band laws & unconditional CC-50 blocking, Cartier splitting, adaptive shifted O(N/log N) ln 2 family, and decoupled Rukhadze–Hata breakthrough (μ_2 ≤ 3.527898 full L_M, μ_2^{bare} ≤ 3.377684) ★ (Written proof · Phase 28)
   - improves: [GF-64](results.md#gf-64) Translate-robust Rukhadze–Hata and P_1 Jacobi bounds (μ_2 ≤ 4.764573), Toeplitz 5-regime diagnostic and positivity traps, and unconditional L^2 log L / short-window (a > 1/3) GF-52 disjunctivity ★ (Written proof · Phase 27)
-    - improves: [GF-50](results.md#gf-50) Prime-centered BBP Hankel determinants for ln 2: kernel-verified p-adic pole and nonvanishing, exact Cauchy-block cancellation, Uvarov–Christoffel collapse, reset barrier, and π/e/ζ(3) extensions ★ (Lean + written deduction · Phase 26)
+    - improves: [GF-50](results.md#gf-50) Prime-centered BBP Hankel determinants for ln 2: kernel-verified p-adic pole and nonvanishing, exact Cauchy-block cancellation, Uvarov–Christoffel collapse, reset barrier, and π, e, and ζ(3) extensions ★ (Lean + written deduction · Phase 26)
   - improves: [GF-60](results.md#gf-60) Systematic discovery of polynomial-kernel, integer-Chebyshev, and unrounded multipole expansions for ln 2 and π, spectral-radius extremal ceiling, and exact prime-band / CC-50 laws ★ (Written proof · Phase 27)
     - improves: [CC-43](results.md#cc-43) Universal balanced completeness for algebraic logarithmic trace sources (Written proof · Phase 16)
       - improves: [CC-41](results.md#cc-41) Cyclotomic trace sources with half-integral binary exponents (Written proof · Phase 15)
@@ -1430,6 +1432,7 @@ This achieves asymptotic denominator rate at most (ln 2)/(2 ln(1 + √2)) ≈ 0.
 - [GF-90](results.md#gf-90) Geometric and factorial laws for convergence frontiers (Written proof · Phase 30)
 - [GF-89](results.md#gf-89) Disagreement counts for coupled logarithm and lacunary frontiers (Written proof · Phase 30)
 - [GF-88](results.md#gf-88) Taylor innovation and single-term correction laws for the logarithm of two (Written proof · Phase 30)
+- [CC-75](results.md#cc-75) Primary-source audit of external inputs, qualitative transcendence of pi/e from external Lean independence, outward rounding of mu(pi), and certified arithmetic transition bounds for BC-14, BC-15, BC-19, BC-20 † (Written proof · Phase 83)
 - [CC-50](results.md#cc-50) Legendre–Bezout linear windows, nearest-grid identification and the window–denominator barrier for ln 2 (Written proof · Phase 17)
 - [GF-40](results.md#gf-40) Joint-BBP numerator bound and barriers for ln 2, algebraic carry-complexity bounds, 4-state transducer nonnormality of E_+(8), and unconditional elimination of (H2) for E_+ (Written proof · Phase 24)
 - [CC-39](results.md#cc-39) Rational ambiguity in eventual upper-band data (Written proof · Phase 15)
@@ -1491,6 +1494,8 @@ With zero external inputs across all core theorems (131,901 exact checks): (1) *
 - [GF-491](results.md#gf-491) Universal base-3 triple (x, 4x, 7x) three-digit recurrence, Marcovecchio logarithmic bounds for ln 2, anchored (L_q, S_{q−1}) Theorem A steering exclusion through q = 243, linear O(D) joint-word collapse, and paired-log engine scorer ★ (Written proof · Phase 54)
 - [GF-601](results.md#gf-601) Joint base-b digit tails: equivalence of Q-linear independence, infinite torus projections, and density-one d-fold sumset dilations (Lean + written deduction · Phase 81)
 - [GF-589](results.md#gf-589) Uniform count of exceptional multipliers in every translated interval (Lean + written deduction · Phase 78)
+- [GF-613](results.md#gf-613) Exact Pisot-free orbit-constant criterion, lacunary quartic approximation bounds 3 <= mu_4(x^4) <= 11/3 with Gap-Lemma refutation, and 3-adic tower sparsity and Hensel indistinguishability for pi/(2e) (Written proof · Phase 83)
+- [GF-610](results.md#gf-610) Power-saving exceptional-multiplier coverage for joint limit sums, sparse-axis resolution obstruction, and unconditional quartic power-tuple horizon (Written proof · Phase 83)
 - [GF-608](results.md#gf-608) General degree-d Pisot-free greedy-orbit separation 1/(C Q^(2d-1)), exact cubic Liouville exponent 3, and primary-source dossiers for BC-14, BC-15, BC-19, BC-20 (Written proof · Phase 82)
 - [GF-605](results.md#gf-605) Explicit finite-horizon joint torus coverage, cubic power-tuple window theorem, and O(1/log M) exceptional multiplier density in every fixed dimension (Written proof · Phase 82)
 - [GF-603](results.md#gf-603) Exact nonsquare Liouville exponent 3, Tribonacci Pisot shift separation T1–T3, golden-mean 1/(7Q³) upgrade, and dossiers for BC-14, BC-15, BC-19, BC-20 (Written proof · Phase 81)
@@ -1766,6 +1771,10 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [LS-17](results.md#ls-17) Avoiding the algebraic closure of a prescribed countable field (Lean · Phase 76)
   - improves: [LS-13](results.md#ls-13) Unequal rational forms and the diagonal of log 2 (Lean · Phase 75)
 - [LS-20](results.md#ls-20) Exchangeable color orderings and moments over the remaining pool (Lean · Phase 77)
+- [LS-38](results.md#ls-38) One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward (Lean + written deduction · Phase 83)
+- [LS-35](results.md#ls-35) Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination (Lean + written deduction · Phase 83)
+- [LS-34](results.md#ls-34) Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition (Lean + written deduction · Phase 83)
+- [LS-33](results.md#ls-33) Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1: scalar equivalences, joint lattice classification, and exclusion of ln 2 (Lean + written deduction · Phase 83)
 - [LS-32](results.md#ls-32) Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S') (Lean + written deduction · Phase 82)
 - [LS-31](results.md#ls-31) Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S) (Lean + written deduction · Phase 82)
 - [LS-30](results.md#ls-30) Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition (Lean + written deduction · Phase 82)
@@ -1786,6 +1795,8 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [GF-270](results.md#gf-270) Disproof of R_G ≥ M_G, two-term dyadic group classification, sharp overlap/open-group polylog synthesis (μ = Ω = 2, C_t ≤ 1), universal Ω ≤ 2 squared-log floor and partition trade-offs (Written proof · Phase 42)
 - [GF-248](results.md#gf-248) Odd-denominator conservation of the unfinished aggregate, the 0.72 N compression barrier and the positional bound \|U_N\| ≥ (1 − o(1)) N / log N (Written proof · Phase 41)
 - [GF-247](results.md#gf-247) Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) (Written proof · Phase 41)
+- [LS-37](results.md#ls-37) Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S') (Written proof · Phase 83)
+- [LS-36](results.md#ls-36) Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness (Written proof · Phase 83)
 - [LS-27](results.md#ls-27) Selection-cost laws for {0}, Q + Z, C_gamma and the LS-22 residual image, A-route floors, and carry-over thin grouping (Written proof · Phase 80)
 - [LS-22](results.md#ls-22) Growing-gap thin repair and limitation of size-only obstructions (Written proof · Phase 78)
 - [LS-21](results.md#ls-21) Binary steering obstruction for thin logarithm partitions (Written proof · Phase 78)

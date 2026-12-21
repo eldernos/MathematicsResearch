@@ -8,8 +8,8 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 19 | 49 |
-| Public claims without a paper | 3 | 5 |
+| Preprints not yet published after refereeing | 20 | 50 |
+| Public claims without a paper | 4 | 5 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
 
@@ -29,9 +29,9 @@ Owner's own manuscript; no stable URL recorded in the registry.
 
 ### Jörg Arndt, *On computing the generalized Lambert series*
 
-**Source:** [arXiv:1202.6525](https://arxiv.org/abs/1202.6525) · **Last checked:** 2026-12-17
+**Source:** [arXiv:1202.6525](https://arxiv.org/abs/1202.6525) · **Last checked:** 2026-12-21
 
-arXiv has a later version v3; the registry does not state which version it uses.
+Author's copy carries v3 stamp (June 2012, https://www.jjj.de/pub/arndt-lambert-2012.06.26.pdf); main Lambert identity is a Rogers–Fine instance and v3 addendum credits Agarwal (1993). Kept as preprint pending exact Gosper locator check in GF-284 (Phase 83 F4).
 
 **Results resting on it:** [GF-284](results.md#gf-284)
 
@@ -45,11 +45,11 @@ arXiv has a later version v3; the registry does not state which version it uses.
 
 <a id="borwein-bradley-zeta21"></a>
 
-### Jonathan M. Borwein; David M. Bradley, *Row for 672 ζ(3) (carma Zeta21 preprint, page 6)*
+### Jonathan M. Borwein; David M. Bradley, *Thirty-two Goldbach Variations (carma Zeta21 / arXiv:math/0502034v2, §1.4 p. 6)*
 
-**Source:** carma Zeta21 preprint · **Last checked:** 2026-12-17
+**Source:** [carma Zeta21 preprint / arXiv:math/0502034v2](https://carmamaths.org/resources/jon/Preprints/Papers/Published-InPress/Zeta21/z21.pdf#page=6) · **Last checked:** 2026-12-21
 
-Exact title and URL not recorded in the registry.
+Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on both carma PDF and arXiv:math/0502034v2 §1.4 p. 6 (authors credit Broadhurst). Published in Int. J. Number Theory 2 (2006), 65–103, DOI 10.1142/S1793042106000383; kept as preprint until the published page/row is compared directly (Phase 83 F4).
 
 **Results resting on it:** [GF-261](results.md#gf-261)
 
@@ -67,9 +67,9 @@ No journal reference found on arXiv.
 
 ### Yann Bugeaud, *B′*
 
-**Source:** [arXiv:2209.00275](https://arxiv.org/abs/2209.00275) · **Last checked:** 2026-12-17
+**Source:** [arXiv:2209.00275](https://arxiv.org/abs/2209.00275) · **Last checked:** 2026-12-21
 
-The arXiv title is B′. Neither arXiv nor Crossref shows a journal version (checked 17 December 2026).
+Published in Publ. Math. Debrecen 103 (2023), 499–533, DOI 10.5486/PMD.2023.9661 (arXiv journal fields remain blank). Kept as preprint until Theorem 1.1(1.2) is compared on an accessible published copy (Phase 83 F4).
 
 **Results resting on it:** [CC-64](results.md#cc-64) · [CC-66](results.md#cc-66)
 
@@ -77,11 +77,11 @@ The arXiv title is B′. Neither arXiv nor Crossref shows a journal version (che
 
 ### Yuchen Ding; Huixi Li; Zihan Zhang, *Almost additive complements and cancellation between divisor sums of adjacent dimensions*
 
-**Source:** [arXiv:2612.11137v2](https://arxiv.org/abs/2612.11137v2) · **Last checked:** 2026-12-20
+**Source:** [arXiv:2612.11137v2](https://arxiv.org/abs/2612.11137v2) · **Last checked:** 2026-12-21
 
-Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026; middle author Huixi Li verified on v2.tex lines 38–39 during Phase 81 Package G). Theorem 1.4, Lemma 3.3, §§4.2–5.2 (Proposition 5.2 Bombieri–Vinogradov, Corollary 5.1, τ = 1/16) and §7.3 audited on v2.tex; the sieve correlation proof remains an external preprint leaf and all consequences in GF-596 and CC-73 are strictly conditional.
+Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026; middle author Huixi Li verified on v2.tex SHA-256 1ca6cf34... during Phase 81 Package G and re-verified in Phase 83 F4). Theorem 1.4, Lemma 3.3, §§4.2–5.2 (Proposition 5.2 Bombieri–Vinogradov, Corollary 5.1, τ = 1/16, c(2) ≤ 1/4) and §7.3 audited on v2.tex; the sieve correlation proof remains an external preprint leaf and all consequences in GF-596, CC-73, CC-74, and CC-75 are strictly conditional.
 
-**Results resting on it:** [CC-73](results.md#cc-73) · [CC-74](results.md#cc-74) · [GF-596](results.md#gf-596)
+**Results resting on it:** [CC-73](results.md#cc-73) · [CC-74](results.md#cc-74) · [CC-75](results.md#cc-75) · [GF-596](results.md#gf-596)
 
 <a id="dusart-2010"></a>
 
@@ -115,7 +115,7 @@ Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6.
 
 ### Shawn Krisman, *Ridout's theorem for logarithms of rational numbers: the denominator form*
 
-**Source:** [Hexagon 2612.00577v1](https://hexagonmath.org/pdf/2612.00577v1) · **Last checked:** 2026-12-17
+**Source:** [Hexagon 2612.00577v1](https://hexagonmath.org/pdf/2612.00577v1) · **Last checked:** 2026-12-21
 
 **Results resting on it:** [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-538](results.md#gf-538)
 
@@ -123,19 +123,31 @@ Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6.
 
 ### Kaisa Matomäki; Maksym Radziwiłł, *Multiplicative functions in short intervals II*
 
-**Source:** [arXiv:2007.04290](https://arxiv.org/abs/2007.04290) · **Last checked:** 2026-12-17
+**Source:** [arXiv:2007.04290](https://arxiv.org/abs/2007.04290) · **Last checked:** 2026-12-21
 
-Neither arXiv nor Crossref shows a journal version (checked 17 December 2026).
+Author publication list (item 42, https://users.utu.fi/ksmato/publications/) still marks this as a preprint, distinct from the multi-author Higher uniformity II (checked 21 December 2026, Phase 83 F4).
 
 **Results resting on it:** [GF-43](results.md#gf-43) · [GF-53](results.md#gf-53) · [GF-56](results.md#gf-56) · [GF-237](results.md#gf-237) · [GF-239](results.md#gf-239) · [GF-272](results.md#gf-272)
+
+<a id="openai-prime-gaps-2026"></a>
+
+### OpenAI, *Positive lower density of large prime gaps (25 Sep 2026)*
+
+**Source:** [commit adc7f1241b42e322a6451854ab7e4b4c146bf78a](https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf) · **Last checked:** 2026-12-21
+
+434,255-byte PDF (SHA-256 7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed), separated from openai-math-2026 in Phase 83 F4. Theorem 1.1 and Lemmas 5.2–5.3 audited on primary PDF (ordinary Bombieri–Vinogradov, τ = 1/8, lower proportion on initial segments of prime indices with right gap > C log p_n). Unrefereed repository preprint.
+
+**Results resting on it:** [CC-73](results.md#cc-73) · [CC-74](results.md#cc-74) · [CC-75](results.md#cc-75)
 
 <a id="ringer-2026"></a>
 
 ### Stefan Ringer, *The Erdős–Borwein constant and the digits of Lambert series*
 
-**Source:** [Hexagon 2612.01141v1](https://hexagonmath.org/pdf/2612.01141v1) · **Last checked:** 2026-12-17
+**Source:** [Hexagon 2612.01141v1](https://hexagonmath.org/pdf/2612.01141v1) · **Last checked:** 2026-12-21
 
-**Results resting on it:** [CC-51](results.md#cc-51) · [CC-52](results.md#cc-52) · [CC-53](results.md#cc-53) · [CC-54](results.md#cc-54) · [CC-55](results.md#cc-55) · [CC-56](results.md#cc-56) · [CC-57](results.md#cc-57) · [CC-58](results.md#cc-58) · [CC-59](results.md#cc-59) · [CC-60](results.md#cc-60) · [CC-61](results.md#cc-61) · [CC-62](results.md#cc-62) · [CC-64](results.md#cc-64) · [CC-65](results.md#cc-65) · [CC-66](results.md#cc-66) · [CC-68](results.md#cc-68) · [CC-69](results.md#cc-69) · [CC-73](results.md#cc-73) · [CC-74](results.md#cc-74)
+v1 (10 Dec 2026, PDF SHA-256 06c876abc267bcca5d74d520fce421464077db5432a3253a829be6d61201711c); attempted v2 URL returned HTTP 404 (checked 21 December 2026, Phase 83 F4). Kept as preprint.
+
+**Results resting on it:** [CC-51](results.md#cc-51) · [CC-52](results.md#cc-52) · [CC-53](results.md#cc-53) · [CC-54](results.md#cc-54) · [CC-55](results.md#cc-55) · [CC-56](results.md#cc-56) · [CC-57](results.md#cc-57) · [CC-58](results.md#cc-58) · [CC-59](results.md#cc-59) · [CC-60](results.md#cc-60) · [CC-61](results.md#cc-61) · [CC-62](results.md#cc-62) · [CC-64](results.md#cc-64) · [CC-65](results.md#cc-65) · [CC-66](results.md#cc-66) · [CC-68](results.md#cc-68) · [CC-69](results.md#cc-69) · [CC-73](results.md#cc-73) · [CC-74](results.md#cc-74) · [CC-75](results.md#cc-75)
 
 <a id="tao-teravainen-2025"></a>
 
@@ -191,7 +203,7 @@ arXiv posting of the same result as Hexagon 2612.00356.
 
 ### Yin-Kai Yu, *Ridout's theorem for π*
 
-**Source:** [arXiv:2612.11441v1](https://arxiv.org/abs/2612.11441v1) · **Last checked:** 2026-12-17
+**Source:** [arXiv:2612.11441v1](https://arxiv.org/abs/2612.11441v1) · **Last checked:** 2026-12-21
 
 **Results resting on it:** [GF-530](results.md#gf-530) · [GF-533](results.md#gf-533)
 
@@ -217,6 +229,16 @@ Used strictly as a Conditional / External-GRH input; URL inferred from the repos
 
 **Results resting on it:** [GF-56](results.md#gf-56)
 
+<a id="openai-euler-pi-2026"></a>
+
+### OpenAI, *Algebraic independence of e and π (family 382, EulerPi.lean)*
+
+**Source:** [commit 0a7d702ba75db81ba09de7600adeefcd637588c1](https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Exponential/EulerPi.lean) · **Last checked:** 2026-12-21
+
+Direct Lean 4 declaration AlgebraicIndependent ℚ ![Real.exp 1, Real.pi] (family 382), separated from general openai-math-2026 in Phase 83 F4. Andrew Sutherland's 19 Dec 2026 verification report (https://math.mit.edu/~drew/schanuel/index.html#algebraicindependenceepi) records passing per-target standard-axiom/kernel checks and supplementary full-closure lean4lean replay (while single-process fresh Lean replay ran out of memory). External kernel-checking and refereed publication remain distinct facts.
+
+**Results resting on it:** [CC-75](results.md#cc-75)
+
 <a id="openai-math-2026"></a>
 
 ### OpenAI, *OpenAI math (OAI.NumberTheory.ABC.Main and related Lean developments)*
@@ -225,7 +247,7 @@ Used strictly as a Conditional / External-GRH input; URL inferred from the repos
 
 Public repository claim at a pinned commit, 12 Dec 2026; repository URL not recorded in the registry.
 
-**Results resting on it:** [CC-74](results.md#cc-74) · [GF-555](results.md#gf-555) · [GF-560](results.md#gf-560)
+**Results resting on it:** [GF-555](results.md#gf-555) · [GF-560](results.md#gf-560)
 
 ## Published after refereeing
 

@@ -2201,3 +2201,15 @@ folders = ["notes/phase82", "reviews/phase82"]
 receipts = []
 lean_modules = ["Phase82ExposureMartingale", "Phase82Extensions", "Phase82MovingWindow"]
 results = ["LS-30", "LS-31", "LS-32", "GF-605", "GF-606", "GF-607", "GF-608", "GF-609", "CC-74"]
+
+[[phase]]
+key = "phase-83"
+kind = "phase"
+number = 83
+title = "Phase 83"
+headline = "Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-verified irrationality of ln 2 (LS-33), countable real-analytic images and derivative descent (LS-34), unconditional real-closed and combined (exp, ln)-closed extensions via Sylvester resultants (LS-35), blind reconstructions of F(C) under (S) (LS-36) and nonlinear normality under (S') (LS-37), and one common log-series factor for every prescribed classical constant (LS-38) — backed by 59 new kernel-verified Lean 4 declarations (49 manifest theorems/lemmas) across three modules — paired with power-saving joint multiplier coverage and initialized ternary Stoneham word inversion (GF-610–GF-611), simultaneous odd-CRT multi-slot prime-pool obstructions and coupled shift-averaged bridges (GF-612), exact Pisot orbit-constant criteria, quartic Liouville bounds with Gap-Lemma refutation, and 3-adic Hensel indistinguishability (GF-613), primary-source external-input audits and qualitative pi/e transcendence (CC-75), and the Second Programme Review with Phase 84+ agenda."
+review = "review/phases/83.html"
+folders = ["notes/phase83", "reviews/phase83"]
+receipts = []
+lean_modules = ["Phase83AnalyticAlgebraic", "Phase83FieldReduction", "Phase83ShellAssembly"]
+results = ["LS-33", "LS-34", "LS-35", "LS-36", "LS-37", "LS-38", "GF-610", "GF-611", "GF-612", "GF-613", "CC-75"]

@@ -1644,7 +1644,7 @@ headline_statement = "Exact sharp minimum translate moduli (m = 7, 13, 7 all rea
 coverage_status = "unformalized"
 lean_declarations = []
 missing_infinite_deductions = ["Formalize the combinatorial grid-window lemma and Markov translate-automaton exclusions, the Chebyshev-moment π² enclosure and moving-origin exclusion, orbit-level sharpness of radixDiscrepancy_descent, and the sharp D^-(x; 16) < 1/3 theorem."]
-external_analytic_dependencies = ["Zeilberger–Zudilin (2020), μ(π) ≤ 7.103205334137", "Bailey–Borwein–Plouffe (1997) hexadecimal formula for π"]
+external_analytic_dependencies = ["Zeilberger–Zudilin (2020), μ(π) < 7.103205334138", "Bailey–Borwein–Plouffe (1997) hexadecimal formula for π"]
 remaining_obligations = ["Identify which translate π + k/7 carries three base-4 digits or prove D^-(π; 16) < 1/3 for π itself."]
 
 [[result]]

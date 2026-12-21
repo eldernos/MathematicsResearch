@@ -89,6 +89,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 80](#phase-80) |  | 9 | 3 |
 | [Phase 81](#phase-81) |  | 8 | 4 |
 | [Phase 82](#phase-82) |  | 9 | 3 |
+| [Phase 83](#phase-83) |  | 11 | 3 |
 
 <a id="checkpoint-1"></a>
 
@@ -1064,3 +1065,15 @@ Simultaneous transcendence, class-sum algebraic independence, and exact adaptive
 **Results:** [LS-30](results.md#ls-30) · [LS-31](results.md#ls-31) · [LS-32](results.md#ls-32) · [GF-605](results.md#gf-605) · [GF-606](results.md#gf-606) · [GF-607](results.md#gf-607) · [GF-608](results.md#gf-608) · [GF-609](results.md#gf-609) · [CC-74](results.md#cc-74)
 
 **Lean modules first added:** [Phase82ExposureMartingale](../NormalityChecker/Phase82ExposureMartingale.lean) · [Phase82Extensions](../NormalityChecker/Phase82Extensions.lean) · [Phase82MovingWindow](../NormalityChecker/Phase82MovingWindow.lean)
+
+<a id="phase-83"></a>
+
+## Phase 83
+
+Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-verified irrationality of ln 2 (LS-33), countable real-analytic images and derivative descent (LS-34), unconditional real-closed and combined (exp, ln)-closed extensions via Sylvester resultants (LS-35), blind reconstructions of F(C) under (S) (LS-36) and nonlinear normality under (S') (LS-37), and one common log-series factor for every prescribed classical constant (LS-38) — backed by 59 new kernel-verified Lean 4 declarations (49 manifest theorems/lemmas) across three modules — paired with power-saving joint multiplier coverage and initialized ternary Stoneham word inversion (GF-610–GF-611), simultaneous odd-CRT multi-slot prime-pool obstructions and coupled shift-averaged bridges (GF-612), exact Pisot orbit-constant criteria, quartic Liouville bounds with Gap-Lemma refutation, and 3-adic Hensel indistinguishability (GF-613), primary-source external-input audits and qualitative pi/e transcendence (CC-75), and the Second Programme Review with Phase 84+ agenda.
+
+[notes/phase83](../notes/phase83) · [reviews/phase83](../reviews/phase83)
+
+**Results:** [LS-33](results.md#ls-33) · [LS-34](results.md#ls-34) · [LS-35](results.md#ls-35) · [LS-36](results.md#ls-36) · [LS-37](results.md#ls-37) · [LS-38](results.md#ls-38) · [GF-610](results.md#gf-610) · [GF-611](results.md#gf-611) · [GF-612](results.md#gf-612) · [GF-613](results.md#gf-613) · [CC-75](results.md#cc-75)
+
+**Lean modules first added:** [Phase83AnalyticAlgebraic](../NormalityChecker/Phase83AnalyticAlgebraic.lean) · [Phase83FieldReduction](../NormalityChecker/Phase83FieldReduction.lean) · [Phase83ShellAssembly](../NormalityChecker/Phase83ShellAssembly.lean)

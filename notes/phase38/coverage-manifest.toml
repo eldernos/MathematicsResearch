@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 835
-count_representation_synthesis = 203
-count_transfer_tool = 180
+total = 846
+count_representation_synthesis = 208
+count_transfer_tool = 183
 count_cancellation_rationalization = 72
-count_limitation = 111
+count_limitation = 114
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4192,3 +4192,58 @@ reason = "Exact 3-adic partial-sum branch hitting criterion and low-degree Pade 
 id = "CC-74"
 category = "limitation"
 reason = "Primary-source verification of Ringer v1, Ding-Li-Zhang v2, and OpenAI2026, two-point barrier for pushed Lambert onsets, and prime-subseries notation audit."
+
+[[entry]]
+id = "LS-33"
+category = "representation_synthesis"
+reason = "Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1 with scalar equivalences, joint lattice classification, and exclusion of ln 2."
+
+[[entry]]
+id = "LS-34"
+category = "representation_synthesis"
+reason = "Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition."
+
+[[entry]]
+id = "LS-35"
+category = "representation_synthesis"
+reason = "Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination."
+
+[[entry]]
+id = "LS-36"
+category = "representation_synthesis"
+reason = "Blind reconstruction of uncountable background-generated coefficient field F(C) normality under schedule (S) and S_0 entropy sharpness."
+
+[[entry]]
+id = "LS-37"
+category = "representation_synthesis"
+reason = "Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S')."
+
+[[entry]]
+id = "LS-38"
+category = "transfer_tool"
+reason = "One odd log-series factor for every prescribed classical constant with multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward."
+
+[[entry]]
+id = "GF-610"
+category = "transfer_tool"
+reason = "Power-saving exceptional-multiplier coverage for joint limit sums, sparse-axis resolution obstruction, and unconditional quartic power-tuple horizon."
+
+[[entry]]
+id = "GF-611"
+category = "transfer_tool"
+reason = "Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3)."
+
+[[entry]]
+id = "GF-612"
+category = "limitation"
+reason = "Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges."
+
+[[entry]]
+id = "GF-613"
+category = "limitation"
+reason = "Exact Pisot-free orbit-constant criterion, lacunary quartic approximation bounds with Gap-Lemma refutation, and 3-adic tower sparsity and Hensel indistinguishability for pi/(2e)."
+
+[[entry]]
+id = "CC-75"
+category = "limitation"
+reason = "Primary-source audit of external inputs, qualitative transcendence of pi/e from external Lean independence, outward rounding of mu(pi), and certified arithmetic transition bounds for BC-14, BC-15, BC-19, BC-20."
