@@ -575,3 +575,37 @@ input_sources = []
 computation = ["notes/phase80/Costs/checker.py"]
 depends_on = ["LS-22", "LS-23", "LS-24", "LS-25", "LS-26"]
 related = ["LS-12", "LS-21"]
+
+[[result]]
+id = "LS-28"
+title = "One-slot-per-block moving-window selector: Θ(X/log X) cost on C_gamma and o(X/L) conditional second-moment cost on Psi in all bases"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "For every nonempty compact set C ⊂ ℝ of upper box dimension zero, choosing one independent uniform odd slot per complete block of width w_r = max(1, ⌊K_r/3⌋) in each shell [3ʳ, 3^(r+1)) yields almost surely a single infinite odd-index selector D ⊆ 𝒪 \\ {1} of deterministic zero density d_D(X) = o(X) such that y − U(D) is uniformly normal in every integer base b ≥ 2 over y ∈ C. The common moving-block lemma bounds ∑_{N ≤ αn < 3N} max_{d ∈ F} |M_n(d)| = O_{b,h,F}(N K^(−1/8)) across variable complete retained blocks in every base b ≥ 2. Consequently: (1) on the rapid-decay set C_γ of LS-23, the same selector achieves d_D(X) = Θ(X / log X) on every prefix in every integer base b ≥ 2 (removing LS-27's diverging (log log X)^θ factor); (2) under schedule (S′) with K_r = o(r), a conditional second-moment concentration bound breaks the BA-315 independent-bit floor ω(X / L) to achieve d_D(X) = Θ(X / (L(X) √(log L(X)))) = o(X / L(X)) on both the fixed LS-22 residual image Ψ and its carry-over variant (and their union); (3) deterministic extraction and computability hold from certified small covers, while no computable selector serves every compact C of upper box dimension zero."
+scope = "The finite slot-partition bijection, complete-block retention in moving windows, ceiling-grid endpoint ordering, and deterministic prefix count bounds are kernel-verified in Phase81BlockPartitions.lean (audited PASS in reviews/phase81/AB-lean-review.md). The moving-block stationary-phase bound (§3), Azuma–Hoeffding and conditional second-moment concentration (§§4–5), Borel–Cantelli existence, and effectivity dichotomy (§7) are paper proofs independently audited in reviews/phase81/A-independent.md (5,674,243 Hail checks) and A-review.md. Optimal cost on C_γ between Ω(log log X) and Θ(X / log X) and log*-admissibility on Ψ remain open."
+lean = ["NormalityChecker.Phase81BlockPartitions.slot_partition", "NormalityChecker.Phase81BlockPartitions.complete_block_retained", "NormalityChecker.Phase81BlockPartitions.grid_endpoints", "NormalityChecker.Phase81BlockPartitions.selected_prefix"]
+proof = ["notes/phase81/Selector/README.md", "notes/phase81/Results.md"]
+inputs = ["Azuma–Hoeffding inequality and first Borel–Cantelli lemma on paper."]
+input_sources = []
+computation = ["notes/phase81/Selector/checker.py"]
+depends_on = ["LS-25", "LS-26", "LS-27"]
+related = ["LS-23", "LS-29"]
+
+[[result]]
+id = "LS-29"
+title = "Uniform-density-zero block-permutation partition normal on every proper union, bounded nonconstant pattern, and finite joint tuple in all bases"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean+paper"
+statement = "For every nonempty compact set C ⊂ ℝ of upper box dimension zero (C₀ = C ∪ {0}), independent uniform label permutations on every full width-w_r block of shell [3ʳ, 3^(r+1)) deterministically partition all positive odd integers 𝒪 into infinite classes (D_i)_{i ≥ 0} with uniform asymptotic density zero: sup_i d_{D_i}(X) ≤ (3/2)√X + 3X/(2 w_{⌊r/2⌋+1}) + r + 1 for 3ʳ ≤ X < 3^(r+1) (Θ(X / ln X) on C_γ; Θ(X g(L)/L) on Ψ; O(log X) births escaping LS-18 and LS-21). Combining the exact sampling-without-replacement second-moment bound and martingale reduction with LS-28's common moving-block lemma (§3, unconditionally discharging (H_A) under (S)), one probability-one event Ω* makes: (1) every nonempty proper binary union U(E_S) (satisfying U(E_S) + U(E_{ℕ\\S}) = ln 2) absolutely normal after adding any y ∈ C₀; (2) every bounded nonconstant integer pattern y + ∑_i c_i U(D_i) absolutely normal in every integer base b ≥ 2, uniformly over y ∈ C₀ and c ∈ P(H, u, v) for each fixed stratum (b, h, H, u, v); and (3) every fixed finite tuple of distinct class sums jointly normal in every integer base b ≥ 2. By contrast, complements of late singletons track ln 2 (refuting unrestricted pattern-uniformity without a fixed disagreement pair), and the B-law has method floor Ω(X / ln X) per class, leaving the all-thin log* X target open."
+scope = "The finite sampling-without-replacement second-moment identity, frequent-value threshold, conditional sampling-loss bound, deterministic shellLabel partition/block/count bounds, block-in-window existence, and shell-sum bound are kernel-verified in Phase81BlockPartitions.lean (14 B declarations, audited PASS in reviews/phase81/AB-lean-review.md). The filtration, Azuma–Hoeffding union bound (Zhao 2022, Thm 9.2.8), A §3 discharge, multidimensional Weyl joint normality (Kuipers–Niederreiter 1974, Ch. 1 §6 Thm 6.2), and diagonal ln 2 controls are paper proofs audited in reviews/phase81/B-independent.md, B-review.md, and B-recheck-1.md (114 exact Hail checks). Changes no benchmark status for BC-09 (ln 2)."
+lean = ["NormalityChecker.Phase81BlockPartitions.normSq_sum_eq_sum_sum", "NormalityChecker.Phase81BlockPartitions.sum_powersetCard_normSq", "NormalityChecker.Phase81BlockPartitions.avg_normSq_powersetCard", "NormalityChecker.Phase81BlockPartitions.exists_frequent_value", "NormalityChecker.Phase81BlockPartitions.sampling_loss_lt", "NormalityChecker.Phase81BlockPartitions.shellLabel", "NormalityChecker.Phase81BlockPartitions.shellLabel_lt", "NormalityChecker.Phase81BlockPartitions.shellLabel_inj_of_div_eq", "NormalityChecker.Phase81BlockPartitions.card_shellLabel_block", "NormalityChecker.Phase81BlockPartitions.card_shellLabel_le", "NormalityChecker.Phase81BlockPartitions.exists_block_in_window", "NormalityChecker.Phase81BlockPartitions.shell_sum_le"]
+proof = ["notes/phase81/Partitions/README.md", "notes/phase81/Results.md"]
+inputs = ["Y. Zhao, MIT 18.226 Probabilistic Methods in Combinatorics (Fall 2022), Theorem 9.2.8 (Azuma–Hoeffding inequality).", "L. Kuipers and H. Niederreiter, Uniform Distribution of Sequences (Wiley, 1974), Chapter 1, §3 Theorem 3.2 and §6 Theorem 6.2, Eq. (6.2), p. 48 (multidimensional Weyl criterion)."]
+input_sources = []
+computation = ["notes/phase81/Partitions/checker.py"]
+depends_on = ["LS-28"]
+related = ["LS-15", "LS-16", "LS-19", "LS-21", "LS-22"]

@@ -235,6 +235,7 @@ roots = [
   "NormalityChecker.Phase77Exchange",
   "NormalityChecker.Phase77Repair",
   "NormalityChecker.Phase80SelectorWindow",
+  "NormalityChecker.Phase81BlockPartitions",
 ]
 
 [[lean_lib]]
@@ -402,6 +403,9 @@ roots = [
   "NormalityChecker.Phase79TailsTransfer",
   "NormalityChecker.Phase80LambertObservables",
   "NormalityChecker.Phase80PrimeOrder",
+  "NormalityChecker.Phase81AnalyticDeform",
+  "NormalityChecker.Phase81JointTails",
+  "NormalityChecker.Phase81RatesTransfer",
   "NormalityChecker.PositivePowerRadix",
   "NormalityChecker.PositiveSummation",
   "NormalityChecker.PowerSumPeeling",

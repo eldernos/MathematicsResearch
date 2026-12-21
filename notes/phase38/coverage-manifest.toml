@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 818
-count_representation_synthesis = 196
-count_transfer_tool = 173
+total = 826
+count_representation_synthesis = 199
+count_transfer_tool = 177
 count_cancellation_rationalization = 72
-count_limitation = 108
+count_limitation = 109
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4106,3 +4106,43 @@ reason = "Wallis-exponential Cauchy-product deformation for pi/e: sharp coeffici
 id = "CC-72"
 category = "transfer_tool"
 reason = "Effective Lambert observable ledgers, universal word-TV and W_1 floors, coarse-modulus aliasing, and strided CC-71 transfer for CC-69."
+
+[[entry]]
+id = "LS-28"
+category = "representation_synthesis"
+reason = "One-slot-per-block moving-window selector giving Theta(X/log X) on C_gamma and conditional second-moment o(X/L) on Psi in all bases."
+
+[[entry]]
+id = "LS-29"
+category = "representation_synthesis"
+reason = "Uniform-density-zero block-permutation partition normal on every proper union, bounded nonconstant pattern, and finite joint tuple in all bases."
+
+[[entry]]
+id = "GF-600"
+category = "representation_synthesis"
+reason = "Prefix-pool prime permutations: exact 1 - alpha cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew."
+
+[[entry]]
+id = "GF-601"
+category = "transfer_tool"
+reason = "Joint base-b digit tails: equivalence of Q-linear independence, infinite torus projections, and density-one d-fold sumset dilations."
+
+[[entry]]
+id = "GF-602"
+category = "transfer_tool"
+reason = "Ternary Stoneham alpha_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control."
+
+[[entry]]
+id = "GF-603"
+category = "transfer_tool"
+reason = "Exact nonsquare Liouville exponent 3, Tribonacci Pisot shift separation T1-T3, golden-mean 1/(7Q^3) upgrade, and four constant dossiers."
+
+[[entry]]
+id = "GF-604"
+category = "limitation"
+reason = "Arbitrary-order Wallis-exponential deformations of pi/e: falling-factorial diagonal, sharp r + 1/2 weight exponent, differential order, and 2/3-adic branches."
+
+[[entry]]
+id = "CC-73"
+category = "transfer_tool"
+reason = "Feasible synthetic Lambert onset below 10^12 via pushed score-TV transfer and primary-source Ding-Li-Zhang prime-gap doubling."

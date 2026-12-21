@@ -538,7 +538,7 @@ notes = "Theorem 1 verified directly on both arXiv v1 and the published journal 
 
 [[source]]
 key = "ding-li-zhang-2026"
-authors = "Yuchen Ding; Hongze Li; Zihan Zhang"
+authors = "Yuchen Ding; Huixi Li; Zihan Zhang"
 title = "Almost additive complements and cancellation between divisor sums of adjacent dimensions"
 identifier = "arXiv:2612.11137v2"
 url = "https://arxiv.org/abs/2612.11137v2"
@@ -548,4 +548,4 @@ review_status = "preprint"
 published_ref = ""
 doi = ""
 checked = 2026-12-20
-notes = "Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026). Theorem 1.4 (p. 4) and §7.3 count deduction checked on v2; full §§2–5 sieve proof not independently re-proved here. All consequences in GF-596 are strictly conditional."
+notes = "Unrefereed arXiv preprint (v1 7 Dec 2026, v2 14 Dec 2026; middle author Huixi Li verified on v2.tex lines 38–39 during Phase 81 Package G). Theorem 1.4, Lemma 3.3, §§4.2–5.2 (Proposition 5.2 Bombieri–Vinogradov, Corollary 5.1, τ = 1/16) and §7.3 audited on v2.tex; the sieve correlation proof remains an external preprint leaf and all consequences in GF-596 and CC-73 are strictly conditional."

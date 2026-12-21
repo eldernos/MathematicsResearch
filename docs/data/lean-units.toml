@@ -82,7 +82,7 @@ modules = [
   "LocalizedDenominatorPrimes", "LocalizedSignedAxis", "PeriodicClassification", "Phase74Bessel",
   "Phase75Diagonal", "Phase76Adversary", "Phase76Avoid", "Phase76Partition",
   "Phase76Pool", "Phase76Thin", "Phase76Union", "Phase76UnionForms",
-  "Phase77Exchange", "Phase77Repair", "Phase80SelectorWindow",
+  "Phase77Exchange", "Phase77Repair", "Phase80SelectorWindow", "Phase81BlockPartitions",
 ]
 
 [[unit]]
@@ -146,7 +146,7 @@ modules = [
   "Phase73Graph", "Phase73Recurrence", "Phase73Results", "Phase73Sharp",
   "Phase73Transfer", "Phase74Allocation", "Phase74Blind", "Phase74Grid",
   "Phase74Pair", "Phase75Product", "Phase77Original", "Phase77Score",
-  "Phase77Tag", "Phase78Multipliers", "Phase78PrimeBlocks", "Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer", "Phase80LambertObservables", "Phase80PrimeOrder", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
+  "Phase77Tag", "Phase78Multipliers", "Phase78PrimeBlocks", "Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer", "Phase80LambertObservables", "Phase80PrimeOrder", "Phase81AnalyticDeform", "Phase81JointTails", "Phase81RatesTransfer", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
   "PrimePowerGrid", "ProtectedPole", "RadixWidthLaw", "ReciprocalPeriodicity",
   "RepresentationSynthesis", "RetirementDenominator", "SignedBorrowClosure", "SignedLambertAsymmetry",
   "TaylorInnovationTails", "ToeplitzDeterminants",

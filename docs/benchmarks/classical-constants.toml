@@ -104,7 +104,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Binary D⁺(φ) < 1 holds exactly when, for some K, a positive lower density of n have least Zeckendorf index k(2ⁿ) ≤ K (CC-07)."
-registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598"]
+registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598", "GF-603"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -210,7 +210,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The first N binary digits contain at least a constant times log N transitions, from the finite irrationality exponent μ(π) ≤ 7.1032, far below positive density."
-registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320", "GF-403", "GF-406", "GF-465", "GF-469", "GF-470", "GF-476", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-599"]
+registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320", "GF-403", "GF-406", "GF-465", "GF-469", "GF-470", "GF-476", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-599", "GF-604"]
 external_sources = [
   "Lambert 1761: π is irrational",
   "Lindemann 1882: π is transcendental",
@@ -237,7 +237,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base; the binary bound D⁺(ln 2) ≤ 0.9999 is open. Decoupled prime-centered Rukhadze–Hata forms (GF-72) certify uniform translate-robust μ_2 ≤ 3.527898 across every den(x) ∣ L_M (≥ (0.549810 − o(1)) log_2 N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ (0.569465 − o(1)) log_2 N binary transitions) — improving GF-64's 4.764573 / 0.443981, GF-50's 6.178813 / 0.3806, and CC-05's 0.1966 log_2 N (earlier bounds that were weaker than published irrationality-measure consequences for bare ln 2: Alladi–Robinson 1980, Rukhadze 1987, and Marcovecchio 2009), while remaining single-block O(log N) bounds."
-registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194", "GF-199", "GF-201", "GF-203", "GF-204", "GF-206", "GF-232", "GF-233", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-300", "GF-301", "GF-302", "GF-303", "GF-304", "GF-305", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-326", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17"]
+registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194", "GF-199", "GF-201", "GF-203", "GF-204", "GF-206", "GF-232", "GF-233", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-300", "GF-301", "GF-302", "GF-303", "GF-304", "GF-305", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-326", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17", "LS-29"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
@@ -359,7 +359,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = []
+registry_ids = ["GF-603"]
 external_sources = [
   "Gelfond 1929: e^π is transcendental",
   "Gelfond–Schneider 1934: a^β is transcendental for algebraic a ∉ {0, 1} and algebraic irrational β",
@@ -384,7 +384,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = []
+registry_ids = ["GF-603"]
 external_sources = [
   "Gelfond–Schneider 1934: a^β is transcendental for algebraic a ∉ {0, 1} and algebraic irrational β",
 ]
@@ -410,7 +410,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The irrationality exponent is μ(e) = 2, and from μ = 2 alone one can deduce only about log N binary transitions among the first N digits."
-registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194", "GF-205", "GF-247", "GF-261", "GF-276", "GF-320", "GF-322", "GF-403", "GF-406", "GF-464", "GF-469", "GF-476", "GF-482", "GF-489", "GF-490", "GF-494", "GF-499", "GF-501", "GF-503", "GF-510", "GF-516", "GF-522", "GF-528", "GF-534", "GF-540", "GF-543", "GF-547", "GF-548", "GF-550", "GF-556", "GF-559", "GF-560", "GF-561", "GF-566", "GF-575", "GF-584", "GF-599"]
+registry_ids = ["CC-04", "CC-09", "CC-50", "AC-11", "GF-18", "GF-47", "GF-50", "GF-149", "GF-173", "GF-183", "GF-194", "GF-205", "GF-247", "GF-261", "GF-276", "GF-320", "GF-322", "GF-403", "GF-406", "GF-464", "GF-469", "GF-476", "GF-482", "GF-489", "GF-490", "GF-494", "GF-499", "GF-501", "GF-503", "GF-510", "GF-516", "GF-522", "GF-528", "GF-534", "GF-540", "GF-543", "GF-547", "GF-548", "GF-550", "GF-556", "GF-559", "GF-560", "GF-561", "GF-566", "GF-575", "GF-584", "GF-599", "GF-604"]
 external_sources = [
   "Euler 1744: continued fraction e = [2; 1, 2, 1, 1, 4, 1, 1, 6, …], proving irrationality (and implying μ(e) = 2)",
   "Hermite 1873: e is transcendental",
@@ -479,7 +479,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = []
+registry_ids = ["GF-603"]
 external_sources = [
   "G. V. Chudnovsky 1976: algebraic independence of π and Γ(1/4)",
   "Nesterenko 1996: π, e^π and Γ(1/4) are algebraically independent",
@@ -504,7 +504,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = []
+registry_ids = ["GF-603"]
 external_sources = [
   "G. V. Chudnovsky 1976: algebraic independence of π and Γ(1/3)",
   "Nesterenko 1996: π, e^{π√3} and Γ(1/3) are algebraically independent",
@@ -1252,7 +1252,7 @@ digit_frequency_status = "exact_law"
 barrier_status = "resolved"
 evidence = "lean"
 discrepancy_summary = "Normal in base 2 with a power-saving discrepancy bound (ST-18). Every nonconstant rational polynomial P(α(2, 3)) is normal in base 2 (ST-01), and distinct powers are jointly uniformly distributed (ST-05)."
-registry_ids = ["ST-01", "ST-05", "ST-08", "ST-10", "ST-11", "ST-18", "GF-58", "GF-61", "GF-67", "GF-71", "GF-276", "GF-363", "GF-364", "GF-365", "GF-414", "GF-415", "GF-416", "GF-417", "GF-541", "GF-546"]
+registry_ids = ["ST-01", "ST-05", "ST-08", "ST-10", "ST-11", "ST-18", "GF-58", "GF-61", "GF-67", "GF-71", "GF-276", "GF-363", "GF-364", "GF-365", "GF-414", "GF-415", "GF-416", "GF-417", "GF-541", "GF-546", "GF-602"]
 external_sources = [
   "Stoneham 1973: base-b normality of Stoneham numbers α(b, c) in the cases he treated, including α(2, 3)",
   "Bailey–Crandall 2002: normality of α(b, c) for all coprime b, c ≥ 2",

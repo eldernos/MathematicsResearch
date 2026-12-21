@@ -271,3 +271,7 @@ public import NormalityChecker.Phase79TailsTransfer
 public import NormalityChecker.Phase80LambertObservables
 public import NormalityChecker.Phase80PrimeOrder
 public import NormalityChecker.Phase80SelectorWindow
+public import NormalityChecker.Phase81AnalyticDeform
+public import NormalityChecker.Phase81BlockPartitions
+public import NormalityChecker.Phase81JointTails
+public import NormalityChecker.Phase81RatesTransfer

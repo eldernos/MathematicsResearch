@@ -103,6 +103,9 @@ import NormalityChecker.Phase79LambertTransfer
 import NormalityChecker.Phase79TailsTransfer
 import NormalityChecker.Phase80LambertObservables
 import NormalityChecker.Phase80PrimeOrder
+import NormalityChecker.Phase81AnalyticDeform
+import NormalityChecker.Phase81JointTails
+import NormalityChecker.Phase81RatesTransfer
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

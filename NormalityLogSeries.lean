@@ -22,3 +22,4 @@ import NormalityChecker.Phase76UnionForms
 import NormalityChecker.Phase77Exchange
 import NormalityChecker.Phase77Repair
 import NormalityChecker.Phase80SelectorWindow
+import NormalityChecker.Phase81BlockPartitions

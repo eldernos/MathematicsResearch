@@ -2176,3 +2176,15 @@ folders = ["notes/phase80", "reviews/phase80"]
 receipts = []
 lean_modules = ["Phase80LambertObservables", "Phase80PrimeOrder", "Phase80SelectorWindow"]
 results = ["LS-25", "LS-26", "LS-27", "GF-595", "GF-596", "GF-597", "GF-598", "GF-599", "CC-72"]
+
+[[phase]]
+key = "phase-81"
+kind = "phase"
+number = 81
+title = "Phase 81"
+headline = "One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all bases, discharging a uniform-density-zero partition normal on every proper union, bounded pattern and finite joint tuple (Lean-supported); paired with 1 − α prime-prefix dimension collapse, joint digit-tail equivalence and ternary Stoneham mode-1 reduction, exact μ_sq(x²) = 3 and Tribonacci separation, higher-order π/e deformations, and pushed Lambert onsets plus DLZ prime-gap doubling."
+review = "review/phases/81.html"
+folders = ["notes/phase81", "reviews/phase81"]
+receipts = []
+lean_modules = ["Phase81AnalyticDeform", "Phase81BlockPartitions", "Phase81JointTails", "Phase81RatesTransfer"]
+results = ["LS-28", "LS-29", "GF-600", "GF-601", "GF-602", "GF-603", "GF-604", "CC-73"]

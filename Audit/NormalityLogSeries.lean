@@ -54,7 +54,8 @@ run_cmd do
     `NormalityChecker.Phase76UnionForms,
     `NormalityChecker.Phase77Exchange,
     `NormalityChecker.Phase77Repair,
-    `NormalityChecker.Phase80SelectorWindow]
+    `NormalityChecker.Phase80SelectorWindow,
+    `NormalityChecker.Phase81BlockPartitions]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"
