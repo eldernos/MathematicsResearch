@@ -9,10 +9,14 @@ Parts
   C  Primary-source dossiers for BC-14, BC-15, BC-19, BC-20: constants as read from the
      primary texts and the strongest binary/base-b transition recursions they give.
 
-Stdlib only.  Every proof-bearing statement uses integers, Fractions, Decimal enclosures
-rounded outward and exact arithmetic in Q(beta).  No assertion statement is used, so
-`python3 -I -B` and `python3 -I -B -O` print byte-identical output.  A finite computation
-certifies the printed row and nothing else.  Inputs are read from inputs.json (same folder).
+Stdlib only.  Parts P and B use integers, Fractions and exact arithmetic in Q(beta).  Part C
+uses 80-digit Decimal evaluation: its logarithms, recurrence values and constants are
+DISPLAYS (truncated or rounded to nearest, not outward-rounded), except where a line says
+that a comparison is certified (C4's n0, the continued-fraction interval and the 0.14 gap
+in C8, the 8/3 enumeration in C12).  No assertion statement is used, so `python3 -I -B`
+and `python3 -I -B -O` print byte-identical output.  The footer counts successful
+`require` calls (exact and display-level alike); a finite computation certifies the
+printed row and nothing else.  Inputs are read from inputs.json (same folder).
 Literature constants are inputs, not verified claims: README.md labels each one.
 """
 import json
@@ -726,6 +730,7 @@ def part_b_squares():
         for j in fam["js"]:
             nj, nj1, nj2 = nseq(fam, j), nseq(fam, j + 1), nseq(fam, j + 2)
             require(nj2 >= 3 * nj1 + 5, "growth n_(j+2) >= 3 n_(j+1) + 5")
+            require(nj1 - nj >= 2 and nj >= 2, "gcd qualification n_(j+1) - n_j >= 2")
             U = Uj(b, fam, j)
             U1 = Uj(b, fam, j + 1)
             require(U % b == 1 % b and U1 % b == 1 % b, "U = 1 mod b")
@@ -780,6 +785,7 @@ def part_b_cubes():
         for j in fam["js"]:
             nj, nj1, nj2 = nseq(fam, j), nseq(fam, j + 1), nseq(fam, j + 2)
             require(nj2 >= 3 * nj1 + 6, "growth n_(j+2) >= 3 n_(j+1) + 6")
+            require(nj1 - nj >= 2 and nj >= 2, "gcd qualification n_(j+1) - n_j >= 2, n_j >= 2")
             U = Uj(b, fam, j)
             U1 = Uj(b, fam, j + 1)
             w = U * b ** (nj1 - nj)
@@ -817,15 +823,20 @@ def part_b_cubes():
             c1 = 2 * n1 - 9 * n0 >= 2 * l48
             c2 = n1 - 9 * n0 >= l9216
             c3 = n1 - 6 * n0 >= max(2 * l144, l48)
-            okj.append(c1 and c2 and c3)
+            n2 = nseq(fam, j + 2)
+            # extra conditions of the paper proof: n >= 2, s - n >= 2, v >= 3 s + 6
+            c4 = n0 >= 2 and n1 - n0 >= 2 and n2 >= 3 * n1 + 6
+            okj.append(c1 and c2 and c3 and c4)
         J0 = None
         for j in range(2, 40):
             if all(okj[j - 2:]):
                 J0 = j
                 break
         require(J0 is not None, "range inequalities hold from some j on")
+        require(J0 <= 9, "factorial onset j >= 9 (README section 2.3)")
         say("[B4] x^3, b=%d, %s: range inequalities (I) 2n_(j+1)-9n_j >= 2 ceil(log_b 48) = %d, (II) n_(j+1)-9n_j >= ceil(log_b 9216) = %d, "
-            "(III) n_(j+1)-6n_j >= max(2 ceil(log_b 288), ceil(log_b 48)) = %d hold for every j in [%d, 39]; first such j = %d"
+            "(III) n_(j+1)-6n_j >= max(2 ceil(log_b 288), ceil(log_b 48)) = %d, and n_j >= 2, n_(j+1)-n_j >= 2, n_(j+2) >= 3 n_(j+1)+6, "
+            "hold for every j in [%d, 39]; first such j = %d (spacing inequalities only: Legendre's hypotheses and the convergent order of y are paper steps, not tested here)"
             % (b, sname(fam), 2 * l48, l9216, max(2 * l144, l48), J0, J0))
 
 
@@ -853,7 +864,7 @@ def part_b_cf():
     lnb = ln_dec(Decimal(b))
     sel = []
     for (q, a, p) in rows:
-        if q < 2 or a.bit_length() < 40:
+        if q < 2 or a < (1 << 40):
             continue
         lq = ln_big(q)[0]
         la = ln_big(a)[0]
@@ -866,8 +877,9 @@ def part_b_cf():
         parts.append("q~b^%s a~b^%s e=%s %s" % (
             dfl(ln_big(q)[0] / lnb, 1), dfl(ln_big(a)[0] / lnb, 1), dfl(e, 3), "CUBE" if cube else "non-cube"))
     nonc = [e for q, a, e, cube in sel if not cube]
-    say("[B5] finite measurement, proxy s_%d = x_%d^3 for b=%d, n_k = %d k!: %d partial quotients; convergents with a >= 2^40 "
-        "(exponent proxy e = 2 + ln a/ln q): %s" % (J, J, b, c, len(rows), "; ".join(parts)))
+    say("[B5] finite measurement, proxy s_%d = x_%d^3 for b=%d, n_k = %d k!: %d partial quotients a_1, a_2, ... after the integer part a_0; "
+        "convergents p_k/q_k (k >= 0) whose next quotient a_(k+1) >= 2^40 (exponent proxy e = 2 + ln a_(k+1)/ln q_k, a proxy value on x_%d^3, not on x^3): %s"
+        % (J, J, b, c, len(rows), J, "; ".join(parts)))
     say("[B5] largest non-cube proxy exponent among them: %s (finite measurement; the proved limit of the sequence r'_j is 3)"
         % (dfl(max(nonc), 4) if nonc else "none"))
 
@@ -949,7 +961,8 @@ def lemma_r_checks():
 
 
 def part_c_gamma():
-    say("=== PART C. dossiers: transition recursions derived from the primary statements ===")
+    say("=== PART C. dossiers: transition recursions derived from the primary statements "
+        "(numerical values are displays: 80-digit Decimal, truncated, not outward-rounded, unless a line says certified) ===")
     cnt = lemma_r_checks()
     say("[C0] Lemma R (run of one digit d after position n: |x - m/((b-1)b^n)| <= b^(-n-L), m = (b-1) floor(b^n x) + d): %d exact synthetic instances, b in {2,3,5,10}" % cnt)
     D = INP["dossiers"]
@@ -961,7 +974,8 @@ def part_c_gamma():
         hthr = Decimal(10) ** spec["h_exp"]
         cB = Decimal(10) ** spec["unif_exp"] * LN2sq
         K2 = cB * ln_dec(2 * (x_hi + 1)) / LN2
-        n0 = (hthr / LN2).to_integral_value(rounding=ROUND_CEILING)
+        # outward: dividing by ln 2 - 1e-40 (< ln 2) gives n0 >= ceil(h/ln 2); the printed digits are unaffected
+        n0 = (hthr / (LN2 - MARG)).to_integral_value(rounding=ROUND_CEILING)
         # uniform route (Bruiltet Theorem B', P = qY - p, d = 1): T_1 from n = 1
         Tu = []
         T = (1 + cB) * 1 + K2
@@ -984,7 +998,7 @@ def part_c_gamma():
         say("[C3] %s binary, uniform route (no threshold): a run of one digit from position n+1 has length L < c n + K, K = %s; "
             "k-th transition position T_k <= (1+c)T_(k-1)+K, T_0 = 1: log10 T_k (k=1,2,3,5,10): %s"
             % (bc, sci(K2), " ".join(trunc_str(Tu[k - 1], 1) for k in (1, 2, 3, 5, 10))))
-        say("[C4] %s binary, combined route: n0 = ceil(10^%d/ln 2) = %s e+%d; first transition >= n0 occurs below T_1 = (1+c) n0 + K, "
+        say("[C4] %s binary, combined route: n0 >= ceil(10^%d/ln 2) (computed with ln 2 - 1e-40, outward) = %s e+%d; first transition >= n0 occurs below T_1 = (1+c) n0 + K, "
             "then T_(k+1) = mu (T_k + 1/ln 2) (Lemma T1 with the exact (qe)^(-mu)): log10 T_k (k=1,2,3,5,10): %s"
             % (bc, spec["h_exp"], trunc_str(n0.scaleb(-n0.adjusted()), 3), n0.adjusted(), " ".join(trunc_str(Tc[k - 1], 1) for k in (1, 2, 3, 5, 10))))
         cnts = []
@@ -993,10 +1007,20 @@ def part_c_gamma():
             kc = kcount(Tc, Decimal(Nl))
             cnts.append("10^%d:uniform>=%d,combined>=%d" % (Nl, ku, kc))
         say("[C5] %s guaranteed transition counts among the first N binary digits (k <= 11 tabulated): %s" % (bc, "; ".join(cnts)))
-        # base 10 run length
+        # base 10: run length from Theorem B', and the delayed threshold transfer (q <= 9 * 10^t, ln q <= ln H)
         K10 = run_bound_rows(10, cB, x_hi)
+        n0b = (((1 + cB) * hthr + cB * LN2) / (LN10 - MARG)).to_integral_value(rounding=ROUND_CEILING)
+        T = (1 + cB) * n0b + K10
+        c10 = (ln_dec(Decimal(9)) + 1) / LN10
+        Tb = []
+        for k in range(1, 11):
+            Tb.append(lg10(T))
+            T = mu * (T + c10)
         say("[C6] %s base b = 10: any run of one digit starting at position n+1 has length L < c n + K_10, K_10 = %s (uniform route; same c); "
-            "the threshold corollary gives no base-10 transition statement because the reduced denominator at a transition is not 10^t" % (bc, sci(K10)))
+            "delayed threshold transfer: for a switch t with t ln 10 >= (1+c) h0 + c ln 2 (h0 = 10^%d) the reduced p/q has q <= 9 * 10^t and ln q <= ln H, "
+            "so B' forces ln H >= h0 and the Corollary bounds the next switch by mu (t + (ln 9 + 1)/ln 10); n0 >= ceil(((1+c) h0 + c ln 2)/ln 10) = %s e+%d, "
+            "first switch >= n0 below (1+c) n0 + K_10, then T_(k+1) = mu (T_k + (ln 9 + 1)/ln 10): log10 T_k (k=1,2,3,5,10; display): %s"
+            % (bc, sci(K10), spec["h_exp"], trunc_str(n0b.scaleb(-n0b.adjusted()), 3), n0b.adjusted(), " ".join(trunc_str(Tb[k - 1], 1) for k in (1, 2, 3, 5, 10))))
         # unrefereed preprint (External input, proof not verified)
         pm = Decimal(spec["preprint_mu_mant"]) * Decimal(10) ** spec["preprint_mu_exp10"]
         ph = Decimal(spec["preprint_h"])
@@ -1020,33 +1044,56 @@ def part_c_epi_sqrt2():
     # continued fraction of e^pi from the 90-digit value (first 8 quotients are stable)
     num = int(epi * Decimal(10) ** 80)
     den = 10 ** 80
-    cf = []
-    a, b = num, den
-    for _ in range(8):
-        t = a // b
-        cf.append(t)
-        a, b = b, a - t * b
+
+    def cf_of(fr, cnt):
+        a, b = fr.numerator, fr.denominator
+        out = []
+        for _ in range(cnt):
+            t = a // b
+            out.append(t)
+            a, b = b, a - t * b
+            if b == 0:
+                break
+        return out
+    # e^pi lies in [e_lo, e_hi] (90-digit evaluation, margin 1e-80 >> its error): both endpoints must give the same quotients
+    e_lo, e_hi = Fr(num - 1, den), Fr(num + 2, den)
+    cf = cf_of(e_lo, 8)
+    require(cf_of(e_hi, 8)[:7] == cf[:7], "continued fraction of e^pi stable on the enclosure")
     require(cf[:7] == [23, 7, 9, 3, 1, 1, 591], "continued fraction of e^pi")
+    # certified: |e^pi - p/q| > 0.14 for every reduced p/q with q <= 2 (distance to integers and half-integers)
+    require(e_lo - 23 > Fr(14, 100) and 24 - e_hi > Fr(14, 100), "e^pi more than 0.14 from every integer")
+    require(2 * e_lo - 46 > Fr(28, 100) and 47 - 2 * e_hi > Fr(28, 100), "e^pi more than 0.14 from every half-integer")
     # distances to p/q with q <= 2
     d1 = min(abs(epi - round(epi * 1)), Decimal(1))
     d2 = abs(epi * 2 - (epi * 2).to_integral_value()) / 2
     dmin12 = min(d1, d2)
     C = Decimal(2) ** 60
-    say("[C8] BC-14 e^pi = %s...; continued fraction [%s] (Waldschmidt 1978 p.456 quotes [23,7,9,3,1,1,591,...]); (e^pi+1)^2 = %s so q > 582 is the analytic range; "
-        "distance to every p/q with q <= 2 is >= %s" % (dfl(epi, 12), ",".join(str(t) for t in cf[:7]), dfl((epi + 1) ** 2, 3), dfl(dmin12, 4)))
-    # transition recursion: from position n >= 2, next transition t' < C n ln(n ln 2)
-    T = 2 * C * ln_dec(2 * LN2)
+    say("[C8] BC-14 e^pi = %s...; continued fraction [%s] certified on the rational enclosure [%s, %s] (Waldschmidt 1978 p.456 quotes [23,7,9,3,1,1,591,...]); "
+        "(e^pi+1)^2 = %s (decimal display) so q > 582 is the analytic range and 3 <= q < 583 is the continued-fraction extension; "
+        "distance to every p/q with q <= 2 is > 0.14 (certified; decimal display %s)"
+        % (dfl(epi, 12), ",".join(str(t) for t in cf[:7]), fr_floor(e_lo, 20), fr_ceil(e_hi, 20), dfl((epi + 1) ** 2, 3), dfl(dmin12, 4)))
+    # transition recursion: from position n >= 2 a run starting at n+1 has length L < C n ln(n ln 2), so the next switch is at n + L < F(n)
+    def f_epi(n):
+        return n + C * n * ln_dec(n * LN2)
+    T = f_epi(Decimal(2))
     Te = []
     for k in range(1, 13):
         Te.append(lg10(T))
-        T = C * T * ln_dec(T * LN2)
-    say("[C9] BC-14 binary: |e^pi - p/q| > exp(-C ln q ln ln q) for all q >= 3 with C = 2^60 (W1978 Section 1; Baker's form q^(-C_18 Log Log q), C_18 <= 2^60) => "
-        "from any position n >= 2 the next transition is below C n ln(n ln 2); T_1 = 2 C ln(2 ln 2), T_(k+1) = C T_k ln(T_k ln 2): log10 T_k (k=1,2,3,5,10,12): %s"
+        T = f_epi(T)
+    # the map is bounded by (C+1) n ln n for n >= 3 (so log T_k = O(k log k)); displayed check at the tabulated points and small n
+    require(all(f_epi(Decimal(n)) <= (C + 1) * n * ln_dec(Decimal(n)) for n in range(3, 400)), "F_epi(n) <= (C+1) n ln n, small n")
+    Tq = f_epi(Decimal(2))
+    for _ in range(11):
+        require(f_epi(Tq) <= (C + 1) * Tq * ln_dec(Tq), "F_epi(T_k) <= (C+1) T_k ln T_k")
+        Tq = f_epi(Tq)
+    say("[C9] BC-14 binary: |e^pi - p/q| > exp(-C ln q ln ln q) for all reduced q >= 3 with C = 2^60 (W1978 Section 4.1 p.456; Baker's form q^(-C_18 Log Log q), C_18 <= 2^60) => "
+        "from any position n >= 2 a run from n+1 has length L < C n ln(n ln 2), so the next switch lies below F(n) = n + C n ln(n ln 2); "
+        "T_1 = F(2) = 2 + 2 C ln(2 ln 2), T_(k+1) = F(T_k) <= (C+1) T_k ln T_k: log10 T_k (k=1,2,3,5,10,12; display): %s"
         % " ".join(trunc_str(Te[k - 1], 1) for k in (1, 2, 3, 5, 10, 12)))
     cn = []
     for Nl in (20, 100, 400, 1000, 10000):
         cn.append("10^%d:>=%d" % (Nl, kcount(Te, Decimal(Nl))))
-    say("[C10] BC-14 guaranteed binary transitions among the first N digits from this recursion (k <= 12 tabulated): %s; asymptotically >= ln N/ln(C ln N) - O(1)" % "; ".join(cn))
+    say("[C10] BC-14 guaranteed binary transitions among the first N digits from this recursion (k <= 12 tabulated): %s; asymptotically >= ln N/(2B ln ln N) - 1 for a constant B (README section 4)" % "; ".join(cn))
     # 2^sqrt2: W1978 Theorem 4.6 and Section 3 definition of C_22
     d = Decimal(2)
     V = 1 + LN2 + LN2            # 1 + h(2) + |log 2|
@@ -1058,36 +1105,52 @@ def part_c_epi_sqrt2():
     say("[C11] BC-15 2^sqrt2 = %s...; W1978 Section 3: d = 2, V = 1 + h(2) + |log 2| = %s, h(sqrt2) = %s, |beta log alpha| = %s, "
         "C_22(sqrt2, log 2) = 6 * 2^53 d^4 V (1+|b log a|)(1+h(b)+Log V+Log d+|b log a|)(1+Log V+Log d) = %s (log2 = %s)"
         % (dfl(g2s, 12), dfl(V, 6), dfl(hb, 6), dfl(bl, 6), sci(C22, 4), dfl(ln_dec(C22) / LN2, 3)))
-    # finite part: rationals with max(|p|,q) < 16
+    # finite part: rationals with max(|p|,q) < 16, exact comparisons against a rational enclosure of 2^sqrt2
+    g_lo, g_hi = Fr(int(g2s * Decimal(10) ** 60) - 1, 10 ** 60), Fr(int(g2s * Decimal(10) ** 60) + 2, 10 ** 60)
+    require(Fr(26651, 10000) < g_lo and g_hi < Fr(26652, 10000), "enclosure of 2^sqrt2 inside (2.6651, 2.6652)")
     best = None
+    others_min = None
     for q in range(1, 16):
-        for pp in range(1, 16 * 3):
-            if max(pp, q) < 16 and gcd(pp, q) == 1:
-                dd = abs(g2s - Decimal(pp) / q)
-                if best is None or dd < best[0]:
-                    best = (dd, pp, q)
+        for pp in range(1, 16):
+            if gcd(pp, q) != 1:
+                continue
+            fr = Fr(pp, q)
+            dist_lo = max(g_lo - fr, fr - g_hi, Fr(0))     # smallest possible distance on the enclosure
+            if (pp, q) == (8, 3):
+                best = (abs(g2s - Decimal(pp) / q), pp, q)
+                require(Fr(14, 10000) < dist_lo and fr - g_lo < Fr(2, 1000), "8/3 within 0.002 and farther than 0.0014")
+            else:
+                require(dist_lo > Fr(2, 1000), "every other p/q with max(|p|,q) < 16 is farther than 0.002")
     L16 = ln_dec(Decimal(16))
     expo = C22 * L16 * ln_dec(L16)
-    say("[C12] BC-15: closest p/q with max(|p|,q) < 16 is %d/%d at distance %s; the uniform bound exp(-C_22 ln M ln ln M) for M >= 16 has -log10 = %s >> -log10(distance), "
+    say("[C12] BC-15: closest p/q with max(|p|,q) < 16 is %d/%d at distance %s (display; certified by exact comparison on the 60-digit rational enclosure: 8/3 is within 0.002 and farther than 0.0014, every other such p/q is farther than 0.002); the uniform bound exp(-C_22 ln M ln ln M) for M >= 16 has -log10 = %s >> -log10(distance), "
         "so |2^sqrt2 - p/q| > exp(-C_22 ln M' ln ln M'), M' = max(M,16), holds for every rational"
         % (best[1], best[2], dfl(best[0], 6), sci(expo / LN10, 3)))
-    T = 2 * C22 * (LN2 + ln_dec(Decimal("3.67"))) * ln_dec(LN2 + ln_dec(Decimal("3.67"))) / LN2
-    # from n = 1: ln M = max(n ln 2 + ln 3.67, ln 16)
+    # from n = 1: lambda(n) = ln max(16, 3.67 * 2^n) = max(n ln 2 + ln 3.67, ln 16); the clamp ln 16 is active at n = 1, 2
     def nxt(n):
         lm = max(n * LN2 + ln_dec(Decimal("3.67")), L16)
-        return C22 * lm * ln_dec(lm) / LN2
+        return n + C22 * lm * ln_dec(lm) / LN2
+    require(L16 > 1 * LN2 + ln_dec(Decimal("3.67")) and L16 > 2 * LN2 + ln_dec(Decimal("3.67")) and 3 * LN2 + ln_dec(Decimal("3.67")) > L16,
+            "clamp active exactly at n = 1, 2")
+    require(all(nxt(Decimal(n)) <= 2 * C22 * n * ln_dec(Decimal(n)) for n in range(3, 400)), "F_2sqrt2(n) <= 2 C_22 n ln n, small n")
     T = nxt(Decimal(1))
     Ts = []
     for k in range(1, 13):
         Ts.append(lg10(T))
         T = nxt(T)
-    say("[C13] BC-15 binary: from any position n >= 1 the next transition is below C_22 (n ln 2 + ln 3.67) ln(n ln 2 + ln 3.67)/ln 2 (M' >= max(16, 3.67 * 2^n)); "
-        "T_1 from n = 1, T_(k+1) = nxt(T_k): log10 T_k (k=1,2,3,5,10,12): %s" % " ".join(trunc_str(Ts[k - 1], 1) for k in (1, 2, 3, 5, 10, 12)))
+    Tq = nxt(Decimal(1))
+    for _ in range(11):
+        require(nxt(Tq) <= 2 * C22 * Tq * ln_dec(Tq), "F_2sqrt2(T_k) <= 2 C_22 T_k ln T_k")
+        Tq = nxt(Tq)
+    say("[C13] BC-15 binary: from any position n >= 1 the next switch lies below F(n) = n + C_22 lam ln(lam)/ln 2, lam = lam(n) = ln max(16, 3.67 * 2^n) "
+        "(clamp ln 16 active at n = 1, 2, certified); T_1 = F(1), T_(k+1) = F(T_k) <= 2 C_22 T_k ln T_k (n >= 3): log10 T_k (k=1,2,3,5,10,12; display): %s"
+        % " ".join(trunc_str(Ts[k - 1], 1) for k in (1, 2, 3, 5, 10, 12)))
     cn = []
     for Nl in (100, 400, 1000, 10000):
         cn.append("10^%d:>=%d" % (Nl, kcount(Ts, Decimal(Nl))))
     say("[C14] BC-15 guaranteed binary transitions among the first N digits (k <= 12 tabulated): %s" % "; ".join(cn))
-    say("[C15] neither measure is of the form q^(-mu): the factor ln ln q is exactly Waldschmidt's B ~ log q, and the recursions grow like (C ln T)^k, so log T_k = O(k log k) and the count is Omega(log N/log log N), never linear")
+    say("[C15] neither measure is of the form q^(-mu): in the fixed-coefficient application the height parameter must satisfy B >~ ln q, so ln B costs the factor ln ln q "
+        "(compare B >= max log A_i in Conjecture 4.15 of arXiv:math/0312440); each map satisfies F(n) <= A n ln n, so log T_k = O(k log k) and the count is Omega(log N/log log N), never linear")
 
 
 def main():
@@ -1098,7 +1161,7 @@ def main():
     part_b_cf()
     part_c_gamma()
     part_c_epi_sqrt2()
-    say("=== done: %d exact checks passed (zero assertion statements) ===" % NCHECK[0])
+    say("=== done: %d require checks passed (exact and display-level; zero assertion statements) ===" % NCHECK[0])
 
 
 if __name__ == "__main__":
