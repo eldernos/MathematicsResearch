@@ -329,6 +329,21 @@ end NormalityChecker.Phase81Partitions
 | `checker.py` | 44,728 | `61ac92433be742c20bf04d51f2d5cf0ab03d38d203dcad58b1d9294d76be580b` |
 | `expected_output.txt` | 5,568 (69 lines) | `b424af498041a9a619959b502b41eb773d35e5a43c822723c0b5bd544a4f487d` |
 
+*Replay of the committed blobs.* On 21 December 2026 at 04:13:24 UTC, the two LF blobs `git show 77081498e1be6b9726198bd68d631d24c9b367ad:notes/phase81/Partitions/<file>` were streamed as base64 over `ssh -o BatchMode=yes hail` into a fresh private `mktemp -d /tmp/p81b-replay.XXXXXXXX` with umask 077. The exit trap removed the directory and verified its absence, and `ls -d /tmp/p81b-*` then found nothing. Hail reported `Linux 7.0.0-43-generic x86_64` and Python 3.14.4. No WSL and no shared timing directory was used.
+
+```sh
+sha256sum checker.py expected_output.txt        # the two hashes above
+python3 -I -B checker.py > plain 2> err1        # exit 0, 6.79 s wall
+python3 -I -B -O checker.py > opt 2> err2       # exit 0, 6.65 s wall
+cmp plain expected_output.txt                    # identical
+cmp opt expected_output.txt                      # identical
+cmp plain opt                                    # identical
+wc -lc plain opt err1 err2                       # 69 lines, 5568 bytes each; stderr empty
+sha256sum plain opt                              # b424af49...f487d for both
+```
+
+Both outputs have no carriage return and end `checks: 114  failures: 0` and `ALL CHECKS PASSED`. This commit changes only this README, so the replayed blobs are those of the final revision.
+
 *Wave 1 (superseded).* On 21 December 2026 at 03:48:59 UTC the Wave 1 blobs, `checker.py` `35633c91…3d1cf0` and `expected_output.txt` `4d51ddc6…f08bdb` (56 lines, 4576 bytes, 109 checks), replayed byte-identically under `-I -B` and `-I -B -O` by the same protocol. The Wave 2 review repeated that replay at 03:52:04 UTC.
 
 ## 9. Prior comparison
