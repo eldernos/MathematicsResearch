@@ -189,7 +189,29 @@ The checker has no `assert`. It parses its own source and fails if it finds one,
 
 ## 10. Hail receipt of the committed blobs
 
-*Pending; filled in by the receipt commit.*
+The reconstruction commit is `fb6cab5cd7f7d53b65c4df9182a1771d4f7f546a`. It holds these LF blobs:
+
+| File | LF bytes | SHA-256 (LF blob) |
+|---|---|---|
+| `.gitattributes` | 14 | `a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9` |
+| `README.md` (as reconstructed, before this receipt) | 30,099 | `b0b377e17313c6a40e4199894802b0cf009304fb70d63ca282cb747787fb51b6` |
+| `checker.py` | 20,355 | `5346c83d8b2e3851b57112bb674e53cf321a32e007ca262d1f00b11277542fa2` |
+| `expected_output.txt` | 1,703 (29 lines) | `d3a95d5d6f3b539882d1c2931f03edfef4475b53ba3e71b3716c35a39cccdfda` |
+
+On 21 December 2026 at 18:59:37 UTC, the blobs `git show fb6cab5c…:notes/phase83/Parameters/{checker.py,expected_output.txt}` were streamed as base64 over `ssh -o BatchMode=yes hail` into a fresh private directory. It was created under `set -eu; umask 077; T=$(mktemp -d /tmp/p83_D1.XXXXXX)` with an EXIT trap that removed the directory and checked that it was gone ("trap-removed"). Afterwards `ls -d /tmp/p83_D1.*` found nothing. Hail reported `Linux 7.0.0-43-generic x86_64` and Python 3.14.4. No WSL was used, and `~/wave3b-timing` was not touched.
+
+```sh
+sha256sum checker.py expected_output.txt   # 5346c83d…77542fa2, d3a95d5d…cccdfda
+python3 -I -B checker.py > plain 2> err1    # exit 0, 0.17 s wall
+python3 -I -B -O checker.py > opt 2> err2   # exit 0, 0.23 s wall
+cmp plain expected_output.txt               # identical
+cmp opt expected_output.txt                 # identical
+cmp plain opt                               # identical
+wc -lc plain opt err1 err2                  # 29 lines, 1703 bytes each; stderr empty
+sha256sum plain opt                         # d3a95d5d…cccdfda for both
+```
+
+Both outputs contain no carriage return and end with `checks: 128  failures: 0` and `ALL CHECKS PASSED`. The receipt commit changes only this README, so the replayed checker and output are final.
 
 ## 11. Strongest objection and next test
 
