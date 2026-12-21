@@ -7,9 +7,11 @@ Tests:
      early remainders, diagonal/inactive controls, and Q/Z formal phase chunk
      convolutions (C1).
   B. Chunk-window geometry across bases b in {2, 3, 10, 27} (exact integer powers
-     on full shells and 220-digit certified interval brackets at r=184, K=46<=r/4),
-     refuting J_n <= [l_{n+j}, u_{n+j}] while verifying J_n <= (l_first, u_n]
-     and 9-chunk progression nesting + all-prefix incomplete-chunk bounds (C1a, C2).
+     on full shells, 220-digit certified interval brackets on an interior slice at
+     r=184, K=46<=r/4, exact b=10 K>=43 and b=27 K>=6 separation thresholds, and
+     320-digit certified r=480 first/second-chunk overlap witnesses), refuting
+     J_n <= [l_{n+j}, u_{n+j}] while verifying J_n <= (l_first, u_n], 9-chunk
+     progression nesting, and boundary-prefix quotient/remainder bounds (C1a, C2).
   C. Growing-frequency thresholds 2H|h| b^K 9^K <= sqrt(N), linear-cap K=floor(r/4)
      obstruction witnesses across b in {2, 3, 10}, and w_r ln(2H+1) union-bound
      slack under (S') (C2).
@@ -151,10 +153,14 @@ def rat_pow_bracket(x_pair, p, q, prec=100):
             hi_s = hi.sqrt() + pad
             lo, hi = lo_s, hi_s
         ctx.prec = prec * max(p, q) + 20
-        ctx.rounding = decimal.ROUND_FLOOR
-        lhs_ok = lo ** q <= x_lo ** p
         ctx.rounding = decimal.ROUND_CEILING
-        rhs_ok = x_hi ** p <= hi ** q
+        lo_q = lo ** q
+        x_hi_p = x_hi ** p
+        ctx.rounding = decimal.ROUND_FLOOR
+        x_lo_p = x_lo ** p
+        hi_q = hi ** q
+        lhs_ok = lo_q <= x_lo_p
+        rhs_ok = x_hi_p <= hi_q
         if not (lhs_ok and rhs_ok):
             require(False, "rat_pow_bracket algebraic certification")
         return lo, hi
@@ -775,13 +781,18 @@ def section_b():
                 for n in safe:
                     n_dec = Decimal(n)
                     ctx.rounding = decimal.ROUND_FLOOR
-                    fl_lo = int(((alpha_lo * n_dec - Decimal(r_adm)) / Decimal(2)).to_integral_value())
-                    fl_hi = int(((alpha_hi * n_dec - Decimal(r_adm)) / Decimal(2)).to_integral_value())
+                    prod_lo = alpha_lo * n_dec
+                    expr_lo = (prod_lo - Decimal(r_adm)) / Decimal(2)
+                    fl_lo = int(expr_lo.to_integral_value(rounding=decimal.ROUND_FLOOR))
+                    ctx.rounding = decimal.ROUND_CEILING
+                    prod_hi = alpha_hi * n_dec
+                    expr_hi = (prod_hi - Decimal(r_adm)) / Decimal(2)
+                    fl_hi = int(expr_hi.to_integral_value(rounding=decimal.ROUND_FLOOR))
                     if fl_lo != fl_hi:
                         require(False, f"B.2 ambiguous floor bracket at b={b}")
                     if not (
-                        alpha_lo * n_dec >= Decimal(n0_adm)
-                        and alpha_hi * n_dec < Decimal(3 * n0_adm)
+                        prod_lo >= Decimal(n0_adm)
+                        and prod_hi < Decimal(3 * n0_adm)
                     ):
                         require(False, f"B.2 shell membership bracket failed at b={b}")
                     b_center = 2 * fl_lo
@@ -809,6 +820,155 @@ def section_b():
         and adm_summary[3]["below_in_window"] > 0
         and adm_summary[10]["window_disjoint"] > 0,
         "B.2 admissible K<=r/4 overlap regimes",
+    )
+
+    # B.3 Exact C1(a) separation thresholds and r=480 first/second-chunk witnesses.
+    for b_small in range(2, 10):
+        require(
+            (b_small ** 9) <= (9 ** 9) < (3 ** 22),
+            f"B.3 b<=9 impossibility of D>2K at b={b_small}",
+        )
+    sep_map = {}
+    for entry in DATA["separation_thresholds"]:
+        b_sep = entry["b"]
+        k_th = entry["k_threshold"]
+        require(
+            (b_sep ** (k_th - 2)) <= (3 ** (2 * (k_th - 1) + 2))
+            and (b_sep ** (k_th - 1)) > (3 ** (2 * k_th + 2)),
+            f"B.3 exact universal separation threshold failed at b={b_sep}, K={k_th}",
+        )
+        sep_map[b_sep] = k_th
+
+    alpha2_lo, alpha2_hi = div_bracket(ln_bracket(2, prec=100), ln_bracket(3, prec=100), prec=100)
+    with decimal.localcontext() as ctx:
+        ctx.prec = 100
+        ctx.rounding = decimal.ROUND_FLOOR
+        lhs_101_lo = alpha2_lo * Decimal(100) + Decimal(2)
+        require(lhs_101_lo > Decimal(2 * (101 // 3) - 1), "B.3 base 2 K=101 upper bound")
+        ctx.rounding = decimal.ROUND_CEILING
+        require(Decimal(3) * alpha2_hi < Decimal(2), "B.3 base 2 3*alpha < 2")
+        for k_b2 in range(102, 301):
+            lhs_hi = alpha2_hi * Decimal(k_b2 - 1) + Decimal(2)
+            if not (lhs_hi < Decimal(2 * (k_b2 // 3) - 1)):
+                require(False, f"B.3 base 2 D < 2w-1 bound failed at K={k_b2}")
+    require(True, "B.3 base 2 D < a + 2w - 2 certified for all K >= 102")
+
+    w480 = DATA["r480_overlap_witnesses"]
+    r_w = w480["r"]
+    n0_w = 3 ** r_w
+    ln3_320 = ln_bracket(3, prec=320)
+    alpha_320 = {
+        b_key: div_bracket(ln_bracket(b_key, prec=320), ln3_320, prec=320)
+        for b_key in (2, 10)
+    }
+
+    def eval_cut_r480(b_val, m_idx, k_val, w_val):
+        if b_val in (3, 27):
+            mult = 1 if b_val == 3 else 3
+            x_exact = mult * m_idx
+            in_shell = n0_w <= x_exact < 3 * n0_w
+            fl_val = (x_exact - r_w) // 2
+        else:
+            a_lo, a_hi = alpha_320[b_val]
+            with decimal.localcontext() as ctx:
+                ctx.prec = 320
+                m_dec = Decimal(m_idx)
+                ctx.rounding = decimal.ROUND_FLOOR
+                x_lo = a_lo * m_dec
+                fl_lo = int(
+                    ((x_lo - Decimal(r_w)) / Decimal(2)).to_integral_value(
+                        rounding=decimal.ROUND_FLOOR
+                    )
+                )
+                ctx.rounding = decimal.ROUND_CEILING
+                x_hi = a_hi * m_dec
+                fl_hi = int(
+                    ((x_hi - Decimal(r_w)) / Decimal(2)).to_integral_value(
+                        rounding=decimal.ROUND_FLOOR
+                    )
+                )
+                if fl_lo != fl_hi:
+                    require(False, f"B.3 ambiguous floor at b={b_val}, m={m_idx}")
+                low_lo = x_lo >= Decimal(n0_w)
+                low_hi = x_hi >= Decimal(n0_w)
+                up_lo = x_lo < Decimal(3 * n0_w)
+                up_hi = x_hi < Decimal(3 * n0_w)
+                if low_lo != low_hi or up_lo != up_hi:
+                    require(False, f"B.3 ambiguous shell test at b={b_val}, m={m_idx}")
+                in_shell = low_lo and up_hi
+                fl_val = fl_lo
+        b_c = 2 * fl_val
+        l_c = b_c - 2 * k_val
+        u_c = b_c + k_val
+        j_lo = n0_w + 2 * w_val * ((l_c + 1 - n0_w + 2 * w_val - 1) // (2 * w_val))
+        j_hi = j_lo + 2 * w_val - 2
+        return in_shell, b_c, l_c, u_c, j_lo, j_hi
+
+    witness_count = 0
+    for case in w480["cases"]:
+        b_c = case["b"]
+        k_c = case["K"]
+        ch_c = case["chunk"]
+        w_c = k_c // 3
+        end_w = n0_w + 2 * (n0_w // w_c) * w_c
+        if b_c == 3:
+            p_scan = n0_w + r_w + 2 * k_c - 2
+        elif b_c == 27:
+            p_scan = (n0_w + r_w + 2 * k_c) // 3 - 3
+        else:
+            with decimal.localcontext() as ctx:
+                ctx.prec = 320
+                ctx.rounding = decimal.ROUND_FLOOR
+                p_scan = int(
+                    (
+                        (Decimal(n0_w) + Decimal(r_w + 2 * k_c - 6)) / alpha_320[b_c][1]
+                    ).to_integral_value(rounding=decimal.ROUND_FLOOR)
+                )
+        p_first = None
+        saw_unsafe_before = False
+        for m_try in range(p_scan, p_scan + 400):
+            in_sh, _, l_try, u_try, _, _ = eval_cut_r480(b_c, m_try, k_c, w_c)
+            if in_sh and l_try >= n0_w and u_try < end_w:
+                p_first = m_try
+                break
+            saw_unsafe_before = True
+        require(
+            p_first is not None and saw_unsafe_before,
+            f"B.3 failed to bracket global first safe start at b={b_c}, K={k_c}",
+        )
+        _, _, l_p0, _, _, _ = eval_cut_r480(b_c, p_first, k_c, w_c)
+        if b_c in (2, 3):
+            require(l_p0 == n0_w + 1, f"B.3 first safe cut l_p0 != N+1 at b={b_c}")
+        n_start = p_first + ch_c * k_c
+        n_end = n_start + k_c - 1
+        in_s, b_ns, l_ns, u_ns, j_min_s, j_max_s = eval_cut_r480(b_c, n_start, k_c, w_c)
+        in_e, _, l_ne, u_ne, _, _ = eval_cut_r480(b_c, n_end, k_c, w_c)
+        require(
+            in_s
+            and in_e
+            and n0_w <= l_p0 <= l_ns < j_min_s <= j_max_s <= b_ns - 1 < u_ns <= u_ne < end_w,
+            f"B.3 (2.7) containment failed on r=480 witness {case}",
+        )
+        a_off = j_min_s - l_ns
+        last_off = j_max_s - l_ns
+        d_shift = l_ne - l_ns
+        if l_ne < j_min_s:
+            reg = "above"
+        elif l_ne <= j_max_s:
+            reg = "straddle"
+        elif l_ne <= b_ns:
+            reg = "below_in_window"
+        else:
+            reg = "window_disjoint"
+        require(
+            (a_off, last_off, d_shift, reg)
+            == (case["a"], case["last_offset"], case["D"], case["regime"]),
+            f"B.3 r=480 witness mismatch for {case}: got {(a_off, last_off, d_shift, reg)}",
+        )
+        witness_count += 1
+    print(
+        f"B.3 c1a_thresholds_and_r480: b2_no_below_K>=102 "
+        f"b10_sep_K>={sep_map[10]} b27_sep_K>={sep_map[27]} r480_witnesses={witness_count}"
     )
 
 
@@ -1051,36 +1211,46 @@ def section_d():
     theta_ratios_end = {}
     for p_num, q_den in DATA["thetas"]:
         prev_k = 3
-        first_ratio = None
-        last_ratio = None
+        first_ratio_lo = None
+        last_ratio_hi = None
         for t in range(3, t_max + 1):
             lnt_pair = ln_bracket(t, prec=100)
             pow_lo, pow_hi = rat_pow_bracket(lnt_pair, p_num, q_den, prec=100)
             with decimal.localcontext() as ctx:
                 ctx.prec = 100
                 ctx.rounding = decimal.ROUND_FLOOR
-                k_lo = max(3, int((Decimal(t) * pow_lo).to_integral_value()))
-                k_hi = max(3, int((Decimal(t) * pow_hi).to_integral_value()))
+                k_lo = max(
+                    3, int((Decimal(t) * pow_lo).to_integral_value(rounding=decimal.ROUND_FLOOR))
+                )
+                ctx.rounding = decimal.ROUND_CEILING
+                k_hi = max(
+                    3, int((Decimal(t) * pow_hi).to_integral_value(rounding=decimal.ROUND_FLOOR))
+                )
                 if k_lo != k_hi or k_lo < prev_k:
                     require(False, f"D.3 K_theta floor/mono failed at t={t}, theta={p_num}/{q_den}")
                 prev_k = k_lo
-                lnk_lo, _ = ln_bracket(k_lo, prec=100)
+                lnk_lo, lnk_hi = ln_bracket(k_lo, prec=100)
+                ctx.rounding = decimal.ROUND_FLOOR
+                num_lo = Decimal(2) * ln2_lo * Decimal(k_lo)
+                den_lo = Decimal(t) * lnk_lo
                 ctx.rounding = decimal.ROUND_CEILING
-                s_prime_hi = (Decimal(2) * ln2_hi * Decimal(k_lo)) / (Decimal(t) * lnk_lo)
-                if t == 10:
-                    first_ratio = s_prime_hi
-                if t == t_max:
-                    last_ratio = s_prime_hi
-        require(last_ratio < first_ratio, f"D.3 (S') ratio decay for theta={p_num}/{q_den}")
-        theta_ratios_end[(p_num, q_den)] = (prev_k, last_ratio)
+                num_hi = Decimal(2) * ln2_hi * Decimal(k_lo)
+                den_hi = Decimal(t) * lnk_hi
+            s_prime_lo, s_prime_hi = div_bracket((num_lo, num_hi), (den_lo, den_hi), prec=100)
+            if t == 10:
+                first_ratio_lo = s_prime_lo
+            if t == t_max:
+                last_ratio_hi = s_prime_hi
+        require(last_ratio_hi < first_ratio_lo, f"D.3 (S') ratio decay for theta={p_num}/{q_den}")
+        theta_ratios_end[(p_num, q_den)] = (prev_k, last_ratio_hi)
         print(
             f"D.3 schedule theta={p_num}/{q_den}: K({t_max})={prev_k} "
-            f"S_prime_ratio({t_max})<={quantize_outward(last_ratio, '0.0001', 'ceil')}"
+            f"S_prime_ratio({t_max})<={quantize_outward(last_ratio_hi, '0.0001', 'ceil')}"
         )
 
     prev_sub = 3
-    sub_ratio_16 = None
-    sub_ratio_end = None
+    sub_ratio_16_lo = None
+    sub_ratio_end_hi = None
     for t in range(16, t_max + 1):
         lnt_pair = ln_bracket(t, prec=100)
         lnlnt_lo = ln_bracket(lnt_pair[0], prec=100)[0]
@@ -1089,26 +1259,41 @@ def section_d():
         with decimal.localcontext() as ctx:
             ctx.prec = 100
             ctx.rounding = decimal.ROUND_FLOOR
-            k_lo = max(3, int((Decimal(t) * q_lo).to_integral_value()))
-            k_hi = max(3, int((Decimal(t) * q_hi).to_integral_value()))
+            k_lo = max(
+                3, int((Decimal(t) * q_lo).to_integral_value(rounding=decimal.ROUND_FLOOR))
+            )
+            ctx.rounding = decimal.ROUND_CEILING
+            k_hi = max(
+                3, int((Decimal(t) * q_hi).to_integral_value(rounding=decimal.ROUND_FLOOR))
+            )
             if k_lo != k_hi or k_lo < prev_sub:
                 require(False, f"D.3 K_sub floor/mono failed at t={t}")
             prev_sub = k_lo
-            lnk_lo, _ = ln_bracket(k_lo, prec=100)
+            lnk_lo, lnk_hi = ln_bracket(k_lo, prec=100)
+            ctx.rounding = decimal.ROUND_FLOOR
+            num_lo = Decimal(2) * ln2_lo * Decimal(k_lo)
+            den_lo = Decimal(t) * lnk_lo
             ctx.rounding = decimal.ROUND_CEILING
-            ratio_hi = (Decimal(2) * ln2_hi * Decimal(k_lo)) / (Decimal(t) * lnk_lo)
-            if t == 16:
-                sub_ratio_16 = ratio_hi
-            if t == t_max:
-                sub_ratio_end = ratio_hi
-    require(sub_ratio_end < sub_ratio_16, "D.3 sub-endpoint (S') ratio decay")
+            num_hi = Decimal(2) * ln2_hi * Decimal(k_lo)
+            den_hi = Decimal(t) * lnk_hi
+        ratio_lo, ratio_hi = div_bracket((num_lo, num_hi), (den_lo, den_hi), prec=100)
+        if t == 16:
+            sub_ratio_16_lo = ratio_lo
+        if t == t_max:
+            sub_ratio_end_hi = ratio_hi
+    require(sub_ratio_end_hi < sub_ratio_16_lo, "D.3 sub-endpoint (S') ratio decay")
 
     lnt_max_lo, lnt_max_hi = ln_bracket(t_max, prec=100)
     with decimal.localcontext() as ctx:
         ctx.prec = 100
         ctx.rounding = decimal.ROUND_FLOOR
-        k_s_lo = int((Decimal(t_max) / lnt_max_hi).to_integral_value())
-        k_s_hi = int((Decimal(t_max) / lnt_max_lo).to_integral_value())
+        k_s_lo = int(
+            (Decimal(t_max) / lnt_max_hi).to_integral_value(rounding=decimal.ROUND_FLOOR)
+        )
+        ctx.rounding = decimal.ROUND_CEILING
+        k_s_hi = int(
+            (Decimal(t_max) / lnt_max_lo).to_integral_value(rounding=decimal.ROUND_FLOOR)
+        )
         require(k_s_lo == k_s_hi, "D.3 K_S floor at t_max")
     k_q1 = theta_ratios_end[(1, 4)][0]
     k_q2 = theta_ratios_end[(1, 2)][0]
@@ -1120,37 +1305,54 @@ def section_d():
     print(
         f"D.3 sub_endpoint_and_hierarchy(t={t_max}): K_LS29={k_s_lo} < L={t_max} "
         f"< K_1/4={k_q1} < K_1/2={k_q2} < K_sub={prev_sub} < K_3/4={k_q3} "
-        f"(sub_ratio<={quantize_outward(sub_ratio_end, '0.0001', 'ceil')})"
+        f"(sub_ratio<={quantize_outward(sub_ratio_end_hi, '0.0001', 'ceil')})"
         if prev_sub < k_q3
         else f"D.3 sub_endpoint_and_hierarchy(t={t_max}): K_LS29={k_s_lo} < L={t_max} "
         f"< K_1/4={k_q1} < K_1/2={k_q2} < K_3/4={k_q3} "
-        f"(K_sub={prev_sub}, sub_ratio<={quantize_outward(sub_ratio_end, '0.0001', 'ceil')})"
+        f"(K_sub={prev_sub}, sub_ratio<={quantize_outward(sub_ratio_end_hi, '0.0001', 'ceil')})"
     )
 
     end_lo_c1 = None
     for c_num, c_den in DATA["endpoint_cs"]:
         c_frac = Fraction(c_num, c_den)
         for t in (50, 200, t_max):
-            lnt_lo, _ = ln_bracket(t, prec=100)
+            lnt_lo, lnt_hi = ln_bracket(t, prec=100)
             with decimal.localcontext() as ctx:
                 ctx.prec = 100
                 ctx.rounding = decimal.ROUND_FLOOR
-                k_end = int(
-                    (Decimal(c_num * t) * lnt_lo / Decimal(c_den)).to_integral_value()
+                k_end_lo = int(
+                    (Decimal(c_num * t) * lnt_lo / Decimal(c_den)).to_integral_value(
+                        rounding=decimal.ROUND_FLOOR
+                    )
                 )
+                ctx.rounding = decimal.ROUND_CEILING
+                k_end_hi = int(
+                    (Decimal(c_num * t) * lnt_hi / Decimal(c_den)).to_integral_value(
+                        rounding=decimal.ROUND_FLOOR
+                    )
+                )
+                require(k_end_lo == k_end_hi, f"D.3 K_end floor at c={c_frac}, t={t}")
+                k_end = k_end_lo
                 _, lnk_hi = ln_bracket(k_end, prec=100)
                 ctx.rounding = decimal.ROUND_FLOOR
-                s_prime_lo = (Decimal(2) * ln2_lo * Decimal(k_end)) / (Decimal(t) * lnk_hi)
+                num_end_lo = Decimal(2) * ln2_lo * Decimal(k_end)
+                ctx.rounding = decimal.ROUND_CEILING
+                den_end_hi = Decimal(t) * lnk_hi
+                target_hi = Decimal(c_num) * ln2_hi / Decimal(c_den)
+                ctx.rounding = decimal.ROUND_FLOOR
+                s_prime_lo = num_end_lo / den_end_hi
                 require(
-                    s_prime_lo > Decimal(c_num) * ln2_lo / Decimal(c_den),
+                    s_prime_lo > target_hi,
                     f"D.3 endpoint theta=1 saturation lower bound at c={c_frac}, t={t}",
                 )
                 if (c_num, c_den) == (1, 1) and t == t_max:
                     end_lo_c1 = quantize_outward(s_prime_lo, "0.0001", "floor")
     with decimal.localcontext() as ctx:
         ctx.prec = 100
+        ctx.rounding = decimal.ROUND_CEILING
+        subtrahend_hi = Decimal(100) / Decimal(288)
         ctx.rounding = decimal.ROUND_FLOOR
-        lead_coeff_lo = Decimal(2) * ln2_lo - (Decimal(100) / Decimal(288))
+        lead_coeff_lo = Decimal(2) * ln2_lo - subtrahend_hi
         require(lead_coeff_lo > Decimal(1), "D.3 endpoint theta=1 positive failure drift")
     print(
         f"D.3 endpoint_theta1_control: S_prime_ratio(c=1,t={t_max})>={end_lo_c1} "
@@ -1167,7 +1369,7 @@ def section_d():
         direct_up = 1 + sum((3 ** t) // w_seq_s[t] + 1 for t in range(1, r + 1))
         direct_lo = sum((3 ** t) // w_seq_s[t] for t in range(1, r))
         with decimal.localcontext() as ctx:
-            ctx.prec = 100
+            ctx.prec = 250
             ctx.rounding = decimal.ROUND_CEILING
             c_up = Decimal(direct_up) * Decimal(r) * ln3_hi / Decimal(3 ** r)
             if c_up > max_up_const:

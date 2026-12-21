@@ -70,6 +70,22 @@
     "bases": [2, 3, 10],
     "num_chunks": 10
   },
+  "separation_thresholds": [
+    {"b": 10, "k_threshold": 43},
+    {"b": 27, "k_threshold": 6}
+  ],
+  "r480_overlap_witnesses": {
+    "r": 480,
+    "cases": [
+      {"b": 2, "K": 120, "chunk": 0, "a": 79, "last_offset": 157, "D": 74, "regime": "above"},
+      {"b": 2, "K": 120, "chunk": 1, "a": 3, "last_offset": 81, "D": 74, "regime": "straddle"},
+      {"b": 3, "K": 120, "chunk": 1, "a": 39, "last_offset": 117, "D": 118, "regime": "below_in_window"},
+      {"b": 10, "K": 24, "chunk": 0, "a": 15, "last_offset": 29, "D": 48, "regime": "below_in_window"},
+      {"b": 10, "K": 43, "chunk": 0, "a": 27, "last_offset": 53, "D": 88, "regime": "window_disjoint"},
+      {"b": 27, "K": 4, "chunk": 0, "a": 1, "last_offset": 1, "D": 8, "regime": "below_in_window"},
+      {"b": 27, "K": 6, "chunk": 0, "a": 1, "last_offset": 3, "D": 14, "regime": "window_disjoint"}
+    ]
+  },
   "freq_bases": [2, 3, 10],
   "freq_heights": [1, 2, 10],
   "freq_hs": [1, 3],

@@ -10,6 +10,7 @@ B.1 full_shells b=27: chunks=76 nested9=53 pairs=17256 above=2966 straddle=5436 
 B.2 adm_r184_K46 b=2: pairs=10350 above=6060 straddle=4290 below_win=0 win_disjoint=0
 B.2 adm_r184_K46 b=3: pairs=10350 above=5190 straddle=4840 below_win=320 win_disjoint=0
 B.2 adm_r184_K46 b=10: pairs=10350 above=2721 straddle=4301 below_win=3315 win_disjoint=13
+B.3 c1a_thresholds_and_r480: b2_no_below_K>=102 b10_sep_K>=43 b27_sep_K>=6 r480_witnesses=7
 === Section C: Growing-frequency onsets & w_r ln(2H+1) union-bound slack (C2) ===
 C.1 onset(2H|h|=4, b=2): K3->r19 K6->r35 K10->r56 K20->r108 K40->r213
 C.1 onset(2H|h|=4, b=3): K3->r21 K6->r39 K10->r63 K20->r123 K40->r243
@@ -24,5 +25,5 @@ D.3 schedule theta=3/4: K(600)=2413 S_prime_ratio(600)<=0.7159
 D.3 sub_endpoint_and_hierarchy(t=600): K_LS29=93 < L=600 < K_1/4=954 < K_1/2=1517 < K_sub=2068 < K_3/4=2413 (sub_ratio<=0.6259)
 D.3 endpoint_theta1_control: S_prime_ratio(c=1,t=600)>=1.0745 pos_drift_coeff(eps=100c)>=1.0390
 D.4 C_gamma(r=40..400): (S)_lower>=2.221*X/lnX (S)_upper<=25.818*X/lnX (S'_sqrt_r400_ratio>=22) unborn_i>=w_r:0
-checks: 399  failures: 0
+checks: 445  failures: 0
 ALL CHECKS PASSED
