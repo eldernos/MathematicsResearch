@@ -1,6 +1,6 @@
 # Phase 81 F verification receipt
 
-The starting commit was `9586cc2cfc0c619e49bd2ea11aaceac77a1eb75a` and its tree was `0076eecae3c80de586a741cadef2c5a9de17d09a`. The worktree was clean at entry.
+The starting commit was `9586cc2cfc0c619e49bd2ea11aaceac77a1eb75a` (tree `0076eecae3c80de586a741cadef2c5a9de17d09a`); the initial Package F commit on `research/phase-81-block-permutations` was `63f7735d415ad11b7cfbb520e0a79da42f849962` (Wave 2 reviewed in `reviews/phase81/F-review.md` at `c3ed2016`), and minor documentation revisions M1–M6 were applied centrally in Wave 3 without altering `check.py`, `expected_output.txt`, or `Candidates.lean`. The worktree was clean at entry.
 
 On host `Hail`, Python 3.14.4 produced identical LF bytes in both isolated interpreter modes. All three `cmp` calls succeeded. Lean 4.36.0 elaborated both candidate proposition types with exit code 0. The Lean command used the existing Phase 80 project's dependency environment and the candidate source in private temporary storage. This checks the types of the proposed statements.
 

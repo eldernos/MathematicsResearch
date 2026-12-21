@@ -123,7 +123,11 @@ M_n(d)=\frac1w\sum_{m\in J_n}e\left(\frac{2hd\,b^n}{m3^m}\right).
 \sum_{N\le\alpha n<3N}\max_{d\in F}|M_n(d)|=o(N).
 ~~~
 
-On dropped starts one may charge 1 in place of the maximum. The bound
+On dropped starts one may charge 1 in place of the maximum. Notice the
+literal interface offset with Package B: B's retained set also includes
+starts with $l_n = N - 1$ (at most 4 starts per shell, whose lowest
+retained slot is $N$, so §3 applies to them verbatim and charging 1 on
+dropped starts covers them at $O(1)$ cost). The bound
 also permits changing the chosen complete retained block at every
 start and for each $d$. There are no independence, entropy or background
 hypotheses in this lemma. For §5 we will use the **single-frequency**
@@ -310,7 +314,10 @@ claimed uniform word frequencies, without intersecting events over $C$.
 ## 5. A stronger concentration bound for slower widths
 
 Here is an alternative to (2) which changes the affordable entropy.
-Keep the law and $K\to\infty$ but replace (S) by
+Keep the law and $K\to\infty$ but replace (S) by (note that (S′) is
+incomparable with (S): the rapid schedule $K=\lfloor r/4\rfloor$
+satisfies (S) but not (S′), and the $\log N$ term in (S′) is kept for
+symmetry though not required by (3)):
 
 ~~~math
 \tag{S′}
@@ -340,7 +347,10 @@ truncated differently, give conditional factors of modulus at most one.
 The diagonal contributes $K$. This calculation conditions before the
 chunk, without exposing the earlier observation in a pair.
 
-For fixed $b,h$, $|h|b^K9^K\le\sqrt N$ eventually by $K=o(r)$.
+For fixed $b,h$, $|h|b^K9^K\le\sqrt N$ holds for all $r \ge r_0(b,h)$
+(specifically $r \ge 4K + 2(K-1)\log_3 b + 2\log_3 |h|$) by $K=o(r)$;
+in particular no linear schedule $K \ge cr$ covers bases with
+$4 + 2\log_3 b > 1/c$. The implied constant in (3) depends on $b$ only.
 For each lag separately each earlier $n$ occurs at most once. By
 (1), summing first over the disjoint chunks for that lag,
 
@@ -365,7 +375,9 @@ last upper field. For $\lambda>0$ convexity on $[0,1]$ gives
 \le\exp(e^\lambda\sqrt{V_P}).
 ~~~
 
-Here the exponential is real. Iterate within a progression and
+Here the exponential is real, and $V_P$ is deterministic, which allows
+iterating the conditional expectation across chunks in a progression.
+Iterate within a progression and
 take $\lambda=(\log K)/32$. For any fixed $\epsilon>0$ the
 probability that $K\sum_PY_P>\epsilon N$ for any net point is at most
 
@@ -492,7 +504,10 @@ jump. When $f(L-1)\asymp f(L)$, (4) gives $\Theta(X/f(L))$.
    $0<\eta<1$. Even the union of the two fixed images admits one
    such selector, by combining the covers.
 
-The latter gain uses (3), with unchanged covering order. It does
+The latter gain uses (3), with unchanged covering order, and supersedes
+the Wave 1 "$\omega(X/L)$ method floor" (which holds only under (S);
+Phase 80 Prop. 3.6(b) and §5.6 concern the independent-bit family under
+(S) and remain valid as stated). It does
 not reach the admissible budget $d_D(X)\le L(X)$, enforce
 disjointness from residual groups, or handle regrouping after $D$
 is chosen. The endpoint scale $X/(L\log L)$ would saturate (S′)
@@ -504,7 +519,11 @@ so the law is exactly A's. For the B class $D_0$,
 $D_0=D\sqcup R$ with $R$ consisting of 1 and the first odd $E$
 in every nonempty remainder. Hence $U(D_0)=U(D)+U(R)$ with
 $U(R)\ge2/3$. For a prescribed schedule $R$ is deterministic,
-possibly infinite. Apply the same proof to $C-U(R)$ for subtraction
+possibly infinite, and there is no circularity: the schedule depends on
+$C$ only through $H_r$, which is invariant under translation and
+reflection ($y \mapsto y - U(R)$ and $y \mapsto -y - U(R)$), so the same
+schedule serves the translated and reflected inputs. Apply the same
+proof to $C-U(R)$ for subtraction
 of $U(D_0)$, or to $-C-U(R)$ and conjugate for addition. The
 translated or reflected nets have unchanged size. Intersect these
 events with A's. No invariance under arbitrary translations of
@@ -597,10 +616,14 @@ Separate checks use the rapid schedule through shell 320. The grid
 includes empty rounded intervals. The negative frequency control
 uses $r=24,K=6,b=10$ where $10^5 9^6>\sqrt{3^{24}}$, so applying
 the uniform lag estimate at the saturated cap would be unjustified.
+The `controls()` checks for growing-frequency slack and slot-count
+exposure are descriptive sanity checks rather than decisive obstructions.
 Finite computations establish finite facts only.
 
 Replay on Hail over `ssh -o BatchMode=yes hail` in a private temporary
-copy, with `umask 077`, `mktemp -d /tmp/p81a.XXXXXXXX` and an EXIT
+copy (on Windows with `core.autocrlf=true`, stream committed LF blobs
+via `git -c core.autocrlf=false archive` so `expected_output.txt` keeps
+LF endings), with `umask 077`, `mktemp -d /tmp/p81a.XXXXXXXX` and an EXIT
 trap to remove that directory.
 
 ~~~sh
@@ -625,7 +648,7 @@ of length $j$, using a function on block numbers.
 ~~~lean
 open NormalityChecker.Phase80SelectorWindow
 
-theorem slot_partition {N w i : ℕ} (hw : 0 < w) (hi : i < N) :
+theorem slot_partition {N w i : ℕ} (hw : 0 < w) :
     (∃! q : ℕ, q < N / w ∧ q * w ≤ i ∧ i < (q+1) * w) ↔
       i < (N / w) * w
 
@@ -640,7 +663,7 @@ theorem grid_endpoints {K J a b : ℕ} (hJ : 0 < J)
     ∃ i j : ℕ, i ≤ j ∧ j ≤ J ∧ i*K/J ≤ a ∧ j*K/J ≤ b ∧
       a - i*K/J + (b - j*K/J) ≤ 2 * ((K+J-1)/J)
 
-theorem selected_prefix {N w j : ℕ} (hw : 0 < w) (hj : j ≤ N)
+theorem selected_prefix {N w j : ℕ} (hw : 0 < w)
     (pick : ℕ → ℕ) (hp : ∀ q, q < N / w → pick q < w) :
     let c := ((Finset.range (N / w)).filter
       (fun q => q*w + pick q < j)).card

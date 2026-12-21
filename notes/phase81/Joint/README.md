@@ -190,7 +190,7 @@ open Finset
 open NormalityChecker.DigitRecurrenceConsolidation
 
 theorem finite_projection_of_scaled_constant
-    {α : Type*} (p : α → AddCircle (1 : ℝ)) (s : Set α)
+    {ι : Type*} (p : ι → AddCircle (1 : ℝ)) (s : Set ι)
     (q : ℕ) (hq : 0 < q) (c : AddCircle (1 : ℝ))
     (hc : ∀ x ∈ s, q • p x = c) :
     (p '' s).Finite
@@ -215,9 +215,9 @@ For the first statement, representatives in [0,1) differ after scaling from the 
 
 **Finite certificate.** In dimensions 2 and 3 the depth-six binary axis sets have 13 and 19 points. Their respective two- and three-fold sums have 79 and 988 points. For 52 of the first 64 multipliers the included Cartesian grid has covering radius strictly below 1/4. On the order-six control the frequency (2,0) has mean square 1/3 on the horizontal sample and (6,0) has mean square 1 on the product. Full-period means here are computed by exact collision counts.
 
-The checker encloses the true digits by rational partial sums with a positive tail bound, independently of the section recurrence. It checks all 12,427 prefixes through level 8, including a cut at 8,287 inside the last section, every seam and the lookahead. Switched positions are 158 and 12,427. For the last prefix the actual outer and middle counts are 9,712 and 11,051, and the true mode-1 cosine sum lies between −44.381 and −44.380. The section rows give **model** sums, the prefix rows **true** sums. Integer endpoints are scaled by 10¹². Cosines use Machin's identity with alternating arctangent bounds, outward integer rounding and degree-30 Taylor expansion with remainder ≤ 4³¹/31!. The true phase truncation uses 40 ternary digits and adds one unit at this scale on either side. For the shifted-start control the three-digit buffer matters. With only two digits of buffer at level 3, the shifted middle numerator 81,457,771 over 134,217,728 gives pair code 5 at the last tested start.
+The checker encloses the true digits by rational partial sums with a positive tail bound, independently of the section recurrence. It checks all 12,427 prefixes through level 8, including a cut at 8,287 inside the last section, every seam and the lookahead (using conservative checker tolerances `4*(joins+1)` and `7*(joins+1)` where `joins = #{k ≤ 9 : r_k ≤ N} ≥ J`; the sharper paper bounds `4*(J+1)` and `2π*J` also hold across all prefixes). Switched positions are 158 and 12,427. For the last prefix the actual outer and middle counts are 9,712 and 11,051, and the true mode-1 cosine sum lies between −44.381 and −44.380. The section rows give **model** sums, the prefix rows **true** sums. Integer endpoints are scaled by 10¹². Cosines use Machin's identity with alternating arctangent bounds, outward integer rounding and degree-30 Taylor expansion with remainder ≤ 4³¹/31!. The true phase truncation uses 40 ternary digits and adds one unit at this scale on either side. For the shifted-start control the three-digit buffer matters. With only two digits of buffer at level 3, the shifted middle numerator 81,457,771 over 134,217,728 gives pair code 5 at the last tested start.
 
-Hail replay via `ssh -o BatchMode=yes hail`, Python 3.14.4, in a private temporary directory with exit cleanup. All commands below exited 0. The SHA-256 of each output was `da707f2fe2abffe88bc9b27db7096d0ad525b1d20de1d5d0b6cd7c4e6a5972e5`.
+Hail replay via `ssh -o BatchMode=yes hail` (streaming committed LF blobs via `git -c core.autocrlf=false archive` on Windows checkouts), Python 3.14.4, in a private temporary directory with exit cleanup. All commands below exited 0. The SHA-256 of each output was `da707f2fe2abffe88bc9b27db7096d0ad525b1d20de1d5d0b6cd7c4e6a5972e5`.
 
 ~~~sh
 python3 -I -B check.py >plain
