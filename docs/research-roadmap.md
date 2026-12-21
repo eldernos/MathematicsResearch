@@ -2,7 +2,9 @@
 
 *Proposed programme · 19 December 2026 · Starting point [78231391](https://github.com/eldernos/MathematicsResearch/commit/7823139193cb44a1836ba78dd343b43c3e3334b5) on main, after Phase 77 and the documentation audit.*
 
-**[Phase 82 dispatch instructions](phase82-dispatch.md)** launch seven studies. Test [algebraic independence](phase82-independence.md) and [nonlinear normality and costs](phase82-nonlinear.md) while [drafting and verifying the unified sequel](phase82-manuscript.md). Public release remains on hold. The initialized recurrence route stays paused.
+**[Phase 83 dispatch instructions](phase83-dispatch.md)** cover eight packages. Test [fields, analytic images and factorizations](phase83-fields.md), complete the second programme review and [prepare a review-seeking preprint](phase83-preprint.md). The author decides whether to post. The initialized recurrence route stays paused.
+
+[Phase 82 results and handoff](../notes/phase82/Results.md) · [Phase 82 instructions](phase82-dispatch.md) · [Manuscript status](../reviews/phase82/Publication.md)
 
 [Phase 81 results and handoff](../notes/phase81/Results.md) · [Phase 81 instructions](phase81-dispatch.md) · [Block-permutation packet](phase81-blocks.md)
 
@@ -34,7 +36,7 @@ The first mathematical question in each row has priority. The paired study can p
 | 80 | Test one [zero-density selector](phase80-selector.md) per compact background, quantify its cost and seek an effective Lambert observable. | Study [prime order](prime-representations.md#change-only-the-order), [algebraic bases](representation-geometry.md#algebraic-bases) and [analytic deformations of π/e](representation-geometry.md#analytic-representations). | Which budgets and radices are proved? Which observable survives changing the formula? |
 | 81 | Test [block selection and partitions](phase81-blocks.md), one ternary Stoneham mode and [joint tail coverage](representation-geometry.md#joint-tails). | Vary prime order, extend the base and analytic studies, begin four constant dossiers and audit rate inputs. | Which class costs and simultaneous unions survive? What connects coverage to independence and a mode to a digit count? Assess manuscript readiness. |
 | 82 | Test transcendence, nonlinear normality and improved costs on the Phase 81 partition. Draft the sequel in parallel. | Connect approximation to joint tails. Test prime order, Stoneham sections, arithmetic inputs and the [conversion question](representation-geometry.md#conversion-and-the-search-engine). | Which statements hold for the same partition? Which classical bounds and formal proofs survive? What is ready for human review? |
-| 83 | Reconcile proofs, dependencies, benchmarks and manuscripts. | Compare controls with the original constants and decide which representation studies merit a continuing programme. | Publish a second review with results, limitations and specific restart conditions. Keep unresolved questions visible. |
+| 83 | Test the field corollaries, analytic and real closure, and factorizations. Reconstruct held-out claims. | Advance Lean coverage, revise the local sequel for review and audit the programme since Phase 77. | Deliver the second review and a proposed next agenda. What can be stated in a preprint, and what specifically needs independent review? |
 
 ## Phase 78 starting work
 
