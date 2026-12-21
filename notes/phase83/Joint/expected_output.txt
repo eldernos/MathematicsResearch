@@ -1,0 +1,21 @@
+b=2 d=1 depth=1 L=1 B=1 tau=1/2 log coefficient=16
+b=3 d=2 depth=1 L=5 B=100 tau=11/978 log coefficient=7651872/121
+b=2 d=3 depth=1 L=3 B=486 tau=1/106 log coefficient=134832
+b=2 d=2 depth=2 L=8 B=256 tau=1/254 log coefficient=516128
+rounding, signed products, shifted intervals and collision controls OK
+binary obstruction: 108 allowed blocks, 11664 two-block failures
+quartic rows=728 enclosure tests=32760 a=5 n=524288 M bits=1572912 exception<=29034963/163840000
+initialized lengths 5 13 35 103 307 921 2761 8280 24838
+initialized weights 3 8 22 71 210 631 1865 5543 16632
+H=2 min of complete run maxima=8/13
+H=3 min of complete run maxima=22/35
+H=4 min of complete run maxima=631/921
+k=3 i=3 s,t,w,need=(4, 8, 0, 8) survivors=0
+k=3 i=4 s,t,w,need=(4, 25, 0, 24) survivors=0
+k=4 i=4 s,t,w,need=(16, 6, 0, 5) survivors=0
+k=4 i=5 s,t,w,need=(16, 19, 0, 15) survivors=0
+k=5 i=5 s,t,w,need=(50, 6, 0, 2) survivors=0
+k=5 i=6 s,t,w,need=(50, 18, 0, 4) survivors=0
+k=6 i=6 s,t,w,need=(152, 6, 2, 2) survivors=0
+k=6 i=7 s,t,w,need=(152, 18, 2, 4) survivors=0
+relaxed k=3 actual v=24 joint survivors=64 true simultaneous hits=15
