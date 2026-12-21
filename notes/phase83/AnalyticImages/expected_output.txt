@@ -1,0 +1,7 @@
+Hermite: 3 radii, 99 jets, 6 reciprocal endpoint matches
+Cutoff: 1681 box points, 25 inner, 9261 Taylor triples
+Shell: 24 permutations, retained cuts 30/66, scaled errors bounded
+Tangent: 2 bases, 98 inverse tests, 62 words, mixed derivative 24
+Series: degree 12, regular order 1, descent 2/3/7, sin^2+cos^2=1 through cutoff, determinant -1
+Controls: flat recurrence 0..12, 15 zero-branch and adaptive tests, 4 excluded endpoints
+PASS (finite instances only)
