@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact integer and certified rational-interval verification suite for
-Phase 81, Wave 1, Package C (How much prime order can be prescribed?).
+Phase 81, Wave 3 Repair, Package C (How much prime order can be prescribed?).
 
 All computations use Python standard-library exact `int` and `fractions.Fraction`
 arithmetic with zero floating-point literals, zero `float(...)` calls, zero
@@ -415,8 +415,9 @@ def check1_pool_geometry(cfg: dict, all_primes: list[int]) -> str:
                     u = prefix_pool_index(b, k, s, n)
                     require(u in u_set, "mem_prefixPoolSet_of_mem_class failed")
                     counts[u] = counts.get(u, 0) + 1
-                # Also test out-of-range u values 0 and b^s
-                for u_test in list(u_set) + [0, b**s, b**s + 1]:
+                # Also test deduplicated out-of-range u values 0, b^s, and b^s + 1
+                u_probes = list(dict.fromkeys(list(u_set) + [0, b**s, b**s + 1]))
+                for u_test in u_probes:
                     c = counts.get(u_test, 0)
                     require(c <= b ** (k - s), "prefixPool_fiber_card_le_pow failed")
                     fiber_checks += 1
@@ -454,8 +455,8 @@ def check1_pool_geometry(cfg: dict, all_primes: list[int]) -> str:
     return (
         f"[PASS] Check 1 (alpha-prefix pool geometry & Lean Target 1): "
         f"{partition_checks} (b,k,alpha) partitions verified across 8 rational alphas in [0,1], "
-        f"{fiber_checks} exact integer fiber caps verified (empty={total_empty_pools}, "
-        f"singleton={total_singleton_pools}); witnesses (b=2,k=4,alpha=1/2)->{{2:[11],3:[13]}}, "
+        f"{fiber_checks} distinct integer fiber caps verified (prime_empty_pools={total_empty_pools}, "
+        f"prime_singleton_pools={total_singleton_pools}); witnesses (b=2,k=4,alpha=1/2)->{{2:[11],3:[13]}}, "
         f"(b=2,k=6,alpha=5/6)->(empty=9,single=7,max=1 parity collapse), binary s=1 Q=1, alpha=0 full-class & alpha=1 natural-order exact"
     )
 
@@ -658,8 +659,8 @@ def verify_exhaustively_for_base(
                 c_hi = (hi_p.numerator * (b**n) - 1) // hi_p.denominator
                 require(0 <= c_hi - c_lo <= 1, "J-prefix enclosure meets at most 2 aligned cells")
 
-            # Compute exact upper-bound cylinder hit count across all full histories in Omega_alpha
-            # and deterministic-completion lower-bound cylinder hit count
+            # Compute aligned base-b length-n enclosure hit counts across all full histories in Omega_alpha
+            # (aligned-cell diagnostic without an arbitrary-offset arc search) and auxiliary midpoint hits
             cell_upper_hits: dict[int, int] = {}
             cell_det_hits: dict[int, int] = {}
             bn = b**n
@@ -671,7 +672,8 @@ def verify_exhaustively_for_base(
                 cells_mod = {c0 % bn, c1 % bn}
                 for c in cells_mod:
                     cell_upper_hits[c] = cell_upper_hits.get(c, 0) + 1
-                # Midpoint of open enclosure is a concrete point inside (lo, hi) for pigeonhole test
+                # Auxiliary interior sample point of (lo, hi) (need not be a realizable prime completion;
+                # the union cover |active_cells_union| <= 2 * |H_J^alpha| below suffices for pigeonholing)
                 mid = Fraction(lo.numerator * hi.denominator + hi.numerator * lo.denominator, 2 * lo.denominator * hi.denominator)
                 c_mid = ((mid.numerator * bn) // mid.denominator) % bn
                 cell_det_hits[c_mid] = cell_det_hits.get(c_mid, 0) + 1
@@ -749,9 +751,9 @@ def check2_exhaustive_cylinders(cfg: dict, all_primes: list[int]) -> str:
         3, cfg["ternary_classes"], cfg["ternary_max_prefix_n"], alphas, all_primes
     )
 
-    # Control 1A: Unrestricted abstract partition of m_12 = 255 primes (b=2, k=12: pi(4095)-pi(2047)=564-309=255)
-    # into Q = 128 pools (s_12 = 8, geometric pool capacity 2^(12-8) = 16): clumping all 255 primes into 1 pool
-    # + 127 empty pools gives 255! > 16^255, violating the geometric capacity upper bound that enforces exponent 1 - alpha.
+    # Control 1A: Single-class finite witness at (b=2, k=12, s_12=8, capacity 2^(12-8)=16, m_12=255):
+    # clumping all 255 primes into 1 pool gives 255! > 16^255, violating the per-class geometric capacity cap
+    # (clumping in every class recovers alpha = 0; modifying finitely many classes alone does not alter the asymptotic exponent).
     cls_2_12 = prime_length_class(2, 12, all_primes)
     m_12 = len(cls_2_12)
     require(
@@ -759,9 +761,25 @@ def check2_exhaustive_cylinders(cfg: dict, all_primes: list[int]) -> str:
         "Control 1A: unrestricted clumped pool violates geometric capacity upper bound 16^255",
     )
 
-    # Control 1C: Local class-K front-loaded singletons give class-K survival = 1 while
-    # Lean Target 2a still holds: e.g. Q = 8 pools with sizes [1,1,1,1,20,20,20,20], after R = 4 draws
-    # r = [1,1,1,1,0,0,0,0] has prod descFactorial = 1 (zero local decay), while 4! = 24 <= 8^4 * 1 = 4096.
+    # Control 1B: Varying schedule s_k = k - floor(log_b k) on b = 2, k = 1..16:
+    # hard geometric interval width b^(k - s_k) = b^floor(log_b k) <= k caps EVERY pool at <= k.
+    b_1b, max_k_1b = cfg["control_1b_base_and_max_k"]
+    for k_1b in range(1, max_k_1b + 1):
+        log_fl = base_length(k_1b, b_1b) - 1
+        s_1b = k_1b - log_fl
+        cap_1b = b_1b ** (k_1b - s_1b)
+        require(0 <= s_1b <= k_1b and cap_1b <= k_1b, "Control 1B geometric width <= k")
+        cls_1b = prime_length_class(b_1b, k_1b, all_primes)
+        counts_1b: dict[int, int] = {}
+        for p in cls_1b:
+            u_1b = prefix_pool_index(b_1b, k_1b, s_1b, p)
+            counts_1b[u_1b] = counts_1b.get(u_1b, 0) + 1
+        for c_u in counts_1b.values():
+            require(c_u <= cap_1b <= k_1b, "Control 1B individual pool size <= k")
+
+    # Control 1C: Synthetic abstract pool profile [1,1,1,1,20,20,20,20] with front-loaded singletons:
+    # after R = 4 draws r = [1,1,1,1,0,0,0,0] has prod descFactorial = 1 (deterministic initial class-K segment,
+    # active-class tree survival factor = 1), while Lean Target 2a (4! = 24 <= 8^4 * 1 = 4096) still holds.
     m_hostile = [1, 1, 1, 1, 20, 20, 20, 20]
     r_hostile = [1, 1, 1, 1, 0, 0, 0, 0]
     prod_hostile = 1
@@ -773,9 +791,10 @@ def check2_exhaustive_cylinders(cfg: dict, all_primes: list[int]) -> str:
     )
 
     return (
-        f"[PASS] Check 2 (exhaustive alpha-pool cylinders, mid-pool cuts & Lean Targets 2-4): "
+        f"[PASS] Check 2 (exhaustive alpha-pool aligned cylinders, mid-pool cuts & Lean Targets 2-4): "
         f"{bin_cuts + ter_cuts} all-cut checks; binary S_11=43 n=1..30 ({'; '.join(bin_sum)}); "
-        f"ternary S_9=22 n=1..16 ({'; '.join(ter_sum)}); Controls 1A (m_12=255: 255! > 16^255 clumped violation) & 1C (front-loaded singleton survival=1) verified"
+        f"ternary S_9=22 n=1..16 ({'; '.join(ter_sum)}); Controls 1A (m_12=255: 255! > 16^255 cap violation), "
+        f"1B (b=2,k=1..16: width<=k pool cap) & synthetic 1C (front-loaded singleton tree factor=1) verified"
     )
 
 
@@ -812,12 +831,8 @@ def check3_dimension_and_types(cfg: dict) -> str:
                 type_checks += 1
             require(sum_multinomial_check == (w_card**q), "multinomial sum identity")
 
-    # 2. Exact low-block-entropy string enumeration in Sigma_g^m:
-    # Verify #{v in Sigma_g^m : h_{g, L}^{al}(v) <= beta} <= g^r * (q + 1)^(g^L) * g^(beta * q * L)
-    # where h_{g, L}^{al}(v) <= beta (for rational beta = b_num / b_den) is tested in pure integers as:
-    # prod_{c_w > 0} (q / c_w)^(c_w) <= g^(beta * q * L), i.e.,
-    # (q^q / prod c_w^(c_w))^(b_den) <= g^(b_num * q * L), i.e.,
-    # q^(q * b_den) <= (prod c_w^(c_w))^(b_den) * g^(b_num * q * L).
+    # 2. Exact aligned and sliding low-block-entropy string enumeration in Sigma_g^m:
+    # Verify both aligned and sliding method-of-types upper bounds in pure integers without logs or floats.
     string_summaries: list[str] = []
     for g, l_blk, m_len, b_num, b_den in cfg["exact_string_cases"]:
         q, r = divmod(m_len, l_blk)
@@ -832,14 +847,36 @@ def check3_dimension_and_types(cfg: dict) -> str:
             # Test exact inequality h_{g, L}^{al}(v) <= b_num / b_den without logs or floats:
             if (q ** (q * b_den)) <= (prod_c_pow**b_den) * (g ** (b_num * q * l_blk)):
                 exact_low_count += (g**r) * (math.factorial(q) // prod_c_fact)
-        # Compare against method-of-types upper bound:
-        # exact_low_count^(b_den) <= (g^r * (q + 1)^(g^L))^(b_den) * g^(b_num * q * L)
         poly_pref = (g**r) * ((q + 1) ** g_l)
         require(
             (exact_low_count**b_den) <= (poly_pref**b_den) * (g ** (b_num * q * l_blk)),
-            "method-of-types low-entropy string count bound failed",
+            "method-of-types aligned low-entropy string count bound failed",
         )
-        string_summaries.append(f"(g={g},L={l_blk},m={m_len},beta={b_num}/{b_den}):low={exact_low_count}/{g**m_len}")
+
+        # Direct sliding-window enumeration across all g^m strings:
+        m_win = m_len - l_blk + 1
+        require(m_len >= 2 * l_blk and m_win >= 1, "sliding enumeration domain m >= 2*L")
+        exact_sl_low_count = 0
+        m_win_lhs = m_win ** (m_win * b_den)
+        g_sl_factor = g ** (b_num * m_win * l_blk)
+        for digits in itertools.product(range(g), repeat=m_len):
+            sl_counts: dict[tuple[int, ...], int] = {}
+            for i in range(m_win):
+                w = digits[i : i + l_blk]
+                sl_counts[w] = sl_counts.get(w, 0) + 1
+            prod_sl_pow = 1
+            for cw in sl_counts.values():
+                prod_sl_pow *= cw**cw
+            if m_win_lhs <= (prod_sl_pow**b_den) * g_sl_factor:
+                exact_sl_low_count += 1
+        sl_poly_pref = l_blk * (g ** (2 * l_blk - 2)) * ((m_len + 1) ** g_l)
+        require(
+            (exact_sl_low_count**b_den) <= (sl_poly_pref**b_den) * (g ** (b_num * m_len)),
+            "method-of-types sliding low-entropy string count bound failed",
+        )
+        string_summaries.append(
+            f"(g={g},L={l_blk},m={m_len},beta={b_num}/{b_den}):al={exact_low_count},sl={exact_sl_low_count}/{g**m_len}"
+        )
 
     # 3. Comparable-resolution two-cell radix transfer for all configured pairs
     cover_checks = 0
@@ -862,8 +899,8 @@ def check3_dimension_and_types(cfg: dict) -> str:
                 cover_checks += 1
 
     # 4. Separating witnesses: positive dimension != normality
-    # Witness A: binary L=4 word-0000 avoider (omits sliding 0^7, hence nonnormal) has block dimension
-    # log_2(15)/4 > 3/4 (since 15^4 = 50625 > 32768 = 2^15 => log_2(15)/4 > 15/16 = 0.9375 > 1 - 1/4)!
+    # Witness A: binary L=4 aligned-block 0000 avoider (guarantees sliding 0^7 omission and digit-0 frequency 7/15 < 1/2,
+    # hence simply nonnormal) has block dimension log_2(15)/4 > 15/16 (since 15^4 = 50625 > 32768 = 2^15)!
     require((15**4) > (2**15), "binary word-avoiding witness dimension > 15/16")
     # Witness B: decimal digit-0 avoider K_10(0) omits digit 0 (D^- >= 1/10) yet dim = log_10(9) > 19/20
     # since 9^20 > 10^19!
@@ -988,13 +1025,18 @@ def check5_mixed_fourier(cfg: dict, all_primes: list[int]) -> str:
     dyadic_bits: int = cfg["dyadic_bits"]
 
     # Self-test trig brackets at exact algebraic nodes:
-    # x=0 -> (1, 0); x=1/6 -> cos=1/2; x=1/4 -> (0, 1); x=1/3 -> cos=-1/2; x=1/2 -> (-1, 0); x=5/6 -> sin=-1/2
+    # x=0 -> (1, 0); x=1/6 -> (cos=1/2, sin=sqrt(3)/2); x=1/4 -> (0, 1); x=1/3 -> cos=-1/2;
+    # x=1/2 -> (-1, 0); x=5/6 -> (cos=1/2, sin=-sqrt(3)/2); x=11/12 -> (cos=sqrt(3)/2, sin=-1/2)
     c0, s0 = cos_sin_2pi_bracket(Fraction(0, 1), pi_lo, pi_hi, trig_pairs, dyadic_bits)
     require(c0 == (Fraction(1, 1), Fraction(1, 1)) and s0 == (Fraction(0, 1), Fraction(0, 1)), "trig x=0")
     c6, s6 = cos_sin_2pi_bracket(Fraction(1, 6), pi_lo, pi_hi, trig_pairs, dyadic_bits)
     require(c6[0] <= Fraction(1, 2) <= c6[1] and (s6[0] ** 2) <= Fraction(3, 4) <= (s6[1] ** 2), "trig x=1/6")
+    c4, s4 = cos_sin_2pi_bracket(Fraction(1, 4), pi_lo, pi_hi, trig_pairs, dyadic_bits)
+    require(c4 == (Fraction(0, 1), Fraction(0, 1)) and s4 == (Fraction(1, 1), Fraction(1, 1)), "trig x=1/4")
     c3, _ = cos_sin_2pi_bracket(Fraction(1, 3), pi_lo, pi_hi, trig_pairs, dyadic_bits)
     require(c3[0] <= Fraction(-1, 2) <= c3[1], "trig x=1/3")
+    c2, s2 = cos_sin_2pi_bracket(Fraction(1, 2), pi_lo, pi_hi, trig_pairs, dyadic_bits)
+    require(c2 == (Fraction(-1, 1), Fraction(-1, 1)) and s2 == (Fraction(0, 1), Fraction(0, 1)), "trig x=1/2")
     c56, s56 = cos_sin_2pi_bracket(Fraction(5, 6), pi_lo, pi_hi, trig_pairs, dyadic_bits)
     require(c56[0] <= Fraction(1, 2) <= c56[1] and s56[1] < 0 and (s56[1] ** 2) <= Fraction(3, 4) <= (s56[0] ** 2), "trig x=5/6")
     c1112, s1112 = cos_sin_2pi_bracket(Fraction(11, 12), pi_lo, pi_hi, trig_pairs, dyadic_bits)
@@ -1028,19 +1070,29 @@ def check5_mixed_fourier(cfg: dict, all_primes: list[int]) -> str:
                     total_phase = Fraction(h * (b**r), 1) * (tilde_phi + Fraction(b**2, p))
                     require(frac_part(total_phase) == 0, "BA-316 all-shift integer cancellation")
 
-    # 3. Haar-marginal rational control at b = 2: Phi_{j-1}^haar = (p_j - 2^(k-1)) / 2^(k-1)
+    # 3. Classwise Haar-marginal rational control at b = 2: Phi_{j-1}^haar = (p_j - 2^(k-1)) / 2^(k-1).
+    # Verify: (i) orbit recurrence fails immediately at j=1 (Phi_0^haar=0, Phi_1^haar=1/2 vs recurrence 0, 0);
+    # (ii) marginal Weyl sum vanishes classwise while every odd prime in P_k(2) (k >= 3) forces leading bit 0
+    # (even after adding the natural future-tail cap 2^(-k)) and mixed Im > 1/2 > 3/16;
+    # (iii) full-sequence midpoint cut at 3 * 2^(k-2) skews fraction(< 1/2) toward 2/3 (vs ~1/2 at class end).
+    phi0_h = Fraction(2 - 2, 2)
+    phi1_h = Fraction(3 - 2, 2)
+    phi1_rec = frac_part(Fraction(4, 1) * (Fraction(0, 1) + Fraction(2, 2)))
+    require(phi0_h == 0 and phi1_h == Fraction(1, 2) and phi1_rec == 0 and phi1_h != phi1_rec, "Haar control recurrence mismatch")
+
     haar_reports: list[str] = []
     for k in cfg["haar_binary_classes"]:
         cls = prime_length_class(2, k, all_primes)
         marg_phases: list[Fraction] = []
         mixed_phases: list[Fraction] = []
         scale_prev = 2 ** (k - 1)
+        tail_cap = Fraction(1, 2**k)
         for p in cls:
             phi_h = Fraction(p - scale_prev, scale_prev)
             require(Fraction(0, 1) < phi_h < Fraction(1, 1), "Haar binary phase in (0,1)")
             comb = frac_part(phi_h + Fraction(scale_prev, p))
-            # Every odd prime in P_k(2) (k >= 3) must land strictly in (0, 1/2), forcing leading bit 0!
-            require(Fraction(0, 1) < comb < Fraction(1, 2), "Haar control must force binary bit 0")
+            # Every odd prime in P_k(2) (k >= 3) lands strictly in (0, 1/2 - 2^(-k)), preserving leading bit 0 even with future tail!
+            require(Fraction(0, 1) < comb and comb + tail_cap < Fraction(1, 2), "Haar control must force binary bit 0 with tail margin")
             marg_phases.append(phi_h)
             mixed_phases.append(comb)
         _, _, marg_abs = mean_fourier_bracket(marg_phases, pi_lo, pi_hi, trig_pairs, dyadic_bits)
@@ -1049,7 +1101,36 @@ def check5_mixed_fourier(cfg: dict, all_primes: list[int]) -> str:
         if k == cfg["haar_binary_classes"][-1]:
             m_lo, m_hi = format_outward_decimal_6(marg_abs[0], marg_abs[1])
             i_lo, i_hi = format_outward_decimal_6(mix_im[0], mix_im[1])
-            haar_reports.append(f"b=2,k={k}:|marg| in [{m_lo},{m_hi}],Im(mixed) in [{i_lo},{i_hi}]")
+            haar_reports.append(f"b=2,k={k}:|class_marg| in [{m_lo},{m_hi}],Im(mixed) in [{i_lo},{i_hi}]")
+
+    k_mid: int = cfg["haar_binary_midpoint_k"]
+    mid_cut = 3 * (2 ** (k_mid - 2))
+    end_cut = (2**k_mid) - 1
+    mid_tot = 0
+    mid_lt_half = 0
+    end_tot = 0
+    end_lt_half = 0
+    for p in all_primes:
+        if p > end_cut:
+            break
+        kp = base_length(p, 2)
+        ap = 2 ** (kp - 1)
+        is_lt = (p - ap) * 2 < ap
+        end_tot += 1
+        if is_lt:
+            end_lt_half += 1
+        if p <= mid_cut:
+            mid_tot += 1
+            if is_lt:
+                mid_lt_half += 1
+    mid_frac = Fraction(mid_lt_half, mid_tot)
+    end_frac = Fraction(end_lt_half, end_tot)
+    # Full-sequence midpoint cut approaches 2/3 (> 13/20 = 0.65 at k=16), whereas class end approaches 1/2 (< 51/100 = 0.51)
+    require(
+        mid_frac > Fraction(13, 20) and abs(end_frac - Fraction(1, 2)) < Fraction(1, 100),
+        "Haar control midpoint skew vs class-end balance check failed",
+    )
+    haar_reports.append(f"seq_mid_k={k_mid}:lt_1_2={mid_lt_half}/{mid_tot}_vs_end={end_lt_half}/{end_tot}")
 
     # 4. Actual deterministic natural prime order U_b^nat: exact recursive incoming offsets Phi_{j-1}
     # using certified dyadic interval tracking [phi_lo, phi_hi] cross-checked against exact Modular sum!
@@ -1181,19 +1262,20 @@ def check5_mixed_fourier(cfg: dict, all_primes: list[int]) -> str:
                 diff_im_hi += d_im
             phi_j = frac_part(Fraction(b**k_j, 1) * (phi_j + Fraction(b ** (k_j - 1), p_j)))
 
-        # Compare squared L2 norm of average difference against theoretical bound:
-        # Since 5*pi/4 < 4 <= b^2 for all b >= 2, log_b(5*pi/4) < 2, so per-slot bound is < 4 + 2*b/(b-1)
-        per_slot_cap = Fraction(4, 1) + Fraction(2 * b, b - 1)
-        theo_cap = fdiv(j_lim * per_slot_cap, n_tot)
+        # Compare squared L2 norm of average difference against the smaller sufficient per-slot constant 2*b/(b-1):
+        # Since 5*pi/4 > 1 gives 2*log_b(5*pi/4) > 0 for every b >= 2, certifying <= (J/N) * (2*b/(b-1))
+        # certifies eq. (3.5) a fortiori without inflating the constant.
+        per_slot_sufficient = Fraction(2 * b, b - 1)
+        theo_cap = fdiv(j_lim * per_slot_sufficient, n_tot)
         emp_sq_hi = fdiv(diff_re_hi, n_tot) ** 2 + fdiv(diff_im_hi, n_tot) ** 2
-        require(emp_sq_hi <= theo_cap * theo_cap, "Weyl tail-perturbation bound violated")
+        require(emp_sq_hi < theo_cap * theo_cap, "Weyl tail-perturbation sufficient bound 2*b/(b-1) violated")
         weyl_checks += 1
 
     return (
         f"[PASS] Check 5 (certified rational-interval mixed Fourier & controls, finite diagnostics only): "
         f"zero-offset ({'; '.join(zero_reports)}); BA-316 all-shift M=1; "
-        f"Haar control ({'; '.join(haar_reports)}, 100% leading bit 0); "
-        f"natural order ({'; '.join(nat_reports)}); {weyl_checks} Weyl tail reductions verified"
+        f"classwise Haar control ({'; '.join(haar_reports)}, 100% slot-start bit 0); "
+        f"natural order ({'; '.join(nat_reports)}); {weyl_checks} Weyl tail reductions (<2b/(b-1) per slot) verified"
     )
 
 
@@ -1220,23 +1302,88 @@ def check6_ast_and_lean_nonvacuity(script_path: Path) -> str:
     require(float_call_count == 0, f"AST contains {float_call_count} float() calls")
     require(div_op_count == 0, f"AST contains {div_op_count} ast.Div `/` nodes")
 
-    # Non-vacuity boundary witnesses for all Wave 3 Lean 4 candidate declarations:
-    # 1. s = 0 and s = k in prefixPoolSet / prefixPool_fiber_card_le_pow
-    require(prefix_pool_set(2, 0) == [0] and prefix_pool_set(2, 3) == [4, 5, 6, 7], "Lean 1 non-vacuity")
-    # 2. Empty Finset U = [] and singleton U = [0] with r=0, m=0 in partial_pool_descFactorial_*
-    require(math.factorial(0) <= (0**0) * 1, "Lean 2 empty U 0^0=1 non-vacuity")
-    # 3. K = 1 (empty completed range Ico 1 1), R = 1, ell = 1 and ell = K in all_cut_pool_cylinder_loss_cleared
-    require((1 * (2**1) * 1 * 1) <= (1 * (2**0) * 1 * (2**2)), "Lean 4 K=1,s=0,R=1,ell=1 non-vacuity")
-    # 4. Empty list p = [] in shiftedContinuingSum_append_singleton
+    # Non-vacuity boundary witnesses across all 7 Wave 3 Lean 4 candidate theorem signatures (6 target groups):
+    # Target 1 (prefixPool_geometry_and_fiber_cap): s = 0, s = k, k = 1, and out-of-range u
     require(
-        shifted_continuing_sum(2, [3]) == Fraction(4, 1) * (shifted_continuing_sum(2, []) + Fraction(2, 3)),
-        "Lean 6 p=[] non-vacuity",
+        prefix_pool_set(2, 0) == [0]
+        and prefix_pool_set(2, 3) == [4, 5, 6, 7]
+        and prefix_pool_set(3, 1) == [1, 2]
+        and sum(1 for n in range(4, 8) if prefix_pool_index(2, 3, 0, n) == 5) == 0,
+        "Lean Target 1 boundary witness failed",
     )
+
+    # Targets 2a, 2b, 3 (partial_pool_descFactorial_*): empty U = [], zero pool m=0,r=0, and C = 0
+    def check_targets_2_3(u_list: list[int], m_map: dict[int, int], r_map: dict[int, int], cap_c: int) -> None:
+        r_sum = sum(r_map[u] for u in u_list)
+        p_desc = 1
+        p_m = 1
+        p_r = 1
+        for u in u_list:
+            require(r_map[u] <= m_map[u] <= cap_c, "Targets 2-3 domain")
+            p_desc *= desc_factorial(m_map[u], r_map[u])
+            p_m *= m_map[u] ** r_map[u]
+            p_r *= r_map[u] ** r_map[u]
+        u_pow = len(u_list) ** r_sum
+        require(math.factorial(r_sum) <= u_pow * p_desc, "Lean Target 2a boundary witness")
+        require(p_m * math.factorial(r_sum) <= u_pow * p_r * p_desc, "Lean Target 2b boundary witness")
+        require(p_desc <= (cap_c**r_sum), "Lean Target 3 boundary witness")
+
+    check_targets_2_3([], {}, {}, 0)
+    check_targets_2_3([0], {0: 0}, {0: 0}, 0)
+    check_targets_2_3([0, 1], {0: 3, 1: 0}, {0: 2, 1: 0}, 3)
+
+    # Target 4 (all_cut_pool_cylinder_loss_cleared): K = 1, R = 1, ell = 1 (empty Ico 1 1, exact Num = 2 -> 4 <= 4)
+    # and K = 2, R = 1, ell = 2 (ell = K boundary)
+    def check_target_4(b: int, k_big: int, r_big: int, ell: int, s_map: dict[int, int], m_map: dict[tuple[int, int], int], rk_map: dict[int, int]) -> None:
+        comp_ks = list(range(1, k_big))
+        m_cls = {k: sum(m_map[(k, u)] for u in prefix_pool_set(b, s_map[k])) for k in range(1, k_big + 1)}
+        require(sum(rk_map[u] for u in prefix_pool_set(b, s_map[k_big])) == r_big, "Target 4 hR_eq")
+        n_val = sum(k * m_cls[k] for k in comp_ks) + (r_big - 1) * k_big + ell
+        s_pre = sum(s_map[k] * m_cls[k] for k in comp_ks) + s_map[k_big] * r_big
+        num_val = 1
+        den_val = 1
+        fact_prod = 1
+        rhs_pow = (b ** (k_big + 1)) ** r_big
+        for k in comp_ks:
+            num_val *= b ** m_cls[k]
+            fact_prod *= math.factorial(m_cls[k])
+            rhs_pow *= (b ** (k + 1)) ** m_cls[k]
+            for u in prefix_pool_set(b, s_map[k]):
+                den_val *= math.factorial(m_map[(k, u)])
+        num_val *= (b ** (r_big - 1)) * (b ** (k_big - ell + 1))
+        for u in prefix_pool_set(b, s_map[k_big]):
+            den_val *= desc_factorial(m_map[(k_big, u)], rk_map[u])
+        lhs = num_val * (b**n_val) * fact_prod * math.factorial(r_big)
+        rhs = den_val * (b**s_pre) * rhs_pow
+        require(lhs <= rhs, "Lean Target 4 boundary witness")
+
+    check_target_4(2, 1, 1, 1, {1: 0}, {(1, 0): 1}, {0: 1})
+    require(2 * (2**1) * 1 * 1 == 4 and 1 * (2**0) * 1 * (2**2) == 4, "Lean Target 4 K=R=ell=1 exact 4<=4")
+    check_target_4(2, 2, 1, 2, {1: 0, 2: 2}, {(1, 0): 0, (2, 2): 1, (2, 3): 1}, {2: 1, 3: 0})
+
+    # Target 5 (multinomial_mul_self_pow_le_sum_pow): empty S = [], all-zero counts, and mixed zero/positive counts
+    for s_list, c_vec in [([], []), ([0, 1], [0, 0]), ([0, 1, 2], [2, 0, 1])]:
+        q_sum = sum(c_vec)
+        p_self = 1
+        p_fact = 1
+        for _idx, cw in zip(s_list, c_vec):
+            p_self *= cw**cw
+            p_fact *= math.factorial(cw)
+        require(math.factorial(q_sum) * p_self <= (q_sum**q_sum) * p_fact, "Lean Target 5 boundary witness")
+
+    # Target 6 (shiftedContinuingSum_append_singleton): empty list p = [], repeated entries p = [3, 3], and composite q = 4
+    for p_list, q_val in [([], 3), ([3, 3], 3), ([3], 4)]:
+        kq = base_length(q_val, 2)
+        require(
+            shifted_continuing_sum(2, p_list + [q_val])
+            == Fraction(2**kq, 1) * (shifted_continuing_sum(2, p_list) + Fraction(2 ** (kq - 1), q_val)),
+            "Lean Target 6 boundary witness",
+        )
 
     return (
         f"[PASS] Check 6 (AST purity & Wave 3 Lean non-vacuity): "
         f"0 assert, 0 float literals, 0 float() calls, 0 ast.Div `/` ops across {len(src.splitlines())} lines; "
-        f"all 6 Lean candidate boundary witnesses verified"
+        f"7 Lean candidate theorem signatures (6 target groups) boundary-tested"
     )
 
 

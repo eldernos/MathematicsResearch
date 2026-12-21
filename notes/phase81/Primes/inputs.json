@@ -1,5 +1,5 @@
 {
-  "package": "Phase 81 Wave 1 Package C (Prescribed prime-order prefix pools)",
+  "package": "Phase 81 Wave 3 Repair Package C (Prescribed prime-order prefix pools)",
   "sieve_limit": 105000,
   "check1_pool_geometry": {
     "alphas": [
@@ -38,7 +38,8 @@
     "binary_classes": [2, 3, 4, 5],
     "binary_max_prefix_n": 30,
     "ternary_classes": [1, 2, 3],
-    "ternary_max_prefix_n": 16
+    "ternary_max_prefix_n": 16,
+    "control_1b_base_and_max_k": [2, 16]
   },
   "check3_dimension_and_types": {
     "max_q_compositions": 9,
@@ -77,6 +78,7 @@
       [10, [3, 4]]
     ],
     "haar_binary_classes": [6, 8, 10, 12],
+    "haar_binary_midpoint_k": 16,
     "natural_order_classes": [
       [2, [3, 4, 5, 6, 7, 8, 9, 10]],
       [3, [2, 3, 4, 5, 6]],
