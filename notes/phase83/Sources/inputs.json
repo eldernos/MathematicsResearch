@@ -1,0 +1,27 @@
+{
+  "base": "eca1a074bcfb61366b5fab529272bad5f64ad726",
+  "tree": "074404c384b5f84be40290abbc08c6943f22f9a9",
+  "gamma": {
+    "BC-19": {"argument_denominator": 4, "onset_power": 75, "exponent_power": 143, "uniform_power": 326, "height_upper": "3.626", "binary_first_power": 401, "decimal_first_power": 727, "binary_count_at_10_pow_1000": 5, "coefficient_floors": ["0.004381", "0.001318"]},
+    "BC-20": {"argument_denominator": 3, "onset_power": 79, "exponent_power": 151, "uniform_power": 330, "height_upper": "2.679", "binary_first_power": 409, "decimal_first_power": 739, "binary_count_at_10_pow_1000": 4, "coefficient_floors": ["0.004149", "0.001249"]}
+  },
+  "pi": {
+    "mahler_uniform_power": 42,
+    "salikhov_upper": "7.606309",
+    "zeilberger_zudilin_bracket": ["7.103205334137", "7.103205334138"],
+    "inward_rounding": "7.1032",
+    "outward_replacement": "7.1033",
+    "bai_v2_upper": "7.101862832357",
+    "marcovecchio_strict_upper": "3.57455391"
+  },
+  "source_pins": {
+    "ringer-2026": ["Hexagon 2612.01141v1", "preprint", ["CC-73", "CC-74"], "06c876abc267bcca5d74d520fce421464077db5432a3253a829be6d61201711c"],
+    "ding-li-zhang-2026": ["arXiv:2612.11137v2", "preprint", ["CC-73", "CC-74", "GF-596"], "1ca6cf343f833ef5db3f710dc595d14ae4b457f8aab9e5bcd3be2aa2c3aa1bb2"],
+    "openai-math-2026": ["commit 0a7d702ba75db81ba09de7600adeefcd637588c1", "unrefereed-claim", ["CC-74"], "7a4a37fa92b30f4e9749ed16a6e8d715eb98ab0c0332cc5061ac6b2a067009ed"]
+  },
+  "separation": {
+    "prime": ["0.17408707", "0.17408708"],
+    "BC-24": ["0.60459978", "0.60459979"],
+    "BC-32": ["3.46274661", "3.46274662"]
+  }
+}
