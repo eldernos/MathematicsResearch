@@ -1,0 +1,148 @@
+BASE head=eca1a074bcfb61366b5fab529272bad5f64ad726 tree=074404c384b5f84be40290abbc08c6943f22f9a9
+SNAPSHOTS tag=48c368852ae5cb5ae2f9336eab583d2d94b0880f phase78_start=7823139193cb44a1836ba78dd343b43c3e3334b5 head=eca1a074bcfb61366b5fab529272bad5f64ad726
+RESULTS tag=797 head=835 delta=38 active=835 withdrawn=0 evidence_changes=0
+RESULT_STATUS tag={"computation":20,"lean":152,"lean+paper":193,"paper":432}
+RESULT_STATUS head={"computation":20,"lean":153,"lean+paper":214,"paper":448}
+BRIDGE results=20 lean=16 lean+paper=1 paper=3 modules=30 barriers=BA-309 consolidation_commits=26
+PHASE_RESULTS phase=78 count=6 statuses={"lean+paper":3,"paper":3} ids=GF-588,GF-589,GF-590,GF-591,LS-21,LS-22
+PHASE_RESULTS phase=79 count=6 statuses={"lean":1,"lean+paper":3,"paper":2} ids=GF-592,GF-593,GF-594,LS-23,LS-24,CC-71
+PHASE_RESULTS phase=80 count=9 statuses={"lean+paper":5,"paper":4} ids=LS-25,LS-26,LS-27,GF-595,GF-596,GF-597,GF-598,GF-599,CC-72
+PHASE_RESULTS phase=81 count=8 statuses={"lean+paper":7,"paper":1} ids=LS-28,LS-29,GF-600,GF-601,GF-602,GF-603,GF-604,CC-73
+PHASE_RESULTS phase=82 count=9 statuses={"lean+paper":3,"paper":6} ids=LS-30,LS-31,LS-32,GF-605,GF-606,GF-607,GF-608,GF-609,CC-74
+BARRIERS tag=309 head=329 delta=20 added=BA-310..BA-329 withdrawn=0
+LEAN_MODULES tag=379 head=394 delta=15 units_at_head=7 assigned_unique=394 tag_count_source=git_tree
+DECLARATIONS tag=5336 head=5558 delta=222 unique_names=5558 source=docs/data/declarations.json
+DECLARATION_MODULES phase=78 total=29 counts={"Phase78Multipliers":21,"Phase78PrimeBlocks":8}
+DECLARATION_MODULES phase=79 total=34 counts={"Phase79GridRuns":16,"Phase79LambertTransfer":6,"Phase79TailsTransfer":12}
+DECLARATION_MODULES phase=80 total=45 counts={"Phase80LambertObservables":5,"Phase80PrimeOrder":6,"Phase80SelectorWindow":34}
+DECLARATION_MODULES phase=81 total=34 counts={"Phase81AnalyticDeform":9,"Phase81BlockPartitions":17,"Phase81JointTails":4,"Phase81RatesTransfer":4}
+DECLARATION_MODULES phase=82 total=80 counts={"Phase82ExposureMartingale":43,"Phase82Extensions":16,"Phase82MovingWindow":21}
+DOC_COUNT_DIVERGENCE phase80 source_claim=56 manifest=45; phase81 source_claim=41 manifest=34; phase82 source_claim=98 manifest=80
+DOC_COUNT_ARITHMETIC publication_claim=75 listed_components=16+21+18 sum=55
+DEPENDENCIES nodes=38 edges=65 internal=43 prior=22 roots=6 other_typed=0 registry_lean_links=131 acyclic=yes
+RESULT_EDGE phase=78 id=GF-588 status=paper group=ternary-quadratic lean_links=0 depends_on=GF-571,GF-573,GF-574,GF-576
+RESULT_EDGE phase=78 id=GF-589 status=lean+paper group=several-bases lean_links=8 depends_on=-
+RESULT_EDGE phase=78 id=GF-590 status=lean+paper group=extremal-measures lean_links=5 depends_on=-
+RESULT_EDGE phase=78 id=GF-591 status=lean+paper group=extremal-measures lean_links=3 depends_on=-
+RESULT_EDGE phase=78 id=LS-21 status=paper group=logarithm-selections lean_links=0 depends_on=LS-16,LS-19
+RESULT_EDGE phase=78 id=LS-22 status=paper group=logarithm-selections lean_links=0 depends_on=LS-19
+RESULT_EDGE phase=79 id=GF-592 status=paper group=ternary-quadratic lean_links=0 depends_on=GF-576,GF-588
+RESULT_EDGE phase=79 id=GF-593 status=lean+paper group=extremal-measures lean_links=12 depends_on=GF-591
+RESULT_EDGE phase=79 id=GF-594 status=paper group=several-bases lean_links=0 depends_on=-
+RESULT_EDGE phase=79 id=LS-23 status=lean+paper group=logarithm-selections lean_links=8 depends_on=LS-12,LS-22
+RESULT_EDGE phase=79 id=LS-24 status=lean+paper group=logarithm-selections lean_links=8 depends_on=LS-12
+RESULT_EDGE phase=79 id=CC-71 status=lean group=erdos-borwein-lambert lean_links=6 depends_on=-
+RESULT_EDGE phase=80 id=LS-25 status=lean+paper group=logarithm-selections lean_links=8 depends_on=LS-12,LS-23
+RESULT_EDGE phase=80 id=LS-26 status=lean+paper group=logarithm-selections lean_links=5 depends_on=LS-25
+RESULT_EDGE phase=80 id=LS-27 status=paper group=logarithm-selections lean_links=0 depends_on=LS-22,LS-23,LS-24,LS-25,LS-26
+RESULT_EDGE phase=80 id=GF-595 status=lean+paper group=extremal-measures lean_links=5 depends_on=GF-590
+RESULT_EDGE phase=80 id=GF-596 status=lean+paper group=extremal-measures lean_links=1 depends_on=GF-591,GF-593
+RESULT_EDGE phase=80 id=GF-597 status=paper group=several-bases lean_links=0 depends_on=GF-594
+RESULT_EDGE phase=80 id=GF-598 status=paper group=several-bases lean_links=0 depends_on=GF-594
+RESULT_EDGE phase=80 id=GF-599 status=paper group=denominators lean_links=0 depends_on=-
+RESULT_EDGE phase=80 id=CC-72 status=lean+paper group=erdos-borwein-lambert lean_links=5 depends_on=CC-68,CC-69,CC-71
+RESULT_EDGE phase=81 id=LS-28 status=lean+paper group=logarithm-selections lean_links=4 depends_on=LS-25,LS-26,LS-27
+RESULT_EDGE phase=81 id=LS-29 status=lean+paper group=logarithm-selections lean_links=11 depends_on=LS-28
+RESULT_EDGE phase=81 id=GF-600 status=lean+paper group=extremal-measures lean_links=5 depends_on=GF-595
+RESULT_EDGE phase=81 id=GF-601 status=lean+paper group=several-bases lean_links=1 depends_on=GF-560
+RESULT_EDGE phase=81 id=GF-602 status=lean+paper group=stoneham-products lean_links=3 depends_on=GF-416,GF-417,ST-10
+RESULT_EDGE phase=81 id=GF-603 status=paper group=several-bases lean_links=0 depends_on=GF-501,GF-597,GF-598
+RESULT_EDGE phase=81 id=GF-604 status=lean+paper group=denominators lean_links=9 depends_on=GF-599
+RESULT_EDGE phase=81 id=CC-73 status=lean+paper group=erdos-borwein-lambert lean_links=4 depends_on=CC-72,GF-596
+RESULT_EDGE phase=82 id=LS-30 status=lean+paper group=logarithm-selections lean_links=5 depends_on=LS-29
+RESULT_EDGE phase=82 id=LS-31 status=lean+paper group=logarithm-selections lean_links=9 depends_on=LS-28,LS-29
+RESULT_EDGE phase=82 id=LS-32 status=lean+paper group=logarithm-selections lean_links=6 depends_on=LS-22,LS-28,LS-29
+RESULT_EDGE phase=82 id=GF-605 status=paper group=several-bases lean_links=0 depends_on=GF-601
+RESULT_EDGE phase=82 id=GF-606 status=paper group=stoneham-products lean_links=0 depends_on=GF-417,GF-602,ST-10
+RESULT_EDGE phase=82 id=GF-607 status=paper group=extremal-measures lean_links=0 depends_on=GF-595,GF-600
+RESULT_EDGE phase=82 id=GF-608 status=paper group=several-bases lean_links=0 depends_on=GF-501,GF-597,GF-598,GF-603
+RESULT_EDGE phase=82 id=GF-609 status=paper group=denominators lean_links=0 depends_on=GF-599,GF-604
+RESULT_EDGE phase=82 id=CC-74 status=paper group=erdos-borwein-lambert lean_links=0 depends_on=CC-73,GF-36,GF-596
+BC_HEAD_HISTOGRAM full_normality_open=34 discrepancy_open=33
+BC_PHASE78_82 status_changes=0 evidence_changes=0 linked_rows=15 arithmetic_family_changes=0
+BC_PHASE_LINK id=BC-01 registry_ids=GF-588,GF-592 status=unchanged
+BC_PHASE_LINK id=BC-04 registry_ids=GF-598,GF-603,GF-608 status=unchanged
+BC_PHASE_LINK id=BC-05 registry_ids=GF-605 status=unchanged
+BC_PHASE_LINK id=BC-06 registry_ids=GF-608 status=unchanged
+BC_PHASE_LINK id=BC-08 registry_ids=GF-599,GF-604,GF-609 status=unchanged
+BC_PHASE_LINK id=BC-09 registry_ids=LS-29,LS-30,LS-31,LS-32 status=unchanged
+BC_PHASE_LINK id=BC-14 registry_ids=GF-603,GF-608 status=unchanged
+BC_PHASE_LINK id=BC-15 registry_ids=GF-603,GF-608 status=unchanged
+BC_PHASE_LINK id=BC-16 registry_ids=GF-599,GF-604,GF-609 status=unchanged
+BC_PHASE_LINK id=BC-19 registry_ids=GF-603,GF-608 status=unchanged
+BC_PHASE_LINK id=BC-20 registry_ids=GF-603,GF-608 status=unchanged
+BC_PHASE_LINK id=BC-37 registry_ids=CC-74 status=unchanged
+BC_PHASE_LINK id=BC-38 registry_ids=CC-74 status=unchanged
+BC_PHASE_LINK id=BC-39 registry_ids=CC-74 status=unchanged
+BC_PHASE_LINK id=BC-49 registry_ids=GF-602,GF-606 status=unchanged
+BC_TAG_HEAD status_changes=BC-12:barrier_status,BC-36:barrier_status note_only=BC-10,BC-11,BC-13,BC-17,BC-24,BC-26 link_only_rows=34 unchanged_rows=8
+BC_TAG_ROW id=BC-01 documentation_links=42 phase78_82_links=2 total_links=44 other_fields=-
+BC_TAG_ROW id=BC-02 documentation_links=10 phase78_82_links=0 total_links=10 other_fields=-
+BC_TAG_ROW id=BC-03 documentation_links=19 phase78_82_links=0 total_links=19 other_fields=-
+BC_TAG_ROW id=BC-04 documentation_links=39 phase78_82_links=3 total_links=42 other_fields=-
+BC_TAG_ROW id=BC-05 documentation_links=6 phase78_82_links=1 total_links=7 other_fields=-
+BC_TAG_ROW id=BC-06 documentation_links=5 phase78_82_links=1 total_links=6 other_fields=-
+BC_TAG_ROW id=BC-07 documentation_links=6 phase78_82_links=0 total_links=6 other_fields=-
+BC_TAG_ROW id=BC-08 documentation_links=25 phase78_82_links=3 total_links=28 other_fields=-
+BC_TAG_ROW id=BC-09 documentation_links=30 phase78_82_links=4 total_links=34 other_fields=-
+BC_TAG_ROW id=BC-10 documentation_links=3 phase78_82_links=0 total_links=3 other_fields=notes
+BC_TAG_ROW id=BC-11 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=notes
+BC_TAG_ROW id=BC-12 documentation_links=0 phase78_82_links=0 total_links=0 other_fields=barrier_status,notes
+BC_TAG_ROW id=BC-13 documentation_links=0 phase78_82_links=0 total_links=0 other_fields=notes
+BC_TAG_ROW id=BC-14 documentation_links=0 phase78_82_links=2 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-15 documentation_links=0 phase78_82_links=2 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-16 documentation_links=29 phase78_82_links=3 total_links=32 other_fields=-
+BC_TAG_ROW id=BC-17 documentation_links=0 phase78_82_links=0 total_links=0 other_fields=notes
+BC_TAG_ROW id=BC-19 documentation_links=0 phase78_82_links=2 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-20 documentation_links=0 phase78_82_links=2 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-22 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-24 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=notes
+BC_TAG_ROW id=BC-25 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-26 documentation_links=3 phase78_82_links=0 total_links=3 other_fields=notes
+BC_TAG_ROW id=BC-27 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-28 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-29 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-30 documentation_links=3 phase78_82_links=0 total_links=3 other_fields=-
+BC_TAG_ROW id=BC-33 documentation_links=4 phase78_82_links=0 total_links=4 other_fields=-
+BC_TAG_ROW id=BC-34 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-36 documentation_links=0 phase78_82_links=0 total_links=0 other_fields=barrier_status,notes
+BC_TAG_ROW id=BC-37 documentation_links=0 phase78_82_links=1 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-38 documentation_links=0 phase78_82_links=1 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-39 documentation_links=0 phase78_82_links=1 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-40 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-41 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-42 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-44 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-45 documentation_links=5 phase78_82_links=0 total_links=5 other_fields=-
+BC_TAG_ROW id=BC-46 documentation_links=2 phase78_82_links=0 total_links=2 other_fields=-
+BC_TAG_ROW id=BC-48 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BC_TAG_ROW id=BC-49 documentation_links=9 phase78_82_links=2 total_links=11 other_fields=-
+BC_TAG_ROW id=BC-50 documentation_links=1 phase78_82_links=0 total_links=1 other_fields=-
+BF_TAG_ROW id=BF-01 documentation_links=10 phase78_82_links=0
+BF_TAG_ROW id=BF-03 documentation_links=1 phase78_82_links=0
+BF_TAG_ROW id=BF-04 documentation_links=1 phase78_82_links=0
+BF_TAG_ROW id=BF-06 documentation_links=11 phase78_82_links=0
+BF_TAG_ROW id=BF-08 documentation_links=4 phase78_82_links=0
+BF_TAG_ROW id=BF-18 documentation_links=2 phase78_82_links=0
+BF_TAG_ROW id=BF-21 documentation_links=5 phase78_82_links=0
+BF_TAG_ROW id=BF-22 documentation_links=50 phase78_82_links=0
+BF_TAG_ROW id=BF-23 documentation_links=31 phase78_82_links=0
+BF_TAG_ROW id=BF-24 documentation_links=15 phase78_82_links=0
+BF_TAG_ROW id=BF-26 documentation_links=2 phase78_82_links=0
+BF_TAG_HEAD status_changes=0 link_only_rows=11 unchanged_rows=16 phase78_82_edits=0
+ERRATA CC-73 scope_only evidence=lean+paper; BA-324 benchmarks_only BC-24_removed evidence=Lean-supported paper proof; historical_phase81_files=preserved
+OBJECTIVE objective=1 strict_count=12 ids=GF-590,GF-595,LS-22,LS-24,LS-25,LS-26,LS-27,LS-28,LS-29,LS-30,LS-31,LS-32
+OBJECTIVE objective=2 strict_count=6 ids=GF-590,GF-591,GF-600,GF-607,LS-21,LS-23
+OBJECTIVE objective=3 strict_count=10 ids=GF-589,GF-591,GF-596,GF-600,GF-601,GF-603,GF-605,GF-606,GF-607,GF-608
+OBJECTIVE objective=4 strict_count=34 ids=CC-71,CC-72,CC-73,CC-74,GF-588,GF-589,GF-592,GF-594,GF-595,GF-596,GF-597,GF-598,GF-599,GF-600,GF-601,GF-602,GF-603,GF-604,GF-605,GF-606,GF-607,GF-608,GF-609,LS-21,LS-22,LS-23,LS-24,LS-26,LS-27,LS-28,LS-29,LS-30,LS-31,LS-32
+CONDITIONAL_OBJECTIVE objective=1 count=3 ids=CC-71,CC-72,GF-607
+CONDITIONAL_OBJECTIVE objective=2 count=3 ids=CC-72,CC-73,GF-596
+CONDITIONAL_OBJECTIVE objective=3 count=3 ids=CC-72,CC-73,GF-593
+EXTERNAL status=preprint sources=19 unique_results=49
+EXTERNAL status=unrefereed-claim sources=3 unique_results=5
+EXTERNAL status=published sources=17 unique_results=22
+EXTERNAL status=withdrawn sources=0 unique_results=0
+EXTERNAL_TOTAL sources=39
+PROVISIONAL_NEW ids=CC-73,CC-74,GF-596 ringer=19_results dlz=CC-73,CC-74,GF-596 openai=CC-74,GF-555,GF-560
+OPEN_ITEMS priority_unverified_rows=17 publication_hold_items=5 registry_pending=0 external_withdrawn=0
+INVENTORY_OK all counts verified directly from Git/TOML/JSON; zero floating-point operations
