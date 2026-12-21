@@ -1,20 +1,25 @@
-"""Certified exact checks for Phase 81 Wave 1 Package G (Rates).
+"""Certified exact checks for Phase 81 Wave 3 Repaired Package G (Rates).
 
 Covers:
   - G1: Feasible effective Lambert observable below 10^12 on x = E(2^1000) + 3^(-7)
         at binary word length n = 10, stride 1, target accuracy 1/100 for all N >= N_0;
-        explicit five-source error ledger (quantization, missing offsets, carry,
-        truncation, incomplete block), three-regime separation (a) model onset
-        N_0 = 5 * 10^10 < 10^12 vs (b) conditional effective-equidistribution onset
-        vs (c) unconditional Open status + Ringer 2612.01141v1 parametric audit,
-        plus raw depth-D cell-TV and W_1-smoothing obstructions and finite strided
-        CC-71 transfer checks.
-  - G2: Primary-source audit of Ding-Li-Zhang (arXiv:2612.11137v2) and OpenAI
-        (25 Sep 2026) for GF-596 section 4: outward rational brackets for 1/log 2
-        and c_DLZ, finite dyadic-shell prime-gap excess summation lemma, orientation
-        and two-sided double-counting negative control, sieve support-budget comparison
-        (tau = 1/8 vs tau = 1/16 against Bombieri-Vinogradov sigma < 1/2), and
-        simple-normality vs full-binary-nonnormality separating witness.
+        explicit five-source error ledger (quantization, missing offsets, discrete
+        lattice-gap carry + series truncation, model truncation, incomplete remainders),
+        three-regime separation (a) synthetic i.i.d.-block model onset N_0 = 5 * 10^10
+        < 10^12 vs (b) conditional effective-equidistribution onset vs (c) unconditional
+        Open status + parametric scale checks for Stefan Ringer, "The Erdos-Borwein
+        constant and the digits of Lambert series" (Hexagon 2612.01141v1), plus raw
+        depth-D cell-TV (1000 <= N <= 10^12) and CC-72 W_1 upper-bound obstructions
+        and finite strided CC-71 transfer checks.
+  - G2: Primary-source audit of Ding-Li-Zhang (arXiv:2612.11137v2, Yuchen Ding, Huixi Li,
+        Zihan Zhang) and OpenAI (25 Sep 2026) for GF-596 section 4: outward rational
+        brackets for 1/log 2 and c_DLZ, one-place-left-extended pure-span intervals
+        [p_m + k_m - 1, p_m + 2*k_m - 1] and finite dyadic-shell prime-gap excess lemma,
+        right-gap orientation and two-sided double-counting negative control, sieve
+        support-budget comparison (tau = 1/8 vs tau = 1/16 against Bombieri-Vinogradov
+        sigma < 1/2), Lemma 3.3 proof-supplied constant cap, discrepancy control
+        (1/2)*delta_0 + (1/2)*lambda, and simple-normality vs full-binary-nonnormality
+        separating witness.
 
 Zero assert statements, zero float/complex literals or calls, zero ast.Div nodes;
 strict outward decimal rounding (ROUND_FLOOR / ROUND_CEILING) verified back against
@@ -389,53 +394,52 @@ def section_g1_error_ledger(cfg, enclosures):
     depth_d = cfg["quant_depth_D"]
     eps_target = Q(cfg["target_accuracy_num"], cfg["target_accuracy_den"])
 
-    # 1. Quantization / discrete support lower bounds at j=7, n=10 (vs CC-68 j=100, n=162):
+    # 1. Quantization / discrete support lower bounds at j=7, n=10 attached to exact criteria:
+    #    - mod-729 aligned-phase TV <= 0.01: M >= ceil(0.99 * 729) = 722 blocks (N >= 722,000);
+    #    - predecessor 9-bit empirical uniformity TV < 0.10: N > 0.90 * 2^9 => N >= 461 starts;
+    #    - TV approximation (<= 0.01) of n >= 12 limiting law (atoms <= 1/1458): N >= ceil(0.99 * 1458) = 1444 starts.
     m_ba314_j7 = ceil_frac((Q(1) - eps_target) * d_res)
     n_ba314_j7 = k * m_ba314_j7
-    require(m_ba314_j7 == 722 and n_ba314_j7 == 722000, "j=7 residue floor")
-    # Empirical word-TV support floor at predecessor n=9 (< 10%): N > 0.90 * 2^9 = 460.8 => N >= 461.
+    require(m_ba314_j7 == 722 and n_ba314_j7 == 722000, "j=7 phase-TV floor")
     n_word_pred9 = floor_frac(Q(90, 100) * (1 << 9)) + 1
-    require(n_word_pred9 == 461, "n=9 word support floor")
-    # Limiting-law TV floor? At n=10, u = 729/1024 > 1/3 (can cover both atoms of nu_3, max p_10(w) <= 1/729);
-    # at n>=12, u = 729/2^n < 1/3 => max p_n(w) <= 1/(2*729) = 1/1458 => N >= ceil(0.99 * 1458) = 1444.
+    require(n_word_pred9 == 461, "n=9 uniformity support floor")
     n_lim_n12 = ceil_frac((Q(1) - eps_target) * p_ord)
-    require(n_lim_n12 == 1444, "n>=12 limiting support floor")
+    require(n_lim_n12 == 1444, "n>=12 limiting-law support floor")
 
-    # 2. Carry & finite-series truncation error:
+    # 2. Discrete lattice-gap directed-carry & finite-series truncation check:
     # Read-ahead requires k - 1 + n = 1009 <= D = 1025 => residual depth m_res = 16.
     m_res = depth_d - (k - 1 + n_obs)
     require(m_res == 16, "residual carry depth")
-    # Series truncation at R_ser = M + 2 aligned terms:
-    # For 0 <= u <= M - 1, R_ser - u >= 3, and 2^(k*u) * sum_{r >= R_ser + 1} 1/(2^(k*r) - 1)
-    # <= (2^k / (2^k - 1)^2) * 2^(-2*k) < 2^(-2000) < 2^(-1025).
-    # Verify exact ratio factor 2^1000 / (2^1000 - 1)^2 < 1:
+    # Let d = 2^(-D) = 2^(-1025) and Q = 2187 (odd).
+    # Lifting y_hat_u by floor loss in [0, d) plus scaled series tail in (0, 2^(-2000)) < d/Q:
     two_k = 1 << k
     require(two_k < (two_k - 1) ** 2, "series geometric prefactor < 1")
-    require(2 * k > depth_d, "series tail strictly below 2^(-D)")
-    # Thus z_u = floor(z_u^ser) + y_hat_u + delta_u with 0 < delta_u < 2 * 2^(-D).
-    # Under discrete quantized word table p_tilde_{10,M}^(D):
-    #   Empirical boundary ambiguity arc width <= 3 * 2^(-m_res), coset avg <= 3 * 2^(-16) + 1/729.
-    #   Model quantization difference |p_10(A) - p_10^(D)(A)| arc width <= 1 * 2^(-m_res), coset avg <= 2^(-16) + 1/729.
-    #   Combined deterministic carry + quantization collar <= 4 * 2^(-16) + 2/729.
+    require((1 << depth_d) * q_mod < (1 << (2 * k)), "scaled series tail < 2^(-2000) < d / Q = 2^(-1025) / 2187")
+    require(q_mod % 2 == 1, "Q = 2187 odd")
+    # Verify across all 729 aligned phases a in H_aligned that (2^D * a) mod Q != 0, so the positive gap
+    # from y_hat + a/Q to any depth-D mesh boundary is an integer multiple of d/Q that is NEVER an integer
+    # multiple of d; hence gap >= d forces gap >= d + d/Q > floor_loss + series_tail, even across wrap at 1.
+    h_aligned = [a for a in range(1, q_mod) if a % 3 == 1]
+    require(len(h_aligned) == d_res, "|H_aligned| = 729")
+    two_d_mod_q = pow(2, depth_d, q_mod)
+    require(all((two_d_mod_q * a) % q_mod != 0 for a in h_aligned), "lattice gap non-multiple of d on H_aligned")
     carry_emp_mean = Q(3, 1 << m_res) + Q(1, d_res)
     carry_mod_bias = Q(1, 1 << m_res) + Q(1, d_res)
     carry_double_collar = carry_emp_mean + carry_mod_bias
     require(carry_double_collar == Q(1, 1 << 14) + Q(2, 729), "double collar exact identity")
-    # Compare also eta-BL carry-safe envelope single collar (eta_tilde = 2 * 2^(-D), arc width 8 * 2^(-16)):
     carry_bl_collar = Q(8, 1 << m_res) + Q(1, d_res)
 
-    # 3. Missing-offsets error & unsupported-stride negative controls:
-    # Keeping s_keep = 1000 offsets gives E_off = 0; omitting r_miss offsets costs <= r_miss / 1000.
-    # Decisive control: stride 2 (keeping only the 500 even offsets r in {0,2,...,998}) collapses
-    # phase law nu_Q to the single mod-3 coset {a/2187 : a == 1 mod 3}, changing nu_3 to delta_{1/3}.
+    # 3. Missing-offsets error & pure-grid unsupported-stride negative controls:
+    # Full set S_off = {0,...,999} gives identical tables (E_off = 0); proper nonempty S_off gives
+    # convex mixture with weight |S_off|/1000 and E_off(S_off) <= 1 - |S_off|/1000.
+    # Pure-grid control: direct binning of 1458 unit phases vs 729 even-start phases (stride 2) at n=10:
     u_10 = Q(m_mod, 1 << n_obs)  # 729 / 1024
     g_full_10 = enclosures[10][2]
     require(g_full_10 == Q(64015, 373248), "exact full pure-grid TV at n=10")
     g_even_10 = Q(1) - u_10  # 295 / 1024
     require(g_even_10 == Q(295, 1024), "exact stride-2 pure-grid TV at n=10")
     stride2_jump = g_even_10 - g_full_10
-    require(stride2_jump == Q(87025, 746496) and stride2_jump > Q(11, 100), "stride-2 jump > 0.11")
-    # Stride 3 on Q = 2187: ord_Q(2^3) = 1458 / gcd(1458, 3) = 486 (proper index-3 subgroup).
+    require(stride2_jump == Q(87025, 746496) and stride2_jump > Q(11, 100), "pure-grid stride-2 jump > 0.11")
     ord_stride3 = p_ord // gcd(p_ord, 3)
     require(ord_stride3 == 486 and p_ord // ord_stride3 == 3, "stride-3 subgroup index 3")
 
@@ -450,13 +454,13 @@ def section_g1_error_ledger(cfg, enclosures):
     err_model_trunc = enclosures[10][1] - enclosures[10][0]
 
     print("SECTION 2: G1 FIVE-SOURCE ERROR LEDGER & STRIDE / OFFSET CONTROLS")
-    print(f"  [1] support floors at j=7: residue M >= {m_ba314_j7} (N >= {n_ba314_j7}), "
-          f"n=9 word floor N >= {n_word_pred9}, n>=12 limiting floor N >= {n_lim_n12} (all << 10^12)")
-    print(f"  [2] missing-offsets bound: E_off(S_off) <= 1 - |S_off|/{k} (= 0 at |S_off|={k}); "
-          f"stride-2 even-offset collapse jumps pure-grid TV at n=10 from {fmt_dec(g_full_10, 8, ROUND_CEILING)} "
-          f"to {fmt_dec(g_even_10, 8, ROUND_FLOOR)} (jump >= {fmt_dec(stride2_jump, 8, ROUND_FLOOR)}); "
+    print(f"  [1] support floors at j=7: phase-TV M >= {m_ba314_j7} (N >= {n_ba314_j7}), "
+          f"9-bit uniformity N >= {n_word_pred9}, n>=12 law-TV N >= {n_lim_n12} (all << 10^12)")
+    print(f"  [2] missing-offsets bound: E_off(S_off) = 0 for S_off={{0..999}} and <= 1 - |S_off|/{k} for proper nonempty S_off; "
+          f"pure-grid stride-2 control at n=10 jumps from {fmt_dec(g_full_10, 8, ROUND_CEILING)} "
+          f"to {fmt_dec(g_even_10, 8, ROUND_FLOOR)} (exact jump 87025/746496 >= {fmt_dec(stride2_jump, 8, ROUND_FLOOR)}); "
           f"stride-3 phase order = {ord_stride3} (index 3 in {p_ord})")
-    print(f"  [3] carry + series truncation (D={depth_d}, m_res={m_res}, R_ser=M+2): "
+    print(f"  [3] discrete lattice-gap carry + series truncation (D={depth_d}, m_res={m_res}, R_ser=M+2, tail<d/2187): "
           f"quantized-table collar <= {carry_double_collar.numerator}/{carry_double_collar.denominator} "
           f"<= {fmt_dec(carry_double_collar, 8, ROUND_CEILING)} "
           f"(eta-BL single collar <= {fmt_dec(carry_bl_collar, 8, ROUND_CEILING)})")
@@ -468,36 +472,30 @@ def section_g1_error_ledger(cfg, enclosures):
 
 
 def verify_cell_tv_obstruction(k, d_res, depth_d, m_samples, weights, q_grid):
-    """Certified lower bound on TV(eta_hat_M^(D), U_d (x) mu^(D)) via conditional Bernoulli injectivity.
+    """Certified lower bound on probability-TV (M >= 1) via conditional Bernoulli injectivity mod 2^D.
 
-    Let E = {1 <= i <= D : S_i in {0, 1}}. Conditional on (E, (S_i)_{i notin E}, c_D),
-    (S_i)_{i in E} are i.i.d. Bernoulli(q_tilde) and map injectively into {0, 1}^D mod 2^D.
-    Hence on the event B_{r, e_min} = {|E| >= e_min and #{i in E : S_i = 1} >= r},
-    every realizing pair (a, w) in (Z/dZ) x {0, 1}^D has conditional probability at most
-    (1 / d) * q_tilde^r * (1 - q_tilde)^(e_min - r).
+    Let E = {1 <= i <= D : S_i in {0, 1}}. Conditional on (E, (S_i)_{i notin E}, c),
+    (S_i)_{i in E} are i.i.d. Bernoulli(q_tilde) and floor(2^D * {Y + c}) mod 2^D maps {0,1}^E
+    injectively into Z / 2^D Z (for either independent shift c on the 729-phase aligned coset
+    or the 1458-phase unit mixture). Hence on {|E| >= e_min and R_1 >= r}, every realizing support
+    element has conditional probability <= (1 / d_res) * q_tilde^r * (1 - q_tilde)^(e_min - r).
     """
-    # Exact lower bound on p1 = P(S_1 = 1) = (1/k) * P(U = 1) * exp(-1/k),
-    # and p0 = P(S_1 = 0) = exp(-1/k) (since nonzero marks are odd integers != 0, S_1 = 0 iff P_1 = 0
-    # in nonnegative ordinary Lambert series where all marks U >= 1!).
+    require(m_samples >= 1, "probability-TV floor requires M >= 1 (M=0 gives half-l1 = 1/2)")
     e_lo, e_hi = exp_neg_bounds(Q(1, k), odd_deg=15)
     p_u1_lo = Q(weights[1], q_grid)
     p_s0_lo = e_lo
     p_s0_hi = e_hi
     p_s1_lo = qdiv(p_u1_lo * e_lo, k)
-    # Upper bound on p_s1: P(U = 1) <= 1 - P(U = 3)
     p_u1_hi = Q(1) - Q(weights[3], q_grid)
     p_s1_hi = qdiv(p_u1_hi * e_hi, k)
 
-    # Probability a column lies outside {0, 1}: p_bad = 1 - p_s0 - p_s1.
     p_bad_hi = Q(1) - p_s0_lo - p_s1_lo
     require(0 < p_bad_hi < Q(1, 2500), "p_bad_hi sanity")
 
-    # Conditional Bernoulli parameter q_tilde = p_s1 / (p_s0 + p_s1).
     q_tilde_lo = qdiv(p_s1_lo, p_s0_hi + p_s1_hi)
     q_tilde_hi = qdiv(p_s1_hi, p_s0_lo + p_s1_lo)
     require(0 < q_tilde_lo < q_tilde_hi < Q(1, 2), "q_tilde in (0, 1/2)")
 
-    # Exact monotone Binomial(D, p_bad_hi) upper bound on P(|E^c| > b_max):
     b_max = max(12, depth_d // 500)
     e_min = depth_d - b_max
     one_m_bad = Q(1) - p_bad_hi
@@ -508,9 +506,6 @@ def verify_cell_tv_obstruction(k, d_res, depth_d, m_samples, weights, q_grid):
         cdf_bad_lo += Q(comb(depth_d, j_bad)) * p_j_lo * q_j_lo
     prob_too_many_bad = Q(1) - cdf_bad_lo
 
-    # Since S_i = 1 implies S_i in {0, 1} (so i in E automatically), #{i in E : S_i = 1} = #{1 <= i <= D : S_i = 1}.
-    # Certified lower bound on Binomial(D, p_s1_lo) tail P(R_1 >= r) = 1 - sum_{t=0}^{r-1} C(D, t) p^t (1-p)^(D-t).
-    # Choose r <= e_min maximizing P(B_{r, e_min}) - M * max_atom.
     best_lb = Q(0)
     best_r = 0
     one_m_p = Q(1) - p_s1_lo
@@ -533,7 +528,7 @@ def verify_cell_tv_obstruction(k, d_res, depth_d, m_samples, weights, q_grid):
     return best_lb, best_r
 
 
-def section_g1_regimes_and_ringer(cfg, weights, q_grid, carry_double_collar, err_inc_block, err_phase_cycle):
+def section_g1_regimes_and_ringer(cfg, ringer_meta, weights, q_grid, carry_double_collar, err_inc_block, err_phase_cycle):
     """Section 3: Separate (a) model rate, (b) conditional premise, (c) unconditional Open + Ringer audit."""
     k = cfg["stretch_k"]
     j = cfg["shift_three_exp_j"]
@@ -543,22 +538,23 @@ def section_g1_regimes_and_ringer(cfg, weights, q_grid, carry_double_collar, err
     m0 = cfg["model_onset_M0"]
     n0 = k * m0
 
-    # --- Regime (a): Feasible sample size N_0 = 5*10^10 < 10^12 assuming i.i.d.-block model rate ---
-    # E[TV(p_tilde_{10,M}^(D), E[p_tilde_{10,M}^(D)])] <= 16 / sqrt(M) <= 16 / sqrt(M_0) for all M >= M_0.
+    ringer_title = ringer_meta["title"]
+    require(
+        ringer_title == "The Erd\u0151s\u2013Borwein constant and the digits of Lambert series",
+        "Ringer primary title mismatch",
+    )
+
+    # --- Regime (a): Synthetic i.i.d.-block model experiment (M_0 = 5*10^7, N_0 = 5*10^10 < 10^12) ---
+    # Synthetic score table reads 1000 local offsets per independent draw Y_u ~ mu and allows up to 999
+    # remainder starts arbitrary scores (distinct from one shared-column doubling orbit or deterministic x).
     sqrt_m0_lo, _ = isqrt_frac_bounds(Q(m0), scale_bits=60)
     exp_tv_hi = qdiv(16, sqrt_m0_lo)
     t_mc = Q(cfg["mcdiarmid_t_num"], cfg["mcdiarmid_t_den"])
     t_amb = Q(cfg["amb_t_num"], cfg["amb_t_den"])
 
-    # Charge err_phase_cycle twice: once for TV(mu_M, p_10^(D)) <= 728/M and once for
-    # E[Amb_M^(D)] - E_{U_729 (x) mu}[Amb^(D)] <= 728/M on the incomplete mod-729 cycle:
     total_model_err = carry_double_collar + 2 * err_phase_cycle + exp_tv_hi + t_mc + t_amb + err_inc_block
     require(total_model_err < eps_target, "Model (a) total all-prefix error must be < 0.01")
 
-    # All-prefix union-bound failure probability over ALL M >= M_0:
-    # For each M >= M_0, McDiarmid on TV (1/M-Lipschitz) gives P(dev >= t_mc) <= exp(-2 * M * t_mc^2),
-    # and Hoeffding on scalar Amb_M in [0,1] gives P(Amb - E[Amb] >= t_amb) <= exp(-2 * M * t_amb^2).
-    # Note 2 * t^2: for u = 2 * t^2 <= 1, 1 - exp(-u) >= u - u^2/2 = u * (1 - u/2).
     def tail_sum_upper(m_start, t_val):
         u = 2 * t_val * t_val
         require(0 < u < Q(1, 100), "small exponent step")
@@ -569,33 +565,27 @@ def section_g1_regimes_and_ringer(cfg, weights, q_grid, carry_double_collar, err
     fail_prob_hi = tail_sum_upper(m0, t_mc) + tail_sum_upper(m0, t_amb)
     require(fail_prob_hi < Q(1, 10**160), "all-prefix failure probability tiny")
 
-    # --- Hidden Obstruction 1: Raw depth-D cell-TV fails for EVERY N <= 10^12 ---
-    m_cap = cfg["budget_cap_N"] // k  # 10^9 aligned blocks for N <= 10^12
-    # (1a) Unphased super-block table on {0,1}^2000 (exact RHS of finite_cc71_tv_transfer at k=1000, L=2):
+    # --- Hidden Obstruction 1: Raw depth-D cell-TV fails for EVERY 1000 <= N <= 10^12 (1 <= M <= 10^9) ---
+    m_cap = cfg["budget_cap_N"] // k  # 10^9 aligned blocks for 1000 <= N <= 10^12
     unphased_l2_lb, unphased_l2_r = verify_cell_tv_obstruction(k, 1, 2 * k, m_cap, weights, q_grid)
-    require(unphased_l2_lb > eps_target, "unphased L=2 super-block cell TV must exceed 0.01 at N=10^12")
-    # (1b) Joint phase-and-window table on (Z/729Z) x {0,1}^D:
+    require(unphased_l2_lb > eps_target, "unphased L=2 super-block cell TV must exceed 0.01 for 1000<=N<=10^12")
     cell_tv_floors = {}
     for d_test in cfg["cell_tv_test_depths"]:
         lb, r_witness = verify_cell_tv_obstruction(k, 729, d_test, m_cap, weights, q_grid)
-        require(lb > eps_target, f"raw cell TV at D={d_test} must exceed 0.01 at N=10^12")
+        require(lb > eps_target, f"raw cell TV at D={d_test} must exceed 0.01 for 1000<=N<=10^12")
         cell_tv_floors[d_test] = (lb, r_witness)
 
-    # --- Hidden Obstruction 2: W_1-smoothing square-root penalty at j=7, n=10 ---
-    # CC-72 Prop 2.1: TV <= 2^((n+3)/2) * sqrt(W_1) + 2/Q <= 0.01
-    # => W_1 <= (0.01 - 2/2187)^2 / 2^13.
+    # --- Hidden Obstruction 2: CC-72 Prop 2.1 optimized W_1 UPPER-BOUND threshold at j=7, n=10 ---
+    # Threshold for CC-72 upper bound 2^((n+3)/2) * sqrt(W_1) + 2/Q <= 0.01 is W_1 <= (0.01 - 2/2187)^2 / 8192.
+    # Under assumed fluctuation calibration W_1 = 1/(4*sqrt(N)) (not claiming optimality or an actual orbital W_1 lower bound),
+    # that upper-bound threshold requires N >= 615,550,329,780,259 > 10^12.
     rem_w1 = eps_target - Q(2, q_mod)
     require(rem_w1 > 0, "positive W_1 slack at j=7")
     w1_req = qdiv(rem_w1 * rem_w1, 1 << (n_obs + 3))
-    # Under canonical circle fluctuation W_1 = c_W / sqrt(N) with c_W = 1/4 (e.g. half of 1/(2*sqrt(N))),
-    # W_1 <= w1_req requires N >= 1 / (16 * w1_req^2) > 10^12:
     n_w1_model = ceil_frac(qdiv(1, 16 * w1_req * w1_req))
-    require(n_w1_model > cfg["budget_cap_N"], "W_1 smoothing under 1/(4*sqrt(N)) exceeds 10^12")
+    require(n_w1_model == 615550329780259 and n_w1_model > cfg["budget_cap_N"], "calibrated W_1 bound > 10^12")
 
-    # --- Regime (b): Conditional effective equidistribution onset & finite strided transfer checks ---
-    # If an aligned pushed-score / ambiguity rate supplies M_0^push(eps_eq, eps_amb) <= 5 * 10^8
-    # with eps_eq + eps_amb <= 0.006, and eps_inc = 0.001 (ceil(999 / 0.001) = 999000),
-    # then N_0 = max(1000 * M_0^push, 999000) <= 5 * 10^11 < 10^12 certifies TV <= 0.009805 < 0.01!
+    # --- Regime (b): Conditional EffPush(M_0^push, eps_eq, eps_amb) with eps_eq + eps_amb <= 0.006 ---
     eps_eq_cond = Q(6, 1000)
     eps_inc_cond = Q(1, 1000)
     n_rem_cond = ceil_frac(qdiv(k - 1, eps_inc_cond))
@@ -603,47 +593,43 @@ def section_g1_regimes_and_ringer(cfg, weights, q_grid, carry_double_collar, err
     total_cond_err = carry_double_collar + eps_eq_cond + eps_inc_cond
     require(total_cond_err < eps_target, "Conditional (b) budget < 0.01")
 
-    # Exhaustively verify finite pushed & strided CC-71 inequalities across 126 test tuples:
     checked_strided = verify_finite_strided_identities()
     require(checked_strided == 126, "expected 126 finite strided checks")
 
     # --- Regime (c): Unconditional Open status, Ringer 2612.01141v1 scale check & delayed control ---
-    # 1. Ringer Theorem E.1 (two_point_estimate.tex lines 119-123, 439):
-    #    A_0 >= 1000, W >= 10, tau = 1/(1200*W) <= 1/12000, L^(A_0) <= (log X)/3, J = floor(tau * log L).
-    #    At X = 10^12: log(10^12) = 12 * ln(10) < 28 => (log X)/3 < 10 < 2^1000 => L < 2 => log L < 1 => J = 0!
-    _, ln10_hi = ln10_bounds(30)
+    # 1. Ringer Theorem E.1 / Prop. E.2 (two_point_estimate.tex lines 119-123, 439):
+    #    Requires L large with A_0 >= 1000, W >= 10, tau = 1/(1200*W) <= 1/12000, L^(A_0) <= (log X)/3.
+    #    For X <= 10^12: (log X)/3 <= (12*ln 10)/3 < 10 < 2^1000, so no large L applies; formally forcing
+    #    1 <= L < 2 gives J = floor(log L / (1200*W)) = 0 blocks.
+    ln10_lo, ln10_hi = ln10_bounds(30)
+    log_x_lo = 12 * ln10_lo
     log_x_cap_hi = 12 * ln10_hi
     require(qdiv(log_x_cap_hi, 3) < Q(10), "(log 10^12)/3 < 10")
-    # Since L^1000 <= (log X)/3 < 10 < 2^1000, L < 2, hence log L < ln(2) < 1 < 12000 <= 1/tau => J = 0.
     tau_ringer_max = Q(1, 1200 * cfg["ringer_W_graph"])
-    _, l2_hi = ln2_bounds(30)
-    require(floor_frac(tau_ringer_max * l2_hi) == 0, "Ringer J=0 vacuous at X <= 10^12")
+    l2_lo, l2_hi = ln2_bounds(30)
+    require(floor_frac(tau_ringer_max * l2_hi) == 0, "Ringer J=0 for 1 <= L < 2")
 
-    # 2. Ringer Prop. 3.4 low-frequency cap ratio w / L_0 at X = 10^12:
-    #    lambda = log(log(10^12)). Since 12 * ln(10) in (27.63, 27.64) and e^3 = 20.085 < 27.63 < 33 < e^3.5,
-    #    check exactly: exp(3.31) < 12 * ln(10) < exp(3.33).
-    #    Use e > 271828/100000 and e < 271829/100000:
-    ln10_lo, _ = ln10_bounds(30)
-    log_x_lo = 12 * ln10_lo
-    # Verify e^3 < log_x_lo < log_x_cap_hi < e^4:
+    # 2. Low-frequency cap ratio w / L_0 in proof of Prop. 3.4 (sections/correlation.tex lines 115-123):
+    #    At X = 10^12, rigorously prove 3 < log(log(10^12)) < 4 by comparing an UPPER bound on e^3 to
+    #    log_x_lo and a LOWER bound on e^4 to log_x_cap_hi!
     e_lo_1, e_hi_1 = exp_neg_bounds(Q(1), odd_deg=19)
     exp1_lo = qdiv(1, e_hi_1)
     exp1_hi = qdiv(1, e_lo_1)
-    require(exp1_lo**3 < log_x_lo < log_x_cap_hi < exp1_hi**4, "3 < log log(10^12) < 4")
-    # Hence lambda in (3, 4), so L_0 = lambda^(1/4) < 4^(1/4) = sqrt(2) < 3/2,
-    # while nu = log(lambda) > log(3) > 1 => w = ceil(nu^2) >= 2 => w / L_0 > 2 / sqrt(2) = sqrt(2) > 1!
-    # Verify log(3) > 1, i.e., exp(1) < 3:
-    require(exp1_hi < Q(3), "e < 3 => log(3) > 1 => nu > 1 => w >= 2")
+    require(exp1_hi**3 < log_x_lo < log_x_cap_hi < exp1_lo**4, "e^3 < log(10^12) < e^4 => 3 < log log(10^12) < 4")
+    # Wherever 3 <= lambda = log log X < 4 (in particular at X = 10^12), L_0 = lambda^(1/4) < sqrt(2),
+    # while e < 3 => log(3) > 1 => nu = log(lambda) > 1 => w = ceil(nu^2) >= 2 => w / L_0 > sqrt(2) > 1.4142.
+    require(exp1_hi < Q(3), "e < 3 => log(3) > 1 => w >= 2 on 3 <= log log X < 4")
     _, sqrt2_hi = isqrt_frac_bounds(Q(2), scale_bits=40)
     w_over_l0_lo = qdiv(2, sqrt2_hi)
-    require(w_over_l0_lo > Q(141, 100), "w / L_0 > 1.41 > 1 at X = 10^12")
+    require(w_over_l0_lo > Q(14142, 10000), "w / L_0 > 1.4142 at X = 10^12")
+    # Contrast smaller scale X = exp(exp(2)) (lambda = 2): nu = ln(2) in (0, 1) => w = ceil((ln 2)^2) = 1
+    # and L_0 = 2^(1/4), so (w / L_0)^4 = 1/2 < 1 (hence no blanket claim w/L_0 > 1 holds for all X <= 10^12).
+    require(ceil_frac(l2_lo * l2_lo) == 1 and ceil_frac(l2_hi * l2_hi) == 1, "at X=exp(exp(2)), w=1 and w/L_0=2^(-1/4)<1")
 
-    # 3. Delayed-convergence control at H = 10^12: x_H = 2^(-H) / 3 has limiting law nu_3 = (delta_{1/3}+delta_{2/3})/2
-    #    with zero model error, yet at N = H = 10^12 all iterates lie in (0, 1/6], forcing bit TV >= 1/2,
-    #    W_1 >= 1/4, and d_BL >= 3/16 via clipped f(y) = min(1/3, d_T(y, [0, 1/6])).
+    # 3. Delayed-convergence control at H = 10^12: x_H = 2^(-H) / 3
     h_delay = cfg["delay_H"]
     require(h_delay == 10**12, "H = 10^12 control")
-    # Check twelfth-grid values of clipped f(y) = min(1/3, d_T(y, [0, 1/6])):
+
     def d_torus_arc(y):
         y_mod = y - Q(floor_frac(y))
         if Q(0) <= y_mod <= Q(1, 6):
@@ -659,27 +645,27 @@ def section_g1_regimes_and_ringer(cfg, weights, q_grid, carry_double_collar, err
     require(w1_delay == Q(1, 4) and dbl_delay == Q(3, 16), "delay W1 and dBL bounds")
 
     print("SECTION 3: G1 THREE-REGIME SEPARATION, HIDDEN OBSTRUCTIONS & RINGER AUDIT")
-    print(f"  (a) Model rate (i.i.d. blocks + exact mod-729 cycle): M_0 = {m0}, N_0 = {n0} < 10^12; "
+    print(f"  (a) Synthetic i.i.d.-block model rate (1000 offsets/draw + mod-729 cycle): M_0 = {m0}, N_0 = {n0} < 10^12; "
           f"all-prefix total error <= {fmt_dec(total_model_err, 8, ROUND_CEILING)} < 0.0100, "
           f"tail union failure prob <= {fmt_sci_out(fail_prob_hi, 4, ROUND_CEILING)}")
-    print(f"  [Obstruction 1a] unphased L=2 (D=2000) finite_cc71_tv_transfer RHS at ANY x, ANY N<=10^12: "
+    print(f"  [Obstruction 1a] unphased L=2 (D=2000) finite_cc71_tv_transfer RHS at ANY x, ANY 1000<=N<=10^12: "
           f"TV >= {fmt_dec(unphased_l2_lb, 6, ROUND_FLOOR)} > 0.01 (witness r={unphased_l2_r} unit marks)")
     for d_test, (lb, r_wit) in cell_tv_floors.items():
-        print(f"  [Obstruction 1b] phased depth-D={d_test} joint cell TV at ANY N<=10^12: "
+        print(f"  [Obstruction 1b] phased depth-D={d_test} joint cell TV at ANY 1000<=N<=10^12: "
               f"TV >= {fmt_dec(lb, 6, ROUND_FLOOR)} > 0.01 (witness r={r_wit} unit marks)")
-    print(f"  [Obstruction 2] W_1-smoothing at j=7, n=10 requires W_1 <= {fmt_sci_out(w1_req, 5, ROUND_FLOOR)}; "
-          f"under W_1=1/(4*sqrt(N)) forces N >= {n_w1_model} (> 10^12)")
-    print(f"  (b) Conditional premise: pushed-score + ambiguity budget <= 0.0060 & N_rem = {n_rem_cond} "
+    print(f"  [Obstruction 2] CC-72 optimized W_1 upper bound at j=7, n=10 needs W_1 <= {fmt_sci_out(w1_req, 5, ROUND_FLOOR)}; "
+          f"assumed W_1=1/(4*sqrt(N)) calibration gives N >= {n_w1_model} (> 10^12)")
+    print(f"  (b) Conditional EffPush(M_0^push, eps_eq, eps_amb): eps_eq + eps_amb <= 0.0060 & N_rem = {n_rem_cond} "
           f"gives total <= {fmt_dec(total_cond_err, 8, ROUND_CEILING)} < 0.0100 for all N >= N_0 "
           f"(verified finite strided/pushed transfer across {checked_strided} exact cases)")
-    print(f"  (c) Unconditional status: OPEN. Ringer 2612.01141v1 remains preprint v1 (no v2/journal); "
-          f"at X<=10^12, Theorem E.1 gives J = 0 (vacuous) and Prop. 3.4 cap ratio w/L_0 >= "
-          f"{fmt_dec(w_over_l0_lo, 4, ROUND_FLOOR)} > 1; delayed x_H at H=10^12 forces W_1>={w1_delay}, d_BL>={dbl_delay}")
+    print(f"  (c) Unconditional status: OPEN. Recorded source audit (Ringer 2612.01141v1, Thm F.19/3.6/E.1, preprint v1): "
+          f"Theorem E.1 has no large L at X<=10^12 (forcing 1<=L<2 gives J=0), and at X=10^12 Prop. 3.4 cap "
+          f"(correlation.tex) has w/L_0 >= {fmt_dec(w_over_l0_lo, 4, ROUND_FLOOR)} > 1 (vs w=1, w/L_0=2^(-1/4)<1 at X=exp(exp(2))); "
+          f"delayed x_H at H=10^12 forces W_1>={w1_delay}, d_BL>={dbl_delay}")
 
 
 def verify_finite_strided_identities():
-    """Verify exact finite pushed CC-71 TV, missing-offset bound, and strided progWordFreq transfer."""
-    # Periodic rational bit sequence of period 24 with varied patterns:
+    """Verify exact finite pushed CC-71 TV, missing-offset bound (including S = range s_off), and strided transfer."""
     bits_pat = [0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1]
     period = len(bits_pat)
 
@@ -709,19 +695,16 @@ def verify_finite_strided_identities():
                         rem_t = t_total % s_off
                         require(u_blocks >= 1, "at least one super-block")
 
-                        # Empirical super-block frequencies q_hat on Fin((2^k_sup)^l_sup):
                         q_hat = {}
                         for u_idx in range(u_blocks):
                             w_code = word_at_bin(k_sup * l_sup, k_sup * u_idx)
                             q_hat[w_code] = q_hat.get(w_code, Q(0)) + Q(1, u_blocks)
 
-                        # Reference probability table p_ref (exact periodic average over period super-blocks):
                         p_ref = {}
                         for u_idx in range(period):
                             w_code = word_at_bin(k_sup * l_sup, k_sup * u_idx)
                             p_ref[w_code] = p_ref.get(w_code, Q(0)) + Q(1, period)
 
-                        # Full strided word distribution at T = t_total and complete T_0 = s_off * u_blocks:
                         emp_T = [Q(0)] * (1 << n_len)
                         emp_complete = [Q(0)] * (1 << n_len)
                         for t_idx in range(t_total):
@@ -730,7 +713,6 @@ def verify_finite_strided_identities():
                             if t_idx < s_off * u_blocks:
                                 emp_complete[v_code] += Q(1, s_off * u_blocks)
 
-                        # Pushforward via progScore:
                         def push_table(tab, kept_q):
                             out = [Q(0)] * (1 << n_len)
                             n_kept = len(kept_q)
@@ -746,7 +728,6 @@ def verify_finite_strided_identities():
                         pushed_ref = push_table(p_ref, all_q)
                         require(emp_complete == pushed_emp, "strided_complete_blocks exact identity failed")
 
-                        # Pushed TV inequality (without score_l1 cell blowup!):
                         tv_emp_ref = qdiv(sum(abs(emp_T[v] - pushed_ref[v]) for v in range(1 << n_len)), 2)
                         tv_pushed_core = qdiv(sum(abs(pushed_emp[v] - pushed_ref[v]) for v in range(1 << n_len)), 2)
                         tv_raw_cells = qdiv(
@@ -757,7 +738,11 @@ def verify_finite_strided_identities():
                         require(tv_pushed_core <= tv_raw_cells, "pushed TV <= raw cell TV")
                         require(tv_emp_ref <= tv_pushed_core + rem_bound, "finite strided pushed TV bound failed")
 
-                        # Missing-offset inequality when s_off >= 2 (keep only first s_off - 1 offsets):
+                        # Full-set edge case S = range s_off (complement empty; charge 0):
+                        tv_full = qdiv(sum(abs(pushed_emp[v] - push_table(q_hat, all_q)[v]) for v in range(1 << n_len)), 2)
+                        require(tv_full == Q(0) == Q(1) - Q(len(all_q), s_off), "full-offset edge case failed")
+
+                        # Proper nonempty subset case when s_off >= 2:
                         if s_off >= 2:
                             sub_q = list(range(s_off - 1))
                             pushed_sub = push_table(q_hat, sub_q)
@@ -782,7 +767,10 @@ def block_len_b2(n):
 
 
 def section_g2_audit(cfg):
-    """Section 4: G2 primary-source audit, dyadic gap-sum lemma, sieve budgets & controls."""
+    """Section 4: G2 primary-source audit, GF-596 extended intervals, dyadic gap-sum lemma, sieve budgets & controls."""
+    dlz_authors = cfg["primary_sources"]["ding_li_zhang_2026"]["authors_primary_tex"]
+    require(dlz_authors == "Yuchen Ding; Huixi Li; Zihan Zhang", "DLZ v2 verified author list")
+
     l2_lo, l2_hi = ln2_bounds(40)
     lam_bin_lo = qdiv(1, l2_hi)
     lam_bin_hi = qdiv(1, l2_lo)
@@ -800,10 +788,8 @@ def section_g2_audit(cfg):
         shell_table.append((r_shells, weight, weight * mult_lo, weight * mult_hi))
     require(shell_table[0][1] == Q(1, 2) and shell_table[-1][1] == Q(63, 64), "dyadic weights")
 
-    # 2. Verify finite dyadic-shell prime-gap excess lemma (Wave 3 G2 Lean candidate) on primes <= 10^5:
-    #    Lemma: Given disjoint subsets Q_r of {0, ..., M-1} (1 <= r <= R) with |Q_r| >= K_r and
-    #    every m in Q_r satisfying gap_m >= g_r + (k_m + 1), we have
-    #    sum_{m < M} max(0, gap_m - (k_m + 1)) >= sum_{r=1}^R K_r * g_r.
+    # 2. Verify GF-596 one-place-left-extended pure-span intervals [p_m + k_m - 1, p_m + 2*k_m - 1]
+    #    and finite dyadic-shell gap-excess lemma on primes up to diagnostic X = 10^5:
     primes = sieve_primes_upto(cfg["diagnostic_prime_cutoff_X"] + 200)
     x_diag = cfg["diagnostic_prime_cutoff_X"]
     m_cnt = sum(1 for p in primes if p <= x_diag)
@@ -813,10 +799,29 @@ def section_g2_audit(cfg):
         k2 = block_len_b2(primes[idx])
         total_pure_excess += max(0, gap - (k2 + 1))
 
-    # Extract actual primes in top 5 dyadic shells (X/2^r, X/2^(r-1)] whose right gap exceeds 2 * log(p_m):
-    # Using strict rational proxy gap > ceil(2 * log(X / 2^(r-1))) >= 2 * log(p_m) so condition holds certifiably:
-    # Even better: test the exact finite algebraic lemma on the disjoint shells (X/2^r, X/2^(r-1)] with
-    # threshold gap_m - (k_2(p_m) + 1) >= g_r for g_r = 4 (certified positive integer excess).
+    # Exact GF-596 eq. (4.1) uncovered count in [1, X] against [lo_m, hi_m] = [p_m + k_m - 1, p_m + 2*k_m - 1]:
+    active_m = sum(1 for p in primes if p + block_len_b2(p) - 1 <= x_diag)
+    lo_0 = primes[0] + block_len_b2(primes[0]) - 1
+    hi_last = primes[active_m - 1] + 2 * block_len_b2(primes[active_m - 1]) - 1
+    interior_ext_excess = 0
+    interior_pure_active = 0
+    for idx in range(active_m - 1):
+        g_m = primes[idx + 1] - primes[idx]
+        km = block_len_b2(primes[idx])
+        km1 = block_len_b2(primes[idx + 1])
+        lo_next = primes[idx + 1] + km1 - 1
+        hi_curr = primes[idx] + 2 * km - 1
+        ext_ex = max(0, lo_next - 1 - hi_curr)
+        require(ext_ex == max(0, g_m - (km + 1) + (km1 - km)), "GF-596 interior excess formula mismatch")
+        interior_ext_excess += ext_ex
+        interior_pure_active += max(0, g_m - (km + 1))
+    uncovered_x_diag = (lo_0 - 1) + interior_ext_excess + max(0, x_diag - hi_last)
+    len_jump_delta = interior_ext_excess - interior_pure_active
+    require(
+        uncovered_x_diag == 12769 and total_pure_excess == 12760 and 0 <= len_jump_delta == 7 <= block_len_b2(x_diag) - 1,
+        "GF-596 (4.1)-(4.2) check at X=100000 failed",
+    )
+
     disjoint_indices = set()
     lemma_rhs = 0
     shell_hits = []
@@ -829,29 +834,23 @@ def section_g2_audit(cfg):
             for idx in range(m_cnt)
             if lo_x < primes[idx] <= hi_x and (primes[idx + 1] - primes[idx]) - (block_len_b2(primes[idx]) + 1) >= g_r
         ]
-        require(disjoint_indices.isdisjoint(q_r), "dyadic shells must be disjoint")
+        require(disjoint_indices.isdisjoint(q_r), "dyadic left-endpoint index shells must be disjoint")
         disjoint_indices.update(q_r)
         lemma_rhs += len(q_r) * g_r
         shell_hits.append((r, len(q_r), len(q_r) * g_r))
     require(total_pure_excess >= lemma_rhs > 0, "finite dyadic-shell gap-excess lemma failed")
 
-    # 3. Orientation & double-counting negative control:
-    #    Consider 4 consecutive primes in an isolated chain (e.g. primes p_a < p_{a+1} < p_{a+2} < p_{a+3}
-    #    where BOTH interior primes p_{a+1} and p_{a+2} have two-sided gaps > k_2(p) + 1).
-    #    Find an actual consecutive 4-prime tuple in primes <= 10^5 where both p_{a+1} and p_{a+2}
-    #    have left and right gaps >= 20 (> k_2 + 1 <= 18):
+    # 3. Orientation & double-counting negative control on consecutive prime quadruple:
     chain_witness = None
     for a in range(m_cnt - 3):
         p0, p1, p2, p3 = primes[a], primes[a + 1], primes[a + 2], primes[a + 3]
         g01, g12, g23 = p1 - p0, p2 - p1, p3 - p2
         if min(g01, g12, g23) >= 22:
-            # Both p1 and p2 satisfy two-sided large-gap condition!
             true_three_gap_excess = (
                 max(0, g01 - (block_len_b2(p0) + 1))
                 + max(0, g12 - (block_len_b2(p1) + 1))
                 + max(0, g23 - (block_len_b2(p2) + 1))
             )
-            # Naive two-sided sum over q in {p1, p2} charging BOTH left and right gaps of q:
             naive_two_sided = (
                 max(0, g01 - (block_len_b2(p1) + 1))
                 + max(0, g12 - (block_len_b2(p1) + 1))
@@ -866,30 +865,30 @@ def section_g2_audit(cfg):
     require(chain_witness[5] <= chain_witness[4] < chain_witness[6], "right-only valid vs two-sided overcount")
 
     # 4. Sieve divisor-support budget comparison (OpenAI tau=1/8 vs Ding-Li-Zhang tau=1/16):
+    #    DLZ Cor 5.1 evaluates E[theta(n) Z^2], E[theta(n) U] (with U = sum_a D_G(n,a)^2 Z_a(n)^2), and
+    #    E[theta(n) Z^4] sharing the central theta(n), so tau=1/16 suffices to keep 4*tau = 1/4 < 1/2.
     tau_oai = Q(cfg["tau_openai"][0], cfg["tau_openai"][1])
     tau_dlz = Q(cfg["tau_dlz"][0], cfg["tau_dlz"][1])
     require(tau_oai == Q(1, 8) and tau_dlz == Q(1, 16), "tau values")
     bv_limit = Q(1, 2)
     unmarked_limit = Q(1)
-    # OpenAI: unmarked Z^4 (4*tau = 1/2 < 1), unmarked 6-factor detector (6*tau = 3/4 < 1),
-    #         marked Z^2 * V_B (2*tau = 1/4 < 1/2), BUT marked 4-factor Z^4 / U would hit 4*tau = 1/2 (NOT < 1/2)!
     require(2 * tau_oai < bv_limit and 4 * tau_oai < unmarked_limit and 6 * tau_oai < unmarked_limit, "OAI budgets")
-    require(not (4 * tau_oai < bv_limit), "tau=1/8 fails strict BV < 1/2 for 4-factor marked moments")
-    # DLZ: all moments carry central prime weight theta(n), so Z^2 (2*tau=1/8), U (4*tau=1/4), Z^4 (4*tau=1/4)
-    #      all satisfy strict Bombieri-Vinogradov < 1/2!
-    require(2 * tau_dlz < bv_limit and 4 * tau_dlz < bv_limit, "DLZ tau=1/16 satisfies BV < 1/2 on 4 factors")
+    require(not (4 * tau_oai < bv_limit), "tau=1/8 does not satisfy strict BV < 1/2 for 4-factor marked moments")
+    require(2 * tau_dlz < bv_limit and 4 * tau_dlz < bv_limit, "DLZ tau=1/16 suffices for BV < 1/2 on 4 factors")
 
-    # 5. Upper ceiling on DLZ's c(2) from Lemma 3.3 (1/(4*M_C) <= 1/4 since M_C >= (E[W])^2 = 1):
-    #    Shows c_DLZ <= (1/8)*(2 - 1/log 2) < 0.07 < 1/2 (and even 2*c_DLZ < 0.14 < 1/2),
-    #    so simple binary nonnormality of T_2 CANNOT follow from c_DLZ alone.
+    # 5. Proof-supplied constant cap from Lemma 3.3 / section 7.3 (c(2) <= 1/4 for that choice, NOT a population ceiling):
     c2_proof_ceiling = Q(1, 4)
     c_dlz_ceiling = qdiv(c2_proof_ceiling, 2) * mult_hi
     two_c_dlz_ceiling = c2_proof_ceiling * mult_hi
-    require(c_dlz_ceiling < two_c_dlz_ceiling < Q(14, 100) < Q(1, 2), "c_DLZ << 1/2")
+    require(c_dlz_ceiling < two_c_dlz_ceiling < Q(14, 100) < Q(1, 2), "proof-supplied 2*c_DLZ << 1/2")
 
-    # 6. Separating witness: periodic binary string w_sep = (000010111011)^infty (period 12):
-    #    Simply normal in base 2 (bit frequencies 6/12 = 1/2, 6/12 = 1/2),
-    #    yet 4-bit zero run 0000 has frequency 1/12 > 1/16 = 2^(-4) => nonnormal in base 2!
+    # 6. Discrepancy control nu_ctrl = (1/2)*delta_0 + (1/2)*lambda_T (shows D^- >= uncov > 0, NOT D^- = 1)
+    #    and simple-normality separating witness w_sep = (000010111011)^infty:
+    for length_l in range(1, 9):
+        zero_cyl_mass = Q(1, 2) + Q(1, 1 << (length_l + 1))
+        zero_cyl_excess = zero_cyl_mass - Q(1, 1 << length_l)
+        require(zero_cyl_mass > Q(1, 2) and zero_cyl_excess <= Q(1, 2), "1/2*delta_0 + 1/2*lambda discrepancy <= 1/2 < 1")
+
     w_sep = cfg["separating_periodic_word"]
     per = len(w_sep)
     zeros_1 = sum(1 for ch in w_sep if ch == "0")
@@ -907,16 +906,16 @@ def section_g2_audit(cfg):
           f"R=1 (GF-596) >= {fmt_dec(shell_table[0][2], 9, ROUND_FLOOR)}, "
           f"R=6 >= {fmt_dec(shell_table[-1][2], 9, ROUND_FLOOR)}, "
           f"limit R->inf >= {fmt_dec(mult_lo, 9, ROUND_FLOOR)}")
-    print(f"  finite dyadic-shell lemma check (diagnostic X={x_diag}): "
-          f"true pure excess {total_pure_excess} >= 5-shell disjoint lower bound {lemma_rhs} "
-          f"(shells={shell_hits})")
+    print(f"  GF-596 extended intervals [p_m+k_m-1, p_m+2*k_m-1] & dyadic-shell check (diagnostic X={x_diag}): "
+          f"|G_X(2)|={uncovered_x_diag}, pure excess={total_pure_excess} (len-jump={len_jump_delta}) >= "
+          f"5-shell disjoint lower bound {lemma_rhs} (shells={shell_hits})")
     p0, p1, p2, p3, true_ex, right_ex, naive_ex = chain_witness
     print(f"  orientation / double-count control on primes ({p0},{p1},{p2},{p3}): "
           f"right-only sum={right_ex} <= true 3-gap excess={true_ex} < naive two-sided sum={naive_ex} (OVERCOUNT)")
-    print(f"  sieve support budgets vs BV < 1/2: OpenAI tau=1/8 gives (2*tau={2*tau_oai}, 4*tau={4*tau_oai} [fails marked BV], "
-          f"6*tau={6*tau_oai} unmarked); DLZ tau=1/16 gives marked (2*tau={2*tau_dlz}, 4*tau={4*tau_dlz} < 1/2)")
-    print(f"  Lemma 3.3 ceiling: c(2) <= 1/4 => c_DLZ <= {fmt_dec(c_dlz_ceiling, 6, ROUND_CEILING)} "
-          f"(2*c_DLZ <= {fmt_dec(two_c_dlz_ceiling, 6, ROUND_CEILING)}) << 1/2; "
+    print(f"  sieve support budgets vs BV < 1/2: OpenAI tau=1/8 gives (2*tau={2*tau_oai}, 4*tau={4*tau_oai} [not < 1/2], "
+          f"6*tau={6*tau_oai} unmarked); DLZ tau=1/16 suffices for central-theta(n) U & Z^4 (2*tau={2*tau_dlz}, 4*tau={4*tau_dlz} < 1/2)")
+    print(f"  Lemma 3.3 proof-supplied cap: c(2) <= 1/4 => c_DLZ <= {fmt_dec(c_dlz_ceiling, 6, ROUND_CEILING)} "
+          f"(2*c_DLZ <= {fmt_dec(two_c_dlz_ceiling, 6, ROUND_CEILING)}) << 1/2; 1/2*delta_0+1/2*lambda has D^-=1/2<1; "
           f"periodic ({w_sep})^inf has bit freq (1/2, 1/2) yet f(0000) = {freq_0000} > 1/16 (D^- >= {disc_lb})")
 
 
@@ -929,7 +928,15 @@ def main():
 
     weights, q_grid, enclosures, _ = section_g1_spec_and_enclosures(cfg["g1_observable"])
     carry_collar, err_inc, err_phase = section_g1_error_ledger(cfg["g1_observable"], enclosures)
-    section_g1_regimes_and_ringer(cfg["g1_observable"], weights, q_grid, carry_collar, err_inc, err_phase)
+    section_g1_regimes_and_ringer(
+        cfg["g1_observable"],
+        cfg["g2_audit"]["primary_sources"]["ringer_2026"],
+        weights,
+        q_grid,
+        carry_collar,
+        err_inc,
+        err_phase,
+    )
     section_g2_audit(cfg["g2_audit"])
     print("ALL PACKAGE G CHECKS PASSED (ZERO ASSERTS, ZERO FLOATS, ZERO RAW DIVISIONS).")
 

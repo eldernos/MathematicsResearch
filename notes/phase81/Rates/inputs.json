@@ -1,5 +1,5 @@
 {
-  "package": "Phase 81 Wave 1 Package G (Effective Lambert tests and external prime-gap audit)",
+  "package": "Phase 81 Wave 3 Repaired Package G (Effective Lambert tests and external prime-gap audit)",
   "g1_observable": {
     "series": "E(2^1000) = sum_{r>=1} 1/(2^(1000*r) - 1)",
     "stretch_k": 1000,
@@ -34,19 +34,22 @@
     "primary_sources": {
       "ringer_2026": {
         "identifier": "Hexagon 2612.01141v1",
+        "authors_primary_tex": "Stefan Ringer",
+        "title": "The Erdős–Borwein constant and the digits of Lambert series",
         "date": "2026-12-10",
         "review_status": "preprint",
-        "latest_version_checked": "v1 (v2 HTTP 404 on Hexagon; arXiv:2612.01141 unrelated; 0 Crossref journal hits)",
+        "latest_version_checked": "v1 (recorded source audit: v2 HTTP 404 on hexagonmath.org; arXiv:2612.01141 is unrelated LAIF paper; no matching journal record)",
         "pdf_sha256": "06c876abc267bcca5d74d520fce421464077db5432a3253a829be6d61201711c",
         "repo_commit": "c71cbfc0124c4b0a50bb669d94f092af56ac11f6"
       },
       "ding_li_zhang_2026": {
         "identifier": "arXiv:2612.11137v2",
         "authors_primary_tex": "Yuchen Ding; Huixi Li; Zihan Zhang",
+        "title": "Almost additive complements and cancellation between divisor sums of adjacent dimensions",
         "v1_date_utc": "2026-12-07T13:58:43Z",
         "v2_date_utc": "2026-12-14T10:49:18Z",
         "review_status": "preprint",
-        "latest_version_checked": "v2 (v3 HTTP 404 on arXiv; arXiv DOI only; 0 Crossref journal hits)",
+        "latest_version_checked": "v2 (recorded source audit: v3 HTTP 404 on arXiv; arXiv DOI only; no matching journal record; v1->v2 diff restricted to intro, acknowledgments, and bibliography including Radomskii)",
         "v1_tex_sha256": "4279c3f815fd47e60ef96e02c7dd1e039b66781569e72e7ce2abbd2ca0fd879b",
         "v2_tex_sha256": "1ca6cf343f833ef5db3f710dc595d14ae4b457f8aab9e5bcd3be2aa2c3aa1bb2"
       },
