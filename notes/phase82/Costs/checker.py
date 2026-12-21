@@ -8,8 +8,9 @@ Tests:
      convolutions (C1).
   B. Chunk-window geometry across bases b in {2, 3, 10, 27} (exact integer powers
      on full shells, 220-digit certified interval brackets on an interior slice at
-     r=184, K=46<=r/4, exact b=10 K>=43 and b=27 K>=6 separation thresholds, and
-     320-digit certified r=480 first/second-chunk overlap witnesses), refuting
+     r=184, K=46<=r/4, b=10 K>=43 and b=27 K>=6 strict sufficient inequality
+     b^(K-1) > 3^(2K+2) thresholds (note universal geometric separation at b=27
+     already holds at K=5), and 320-digit certified r=480 first/second-chunk
      J_n <= [l_{n+j}, u_{n+j}] while verifying J_n <= (l_first, u_n], 9-chunk
      progression nesting, and boundary-prefix quotient/remainder bounds (C1a, C2).
   C. Growing-frequency thresholds 2H|h| b^K 9^K <= sqrt(N), linear-cap K=floor(r/4)
@@ -822,11 +823,13 @@ def section_b():
         "B.2 admissible K<=r/4 overlap regimes",
     )
 
-    # B.3 Exact C1(a) separation thresholds and r=480 first/second-chunk witnesses.
+    # B.3 Strict sufficient inequality b^(K-1) > 3^(2K+2) thresholds (note universal
+    # geometric separation at b=27 already holds at K=5) and r=480 witnesses.
+    # Spot check at K=10 for b<=9 (the all-K deduction follows directly from b <= 3^2).
     for b_small in range(2, 10):
         require(
             (b_small ** 9) <= (9 ** 9) < (3 ** 22),
-            f"B.3 b<=9 impossibility of D>2K at b={b_small}",
+            f"B.3 b<=9 K=10 spot check of b^(K-1) < 3^(2K+2) at b={b_small}",
         )
     sep_map = {}
     for entry in DATA["separation_thresholds"]:
@@ -835,7 +838,7 @@ def section_b():
         require(
             (b_sep ** (k_th - 2)) <= (3 ** (2 * (k_th - 1) + 2))
             and (b_sep ** (k_th - 1)) > (3 ** (2 * k_th + 2)),
-            f"B.3 exact universal separation threshold failed at b={b_sep}, K={k_th}",
+            f"B.3 strict sufficient inequality b^(K-1)>3^(2K+2) threshold failed at b={b_sep}, K={k_th}",
         )
         sep_map[b_sep] = k_th
 

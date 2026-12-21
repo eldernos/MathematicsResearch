@@ -155,7 +155,7 @@ M_n(\xi)=\frac1w\sum_{m\in J_n}e(\xi b^n a_m),\qquad
 
 Read this as a bound for every allowed frequency when the range is
 nonempty. Taking $C_*=\max(1,D_*)$ includes the entire fixed range
-$\delta\le|\xi|\le D_*$. Taking $C_*=1$ permits the requested growing
+$\delta\le|\xi|\le D_*$ eventually (once $9^K\le\sqrt N$). Taking $C_*=1$ permits the requested growing
 range. The frequency is fixed **across the sum**.
 
 Put $v=x/N$ locally in this section and $t_n=3^{\theta_n}/v$.
@@ -441,10 +441,14 @@ Replace $F$ in the theorem and §6 by $F(C)$, even if uncountable.
 Here is the additional argument needed before descent.
 
 Every finite coefficient list uses finitely many parameters
-$\tau\in C_0^j$ and rational operations over $F$. Clearing their common
-denominators writes the observable as $P(x,\tau)/Q(x,\tau)$ with
-polynomials over $F$ and $Q(X,\tau)\ne0$ at any point under consideration.
-This includes polynomial observables with parameter-only denominators.
+$\tau\in C_0^j$ ($j\ge 1$, padding parameter-free observables or $C=\varnothing$
+with $\tau_1=0\in C_0$) and rational operations over $F$. For any polynomial
+over $F(C)$, clearing its common nonzero $F[C]$-coefficient denominator $Q(\tau)$
+writes it as $P(x,\tau)/Q(\tau)$; more generally, after descent over $F(C)$,
+any rational function $\tilde P(x)/\tilde Q(x)$ over $F(C)$ with $\tilde Q(X)\ne 0$
+clears the nonzero $F[C]$-denominators $D_1(\tau),D_2(\tau)$ of the coefficients
+of $\tilde P,\tilde Q$ to write as $P(x,\tau)/Q(x,\tau)$ with polynomials $P,Q$
+over $F$ and $Q(X,\tau)=\tilde Q(X)D_1(\tau)D_2(\tau)\ne 0$.
 There are countably many templates $(j,P,Q,\rho)$, where we use exactly
 the regularization of §6.1. On the product of the spatial box and a
 closed bounded parameter box containing $C_0^j$, each regularized template
@@ -485,7 +489,7 @@ the Hessian bound is separate. The second uses scalar projections of the
 two labels and the mode. The last records the exact sign for a square.
 
 ~~~lean
-import Mathlib
+import Mathlib.Analysis.Normed.Operator.NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 

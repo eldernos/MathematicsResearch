@@ -1041,9 +1041,42 @@ def part_c_epi_sqrt2():
         epi = (pi).exp()
         s2 = Decimal(2).sqrt()
         g2s = (s2 * ln_dec(Decimal(2))).exp()
-    # continued fraction of e^pi from the 90-digit value (first 8 quotients are stable)
-    num = int(epi * Decimal(10) ** 80)
-    den = 10 ** 80
+    # Certified exact rational enclosure of e^pi via Machin's alternating series
+    # (72 terms each) and exponential Taylor series through degree 110 with exact
+    # geometric remainder (independent of Decimal rounding precision).
+    def atan_inv_bracket(m, n_terms):
+        # n_terms even => partial sum is strictly below atan(1/m); adding the next
+        # positive term is strictly above atan(1/m).
+        s = Fr(0)
+        p = Fr(1, m)
+        m2 = m * m
+        for j in range(n_terms):
+            term = p / (2 * j + 1)
+            s = s + term if j % 2 == 0 else s - term
+            p = p / m2
+        return s, s + p / (2 * n_terms + 1)
+
+    a5_lo, a5_hi = atan_inv_bracket(5, 72)
+    a239_lo, a239_hi = atan_inv_bracket(239, 72)
+    pi_lo = 16 * a5_lo - 4 * a239_hi
+    pi_hi = 16 * a5_hi - 4 * a239_lo
+    require(Fr(314159, 100000) < pi_lo and pi_hi < Fr(314160, 100000), "exact Machin pi enclosure")
+
+    def exp_bracket(x_lo, x_hi, deg):
+        # For 0 < x_lo <= x_hi < 4 and deg = 110: tail <= x_hi^(deg+1)/((deg+1)! * (1 - x_hi/(deg+2))).
+        s_lo, s_hi = Fr(1), Fr(1)
+        t_lo, t_hi = Fr(1), Fr(1)
+        for j in range(1, deg + 1):
+            t_lo = t_lo * x_lo / j
+            t_hi = t_hi * x_hi / j
+            s_lo += t_lo
+            s_hi += t_hi
+        nxt_hi = t_hi * x_hi / (deg + 1)
+        tail_hi = nxt_hi / (1 - x_hi / (deg + 2))
+        return s_lo, s_hi + tail_hi
+
+    e_lo, e_hi = exp_bracket(pi_lo, pi_hi, 110)
+    require(e_hi - e_lo < Fr(1, 10 ** 45), "certified exact rational enclosure of e^pi width < 10^-45")
 
     def cf_of(fr, cnt):
         a, b = fr.numerator, fr.denominator
@@ -1055,10 +1088,8 @@ def part_c_epi_sqrt2():
             if b == 0:
                 break
         return out
-    # e^pi lies in [e_lo, e_hi] (90-digit evaluation, margin 1e-80 >> its error): both endpoints must give the same quotients
-    e_lo, e_hi = Fr(num - 1, den), Fr(num + 2, den)
     cf = cf_of(e_lo, 8)
-    require(cf_of(e_hi, 8)[:7] == cf[:7], "continued fraction of e^pi stable on the enclosure")
+    require(cf_of(e_hi, 8)[:7] == cf[:7], "continued fraction of e^pi stable on the certified enclosure")
     require(cf[:7] == [23, 7, 9, 3, 1, 1, 591], "continued fraction of e^pi")
     # certified: |e^pi - p/q| > 0.14 for every reduced p/q with q <= 2 (distance to integers and half-integers)
     require(e_lo - 23 > Fr(14, 100) and 24 - e_hi > Fr(14, 100), "e^pi more than 0.14 from every integer")
@@ -1150,7 +1181,7 @@ def part_c_epi_sqrt2():
         cn.append("10^%d:>=%d" % (Nl, kcount(Ts, Decimal(Nl))))
     say("[C14] BC-15 guaranteed binary transitions among the first N digits (k <= 12 tabulated): %s" % "; ".join(cn))
     say("[C15] neither measure is of the form q^(-mu): in the fixed-coefficient application the height parameter must satisfy B >~ ln q, so ln B costs the factor ln ln q "
-        "(compare B >= max log A_i in Conjecture 4.15 of arXiv:math/0312440); each map satisfies F(n) <= A n ln n, so log T_k = O(k log k) and the count is Omega(log N/log log N), never linear")
+        "(compare B >= max log A_i in Conjecture 4.15 of arXiv:math/0312440); each map satisfies F(n) <= A n ln n, so log T_k = O(k log k) and the guaranteed count is Omega(log N/log log N) (sublinear under these estimates, without bounding true switches above)")
 
 
 def main():

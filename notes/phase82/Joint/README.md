@@ -97,7 +97,7 @@ Start with the remaining rows H = H₀. Choose h in H and x in K with h·x farth
 
 If the bad rows span h over ℚ, select an independent basis G among them, of size s ≤ d. Choose s columns giving a nonzero minor. Cramer's rule gives qh = Σ a_g g with q positive and q, Σ|a_g| ≤ B, since each determinant has modulus at most s! Lˢ. Thus qh·x is within Bδ of Σ a_g y_g. Every preimage of this rational under multiplication by q has denominator at most q times the product of the s denominators, hence ≤ D. One preimage is within Bδ/q ≤ r of h·x, impossible. This step includes nonprimitive rows and all torsion preimages.
 
-Keep the orbit segment and replace H by exactly the bad rows. Their rank has dropped. Repeat until empty. In dimension two the first sample can miss at most one rational direction, and the second handles that entire direction at once. The argument bypasses the repeated slab intersections in [GF-601](../../phase81/Joint/README.md#uniform-finite-bound-for-tail-limit-sets).
+Keep the orbit segment and replace H by exactly the bad rows. Their rank has dropped. Repeat until empty. In dimension two the first sample leaves a rank-one set of bad rows, which the same lemma clears in a second round. The argument bypasses the repeated slab intersections in [GF-601](../../phase81/Joint/README.md#uniform-finite-bound-for-tail-limit-sets).
 
 ### Consequence for shared multipliers
 
@@ -107,7 +107,7 @@ Keep the orbit segment and replace H by exactly the bad rows. Their rank has dro
 \tau^{-2}\left(\frac1n+\frac{1}{2M\delta}\right).
 ~~~
 
-Use n = ⌊(log_b M)/(4d)⌋ for sufficiently large M. Then 1/δ ≤ 4(b+1)B³√M, giving O(1/log M) uniformly in K and the interval start for **each fixed** b,d,ε. No independence of the Fourier factors in m is needed.
+Use n = ⌊(log_b M)/(4d)⌋ ≥ 2 for M ≥ b^(8d). Then 1/δ ≤ 4(b+1)B³√M, giving the explicit bound τ⁻²(4d/log_b M + 2(b+1)B³/√M) = O_{b,d,ε}(1/log M) uniformly in K and the interval start for **each fixed** b,d,ε. No independence of the Fourier factors in m is needed.
 
 For the subsequential limit set K of bⁱX the hypothesis holds if 1,X₁,…,X_d are ℚ-linearly independent. Indeed compactness commutes here with projection of the limit set, and a finite projected limit set would be forward invariant. The projected orbit eventually stays arbitrarily close to this finite set, so the same expanding-error argument with its minimum spacing forces eventual membership. A finite forward orbit is rational, a contradiction. A rational dependence instead gives an integer row annihilating every shift modulo one, excluding some resolution forever.
 
@@ -119,7 +119,7 @@ K=\{0\}\cup\{b^{-\ell}e_j:\ell\ge1,\ 0\le j<d\}.
 
 Every listed point occurs by taking those shifts. Fewer than d summands always miss a coordinate, so the all-halves target stays at distance 1/2. Already in dimension two a single sample separated in both coordinate rows has size at most two, since each axis contains at most one selected point. Even S_d is countable and compact here, so no fixed m covers at every resolution. The improvement concerns the rate at fixed resolution. **Open** whether that rate is optimal.
 
-**Finite certificate.** For the 80-row test, the two binary axis starts at depth ℓ = ⌊log₂(2D)⌋+1 escape the rational grid in their respective active coordinate. At n = 4,16,64 each sample misses exactly eight rows and the missed sets are disjoint. The checker also tests small rational grids and a nonprimitive collision modulo six.
+**Finite certificate.** For the 80-row test, the two binary axis starts at depth ℓ = ⌊log₂(2D)⌋+1 separate the active rows. At n = 4,16,64 each sample misses exactly eight rows and the missed sets are disjoint. The checker also tests small rational grids and includes an illustration of a nonprimitive collision modulo six (plus an auxiliary quarter-period average check).
 
 
 ## D3. Outer pair defects in the actual ternary Stoneham orbit
@@ -192,7 +192,7 @@ Consequently the representative Rₖ mod (8Qₖ/Qₖ₋ₜ) is attainable and ha
 
 ### Signed suffix audit
 
-**Paper proof.** Stitch true digits through r₁, then the digits of Pₖ in positions rₖ+1 through s = rₖ₊₁. Use U = ⌊3ˢPₖ⌋. The true prefix integer is U plus the indicator that the fractional part of 3ˢPₖ plus 3ˢ/dₖ₊₁ reaches one. Indeed 3ˢPₖ₊₁ lies on the 1/Qₖ₊₁ grid and the remaining positive tail is < 2dₖ₊₁/dₖ₊₂ < 1/Qₖ₊₁. A carry turns the trailing twos into zeros and increases the preceding digit. Intersect this switched suffix with the section and positions through N **after** computing the full carry, even if N < s. Let Z be the summed intersection length.
+**Paper proof.** Stitch true digits through r₁, then the digits of Pₖ in positions rₖ+1 through s = rₖ₊₁. Use U = ⌊3ˢPₖ⌋. The true prefix integer is U plus the indicator that the fractional part of 3ˢPₖ plus 3ˢ/dₖ₊₁ reaches one. Indeed 3ˢPₖ₊₁ lies on the 1/Qₖ₊₁ grid and the remaining positive tail is < 2dₖ₊₁/dₖ₊₂ < 1/Qₖ₊₁. A carry turns the trailing twos into zeros and increases the preceding digit. All L section digits equal to 2 would force Rₖ/Qₖ ≥ 1−3^(−L) > 1−1/Qₖ, impossible for 0 < Rₖ ≤ Qₖ−1 since 3ᴸ > Qₖ², so the run of trailing twos stops inside the section and never alters digits of the previous section. Intersect this switched suffix with the section and positions through N **after** computing the full carry, even if N < s. Let Z be the summed intersection length.
 
 True minus stitched pair counts equal +Z for 00, −Z for 22 and zero for other words, each within 4(J+1). Assign pairs by first digit. Inside switched runs the sign is exact. At most two starts touch a pivot, one can enter the run and one crosses the seam per section. A charged first digit at the seam changes from 2 to 0, so the residual per word is still at most one. Include the initial seam and the pair ending at N+1. The two main terms cancel for outer defects. This is the signed [GF-417 transfer](../../phase46/w3-escalation-sol.md) used in GF-602. The energy proof above avoids treating stitched digits as numerical phases.
 
