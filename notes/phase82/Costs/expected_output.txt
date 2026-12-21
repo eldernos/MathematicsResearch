@@ -1,0 +1,28 @@
+=== Section A: Two-observation conditional moments & sampling constants (C1) ===
+A.1 sharp_loss_grid: pairs=1785 exact_divisibility_equalities=159
+A.2 multi_block_Qi: histories=2250 w3_nonconst=360 w4_nonconst=620 single_exc=180 neg_d=90 w6_worst_sq=1 w6_avg_sq=1/5
+A.3 formal_QZ_chunk: atoms=30 chunk_len=5 ordered_terms_per_atom=900
+=== Section B: Chunk overlap across bases b=2,3,10,27 & 9-chunk nesting (C1a, C2) ===
+B.1 full_shells b=2: chunks=364 nested9=337 pairs=82764 above=55744 straddle=26984 below_win=36 win_disjoint=0
+B.1 full_shells b=3: chunks=230 nested9=203 pairs=52350 above=28002 straddle=22738 below_win=1610 win_disjoint=0
+B.1 full_shells b=10: chunks=109 nested9=84 pairs=24834 above=6229 straddle=10069 below_win=8528 win_disjoint=8
+B.1 full_shells b=27: chunks=76 nested9=53 pairs=17256 above=2966 straddle=5436 below_win=7115 win_disjoint=1739
+B.2 adm_r184_K46 b=2: pairs=10350 above=6060 straddle=4290 below_win=0 win_disjoint=0
+B.2 adm_r184_K46 b=3: pairs=10350 above=5190 straddle=4840 below_win=320 win_disjoint=0
+B.2 adm_r184_K46 b=10: pairs=10350 above=2721 straddle=4301 below_win=3315 win_disjoint=13
+=== Section C: Growing-frequency onsets & w_r ln(2H+1) union-bound slack (C2) ===
+C.1 onset(2H|h|=4, b=2): K3->r19 K6->r35 K10->r56 K20->r108 K40->r213
+C.1 onset(2H|h|=4, b=3): K3->r21 K6->r39 K10->r63 K20->r123 K40->r243
+C.1 onset(2H|h|=4, b=10): K3->r28 K6->r52 K10->r85 K20->r167 K40->r331
+C.2_C.3 summary: freq_onsets=90 linear_cap_failures=3 slack_checks=9
+=== Section D: Psi, carry-over Psi^co, union, theta=1 endpoint & C_gamma (C3) ===
+D.1 simulations(X<=100001): ls22_groups=11641 co_groups=11640 co_closed_full_late=11638 co_straddles=3
+D.2 union_entropy(r=1..160): H_160/3^160 in [0.277258, 0.346574]
+D.3 schedule theta=1/4: K(600)=954 S_prime_ratio(600)<=0.3213
+D.3 schedule theta=1/2: K(600)=1517 S_prime_ratio(600)<=0.4786
+D.3 schedule theta=3/4: K(600)=2413 S_prime_ratio(600)<=0.7159
+D.3 sub_endpoint_and_hierarchy(t=600): K_LS29=93 < L=600 < K_1/4=954 < K_1/2=1517 < K_sub=2068 < K_3/4=2413 (sub_ratio<=0.6259)
+D.3 endpoint_theta1_control: S_prime_ratio(c=1,t=600)>=1.0745 pos_drift_coeff(eps=100c)>=1.0390
+D.4 C_gamma(r=40..400): (S)_lower>=2.221*X/lnX (S)_upper<=25.818*X/lnX (S'_sqrt_r400_ratio>=22) unborn_i>=w_r:0
+checks: 399  failures: 0
+ALL CHECKS PASSED
