@@ -1,0 +1,109 @@
+{
+  "package": "Phase 82 Wave 1 Package F3 (External inputs audit, EffPush route, and BC-24 correction)",
+  "base_commit": "464dd94ba8af0211262d246bb9f5babe14c28a72",
+  "base_tree": "2dd2e96fe4ac168cc94969c15735370463f939a2",
+  "audit_date_utc": "2026-12-21",
+  "f3a_external_sources": {
+    "ringer_2026": {
+      "key": "ringer-2026",
+      "identifier": "Hexagon 2612.01141v1",
+      "authors": "Stefan Ringer",
+      "title": "The Erdős–Borwein constant and the digits of Lambert series",
+      "posted_date": "2026-12-10",
+      "review_status": "preprint",
+      "latest_version": "v1",
+      "v2_http_status": 404,
+      "pdf_bytes": 1735615,
+      "pdf_sha256": "06c876abc267bcca5d74d520fce421464077db5432a3253a829be6d61201711c",
+      "repo": "StefanRinger/erdos-borwein-lambert-digits",
+      "repo_commit": "c71cbfc0124c4b0a50bb669d94f092af56ac11f6",
+      "crossref_journal_matches": 0
+    },
+    "ding_li_zhang_2026": {
+      "key": "ding-li-zhang-2026",
+      "identifier": "arXiv:2612.11137v2",
+      "authors": ["Yuchen Ding", "Huixi Li", "Zihan Zhang"],
+      "title": "Almost additive complements and cancellation between divisor sums of adjacent dimensions",
+      "v1_date_utc": "2026-12-07T13:58:43Z",
+      "v2_date_utc": "2026-12-14T10:49:18Z",
+      "review_status": "preprint",
+      "latest_version": "v2",
+      "v3_http_status": 404,
+      "arxiv_journal_ref": "",
+      "arxiv_doi": "",
+      "v2_tex_bytes": 130040,
+      "v2_tex_sha256": "1ca6cf343f833ef5db3f710dc595d14ae4b457f8aab9e5bcd3be2aa2c3aa1bb2",
+      "crossref_journal_matches": 0
+    },
+    "openai_prime_gaps_2026": {
+      "key": "OpenAI2026",
+      "title": "Positive lower density of large prime gaps",
+      "manuscript_date": "2026-09-25",
+      "review_status": "unrefereed-preprint",
+      "repo": "openai/math",
+      "folder": "preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026",
+      "folder_last_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "repo_main_head_checked": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "crossref_journal_matches": 0
+    }
+  },
+  "f3a_sieve_and_shells": {
+    "dlz_C": 2,
+    "tau_openai": [1, 8],
+    "tau_dlz": [1, 16],
+    "cg_B": [1727, 500],
+    "blz_witness": {
+      "ell": 12,
+      "omega": [2491, 2250],
+      "nu": [666856, 1000000],
+      "B": [1727, 500]
+    },
+    "dyadic_shells_R": [1, 2, 3, 4, 5, 6, 10],
+    "diagnostic_prime_cutoff_X": 50000,
+    "double_count_primes": [69557, 69593, 69623, 69653],
+    "separating_periodic_word": "000010111011"
+  },
+  "f3b_effpush_budget": {
+    "stretch_k": 1000,
+    "shift_three_exp_j": 7,
+    "word_len_n": 10,
+    "quant_depth_D": 1025,
+    "target_eps": [1, 100],
+    "effpush_eq_amb_cap": [6, 1000],
+    "inc_rem_cap": [1, 1000],
+    "model_onset_M0": 50000000,
+    "mcdiarmid_t": [1, 400],
+    "amb_t": [1, 500],
+    "budget_cap_N": 1000000000000,
+    "ringer_A0": 1000,
+    "ringer_W_graph": 10,
+    "ringer_W_mod_exp": 100,
+    "adv_phase_a": 139,
+    "adv_bit_j0": 740,
+    "mark_cut": 500,
+    "mark_q_grid": 1000000000000,
+    "poisson_col_cutoff": 32,
+    "empirical_M_blocks": 729
+  },
+  "f3c_bc24_audit": {
+    "prime_sum_cut_prime": 61,
+    "pentagonal_max_k": 12,
+    "cleanup_inventory": {
+      "group_a_current_source_fixes": [
+        {"path": "docs/registry/CC.toml", "lines": [1562], "id": "CC-73", "action": "Replace P₂ (BC-24) with reciprocal-prime subseries P₂ = ∑ 1/(p·2ᵖ) (distinct from BC-24 and BC-32)"},
+        {"path": "docs/atlas/barriers.toml", "lines": [5212], "id": "BA-324", "action": "Remove BC-24 from benchmarks list -> [BC-37, BC-38, BC-39]"}
+      ],
+      "group_b_generated_regenerate": [
+        {"path": "docs/results.md", "lines": [9762], "generator": "scripts/portal.py build"},
+        {"path": "docs/barriers.md", "lines": [2014], "generator": "scripts/portal.py build"},
+        {"path": "docs/constants/bc-24.md", "lines": [47], "generator": "scripts/portal.py build"},
+        {"path": "review/Review.html", "lines": [688], "generator": "review/build.py --pdf"}
+      ],
+      "group_c_historical_preserve_untouched": [
+        {"path": "notes/phase81/Rates/README.md", "lines": [22, 28, 314, 315], "reason": "Historical Phase 81 package note; record erratum in Phase 82 handoff"},
+        {"path": "notes/phase81/Results.md", "lines": [95], "reason": "Historical Phase 81 integration handoff; record erratum in Phase 82 handoff"},
+        {"path": "reviews/phase81/Verification.md", "lines": [70], "reason": "Immutable Phase 81 verification receipt"}
+      ]
+    }
+  }
+}
