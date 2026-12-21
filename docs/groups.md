@@ -143,7 +143,7 @@ Multiplying Stoneham numbers from different prime families can leave long stretc
 | [GF-459](results.md#gf-459) ★ | Unconditional syndetic base-six digit and digit-pair occurrence on actual pre-clearing gaps of α₃,₅ via consecutive-numerator linear shifts | Written proof | infinitely often |
 | [GF-468](results.md#gf-468) ★ | Unconditional growing-depth base-six word normality on actual pre-clearing gaps of α₃,₅ and α₂,₃ | Written proof | density one, limit law |
 | [GF-475](results.md#gf-475) ★ | Unconditional superlogarithmic incomplete-period base-six word normality at depth M_k ≍ log k log log k for α₃,₅ and α₂,₃ | Written proof | density one, limit law |
-| [GF-602](results.md#gf-602) | Ternary Stoneham α_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control | Lean + written deduction | every prefix, limit law |
+| [GF-602](results.md#gf-602) | Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control | Lean + written deduction | every prefix, limit law |
 
 <a id="localized-logarithms"></a>
 

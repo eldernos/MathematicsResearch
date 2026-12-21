@@ -216,7 +216,7 @@ Three infinite families of Stoneham polynomial degrees are covered: 3·2731^r, 4
 - [ST-33](results.md#st-33) Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families (Lean + written deduction · Phase 17)
   - improves: [ST-31](results.md#st-31) Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families (Lean + written deduction · Phase 16)
     - improves: [ST-24](results.md#st-24) Parameter-two polynomial normality in degrees three through fifteen (Lean + written deduction · Phase 14)
-- [GF-602](results.md#gf-602) Ternary Stoneham α_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control (Lean + written deduction · Phase 81)
+- [GF-602](results.md#gf-602) Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control (Lean + written deduction · Phase 81)
 - [GF-448](results.md#gf-448) Residue-class Bernoulli floor preservation and radix-six transfer for α₃,₅/7 + ∑ 6⁻ʲ! (Lean + written deduction · Phase 47)
 - [GF-365](results.md#gf-365) Power-saving discrepancy in cross-radix Stoneham windows (Lean + written deduction · Phase 45)
 - [ST-30](results.md#st-30) Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics (Lean + written deduction · Phase 16)

@@ -10770,7 +10770,7 @@ related = ["GF-589", "GF-602"]
 
 [[result]]
 id = "GF-602"
-title = "Ternary Stoneham α_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control"
+title = "Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control"
 topic = "classical"
 group = "stoneham-products"
 quantifiers = ["every-prefix", "limit-law"]

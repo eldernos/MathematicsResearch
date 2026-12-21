@@ -777,7 +777,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-599](#gf-599) | Wallis–exponential Cauchy-product deformation for pi/e: sharp coefficient laws, super-exponential reduced denominators and infinite-monodromy exclusion | Written proof |  |
 | [GF-600](#gf-600) | Prefix-pool prime permutations: exact 1 − α cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew | Lean + written deduction |  |
 | [GF-601](#gf-601) | Joint base-b digit tails: equivalence of Q-linear independence, infinite torus projections, and density-one d-fold sumset dilations | Lean + written deduction |  |
-| [GF-602](#gf-602) | Ternary Stoneham α_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control | Lean + written deduction |  |
+| [GF-602](#gf-602) | Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control | Lean + written deduction |  |
 | [GF-603](#gf-603) | Exact nonsquare Liouville exponent 3, Tribonacci Pisot shift separation T1–T3, golden-mean 1/(7Q³) upgrade, and dossiers for BC-14, BC-15, BC-19, BC-20 | Written proof |  |
 | [GF-604](#gf-604) | Arbitrary-order Wallis–exponential deformations of pi/e: falling-factorial diagonal, sharp r + 1/2 weight exponent, differential order, and 2/3-adic branches | Lean + written deduction |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
@@ -15584,7 +15584,7 @@ Fix integers b ≥ 2 and d ≥ 1, let X ∈ ℝᵈ, let K ⊂ 𝕋ᵈ be the tor
 
 <a id="gf-602"></a>
 
-### GF-602 · Ternary Stoneham α_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control
+### GF-602 · Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control
 
 **Evidence:** Lean + written deduction · **Subject:** [The exceptional parameter, products and other radices](groups.md#stoneham-products)
 
