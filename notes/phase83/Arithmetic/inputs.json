@@ -1,0 +1,59 @@
+{
+  "schema": "phase83-F3-inputs-v1",
+  "note": "Every parameter read by check_f3.py. The ten GF-604 published residues are copied from notes/phase82/Analytic/inputs.json (p-adic roots modulo p^28 in the argument m) and are used only as a cross-check of the recomputed roots.",
+  "bases_lhp": [
+    {"name": "golden", "c": [1, 1], "orbit_constant": 7},
+    {"name": "silver 1+sqrt2", "c": [2, 1], "orbit_constant": 12},
+    {"name": "1+sqrt3", "c": [2, 2], "orbit_constant": 14},
+    {"name": "plastic", "c": [0, 1, 1], "orbit_constant": 18},
+    {"name": "tribonacci", "c": [1, 1, 1], "orbit_constant": 18},
+    {"name": "tetranacci", "c": [1, 1, 1, 1], "orbit_constant": 41},
+    {"name": "sqrt2 (equal-modulus conjugate)", "c": [0, 2], "orbit_constant": 9},
+    {"name": "(-1+sqrt13)/2 (conjugate larger than beta)", "c": [-1, 3], "orbit_constant": 10}
+  ],
+  "bases_complex_rhp": [
+    {"name": "pentanacci (complex pair with Re > 0)", "c": [1, 1, 1, 1, 1], "rhp": 3}
+  ],
+  "bases_real2": [
+    {"name": "golden^2 (conjugate in (0,1))", "c": [3, -1], "orbit_constant": 11, "shortcut_constant": 10}
+  ],
+  "orbit_enclosure_bits": 160,
+  "lacunary_golden": {"positions": [2, 6, 24, 120, 720], "Qs": [1, 2, 3], "window": 12},
+  "radical": {
+    "pade_orders": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "sweep_bases": [2, 3, 5, 6, 10],
+    "sweep_positions": [[2, 5, 17, 80], [2, 6, 24, 120], [3, 8, 30, 200], [2, 4, 18, 90], [4, 9, 40, 300]],
+    "bad_spacing_search_bases": [5, 10, 15, 25],
+    "factorial_bases": [2, 3, 4, 5, 6, 7, 10],
+    "factorial_multipliers": [1, 2, 3, 5],
+    "factorial_scan_to": 80,
+    "cf_certificates": [
+      {"b": 2, "positions": [2, 41, 509, 6200], "tail_position": 74417},
+      {"b": 3, "positions": [2, 35, 431, 5300], "tail_position": 63611}
+    ],
+    "exponent_table_bases": [2],
+    "exponent_table_j": [3, 4, 5, 6, 7, 8],
+    "farey_bases": [2, 3, 10],
+    "farey_half_n": [2, 3, 4, 6, 10, 20, 50, 100],
+    "farey_orders": [2, 3, 4]
+  },
+  "adic": {
+    "digits_in_m": 127,
+    "published_digits": 28,
+    "direct_limit": 160,
+    "slopes": ["1/2", "1/4", "1/10", "1/100", "1/1000"],
+    "plateau_scan": [2, 3, 4, 8, 16, 32, 64, 96, 128],
+    "pade_orders": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+    "pade_display_orders": [1, 2, 4, 8, 12, 16, 20, 24],
+    "machin_terms": [90, 45],
+    "exp_terms": [110],
+    "error_table_n": [4, 8, 16, 32, 64, 96, 128],
+    "control_prefix_depth": 3,
+    "control_slope": "1/2",
+    "borel_cantelli_terms": 60,
+    "gf604_published": {
+      "c": {"1": [3210344144132], "2": [10899536249811, 11666284011739]},
+      "S": {"0": [12926624870854, 17994211445492], "1": [10734221607008], "2": [10812228440399]}
+    }
+  }
+}
