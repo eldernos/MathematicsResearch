@@ -39,6 +39,11 @@ Sections
      complement) with exact rational bounds
   G  Joint normality: zero-padded integer vectors give nonconstant patterns; the
      exhausting tuple with equal entries gives the all-ones control
+  H  Boundary fixtures from the Wave 2 review (reviews/phase81/B-review.md):
+     an oversized initial width (q_1 = 0) with the exact birth rule
+     min(w_t, 3^t) > i; an early-shell width jump where a B-retained start has
+     u_n >= 3N; the jump-label witness against the single-birth premise of the
+     original Prop. 7.2(3)
 Finite computations certify only their finite statements.
 """
 
@@ -263,7 +268,8 @@ check(mu_of(zs) == ZERO and subset_second_moment(zs, 2) == Fr(1, 3),
       "mu = 0, w = 4, s = 2: second moment (w-s)/(s(w-1)) = 1/3")
 zs = [zval(c) for c in VECS["all-equal"]]
 check(all(subset_second_moment(zs, s) == 1 for s in range(1, 7)), "|mu| = 1: every s gives 1")
-out("A.3 exact Gaussian-rational instances: %d (generic, repeated, negative, mu = 0, all equal)" % nchk)
+out("A.3 exact Gaussian-rational instances: %d (prefix length w, size s) cases of 5 unit vectors" % nchk)
+out("    (generic, repeated, negative, mu = 0, all equal)")
 
 # A.4 mutation controls
 zs = [zval(c) for c in VECS["generic"][:5]]
@@ -739,9 +745,11 @@ for r in (24, 28, 32, 40, 48):
         rows.append((r, b, K, w, nexc))
 check(okD, "moving-block structure at %d retained observations" % nret)
 check(uncert == 0, "no certified floor was undecided")
-out("D.1 r in {24,28,32,40,48}, K = r/4, w = K/3, bases 2,3,5,9,10,16: %d retained samples;" % nret)
+out("D.1 r in {24,28,32,40,48}, K = floor(r/4), w = max(1, floor(K/3)) (r = 28: K = 7, w = 2),")
+out("    bases 2,3,5,9,10,16: %d retained sample visits (the sample ranges may overlap);" % nret)
 out("    every window holds a full block J_n with l_n < min J_n, max J_n < B_n, u_n < 3N,")
-out("    2 l_n >= N, no remainder slot; nesting B(n+8K)-2K >= B(n)+K at %d samples" % nest)
+out("    2 l_n >= N, no remainder slot; nesting B(n+8K)-2K >= B(n)+K checked at the %d" % nest)
+out("    visits with n + 8K still in the shell")
 out("    excluded starts per shell (bound (r+2K+1)/alpha + 1):")
 for r in (24, 40, 48):
     out("      r=%d: " % r + ", ".join("b=%d:%d" % (b, e) for (rr, b, K, w, e) in rows if rr == r))
@@ -820,10 +828,12 @@ for r in (12, 20, 40, 60):
         line.append("H=%d: < 1e-%d" % (Hc, pow10_below(ratio)))
         if r >= 40:
             # Azuma: with eps = 1/10 the exponent beats the union bound by a factor 2
+            # every logarithm, including ln r, is evaluated inside the 80-digit context
             with localcontext() as ctx:
                 ctx.prec = 80
                 lpre = Fr(Decimal(4 * (4 * N + 1)).ln() + WID)
-            lhs = Hup + w * lp + lpre + 2 * Fr(Decimal(r).ln() + WID)
+                lr = Fr(Decimal(r).ln() + WID)
+            lhs = Hup + w * lp + lpre + 2 * lr
             rhs = Fr(1, 100) * N / (2048 * K)
             if not (lhs < rhs):
                 okE = False
@@ -953,6 +963,147 @@ c = [3] * 7
 check(len(set(c)) == 1, "control: equal entries on all labels give a constant pattern (h ln 2)")
 out("G.1 %d zero-padded vectors (k <= 3 labels among 6, entries in [-2,2]) give nonconstant patterns;" % nG)
 out("    equal entries on every label give the constant pattern, i.e. h ln 2")
+
+# ======================================================================
+# H. Boundary fixtures from the Wave 2 review
+# ======================================================================
+out("H. Boundary fixtures (reviews/phase81/B-review.md)")
+
+
+def shell_of(m):
+    """r with 3^r <= m < 3^(r+1) for odd m >= 3; 0 for m = 1."""
+    r = 0
+    while 3 ** (r + 1) <= m:
+        r += 1
+    return r
+
+
+# H.1 oversized initial width: C = {0}, K_t = max(12, floor(t/4)) satisfies (S), and
+# w_1 = 4 > 3 = 3^1, so q_1 = 0 and shell 1 is a remainder.  The exact birth shell of
+# label i >= 1 is the first t with min(w_t, 3^t) > i, in its first full block when
+# q_t >= 1 and at 3^t + 2i otherwise; counts and partition stay universal.
+KS_BIG = [0] + [max(12, t // 4) for t in range(1, 6)]
+RB = len(KS_BIG) - 1
+TOPB = 3 ** (RB + 1)
+okH1 = True
+okH1old = True
+for mode in ("random", "identity", "reverse"):
+    lab, widths, blocks = build(KS_BIG, mode)
+    odds = list(range(1, TOPB, 2))
+    if sorted(lab) != odds:
+        okH1 = False
+    if not (widths[1] == 4 and blocks[1] == (0, 3) and [lab[3], lab[5], lab[7]] == [0, 1, 2]):
+        okH1 = False
+    birth = {}
+    for m in odds:
+        birth.setdefault(lab[m], m)
+    for l, m in birth.items():
+        if l == 0:
+            if m != 1:
+                okH1 = False
+            continue
+        t = 1
+        while min(widths[t], 3 ** t) <= l:
+            t += 1
+        N = 3 ** t
+        q, _ = blocks[t]
+        if shell_of(m) != t:
+            okH1 = False
+        if q >= 1 and not (N <= m < N + 2 * widths[t]):
+            okH1 = False
+        if q == 0 and m != N + 2 * l:
+            okH1 = False
+    if sorted(birth) != list(range(widths[RB])):
+        okH1 = False
+    # the unqualified clause "births lie in the first full block of shell t_i" fails here
+    t1 = min(t for t in range(1, RB + 1) if widths[t] > 1)
+    t3 = min(t for t in range(1, RB + 1) if widths[t] > 3)
+    if not (t1 == 1 and t3 == 1 and blocks[1][0] == 0 and birth[1] == 5 and shell_of(birth[3]) == 2):
+        okH1old = False
+    # upper count (3), lower count (4) and beta(X) <= w_r at every odd cutoff
+    cnt = {}
+    for m in odds:
+        cnt[lab[m]] = cnt.get(lab[m], 0) + 1
+        if m < 3:
+            if max(cnt.values()) > 1:
+                okH1 = False
+            continue
+        r = shell_of(m)
+        t0 = r // 2
+        bnat = 1 + r + (3 ** (t0 + 1) - 3) // 2 + (3 ** (r + 1) - 3 ** (t0 + 1)) // (2 * widths[t0 + 1])
+        if max(cnt.values()) > bnat or len(cnt) > widths[r]:
+            okH1 = False
+        for i in range(widths[r]):
+            ti = min(t for t in range(1, r + 1) if widths[t] > i) if widths[r] > i else None
+            if ti is not None and cnt.get(i, 0) < sum(blocks[t][0] for t in range(ti, r)):
+                okH1 = False
+check(okH1, "H.1 q_1 = 0: partition, exact birth rule min(w_t,3^t) > i, counts (3), (4), beta <= w_r")
+check(okH1old, "H.1 control: label 1 is born in a remainder and label 3 is absent from shell t_3 = 1")
+out("H.1 K_t = max(12, floor(t/4)), C = {0}: w_1 = 4 > 3, q_1 = 0, shell 1 labels (0,1,2) at 3,5,7;")
+out("    births at the first t with min(w_t,3^t) > i (first block, or 3^t + 2i if q_t = 0);")
+out("    upper and lower counts and beta(X) <= w_r hold at all %d odd X < 3^%d, 3 permutation rules"
+    % (len(odds), RB + 1))
+
+# H.2 early-shell width jump: K_t = 6 for t <= 3, max(9, floor(t/4)) afterwards (C = {0}).
+# At r = 3, b = 3 the starts n = 79, 80 are B-retained, (0,1) is active (w_3 = 2), yet
+# u_n = 82 >= 3N = 81, and slot 81 opens shell 4 (w_4 = 3), where label 2 = w_3 can sit.
+def K_jump(t):
+    return 6 if t <= 3 else max(9, t // 4)
+
+
+r, N = 3, 27
+K = K_jump(r)
+w3 = max(1, K // 3)
+w4 = max(1, K_jump(4) // 3)
+bad = []
+for n in range(N, 3 * N):                       # b = 3: x = n, N <= x < 3N
+    B = 2 * ((n - r) // 2)
+    if B - 2 * K + 1 >= N and B + K >= 3 * N:
+        bad.append((n, B, B - 2 * K, B + K))
+nperm = sum(1 for p in permutations(range(w4)) if p[2] == 0)   # label 2 at slot 0 (m = 81)
+check(bad == [(79, 76, 64, 82), (80, 76, 64, 82)] and w3 == 2 and w3 > max(0, 1)
+      and w4 == 3 and nperm == 2 and not (K < r) and not (4 * K <= r),
+      "H.2 a B-retained start with u_n >= 3N exists on an early shell with a width jump")
+r0 = min(t for t in range(1, 400) if K_jump(t) >= 3 and 4 * K_jump(t) <= t
+         and max(1, K_jump(t) // 3) > 1)
+check(r0 == 36 and all(K_jump(t) >= 3 and 4 * K_jump(t) <= t and K_jump(t) < t
+                       for t in range(r0, r0 + 2000)),
+      "H.2 section 5 starts at r0 = 36: K >= 3, K <= r/4, w > max(0,1) from r0 on")
+out("H.2 K_t = 6 (t <= 3), max(9, floor(t/4)): at r = 3, b = 3 the retained n = 79, 80 have")
+out("    B_n = 76, l_n = 64, u_n = 82 >= 3N = 81; label 2 = w_3 sits at 81 in %d of %d" % (nperm, 6))
+out("    permutations of shell 4's first block; section 5 starts at r0 = %d" % r0)
+
+# H.3 jump-label witness against the single-birth premise of the original Prop. 7.2(3):
+# K_1 = 3, K_t = max(27, floor(t/4)) (t >= 2), C = {0}; shell 2 is one block of width 9
+# with label 2 at 9 and label 1 at 25.  L = 1, m* = 25, b = M = 2, eps = (9/4) a_25.
+def a_(m):
+    return Fr(2, m * 3 ** m)
+
+
+slot_labels = [2, 0, 3, 4, 5, 6, 7, 8, 1]       # labels of 9, 11, ..., 25
+lab3 = {1: 0, 3: 0, 5: 0, 7: 0}
+for k, l in enumerate(slot_labels):
+    lab3[9 + 2 * k] = l
+births3 = {}
+for m in sorted(lab3):
+    births3.setdefault(lab3[m], m)
+mstar, bH, MH = 25, 2, 2
+epsH = Fr(9, 8) * a_(mstar) * bH ** (MH - 1)
+ok3 = (sorted(slot_labels) == list(range(9)) and births3[1] == 25 and births3[2] == 9
+       and epsH == Fr(9, 4) * a_(25))
+# x = U(E_[1,oo)) contains a_9 and lies in [a_9, (9/8) a_9] since a_{m+2} <= a_m / 9
+ok3 = ok3 and all(a_(m + 2) * 9 <= a_(m) for m in range(9, 200, 2)) and Fr(9, 8) * a_(9) < 1
+# |M^-1 sum e(b^n x)| = cos(pi x) <= 1 - 2 x^2 <= 1 - 2 a_9^2 < 1 - 7 eps < 1 - 2 pi eps
+ok3 = ok3 and 2 * a_(9) ** 2 > 7 * epsH and 2 * pi_hi < 7
+# the repaired premise min_{i >= L} min D_i >= m*: least such L in this schedule is 9
+# (labels >= 9 are first born in shell 120, where w first exceeds 9)
+born_early = set(l for l, m in births3.items() if m < mstar)
+Lmin = max(born_early) + 1
+ok3 = ok3 and Lmin == 9 and min(t for t in range(2, 400) if max(1, max(27, t // 4) // 3) > 9) == 120
+check(ok3, "H.3 jump witness: min D_1 = 25 >= m* but label 2 at 9 defeats the bound of (1) for [1,oo)")
+out("H.3 K_1 = 3, K_t = max(27, floor(t/4)): label 2 at 9, label 1 at 25; L = 1, m* = 25, b = M = 2,")
+out("    eps = (9/4) a_25: 1 - cos(pi U(E_[1,oo))) >= 2 a_9^2 > 7 eps, so (1) fails for [1,oo);")
+out("    min_{i >= L} min D_i >= 25 first holds at L = %d" % Lmin)
 
 out("")
 out("checks: %d  failures: %d" % (CHECKS, FAILS))
