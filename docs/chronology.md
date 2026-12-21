@@ -88,6 +88,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 79](#phase-79) |  | 6 | 3 |
 | [Phase 80](#phase-80) |  | 9 | 3 |
 | [Phase 81](#phase-81) |  | 8 | 4 |
+| [Phase 82](#phase-82) |  | 9 | 3 |
 
 <a id="checkpoint-1"></a>
 
@@ -1051,3 +1052,15 @@ One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all b
 **Results:** [LS-28](results.md#ls-28) · [LS-29](results.md#ls-29) · [GF-600](results.md#gf-600) · [GF-601](results.md#gf-601) · [GF-602](results.md#gf-602) · [GF-603](results.md#gf-603) · [GF-604](results.md#gf-604) · [CC-73](results.md#cc-73)
 
 **Lean modules first added:** [Phase81AnalyticDeform](../NormalityChecker/Phase81AnalyticDeform.lean) · [Phase81BlockPartitions](../NormalityChecker/Phase81BlockPartitions.lean) · [Phase81JointTails](../NormalityChecker/Phase81JointTails.lean) · [Phase81RatesTransfer](../NormalityChecker/Phase81RatesTransfer.lean)
+
+<a id="phase-82"></a>
+
+## Phase 82
+
+Simultaneous transcendence, class-sum algebraic independence, and exact adaptive affine-rank classification on one log-2 partition (LS-30), simultaneous all-base polynomial and rational normality under schedule (S) without A3 (LS-31), and sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) under schedule (S') (LS-32) — backed by 98 new kernel-verified Lean 4 declarations across three modules — paired with O(1/log M) joint-tail multiplier coverage in every fixed dimension, balanced ternary Stoneham weight equivalence, eventual half-prefix prime-pool Fourier contraction, degree-d Pisot-free orbit separation and exact cubic Liouville exponent 3, 3-adic pi/e branch criteria, and primary-source external-preprint and BC-24 notation audits.
+
+[notes/phase82](../notes/phase82) · [reviews/phase82](../reviews/phase82)
+
+**Results:** [LS-30](results.md#ls-30) · [LS-31](results.md#ls-31) · [LS-32](results.md#ls-32) · [GF-605](results.md#gf-605) · [GF-606](results.md#gf-606) · [GF-607](results.md#gf-607) · [GF-608](results.md#gf-608) · [GF-609](results.md#gf-609) · [CC-74](results.md#cc-74)
+
+**Lean modules first added:** [Phase82ExposureMartingale](../NormalityChecker/Phase82ExposureMartingale.lean) · [Phase82Extensions](../NormalityChecker/Phase82Extensions.lean) · [Phase82MovingWindow](../NormalityChecker/Phase82MovingWindow.lean)

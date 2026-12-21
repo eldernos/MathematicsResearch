@@ -8,7 +8,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 557 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 637 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3133,6 +3133,107 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase81BlockPartitions.complete_block_retained`](../NormalityChecker/Phase81BlockPartitions.lean#L470) [LS-28](results.md#ls-28) | A complete block of width `w` lies inside the retained window of the moving cut `windowBase r x`: if the window starts at slot `a` of the odd shell origin… |
 | [`Phase81BlockPartitions.grid_endpoints`](../NormalityChecker/Phase81BlockPartitions.lean#L495) [LS-28](results.md#ls-28) | Rounding two endpoints `a ≤ b ≤ K` down to the grid `i K / J`, `0 ≤ i ≤ J`: the grid points `i ≤ j` lie below the endpoints and the total rounding loss is at… |
 | [`Phase81BlockPartitions.selected_prefix`](../NormalityChecker/Phase81BlockPartitions.lean#L549) [LS-28](results.md#ls-28) | The number of blocks `q < N / w` whose chosen slot `q w + pick q` lies in the prefix `[0, j)` is between `min (N / w) (j / w)` and `min (N / w) (⌈j / w⌉)`. |
+
+### Phase82ExposureMartingale
+
+[`NormalityChecker/Phase82ExposureMartingale.lean`](../NormalityChecker/Phase82ExposureMartingale.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase82ExposureMartingale.exposure_injective`](../NormalityChecker/Phase82ExposureMartingale.lean#L152) |  |
+| [`Phase82ExposureMartingale.freeSlots_exposure`](../NormalityChecker/Phase82ExposureMartingale.lean#L156) |  |
+| [`Phase82ExposureMartingale.exists_perm_exposure_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L171) | Every injection of the exposed labels extends to a permutation. |
+| [`Phase82ExposureMartingale.card_stab`](../NormalityChecker/Phase82ExposureMartingale.lean#L184) |  |
+| [`Phase82ExposureMartingale.card_fibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L198) | **Fibre count (`LS-29` §3, Lemma 3.1 proof).** Over each injective placement of the exposed labels there are exactly `\|A\|!` permutations. |
+| [`Phase82ExposureMartingale.exists_perm_image_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L223) | Two `s`-subsets of `Fin w` differ by a permutation. |
+| [`Phase82ExposureMartingale.card_imageFibre_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L241) |  |
+| [`Phase82ExposureMartingale.card_imageFibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L263) | **Uniformity of the free slots.** Each `\|A\|`-subset of the slots is the image `σ(A)` of exactly `\|A\|! |
+| [`Phase82ExposureMartingale.card_freeSlots`](../NormalityChecker/Phase82ExposureMartingale.lean#L291) |  |
+| [`Phase82ExposureMartingale.sum_perm_image`](../NormalityChecker/Phase82ExposureMartingale.lean#L310) | **Exact averaging over permutations (`LS-29` §3, Lemma 3.1(i)).** A functional of the image `σ(A)` of the unexposed labels, summed over all permutations, is… |
+| [`Phase82ExposureMartingale.sum_perm_exposure`](../NormalityChecker/Phase82ExposureMartingale.lean#L334) | **Exposure (`LS-29` §3, Lemma 3.1(i)–(ii)).** A functional of the free slots `σ(A)`, summed over all permutations, is `\|A\|!` times the sum over injective… |
+| [`Phase82ExposureMartingale.sum_injections`](../NormalityChecker/Phase82ExposureMartingale.lean#L354) | **Exposure then uniform subset.** Summing a functional of the free slots over the injective placements of the exposed labels gives `(w - \|A\|)!` times the sum… |
+| [`Phase82ExposureMartingale.card_injections_mul`](../NormalityChecker/Phase82ExposureMartingale.lean#L370) | The number of injective placements: `\|A\|! |
+| [`Phase82ExposureMartingale.apply_mem_freeSlots`](../NormalityChecker/Phase82ExposureMartingale.lean#L381) |  |
+| [`Phase82ExposureMartingale.mem_fibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L391) |  |
+| [`Phase82ExposureMartingale.swap_mul_mem_fibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L395) |  |
+| [`Phase82ExposureMartingale.card_fibre_apply`](../NormalityChecker/Phase82ExposureMartingale.lean#L415) | **Conditional uniformity of one hidden label (`LS-29` §3, Lemma 3.1(ii)).** Given the exposed placement `g`, the slot of a hidden label `ℓs ∈ A` is uniform on… |
+| [`Phase82ExposureMartingale.sum_fibre_apply`](../NormalityChecker/Phase82ExposureMartingale.lean#L451) | The sum over a fibre of a function of the slot of one hidden label. |
+| [`Phase82ExposureMartingale.norm_slotPhase`](../NormalityChecker/Phase82ExposureMartingale.lean#L482) |  |
+| [`Phase82ExposureMartingale.norm_exposedFactor`](../NormalityChecker/Phase82ExposureMartingale.lean#L485) |  |
+| [`Phase82ExposureMartingale.phase_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L492) | **`LS-29` Lemma 3.1(iii), pointwise.** On the fibre over `g`, the phase factors as the unit `Ξ_g` times the phase `ζ^d` at the slot of the hidden label `ℓs`,… |
+| [`Phase82ExposureMartingale.sum_fibre_phase`](../NormalityChecker/Phase82ExposureMartingale.lean#L528) | **`LS-29` Lemma 3.1(iii), summed over a fibre.** |
+| [`Phase82ExposureMartingale.avg_normSq_perm`](../NormalityChecker/Phase82ExposureMartingale.lean#L548) | **Second moment of the exposed average over all permutations** (`LS-29` §3, Lemma 3.1(i) with Lemma 3.2): for unit vectors `z` and `A` of size `s ≥ 1`, the… |
+| [`Phase82ExposureMartingale.loss_core`](../NormalityChecker/Phase82ExposureMartingale.lean#L569) | The sampling loss coefficient of `Phase81BlockPartitions.sampling_loss_lt`, absorbed into `(2H+1)/w`: if `s = f + 1 ≤ w` and `w ≤ (2H+1) f`, then for `x ≥ 0`,… |
+| [`Phase82ExposureMartingale.avg_normSq_perm_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L588) | **Strict loss bound for the exposed average** (`LS-29` §3, Proposition 3.3, second step): if `\|A\| = f + 1` and `w ≤ (2H+1) f`, the permutation mean of `\|s⁻¹… |
+| [`Phase82ExposureMartingale.sq_avg_norm_powersetCard_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L604) | **The same bound over the subsets.** The uniform average over the `s`-subsets of `\|s⁻¹ ∑_{j ∈ S} z_j\|` has square at most `\|μ\|² + (2H+1)/w` (Cauchy–Schwarz,… |
+| [`Phase82ExposureMartingale.sum_phase_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L635) | Summing the phase over all permutations, exposure first (`LS-29` Lemma 3.1 summed). |
+| [`Phase82ExposureMartingale.norm_avg_phase_sq_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L658) | **The conditional modulus (`LS-29` §3, Proposition 3.3), finite form.** Let `σ` be a uniform permutation of the labels `0, …, w-1`, `c` integer coefficients,… |
+| [`Phase82ExposureMartingale.exists_exposure_data`](../NormalityChecker/Phase82ExposureMartingale.lean#L728) | **The choices of `LS-29` §3 (independent of `σ`).** A nonconstant coefficient vector with entries in `[-H, H]` has a most frequent value `a` of multiplicity… |
+| [`Phase82ExposureMartingale.norm_avg_phase_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L754) [LS-31](results.md#ls-31) | **Finite conditional modulus for a bounded nonconstant pattern** (`LS-29` §3, Proposition 3.3, kernel-verified for permutations of `Fin w`). |
+| [`Phase82ExposureMartingale.hasCondSubgaussianMGF_of_bdd_condExp_zero`](../NormalityChecker/Phase82ExposureMartingale.lean#L790) |  |
+| [`Phase82ExposureMartingale.hasSubgaussianMGF_of_abs_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L822) | Hoeffding's lemma for `\|X\| ≤ M` and `E X = 0`, with the parameter normalised to `M ^ 2`. |
+| [`Phase82ExposureMartingale.azuma_real`](../NormalityChecker/Phase82ExposureMartingale.lean#L843) | **Azuma–Hoeffding for bounded martingale differences** (real, one-sided). |
+| [`Phase82ExposureMartingale.azuma_real_abs`](../NormalityChecker/Phase82ExposureMartingale.lean#L854) | Two-sided real Azuma–Hoeffding. |
+| [`Phase82ExposureMartingale.azuma_complex`](../NormalityChecker/Phase82ExposureMartingale.lean#L885) [LS-31](results.md#ls-31) | **Azuma–Hoeffding for complex martingale differences with `‖Y i‖ ≤ M`.** If every `Y i` is `ℱ i`-measurable, `E Y 0 = 0` and `E[Y (i + 1) \| ℱ i] = 0`, then… |
+| [`Phase82ExposureMartingale.integrable_of_norm_le_one`](../NormalityChecker/Phase82ExposureMartingale.lean#L979) |  |
+| [`Phase82ExposureMartingale.centered_norm_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L984) |  |
+| [`Phase82ExposureMartingale.condExp_centered`](../NormalityChecker/Phase82ExposureMartingale.lean#L994) |  |
+| [`Phase82ExposureMartingale.integral_centered`](../NormalityChecker/Phase82ExposureMartingale.lean#L1006) |  |
+| [`Phase82ExposureMartingale.class_azuma`](../NormalityChecker/Phase82ExposureMartingale.lean#L1018) | **One residue class is an Azuma–Hoeffding martingale.** If `Z n` is `𝒢_{u n}`-measurable with `‖Z n‖ ≤ 1`, `l` is nondecreasing and `u n ≤ l (n + S)` (the… |
+| [`Phase82ExposureMartingale.exists_class_prefix_of_norm_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L1056) | **Progression splitting, deterministic part.** If a prefix sum `∑_{n < t} f n` has modulus at least `ε > 0`, then for some last element `m < t` the partial… |
+| [`Phase82ExposureMartingale.shell_failure_bound`](../NormalityChecker/Phase82ExposureMartingale.lean#L1124) | **The shell failure bound** (`LS-29` (5.2)): the union over a finite index type `Λ` (net points and restrictions), over all prefixes `t ≤ L` of the shell, and… |
+| [`Phase82ExposureMartingale.shell_failure_bound_paper`](../NormalityChecker/Phase82ExposureMartingale.lean#L1181) [LS-31](results.md#ls-31) | **The shell failure bound (5.2) of `LS-29` §5, in the paper's parameters.** Take progressions of step `S = 8K` over the `4N + 1` retained observations of a… |
+
+### Phase82Extensions
+
+[`NormalityChecker/Phase82Extensions.lean`](../NormalityChecker/Phase82Extensions.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase82Extensions.odd_tail_le`](../NormalityChecker/Phase82Extensions.lean#L76) [LS-30](results.md#ls-30) | Every selected tail after slot `k` is at most one eighth of its weight. |
+| [`Phase82Extensions.first_mismatch_gap`](../NormalityChecker/Phase82Extensions.lean#L90) [LS-30](results.md#ls-30) | The first differing bit controls the distance, independently of all later bits. |
+| [`Phase82Extensions.binary_subsum_injective`](../NormalityChecker/Phase82Extensions.lean#L110) [LS-30](results.md#ls-30) |  |
+| [`Phase82Extensions.block_separation_le`](../NormalityChecker/Phase82Extensions.lean#L121) [LS-30](results.md#ls-30) | A1. |
+| [`Phase82Extensions.block_separation_boundary`](../NormalityChecker/Phase82Extensions.lean#L132) |  |
+| [`Phase82Extensions.buffered_orientation_unique`](../NormalityChecker/Phase82Extensions.lean#L147) [LS-30](results.md#ls-30) | A3. |
+| [`Phase82Extensions.frozen_taylor`](../NormalityChecker/Phase82Extensions.lean#L196) [LS-31](results.md#ls-31) | B2. |
+| [`Phase82Extensions.projected_label_gap`](../NormalityChecker/Phase82Extensions.lean#L233) [LS-31](results.md#ls-31) | B3. |
+| [`Phase82Extensions.exists_column_mode`](../NormalityChecker/Phase82Extensions.lean#L248) [LS-31](results.md#ls-31) | B3. |
+| [`Phase82Extensions.hermite_boundary`](../NormalityChecker/Phase82Extensions.lean#L297) [LS-31](results.md#ls-31) | B0(5). |
+| [`Phase82Extensions.sampling_loss_sharp_le`](../NormalityChecker/Phase82Extensions.lean#L308) [LS-32](results.md#ls-32) | C1 (2.3). |
+| [`Phase82Extensions.sampling_gamma_bounds`](../NormalityChecker/Phase82Extensions.lean#L326) [LS-32](results.md#ls-32) | C1 (2.2)–(2.3). |
+| [`Phase82Extensions.sampling_loss_single_exception`](../NormalityChecker/Phase82Extensions.lean#L355) [LS-32](results.md#ls-32) | With just one exception the free slots form the entire block. |
+| [`Phase82Extensions.chunk_normSq_pairs`](../NormalityChecker/Phase82Extensions.lean#L360) [LS-32](results.md#ls-32) | C2. |
+| [`Phase82Extensions.chunk_normSq_lag_sum`](../NormalityChecker/Phase82Extensions.lean#L374) [LS-32](results.md#ls-32) | C2. |
+| [`Phase82Extensions.prefix_norm_le_complete_chunks`](../NormalityChecker/Phase82Extensions.lean#L408) [LS-32](results.md#ls-32) | C2 (3.8). |
+
+### Phase82MovingWindow
+
+[`NormalityChecker/Phase82MovingWindow.lean`](../NormalityChecker/Phase82MovingWindow.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase82MovingWindow.round_interval`](../NormalityChecker/Phase82MovingWindow.lean#L62) | Rounding may collapse an interval. |
+| [`Phase82MovingWindow.moving_sum_le`](../NormalityChecker/Phase82MovingWindow.lean#L87) | The total moving loss for a finite set of starts. |
+| [`Phase82MovingWindow.energy_le`](../NormalityChecker/Phase82MovingWindow.lean#L125) |  |
+| [`Phase82MovingWindow.energy_eq_cos`](../NormalityChecker/Phase82MovingWindow.lean#L131) | The trigonometric expansion uses ordered pairs, including the diagonal. |
+| [`Phase82MovingWindow.integral_energy_int`](../NormalityChecker/Phase82MovingWindow.lean#L153) | Orthogonality on any integral number of periods with integer endpoints. |
+| [`Phase82MovingWindow.integral_energy_scale`](../NormalityChecker/Phase82MovingWindow.lean#L181) | Real-frequency substitution with oriented limits, valid for either sign. |
+| [`Phase82MovingWindow.integral_energy_scale_le`](../NormalityChecker/Phase82MovingWindow.lean#L188) | Package B. |
+| [`Phase82MovingWindow.exists_mesh_step`](../NormalityChecker/Phase82MovingWindow.lean#L207) | Dirichlet's approximation with even numerator. |
+| [`Phase82MovingWindow.mesh_remainder`](../NormalityChecker/Phase82MovingWindow.lean#L237) | The fractional representative on a progression equals the actual Phase 80 cut remainder, including when the sample hits a reset exactly. |
+| [`Phase82MovingWindow.stationary_width`](../NormalityChecker/Phase82MovingWindow.lean#L254) | The band `\|A log 3 - 1/v\| ≤ ε` on [1,3] has diameter at most `18 ε`. |
+| [`Phase82MovingWindow.stationary_count`](../NormalityChecker/Phase82MovingWindow.lean#L267) | Any finite collection of stationary samples in a residue mesh. |
+| [`Phase82MovingWindow.energy_lipschitz`](../NormalityChecker/Phase82MovingWindow.lean#L293) | Lipschitz constant for the energy, using absolute frequencies rather than a maximum multiplied by the number of terms. |
+| [`Phase82MovingWindow.meshParameter_lipschitz`](../NormalityChecker/Phase82MovingWindow.lean#L333) | On a single floor branch the parameter has a uniform Lipschitz bound. |
+| [`Phase82MovingWindow.quadrature_le`](../NormalityChecker/Phase82MovingWindow.lean#L386) | Quadrature for consecutive full cells with any increasing variation majorant. |
+| [`Phase82MovingWindow.mesh_sum_le`](../NormalityChecker/Phase82MovingWindow.lean#L429) | One progression, including the last sample. |
+| [`Phase82MovingWindow.nonstationary_integral_le`](../NormalityChecker/Phase82MovingWindow.lean#L492) | On one closed branch of the affine lift, including either endpoint convention, a one-sided lower bound on the logarithmic derivative gives a uniform integral… |
+| [`Phase82MovingWindow.mesh_integral_le`](../NormalityChecker/Phase82MovingWindow.lean#L661) | Continuous fixed-interval estimate, uniform in the slope and intercept. |
+| [`Phase82MovingWindow.fixed_sum_le`](../NormalityChecker/Phase82MovingWindow.lean#L775) | Fixed-interval second moment on arbitrary kept starts, for any set of distinct integral frequencies dilated by one nonzero real. |
+| [`Phase82MovingWindow.moving_lacunary_le`](../NormalityChecker/Phase82MovingWindow.lean#L832) [LS-31](results.md#ls-31) | Moving lacunary sums after linearizing the denominator. |
+| [`Phase82MovingWindow.denominator_error`](../NormalityChecker/Phase82MovingWindow.lean#L883) | Pointwise linearization for the retained slot `m = B(x) - (2i+1)`, with `N = 3^r`. |
+| [`Phase82MovingWindow.denominator_sum_error`](../NormalityChecker/Phase82MovingWindow.lean#L928) [LS-31](results.md#ls-31) | The whole denominator error on any retained subinterval. |
 
 ### Polylog
 
