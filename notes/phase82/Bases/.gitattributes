@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+expected_output.txt text eol=lf
