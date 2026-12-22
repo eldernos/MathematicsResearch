@@ -7,8 +7,8 @@
 
 [meta]
 schema_version = 1
-# Previous status snapshot: Phase 61.
-status_as_of = "17 December 2026 (Phase 77)"
+# Previous status snapshot: Phase 77.
+status_as_of = "21 December 2026 (Phase 84)"
 id_prefix = "OB"
 
 [[occurrence]]

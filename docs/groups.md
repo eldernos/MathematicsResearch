@@ -10,7 +10,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | --- | --- | --- | --- | --- | --- |
 | [01 · Addition and the geometry of discrepancy](#addition) | 12 | 3 | 3 | 6 | 0 |
 | [02 · Stoneham numbers and polynomial images](#stoneham) | 20 | 11 | 5 | 4 | 0 |
-| [03 · The exceptional parameter, products and other radices](#stoneham-products) | 54 | 11 | 13 | 30 | 0 |
+| [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 13 | 31 | 0 |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | 19 | 0 | 2 | 0 |
 | [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 9 | 14 | 0 |
 | [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 33 | 4 | 5 | 24 | 0 |
@@ -22,7 +22,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 27 | 65 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 18 | 0 | 9 | 8 | 1 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 19 | 0 | 9 | 9 | 1 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
@@ -32,7 +32,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 39 | 9 | 14 | 16 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 44 | 10 | 14 | 20 | 0 |
 
 <a id="addition"></a>
 
@@ -146,6 +146,7 @@ Multiplying Stoneham numbers from different prime families can leave long stretc
 | [GF-602](results.md#gf-602) | Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control | Lean + written deduction | every prefix, limit law |
 | [GF-606](results.md#gf-606) | Balanced ternary weight equivalence, O(3^(-L/96)) free-antecedent rarity, and fixed-depth shifted-start obstruction for ternary Stoneham outer pairs | Written proof | every prefix, limit law |
 | [GF-611](results.md#gf-611) | Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3) | Written proof | every prefix, limit law |
+| [GF-614](results.md#gf-614) | Numerator-free coset criterion, 2-adic logarithm window coordinates, and uniform weight >= 2 for initialized ternary Stoneham alpha(2, 3) (paused under Phase 84 stop rule) | Written proof | every prefix, eventually |
 
 <a id="localized-logarithms"></a>
 
@@ -577,6 +578,7 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-600](results.md#gf-600) | Prefix-pool prime permutations: exact 1 − α cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew | Lean + written deduction | every prefix, limit law, almost every number |
 | [GF-607](results.md#gf-607) | Eventual half-prefix prime-pool Fourier contraction, K(1/2) escape, decoupled dimension-1/2 control, and conditional base-2 normality of permuted prime reciprocals | Written proof | every prefix, eventually, limit law, almost every number |
 | [GF-612](results.md#gf-612) | Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges | Written proof | every prefix, eventually, limit law, almost every number |
+| [GF-615](results.md#gf-615) | Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule) | Written proof | every prefix, eventually, almost every number |
 
 <a id="euler-number"></a>
 
@@ -1092,6 +1094,11 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-36](results.md#ls-36) | Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness | Written proof | every prefix, limit law |
 | [LS-37](results.md#ls-37) | Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S') | Written proof | every prefix, limit law |
 | [LS-38](results.md#ls-38) | One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward | Lean + written deduction | every prefix, limit law |
+| [LS-39](results.md#ls-39) | Computable simultaneous block-permutation partition of the odd log 2 series: all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli | Written proof | every prefix, eventually, limit law |
+| [LS-40](results.md#ls-40) | Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing for the odd log 2 block-permutation law at base 3, frequency -1, and label 0 | Lean | every prefix, almost every number |
+| [LS-41](results.md#ls-41) | Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2) | Written proof | every prefix, limit law |
+| [LS-42](results.md#ls-42) | All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e | Written proof | every prefix, eventually, almost every number |
+| [LS-43](results.md#ls-43) | All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density (H_{k,r}) escape with modulated progression steering, and universal exposure-lag hmean cost floors | Written proof | every prefix, eventually, almost every number |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

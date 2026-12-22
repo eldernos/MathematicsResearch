@@ -2,13 +2,13 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5607 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5685 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 686 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 764 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3304,6 +3304,91 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase83ShellAssembly.ae_tendsto_prefix_avg_of_azuma`](../NormalityChecker/Phase83ShellAssembly.lean#L743) [LS-34](results.md#ls-34) | **From concentration to every prefix average, on one probability-one event.** Take the structural hypotheses of `ae_eventually_shell_centered_small`, a… |
 | [`Phase83ShellAssembly.shell_rate_div_tendsto`](../NormalityChecker/Phase83ShellAssembly.lean#L797) | **The shell rate and the exclusion count are `o(N)`.** If `K_r → ∞` and `K_r ≤ r/4` eventually, then `(shellConst α · N / K_r^{1/8} + (r + 2K_r + 1)/α + 1) /… |
 | [`Phase83ShellAssembly.shell_total_eventually_small`](../NormalityChecker/Phase83ShellAssembly.lean#L842) [LS-34](results.md#ls-34) | **Shell totals are eventually `o(N)`.** Along a schedule with `K_r → ∞` and eventually `K_r ≤ r/4`, `1 ≤ K_r ≤ 5 w_r`, and `\|D\| 9^{K_r} ≤ √(3^r)` (compatible… |
+
+### Phase84ConcreteMean
+
+[`NormalityChecker/Phase84ConcreteMean.lean`](../NormalityChecker/Phase84ConcreteMean.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase84ConcreteMean.coordSigma_mono`](../NormalityChecker/Phase84ConcreteMean.lean#L27) |  |
+| [`Phase84ConcreteMean.coordSigma_le`](../NormalityChecker/Phase84ConcreteMean.lean#L33) |  |
+| [`Phase84ConcreteMean.measurable_coord`](../NormalityChecker/Phase84ConcreteMean.lean#L37) |  |
+| [`Phase84ConcreteMean.measurable_coord_comp`](../NormalityChecker/Phase84ConcreteMean.lean#L43) |  |
+| [`Phase84ConcreteMean.indep_coord`](../NormalityChecker/Phase84ConcreteMean.lean#L50) |  |
+| [`Phase84ConcreteMean.condExp_mul_complex`](../NormalityChecker/Phase84ConcreteMean.lean#L56) | Complex pull-out: a strongly `m`-measurable factor leaves the conditional expectation. |
+| [`Phase84ConcreteMean.integrable_of_bdd`](../NormalityChecker/Phase84ConcreteMean.lean#L62) |  |
+| [`Phase84ConcreteMean.condExp_coord_step`](../NormalityChecker/Phase84ConcreteMean.lean#L69) | **One block, exactly.** If `a ∉ S` and `V` is `𝒢_S`-measurable of modulus at most one, then the conditional expectation of `V · φ(ω_a)` given `𝒢_S` is `V · ∫… |
+| [`Phase84ConcreteMean.condExp_coord_prod`](../NormalityChecker/Phase84ConcreteMean.lean#L98) | **A finite product of fresh blocks, exactly.** For `T` disjoint from `S`, a `𝒢_S`-measurable `X0` of modulus at most one and bounded measurable block factors… |
+| [`Phase84ConcreteMean.integral_unif`](../NormalityChecker/Phase84ConcreteMean.lean#L194) |  |
+| [`Phase84ConcreteMean.integral_slotOf`](../NormalityChecker/Phase84ConcreteMean.lean#L203) | **The slot of a fixed label is uniform.** |
+| [`Phase84ConcreteMean.phase_sum`](../NormalityChecker/Phase84ConcreteMean.lean#L314) |  |
+| [`Phase84ConcreteMean.norm_phiB`](../NormalityChecker/Phase84ConcreteMean.lean#L321) |  |
+| [`Phase84ConcreteMean.measurable_phiB`](../NormalityChecker/Phase84ConcreteMean.lean#L324) |  |
+| [`Phase84ConcreteMean.Zt_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L327) |  |
+| [`Phase84ConcreteMean.firstIdx_le_of_mem`](../NormalityChecker/Phase84ConcreteMean.lean#L338) |  |
+| [`Phase84ConcreteMean.norm_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L341) |  |
+| [`Phase84ConcreteMean.measurable_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L343) |  |
+| [`Phase84ConcreteMean.stronglyMeasurable_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L351) | **Measurability.** The truncated observation at the upper cut `u` is `𝒢_u`-measurable. |
+| [`Phase84ConcreteMean.norm_integral_phiB_le`](../NormalityChecker/Phase84ConcreteMean.lean#L360) |  |
+| [`Phase84ConcreteMean.condExp_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L369) [LS-40](results.md#ls-40) | **The exact conditional expectation.** Almost surely, the conditional expectation of the truncated observation given the history `𝒢_l` is the product of the… |
+| [`Phase84ConcreteMean.norm_condExp_Zt_le_block`](../NormalityChecker/Phase84ConcreteMean.lean#L402) | **Comparison with one fresh block.** If the block `J` is seen by the truncation but is not yet revealed by the history, then almost surely `‖E[Z \| 𝒢_l]‖ ≤ ‖∫… |
+| [`Phase84ConcreteMean.wc_pos`](../NormalityChecker/Phase84ConcreteMean.lean#L442) |  |
+| [`Phase84ConcreteMean.Kc_pos`](../NormalityChecker/Phase84ConcreteMean.lean#L444) |  |
+| [`Phase84ConcreteMean.wc_le_Kc`](../NormalityChecker/Phase84ConcreteMean.lean#L446) |  |
+| [`Phase84ConcreteMean.Kc_le_five_wc`](../NormalityChecker/Phase84ConcreteMean.lean#L448) |  |
+| [`Phase84ConcreteMean.four_Kc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L450) |  |
+| [`Phase84ConcreteMean.three_wc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L452) |  |
+| [`Phase84ConcreteMean.odd_pow3`](../NormalityChecker/Phase84ConcreteMean.lean#L454) |  |
+| [`Phase84ConcreteMean.pow3_succ`](../NormalityChecker/Phase84ConcreteMean.lean#L456) |  |
+| [`Phase84ConcreteMean.safe_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L458) |  |
+| [`Phase84ConcreteMean.jb_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L467) |  |
+| [`Phase84ConcreteMean.aF_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L479) |  |
+| [`Phase84ConcreteMean.Jb_mem`](../NormalityChecker/Phase84ConcreteMean.lean#L488) |  |
+| [`Phase84ConcreteMean.Jb_unrevealed`](../NormalityChecker/Phase84ConcreteMean.lean#L507) |  |
+| [`Phase84ConcreteMean.Jb_slots`](../NormalityChecker/Phase84ConcreteMean.lean#L515) |  |
+| [`Phase84ConcreteMean.integral_phiB_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L526) |  |
+| [`Phase84ConcreteMean.windowBase_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L539) |  |
+| [`Phase84ConcreteMean.slotValue_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L559) |  |
+| [`Phase84ConcreteMean.phase_term_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L579) |  |
+| [`Phase84ConcreteMean.norm_integral_eq_blockMean`](../NormalityChecker/Phase84ConcreteMean.lean#L592) [LS-40](results.md#ls-40) | **The factor of the designated block has modulus `\|M_n(-1)\|`.** At a safe start the modulus of the block average `∫ φ_J` is exactly the block mean `M_n(-1)`… |
+| [`Phase84ConcreteMean.shellCut_one`](../NormalityChecker/Phase84ConcreteMean.lean#L630) |  |
+| [`Phase84ConcreteMean.mem_safeStarts`](../NormalityChecker/Phase84ConcreteMean.lean#L635) |  |
+| [`Phase84ConcreteMean.mem_shellStarts`](../NormalityChecker/Phase84ConcreteMean.lean#L653) |  |
+| [`Phase84ConcreteMean.ae_condExp_bounds`](../NormalityChecker/Phase84ConcreteMean.lean#L660) | Almost surely, for every shell and every start the conditional mean has modulus `≤ 1`, and on every safe start of a shell `r ≥ 12` it is bounded by the block… |
+| [`Phase84ConcreteMean.tendsto_Kc`](../NormalityChecker/Phase84ConcreteMean.lean#L686) |  |
+| [`Phase84ConcreteMean.eventually_hDK`](../NormalityChecker/Phase84ConcreteMean.lean#L690) |  |
+| [`Phase84ConcreteMean.Mfun_shell_small`](../NormalityChecker/Phase84ConcreteMean.lean#L703) | **The deterministic shell total is `o(3^r)`.** This is the shell sum `∑ M_n(-1)` of `Phase83ShellAssembly.shell_total_eventually_small`, instantiated at `b =… |
+| [`Phase84ConcreteMean.hmean_concrete`](../NormalityChecker/Phase84ConcreteMean.lean#L722) [LS-40](results.md#ls-40) | **The conditional-mean hypothesis `hmean` of `ae_tendsto_prefix_avg_of_azuma`, kernel- verified for the concrete block law, base `3`, scale `α = 1`, frequency… |
+| [`Phase84ConcreteMean.entropy_Kc`](../NormalityChecker/Phase84ConcreteMean.lean#L755) |  |
+| [`Phase84ConcreteMean.lc_mono`](../NormalityChecker/Phase84ConcreteMean.lean#L800) |  |
+| [`Phase84ConcreteMean.uc_le_lc`](../NormalityChecker/Phase84ConcreteMean.lean#L806) |  |
+| [`Phase84ConcreteMean.eight_Kc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L811) |  |
+| [`Phase84ConcreteMean.log_three_shell`](../NormalityChecker/Phase84ConcreteMean.lean#L816) |  |
+| [`Phase84ConcreteMean.concrete_prefix_average`](../NormalityChecker/Phase84ConcreteMean.lean#L828) [LS-40](results.md#ls-40) | **The Azuma assembly for the concrete block law.** For the stitched truncated process (base `3`, scale `α = 1`, frequency `-1`, pattern: the indicator of… |
+| [`Phase84ConcreteMean.slotOf_lt`](../NormalityChecker/Phase84ConcreteMean.lean#L877) |  |
+| [`Phase84ConcreteMean.wc_mul_qc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L882) |  |
+| [`Phase84ConcreteMean.slotIdx_bounds`](../NormalityChecker/Phase84ConcreteMean.lean#L884) |  |
+| [`Phase84ConcreteMean.shell_unique`](../NormalityChecker/Phase84ConcreteMean.lean#L891) |  |
+| [`Phase84ConcreteMean.slotIdx_shell`](../NormalityChecker/Phase84ConcreteMean.lean#L900) |  |
+| [`Phase84ConcreteMean.slotIdx_inj`](../NormalityChecker/Phase84ConcreteMean.lean#L907) |  |
+| [`Phase84ConcreteMean.remIdx_shell`](../NormalityChecker/Phase84ConcreteMean.lean#L930) |  |
+| [`Phase84ConcreteMean.remIdx_inj`](../NormalityChecker/Phase84ConcreteMean.lean#L937) |  |
+| [`Phase84ConcreteMean.slotIdx_ne_remIdx`](../NormalityChecker/Phase84ConcreteMean.lean#L944) |  |
+| [`Phase84ConcreteMean.mem_blocksUpTo_of`](../NormalityChecker/Phase84ConcreteMean.lean#L958) |  |
+| [`Phase84ConcreteMean.theta_eq_sum`](../NormalityChecker/Phase84ConcreteMean.lean#L967) |  |
+| [`Phase84ConcreteMean.aval_nonneg`](../NormalityChecker/Phase84ConcreteMean.lean#L1021) |  |
+| [`Phase84ConcreteMean.aval_le_geom`](../NormalityChecker/Phase84ConcreteMean.lean#L1023) |  |
+| [`Phase84ConcreteMean.tauC_nonneg`](../NormalityChecker/Phase84ConcreteMean.lean#L1034) |  |
+| [`Phase84ConcreteMean.tauC_le_aval`](../NormalityChecker/Phase84ConcreteMean.lean#L1039) |  |
+| [`Phase84ConcreteMean.summable_tauC`](../NormalityChecker/Phase84ConcreteMean.lean#L1044) |  |
+| [`Phase84ConcreteMean.Ureal_sub_theta_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1055) | **Tail of the real series.** `0 ≤ U(D_0) - θ_u ≤ 1 / ((u + 1) 3^u)`. |
+| [`Phase84ConcreteMean.Zs_sub_real_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1089) | **Phase error of the truncation (pointwise form).** The truncated observation of the start `s` of shell `r` differs from the phase of the real series by at… |
+| [`Phase84ConcreteMean.two_mul_succ_le_pow3`](../NormalityChecker/Phase84ConcreteMean.lean#L1104) |  |
+| [`Phase84ConcreteMean.uc_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L1111) | Integer arithmetic of the upper cut on a shell `r ≥ 4`: `3^r ≤ 2 (u + 1)`, `s + K ≤ u + r + 1` and `u ≤ s`, where `u = uc r s`. |
+| [`Phase84ConcreteMean.Zs_sub_real_shell_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1121) [LS-40](results.md#ls-40) | **Uniform shell bound for the real series.** For every `r ≥ 4`, every start `s ≥ 3^r` of the shell `r` (safe or not) and every outcome, `‖e(-3^s U) - Z_s‖ ≤… |
+| [`Phase84ConcreteMean.Wtr_sub_real_tendsto`](../NormalityChecker/Phase84ConcreteMean.lean#L1146) | The phase of the real series and the stitched truncated process are asymptotically equal, uniformly in the outcome: `‖e(-3^n U) - Wtr n‖ ≤ 12 π / 3^{K_{⌊log₃… |
+| [`Phase84ConcreteMean.concrete_real_prefix_average`](../NormalityChecker/Phase84ConcreteMean.lean#L1167) [LS-40](results.md#ls-40) | **The real-series transfer, end to end (kernel-verified).** For the concrete product law of uniform block permutations, base `3`, scale `1`, frequency `-1`… |
 
 ### Polylog
 

@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 333 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 83; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 336 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 84; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 113 |
-| [Limitations of the available information](#information-limitation) | 134 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 114 |
+| [Limitations of the available information](#information-limitation) | 136 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2022,11 +2022,11 @@ The 333 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 **Blocked mechanism.** Derandomizing LS-30/LS-31 without exact zero-testing in F (e.g. open algebraic independence of π and e), choosing F adaptively after drawing ω, or linearizing P(X_{u_n}) around R = X_{N−1} instead of keeping exact intercept P(L_n).
 
-**Statement.** For the LS-29 block-permutation partition of ln 2: (1) LS-30 and LS-31 give explicit probability bounds but remain almost-sure existential results — no computable partition is constructed, and derandomizing over benchmark fields like ℚ(π, e, …) faces undecidable/open zero-testing; (2) choosing the coefficient field after sampling trivially breaks LS-30 and LS-31 (e.g. F = ℚ(W_0) makes x − W_0 vanish at W_0); (3) replacing exact intercept P(L_n) by frozen P(R) discards shell-r increments before l_n, so even for P(t) = t² on the regular single-label-0 indicator (R ≥ a_1 = 2/3) at x ≈ 2N we have b^n(L_n² − R²) > 3^x · (4/3) a_{N+2w−2} → ∞, destroying phase control; and (4) LS-29's least-label selection rule fails for vector labels with real projections because a column v_i ≠ c can satisfy g · (v_i − c) = 0, giving ξ = 0 and \|M_n(0)\| = 1.
+**Statement.** For the LS-29 block-permutation partition of ln 2: (1) LS-30 and LS-31 give explicit probability bounds as almost-sure existential results — while LS-39 subsequently derandomizes the construction computably over fixed effectively presented fields such as ℚ(ln 2) (and prescribed uniformly computable sequences) using total C² regularizations without zero-testing, the field of all computable reals remains blocked by BA-330 and arbitrary unenumerated fields still lack uniform evaluation; (2) choosing the coefficient field after sampling trivially breaks LS-30 and LS-31 (e.g. F = ℚ(W_0) makes x − W_0 vanish at W_0); (3) replacing exact intercept P(L_n) by frozen P(R) discards shell-r increments before l_n, so even for P(t) = t² on the regular single-label-0 indicator (R ≥ a_1 = 2/3) at x ≈ 2N we have b^n(L_n² − R²) > 3^x · (4/3) a_{N+2w−2} → ∞, destroying phase control; and (4) LS-29's least-label selection rule fails for vector labels with real projections because a column v_i ≠ c can satisfy g · (v_i − c) = 0, giving ξ = 0 and \|M_n(0)\| = 1.
 
 **Witness or bound.** F = ℚ(W_0) post-sampled witness; P(t) = t² lost-intercept phase blowup \|h 3^n(L² − R²)\| > 1 (notes/phase82/Nonlinear/checker.py); 9 orthogonal-projection failure configurations (reviews/phase82/B-independent.md §4.2).
 
-**To bypass.** Keep F prescribed before sampling; keep exact intercept P(L_n) with frozen slope ∇P(R) (Phase82Extensions.frozen_taylor) and the η/4 projected-label witness rule (Phase82Extensions.projected_label_gap); computable derandomization remains Open.
+**To bypass.** Keep F prescribed before sampling; keep exact intercept P(L_n) with frozen slope ∇P(R) (Phase82Extensions.frozen_taylor) and the η/4 projected-label witness rule (Phase82Extensions.projected_label_gap); computable derandomization over fixed effectively presented fields such as ℚ(ln 2) is bypassed by LS-39 via total regularizations without zero-testing, while the field of all computable reals remains intrinsically excluded (BA-330).
 
 - **Lean scope:** Phase82Extensions.lean kernel-verifies frozen_taylor and projected_label_gap; the non-effectivity discussion, post-sampled field counterexample, and P(R) blowup are paper proofs with exact checks in notes/phase82/Independence/checker.py and notes/phase82/Nonlinear/checker.py.
 - **Results:** [LS-30](results.md#ls-30) · [LS-31](results.md#ls-31)
@@ -2144,6 +2144,25 @@ The 333 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-613](results.md#gf-613) · [CC-75](results.md#cc-75)
 - **Benchmarks:** [BC-08](constants/bc-08.md) · [BC-14](constants/bc-14.md) · [BC-15](constants/bc-15.md) · [BC-16](constants/bc-16.md)
 - **Sources:** [README.md](../notes/phase83/Arithmetic/README.md) · [README.md](../notes/phase83/Sources/README.md) · [check_f3.py](../notes/phase83/Arithmetic/check_f3.py) · [check_sources.py](../notes/phase83/Sources/check_sources.py)
+
+<a id="ba-335"></a>
+
+### BA-335 · Multi-epoch deferred-reuse and modulated progression steering refutations, cohort collapse, and universal exposure-lag hmean cost floors beyond BA-320
+
+**Evidence:** Paper proof · **Target:** Proving an all-thin (\|I_l ∩ [1, X]\| ≤ max(1, log* X)) partition of the odd log 2 series normal on every post-selected proper union via multi-epoch deferred reuse, periodic positive-density puncturing, finite-component cohorts, or any lagged exposure-martingale (hmean) law.
+
+**Blocked mechanism.** Deferring continuations past cutoffs with ρ T_{ρ−1} = o(X_ρ), puncturing positive-density births periodically, partitioning residual blocks into finite connected cohort components, or discharging base-3 hmean across non-stabilizing binary unions below Ω(X/ln X) at lag O(ln X) or ω(√X) under progression-Azuma net union bounds at arbitrary lag.
+
+**Statement.** In Phase 84 E for all-thin partitions of the odd log 2 series (BC-09): (1) any all-thin partition deferring range-ρ continuations past X_ρ with ρ T_{ρ−1} = o(X_ρ) forces limsup β(X)/X = 1/2 and \|U_6 ∩ [1, J]\|/J → 1, refuting simple normality in base 729 (sharp against T_{ρ−1} = o(X_ρ) alone); (2) Modulated Progression Binary Steering (H_{k,M,a,r}) refutes Proposition 3.1's positive-density all-thin partition (which escapes LS-21 for all k ≥ 3, r ≥ 1) in base 3^48 at (6, 8, 4, 1); (3) any block-permutation law with finite connected cohort components K_q suffers deterministic cohort collapse on all 2^ℕ unions S = ⋃_{q ∈ T} K_q; and (4) across the entire class 𝔐(Δ) of measurable partition laws and lag-Δ_r base-3 shell filtrations (non-full, staggered, expander, variable-width, correlated, or staircase-hybrid), E[(1/(2N)) ∑ \|E[Z_n^(D) \| 𝒢_{r,n}]\|] ≥ 1 − π\|h\|/(2N) − (Δ_r/N) E[d_D(3^(r+1))], forcing max_{l ∈ F} E[d_{I_l}(X)] = Ω(X / ln X) when Δ_r = O(ln X) and deterministic per-class budget γ(X) = ω(√X) under step-Δ_r progression-Azuma net union bounds whenever hmean holds across non-stabilizing binary unions (extending BA-320 while existential all-thin 𝒯 remains Open).
+
+**Witness or bound.** Exact carry-forward slack bound; modulated progression density ≥ 1023/1024 > 728/729 at (6, 8, 4, 1); cohort collapse net entropy ≥ (2 ln 2 − o(1)) N/L(4N)²; universal exposure-sparsity bound (562,699 exact checks in notes/phase84/Thin/checker.py).
+
+**To bypass.** Bypassing BA-335 for existential all-thin 𝒯 requires a non-martingale cancellation mechanism (avoiding base-3 hmean on non-stabilizing unions) operating at zero birth density (respecting BA-311), or a new arithmetic adversary exploiting finite-sum rational periods on all-thin unions.
+
+- **Lean scope:** none (paper proof using Kernel-verified Phase 76/77/81 finite lemmas, audited in reviews/phase84/E-review.md and rechecked ACCEPT WITH MINOR REVISIONS in E-recheck-1.md, with 562,699 Hail-replayed zero-assert/zero-float checks in notes/phase84/Thin/checker.py)
+- **Results:** [LS-43](results.md#ls-43)
+- **Benchmarks:** [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase84/Thin/README.md) · [checker.py](../notes/phase84/Thin/checker.py)
 
 <a id="information-limitation"></a>
 
@@ -4656,6 +4675,43 @@ The 333 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-610](results.md#gf-610) · [GF-611](results.md#gf-611)
 - **Benchmarks:** [BC-49](constants/bc-49.md)
 - **Sources:** [README.md](../notes/phase83/Joint/README.md) · [check.py](../notes/phase83/Joint/check.py)
+
+<a id="ba-334"></a>
+
+### BA-334 · Diagonal alternative-numerator obstruction for odd Taylor heads of ln 2 and o(K) fixed-radix window obstruction for the factorial series of e
+
+**Evidence:** Paper proof · **Target:** Proving D⁺(ln 2; 2) < 1 or positive lower binary digit frequency for unchanged ln 2 from off-diagonal complementary-pair cancellation or isolated Taylor-head 3-adic constraints, or directly copying the K-slot block-permutation moving-window proof to e = ∑ 1/k!.
+
+**Blocked mechanism.** Using off-diagonal h ≠ k cancellation of (z, a − z), using only reduced denominator Q, P mod 3^(⌊M/12⌋), and Taylor tail intervals at cutoffs M = 3ʲ without cross-cutoff updates, or placing K comparable permutable factorial terms inside a fixed-radix window of dynamic range R^(c_0 K).
+
+**Statement.** In Phase 84 C1 and C2: (1) on any additive complementary pair (z, a − z) from LS-31, every off-diagonal character h ≠ k vanishes for every fixed a in the ground field — including rational controls a ∈ {1, 1/3} — while the diagonal h = k ≠ 0 tests a directly at every prefix; at odd Taylor cutoffs M = 3ʲ of ln 2 (BC-09), explicit coprime surrogate numerators B ≡ P (mod 3^(⌊M/12⌋)) preserve the exact reduced denominator Q (v_3(Q) = M + j) and lie in the narrow Taylor tail corridor while approaching either rational control a ∈ {1, 1/3}, blocking any proof relying solely on those retained single-cutoff invariants; and (2) for the factorial series e = ∑_{k≥0} 1/k! (BC-16), consecutive term ratios a_k/a_{k+1} = k + 1 imply that any fixed-radix window of dynamic range L = R^(c_0 K) contains at most 1 + ⌊log L / log(k + 1)⌋ = o(K) late terms, ruling out direct copying of the K-slot comparable-weight moving-window mechanism (without excluding other constructions of normal factorial subsums).
+
+**Witness or bound.** Exact surrogate numerators at cutoffs M = 9, 27, 81 approaching a ∈ {1, 1/3} (notes/phase84/Logarithm/checker.py); factorial window count bound t ≤ 1 + ⌊log L / log(k + 1)⌋ = o(K) (notes/phase84/Transfer/checker.py).
+
+**To bypass.** For unchanged ln 2, prove at every sufficiently large cutoff M = 3ʲ that at least η M initialized residues k·2ⁿ P mod Q (0 ≤ n < M) lie in [Q/8, 7Q/8] (k = 1 or k = 3) using genuine cross-cutoff updates; for e, replace the fixed-radix comparable-weight window with a genuinely new arithmetic mechanism.
+
+- **Lean scope:** none (paper proofs audited ACCEPT in reviews/phase84/C1-review.md and ACCEPT WITH MINOR REVISIONS in reviews/phase84/C2-review.md, with Hail-replayed exact checkers in notes/phase84/Logarithm/checker.py and notes/phase84/Transfer/checker.py)
+- **Results:** [LS-41](results.md#ls-41) · [LS-42](results.md#ls-42)
+- **Benchmarks:** [BC-09](constants/bc-09.md) · [BC-16](constants/bc-16.md)
+- **Sources:** [README.md](../notes/phase84/Logarithm/README.md) · [checker.py](../notes/phase84/Logarithm/checker.py) · [README.md](../notes/phase84/Transfer/README.md) · [checker.py](../notes/phase84/Transfer/checker.py)
+
+<a id="ba-336"></a>
+
+### BA-336 · Abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime-pool revisit bounds
+
+**Evidence:** Paper proof · **Target:** Proving the GF-612 O_h(k^(−3)) coupled dyadic revisit bound at the fixed multiplier λ = 1 from block-level escape plus full-period / uniform-dilation CRT rarity alone.
+
+**Blocked mechanism.** Combining M-shift block escape with arbitrarily strong full-period CRT squared-mean decay (or uniform random-dilation rarity) as purely numerical inequalities to bound the short-orbit average at the prescribed seed q = 1.
+
+**Statement.** In Phase 84 F (GF-615): for every block length M ≥ 2, observation length ℓ ≥ M, and target rarity η > 0, choosing distinct primes P_i > max(2^ℓ, (ℓ + 1)/η) and setting f_i(0) = 1, f_i(2ᵃ mod P_i) = 1 for 0 ≤ a < ℓ with a ≢ 0 (mod M), and f_i = 0 elsewhere yields an abstract CRT product family satisfying M-shift block escape from every unit in every coordinate and full-period squared mean ≤ η^R (giving arbitrarily small uniform-dilation rarity ≤ ℓ η^R), while its short-orbit mean at the fixed seed q = 1 equals 1 − ⌈ℓ/M⌉/ℓ (staying near 1 for large M). Hence combining block escape and full-period / uniform-dilation rarity cannot by itself yield O_h(k^(−3)) at λ = 1.
+
+**Witness or bound.** Explicit prime-modulus CRT factor construction f_i with full-period mean ≤ η^R vs. short-orbit mean 1 − ⌈ℓ/M⌉/ℓ at q = 1 (verified alongside BA-332 width-8/10 deeper-swap controls and 2,400 coupled identities in notes/phase84/Primes/check_revisits.py).
+
+**To bypass.** Exploit arithmetic structure specific to the actual prime-pool far-swap statistic L_q(A) at fixed multiplier λ = 1 (beyond generic block escape and full-period CRT rarity); track paused under the Phase 84 one-phase hard stop rule.
+
+- **Lean scope:** none (paper proof audited ACCEPT WITH MINOR REVISIONS · PAUSE in reviews/phase84/F-review.md, with exact Hail-replayed checks in notes/phase84/Primes/check_revisits.py)
+- **Results:** [GF-615](results.md#gf-615)
+- **Sources:** [README.md](../notes/phase84/Primes/README.md) · [check_revisits.py](../notes/phase84/Primes/check_revisits.py)
 
 <a id="actual-restriction"></a>
 

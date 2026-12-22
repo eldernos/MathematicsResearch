@@ -10962,3 +10962,35 @@ input_sources = []
 computation = ["notes/phase83/Arithmetic/check_f3.py"]
 depends_on = ["GF-603", "GF-604", "GF-608", "GF-609"]
 related = ["GF-589", "GF-594", "GF-599"]
+
+[[result]]
+id = "GF-614"
+title = "Numerator-free coset criterion, 2-adic logarithm window coordinates, and uniform weight >= 2 for initialized ternary Stoneham alpha(2, 3) (paused under Phase 84 stop rule)"
+topic = "classical"
+group = "stoneham-products"
+quantifiers = ["every-prefix", "eventually"]
+status = "paper"
+statement = "For the initialized ternary Stoneham constant α_{2,3} = ∑_{i≥1} 1/(3ⁱ Q_i) (Q_i = 2^(3ⁱ), BC-49, EOP-01) with exact numerator recursion A_1 = 1, A_{i+1} = 1 + 3 Q_i² A_i, GF-606 cuts, and centered carries z_k ∈ {0, 1}: (1) Double-section parity (Lemma 1): the word covering sections k and k + 1 equals 3^(L_{k+1})(B_k + z_k) + B_{k+1}, with wt(B_k + z_k) = W_k ± z_k and wt(b + 1) − wt(b) = ±1 for every integer b; (2) Numerator-free coset criterion (Theorem 2): for every k ≥ 2 and integer cap C ≥ 0, uniform section weight W_k(e) > C across all integer antecedents A′ (keeping only the final update) is equivalent to the numerator-free inhomogeneous inequality ‖Q_{k−1} B / 3^(L_k) − 3^(m_k) / Q_{k−1}²‖ ≥ Q_{k−1} / (2 · 3^(L_k)) for every balanced ternary word B with |B| < 3^(L_k)/2 and wt(B) ≤ C (whose eventual truth at C_k = ⌊L_k/64⌋ would yield liminf D_+(N)/N > 0 via GF-606 with gap H = 1); (3) 2-adic logarithm window coordinates (Theorem 3): with λ = Log(9)/8 ∈ ℤ_2^× (λ ≡ 47677 mod 2^16), the last-update coset of section i + 1 is the arithmetic progression of Q_i windows per period in the centered ternary expansion of 2^(−3^(i+1)) starting at p ≡ m_{i+1} (mod 2^(2·3ⁱ − 2)), the true section lies at Π_{i+1} = m_{i+1} + (Q_i²/4) u_{i+1} with u_{i+1} ≡ 3 λ^(−1) A_i (mod Q_i), and the numerator recursion becomes u_{i+1} ≡ 3 λ^(−1) + 3 Q_{i−1}² u_i (mod Q_i); and (4) Elementary peeling (Proposition 4) proves W_k(e) ≥ 2 on every coset point for all k ≥ 2, while halting at weight 2. Eventual exclusion at caps ⌊L_k/64⌋ remains Open; the item pauses under the Phase 84 stop rule."
+scope = "Paper proof (independently audited ACCEPT WITH MINOR REVISIONS · PAUSE in reviews/phase84/D-review.md, with all four review polish items and primary-PDF-verified Stewart 1980 context reference applied centrally in dc1b8f25) + Finite certificate (exact reproduction of all four boundary controls, Proposition 4 for k = 2..8, Theorem 3 for sections 2..8, and full-coset Theorem 2 at caps ⌊L_k/64⌋ for k = 2..6 including 2^243 numerators at k = 6 in notes/phase84/Stoneham/check.py, Hail byte-identical). Changes zero benchmark statuses for BC-49 or EOP-01."
+proof = ["notes/phase84/Stoneham/README.md", "notes/phase84/Results.md"]
+inputs = ["GF-606 bounded-gap weight criterion; standard 2-adic logarithm isometry on 1 + 4ℤ_2; C. L. Stewart (1980), Theorem 1 (context only, unused by proofs)."]
+input_sources = []
+computation = ["notes/phase84/Stoneham/check.py"]
+depends_on = ["GF-606", "GF-611"]
+related = ["GF-602", "ST-10"]
+
+[[result]]
+id = "GF-615"
+title = "Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule)"
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix", "eventually", "almost-every"]
+status = "paper"
+statement = "On the final scheduled Phase 84 attempt at the GF-612 coupled prime-pool revisit lemma for the half-prefix random-order model U_2(σ): (1) Full-permanent far-swap reduction: summing far swaps across all disjoint adjacent slot pairs (capped at 1 per pool) bounds the class product at every shift A — including partial end cuts inside active pools — by exp(−L_q(A)/11), reducing the target O_h(k^(−3)) coupled average across 1 ≤ h ≤ 8 and lags < k³ to showing that at most O_h(ℓ/k³) of the first ℓ shifts satisfy L_q(A) ≤ 44 log k; (2) CRT multi-shift row-mask factorization and uniform random-dilation rarity prove ℙ_{q mod D_κ}(L_q(A) ≤ b) ≤ 2^(1+2b)(4/5)^R and bound the exceptional fraction of uniform CRT multipliers λ mod D_κ across all prescribed modes, lags, and shifts, while leaving fixed multiplier λ = 1 open; and (3) Abstract CRT barrier (BA-336): for every block length M ≥ 2, observation length ℓ ≥ M, and rarity η > 0, an explicit abstract CRT factor family on primes P_i > max(2^ℓ, (ℓ+1)/η) obeys M-shift block escape from every unit and full-period squared mean ≤ η^R (arbitrarily strong uniform-dilation rarity) while maintaining short-orbit mean 1 − ⌈ℓ/M⌉/ℓ near 1 at seed q = 1. Under the Phase 84 one-phase hard stop rule, the prime-pool track pauses with O_h(k^(−3)) at λ = 1 remaining Open."
+scope = "Paper proof (independently audited ACCEPT WITH MINOR REVISIONS · PAUSE confirmed in reviews/phase84/F-review.md, with both surgical repairs — BA-333 -> BA-332 and exact Fraction(1) division in check_revisits.py — applied and re-verified on Hail in dc1b8f25) + Finite certificate (BA-332 width-8/10 deeper-swap controls, two-pool CRT histogram, 2,400 coupled identities including 2,096 partial end cuts in notes/phase84/Primes/check_revisits.py, Hail byte-identical). Keeps typical permutations strictly separate from natural prime order and the Copeland–Erdős decimal; changes zero benchmark statuses."
+proof = ["notes/phase84/Primes/README.md", "notes/phase84/Results.md"]
+inputs = ["GF-612 coupled partial-pool factorization and (2κ − 1)-shift escape; elementary CRT and Markov inequalities."]
+input_sources = []
+computation = ["notes/phase84/Primes/check_revisits.py"]
+depends_on = ["GF-607", "GF-612"]
+related = ["GF-600"]

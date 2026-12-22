@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 846
-count_representation_synthesis = 208
-count_transfer_tool = 183
+total = 853
+count_representation_synthesis = 210
+count_transfer_tool = 185
 count_cancellation_rationalization = 72
-count_limitation = 114
+count_limitation = 117
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4247,3 +4247,38 @@ reason = "Exact Pisot-free orbit-constant criterion, lacunary quartic approximat
 id = "CC-75"
 category = "limitation"
 reason = "Primary-source audit of external inputs, qualitative transcendence of pi/e from external Lean independence, outward rounding of mu(pi), and certified arithmetic transition bounds for BC-14, BC-15, BC-19, BC-20."
+
+[[entry]]
+id = "LS-39"
+category = "representation_synthesis"
+reason = "Computable simultaneous block-permutation partition of odd log 2 series with all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli."
+
+[[entry]]
+id = "LS-40"
+category = "representation_synthesis"
+reason = "Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing concrete_real_prefix_average in Phase84ConcreteMean.lean for base 3, h = -1, label 0."
+
+[[entry]]
+id = "LS-41"
+category = "limitation"
+reason = "Binary carry and every-prefix agreement identities on complementary odd log 2 pairs, exact 3-adic valuation v_3(Q) = M + j at M = 3^j, and explicit no-advance / alternative-numerator obstruction for unchanged ln 2."
+
+[[entry]]
+id = "LS-42"
+category = "transfer_tool"
+reason = "All-base linear and nonlinear block-permutation transfers to odd geometric logarithm series log((q+1)/(q-1)) (incl. ln 3) and paired Machin pi series, with factorial-window obstruction for e."
+
+[[entry]]
+id = "LS-43"
+category = "limitation"
+reason = "All-thin log* cohort law surviving the LS-19 alternating residual adversary, positive-density (H_{k,r}) escape with modulated progression steering, and universal exposure-lag hmean cost floors beyond BA-320."
+
+[[entry]]
+id = "GF-614"
+category = "transfer_tool"
+reason = "Numerator-free coset criterion, 2-adic logarithm window coordinates, and uniform weight >= 2 for initialized ternary Stoneham alpha(2, 3) (paused under Phase 84 stop rule)."
+
+[[entry]]
+id = "GF-615"
+category = "limitation"
+reason = "Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule)."

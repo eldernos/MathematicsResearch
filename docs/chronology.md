@@ -90,6 +90,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 81](#phase-81) |  | 8 | 4 |
 | [Phase 82](#phase-82) |  | 9 | 3 |
 | [Phase 83](#phase-83) |  | 11 | 3 |
+| [Phase 84](#phase-84) |  | 7 | 1 |
 
 <a id="checkpoint-1"></a>
 
@@ -1077,3 +1078,15 @@ Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-ver
 **Results:** [LS-33](results.md#ls-33) · [LS-34](results.md#ls-34) · [LS-35](results.md#ls-35) · [LS-36](results.md#ls-36) · [LS-37](results.md#ls-37) · [LS-38](results.md#ls-38) · [GF-610](results.md#gf-610) · [GF-611](results.md#gf-611) · [GF-612](results.md#gf-612) · [GF-613](results.md#gf-613) · [CC-75](results.md#cc-75)
 
 **Lean modules first added:** [Phase83AnalyticAlgebraic](../NormalityChecker/Phase83AnalyticAlgebraic.lean) · [Phase83FieldReduction](../NormalityChecker/Phase83FieldReduction.lean) · [Phase83ShellAssembly](../NormalityChecker/Phase83ShellAssembly.lean)
+
+<a id="phase-84"></a>
+
+## Phase 84
+
+Computable simultaneous block-permutation partition of the odd log 2 series covering all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli (LS-39); kernel-verified concrete hmean and end-to-end real-series Weyl vanishing concrete_real_prefix_average for base 3, h = -1, label 0 in Phase84ConcreteMean.lean (LS-40); binary carry and every-prefix agreement equivalences plus exact 3-adic valuation v_3(Q) = M + j with explicit no-advance verdict on unchanged ln 2 (LS-41); all-base transfers to log((q+1)/(q-1)) (incl. ln 3) and paired Machin pi series with factorial-window obstruction for e (LS-42); all-thin log* cohort law surviving the LS-19 alternating adversary, modulated progression steering, and universal exposure-lag hmean cost floors beyond BA-320 (LS-43); numerator-free coset and 2-adic logarithm window reductions for initialized ternary Stoneham (GF-614, paused); and full-permanent far-swap reduction with abstract CRT short-orbit barrier for prime pools (GF-615, paused).
+
+[notes/phase84](../notes/phase84) · [reviews/phase84](../reviews/phase84)
+
+**Results:** [LS-39](results.md#ls-39) · [LS-40](results.md#ls-40) · [LS-41](results.md#ls-41) · [LS-42](results.md#ls-42) · [LS-43](results.md#ls-43) · [GF-614](results.md#gf-614) · [GF-615](results.md#gf-615)
+
+**Lean modules first added:** [Phase84ConcreteMean](../NormalityChecker/Phase84ConcreteMean.lean)
