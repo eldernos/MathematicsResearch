@@ -1,0 +1,7 @@
+{
+  "actual_stage": 216,
+  "artificial_shells": [
+    {"N": 9, "r": 2, "K": 3, "w": 2, "past": [0, 1, 0, 0], "pieces": 2},
+    {"N": 11, "r": 2, "K": 3, "w": 3, "past": [0, 2, 0, 0, 1], "pieces": 3}
+  ]
+}

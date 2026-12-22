@@ -1,0 +1,8 @@
+actual r 216 singleton 1, b=3 h=1, local phases 16 centered square 8220992501565/8796093022208 true norm > 1/10
+artificial w 2 leaves 16 remainder 1 grid [0, 3, 6] nodes 15 averages 710 local observations 3466
+greedy indices [0, 0, 0, 0] strict steps 2 potential 32496607245/4294967296 max gap squared 3215162393/1073741824
+point-mass potential 0 vs maximum 131931558033/4294967296
+artificial w 3 leaves 216 remainder 2 grid [0, 2, 5, 8] nodes 43 averages 7026 local observations 136518
+greedy indices [2, 2, 2] strict steps 3 potential 474790990337/86973087744 max gap squared 29306240185/10871635968
+point-mass potential 0 vs maximum 5679585256793/86973087744
+finite controls passed
