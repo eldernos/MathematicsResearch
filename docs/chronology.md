@@ -1098,7 +1098,7 @@ Computable simultaneous block-permutation partition of the odd log 2 series cove
 
 Polynomial-time labels for logarithm subsums, simultaneous absolute normality under the permutation law, joint normality across three series, a deterministic transfer, decidable normality in a symbolic field and a limitation of synchronized partial sums.
 
-[notes/phase85](../notes/phase85) · [reviews/phase85](../reviews/phase85)
+[notes/phase85](../notes/phase85) · [reviews/phase85](../reviews/phase85) · [receipt Verification.md](../reviews/phase85/Verification.md)
 
 **Results:** [LS-44](results.md#ls-44) · [LS-45](results.md#ls-45) · [LS-46](results.md#ls-46) · [LS-47](results.md#ls-47) · [LS-48](results.md#ls-48) · [LS-49](results.md#ls-49) · [LS-50](results.md#ls-50)
 

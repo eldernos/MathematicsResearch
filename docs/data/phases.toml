@@ -2234,6 +2234,6 @@ title = "Phase 85"
 headline = "Polynomial-time labels for logarithm subsums, simultaneous absolute normality under the permutation law, joint normality across three series, a deterministic transfer, decidable normality in a symbolic field and a limitation of synchronized partial sums."
 review = "review/phases/85.html"
 folders = ["notes/phase85", "reviews/phase85"]
-receipts = []
+receipts = ["reviews/phase85/Verification.md"]
 lean_modules = ["Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential"]
 results = ["LS-44", "LS-45", "LS-46", "LS-47", "LS-48", "LS-49", "LS-50"]

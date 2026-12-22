@@ -2,6 +2,8 @@
 
 *Research questions and proposed tests · 22 December 2026*
 
+**[Phase 86 dispatch](phase86-dispatch.md)** · Effective deterministic normality, equal-rate series, tests on unchanged constants, the results digest and manual publication kits. These are proposed tasks.
+
 **[Phase 85 results](../notes/phase85/Results.md)** · [Common law](../notes/phase85/Common/README.md) · [Joint distributions](../notes/phase85/Mixed/README.md) · [Symbolic field](../notes/phase85/Field/README.md)
 
 The digit laws of ln 2, ln 3 and π remain open. The [two-series obstruction](../notes/phase85/Recombination/README.md) shows why overlap of the two tail intervals for ln 2 is insufficient. A future test should determine how long a block can be restored while retaining coprime replacements. Excluding replacements would still leave the task of proving a positive density of shifts away from integer boundaries. Keep the initialized Pell, ternary Stoneham and prime-pool routes paused.
