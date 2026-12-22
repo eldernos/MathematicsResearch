@@ -27,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from collections import Counter
 from pathlib import Path
@@ -288,15 +289,34 @@ def missing_commits() -> list[str]:
             if s not in reviewed and not all(p.startswith("review/") for p in paths.get(s, []) or ["x"])]
 
 
-def print_pdf(html_path: Path, pdf_path: Path) -> None:
+def print_pdf(html_path: Path, pdf_path: Path, sha: str) -> None:
     candidates = ["chrome", "google-chrome", "chromium", "msedge",
                   r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                   r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
     exe = next((c for c in candidates if shutil.which(c) or Path(c).exists()), None)
     if not exe:
         sys.exit("no Chrome or Edge found for --pdf")
-    subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", html_path.resolve().as_uri()], check=True)
+    # Keep offline HTML navigation. Chromium would resolve these same links to
+    # file: annotations in the PDF, exposing a local path to other readers.
+    def public_link(match):
+        relative = match[1]
+        target = (HERE / relative.split("#", 1)[0]).resolve()
+        if not target.is_relative_to(HERE) or not target.is_file():
+            raise ValueError(f"Invalid review link: {relative}")
+        return f'href="{REPO_URL}/blob/{sha}/review/{relative}"'
+
+    source = html_path.read_text(encoding="utf-8")
+    printable = re.sub(r'href="(?!https?://|#)([^"]+)"', public_link, source)
+    with tempfile.TemporaryDirectory() as directory:
+        page = Path(directory) / "review.html"
+        target = page.with_suffix(".pdf")
+        page.write_text(printable, encoding="utf-8")
+        subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={target}", page.as_uri()], check=True)
+        data = target.read_bytes()
+        if not data.startswith(b"%PDF-") or b"file:" in data.lower():
+            raise ValueError("Invalid PDF or local link in printed review")
+        pdf_path.write_bytes(data)
 
 
 def main() -> None:
@@ -324,7 +344,7 @@ def main() -> None:
     out.write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(ROOT)} ({len(page):,} bytes)")
     if args.pdf:
-        print_pdf(out, HERE / "Review.pdf")
+        print_pdf(out, HERE / "Review.pdf", sha)
         print("wrote review/Review.pdf")
 
 
