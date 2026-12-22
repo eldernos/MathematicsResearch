@@ -21,7 +21,8 @@ For example the latter restricts the true phase to $[106/257,151/257]$
 and simultaneously keeps its triple at distance at least $61/257$.
 Indeed $1/3< c_r\le y_n\le1/2$, so $\|3\cdot2^na\|=3y_n-1\le y_n$.
 
-**With External input S** below, every sufficiently late interval
+**Paper proof using External input S** (Krisman, Hexagon 2612.00426v1,
+Theorem 1.2, page 2, unrefereed). Every sufficiently late interval
 $[p,(1+\epsilon)p]$ contains such a visit, for each fixed $\epsilon>0$.
 The count divided by $\log N$ tends to infinity, and the number in
 each such interval tends to infinity with $p$. Both count conclusions
@@ -39,6 +40,13 @@ $\|2^n/5\|\le2/5$ always. Here the same start works for both
 multipliers, at arbitrarily many fixed levels of the recurrence.
 The extra step is a rescaling of a two-step return to another tent map.
 No priority claim about tent maps or extremal orbits is intended.
+The [moving-threshold argument](Moving.md) compares these levels
+with the classical spectrum and gives a uniform-in-depth estimate.
+The published measure of Marcovecchio (Acta Arith. 139, Theorem 1.1)
+improves the waiting ratio by replacing 6 with 3.57455391. The
+restricted bounds in GF-72 concern the corresponding restricted
+denominators. CC-05 retains stronger individual bit counts and its
+ratio-34 wait. The new event requires two tests at the same shift.
 
 ### Arithmetic estimates used
 
@@ -76,11 +84,14 @@ This is an unrefereed external input. No new Lean verification is claimed.
 
 For $F_b(x)=b\min(x,1-x)$ consider a finite trajectory in $[0,h_b(r))$.
 The bounds $b/(b+1)\le h_b(r)<1$ and strict increase with $r$
-follow by induction from the formula, first comparing $r=1$ with 0.
+follow by induction. The difference $h_b(1)-h_b(0)$ is positive
+since $1-1/(2b)>b/(b+1)$ and $h_{b^2}(0)>1/2$. The positive
+coefficient propagates strict increase. Replacing $h_{b^2}(r)$ by
+one gives the upper bound $1-1/(b(b+1))<1$.
 Call $x<1/2$ left and the rest right. At depth zero, a right value
 must be last, since its image exceeds the bound.
 
-At positive depth, follow the initial left run and then the right run.
+At positive depth, follow the initial left run (possibly empty) and then the right run.
 If there is a return to the left, denote the return value by $x$.
 Put $h=h_b(r)$, $\ell=b(1-h)$ and $d_b=(b-1)/(b+1)$.
 Then $1/(b+1)<\ell<x<1/2$. Every second value from here lies in
@@ -112,6 +123,10 @@ factor $D$ with
 |a-P/(D2^v)|\le C_r\,2^{-v-s(m-1)}.
 ~~~
 
+Indeed each inverse map is $w=b/(b+1)-d_b z$, a contraction
+with denominator factor $b+1$. The last factor two is undone
+by choosing the sign at the nearest integer. Thus one can take
+$C_r=1$ and $D=2\prod_{j=0}^r(2^{2^j}+1)$ for all depths up to $r$.
 There are only finitely many rational centers for fixed depth, so
 $D$ can be a common multiple, independent of the trajectory. The
 arithmetic estimate gives $v+sm\le\nu v+O_r(1)$ for late starts.
@@ -126,10 +141,13 @@ Disjoint geometric intervals with ratio slightly greater than the
 working ratio give the logarithmic count. With S take that ratio
 arbitrarily close to one. Subdividing any proportional window into
 arbitrarily many fixed smaller proportional windows proves divergence
-there. No varying-depth estimate follows.
+there. This argument with S alone gives no varying-depth estimate.
 
-For the literal heads use depth $r+1$ on the true orbit. The fixed
-strict gain absorbs the uniformly vanishing errors of §2. At depth 2
+For the literal heads of [GF-545](../../../docs/results.md#gf-545)
+use depth $r+1$ on the true orbit. Take the unit-multiplier error
+below $c_{r+1}-c_r$ and the tripled error below three times that gap.
+For instance $c_4-c_3=45/16843009$. Both follow eventually from §2.
+At depth 2
 the orbit of $3/17$ cycles through distances $3,6,5,7$ divided by 17.
 It reaches $7/17$ exactly and illustrates why the no-hit interval
 is open at the upper endpoint.

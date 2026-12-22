@@ -1,0 +1,4 @@
+2 7/17 4/17 4
+3 106/257 61/257 8
+4 27031/65537 15556/65537 16
+88 product comparisons, 10 denominator levels, 3 boundary cycles
