@@ -77,14 +77,15 @@ The patch is one JSON object `{"LS-44": "…", …}`. Duplicate keys, non-string
 
 | Check | Result |
 | --- | --- |
-| `scripts/test_reader_schema.py` on Windows, Python 3.12.2, working tree CRLF | 58 tests pass in about 29 s at `50b6810c` (60 after the two tests added with this README) |
-| The same on Hail, Python 3.14.4, LF archive of `50b6810c`, `python3 -I -B` and `python3 -I -B -O` | 58 tests pass in 14 s, both modes. The replay of the final head is in the hand-off message |
-| `reader_schema.py check`, normal and `-O`, on Hail | identical output, 0 blurbs, 0 errors |
-| All 860 real records have `id` then one-line `title` directly after `[[result]]` | tested for every file |
-| Pilot dry-run on the real registry; import into copies of it in LF and CRLF | 23 inserted, removing the inserted lines restores every file byte for byte, `fingerprint --check` is clean, a second import is a no-op |
-| `portal.py check` | the hook runs. `scripts/README.md` is generated from script docstrings, so it is stale until `portal.py build` is run after this commit (see §8) |
+| `scripts/test_reader_schema.py` on Windows, Python 3.12.2, working tree CRLF | 58 tests pass in about 29 s at `50b6810c`, 60 at `d56cfc21` |
+| The same on Hail, Python 3.14.4, `python3 -I -B` and `python3 -I -B -O` | `50b6810c`: 58 tests, both modes (that archive was exported on Windows and its files were CRLF). `d56cfc21`: 60 tests in 19 s and 18 s on an LF archive (`git -c core.autocrlf=false archive`), both modes |
+| `reader_schema.py check`, normal and `-O`, on Hail at `d56cfc21` | identical output: 0 blurbs, 0 errors; `fingerprint --check` 0 problems |
+| Pilot import with `--write` into the Hail copy of the real registry | 23 inserted into 7 files. `check`: 23 blurbs, 0 errors. `export` equals `pilot.json` byte for byte. `fingerprint --check` 0 problems. Deleting every `blurb = ` line of `LS.toml` gives SHA-256 `360a3ab2…a7be`, the digest of `LS.toml` at the base. A second `--write` reports 23 `unchanged` and touches no file |
+| All 860 real records have `id` then a one-line `title` directly after `[[result]]` | tested for every file; the fingerprint is identical for the CRLF working tree and the LF base blobs |
+| Hail, whole suite `python3 -I -B -m unittest discover -s scripts -p "test_*.py"` on archives (not Git checkouts) of the base and of `50b6810c` | base: 1020 tests, 40 failures, 13 errors, 5 skipped. Head: 1078 tests (the 58 new ones pass), 40 failures, 13 errors, 5 skipped. The 53 failing or erroring tests are the same set in both runs (arithmetic-engine and proof-index tests that need a Git history, and three site tests). This shows that the change adds no failure there; it is **not** the phase verification, which needs the full Hail checkout and sequence of J1 |
+| `portal.py check --skip-figures` at `d56cfc21` | the new hook runs and passes; the only error is `scripts/README.md is stale`: that file is generated from script docstrings, and I did not regenerate it (see §8). `--require-blurbs` reports `blurb missing for 860 required results`, as it should |
 
-The suite-wide comparison of the base and the implementation commit on Hail is in §7.
+The suite-wide comparison used private directories under `/tmp` on Hail, removed afterwards. `d56cfc21` differs from the final head of this package only in this README, so its replay stands for the head.
 
 ## 7. Exact replay
 
@@ -97,7 +98,7 @@ python3 -I -B scripts/reader_schema.py import notes/phase86/Reader/Schema/pilot.
 python3 -I -B scripts/reader_schema.py fingerprint --check notes/phase86/Reader/Schema/baseline-17e08383.tsv
 ~~~
 
-The second and fourth commands print `0 errors` and `0 problems`; the third prints `"inserted": 23` and `"mode": "dry run"`. On Hail the replay used a private directory under `/tmp` from `git archive 50b6810c… scripts docs notes/phase86 Audit.lean` and nothing outside it. To regenerate the baseline at another pin: `reader_schema.py fingerprint --write FILE`.
+The second and fourth commands print `0 errors` and `0 problems`; the third prints `"inserted": 23` and `"mode": "dry run"`. On Hail the replay used a private directory under `/tmp` from `git -c core.autocrlf=false archive d56cfc21… scripts docs notes/phase86 Audit.lean` and nothing outside it. To regenerate the baseline at another pin: `reader_schema.py fingerprint --write FILE`.
 
 ## 8. Migration instructions for the coordinator
 
