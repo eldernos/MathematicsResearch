@@ -3,7 +3,7 @@
 Base `17e083832c2c20e5dfa7fa2a28b810eeb9a65f41`. The reference is
 [LS-44 §§1–3](../../../phase85/Efficient/README.md). Slots are positive
 odd integers in increasing order. Stage *r* ≥ 1 covers [*N*, 3*N*) with
-*N* = 3ʳ. Label 1 as a slot by 0. Each weight is 2/(*m*·3ᵐ).
+*N* = 3ʳ. Slot 1 has label 0. Each weight is 2/(*m*·3ᵐ).
 
 * **Seed** computes LS-44 with its own past and then overwrites slots
   (1,3,5) by (0,1,2) in the output only.
