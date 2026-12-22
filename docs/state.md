@@ -32,7 +32,7 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
 | [24 · Beyond the main families](#beyond-families) | 42 | [GF-336](results.md#gf-336) Composite Kempner ladders and periodic Stern or Gould weights |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 50 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 51 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
 
 <a id="addition"></a>
 
@@ -1795,8 +1795,9 @@ For any lists of real translations and bounded integer patterns, one partition a
       - improves: [GF-232](results.md#gf-232) Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier ★ (Lean + written deduction · Phase 40)
     - improves: [GF-245](results.md#gf-245) Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 (Written proof · Phase 41)
 - [GF-282](results.md#gf-282) Stage 0 audit of the polylogarithmic subset-sum banks: elementary joint prime-power bank O(L^(4S+3) l^2), elementary scalar bank O((log p)^7 (log log p)^2) and an independent 0.994440814 certificate for the critical squarefree Lambert value (Written proof · Phase 43)
-- [LS-47](results.md#ls-47) Joint absolute normality for shared labels across ln 3, ln 2 and π (Written proof · Phase 85)
+- [LS-50](results.md#ls-50) One labelling for countably many logarithm series and the paired series for π (Written proof · Phase 85)
   - improves: [LS-42](results.md#ls-42) All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e (Written proof · Phase 84)
+- [LS-47](results.md#ls-47) Joint absolute normality for shared labels across ln 3, ln 2 and π (Written proof · Phase 85)
 - [LS-44](results.md#ls-44) Polynomial-time labels for a partition of the odd series for ln 2 (Written proof · Phase 85)
   - improves: [LS-39](results.md#ls-39) Computable simultaneous block-permutation partition of the odd log 2 series: all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli (Written proof · Phase 84)
 - [GF-288](results.md#gf-288) Sharp reduced-depth cancellation with E_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups (Written proof · Phase 43)

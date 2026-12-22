@@ -91,7 +91,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 82](#phase-82) |  | 9 | 3 |
 | [Phase 83](#phase-83) |  | 11 | 3 |
 | [Phase 84](#phase-84) |  | 7 | 1 |
-| [Phase 85](#phase-85) |  | 6 | 5 |
+| [Phase 85](#phase-85) |  | 7 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1100,6 +1100,6 @@ Polynomial-time labels for logarithm subsums, simultaneous absolute normality un
 
 [notes/phase85](../notes/phase85) · [reviews/phase85](../reviews/phase85)
 
-**Results:** [LS-44](results.md#ls-44) · [LS-45](results.md#ls-45) · [LS-46](results.md#ls-46) · [LS-47](results.md#ls-47) · [LS-48](results.md#ls-48) · [LS-49](results.md#ls-49)
+**Results:** [LS-44](results.md#ls-44) · [LS-45](results.md#ls-45) · [LS-46](results.md#ls-46) · [LS-47](results.md#ls-47) · [LS-48](results.md#ls-48) · [LS-49](results.md#ls-49) · [LS-50](results.md#ls-50)
 
 **Lean modules first added:** [Phase85Deterministic](../NormalityChecker/Phase85Deterministic.lean) · [Phase85Mesh](../NormalityChecker/Phase85Mesh.lean) · [Phase85Normality](../NormalityChecker/Phase85Normality.lean) · [Phase85Patterns](../NormalityChecker/Phase85Patterns.lean) · [Phase85Potential](../NormalityChecker/Phase85Potential.lean)

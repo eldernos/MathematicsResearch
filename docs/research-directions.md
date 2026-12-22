@@ -1,6 +1,14 @@
-# Research directions after Phase 84
+# Research directions after Phase 85
 
 *Research questions and proposed tests · 22 December 2026*
+
+**[Phase 85 results](../notes/phase85/Results.md)** · [Common law](../notes/phase85/Common/README.md) · [Joint distributions](../notes/phase85/Mixed/README.md) · [Symbolic field](../notes/phase85/Field/README.md)
+
+The digit laws of ln 2, ln 3 and π remain open. The [two-series obstruction](../notes/phase85/Recombination/README.md) shows why overlap of the two tail intervals for ln 2 is insufficient. A future test should determine how long a block can be restored while retaining coprime replacements. Excluding replacements would still leave the task of proving a positive density of shifts away from integer boundaries. Keep the initialized Pell, ternary Stoneham and prime-pool routes paused.
+
+For subsums, [LS-44](results.md#ls-44) and [LS-50](results.md#ls-50) give polynomial label costs in the numerical index. The mixed selector of [LS-47](results.md#ls-47) also handles joint characters, with its own cost proof. Compare fixed tests only after their full codes enter the lists. The first nontrivial stage already disproves stagewise containment. The all-thin problem remains open.
+
+For formalization, the [random theorem](../notes/phase85/Formal/README.md) covers all bounded nonconstant integer patterns. The [deterministic transfer](../notes/phase85/Formal/Deterministic.md) leaves a specific task. Define the actual label algorithm in Lean and verify its retained-prefix hypothesis for every nonzero frequency. For the symbolic field, an explicit separation bound for nonzero denominator values would quantify the preliminary precision search.
 
 **[Phase 85 dispatch](phase85-dispatch.md)** · [Efficient deterministic selection and computable fields](phase85-potentials.md) · [A common partition for ln 2, ln 3 and π](phase85-common-series.md) · [Separate preprint release instructions](phase85-release.md)
 

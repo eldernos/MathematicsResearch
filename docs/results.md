@@ -126,6 +126,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-47](#ls-47) | Joint absolute normality for shared labels across ln 3, ln 2 and π | Written proof | II |
 | [LS-48](#ls-48) | Deterministic transfer from retained prefix bounds on the cube-root schedule | Lean | II |
 | [LS-49](#ls-49) | Deciding normality on a symbolic field of logarithm subsums | Written proof | II |
+| [LS-50](#ls-50) | One labelling for countably many logarithm series and the paired series for π | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -3150,7 +3151,7 @@ The LS-29 / LS-31 block-permutation construction transfers to two classical geom
 - **Phase:** Phase 84
 - **External inputs:** LS-28 / LS-29 / LS-31 moving-window, finite-sampling, Azuma–Hoeffding, and C² Hermite regularization framework; Weyl criterion.
 - **Computation:** [checker.py](../notes/phase84/Transfer/checker.py)
-- **Improved by:** [LS-47](#ls-47)
+- **Improved by:** [LS-47](#ls-47) · [LS-50](#ls-50)
 - **Uses:** [LS-28](#ls-28) · [LS-29](#ls-29) · [LS-31](#ls-31)
 - **Related:** [LS-39](#ls-39) · [LS-41](#ls-41)
 
@@ -3280,6 +3281,24 @@ For the LS-39 partition of the odd series for ln 2 let *Wᵢ* be the class sums.
 - **External inputs:** LS-39 and LS-44 on their respective partitions, the Weyl criterion and the field reductions of LS-33.
 - **Computation:** [checker.py](../notes/phase85/Field/checker.py)
 - **Uses:** [LS-33](#ls-33) · [LS-39](#ls-39) · [LS-44](#ls-44)
+
+<a id="ls-50"></a>
+
+### LS-50 · One labelling for countably many logarithm series and the paired series for π
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Fix a compact set of upper box dimension zero. A common block schedule on the positive odd indices gives, almost surely, one partition into infinite classes of uniformly zero density. For each integer *q* ≥ 2 use weights 2/(*m*·*q*ᵐ), whose total is log((*q*+1)/(*q*−1)), or use the paired Machin weights for π. For every source, any bounded nonconstant integer label pattern and any translation in the prescribed set or zero give an absolutely normal sum. The choices may follow the draw. With zero translation, a deterministic selector for the three sources ln 3, ln 2 and π computes a label in time *m*^(7+o(1)) from a cold start.
+
+**Scope.** Paper proof for each marginal on a common event. The countable assertion has no uniform onset in the radix. The deterministic cost is in the numerical index for the three-source selector. Joint normality in LS-47 uses a separate argument and algorithm.
+
+- **Proof:** [README.md](../notes/phase85/Common/README.md)
+- **Asserts:** every prefix, limit law, almost every number
+- **Phase:** Phase 85
+- **External inputs:** Azuma–Hoeffding, the Weyl criterion and the one-source estimates described in the proof.
+- **Computation:** [checker.py](../notes/phase85/Common/checker.py)
+- **Improves:** [LS-42](#ls-42)
+- **Related:** [LS-44](#ls-44) · [LS-47](#ls-47)
 
 <a id="gf-126"></a>
 

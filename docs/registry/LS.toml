@@ -939,3 +939,19 @@ inputs = ["LS-39 and LS-44 on their respective partitions, the Weyl criterion an
 input_sources = []
 computation = ["notes/phase85/Field/checker.py"]
 depends_on = ["LS-33", "LS-39", "LS-44"]
+
+[[result]]
+id = "LS-50"
+title = "One labelling for countably many logarithm series and the paired series for π"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law", "almost-every"]
+status = "paper"
+statement = "Fix a compact set of upper box dimension zero. A common block schedule on the positive odd indices gives, almost surely, one partition into infinite classes of uniformly zero density. For each integer *q* ≥ 2 use weights 2/(*m*·*q*ᵐ), whose total is log((*q*+1)/(*q*−1)), or use the paired Machin weights for π. For every source, any bounded nonconstant integer label pattern and any translation in the prescribed set or zero give an absolutely normal sum. The choices may follow the draw. With zero translation, a deterministic selector for the three sources ln 3, ln 2 and π computes a label in time *m*^(7+o(1)) from a cold start."
+scope = "Paper proof for each marginal on a common event. The countable assertion has no uniform onset in the radix. The deterministic cost is in the numerical index for the three-source selector. Joint normality in LS-47 uses a separate argument and algorithm."
+proof = ["notes/phase85/Common/README.md"]
+inputs = ["Azuma–Hoeffding, the Weyl criterion and the one-source estimates described in the proof."]
+input_sources = []
+computation = ["notes/phase85/Common/checker.py"]
+improves = ["LS-42"]
+related = ["LS-44", "LS-47"]

@@ -21,7 +21,7 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 
 | Metric | `origin/main` | Phase 84 close | Phase 85 now |
 | --- | ---: | ---: | ---: |
-| Registered results | 797 | 853 | 859 |
+| Registered results | 797 | 853 | 860 |
 | Barriers | 309 | 336 | 337 |
 | Lean modules | 379 | 398 | 403 |
 | Manifest theorems and lemmas | 5,336 | 5,685 | 5,792 |
