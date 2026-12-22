@@ -333,8 +333,7 @@ proof in §1 works without a valuation maximum, so $\log Q_i\ge
 i-o(i)$ there. Even $O(M)$ individual errors of size $\exp(o(M))$
 in those numerator units fit the forbidden budget for small $\gamma$.
 
-With
-exact recurrence except at resets, zero hits at every late scale
+With exact recurrence except at resets, zero hits at every late scale
 require a reset at every late step. One fresh choice per scale
 suffices by the construction above (use each choice up to the next
 starts before replacing). Boundedly many resets cannot suffice.
@@ -406,4 +405,3 @@ the positive liminf in [Literal §3](Literal.md), or unboundedly many
 strict interior passes in §4 for the separate ternary goal. No claim
 of normality, nonnormality, strict upper discrepancy, or benchmark
 status change follows.
-

@@ -30,8 +30,8 @@ multipliers at threshold $3c_r-1$, with starts restricted to $n<M$
 and windows contained there. For the heads take $N=M$ for the prefix
 conclusion. Without S their prefix count is still $\gg_r\log M$.
 
-This is a change of the event, not a new order of growth for counts
-of individual bits. [CC-05](../../../docs/results.md#cc-05) counts
+The gain concerns the event. The growth orders for individual bit
+counts are unchanged. [CC-05](../../../docs/results.md#cc-05) counts
 transitions. [GF-524 §3](../../phase60/w1-a-allradix-logpi-sol.md#3-proportional-windows-and-the-restored-heads)
 treats the single lag $\|3\cdot4^na\|$ at $4/17$ by two runs.
 That lag alone can be large throughout on the control $1/5$ while
@@ -205,8 +205,7 @@ the actual groups $27,31$ have residues $20/27,8/31$. At 35 they
 double modulo one. Each group clears $1/5$ at both starts, yet the
 sum has distances $1/837,2/837$. A positive residual below $1/35$
 cannot rescue this partial sum at threshold $1/8$, even if it wraps.
-Other groups are still required. This is a cancellation example,
-not a claim that the full orbit misses at either start.
+Other groups are still required to decide the full orbit at either start.
 
 An explicit remaining inequality for $k=1$ is
 
