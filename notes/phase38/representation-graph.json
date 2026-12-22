@@ -11399,6 +11399,27 @@
       "bypass_conditions": "Exploit arithmetic structure specific to the actual prime-pool far-swap statistic L_q(A) at fixed multiplier λ = 1 (beyond generic block escape and full-period CRT rarity); track paused under the Phase 84 one-phase hard stop rule.",
       "evidence_level": "Paper proof",
       "lean_scope": "none (paper proof audited ACCEPT WITH MINOR REVISIONS · PAUSE in reviews/phase84/F-review.md, with exact Hail-replayed checks in notes/phase84/Primes/check_revisits.py)"
+    },
+    {
+      "id": "BA-337",
+      "kind": "barrier",
+      "label": "Two-sided coprime replacements for the synchronized partial sums of ln 2",
+      "atlas_id": "BA-337",
+      "category": "information_limitation",
+      "registry_ids": [
+        "LS-46"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "target_property": "A positive lower density of binary shifts away from integer boundaries for ln 2.",
+      "blocked_mechanism": "Use only the initial denominators, protected low digits of each numerator, literal subsequent blocks and overlapping strict tail intervals at each selected scale.",
+      "statement": "For either fixed target 1 or 1/3, both sides admit coprime replacements at each sufficiently large selected scale separately. Once the target is fixed the two feasibility problems decouple.",
+      "witness_or_bound": "LS-46 preserves at least one twelfth of each initial index in low radix digits, rounded down. Target 1 gives zero hits at frequencies 1 and 3.",
+      "bypass_conditions": "Exploit exact numerator initialization across scales and obtain a quantitative count. The determinant of the literal pair follows from its two updates.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization claimed."
     }
   ],
   "edges": [

@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 853
-count_representation_synthesis = 210
-count_transfer_tool = 185
+total = 860
+count_representation_synthesis = 214
+count_transfer_tool = 187
 count_cancellation_rationalization = 72
-count_limitation = 117
+count_limitation = 118
 count_target_constant = 264
 count_not_presently_relevant = 5
 
@@ -4282,3 +4282,38 @@ reason = "Numerator-free coset criterion, 2-adic logarithm window coordinates, a
 id = "GF-615"
 category = "limitation"
 reason = "Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule)."
+
+[[entry]]
+id = "LS-44"
+category = "representation_synthesis"
+reason = "Polynomial-time labels for a partition of the odd series for ln 2."
+
+[[entry]]
+id = "LS-45"
+category = "representation_synthesis"
+reason = "Simultaneous absolute normality under the permutation law for the odd series for ln 2."
+
+[[entry]]
+id = "LS-46"
+category = "limitation"
+reason = "Two simultaneous rational controls for the binary and ternary series for ln 2."
+
+[[entry]]
+id = "LS-47"
+category = "representation_synthesis"
+reason = "Joint absolute normality for shared labels across ln 3, ln 2 and π."
+
+[[entry]]
+id = "LS-48"
+category = "transfer_tool"
+reason = "Deterministic transfer from retained prefix bounds on the cube-root schedule."
+
+[[entry]]
+id = "LS-49"
+category = "transfer_tool"
+reason = "Deciding normality on a symbolic field of logarithm subsums."
+
+[[entry]]
+id = "LS-50"
+category = "representation_synthesis"
+reason = "One labelling for countably many logarithm series and the paired series for π."
