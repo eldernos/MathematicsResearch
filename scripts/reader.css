@@ -1,0 +1,11 @@
+#reader form { padding: 1rem; border: 1px solid currentColor; border-radius: .5rem }
+#reader label { display: block; min-width: 0; font-weight: bold }
+#reader :is(input, select, button) { font: inherit; padding: .5rem; min-height: 2.75rem }
+#reader :is(input, select) { display: block; box-sizing: border-box; width: 100%; font-weight: normal }
+#reader button { cursor: pointer }
+.reader-filters { display: grid; grid-template-columns: 2fr 1fr 1.5fr; gap: .75rem; margin: 1rem 0 }
+#reader-list { list-style: none; padding: 0; overflow-wrap: anywhere }
+#reader-list li { padding: 1.1rem 0; border-top: 1px solid currentColor }
+#reader-list h2 { margin: .35rem 0; font-size: 1.2rem; border: 0; padding: 0 }
+#reader-list p { margin: .25rem 0 }
+@media (max-width: 42rem) { .reader-filters { grid-template-columns: minmax(0, 1fr) } }

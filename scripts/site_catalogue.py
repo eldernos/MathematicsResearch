@@ -9,6 +9,7 @@ import re
 from catalogue_math import inline_math, plain_math, render_formula
 import portal
 import site_glossary
+import site_reader
 import site_theme as theme
 from site_theme import esc, ev, link, md_inline, repo_link
 
@@ -304,6 +305,7 @@ def result_detail(result, base, manifest, papers, related, feature, known_ids):
     registered = (f' · Registered in <a href="../../history/index.html#{esc(phase["key"])}">'
                   f'{esc(phase["title"].split(" · ")[0])}</a>' if phase else "")
     body += f'<h1>{esc(heading)}</h1>{feature}{original}<p>Registry evidence · {label}{subject}{registered}</p>'
+    body += site_reader.summary(result)
     body += f'<h2 id="statement">Registry statement</h2>{prose(result["statement"], known_ids=known_ids)}'
     body += f'<h2 id="scope">Scope</h2>{prose(result["scope"], known_ids=known_ids)}'
 
@@ -374,7 +376,7 @@ def static_catalogue(results, base, records):
         return html_list(link("../" + result_path(r["id"]), f'{r["id"]} · {public_text(r["title"])}')
                          for r in group)
 
-    body = '<h1>Result catalogue</h1><p>Browse registered results by family, topic or title.</p>'
+    body = '<h1>Result catalogue</h1><p><a href="../reader/index.html">Search summaries and statements</a> or browse by family, topic or title.</p>'
     body += ('<p><a href="#families">Families</a> · <a href="#topics">Topics</a> · <a href="#titles">A–Z</a> · '
              '<a href="#papers">Paper editions</a> · <a href="../declarations/index.html">Lean declarations</a></p>')
     body += '<h2 id="families">Families</h2>' + html_list(
@@ -558,7 +560,7 @@ def search_data(results, papers, entries, glossary, tools, problems, benchmarks)
         uid = f"{kind}:{key}"
         safe_aliases = list(dict.fromkeys(plain(s) for s in aliases if s and not site_glossary.public_leaks(s)))
         records.append(dict(key=uid, id=key, type=kind, title=plain(title), url=url, aliases=safe_aliases,
-                            summary=plain(summary)[:200], **fields))
+                            summary=summary if kind == "result" else plain(summary)[:200], **fields))
         if heavy:
             full_text[uid] = plain(heavy)
 
@@ -577,7 +579,7 @@ def search_data(results, papers, entries, glossary, tools, problems, benchmarks)
         if rid == "GF-87":
             aliases.extend(["frontier", "convergence frontier"])
         tags = set(by_constant[rid]) | {key for key, pattern in CONSTANT_PATTERNS.items() if re.search(pattern, title, re.I)}
-        add("result", rid, title, result_path(rid), aliases=aliases, summary=r["scope"],
+        add("result", rid, title, result_path(rid), aliases=aliases, summary=r["blurb"],
             heavy=f'{r["statement"]} {r["scope"]}', family=rid.split("-")[0], topic=topic, constants=sorted(tags),
             objective=objective_tags(title, topic), evidence=r["status"], radix=radix_tags(title),
             group=r.get("group", ""), quantifiers=r.get("quantifiers", []))
@@ -675,7 +677,8 @@ def search_page(base):
 <button id="search-more" type="button" hidden>Show more results</button>
 <noscript><p>The search box uses JavaScript. These directories contain the complete source listings.</p></noscript>
 <h2>Browse without search</h2>
-<ul><li><a href="../catalogue/index.html">Registered results by family, topic and title</a></li>
+<ul><li><a href="../reader/index.html">Search summaries by phase, subject and evidence</a></li>
+<li><a href="../catalogue/index.html">Registered results by family, topic and title</a></li>
 <li><a href="../declarations/index.html">Lean declarations by module</a></li>
 <li><a href="../catalogue/index.html#papers">Paper editions</a></li>
 <li><a href="../constants/index.html">The 50 benchmark constants</a></li>
@@ -759,5 +762,6 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
                                                 separators=(",", ":")) + "\n",
         "assets/search.js": Path(__file__).with_name("search.js").read_text(encoding="utf-8"),
     })
+    pages.update(site_reader.reader_pages(results, base))
     pages.update(declaration_directory(entries, results, base))
     return pages

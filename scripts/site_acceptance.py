@@ -29,6 +29,7 @@ import argparse
 import collections
 import html
 import pathlib
+import posixpath
 import re
 import subprocess
 import sys
@@ -39,6 +40,7 @@ from catalogue_math import tex_source, visible_text
 import portal
 import site_catalogue as cat
 import site_families
+import site_reader
 
 WEIGHT_LIMIT = 512 * 1024
 RESULT_DEPTH = 3
@@ -237,7 +239,52 @@ def check_counts(pages, results) -> list:
     return problems
 
 
-CHECKS = ("coverage", "reach", "constants", "tex", "weight", "sources", "counts")
+def check_reader(out, pages, results):
+    """Compare the actual export with the registry and resolve relative reader links."""
+    problems = []
+    for rel, content in site_reader.reader_pages(results, "").items():
+        if rel.startswith("assets/"):
+            if not (out / rel).is_file() or (out / rel).read_text(encoding="utf-8") != content:
+                problems.append(f"missing or stale {rel}")
+        elif rel not in pages or content.partition("<h1>")[2].partition("</main>")[0] not in pages[rel]:
+            problems.append(f"missing or stale {rel}")
+    expected = {r["id"] for r in results}
+    for prefix in ("groups/", "results/"):
+        seen = collections.Counter(rid for path, text in pages.items() if path.startswith(prefix)
+                                   for rid in re.findall(r'data-result="([^"]+)"', text))
+        if seen != collections.Counter(expected):
+            problems.append(f"missing, extra or duplicate summaries in {prefix}")
+    catalogue = pages.get("catalogue/index.html", "")
+    listed = re.findall(r'href="\.\./results/([a-z]+-\d+)/index.html"', catalogue)
+    if {rid.upper() for rid in listed} != expected:
+        problems.append("catalogue result IDs differ from the registry")
+    if {path for path in pages if re.fullmatch(r"results/[^/]+/index.html", path)} != {
+            cat.result_path(rid) for rid in expected}:
+        problems.append("detail page IDs differ from the registry")
+    for r in results:
+        path = cat.result_path(r["id"])
+        detail = pages.get(path, "")
+        group = pages.get(f'groups/{r["group"]}/index.html', "")
+        summary = site_reader.summary(r)
+        if (summary not in detail or summary not in group or cat.ev(r["status"]) not in detail
+                or f'href="../{path}"' not in catalogue or f'href="../../{path}"' not in group):
+            problems.append(f'{r["id"]}: missing or stale entry')
+    anchors = {rel: set(IDS.findall(text)) for rel, text in pages.items()}
+    for rel, text in pages.items():
+        if not rel.startswith(("reader/", "groups/", "catalogue/", "results/")):
+            continue
+        for url in re.findall(r"""(?:href|src)=["']([^"']+)["']""", text):
+            parsed = urlsplit(html.unescape(url))
+            if parsed.scheme or parsed.netloc:
+                continue
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(rel), unquote(parsed.path))) if parsed.path else rel
+            if (path.startswith(("/", "../")) or (path not in pages and not (out / path).is_file())
+                    or (parsed.fragment and unquote(parsed.fragment) not in anchors.get(path, set()))):
+                problems.append(f"{rel}: broken link {url}")
+    return problems
+
+
+CHECKS = ("coverage", "reach", "constants", "tex", "weight", "sources", "counts", "reader")
 
 
 def check(out: pathlib.Path, ref: str = "HEAD", only=CHECKS) -> dict:
@@ -246,6 +293,8 @@ def check(out: pathlib.Path, ref: str = "HEAD", only=CHECKS) -> dict:
     pages = load_pages(out)
     results, _ = portal.load_registry()
     found = {}
+    if "reader" in only:
+        found["reader"] = check_reader(out, pages, results)
     if "coverage" in only:
         found["coverage"] = check_coverage(pages, results)
     if "reach" in only:
