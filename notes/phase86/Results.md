@@ -19,6 +19,19 @@ The [deterministic transfer](../phase85/Formal/Deterministic.md) proves normalit
 | I · Publication | Prior candidate decisions | Manual-only inventory, proof review and private preparation. No uploads or authenticated actions. |
 | J · Integration | [Dispatch](../../docs/phase86-dispatch.md) | Reconcile proofs and evidence, verify on Hail and prepare a merge assessment. |
 
+## First submissions under review
+
+The following are submitted claims. The separate finite checks do not settle them.
+
+| Work | Source at integration | Evidence to check |
+| --- | --- | --- |
+| [Early and Seed](Selection/Early/README.md) | `639600a8` | Early gives a strict score choice at slot 15. Its next winner changes from 102 to 021 when the earlier permutation is forced to 012. Seed changes three positions only. Compare their histories before transferring LS-44. |
+| [Wide](Selection/Wide/README.md) | `c3223011` | The proposed count is of order *X* log log log *X* / log *X*. The stronger order *X* / log *X* for WideFast has a smaller test family. Review the mesh and costs separately. |
+| [Separation](Separation/README.md) | `97fb279d` | A proposed degree recursion gives a uniform precision bound for LS-44 without searching at the target value. Its coefficient-field estimate is under independent review. |
+| [Equal-rate sources](Mixed/README.md) | `d96f2222` | The proposed rule keeps both adjacent terms in one packet. Check duplicate sources and the first surviving inverse power before applying the mixed estimate. The [Lean comparison](../../NormalityChecker/Phase86EqualRate.lean) addresses finite steps only. |
+| [Reader](Reader/Site/Replay.md) | `3e13a618` | The site prototype was tested on temporary data. Final coverage must use the actual registry. |
+| [Recovery diagnostics](ReleaseEngineering/README.md) | `bb2e15c8` | The synthetic replay passed 86 tests per mode with networking disabled. The engineering review is outstanding. |
+
 ## Baseline
 
 The [machine-readable comparison](Integration/baseline.json) reads the committed trees. Counts of declarations here come from the manifest. The roster order and content are unchanged between the Phase 85 receipt and dispatch.
@@ -31,6 +44,8 @@ The [machine-readable comparison](Integration/baseline.json) reads the committed
 The fixed rosters contain 50 constants, 27 families, 15 external problems and 28 occurrence targets. The dispatch links the real Phase 85 receipt. The eight inherited portal warnings concern GF-483, GF-526, GF-529, GF-543, GF-549 and GF-557 through GF-559.
 
 ## Change history
+
+- **First integrations.** The coordinator replayed Early, Separation and the baseline at `bb2e15c8` in both isolated Python modes on Hail. Both outputs matched each fixture. The offline publisher replay also matched all ten synthetic workflow choices in both modes. The [reviewer map generator](Integration/README.md) produced identical outputs across modes, covering the 63 results and 456 public declarations added between main and dispatch. The live site lacked LS-39 through LS-50 at the initial check.
 
 - **22 December 2026.** The clean dispatch `17e083832c2c20e5dfa7fa2a28b810eeb9a65f41`, tree `d2fc5f89bde019bede0769082a802c6ec604016c`, matches the supplied file (SHA-256 `b1c73e1008e85633353a193d2c6660b7627acfb82667e91e9f770345fbd6a951`). Its parent is the Phase 85 receipt `5dc8861ffd65d96256ae3cc0ebbdc63cdee04a5f`, tree `83fe7f25810982413cf88dd1470a807611fa74b1`, after snapshot `22bfd476` and lock `b31fefe0`. The remote Phase 85 branch matched that receipt. Main was `7823139193cb44a1836ba78dd343b43c3e3334b5`, 361 commits behind dispatch. All 21 local tag objects matched the remote. History was complete, with 485 worktrees before the first 13 isolated assignments. Private manuscript history stays separate from research.
 - **Baseline replay.** On Hail, Lean 4.36.0 and Python 3.14.4 were available. From the repository root run `python3 -I -B notes/phase86/Integration/inventory.py` and repeat with `-O`. Both outputs matched the baseline SHA-256 `3c59c29abc412b74d9344c108bb3cfdaced295ffd6984b10a3cde8e78a3d0605`. Use `--candidate HEAD` for the subsequent comparison. No evidence label was changed.
