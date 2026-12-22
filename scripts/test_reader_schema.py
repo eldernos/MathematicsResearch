@@ -243,6 +243,16 @@ class RegistryChecks(unittest.TestCase):
             errors, _w, _s = rs.check_root(r.path)
             self.assertTrue(errors, ledger)
 
+    def test_complete_ledger_requires_every_result_in_every_mode(self):
+        r = self.root(blurbs={"LS-01": GOOD["LS-01"]}, ledger="complete = true\n")
+        errors, _w, stats = rs.check_root(r.path)
+        self.assertEqual(stats["required"], 6)
+        self.assertEqual(errors, ["blurb missing for 5 required results: LS 2-6"])
+        r2 = self.root(blurbs=GOOD, ledger="complete = true\n")
+        self.assertEqual(rs.check_root(r2.path)[0], [])
+        r3 = self.root(blurbs=GOOD, ledger='complete = "yes"\n')
+        self.assertTrue(any("`complete` must be true or false" in e for e in rs.check_root(r3.path)[0]))
+
     def test_check_validates_blurbs_with_the_status_and_provisional_state_of_each_record(self):
         bad = dict(GOOD)
         bad["LS-04"] = "The five sums are all normal in base B exactly when B is not a power of two, as shown here."
@@ -421,6 +431,30 @@ class Import(unittest.TestCase):
         self.assertEqual(report["files"]["LS.toml"]["sha256_after"], hashlib.sha256(r.bytes()).hexdigest())
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(rs.main(["--root", str(r.path), "check", "--strict"]), 0)
+
+    def test_cli_missing_merge_export(self):
+        r = self.root(blurbs={"LS-02": GOOD["LS-02"]})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(rs.main(["--root", str(r.path), "missing"]), 0)
+        self.assertEqual(out.getvalue().splitlines(), ["5 of 6 results have no blurb", "LS 1 3-6"])
+        a, b, c = (r.path / n for n in ("a.json", "b.json", "c.json"))
+        a.write_text(rs.dump_patch({"LS-01": GOOD["LS-01"]}), encoding="utf-8")
+        b.write_text(rs.dump_patch({"LS-03": GOOD["LS-03"]}), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()) as merged:
+            self.assertEqual(rs.main(["merge", str(a), str(b), "--out", str(c)]), 0)
+        self.assertIn("LS 1 3", merged.getvalue())
+        self.assertEqual(json.loads(c.read_text(encoding="utf-8")), {"LS-01": GOOD["LS-01"], "LS-03": GOOD["LS-03"]})
+        with contextlib.redirect_stdout(io.StringIO()) as clash:
+            self.assertEqual(rs.main(["merge", str(a), str(a), "--out", str(c)]), 1)
+        self.assertIn("disjoint", clash.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rs.main(["--root", str(r.path), "import", str(c), "--write"]), 0)
+        e = r.path / "e.json"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rs.main(["--root", str(r.path), "export", "--out", str(e)]), 0)
+        self.assertEqual(json.loads(e.read_text(encoding="utf-8")),
+                         {k: GOOD[k] for k in ("LS-01", "LS-02", "LS-03")})
 
     def test_cli_rejects_a_bad_patch_with_exit_code_one(self):
         r = self.root()

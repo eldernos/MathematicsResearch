@@ -705,7 +705,8 @@ def cmd_import(args) -> int:
 
 
 def cmd_export(args) -> int:
-    text = dump_patch(export_blurbs(Path(args.root))) if export_blurbs(Path(args.root)) else "{}\n"
+    blurbs = export_blurbs(Path(args.root))
+    text = dump_patch(blurbs) if blurbs else "{}\n"
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8", newline="\n")
     else:
