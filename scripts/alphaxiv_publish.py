@@ -158,6 +158,28 @@ def _base64_fragments(raw: bytes) -> set[str]:
     return fragments
 
 
+def _json_string_view(value: str) -> str:
+    """Decode JSON escapes within a field, including fragments of a document."""
+    return re.sub(r'\\(u[0-9a-fA-F]{4}|["\\/])',
+                  lambda m: chr(int(m[1][1:], 16)) if m[1].startswith("u") else m[1], value)
+
+
+def _policy_contains_key(text: str, folded_key: str) -> bool:
+    # A field name or URL prefix can adjoin the encoded document. Try each
+    # quartet alignment. Ignore a lone final sextet with no complete byte.
+    for match in re.finditer(r"[a-zA-Z0-9+/_-]{11,}", text):
+        run = match[0]
+        for shift in range(4):
+            encoded = run[shift:]
+            if len(encoded) % 4 == 1:
+                encoded = encoded[:-1]
+            view = base64.b64decode(encoded + "=" * (-len(encoded) % 4),
+                                    altchars=b"-_", validate=True).decode("latin1")
+            if folded_key in view.lower() or folded_key in _json_string_view(view).lower():
+                return True
+    return False
+
+
 def _contains_credential(text: str, key: str) -> bool:
     """Check whole-key reflections, including mixed-case and layered percent escapes."""
     if not key or not text:
@@ -172,6 +194,8 @@ def _contains_credential(text: str, key: str) -> bool:
     for _ in range(5):
         folded = text.lower()
         if any(needle in folded for needle in needles):
+            return True
+        if key.lower() in _json_string_view(text).lower() or _policy_contains_key(text, key.lower()):
             return True
         decoded = urllib.parse.unquote(text)
         decoded = re.sub(r"\\(?:x|u00)([0-9a-fA-F]{2})", lambda m: chr(int(m[1], 16)), decoded)

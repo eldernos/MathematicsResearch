@@ -1997,6 +1997,30 @@ class Phase85PublisherTests(unittest.TestCase):
                                     ap.upload(b"%PDF-1", key)
                                 transport.assert_not_called()
 
+    def test_serializer_specific_policy_escapes(self):
+        # Gson, System.Text.Json, and a mixed escaping of ordinary letters.
+        cases = [
+            ("sk+Ab9/xQ7=", r"sk+Ab9/xQ7\u003d"),
+            ("sk+Ab9/xQ7=", r"sk\u002BAb9/xQ7="),
+            ('ab"cd\\ef', r"ab\u0022cd\\ef"),
+            ("a+b=c" + chr(96) + "de", r"a\u002Bb=c\u0060de"),
+            ("abcdefgh", r"\u0061b\u0063defg\u0068"),
+        ]
+        for key, escaped in cases:
+            for filler in ("", "x", "xy"):
+                doc = '{"conditions":[["eq","$key","' + filler + escaped + '"]]}'
+                self.assertEqual(json.loads(doc)["conditions"][0][2], filler + key)
+                self.assertTrue(ap._contains_credential(doc, key))
+                for encode in (base64.b64encode, base64.urlsafe_b64encode):
+                    token = encode(doc.encode()).decode("ascii")
+                    for value in (token, token.rstrip("=")):
+                        command = f'curl https://storage.googleapis.com/slot -F "policy={value}"'
+                        with mock.patch.object(ap, "tool", return_value=command), \
+                                mock.patch.object(ap, "_read_reply") as transport:
+                            with self.assertRaisesRegex(ap.Refusal, "credential material"):
+                                ap.upload(b"%PDF-1", key)
+                            transport.assert_not_called()
+
     def test_interrupted_upload_and_post_call_failures(self):
         for i, target in enumerate(("upload", "tool", "parse_outcome", "classify_outcome", "build_result_record")):
             with self.subTest(target=target):
