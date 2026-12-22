@@ -1,0 +1,12 @@
+{
+  "torus": {"width": 5, "prefixes": [2, 3], "shifts": [0, 9, 18]},
+  "obstruction_widths": [8, 10],
+  "terminal_slots": 3,
+  "short_orbits": [
+    {"width": 8, "mode": 1, "lag": 1, "length": 90},
+    {"width": 8, "mode": 8, "lag": 511, "length": 270},
+    {"width": 10, "mode": 3, "lag": 840, "length": 247}
+  ],
+  "moment_width": 8,
+  "coupled_width": 5
+}
