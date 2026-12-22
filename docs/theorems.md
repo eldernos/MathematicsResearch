@@ -2,13 +2,13 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5685 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5777 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 764 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 856 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3389,6 +3389,126 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase84ConcreteMean.Zs_sub_real_shell_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1121) [LS-40](results.md#ls-40) | **Uniform shell bound for the real series.** For every `r ≥ 4`, every start `s ≥ 3^r` of the shell `r` (safe or not) and every outcome, `‖e(-3^s U) - Z_s‖ ≤… |
 | [`Phase84ConcreteMean.Wtr_sub_real_tendsto`](../NormalityChecker/Phase84ConcreteMean.lean#L1146) | The phase of the real series and the stitched truncated process are asymptotically equal, uniformly in the outcome: `‖e(-3^n U) - Wtr n‖ ≤ 12 π / 3^{K_{⌊log₃… |
 | [`Phase84ConcreteMean.concrete_real_prefix_average`](../NormalityChecker/Phase84ConcreteMean.lean#L1167) [LS-40](results.md#ls-40) | **The real-series transfer, end to end (kernel-verified).** For the concrete product law of uniform block permutations, base `3`, scale `1`, frequency `-1`… |
+
+### Phase85Mesh
+
+[`NormalityChecker/Phase85Mesh.lean`](../NormalityChecker/Phase85Mesh.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Mesh.Mesh.pos`](../NormalityChecker/Phase85Mesh.lean#L40) |  |
+| [`Phase85Mesh.Mesh.tick_le`](../NormalityChecker/Phase85Mesh.lean#L47) |  |
+| [`Phase85Mesh.Mesh.tick_gt`](../NormalityChecker/Phase85Mesh.lean#L50) |  |
+| [`Phase85Mesh.Mesh.start_le`](../NormalityChecker/Phase85Mesh.lean#L52) |  |
+| [`Phase85Mesh.Mesh.mem_starts`](../NormalityChecker/Phase85Mesh.lean#L59) |  |
+| [`Phase85Mesh.Mesh.mem_safe`](../NormalityChecker/Phase85Mesh.lean#L65) |  |
+| [`Phase85Mesh.Mesh.mono`](../NormalityChecker/Phase85Mesh.lean#L74) |  |
+| [`Phase85Mesh.Mesh.nest`](../NormalityChecker/Phase85Mesh.lean#L84) |  |
+| [`Phase85Mesh.Mesh.window`](../NormalityChecker/Phase85Mesh.lean#L97) |  |
+| [`Phase85Mesh.Mesh.power_le`](../NormalityChecker/Phase85Mesh.lean#L116) |  |
+| [`Phase85Mesh.Mesh.M_small`](../NormalityChecker/Phase85Mesh.lean#L128) |  |
+| [`Phase85Mesh.Mesh.slot_phase`](../NormalityChecker/Phase85Mesh.lean#L143) |  |
+| [`Phase85Mesh.Mesh.block_eq`](../NormalityChecker/Phase85Mesh.lean#L160) |  |
+
+### Phase85Normality
+
+[`NormalityChecker/Phase85Normality.lean`](../NormalityChecker/Phase85Normality.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Normality.innerK_le`](../NormalityChecker/Phase85Normality.lean#L19) |  |
+| [`Phase85Normality.inner_safe_facts`](../NormalityChecker/Phase85Normality.lean#L33) |  |
+| [`Phase85Normality.inner_jb_facts`](../NormalityChecker/Phase85Normality.lean#L42) |  |
+| [`Phase85Normality.inner_aF_facts`](../NormalityChecker/Phase85Normality.lean#L54) |  |
+| [`Phase85Normality.inner_Jb_mem`](../NormalityChecker/Phase85Normality.lean#L63) |  |
+| [`Phase85Normality.inner_Jb_unrevealed`](../NormalityChecker/Phase85Normality.lean#L82) |  |
+| [`Phase85Normality.inner_Jb_slots`](../NormalityChecker/Phase85Normality.lean#L91) |  |
+| [`Phase85Normality.inner_slotValue_eq`](../NormalityChecker/Phase85Normality.lean#L100) |  |
+| [`Phase85Normality.inner_mem_safeStarts`](../NormalityChecker/Phase85Normality.lean#L120) |  |
+| [`Phase85Normality.freq_norm_phiB`](../NormalityChecker/Phase85Normality.lean#L146) |  |
+| [`Phase85Normality.freq_measurable_phiB`](../NormalityChecker/Phase85Normality.lean#L149) |  |
+| [`Phase85Normality.freq_Zt_eq`](../NormalityChecker/Phase85Normality.lean#L152) |  |
+| [`Phase85Normality.freq_norm_Zt`](../NormalityChecker/Phase85Normality.lean#L162) |  |
+| [`Phase85Normality.freq_stronglyMeasurable_Zt`](../NormalityChecker/Phase85Normality.lean#L165) | **Measurability.** The truncated observation at the upper cut `u` is `𝒢_u`-measurable. |
+| [`Phase85Normality.freq_norm_integral_phiB_le`](../NormalityChecker/Phase85Normality.lean#L174) |  |
+| [`Phase85Normality.freq_condExp_Zt`](../NormalityChecker/Phase85Normality.lean#L183) | **The exact conditional expectation.** Almost surely, the conditional expectation of the truncated observation given the history `𝒢_l` is the product of the… |
+| [`Phase85Normality.freq_norm_condExp_Zt_le_block`](../NormalityChecker/Phase85Normality.lean#L216) | **Comparison with one fresh block.** If the block `J` is seen by the truncation but is not yet revealed by the history, then almost surely `‖E[Z \| 𝒢_l]‖ ≤ ‖∫… |
+| [`Phase85Normality.freq_integral_phiB_eq`](../NormalityChecker/Phase85Normality.lean#L232) |  |
+| [`Phase85Normality.freq_phase_term_eq`](../NormalityChecker/Phase85Normality.lean#L245) |  |
+| [`Phase85Normality.freq_norm_integral_eq_blockMean`](../NormalityChecker/Phase85Normality.lean#L254) |  |
+| [`Phase85Normality.freq_ae_condExp_bounds`](../NormalityChecker/Phase85Normality.lean#L288) |  |
+| [`Phase85Normality.innerK_tendsto`](../NormalityChecker/Phase85Normality.lean#L312) |  |
+| [`Phase85Normality.freq_eventually_hDK`](../NormalityChecker/Phase85Normality.lean#L318) | Four widths of exponent slack absorb the square of any fixed frequency. |
+| [`Phase85Normality.freq_Mfun_shell_small`](../NormalityChecker/Phase85Normality.lean#L337) |  |
+| [`Phase85Normality.freq_hmean_concrete`](../NormalityChecker/Phase85Normality.lean#L354) |  |
+| [`Phase85Normality.freq_concrete_prefix_average`](../NormalityChecker/Phase85Normality.lean#L377) |  |
+| [`Phase85Normality.freq_tail`](../NormalityChecker/Phase85Normality.lean#L412) | Uniform in the outcome. |
+| [`Phase85Normality.freq_tail_tendsto`](../NormalityChecker/Phase85Normality.lean#L441) |  |
+| [`Phase85Normality.mean_of_truncated`](../NormalityChecker/Phase85Normality.lean#L459) | Deterministic transfer for any selected outcome satisfying the truncated limit. |
+| [`Phase85Normality.ae_all_frequencies`](../NormalityChecker/Phase85Normality.lean#L477) | One event for all integer frequencies. |
+| [`Phase85Normality.ae_normal_add`](../NormalityChecker/Phase85Normality.lean#L487) |  |
+| [`Phase85Normality.ae_normal_Ureal`](../NormalityChecker/Phase85Normality.lean#L492) | Full overlapping ternary word frequencies for the Phase 84 infinite series. |
+
+### Phase85Patterns
+
+[`NormalityChecker/Phase85Patterns.lean`](../NormalityChecker/Phase85Patterns.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Patterns.uniqueSlot`](../NormalityChecker/Phase85Patterns.lean#L18) |  |
+| [`Phase85Patterns.label_full`](../NormalityChecker/Phase85Patterns.lean#L34) |  |
+| [`Phase85Patterns.label_rem`](../NormalityChecker/Phase85Patterns.lean#L39) |  |
+| [`Phase85Patterns.label_lt`](../NormalityChecker/Phase85Patterns.lean#L58) |  |
+| [`Phase85Patterns.decompose`](../NormalityChecker/Phase85Patterns.lean#L102) |  |
+| [`Phase85Patterns.pat_norm_phiB`](../NormalityChecker/Phase85Patterns.lean#L153) |  |
+| [`Phase85Patterns.pat_measurable_phiB`](../NormalityChecker/Phase85Patterns.lean#L156) |  |
+| [`Phase85Patterns.pat_Zt_eq`](../NormalityChecker/Phase85Patterns.lean#L159) |  |
+| [`Phase85Patterns.pat_norm_Zt`](../NormalityChecker/Phase85Patterns.lean#L167) |  |
+| [`Phase85Patterns.pat_stronglyMeasurable_Zt`](../NormalityChecker/Phase85Patterns.lean#L170) | **Measurability.** The truncated observation at the upper cut `u` is `𝒢_u`-measurable. |
+| [`Phase85Patterns.pat_norm_integral_phiB_le`](../NormalityChecker/Phase85Patterns.lean#L179) |  |
+| [`Phase85Patterns.pat_condExp_Zt`](../NormalityChecker/Phase85Patterns.lean#L188) | **The exact conditional expectation.** Almost surely, the conditional expectation of the truncated observation given the history `𝒢_l` is the product of the… |
+| [`Phase85Patterns.pat_norm_condExp_Zt_le_block`](../NormalityChecker/Phase85Patterns.lean#L221) | **Comparison with one fresh block.** If the block `J` is seen by the truncation but is not yet revealed by the history, then almost surely `‖E[Z \| 𝒢_l]‖ ≤ ‖∫… |
+| [`Phase85Patterns.angles_phase`](../NormalityChecker/Phase85Patterns.lean#L244) |  |
+| [`Phase85Patterns.angles_slot`](../NormalityChecker/Phase85Patterns.lean#L267) |  |
+| [`Phase85Patterns.sampling`](../NormalityChecker/Phase85Patterns.lean#L283) |  |
+| [`Phase85Patterns.single_le_bound`](../NormalityChecker/Phase85Patterns.lean#L306) |  |
+| [`Phase85Patterns.ae_mean_bound`](../NormalityChecker/Phase85Patterns.lean#L316) |  |
+| [`Phase85Patterns.finite_small`](../NormalityChecker/Phase85Patterns.lean#L339) |  |
+| [`Phase85Patterns.wc_tendsto`](../NormalityChecker/Phase85Patterns.lean#L351) |  |
+| [`Phase85Patterns.bound_small`](../NormalityChecker/Phase85Patterns.lean#L356) |  |
+| [`Phase85Patterns.decoded_bounded`](../NormalityChecker/Phase85Patterns.lean#L380) |  |
+| [`Phase85Patterns.recover`](../NormalityChecker/Phase85Patterns.lean#L393) |  |
+| [`Phase85Patterns.agree`](../NormalityChecker/Phase85Patterns.lean#L400) |  |
+| [`Phase85Patterns.centered_small`](../NormalityChecker/Phase85Patterns.lean#L417) |  |
+| [`Phase85Patterns.net_bound`](../NormalityChecker/Phase85Patterns.lean#L440) |  |
+| [`Phase85Patterns.ae_truncated`](../NormalityChecker/Phase85Patterns.lean#L454) | The countable event for the finite nets suffices even for uncountably many sequences. |
+| [`Phase85Patterns.term_le`](../NormalityChecker/Phase85Patterns.lean#L499) |  |
+| [`Phase85Patterns.summable_term`](../NormalityChecker/Phase85Patterns.lean#L509) |  |
+| [`Phase85Patterns.tail`](../NormalityChecker/Phase85Patterns.lean#L519) |  |
+| [`Phase85Patterns.pat_tail`](../NormalityChecker/Phase85Patterns.lean#L553) | The observation clock costs at most one extra factor of three. |
+| [`Phase85Patterns.pat_tail_tendsto`](../NormalityChecker/Phase85Patterns.lean#L584) |  |
+| [`Phase85Patterns.transfer`](../NormalityChecker/Phase85Patterns.lean#L602) | Deterministic transfer for any selected outcome satisfying the truncated limit. |
+| [`Phase85Patterns.series_mul`](../NormalityChecker/Phase85Patterns.lean#L619) |  |
+| [`Phase85Patterns.bounded_mul`](../NormalityChecker/Phase85Patterns.lean#L625) |  |
+| [`Phase85Patterns.normal_of_truncated`](../NormalityChecker/Phase85Patterns.lean#L633) | The pathwise input required of a deterministic selector. |
+| [`Phase85Patterns.ae_mesh`](../NormalityChecker/Phase85Patterns.lean#L644) | One event for every bound, every pattern chosen after sampling and all characters. |
+| [`Phase85Patterns.ae_patterns`](../NormalityChecker/Phase85Patterns.lean#L653) | Absolute normality simultaneously for all bounded nonconstant integer patterns. |
+| [`Phase85Patterns.ae_proper_unions`](../NormalityChecker/Phase85Patterns.lean#L664) | All nonempty proper unions, including unions chosen after sampling. |
+| [`Phase85Patterns.ae_all_labels`](../NormalityChecker/Phase85Patterns.lean#L677) |  |
+| [`Phase85Patterns.rem_of_not_full`](../NormalityChecker/Phase85Patterns.lean#L684) | Every odd index outside a full block is in the deterministic remainder. |
+| [`Phase85Patterns.label_zero_iff`](../NormalityChecker/Phase85Patterns.lean#L703) |  |
+| [`Phase85Patterns.series_zero`](../NormalityChecker/Phase85Patterns.lean#L744) |  |
+| [`Phase85Patterns.ae_absolute_Ureal`](../NormalityChecker/Phase85Patterns.lean#L750) |  |
+
+### Phase85Potential
+
+[`NormalityChecker/Phase85Potential.lean`](../NormalityChecker/Phase85Potential.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Potential.square_sum`](../NormalityChecker/Phase85Potential.lean#L14) | Sum over uniform children of one node, before dividing by the number of children. |
+| [`Phase85Potential.potential_sum`](../NormalityChecker/Phase85Potential.lean#L30) | No independence between tests is required. |
+| [`Phase85Potential.greedy_step`](../NormalityChecker/Phase85Potential.lean#L40) | A minimizing child increases the quadratic potential by at most the number of tests times the squared bound on each forecast change. |
 
 ### Polylog
 
