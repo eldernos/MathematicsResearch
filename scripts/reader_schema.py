@@ -641,6 +641,9 @@ def _batch(plan):
                 os.replace(tmp, path)
             yield
         except BaseException as cause:
+            # If rollback is itself interrupted, keep all unused backup files.
+            # In particular the outer context must not unlink them on unwinding.
+            retained = recovery.pop_all()
             failures = []
             for path in reversed(written):
                 try:
@@ -652,10 +655,10 @@ def _batch(plan):
                 except (OSError, SchemaError) as exc:
                     failures.append(f"{path}: {exc}")
             if failures:
-                recovery.pop_all()
                 kept = ", ".join(str(p) for p in backups.values() if p.exists())
                 raise SchemaError("rollback incomplete, recover from snapshot: " + ", ".join(failures)
                                   + "; retained backups: " + (kept or "none")) from cause
+            retained.close()
             raise
 
 

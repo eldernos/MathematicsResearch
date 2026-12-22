@@ -64,7 +64,11 @@ class Check:
 
     @property
     def timeout(self) -> int:
-        return 900 if self.kind in {"python", "unittest"} else 3600
+        # Full discovery now runs over 1,100 cases in one subprocess.
+        # Phase 86 measured 1,240 s on the build host with Node enabled.
+        if self.kind == "unittest":
+            return 1800
+        return 900 if self.kind == "python" else 3600
 
 
 @dataclass

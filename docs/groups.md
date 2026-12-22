@@ -2,6 +2,8 @@
 
 # Results by subject
 
+[Browse short summaries by subject](digest/README.md#subjects)
+
 Every registered result belongs to one of the subject groups below, chosen by what the result is about. The groups follow the portfolio of the [running review](../review/Review.html). A group is a reading aid and changes no statement; the [result index](results.md) gives each statement, its scope and its evidence.
 
 The column *Asserts* records the shape of the conclusion: *every prefix* (for every *N*), *eventually* (for all large *N*, including bounds on lim sup *D*<sub>*N*</sub> from above), *infinitely often* (including bounds on lim sup from below and recurrence), *density one*, *moving window*, *limit law* (normality, exact frequencies, limit measures), *almost every number* and *finite range*. ★ marks a principal result; † marks a result resting on a source not yet published after refereeing ([external sources](external-inputs.md)).

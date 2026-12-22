@@ -502,6 +502,15 @@ class Live(unittest.TestCase):
         cls.results, cls.groups, cls.phases, cls.kwargs = rd.live_inputs()
         cls.files = rd.build_digest(cls.results, cls.groups, cls.phases, **cls.kwargs)
 
+    def test_cli_overlay_obeys_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "bad.toml"
+            path.write_text('[blurbs]\nLS-01 = "This  summary has a doubled space."\n', encoding="utf-8")
+            run = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/reader_digest.py"),
+                                  "check", "--overlay", str(path)], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 1, run.stderr)
+            self.assertIn("LS-01: [whitespace]", run.stderr)
+
     def test_live_digest_checks_clean(self):
         errs = rd.check_digest(self.files, self.results, self.groups, self.phases, root=ROOT)
         self.assertEqual(errs, [])

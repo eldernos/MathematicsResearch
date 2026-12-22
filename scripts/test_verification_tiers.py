@@ -362,7 +362,8 @@ def literal := "import Invisible"
 
     def test_per_check_timeouts_are_failures_with_partial_output(self):
         repo, _, full = self.plan("full")
-        for check_id, seconds in ((planner.AUDIT, 3600), ("python:unittest", 900)):
+        single_python = next(k for k, entry in full.entries.items() if entry.check.kind == "python")
+        for check_id, seconds in ((planner.AUDIT, 3600), ("python:unittest", 1800), (single_python, 900)):
             with (self.subTest(check=check_id), patch.object(runner, "_USE_PROCESS_GROUPS", False),
                   patch.object(runner.subprocess, "run") as run):
                 check = full.entries[check_id].check

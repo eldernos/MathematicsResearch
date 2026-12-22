@@ -537,6 +537,27 @@ class Import(unittest.TestCase):
             errors = rs.blurb_problems(f"All 112 arithmetic tests passed on {name}.")
             self.assertIn("private", {code for code, _ in errors})
 
+    def test_interrupted_rollback_keeps_originals(self):
+        r, second, _ = self.batch_fixture()
+        plan = rs.plan_import(r.path, GOOD, replace=True)
+        originals = {r.bytes(), second.read_bytes()}
+        replace = os.replace
+        calls = 0
+
+        def interrupt(src, dst):
+            nonlocal calls
+            calls += 1
+            if calls == 3:
+                raise KeyboardInterrupt  # During recovery, before restoring the file.
+            replace(src, dst)
+            if calls == 2:
+                raise KeyboardInterrupt  # After installing the second file.
+
+        with mock.patch.object(os, "replace", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
+            rs.write_plan(plan)
+        self.assertEqual(calls, 3)
+        self.assertEqual(originals, {p.read_bytes() for p in second.parent.glob(".reader-*")})
+
     def test_rollback_preserves_intervening_edit_and_restores_other_file(self):
         r, second, patch = self.batch_fixture()
         original = r.bytes()

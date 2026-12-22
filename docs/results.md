@@ -2,6 +2,8 @@
 
 # Curated result index
 
+[Read short summaries and follow the proof links](digest/README.md)
+
 Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker declarations are listed under *Supersedes* so that the strongest theorem is easy to find. [Complete declaration directory](theorems.md) · [Manuscripts](../papers/README.md) · [Results by subject](groups.md) · [Figures](figures.md) · [External sources](external-inputs.md) · [Registry format](registry/SCHEMA.md)
 
 **Kinds of evidence.** *Lean*: the stated conclusion is a kernel-checked Lean theorem. *Lean + written deduction*: a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Written proof*: a human-readable proof in the repository without a Lean counterpart. *Exact computation*: an exact finite computation, which establishes only the finite statement given. *Formalization in progress*: a formal proof is in progress. Lean links point to the current files. *Checkpoint 11* links point to the same declaration at commit [`a09e011`](https://github.com/eldernos/MathematicsResearch/tree/a09e011720bc74396a27f4cb3ce2d8a5b3ce5035), for citation in manuscripts. Historical priority of these results is still under investigation; see the [literature comparisons](../notes/reviewers.md).

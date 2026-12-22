@@ -414,6 +414,7 @@ def build_results(results, papers, manifest, figures, ckpt, sources=None, groups
     fig_by_slug = {f["slug"]: f for f in figures}
     out = [GENERATED_NOTE.format(src="docs/registry/*.toml"),
            "# Curated result index\n",
+           "[Read short summaries and follow the proof links](digest/README.md)\n",
            "Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean "
            "declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the "
            "mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker "
@@ -541,6 +542,7 @@ def build_groups(results, groups, sources=None):
         by_group[r.get("group")].append(r)
     out = [GENERATED_NOTE.format(src="docs/data/groups.toml and docs/registry/*.toml"),
            "# Results by subject\n",
+           "[Browse short summaries by subject](digest/README.md#subjects)\n",
            "Every registered result belongs to one of the subject groups below, chosen by what the result is about. "
            "The groups follow the portfolio of the [running review](../review/Review.html). A group is a reading aid "
            "and changes no statement; the [result index](results.md) gives each statement, its scope and its "
