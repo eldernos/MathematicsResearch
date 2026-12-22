@@ -99,7 +99,7 @@ lean = ["NormalityChecker.hasSum_positive_rational_multiples"]
 [[result]]
 id = "SY-08"
 title = "Jointly normal components of logarithms, pi and rational targets"
-blurb = "The binary Taylor series for ln 2 and the hexadecimal Bailey–Borwein–Plouffe series for π split into geometric rays. Within each decomposition the simultaneous radix shifts of every finite collection of rays are jointly uniform in the indicated base."
+blurb = "The binary Taylor series for ln 2 and the hexadecimal Bailey–Borwein–Plouffe series for π split into geometric rays whose finite collections are jointly uniform in the indicated base. Transferring that conclusion to ln 2 or π themselves needs a separate uniform tail estimate."
 topic = "classical"
 group = "denominators"
 quantifiers = ["limit-law"]
@@ -154,7 +154,7 @@ lean = ["NormalityChecker.Phase18Synthetic.geometric_retirement_weight","Normali
 [[result]]
 id = "SY-12"
 title = "A finite circle bound for sparse translations"
-blurb = "Adding the binary number whose ones are at the positions k(k+1) for positive integers k changes finite-prefix discrepancy by O(log(2N)/√N), uniformly in the original number."
+blurb = "Adding a real changes finite-prefix discrepancy by at most twice a tolerance plus the share of shifts farther than that tolerance from an integer. For binary ones at k(k+1), a square-root exception count holds; a logarithmic width then gives the paper rate O(log(2N)/√N)."
 topic = "discrepancy"
 group = "sparse-carries"
 quantifiers = ["every-prefix"]
@@ -207,7 +207,7 @@ computation = ["scripts/phase18_classical.py"]
 [[result]]
 id = "SY-16"
 title = "Quantitative convergence on polynomial schedules"
-blurb = "For valuation-weighted insertions at positions t·kᵈ, where t is the radix order modulo an odd coprime prime, the discrepancy estimate has power savings s/d and (d−s−1)/d when d exceeds s+1 and s is positive. In the binary cubic case with p=3 and s=1 the rate is O(1/∛N)."
+blurb = "Insert valuation weights at t·kᵈ, with t the order of the base modulo an odd prime coprime to it. For positive s and d exceeding s+1 the discrepancy error has savings s/d and (d−s−1)/d plus a logarithmic neighborhood term, and the binary cubic case p=3, s=1 has rate O(1/∛N)."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix"]

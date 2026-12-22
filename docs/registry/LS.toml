@@ -430,7 +430,7 @@ related = ["LS-15"]
 [[result]]
 id = "LS-17"
 title = "Avoiding the algebraic closure of a prescribed countable field"
-blurb = "Given a countable field of reals containing ln 2, split the odd series into two positive sums, one transcendental over the field. Every weighting by distinct rational coefficients is normal in bases divisible by three after any shift algebraic over the field."
+blurb = "Given a countable field of reals containing ln 2, split the odd series for ln 2 into two positive sums, one transcendental over the field. Every weighting by distinct rational coefficients is normal in bases divisible by three after any shift algebraic over the field."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -643,7 +643,7 @@ related = ["LS-15", "LS-16", "LS-19", "LS-21", "LS-22"]
 [[result]]
 id = "LS-30"
 title = "Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition"
-blurb = "For a fixed countable real field containing ln 2, random block permutations of its odd series with growing widths small compared with the square root of the shell scale almost surely make the countable family of class sums algebraically independent over that field."
+blurb = "For a fixed countable real field containing ln 2, random block permutations of the odd ln 2 series with widths small compared with the square root of the shell scale almost surely make the countably many class sums algebraically independent over that field."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -661,7 +661,7 @@ related = ["LS-28", "LS-31", "LS-32"]
 [[result]]
 id = "LS-31"
 title = "Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S)"
-blurb = "Under entropy-controlled random blocks of the odd ln 2 series, almost surely rational functions over a fixed countable field containing ln 2 give values normal in every base at bounded integer weighted sums if they vary as rational functions on the attainable affine space."
+blurb = "With entropy-controlled random blocks of the odd ln 2 series, almost surely rational functions over a fixed countable field containing ln 2 give all-base normal values at bounded integer weighted sums if nonconstant, with nonzero denominator, on their affine space."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -679,7 +679,7 @@ related = ["LS-30", "LS-32"]
 [[result]]
 id = "LS-32"
 title = "Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S')"
-blurb = "For the specified compact sets of grouped leftover sums, a random partition of the odd ln 2 series uses o(X/log-star X) indices per class up to X. Almost surely every bounded nonconstant integer weighting is normal in every base after any shift from those sets."
+blurb = "For two fixed compact sets of grouped leftover sums, or their union, a random partition of the odd ln 2 series uses o(X/log-star X) indices per class up to X. Almost surely every bounded nonconstant integer weighting is normal in every base after shifts from the set."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -733,7 +733,7 @@ related = ["LS-33", "LS-38"]
 [[result]]
 id = "LS-35"
 title = "Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination"
-blurb = "Fix a countable real-closed field F containing ln 2. Under an entropy-controlled random partition of the odd series, almost surely every real algebraic element over F enlarged by all bounded integer weighted sums is normal in every base if it lies outside F."
+blurb = "Fix a countable real-closed field F containing ln 2. Under an entropy-controlled random partition of the odd ln 2 series, almost surely every real number algebraic over F and all bounded integer weighted sums is normal in every base if it lies outside F."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -751,7 +751,7 @@ related = ["LS-33", "LS-38"]
 [[result]]
 id = "LS-36"
 title = "Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness"
-blurb = "If a fixed compact set C of upper box dimension zero meets the block entropy bound, the affine coordinates of bounded integer weighted sums from the random odd ln 2 partition are almost surely algebraically independent over a fixed countable field enlarged by C."
+blurb = "Fit the block widths of a random partition of the odd ln 2 series to a compact set C of upper box dimension zero. Almost surely its bounded integer weighted sums have only affine algebraic relations over a fixed countable real field containing ln 2, enlarged by C."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -785,7 +785,7 @@ related = ["LS-36"]
 [[result]]
 id = "LS-38"
 title = "One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward"
-blurb = "Fix a countable real field containing ln 2. With an entropy-controlled random partition of its odd series, almost surely every nonempty proper union sum z gives a jointly normal pair (z, a/z) in every base for every nonzero target a in the field, including π if present."
+blurb = "Fix a countable real field containing ln 2 and π. For an entropy-controlled random partition of the odd ln 2 series, almost surely each nonempty proper union sum z and nonzero a in the field give a jointly normal pair z, a/z in every base, with no digit law of a."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -1060,7 +1060,7 @@ related = ["LS-47", "LS-50"]
 [[result]]
 id = "LS-54"
 title = "A priori separation and digit precision for polynomial expressions in class sums"
-blurb = "For one computable partition of the odd ln 2 series, degree, coefficient height and label bounds give an explicit lower bound for every nonzero integer polynomial in distinct class sums. The bound can be enormous."
+blurb = "For one computable partition of the odd ln 2 series, degree, coefficient height and label bounds give an explicit positive lower bound for the absolute value of every formally nonzero integer polynomial in distinct class sums. This lower bound can be extremely small."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["eventually"]
@@ -1110,7 +1110,7 @@ related = ["LS-55"]
 [[result]]
 id = "LS-57"
 title = "A sharp width threshold for rational replacements of the two ln 2 heads"
-blurb = "For two partial sums for ln 2, preserving more low numerator digits and restoring more terms spend the same budget. Above the transition at most one replacement survives on each side, and it need not exist."
+blurb = "For rational replacements of the two partial sums for ln 2, kept low digits and restored terms share one budget. Once that budget times the log of the base exceeds the start index by a fixed proportion, each large scale allows at most one replacement per sum, maybe none."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["eventually"]
@@ -1159,7 +1159,7 @@ depends_on = ["LS-57", "LS-58"]
 [[result]]
 id = "LS-60"
 title = "Separation under finite edits, recomputed histories and wider schedules"
-blurb = "For four deterministic partitions of the odd ln 2 series, explicit bounds on polynomial values give sufficient precision for evaluating quotients and extracting digits. Moving early labels and recomputing later choices require different estimates."
+blurb = "For four deterministic partitions of the odd ln 2 series, explicit lower bounds for nonzero polynomial values give enough precision for quotients and digit extraction. Moving early labels and recomputing later choices require different estimates."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["eventually"]
@@ -1171,3 +1171,51 @@ inputs = []
 input_sources = []
 computation = ["notes/phase86/Separation/transfers.py"]
 depends_on = ["LS-52", "LS-53", "LS-54"]
+
+[[result]]
+id = "LS-61"
+title = "Five jointly normal coordinates from selections for ln 2, π² and ζ(3)"
+blurb = "One labelling produces five jointly normal numbers in every integer base from nonempty proper unions. Two constructions split the formulas for π² and ζ(3) differently, and only the additive one respects disjoint unions."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law", "almost-every"]
+status = "paper"
+statement = "Use the paired dyadic packets of orders 1, 2 and 3. The five coordinates are the selected logarithm, the two values obtained by substituting selected sums into the polynomial identities for π² and ζ(3), and the two additive allocations using the actual ln 2. Almost surely on the common law, and separately for EqualRate86, every five independently chosen nonempty proper label sets give a jointly absolutely normal tuple."
+scope = "These are constructed subsums and images. Taking every class returns the original totals, with no new information on their digit frequencies. The separate harmonic weights are outside this statement."
+proof = ["notes/phase86/Endpoints/README.md"]
+inputs = ["The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6."]
+input_sources = []
+computation = ["notes/phase86/Endpoints/checker.py"]
+depends_on = ["LS-55"]
+
+[[result]]
+id = "LS-62"
+title = "Sharp numbers of proper unions needed to recover the three totals"
+blurb = "For the polynomial construction, an integer combination constant on the allowed space needs at least 2, 6 or 14 distinct proper unions to include the ln 2, π² or ζ(3) term respectively. All three bounds are attained."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "paper"
+statement = "Among formal constant characters of the triangular allocation, a nonzero coefficient of ln 2, π² or ζ(3) requires respectively at least 2, 6 or 14 distinct nonempty proper label sets. Signed inclusion and exclusion attain these counts. In contrast, one complementary pair in the additive allocation recovers all three totals."
+scope = "Counts refer to the formal coefficient vector. No independence of the three real totals is assumed. Section 5 describes the remaining orbit measures separately for each construction."
+proof = ["notes/phase86/Endpoints/README.md"]
+inputs = ["The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6."]
+input_sources = []
+computation = ["notes/phase86/Endpoints/checker.py"]
+depends_on = ["LS-61"]
+
+[[result]]
+id = "LS-63"
+title = "A prefix obstruction to transferring cancellation from nearly complete unions"
+blurb = "A subsum can share a long digit prefix with a total. A single magnitude estimate that also covers the difference from the total cannot yield a nontrivial bound by the direct prefix comparison."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "For the allocations of ln 2, π² and ζ(3) in section 6, fix a nonzero integer frequency and a base. If the same bound controls the modulus of the averaged exponentials for a selected coordinate and for that coordinate minus its total, the direct comparison that charges the common initial shifts and the remaining terms separately always yields an upper bound of at least one."
+scope = "This excludes the specified comparison alone. The sharp carry correction and the separate lower bound using external irrationality exponents have different hypotheses."
+proof = ["notes/phase86/Endpoints/README.md"]
+inputs = ["The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6."]
+input_sources = []
+computation = ["notes/phase86/Endpoints/checker.py"]
+depends_on = ["LS-61"]

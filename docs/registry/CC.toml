@@ -672,7 +672,7 @@ related = ["CC-20", "CC-21"]
 [[result]]
 id = "CC-23"
 title = "The two smallest rates for real parts of dyadic Gaussian logarithms"
-blurb = "Represent ln 2 by finite rational combinations of real parts of logarithm series at ±2⁻ᵏ or (±1±i)/2ᵗ for positive integers k,t. Retaining powers of magnitude at least 2⁻ᴺ and scaling by 2ᴺ gives smallest limiting log denominator rates per N of 5/12 and 13/30."
+blurb = "Write ln 2 as finite rational combinations of real parts of logarithm series at ±2⁻ᵏ or (±1±i)/2ᵗ. Keeping powers of size at least 2⁻ᴺ and scaling by 2ᴺ, the two smallest limits of the log reduced denominator divided by N are 5/12 and 13/30."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -697,7 +697,7 @@ related = ["CC-01", "CC-02", "CC-14"]
 [[result]]
 id = "CC-24"
 title = "Simultaneous cancellation of prime-primary logarithm characters"
-blurb = "For prime p above 3 and 2p ≤ n below 3p, the part of the two-stride rational prefix of 2ⁿ ln 2 having p-power order modulo one equals 2ⁿ⁻¹/p modulo one."
+blurb = "Take a fixed number of primes p from 2X/5 to 9X/20 with order of 2 above the cube root of X. Their p-parts of the two-stride prefix of 2ⁿ ln 2 jointly equidistribute with a power saving on index windows within X to 11X/10 of length at least a fixed power of X."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -728,7 +728,7 @@ related = ["CC-15", "CC-16"]
 [[result]]
 id = "CC-25"
 title = "Cancellation for most complements away from equal frequencies"
-blurb = "Split the two-stride rational prefix of 2ⁿ ln 2 modulo one into selected prime components and the remainder. Equal integer frequencies on both parts reproduce the original phase for every selection, leaving cancellation on this diagonal open."
+blurb = "Split the two-stride prefix of 2ⁿ ln 2 modulo one into a fixed number of prime parts and a remainder. For most prime choices, unequal small frequencies on the two give power-saving cancellation on short windows; equal frequencies restore the original phase and stay open."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -939,7 +939,7 @@ computation = ["scripts/phase15_affine.py"]
 [[result]]
 id = "CC-35"
 title = "Short-window radial growth deficit for the Erdős–Borwein orbit"
-blurb = "Assuming Mira Cult’s unverified word counts, the Erdős–Borwein radial deficit grows by at least a positive multiple of H minus four on sufficiently late windows after N with H between N raised to a and N, for fixed a above 7/12 and at most one."
+blurb = "Assuming Mira Cult’s unverified word counts, the Erdős–Borwein radial deficit grows by at least c times H, minus four, for a positive c on late windows after N whose length H is between N raised to a and N, with fixed a above 7/12 and at most one."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "moving-window"]
@@ -1066,7 +1066,7 @@ related = ["CC-43", "CC-44"]
 [[result]]
 id = "CC-43"
 title = "Universal balanced completeness for algebraic logarithmic trace sources"
-blurb = "Suppose every root of a monic integer polynomial is a root of unity times the same nonnegative rational power of two. At integer scaling exponents above that power, every homogeneous logarithmic trace prefix reduces to real and Gaussian dyadic logarithms."
+blurb = "Suppose every root of a monic integer polynomial is a root of unity times the same nonnegative rational power of two. At integer scaling exponents above that power, each homogeneous logarithmic trace prefix reduces to real and Gaussian dyadic logarithm prefixes."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -1484,7 +1484,7 @@ related = ["CC-61"]
 [[result]]
 id = "CC-64"
 title = "An effective rate for each translation exponent"
-blurb = "Using Ringer’s unrefereed preprint, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive integer k = o(log j/log log j), the limiting binary discrepancy times 3ʲ tends to zero, without a digit sampling onset."
+blurb = "Using Ringer’s unrefereed preprint and Bugeaud’s linear-forms bound, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive k = o(log j/log log j), limiting binary discrepancy times 3ʲ tends to zero, without a sampling onset."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["limit-law"]
@@ -1626,7 +1626,7 @@ related = ["CC-51", "CC-52", "CC-67"]
 [[result]]
 id = "CC-73"
 title = "Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling"
-blurb = "With high probability, all independent-block model prefixes from 5 × 10¹⁰ onward have 10-bit frequencies within 0.01 in total variation of the model law. Its transfer to the translated Lambert sum uses an unrefereed preprint, and an effective arithmetic onset is open."
+blurb = "In an independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) plus 3⁻⁷, with high probability all prefixes from 5 × 10¹⁰ have 10-bit total variation at most 0.01 from the model law. Transfer to the sum uses an unrefereed preprint; an effective onset there is open."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]

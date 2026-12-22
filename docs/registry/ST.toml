@@ -663,7 +663,7 @@ related = ["ST-12", "ST-13"]
 [[result]]
 id = "ST-24"
 title = "Parameter-two polynomial normality in degrees three through fifteen"
-blurb = "For the parameter-two Stoneham number in any odd base, all rational polynomial images of degrees 3 through 15 are normal in that base. Its powers with exponents 3 through 15 are jointly normal with either the first power or the square."
+blurb = "For the parameter-two Stoneham number in any odd base, all rational polynomial images of degrees 3 through 15 are normal in that base. Its powers with exponents 3 through 15 together with either the first power or the square have jointly uniformly distributed base-b shifts."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]

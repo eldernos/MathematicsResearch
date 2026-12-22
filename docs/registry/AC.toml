@@ -7,7 +7,7 @@
 [[result]]
 id = "AC-01"
 title = "Normality from rational orbit models on most blocks"
-blurb = "A real is base-b normal if, on a fixed geometric block schedule, all but an arbitrarily small share of blocks admit rational orbit models with arbitrarily small mean error. Their reduced denominators must grow, stay polynomial in block length and use fixed primes coprime to b."
+blurb = "A real is base-b normal if rationals track its radix shifts and most blocks on a fixed geometric schedule have rational models with small mean error against those rationals. Denominators must grow, stay polynomial in block length and use primes of a fixed integer coprime to b."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["limit-law"]
@@ -134,7 +134,7 @@ related = ["AC-01", "AC-03"]
 [[result]]
 id = "AC-05"
 title = "Exact rational discrepancy certificates for prime-restricted logarithmic series"
-blurb = "For the sum of 1/(mˢbᵐ) over positive integers with prime factors in a fixed finite set, with integer s ≥ 1, a residue test at a listed prime coprime to b bounds upper discrepancy by the upper density of failed positions. Arbitrarily small bounds imply normality."
+blurb = "Sum 1/(mˢ bᵐ) over positive m whose prime factors lie in a fixed finite set, with integer s ≥ 1. A residue test at a listed prime coprime to b bounds upper discrepancy by a prefix maximum of a failed-cell formula, and arbitrarily small such bounds imply normality in base b."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["every-prefix"]

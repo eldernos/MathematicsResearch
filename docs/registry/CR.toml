@@ -228,7 +228,7 @@ related = ["CR-02", "CR-07"]
 [[result]]
 id = "CR-07"
 title = "Every ordered partial sum of a decomposition of ln 2 is binary normal"
-blurb = "Group the terms 1/(n·2ⁿ) of ln 2 by the part of n left after removing all factors of 3. For every K ≥ 1 the sum of the groups with label at most K is binary normal."
+blurb = "Group the terms 1/(n·2ⁿ) of ln 2 by the part of n left after removing all factors of 3, so that for every K ≥ 1 the sum of the groups with label at most K is binary normal. This gives no digit-frequency control of ln 2 itself."
 topic = "resonance"
 group = "signed-resonance"
 quantifiers = ["limit-law"]

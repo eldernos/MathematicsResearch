@@ -157,7 +157,7 @@ computation = ["scripts/test_phase19_geometry.py"]
 [[result]]
 id = "OP-12"
 title = "Sparse numerical preservers with visible product and sharp rates"
-blurb = "For every base b and integer r ≥ 2, two explicit irrational numbers each preserve every limiting discrepancy under translation, while their product bʳ/(bʳ−1) has discrepancy below one."
+blurb = "For every base b and integer r ≥ 2, two explicit irrational numbers each preserve every limiting discrepancy under translation, while their rational product bʳ/(bʳ−1) has limiting discrepancy strictly below one and is not a numerical discrepancy preserver."
 topic = "counterexamples"
 group = "sparse-carries"
 quantifiers = ["eventually"]
@@ -201,7 +201,7 @@ computation = ["scripts/phase19_nonlinear.py"]
 [[result]]
 id = "OP-15"
 title = "Every polynomial on rapidly varying power schedules"
-blurb = "Every nonconstant rational polynomial of a positive-order valuation series is base-b normal on a rapidly varying increasing schedule of multiples of the order of b modulo an odd prime p, if the radix powers tend to one p-adically along indices increasingly divisible by p."
+blurb = "On multiples of the radix order modulo an odd off-base prime p, if floor(ck) over kth position tends to 0 for fixed c in (0,1) and radix powers freeze p-adically on deeply p-divisible indices, nonconstant rational polynomials of a valuation series of positive order are normal."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]

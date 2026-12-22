@@ -89,7 +89,7 @@ related = ["MW-01", "MW-03"]
 [[result]]
 id = "MW-03"
 title = "Masks on a single prime-power axis"
-blurb = "Sum P(m)/(mᵗbᵐ) over selected powers m of a prime coprime to the base, where t ≥ 1 is an integer and P is rational polynomial with P(0) nonzero. The sum is base-b normal exactly when infinitely many powers are retained."
+blurb = "Sum P(m)/(mᵗbᵐ) over selected powers m of a prime coprime to the base, where t ≥ 1 is an integer and P is a rational polynomial with P(0) nonzero. The sum is base-b normal exactly when infinitely many powers are retained."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
