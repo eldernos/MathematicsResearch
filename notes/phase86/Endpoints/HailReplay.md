@@ -55,7 +55,7 @@ even though the distance was below threshold.
 
 The integer exponent bounds use rational inequalities. The printed π²
 endpoints are rounded outward. The decimal toy values are approximate.
-Quick mode skips the four-atom stride sample and ζ(3) minimality search.
+Quick mode skips the four-atom stride sample and ζ(3) minimality search. It uses a 160-bit target, checks Cauchy coefficients through *n* = 30 and omits the row for *m*₀ = 251.
 No replay establishes asymptotic normality, a selector implementation,
 or a digit law for a total.
 

@@ -35,9 +35,10 @@ BC-09, BC-12 and BC-22 are unchanged.
   *J* = ⌊log_b(1/defect)⌋ equals
   (*m* + log₂*m* − *j* log₂*H*ₘ)/log₂*b* + *O*(1), with *j* = 0 except
   for the two harmonic coordinates (*j* = 1, 2). The common prefix lies
-  between *J* − *z* − 1 and *J* for terminal zero run *z*. Along omissions
-  of label *I* → ∞ it has order 3^((3(*I*+1))³) for fixed base, without
-  a ratio-one claim. The magnitude transfer of §6 gives only a trivial
+  between *J* − *z* − 1 and *J* for terminal zero run *z*. For *S* = ℕ∖{*I*} as *I* → ∞, its order for fixed base is
+  3^((3(*I*+1))³). The lower bound uses the external exponent estimates
+  of B1(iii) with no effective onset. No ratio-one limit is claimed.
+  The magnitude transfer of §6 gives only a trivial
   bound if it also bounds the negative defect.
 
 [Interface and chronology](Interface.md) · [Dispatch E](../../../docs/phase86-dispatch.md) ·
@@ -174,8 +175,9 @@ legitimate. The coefficient of *x*ⁿ in ℓ² is ∑_{a+b=n} 1/(*ab*) = 2*H*ₙ
 is ∑_{a+b=n} 1/(*ab*²) = 2*H*ₙ₋₁/*n*² + *H*⁽²⁾ₙ₋₁/*n*, by
 1/(*b*²(*n*−*b*)) = 1/(*n*²*b*) + 1/(*nb*²) + 1/(*n*²(*n*−*b*)). In ℓ³/3 it is
 (1/*n*)∑_{a+b+c=n} 1/(*ab*). That uses 1/(*abc*) = (1/*n*)(1/(*bc*) + 1/(*ac*) + 1/(*ab*))
-and symmetry. Indeed ∑_{a+b+c=n}1/(*ab*) = ∑_{k=2}^{n−1}2*H*ₖ₋₁/*k* by grouping *k* = *a*+*b*. Thus the result is (*H*ₙ₋₁² − *H*⁽²⁾ₙ₋₁)/*n*. Adding 1/*n*² or 1/*n*³
-gives *H*ₙ/*n* and (*H*ₙ₋₁ + 1/*n*)²/*n* = *H*ₙ²/*n*. At *x* = ½ we have ℓ = ln 2,
+and symmetry. Indeed ∑_{a+b+c=n}1/(*ab*) = ∑_{k=2}^{n−1}2*H*ₖ₋₁/*k* by grouping *k* = *a*+*b*. Thus the result is (*H*ₙ₋₁² − *H*⁽²⁾ₙ₋₁)/*n*. Adding 1/*n*² to the ℓ²/2 coefficient *H*ₙ₋₁/*n* gives *H*ₙ/*n*.
+Adding 1/*n*³ and the ℓLi₂ coefficient to the ℓ³/3 coefficient gives
+(*H*ₙ₋₁ + 1/*n*)²/*n* = *H*ₙ²/*n*. At *x* = ½ we have ℓ = ln 2,
 Li₂(½) = *D* and Li₃(½) = *T*. Apply (ii)–(iii). ∎
 
 *Checked.* For the five equalities and two harmonic series the full
@@ -469,7 +471,7 @@ has exactly the asserted Fourier coefficients, since *c* is additive
 by its formulas. Any nonzero exceptional row with *c* = 0, for instance
 a duplicate difference, precludes joint uniformity. ∎
 
-Here λ denotes normalized Haar on the circle. For (A) on (*S*, *S*ᶜ), ρ = Ψ₊(λ³ ⊗ ν) with Ψ(*u*, τ) = (*u*, τ − *u*) on
+Here λ denotes normalized Haar on the circle. For (A) on (*S*, *S*ᶜ), ρ = Ψ_\*(λ³ ⊗ ν) with Ψ(*u*, τ) = (*u*, τ − *u*) on
 𝕋³ × 𝕋³. This is the three-endpoint form of LS-38(2). So (*Y*ᵃ(*S*), *Y*ᵃ(*S*ᶜ)) is
 jointly normal in base *b* if and only if γ is. Indeed addition recovers γ,
 and Haar for γ gives Haar on the pair by the invertible integer map Ψ.
@@ -655,7 +657,7 @@ including estimates that distinguish the initialized head.
    It gives no effective exponent threshold for {0}. At *m*₀ = 125,
    *b* = 2, *h* = 1, ε = 1/4, β = 1/2 it certifies *J* = 131 and
    *J*′ = 126, bounds the first 126 phase differences by Lipschitz and
-   checks the transfer algebra with min(*n*,*J*′)(1−ε) − (*n*−*J*′)₊
+   evaluates the transfer identity, which holds by algebra alone and tests no digits, with min(*n*,*J*′)(1−ε) − (*n*−*J*′)₊
    through *n* = 393. No floating Weyl samples are needed.
 
 ## 9. Evidence
