@@ -66,6 +66,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from contextvars import ContextVar
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
@@ -116,6 +117,10 @@ FILE_ATTRIBUTE_REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x0
 
 class Refusal(SystemExit):
     pass
+
+
+class _PublicRefusal(Refusal):
+    """Fixed owner-facing message, safe to emit from the CLI."""
 
 
 @dataclass(frozen=True)
@@ -271,7 +276,10 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if fp is not None:
             fp.close()
-        if code in (301, 302, 303, 307, 308):
+        if (attempt := _active.get()) is not None:
+            attempt.http(code)
+            attempt.failure = "redirect"
+        if type(code) is int and code in (301, 302, 303, 307, 308):
             raise Refusal(f"refusing redirect {code}")
         raise Refusal("refusing redirect")
 
@@ -1465,23 +1473,34 @@ def _validate_jsonrpc_reply(parsed: object, expected_id: object) -> dict:
 
 def _read_reply(request: urllib.request.Request) -> bytes:
     """Bound every read. Do not propagate transport exceptions or server-controlled details."""
+    attempt = _active.get()
     try:
         with OPENER.open(request, timeout=300) as response:
+            if attempt:
+                attempt.http(getattr(response, "status", None))
             data = response.read(MAX_RESPONSE_BYTES + 1)
     except Refusal as err:
         if str(err) in {f"refusing redirect {code}" for code in (301, 302, 303, 307, 308)}:
             raise
         raise Refusal("request refused") from None
     except urllib.error.HTTPError as err:
+        if attempt:
+            attempt.http(err.code)
+            attempt.failure = "http"
         # HTTPError owns a response stream. Its finalizer can otherwise warn with
         # the server's reason phrase even though the diagnostic below is fixed.
         with contextlib.suppress(Exception):
             err.close()
         raise Refusal("HTTP request failed") from None
-    except Exception:
+    except Exception as err:
+        if attempt:
+            wrapped = isinstance(err, urllib.error.URLError) and isinstance(err.reason, TimeoutError)
+            attempt.failure = "timeout" if wrapped or isinstance(err, TimeoutError) else "transport"
         raise Refusal("request transport failed") from None
     if not isinstance(data, bytes) or len(data) > MAX_RESPONSE_BYTES:
         raise Refusal("invalid or oversized response")
+    if attempt:
+        attempt.received()
     return data
 
 
@@ -1686,6 +1705,9 @@ def upload(
         upload_name = "paper.pdf"
 
     instructions = tool("get_upload_instructions", {}, key)
+    attempt = _active.get()
+    if attempt and attempt.operation == "instructions_request":
+        attempt.received()
     # Check both representations. Shell tokenization can remove backslashes or
     # concatenate separately quoted fragments of the same credential.
     if not isinstance(instructions, str) or len(instructions) > 65536:
@@ -1726,6 +1748,8 @@ def upload(
 
     try:
         request = urllib.request.Request(url, data=body, method="POST", headers=headers)
+        if attempt:
+            attempt.advance("instructions_decoded", "pdf_transfer")
         reply = _strict_json_loads(_read_reply(request).decode("utf-8"))
     except (ValueError, TypeError):
         raise Refusal("upload returned malformed reply") from None
@@ -1902,8 +1926,9 @@ def classify_outcome(
             refusal_message=None,
         )
 
+    rejected = status == "rejected"
     return OutcomeClassification(
-        kind="rejected",
+        kind="rejected" if rejected else "ambiguous",
         status=None,
         published=False,
         url=None,
@@ -1913,7 +1938,8 @@ def classify_outcome(
         response_sha256=resp_hash,
         error_code="unexpected_status",
         refusal_message=(
-            "alphaXiv did not accept the submission (unexpected status; "
+            "alphaXiv reported rejection, reconcile before retrying" if rejected else
+            "unresolved alphaXiv submission (unexpected status; "
             "do not resubmit blindly; check the account)"
         ),
     )
@@ -1964,7 +1990,7 @@ def build_result_record(
 
 
 def validate_outcome(outcome: dict, *, key: str = "") -> str:
-    """Return 'published' or 'in_review', or raise Refusal on ambiguous or rejected outcomes."""
+    """Return 'published' or 'in_review', or raise Refusal on unresolved outcomes."""
     cls = classify_outcome(outcome, key=key)
     if not cls.accepted or cls.status not in ("published", "in_review"):
         raise Refusal(cls.refusal_message or "alphaXiv submission outcome refused")
@@ -1978,8 +2004,98 @@ def _serialize_sanitized_json(record: dict, key: str) -> str:
     return serialized
 
 
+@dataclass
+class _Attempt:
+    path: Path
+    key: str
+    record: dict
+    confirmed: str = "validation"
+    operation: str = "instructions_request"
+    status: int | None = None
+    pdf_valid: bool = False
+    publish_possible: bool = False
+    failure: str | None = None
+    storage_failure: bool = False
+
+    def http(self, code: object) -> None:
+        self.status = code if type(code) is int and 100 <= code <= 599 else None
+
+    def text(self) -> str:
+        diagnostic = {
+            "confirmed": self.confirmed, "operation": self.operation,
+            "failure": self.failure, "http_status": self.status,
+            "pdf_id_valid": self.pdf_valid, "remote_action_possible": True,
+            "publication_possible": self.publish_possible,
+            "storage_failure": self.storage_failure,
+        }
+        return _serialize_sanitized_json(dict(self.record, diagnostic=diagnostic), self.key)
+
+    def advance(self, confirmed: str, operation: str) -> None:
+        self.confirmed, self.operation = confirmed, operation
+        if operation in ("pdf_transfer", "publication_request"):
+            self.status = None
+        try:
+            write_private_text(self.path, self.text() + "\n")
+        except BaseException:
+            self.storage_failure = True
+            raise
+
+    def received(self) -> None:
+        confirmed, operation = {
+            "instructions_request": ("instructions_reply", "instructions_decode"),
+            "pdf_transfer": ("pdf_reply", "pdf_id_decode"),
+            "publication_request": ("publication_reply", "reply_parse"),
+        }[self.operation]
+        self.advance(confirmed, operation)
+
+    def failed(self, err: BaseException, result: Path | None) -> str:
+        # Never revert a classified record, even if rename succeeded but sync failed.
+        if self.storage_failure or self.operation in ("durable_write", "result_write"):
+            self.storage_failure = True
+            self.failure = "storage"
+        elif self.operation == "display":
+            self.failure = "display"
+        elif isinstance(err, (KeyboardInterrupt, SystemExit)) and not isinstance(err, Refusal):
+            self.failure = "interrupted"
+        elif isinstance(err, TimeoutError):
+            self.failure = "timeout"
+        elif not self.failure:
+            self.failure = "invalid_response" if isinstance(err, Refusal) else "internal"
+
+        unknown = self.record["outcome"] == "pending"
+        if unknown:
+            self.record["outcome"] = "unknown"
+            self.record["response"]["error"] = "unclassified_response"
+        # A secondary copy is attempted at most once. Keep the interlock even
+        # when the filesystem cannot accept another diagnostic.
+        for path in (self.path, result):
+            if path is None or (path == result and self.operation in ("result_write", "display", "complete")):
+                continue
+            try:
+                write_private_text(path, self.text() + "\n", create_only=path != self.path)
+            except BaseException:
+                self.storage_failure = True
+        message = UNKNOWN_MESSAGE if unknown else "check classified receipt and reconcile before retrying"
+        if self.storage_failure:
+            message += " (receipt storage failure)"
+        if self.failure == "display":
+            message += " (display failure)"
+        return message
+
+
+# Bind the nested HTTP decoder to this attempt only. Standalone helper calls
+# have no journal and retain their original signatures.
+_active: ContextVar[_Attempt | None] = ContextVar("attempt", default=None)
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Refusal("invalid publisher arguments") from None
+
+
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = _Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                     allow_abbrev=False)
     parser.add_argument("paper", help="manuscript directory, for example papers/06-multiplicative-lambert")
     parser.add_argument(
         "--root",
@@ -2127,12 +2243,11 @@ def main(argv: list[str] | None = None) -> None:
     with publish_lock(common_git_dir):
         pending_file = pending_receipt_path(common_git_dir, meta["id"], meta["version"])
         if pending_file.exists() or _is_link_or_reparse(pending_file):
-            raise Refusal(
-                f"an unreconciled pending submission receipt exists for manuscript {meta['id']} "
-                f"version {meta['version']} ({pending_file}); check the alphaXiv account and reconcile before retrying"
+            raise _PublicRefusal(
+                "an unreconciled pending submission receipt exists, reconcile before retrying"
             )
 
-        # Prepare the fallback independently of the decoder, classifier, and response digest.
+        # This first record doubles as the durable intent for requesting instructions.
         pending_record = {
             "id": meta["id"],
             "dir": paper_dir.name,
@@ -2155,54 +2270,73 @@ def main(argv: list[str] | None = None) -> None:
                 "error": "submission_in_progress",
             },
         }
-        pending_text = _serialize_sanitized_json(pending_record, key) + "\n"
-        pending_record["outcome"] = "unknown"
-        pending_record["response"]["error"] = "unclassified_response"
-        unknown_text = _serialize_sanitized_json(pending_record, key) + "\n"
+        attempt = _Attempt(pending_file, key, pending_record)
         try:
-            # Even obtaining instructions and uploading the PDF are external transmissions.
-            write_private_text(pending_file, pending_text, create_only=True)
+            write_private_text(pending_file, attempt.text() + "\n", create_only=True)
         except BaseException:
-            raise Refusal("cannot persist pending receipt, no request sent") from None
+            raise _PublicRefusal("cannot persist pending receipt, no request sent by this invocation") from None
 
-        destinations = [pending_file]
-        if args.result is not None:
-            destinations.append(args.result)
+        token = _active.set(attempt)
         try:
             request["pdf_id"] = upload(pdf, key, pdf_bytes=verified_pdf_bytes, filename=pdf.name)
+            attempt.pdf_valid = True
+            attempt.publish_possible = True
+            attempt.advance("pdf_id_valid", "publication_request")
             raw_reply = tool("publish_paper", request, key)
+            if attempt.operation == "publication_request":
+                attempt.received()
             parsed = parse_outcome(raw_reply)
+            attempt.advance("reply_parsed", "classification")
             classification = classify_outcome(parsed, raw_text=raw_reply, key=key)
+            attempt.advance("classified", "receipt_build")
             record = build_result_record(
                 meta, paper_dir, args.release, parsed, classification=classification,
                 release_commit=release_commit, control_ref=control_ref, control_commit=control_commit,
                 pdf_sha256=pdf_sha256, key=key,
             )
-            serialized = _serialize_sanitized_json(record, key)
-            for destination in destinations:
-                write_private_text(destination, serialized + "\n", create_only=destination != pending_file)
-            print(serialized)
-        except BaseException:
-            # Include interrupts. Each destination gets an independent attempt. Atomic
-            # replace leaves the original interlock in place even if all writes fail.
-            failed = False
-            for destination in destinations:
-                try:
-                    write_private_text(destination, unknown_text, create_only=destination != pending_file)
-                except BaseException:
-                    failed = True
-            suffix = " (receipt storage failure)" if failed else ""
-            raise Refusal(UNKNOWN_MESSAGE + suffix) from None
-
+            attempt.record = record
+            attempt.advance("classified", "durable_write")
+            if args.result is not None:
+                attempt.advance("durable_write", "result_write")
+                write_private_text(args.result, attempt.text() + "\n", create_only=True)
+            attempt.advance("result_write" if args.result else "durable_write", "display")
+            print(attempt.text(), flush=True)
+            if classification.kind == "in_review":
+                print(
+                    "Note: alphaXiv placed the submission in_review (not published), "
+                    "check the account before taking further action.",
+                    file=sys.stderr, flush=True,
+                )
+            attempt.advance("display", "complete")
+        except BaseException as err:
+            message = attempt.failed(err, args.result)
+        else:
+            message = None
+        finally:
+            _active.reset(token)
+        if message:
+            raise _PublicRefusal(message)
         if not classification.accepted:
-            raise Refusal(classification.refusal_message or "alphaXiv submission outcome refused")
-        if classification.kind == "in_review":
-            print(
-                "Note: alphaXiv placed the submission in_review (not published); "
-                "check the account before taking further action.",
-                file=sys.stderr,
-            )
+            raise _PublicRefusal(classification.refusal_message or "alphaXiv submission outcome refused")
+
+
+def _cli(argv: list[str]) -> None:
+    if "--publish" not in argv:
+        return main(argv)
+    # Library validation errors may contain caller-supplied paths and refs.
+    # Only fixed attempt diagnostics cross the live command-line boundary.
+    try:
+        main(argv)
+    except _PublicRefusal:
+        raise
+    except Refusal:
+        message = "publisher validation or local guard failed, check pending state before retrying"
+    except (Exception, KeyboardInterrupt):
+        message = "local publisher failure, reconcile any pending attempt before retrying"
+    else:
+        return
+    raise Refusal(message)
 
 
 if __name__ == "__main__":
-    main()
+    _cli(sys.argv[1:])

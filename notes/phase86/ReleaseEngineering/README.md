@@ -1,0 +1,62 @@
+﻿# Phase 86 H · Diagnosing an interrupted publication
+
+**Owner decision tree.** Keep private records outside version control. The previous incident remains unresolved. Do not retry, remove a marker, send anything to support or infer rejection from silence. Only the owner can reconcile the exact manuscript, version, PDF and account manually.
+
+1. **Visible matching publication** — verify the public version and reconcile the ledger. Do not duplicate it.
+2. **Matching submission in review** — wait for its disposition. Do not mark it published or submit again.
+3. **Confirmed orphaned PDF** — retain private evidence of the upload. Have the owner resolve that upload manually before considering a submission. A valid PDF identifier alone does not establish an orphan.
+4. **Independently confirmed absence** — reconcile the evidence with the private marker and ledger. Only the owner can decide whether a fresh manual submission is appropriate. For an explicit rejection, review the disposition first.
+5. **Anything else** — keep the attempt blocked. An empty list, timeout, missing receipt, broken display or contradictory evidence cannot establish absence.
+
+## Contract
+
+Base `17e083832c2c20e5dfa7fa2a28b810eeb9a65f41`, tree `d2fc5f89bde019bede0769082a802c6ec604016c`. The [prior replay](../../phase85/ReleaseEng/README.md) covered exclusive installation and an unknown fallback. Previously, a competing result file could turn a saved publication into an unknown outcome. The [publisher](../../../scripts/alphaxiv_publish.py) now keeps the classified primary record across secondary and display failures. It uses the [local protocol description](../../../docs/publishing-pipeline.md) of the [platform reference](https://www.alphaxiv.org/docs/mcp). No live reference or account was queried.
+
+For every validated attempt in one trusted Linux common Git directory, the lock serializes access and any existing marker for the canonical manuscript and version blocks submission, including legacy or unreadable contents. No migration or automatic retry occurs. Validation failures precede intent and create no new receipt. The live CLI suppresses caller paths and refs in validation errors and requires full option names. The library retains detailed validation errors for callers. The private primary marker is installed exclusively before requesting instructions. Updates use the existing synced temporary file, atomic rename and directory sync. Each network operation requires its own successful intent write.
+
+The additive `diagnostic` object contains only fixed stage names, failure category, an exact integer HTTP status from 100 through 599 when available, and booleans. Status resets at each new network intent. No raw PDF identifier is stored. Existing receipt fields retain their validation, including constrained submission identifiers and URLs. A syntactically valid URL cannot prove public visibility.
+
+| Last confirmed | Next or interrupted operation | What is known |
+| --- | --- | --- |
+| validation | instructions_request | Instructions may have been requested |
+| instructions_reply | instructions_decode | Bounded bytes arrived, possibly malformed |
+| instructions_decoded | pdf_transfer | PDF transmission is possible |
+| pdf_reply | pdf_id_decode | A transfer reply arrived |
+| pdf_id_valid | publication_request | A valid identifier was obtained and publication is possible |
+| publication_reply | reply_parse | Reply bytes arrived, possibly malformed |
+| reply_parsed | classification | Parser returned, possibly with its ambiguity sentinel |
+| classified | receipt_build or durable_write | Classification finished. Use only a recorded outcome |
+| durable_write | result_write or display | Primary sync returned |
+| result_write | display | Optional exclusive copy succeeded |
+| display | complete | Display and flush returned |
+
+`remote_action_possible` is conservatively true from first intent. `publication_possible` becomes true before invoking publication and never clears. Both flags concern this attempt only. An interruption can leave the preceding checkpoint. Neither intent nor HTTP success proves delivery or acceptance. A failed checkpoint stops forward progress. A best-effort diagnostic may conservatively name the operation whose intent failed. A persistent disk failure can leave only the earlier marker. A rename followed by failed directory sync leaves crash durability uncertain.
+
+A null failure means no caught exception at that snapshot. Failure categories are `timeout`, `transport`, `http`, `redirect`, `invalid_response`, `interrupted`, `internal`, `storage` and `display`. The separate `storage_failure` flag reports known local persistence trouble when writable. Read the primary for the latest local progress. The optional copy and stdout are earlier snapshots. Accepted outcomes remain `published` with a validated URL or `in_review` with published false. Only literal `rejected` yields a rejected outcome. Unrecognized statuses are ambiguous. The legacy status field stays null for both. Missing classification remains unresolved.
+
+## Isolated replay on Hail
+
+From the reviewed checkout with history, use only the two scripts, the two replay drivers, the ten workflow choice lines and the historical publisher blob. The [wrapper](offline.py) requires Linux libseccomp and denies socket creation, connect and io_uring setup in the process and its children. It checks denial before the [earlier driver](../../phase85/ReleaseEng/replay.py) constructs temporary synthetic fixtures. No real manuscript, credential, pending state or service is needed.
+
+```sh
+set -eu
+work=$(mktemp -d)
+mkdir -p "$work/home" "$work/tmp" "$work/.github/workflows"
+git archive HEAD scripts/alphaxiv_publish.py scripts/test_alphaxiv_publish.py \
+  notes/phase85/ReleaseEng/replay.py notes/phase86/ReleaseEngineering/offline.py | tar -x -C "$work"
+git show HEAD:.github/workflows/alphaxiv.yml | grep -E '^          - [0-9]{2}-' > "$work/.github/workflows/alphaxiv.yml"
+git show dcde1c9b03b48c7392775475128fd01a527c7ad1:scripts/alphaxiv_publish.py > "$work/base.py"
+cd "$work"
+sha256sum scripts/*.py
+env -i PATH=/usr/bin:/bin HOME="$work/home" TMPDIR="$work/tmp" LC_ALL=C.UTF-8 \
+  python3 -I -B notes/phase86/ReleaseEngineering/offline.py "$work/base.py"
+```
+
+Hail Linux, Python 3.14.4 and Git 2.53.0. The staged Git blobs were transferred privately with the synthetic replay inputs. Both ordinary and optimized runs passed 86 tests each. Both streams matched byte for byte on all ten historical workflow choices in each mode.
+
+| Source | SHA-256 |
+| --- | --- |
+| Publisher | `a5ad1a384d3f6f3f16dcb498064e5930d262ac4afb24216f7c40e942fb82bfe4` |
+| Tests | `0faac4a58eeacf3721bf1e159200d398597be3400ba24e5f8334ad77891e27b5` |
+
+The [tests](../../../scripts/test_alphaxiv_publish.py) inspect intent at each mocked transport, inject malformed replies, interruption, timeout, invalid status types, failing sync and broken flush, and check sentinel exclusion. A child exits inside the publication mock without unwinding. A subsequent attempt remains blocked. A competing result survives unchanged while the primary retains publication. Disk exhaustion is simulated at sync boundaries. The tests do not simulate power loss or coordinate separate clones. They establish no live compatibility, actual incident outcome or authorization to publish. Independent review and final recheck remain outstanding. Cross-model review is not independent human peer review.

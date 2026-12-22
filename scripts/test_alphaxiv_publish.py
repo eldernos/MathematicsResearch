@@ -861,6 +861,9 @@ class AmbiguousResponseTests(unittest.TestCase):
                 self._run_publish_with_response(payload, result_file)
             self.assertTrue(result_file.is_file(), f"--result must still be written for {label}")
             saved = json.loads(result_file.read_text(encoding="utf-8"))
+            expected = "rejected" if label == "unexpected-status-rejected" else "ambiguous"
+            self.assertEqual(saved["outcome"], expected, label)
+            self.assertNotIn("policy", result_file.read_text())
             self.assertIs(saved["published"], False, f"{label} must never be marked published")
             self.assertIsNone(saved["url"], f"{label} must not emit an unverified URL")
             self.assertIn("response", saved)
@@ -1914,7 +1917,10 @@ class Phase85PublisherTests(unittest.TestCase):
         self.assertEqual(saved["release_commit"], release)
         self.assertEqual(saved["control_commit"], control)
         self.assertEqual(saved["pdf_sha256"], hashlib.sha256(send.call_args.kwargs["pdf_bytes"]).hexdigest())
-        self.assertEqual(saved, json.loads(self.pending.read_text()))
+        pending = json.loads(self.pending.read_text())
+        self.assertEqual(pending.pop("diagnostic")["operation"], "complete")
+        self.assertEqual(saved.pop("diagnostic")["operation"], "result_write")
+        self.assertEqual(saved, pending)
         _git_run(primary, "update-ref", "refs/tags/preprint-v1.0.0", release)
         self.retry_blocked()
 
@@ -2063,7 +2069,10 @@ class Phase85PublisherTests(unittest.TestCase):
                 saved = json.loads(self.pending.read_text())
                 self.assertFalse(saved["published"])
                 self.assertIn(saved["outcome"], ("unknown", "ambiguous"))
-                self.assertEqual(saved, json.loads(self.result.read_text()))
+                copy = json.loads(self.result.read_text())
+                self.assertEqual(saved.pop("diagnostic")["publication_possible"],
+                                 copy.pop("diagnostic")["publication_possible"])
+                self.assertEqual(saved, copy)
                 self.retry_blocked()
                 self.result.unlink()
 
@@ -2117,7 +2126,7 @@ class Phase85PublisherTests(unittest.TestCase):
             with self.assertRaisesRegex(ap.Refusal, "receipt storage failure"):
                 self.attempt()
         self.assertEqual(self.result.read_text(), "unrelated")
-        self.assertEqual(json.loads(self.pending.read_text())["outcome"], "unknown")
+        self.assertEqual(json.loads(self.pending.read_text())["outcome"], "published")
         self.retry_blocked()
 
     def test_storage_failures_do_not_erase_interlock(self):
@@ -2149,13 +2158,187 @@ class Phase85PublisherTests(unittest.TestCase):
                     publish.assert_not_called()
                     self.assertFalse(self.pending.exists())
                     continue
-                publish.assert_called_once()
+                if failed == "result":
+                    publish.assert_called_once()
+                    self.assertTrue(json.loads(self.pending.read_text())["published"])
+                else:
+                    publish.assert_not_called()
+                    self.assertEqual(json.loads(self.pending.read_text())["outcome"], "pending")
                 self.assertIn("receipt storage failure", str(caught.exception))
-                self.assertIn(json.loads(self.pending.read_text())["outcome"], ("pending", "unknown"))
                 if failed == "pending":
                     self.assertEqual(json.loads(self.result.read_text())["outcome"], "unknown")
                     self.result.unlink()
                 self.retry_blocked()
+
+    def test_cli_validation_and_legacy_marker(self):
+        self.snapshot()
+        args = ["--root", str(self.root), *self.args]
+        with self.assertRaisesRegex(ap.Refusal, "validation") as caught:
+            ap._cli([*args, "--control-ref", str(self.tmp)])
+        self.assertNotIn(str(self.tmp), str(caught.exception) + self.err.getvalue())
+        self.assertIsNone(caught.exception.__context__)
+        self.assertFalse(self.pending.exists())
+        legacy = b'{"outcome":"unknown","published":false}'
+        self.pending.write_bytes(legacy)
+        with self.assertRaisesRegex(ap.Refusal, "unreconciled") as caught:
+            ap._cli(args)
+        self.assertNotIn(str(self.tmp), str(caught.exception))
+        self.assertEqual(self.pending.read_bytes(), legacy)
+
+    def test_diagnostic_transport_boundaries(self):
+        sentinel = "PRIVATE-NEVER-EMIT"
+        # Each row stops at a different boundary of the real decoders.
+        for i, (stop, fault, confirmed, operation, failure, status) in enumerate((
+            (0, TimeoutError(sentinel), "validation", "instructions_request", "timeout", None),
+            (0, b"bad", "instructions_reply", "instructions_decode", "invalid_response", 200),
+            (1, KeyboardInterrupt(sentinel), "instructions_decoded", "pdf_transfer", "interrupted", None),
+            (1, b'{"pdfId":"bad"}', "pdf_reply", "pdf_id_decode", "invalid_response", 200),
+            (2, urllib.error.HTTPError(sentinel, 503, sentinel, {}, io.BytesIO()),
+             "pdf_id_valid", "publication_request", "http", 503),
+            (2, urllib.error.HTTPError(sentinel, True, sentinel, {}, io.BytesIO()),
+             "pdf_id_valid", "publication_request", "http", None),
+            (2, b"bad", "publication_reply", "reply_parse", "invalid_response", 200),
+        )):
+            with self.subTest(operation=operation, status=status):
+                self.snapshot(str(i))
+                calls = []
+
+                def transport(request, timeout):
+                    n = len(calls)
+                    calls.append(json.loads(self.pending.read_text())["diagnostic"])
+                    if n == stop:
+                        if isinstance(fault, BaseException):
+                            raise fault
+                        data = fault
+                    elif n == 0:
+                        command = "curl https://storage.googleapis.com/" + sentinel + " -F file=@paper.pdf"
+                        data = json.dumps({"jsonrpc": "2.0", "id": json.loads(request.data)["id"],
+                                           "result": {"content": [{"text": command}]}}).encode()
+                    else:
+                        data = b'{"pdfId":"abcd1234abcd1234"}'
+                    response = io.BytesIO(data)
+                    response.status = 200
+                    return response
+
+                with mock.patch.object(ap.OPENER, "open", side_effect=transport):
+                    with self.assertRaises(ap.Refusal) as caught:
+                        self.attempt()
+                self.assertEqual([d["operation"] for d in calls],
+                                 ["instructions_request", "pdf_transfer", "publication_request"][:stop+1])
+                for n, d in enumerate(calls):
+                    self.assertIs(d["publication_possible"], n == 2)
+                    self.assertIs(d["pdf_id_valid"], n == 2)
+                    self.assertIsNone(d["http_status"])
+                saved = json.loads(self.pending.read_text())
+                self.assertEqual(saved, json.loads(self.result.read_text()))
+                self.assertEqual(saved["diagnostic"], {
+                    "operation": operation, "confirmed": confirmed, "failure": failure,
+                    "http_status": status, "pdf_id_valid": stop == 2,
+                    "remote_action_possible": True, "publication_possible": stop == 2,
+                    "storage_failure": False,
+                })
+                self.assertIsNone(caught.exception.__context__)
+                for secret in (sentinel, self.key, str(self.tmp), "abcd1234abcd1234", "curl"):
+                    self.assertNotIn(secret, self.pending.read_text() + self.out.getvalue()
+                                     + self.err.getvalue() + str(caught.exception))
+                self.retry_blocked()
+                self.result.unlink()
+
+    def test_exit_inside_publication_leaves_intent(self):
+        self.snapshot()
+        child = os.fork()
+        if child == 0:
+            try:
+                with mock.patch.object(ap, "upload", return_value="01234567"), \
+                        mock.patch.object(ap, "tool", side_effect=lambda *_: os._exit(42)):
+                    self.attempt()
+            finally:
+                os._exit(1)
+        self.assertEqual(os.waitstatus_to_exitcode(os.waitpid(child, 0)[1]), 42)
+        d = json.loads(self.pending.read_text())["diagnostic"]
+        self.assertEqual(d["operation"], "publication_request")
+        self.assertTrue(d["publication_possible"])
+        self.assertFalse(self.result.exists())
+        self.retry_blocked()
+
+    def test_broken_display_keeps_classification(self):
+        for i, (reply, outcome) in enumerate(((self.success, "published"),
+                                               ('{"status":"in_review"}', "in_review"),
+                                               ('{"status":"queued"}', "ambiguous"))):
+            self.snapshot(str(i))
+            with mock.patch.object(ap, "upload", return_value="12345678"), \
+                    mock.patch.object(ap, "tool", return_value=reply), \
+                    mock.patch.object(self.out, "flush", side_effect=BrokenPipeError(self.key)):
+                with self.assertRaisesRegex(ap.Refusal, "display failure") as caught:
+                    self.attempt()
+            pending = json.loads(self.pending.read_text())
+            self.assertEqual(pending["outcome"], outcome)
+            self.assertEqual(json.loads(self.result.read_text())["outcome"], outcome)
+            self.assertEqual(pending["diagnostic"]["failure"], "display")
+            self.assertEqual(pending["diagnostic"]["confirmed"], "result_write")
+            self.assertNotIn(self.key, str(caught.exception) + self.out.getvalue())
+            self.retry_blocked()
+            self.result.unlink()
+
+    def test_full_disk_at_each_checkpoint(self):
+        for i, operation in enumerate(("instructions_request", "publication_request", "reply_parse",
+                                       "classification", "receipt_build", "durable_write",
+                                       "result_write", "display", "complete")):
+            with self.subTest(operation=operation):
+                self.snapshot(str(i))
+                original = os.fsync
+                serialize = ap._Attempt.text
+                full = False
+
+                def text(attempt):
+                    nonlocal full
+                    full |= attempt.operation == operation
+                    return serialize(attempt)
+
+                def sync(fd):
+                    if full:
+                        raise OSError(28, self.key)
+                    original(fd)
+
+                with mock.patch.object(ap._Attempt, "text", text), mock.patch.object(os, "fsync", sync), \
+                        mock.patch.object(ap, "upload", return_value="12345678") as upload, \
+                        mock.patch.object(ap, "tool", return_value=self.success) as publish:
+                    with self.assertRaises(ap.Refusal) as caught:
+                        self.attempt()
+                self.assertNotIn(self.key, str(caught.exception))
+                if i == 0:
+                    upload.assert_not_called()
+                    self.assertFalse(self.pending.exists())
+                else:
+                    self.assertIn("storage failure", str(caught.exception))
+                    prior = json.loads(self.pending.read_text())
+                    self.assertEqual(prior["published"], i >= 6)
+                    self.assertEqual(prior["diagnostic"]["publication_possible"], i >= 2)
+                    self.retry_blocked()
+                self.assertEqual(publish.call_count, int(i >= 2))
+                self.result.unlink(missing_ok=True)
+
+    def test_directory_sync_failure_after_classified_replace(self):
+        self.snapshot()
+        original = os.fsync
+
+        def sync(fd):
+            if stat.S_ISDIR(os.fstat(fd).st_mode) and self.pending.exists():
+                if json.loads(self.pending.read_text())["published"]:
+                    raise OSError(28, self.key)
+            original(fd)
+
+        with mock.patch.object(ap, "upload", return_value="12345678"), \
+                mock.patch.object(ap, "tool", return_value=self.success), \
+                mock.patch.object(os, "fsync", sync):
+            with self.assertRaisesRegex(ap.Refusal, "storage failure"):
+                self.attempt()
+        for path in (self.pending, self.result):
+            record = json.loads(path.read_text())
+            self.assertTrue(record["published"])
+            self.assertTrue(record["diagnostic"]["storage_failure"])
+            self.assertEqual(record["diagnostic"]["operation"], "durable_write")
+        self.retry_blocked()
 
 
 if __name__ == "__main__":
