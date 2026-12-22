@@ -551,7 +551,9 @@ followed by zero. Read an endpoint count $e_0$, that many endpoint
 codes in order, two polynomials $P,Q$ and a natural $j$.
 Codes are $(0,h)$ for a logarithm, $(1,5)$ for Machin and
 $(2,h,p',a')$ for a periodic total, with $h\ge2$, $p'\ge1$ and
-$0\le a'<p'$. These indices are independent of the input assignments.
+$0\le a'<p'$. Read both fields of $(1,5)$, including the natural 5.
+An unknown tag or a field outside its stated range is malformed.
+These indices are independent of the input assignments.
 Each polynomial starts with a term count. Each term gives a coefficient
 $c$ (code $2c$ if nonnegative, $-2c-1$ otherwise), then one natural
 exponent per endpoint and per input in that order. Sum all terms,

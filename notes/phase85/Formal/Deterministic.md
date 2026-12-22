@@ -9,6 +9,11 @@ X_u=\sum_{1\le m\le u,\ m\ \mathrm{odd}}
 \frac{2c_{\lambda(m)}}{m3^m},\qquad X=\lim_{u\to\infty}X_u.
 $$
 
+Absolute convergence follows from the bound on the pattern and the
+geometric majorant. Grouping terms by label therefore gives exactly
+A's sum Σ *cᵢWᵢ*, where *Wᵢ* is the sum of the unweighted logarithm
+terms with label *i*.
+
 [normal_of_truncated](../../../NormalityChecker/Phase85Deterministic.lean#L276)
 proves that *X* is normal in base *b* under the following one hypothesis for
 each nonzero integer *h*. Use [A §§1–2](../Efficient/README.md#1-the-finite-family)
@@ -33,6 +38,9 @@ cut, even when a block straddles it. It allows raw prefixes ending in a run
 of discarded starts. No hypothesis on the discarded phases is needed.
 Use [radix](../../../NormalityChecker/Phase85Mesh.lean#L19) at each base
 to deduce absolute normality if the premise holds at every base.
+The implication also admits constant patterns. For the all-ones
+pattern the sum is ln 2. Establishing the premise would prove its
+normality in the chosen base, which remains open.
 
 ## Proof
 
@@ -50,9 +58,9 @@ is bounded by *H*/((*u* + 1)3ᵘ) by summing the geometric majorant with
 1/*m* ≤ 1/(*u* + 1). For retained starts *uₙ* ≥ *N* and
 ⌊α*n*⌋ + *K* ≤ *uₙ* + *r* + 1. Hence
 
-$
+$$
 b^n3^K \le 9(u_n+1)3^{u_n}.
-$
+$$
 
 [restore](../../../NormalityChecker/Phase85Deterministic.lean#L184) gives
 the following bound for the full sum on *S* = [*aᵣ*, *M*).
@@ -96,6 +104,9 @@ premises with A's forecasts remains open in Lean.
 
 ## Hail replay
 
+Use an isolated checkout with its own copy of `.lake`. The commands
+write build files, so a symlink to another checkout would modify it.
+
 Base `9a6996b3483af4746026f9347a9f550b2ef4bad6`. On Hail, Lean 4.36.0,
 in an isolated copy of `~/phase85-lean-B` with the new source added,
 the five source blobs in replay order were `3682e4e4`, `9110f835`,
@@ -104,7 +115,8 @@ pre-85 dependencies are built. Compilation and kernel replay succeeded.
 All 45 declarations including generated names passed the axiom allowlist.
 The examples check the width transition, both sides of the first retained
 tick at shell 216 and the quantifiers for all bases. This is a module replay.
-Shared build units, audits and indexes remain with the coordinator.
+The integrated Hail build at `91de66b9` also passed the full audit.
+See the [independent review](../../../reviews/phase85/B-recheck-1.md).
 Cross-model review is not independent human peer review.
 
 ```bash
