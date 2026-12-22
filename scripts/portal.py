@@ -44,6 +44,7 @@ from urllib.parse import unquote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_external_inputs as external  # noqa: E402  (register of preprint sources)
 import lean_units  # noqa: E402  (build units of the Lean library)
+import reader_schema  # noqa: E402  (plain-language `blurb` field of the result registry)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/eldernos/MathematicsResearch"
@@ -2856,6 +2857,9 @@ def cmd_check(args):
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             errors.append(f"{path} is stale. Run python3 scripts/portal.py build")
     ids = check_registry(errors, warnings)
+    blurb_errors, blurb_warnings, _ = reader_schema.check_root(ROOT, strict=args.require_blurbs)
+    errors.extend(f"blurb: {e}" for e in blurb_errors)
+    warnings.extend(f"blurb: {w}" for w in blurb_warnings)
     registered = load_registry()[0]
     check_index_fields(registered, errors)
     check_group_leading(registered, errors)
@@ -2914,6 +2918,8 @@ def main(argv=None):
     c = sub.add_parser("check")
     c.add_argument("--strict", action="store_true", help="fail on missing manuscript files")
     c.add_argument("--skip-figures", action="store_true")
+    c.add_argument("--require-blurbs", action="store_true",
+                   help="every result needs a plain-language blurb, whatever docs/data/blurb-coverage.toml says")
     l = sub.add_parser("link")
     l.add_argument("id")
     l.add_argument("--commit")

@@ -23,6 +23,7 @@ Identifiers are editorial and permanent. The numeric suffix uses at least two di
 | --- | --- | --- |
 | `id` | yes | Identifier such as `ST-01`. The prefix fixes the family. SY, OP and GF record research preceding a manuscript release. |
 | `title` | yes | A short name of the result, readable without notation. |
+| `blurb` | by the [coverage ledger](#coverage-and-staged-migration) | A plain-language summary of at most 280 Unicode characters, on one TOML line directly after `title`. Read it as `result["blurb"]`. See [Plain-language blurb](#plain-language-blurb). |
 | `topic` | yes | One of the topic keys listed below. |
 | `group` | yes | Key of the subject group in `docs/data/groups.toml`. See [Subject groups](#subject-groups). |
 | `quantifiers` | yes | Shape of the conclusion, from the tags under [Quantifier tags](#quantifier-tags), in that order; `[]` when none applies. |
@@ -90,6 +91,57 @@ December 2026 by reading every statement; a typed relation was used only where t
 `stoneham`, `localized`, `weights`, `resonance`, `discrepancy`, `certificates`, `coverage`, `classical`, `counterexamples`.
 
 A result has one topic. Counterexamples and impossibility results keep the identifier of their family and use the `counterexamples` topic.
+
+## Plain-language blurb
+
+Every result may carry one `blurb`: a short account for a first reader, written once here and used by every generated view (the digest, the subject pages, the site and the search index). It is the only source of such text; a view never shortens the statement or composes its own summary. Rules, controls and import are in [`scripts/reader_schema.py`](../../scripts/reader_schema.py); the tests are [`scripts/test_reader_schema.py`](../../scripts/test_reader_schema.py), and `python3 scripts/portal.py check` runs the check on every build. The design, the controls and the migration steps are in [notes/phase86/Reader/Schema](../../notes/phase86/Reader/Schema/README.md).
+
+### Interface
+
+- `result["blurb"]` is a plain string, never a list or table, of at most 280 Unicode characters (code points, counted after the NFC normalization the field requires). Nothing is interpreted as Markdown, HTML or TeX.
+- The record stores it as an ordinary one-line TOML basic string on the line **directly after** `title`. The only escape is `\"` for a double quote, and a backslash never occurs in a blurb, so the spelling is unique: `blurb = "…"`. Single-quoted, multi-line, `\u` escaped and relocated forms are rejected, so that a patch can insert or replace the line without touching a byte elsewhere.
+- Identifiers, titles, statements, scopes, evidence labels, anchors, topics and groups are unchanged by the field. A blurb never supplies a premise, and it carries no identifier, link or status; the views print those beside it.
+
+### Editorial contract
+
+One or two sentences name the object, state the concrete conclusion and give the decisive qualification. A condition on which the conclusion depends is stated in words; the base or the rate is included when it matters. A result that rests on an unrefereed source says so, a computation says that it is finite, a pending or withdrawn result says that it is pending or withdrawn, and a result without a Lean theorem makes no claim of kernel verification. A blurb is reviewed against the statement and scope of its record by a specialist for the mathematics and by a first reader for clarity; a provisional or benchmark-facing blurb gets one further independent review. Cross-model review is not independent human peer review, and a blurb never says that a model, or anyone, solved a problem.
+
+The mechanical rules below are necessary, not sufficient. Each has a stable code in the messages of `reader_schema.py`.
+
+| Code | Rejects |
+| --- | --- |
+| `type`, `empty` | a value that is not a string, or only space |
+| `length`, `short` | more than 280 characters, or fewer than 40 |
+| `unicode-normalization`, `character`, `whitespace` | text not in NFC; control, format, bidirectional, separator, unassigned or non-BMP characters (so that code points and UTF-16 units agree); a combining mark first; a line break; leading, trailing or double space |
+| `markup` | a backtick, asterisk, underscore, bracket, brace or angle bracket, backslash, caret, tilde, dollar sign, vertical bar, hash, at sign or ampersand |
+| `url` | a link, `doi:` or `arXiv:` identifier (the views print the links) |
+| `project-code` | an unexpanded project code such as `LS-44`, `BA-337`, `BC-09` or `Q79`, a phase label, a CamelCase Lean name or `§` |
+| `inflation`, `model-claim`, `peer-review` | breakthrough, novel, solves, resolves, first-proof and similar language; an AI system named or credited; any mention of peer review |
+| `filler` | text about the entry (*this theorem shows*) instead of the conclusion |
+| `truncated`, `tone`, `sentences` | an ellipsis, no closing full stop, a start in lower case, a question or exclamation mark, more than two sentences |
+| `status` | a withdrawn, pending or computation result whose blurb does not say so; kernel or machine-verification claimed for a `paper`, `computation`, `pending` or `withdrawn` result (a negated clause such as *not yet checked in Lean* is not a claim) |
+| `provisional` | a result with an unrefereed `input_sources` entry whose blurb names no dependence (*depends on*, *relies on*, *if*, *preprint*, …) or calls itself unconditional |
+| `copy`, `number` | the title, or a truncated copy of the first sentence of the statement; a number that occurs in none of the title, statement and scope |
+| `duplicate` | the same blurb on two results |
+
+### Coverage and staged migration
+
+A blurb that is present is always validated. A blurb is *required* for a result when it lies in a range of `docs/data/blurb-coverage.toml`, when that ledger says `complete = true`, or when `python3 scripts/portal.py check --require-blurbs` is run. Without a ledger nothing is required and a warning says so.
+
+~~~toml
+complete = false        # set to true when every result has a blurb: afterwards every new result needs one
+
+[[range]]               # inclusive, per family; the ranges must not overlap
+family = "LS"
+first = 44
+last = 50
+~~~
+
+A range may be added only in the commit that imports the blurbs of that range, so a required blurb can never be missing at any commit. A range is never removed. Statuses `pending` and `withdrawn` need a blurb like any other.
+
+### Keyed import
+
+`python3 scripts/reader_schema.py import patch.json` reads a JSON object whose keys are result identifiers and whose values are blurbs, validates every entry against the record it names, and inserts the single `blurb = "…"` line after each title. It is a dry run unless `--write` is given, rejects the whole patch on any error, refuses to replace an existing different blurb unless `--replace` is given, preserves the line ending of each file, and proves before writing that deleting the inserted lines restores every byte of every touched file. `reader_schema.py merge` joins patches over disjoint ranges, `export` writes the current blurbs as a patch, `missing` lists the results still without one, and `fingerprint --check` shows that identifiers and every other field of every baseline record are unchanged.
 
 ## External sources
 

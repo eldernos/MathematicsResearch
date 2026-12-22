@@ -1,0 +1,544 @@
+{
+ "blurb_controls": [
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: two plain sentences",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time. Every bounded non-constant integer weighting gives a sum normal in every base.",
+   "expect": []
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: exactly 280 characters",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time, and every bounded non-constant weighting gives a sum normal in every base, with xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.",
+   "expect": []
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "t",
+   "statement": "1/(mˢbᵐ) discrepancy 1/3 and 7 in base 3 via the labels π",
+   "scope": "",
+   "name": "accept: π, superscripts and a fraction",
+   "blurb": "The sum of 1/(mˢbᵐ) over the stated m has discrepancy tending to 1/3 or 7 in base 3, and π appears only through the labels.",
+   "expect": []
+  },
+  {
+   "status": "withdrawn",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: withdrawn result says so",
+   "blurb": "This statement about the odd series was withdrawn after a gap was found in the main estimate of its proof.",
+   "expect": []
+  },
+  {
+   "status": "pending",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: pending result says so",
+   "blurb": "A formal proof for the odd series is pending; the written argument has not yet been checked by machine.",
+   "expect": []
+  },
+  {
+   "status": "computation",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: computation says finite",
+   "blurb": "A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.",
+   "expect": []
+  },
+  {
+   "status": "paper",
+   "provisional": true,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: provisional names its dependence",
+   "blurb": "The conclusion for the odd series depends on an unrefereed preprint and holds only if that source is correct in every base.",
+   "expect": []
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "accept: negated formal claim on a paper result",
+   "blurb": "The odd series is normal in every base, but the proof is on paper and has not been checked in Lean.",
+   "expect": []
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: 281 characters",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time, and every bounded non-constant weighting gives a sum normal in every base, with xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.",
+   "expect": [
+    "length"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: too short",
+   "blurb": "Normal in every base.",
+   "expect": [
+    "short"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: project code",
+   "blurb": "The labels of LS-44 sort the odd terms of a logarithm series into infinite classes in polynomial time for every base.",
+   "expect": [
+    "number",
+    "project-code"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: phase label and Lean name",
+   "blurb": "Phase 85 proves it, and Phase85Deterministic gives the odd series a labelling in time polynomial in its index.",
+   "expect": [
+    "number",
+    "project-code"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: markdown emphasis",
+   "blurb": "A procedure sorts the odd terms of a *logarithm* series into infinite classes in polynomial time, normal in every base.",
+   "expect": [
+    "markup"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: TeX",
+   "blurb": "A procedure sorts the odd terms of a logarithm series, with weights $2/(m 3^m)$, into infinite classes in polynomial time.",
+   "expect": [
+    "markup"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: table pipe",
+   "blurb": "A procedure sorts the odd terms | of a logarithm series into infinite classes in polynomial time for every base.",
+   "expect": [
+    "markup"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: HTML entity or ampersand",
+   "blurb": "A procedure sorts the odd terms &amp; the even terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "markup"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: link",
+   "blurb": "A procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time, see https://example.org for more.",
+   "expect": [
+    "url"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: no final stop (truncated)",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time and",
+   "expect": [
+    "truncated"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: ellipsis",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time...",
+   "expect": [
+    "truncated"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: starts mid-sentence",
+   "blurb": "and sorts the odd terms of a logarithm series into infinite classes in polynomial time for every base here.",
+   "expect": [
+    "truncated"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: three sentences",
+   "blurb": "A procedure sorts the odd terms. It runs in polynomial time. The sums are normal in every base. Nothing more is claimed here.",
+   "expect": [
+    "sentences"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: repeats the title",
+   "blurb": "Polynomial-time labels for a partition of the odd series.",
+   "expect": [
+    "copy"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: truncated copy of the statement",
+   "blurb": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)).",
+   "expect": [
+    "copy",
+    "markup"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: number absent from the record",
+   "blurb": "A deterministic procedure labels each odd index in time of order m to the power 9 and every bounded weighting is normal.",
+   "expect": [
+    "number"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: kernel claim on a paper result",
+   "blurb": "The odd series is normal in every base, and the proof is kernel-verified for every bounded non-constant weighting.",
+   "expect": [
+    "status"
+   ]
+  },
+  {
+   "status": "withdrawn",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: withdrawn result without the word",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "status"
+   ]
+  },
+  {
+   "status": "pending",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: pending result without a cue",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "status"
+   ]
+  },
+  {
+   "status": "computation",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: computation without a finite cue",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "status"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": true,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: provisional result without its dependence",
+   "blurb": "A deterministic procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "provisional"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": true,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: provisional result called unconditional",
+   "blurb": "An unconditional classification of the odd series relies on an unrefereed preprint and holds in every base here.",
+   "expect": [
+    "provisional"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: a model solved a problem",
+   "blurb": "Claude solved the problem of sorting the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "inflation",
+    "model-claim"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: inflation",
+   "blurb": "A breakthrough procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "inflation"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: peer review",
+   "blurb": "The peer-reviewed procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "peer-review"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: talks about the entry",
+   "blurb": "This theorem shows that the odd terms of a logarithm series can be sorted into infinite classes in polynomial time.",
+   "expect": [
+    "filler"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: exclamation mark",
+   "blurb": "A procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time!",
+   "expect": [
+    "tone",
+    "truncated"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: no-break space",
+   "blurb": "A procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "character"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: zero-width space",
+   "blurb": "A procedure sorts the odd​terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "character"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: emoji",
+   "blurb": "A procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time 😀.",
+   "expect": [
+    "character"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: decomposed accent",
+   "blurb": "A procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time for Erdös sums.",
+   "expect": [
+    "unicode-normalization"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: double space",
+   "blurb": "A procedure sorts the odd terms of a logarithm series  into infinite classes in polynomial time.",
+   "expect": [
+    "whitespace"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: leading space",
+   "blurb": " A procedure sorts the odd terms of a logarithm series into infinite classes in polynomial time.",
+   "expect": [
+    "whitespace"
+   ]
+  },
+  {
+   "status": "paper",
+   "provisional": false,
+   "title": "Polynomial-time labels for a partition of the odd series",
+   "statement": "One deterministic algorithm labels each positive odd index m in time m^(7+o(1)) and space m^(2+o(1)). For each fixed label the count through X has order X/(log X)^(1/3). After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum.",
+   "scope": "Paper proof for zero background. No result for the constant pattern restoring ln 2 follows.",
+   "name": "reject: line break",
+   "blurb": "A procedure sorts the odd terms of a logarithm series\ninto infinite classes in polynomial time.",
+   "expect": [
+    "character"
+   ]
+  }
+ ],
+ "patch_controls": [
+  {
+   "name": "duplicate key",
+   "patch": "{\"LS-01\": \"A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.\", \"LS-01\": \"A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.\"}",
+   "error": "twice"
+  },
+  {
+   "name": "not an object",
+   "patch": "[\"LS-01\"]",
+   "error": "non-empty JSON object"
+  },
+  {
+   "name": "empty object",
+   "patch": "{}",
+   "error": "non-empty JSON object"
+  },
+  {
+   "name": "key is not an identifier",
+   "patch": "{\"ls-01\": \"A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.\"}",
+   "error": "not a result identifier"
+  },
+  {
+   "name": "leading zero in identifier",
+   "patch": "{\"LS-001\": \"A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.\"}",
+   "error": "not a result identifier"
+  },
+  {
+   "name": "value is not a string",
+   "patch": "{\"LS-01\": 5}",
+   "error": "must be a string"
+  },
+  {
+   "name": "NaN constant",
+   "patch": "{\"LS-01\": NaN}",
+   "error": "non-JSON constant"
+  },
+  {
+   "name": "trailing comma",
+   "patch": "{\"LS-01\": \"A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.\",}",
+   "error": "not valid JSON"
+  },
+  {
+   "name": "byte order mark",
+   "patch": "﻿{\"LS-01\": \"A finite computation certifies the stated classes of the odd series; nothing is claimed beyond the listed cases.\"}",
+   "error": "byte order mark"
+  }
+ ]
+}
