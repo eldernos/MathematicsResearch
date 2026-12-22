@@ -287,3 +287,4 @@ public import NormalityChecker.Phase85Mesh
 public import NormalityChecker.Phase85Normality
 public import NormalityChecker.Phase85Patterns
 public import NormalityChecker.Phase85Potential
+public import NormalityChecker.Phase86EqualRate

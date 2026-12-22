@@ -35,3 +35,4 @@ import NormalityChecker.Phase85Mesh
 import NormalityChecker.Phase85Normality
 import NormalityChecker.Phase85Patterns
 import NormalityChecker.Phase85Potential
+import NormalityChecker.Phase86EqualRate

@@ -67,7 +67,8 @@ run_cmd do
     `NormalityChecker.Phase85Mesh,
     `NormalityChecker.Phase85Normality,
     `NormalityChecker.Phase85Patterns,
-    `NormalityChecker.Phase85Potential]
+    `NormalityChecker.Phase85Potential,
+    `NormalityChecker.Phase86EqualRate]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

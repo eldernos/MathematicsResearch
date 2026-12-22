@@ -248,6 +248,7 @@ roots = [
   "NormalityChecker.Phase85Normality",
   "NormalityChecker.Phase85Patterns",
   "NormalityChecker.Phase85Potential",
+  "NormalityChecker.Phase86EqualRate",
 ]
 
 [[lean_lib]]

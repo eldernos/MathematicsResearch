@@ -79,6 +79,7 @@ modules = [
   "Phase83ShellAssembly",
   "Phase84ConcreteMean",
   "Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential",
+  "Phase86EqualRate",
   "LocalizedCertificateModulus", "LocalizedDenominatorPrimes", "LocalizedJoint",
   "LocalizedJointStatements", "LocalizedSignedAxis",
   "LocalizedCertificate", "LocalizedCertifiedNormal", "LocalizedClearing", "LocalizedDiscrepancy", "LocalizedExamples",
