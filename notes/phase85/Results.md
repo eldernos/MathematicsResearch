@@ -1,7 +1,9 @@
 # Phase 85 · Results ledger
 
-*Baseline 22 December 2026 · Coordinator-owned record for `research/phase-85-efficient-partitions`.*
-*Cross-model review is not independent human peer review. Finite computations establish only their stated finite facts. Every Phase 85 claim below is Open until its independent review is integrated.*
+*Research checkpoint 22 December 2026 · Coordinator-owned record for `research/phase-85-efficient-partitions`.*
+*Cross-model review is not independent human peer review. Finite computations establish only their stated finite facts. The seven registered results are LS-44 through LS-50. The synchronized controls give BA-337. No benchmark status changed.*
+
+The digits of the original constants remain open. For a guide to the distinct conclusions, see the [deterministic partition](Efficient/README.md), [random law](Formal/README.md), [conditional transfer](Formal/Deterministic.md), [common labelling](Common/README.md), [mixed characters](Mixed/README.md), [field algorithm](Field/README.md) and [recombination limit](Recombination/README.md).
 
 ## 1. Dispatch identity
 
@@ -15,7 +17,7 @@
 | Ledger baseline | `dcde1c9b03b48c7392775475128fd01a527c7ad1` (tree `81dae210ece594f944c87769b5c52e0122e94411`) |
 | First research checkout on Hail | `88ea2dba451de0e032d1fc8272bbb58ce3eeadde` (tree `078e0d385c1c2071e55e21058e6b465341afa6ed`), clean detached full history, 21 tags, matching main and unchanged Lake manifest |
 
-## 2. Baseline inventory
+## 2. Baseline and integrated inventory
 
 The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt counts from Git objects at `dcde1c9b`. All 797 result IDs on main remain present. The 56 additions comprise 5 CC, 28 GF and 23 LS results. All 120 benchmark entries retain the same evidence labels across the two snapshots. The Phase 84 metadata date alone does not establish when each entry last received an evidence review.
 
@@ -41,6 +43,8 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | Baseline audit reports zero discrepancies | Finite certificate | `0d2aca3c` → `1f691a5b` | [Baseline accepted](../../reviews/phase85/H-review.md) at `5e9d892c`. Forced discrepancy now exits 1 in both modes | — | Compare the final verification commit separately |
 
 ## 4. Correction history
+
+- **22 December 2026.** The [merge audit](../../reviews/phase85/MergeReadiness.md) checked the integrated sources at `ece79b11`. The proof map was regenerated at `7ab8b58f`. Both B builders used OpenAI Astra 6.3 and the two reviewers used Anthropic Opus 5.5, as recorded in the coordinator’s task assignments. The [source review](../../reviews/phase85/ExternalInputs.md) led to corrected locators at `24c1b0d7`, without changing publication status. The running review covers nonexempt commits through its source snapshot. The subsequent proof lock and verification receipt belong to the next ledger update.
 
 - **22 December 2026.** An empty residue class in Common §3(d) costs at most twice the square of the window parameter, within the stated bound. At stage 216, Mixed admits only codes of length at most seven, while even a relaxed parser for two nonempty polynomials needs ten bits. Hail confirmed the large-base empty-grid example, the stride comparisons and the minimum length over all 2,047 binary strings through length ten. Only eventual coverage of each fixed marginal test is used.
 
