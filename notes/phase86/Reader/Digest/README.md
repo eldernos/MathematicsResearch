@@ -81,12 +81,15 @@ The generator also escapes every Markdown-active character (`\ ` `` ` `` `* _ [ 
 
 | Check | Result |
 | --- | --- |
-| `python -m unittest scripts/test_reader_digest.py` (Windows, Python 3.14) | 38 tests OK (see the Hail receipt below) |
+| `python3 -B -m unittest scripts/test_reader_digest.py` at `1c99c74b` | 38 tests OK on Windows (Python 3.14, markdown-it-py 4.0) and on Hail (Python 3.14.4, markdown-it-py 3.0) |
 | Live check, no blurbs | 860 results, all pending; 66 pages; largest `docs/digest/phases.md` 195,695 bytes; 3.65 MB in total; 0 errors |
 | Live check, a 279-character blurb full of escapable characters on every record (test overlay) | 67 pages (the phase index splits into 3 parts); largest 198,119 bytes; 0 errors; second generation byte-identical |
 | Scratch export of the base with the patch applied: `portal.py build`, `portal.py check --skip-figures` | `Portal verified: 860 registered results, 665 Markdown files`. The portal's own link, anchor and identifier-mention checks pass on the digest |
 | The same, after an orphan `subjects/denominators-2.md` was added | `check` reports it as a stale generated page; `build` removes it |
-| The same, with `blurb = …` inserted into every record of the scratch copy's registry (simulating the backfill) | build and `check --strict-blurbs` pass (see below) |
+| The same, with `blurb = …` inserted into every record of the scratch copy's registry (simulating the backfill) | `portal.py check --strict-blurbs` and `reader_digest.py check --strict --on-disk` pass: 860 of 860 with a blurb, 67 pages, largest 195,392 bytes |
+| Hail, a full-history clone at `1c99c74b` with the patch applied and committed locally (never pushed) | `portal.py build` writes the 66 digest pages and `scripts/README.md`; a second build writes nothing; `portal.py check` (figures included) prints `Portal verified: 860 registered results, 665 Markdown files`; `--strict-blurbs` reports 860 missing blurbs, as expected before backfill |
+| Cross-platform stability | The 66 pages built on Windows and on Hail are byte-identical (per-file SHA-256 lists agree) |
+| Hail, `python3 -B -m unittest discover -s scripts -p "test_*.py"` at `1c99c74b` | 1,089 tests, 5 skipped, 2 errors: `test_proof_index` (setUpClass) and `test_proof_lineage.test_chronology`, both `notes source set differs from pin`. At the base `17e08383` both pass. The errors come only from this new note under `notes/`; refreshing the proof-index lock at closing step 7 clears them |
 
 The scratch export was never committed, and the registry of this branch is unchanged (the live tests hash `docs/registry`, `docs/results.md` and `docs/data` before and after).
 
