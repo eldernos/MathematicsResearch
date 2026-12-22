@@ -137,11 +137,17 @@ def _contains_credential(text: str, key: str) -> bool:
     if not key or not text:
         return False
     raw = key.encode("utf-8")
-    needles = (
-        key.lower(), raw.hex(),
-        base64.b64encode(raw).decode("ascii").rstrip("=").lower(),
-        base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=").lower(),
-    )
+    needles = {key.lower(), raw.hex()}
+    # Each Base64 character consumes six bits. Match only characters wholly
+    # inside the key, since both neighbouring bytes may belong to a wrapper.
+    for offset in range(3):
+        padded = bytes(offset) + raw
+        start = (8 * offset + 5) // 6
+        stop = 8 * len(padded) // 6
+        for encode in (base64.b64encode, base64.urlsafe_b64encode):
+            fragment = encode(padded)[start:stop]
+            if fragment:
+                needles.add(fragment.decode("ascii").lower())
     # JSON and shell quoting have already been decoded at their respective boundaries.
     # Check before each pass too, as the key itself may contain literal escapes.
     for _ in range(5):
@@ -1325,7 +1331,7 @@ def check_release(
                 isinstance(e, dict)
                 and e.get("id") == meta.get("id")
                 and e.get("version") == meta.get("version")
-                and e.get("archived") is not True
+                and e.get("archived", False) is False
                 for e in papers
             ):
                 raise Refusal(

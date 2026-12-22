@@ -34,4 +34,8 @@ Hail Linux, Python 3.14.4 and Git 2.53.0, dedicated temporary directory with iso
 
 During development the reparse mock needed the new descriptor keyword, an unquoted escape reached the mocked transport after tokenization, and an unclosed synthetic HTTP error produced a cleanup warning. The final tests cover each correction.
 
-**Next check.** A fresh reviewer from a different provider should replay the exact committed revision and challenge all five previous findings, including swapped ancestors, alternate encodings, competing responses, interrupted storage and retry blocking. Recheck any material change. The coordinator owns review assignment, author decisions and the separate release gates.
+## Revision after independent review
+
+The [first review](../../../reviews/phase85/G2-review.md) found that wrapping a key inside an encoded value could defeat the original check. The repair searches for the six-bit groups entirely within the key at each of the three byte offsets, in both Base64 alphabets. Boundary groups depend on neighboring data and are omitted. This conservative test can refuse unrelated strings with a matching interior fragment. It does not claim to detect arbitrary transformations. The legacy manifest helper now also requires an absent or strictly false archive flag.
+
+The new mocked regression covers bare and prefixed values, a policy document, a user prefix, both alphabets, padded and unpadded representations and the eight-character minimum. Each case requires refusal before transport. The Hail driver above passed 78 tests in each mode and matched both output streams for all ten synthetic choices. The revised SHA-256 digests are `0ede43af060ec0d8509e05039e71f41e3fba84ebbaa2494dfb6d45113660f472` for the publisher and `502f5a86fb88da7025f7504337ea86dcbf5ce19f9cf888e27c6123f3e1a707cd` for the tests. Fresh independent review is required before live use.

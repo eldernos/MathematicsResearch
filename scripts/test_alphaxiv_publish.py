@@ -1961,6 +1961,22 @@ class Phase85PublisherTests(unittest.TestCase):
             with self.assertRaisesRegex(ap.Refusal, "outbound form field contains credential material"):
                 ap.upload(b"%PDF-1", self.key)
 
+    def test_wrapped_credentials_blocked_before_upload(self):
+        url = "https://storage.googleapis.com/slot"
+        for key in (self.key, "a?>?a?>?"):
+            for encode in (base64.b64encode, base64.urlsafe_b64encode):
+                for prefix in (b"", b"x", b"xy", b"user:", b'{"conditions":[{"key":"'):
+                    suffix = b'"}]}' if prefix.startswith(b"{") else b""
+                    value = encode(prefix + key.encode() + suffix).decode("ascii")
+                    for arg in (f'-F "policy={value}"', f'-H "X-Upload-Token: {value.rstrip("=")}"'):
+                        with self.subTest(prefix=prefix, encoding=encode.__name__, length=len(key)):
+                            with mock.patch.object(ap, "tool", return_value=f"curl {url} {arg}"), \
+                                    mock.patch.object(ap, "_read_reply") as transport:
+                                with self.assertRaisesRegex(ap.Refusal, "credential material"):
+                                    ap.upload(b"%PDF-1", key)
+                                transport.assert_not_called()
+        self.assertFalse(ap._contains_credential(base64.b64encode(b'{"valid":true}').decode(), self.key))
+
     def test_interrupted_upload_and_post_call_failures(self):
         for i, target in enumerate(("upload", "tool", "parse_outcome", "classify_outcome", "build_result_record")):
             with self.subTest(target=target):
