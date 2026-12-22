@@ -1,4 +1,4 @@
-# An executable partition with absolutely normal linear combinations
+# A computable partition with absolutely normal linear combinations
 
 **Kernel-verified.** Bin assigns a natural number λ(*m*) to each positive odd *m*.
 For every integer base *b* ≥ 2 and every bounded, nonconstant integer
@@ -9,10 +9,16 @@ X_c=\sum_{m\ge1,\ m\ {\rm odd}}
     \frac{2c_{\lambda(m)}}{m3^m}.
 $$
 
+The Lean program terminates, but its first nontrivial shell is far
+beyond a practical run. Every positive odd slot below 3²¹⁶ has label
+zero. The first occurrence of label 1 is at 3²¹⁶ or 3²¹⁶ + 2.
+The [independent controls](../../../reviews/phase86/A-review.md)
+verify this boundary without computing the first large search.
+
 The same λ works simultaneously for every *b* and *c*. In particular *c* need
 not be computable. Each label occurs infinitely often. The indicator of
 any nonempty proper subset gives an absolutely normal subsum, including
-the singleton {0}. The bound on the row gives absolute convergence by
+the singleton {0}. **Paper deduction.** The bound on the row gives absolute convergence by
 [the Phase 85 majorant](../../../NormalityChecker/Phase85Deterministic.lean),
 so grouping by label gives the equivalent expression Σᵢ *cᵢWᵢ*.
 Here *Wᵢ* sums the positive terms with label *i*. The precise
@@ -201,7 +207,7 @@ are eventually visible since *w* tends to infinity. The equality
 
 ## Controls and limits
 
-* In `tiny_tree` each of two width-two blocks has first label 0 or 1,
+* In the toy `tiny_tree`, the omitted start and partial read are stipulated. This checks the tree and tie rule independently of the observation code. Each of two width-two blocks has first label 0 or 1,
   determining its other slot. Raw start 1 is discarded. Start 0
   scores one exactly if both first slots are zero, so the second block
   is unfinished at the observation cut. Resampling block zero gives
@@ -283,7 +289,7 @@ with a clean source tree and the identical `NormalityChecker` tree
 `f968fa5989b468039d08d55f3ede4b34757e7819`. The intervening diff
 contains only documentation and the verification receipt. The verified
 source and replay script are pinned at
-`603b50614c71b5b58516c0bee9710e6b8d84123c`.
+`7d8b93a846db1b4971132586c6882c56ce922562`.
 
 With the Phase 85 dependencies already built and the nine sources
 in place, run from the isolated checkout root on Hail.

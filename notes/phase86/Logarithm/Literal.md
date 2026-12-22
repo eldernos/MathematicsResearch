@@ -127,6 +127,15 @@ Indeed each inverse map is $w=b/(b+1)-d_b z$, a contraction
 with denominator factor $b+1$. The last factor two is undone
 by choosing the sign at the nearest integer. Thus one can take
 $C_r=1$ and $D=2\prod_{j=0}^r(2^{2^j}+1)$ for all depths up to $r$.
+At depth zero the branch centers are 0 and 2/3. Inductively,
+pulling either center at the next depth back through one inverse
+multiplies its denominator by at most the current factor $b+1$
+and cannot enlarge the radius. The distance fold adds the factor
+two. For a fixed depth the resulting denominator multiplier is
+constant. For the ordinary measure, absorb it by using the stronger
+bound with exponent strictly below 6 from the integral above and
+taking the start sufficiently late. Under S include its prime factors
+in the fixed set before choosing the onset.
 There are only finitely many rational centers for fixed depth, so
 $D$ can be a common multiple, independent of the trajectory. The
 arithmetic estimate gives $v+sm\le\nu v+O_r(1)$ for late starts.

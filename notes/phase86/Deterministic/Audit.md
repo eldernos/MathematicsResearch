@@ -2,7 +2,7 @@
 
 Hail, Lean 4.36.0. The [replay script](replay.sh) exited successfully
 on the nine source blobs in commit
-`603b50614c71b5b58516c0bee9710e6b8d84123c`. Each reported hash matches
+`7d8b93a846db1b4971132586c6882c56ce922562`. Each reported hash matches
 the corresponding Git blob. This replay covers these modules on the
 built Phase 85 dependencies. The [proof and scope](README.md) describe
 the algorithm and the distinction from the LS-44 stream.

@@ -27,8 +27,10 @@ threshold, or recurrence of a specified ternary digit is asserted.
 
 The threshold itself is classical. For $b=2$ it is the Dubickas
 threshold for the limsup of $\|b^n x\|$ for irrational $x$.
-See [Akiyama and Kaneko, arXiv:1911.06170, equation (1.1), p. 3
-and Theorem 3.1, p. 9](https://arxiv.org/pdf/1911.06170#page=3).
+The limsup result is due to A. Dubickas, *On the distance from a
+rational power to the nearest integer*, J. Number Theory 117 (2006),
+222–239. See [Akiyama and Kaneko, arXiv:1911.06170v6, equation (1.1), p. 3
+and Theorem 3.1, p. 9](https://arxiv.org/pdf/1911.06170v6#page=3).
 Their finite spectrum values are the levels below. A qualitative
 limsup does not specify how many visits occur before a given cutoff.
 Here the time and the target width vary together. This argument
@@ -85,7 +87,7 @@ Q=2^{v+1}\prod_{j=0}^{i}(2^{2^j}+1)
   =2^{v+1}(2^{2u}-1).
 ~~~
 
-The fold chooses the sign relative to a nearest integer to $2^va$.
+For a singleton run the bound on the next sample index follows directly from $v+u<6v+19u$. For runs of at least two samples use the approximation above. The fold chooses the sign relative to a nearest integer to $2^va$.
 No reduction of $P/Q$ is required. Apply the all-denominator estimate
 $|a-P/Q|>Q^{-6}$ for all sufficiently large $Q$. Since $Q\ge2^p$,
 one onset suffices for every depth. It follows that
@@ -94,7 +96,7 @@ one onset suffices for every depth. It follows that
 v+um<6v+13u+6\le 6v+19u.
 ~~~
 
-Charge an empty run by the same upper bound. At a descent the next
+An empty run does not advance the sample index and satisfies the same upper bound. At a descent the next
 first sample is exactly one old spacing after the previous run's
 last sample. If the process terminates at depth $i$, the final sample
 is followed by at most $u-1$ unsampled positions. Thus $t+1$ is at
@@ -116,7 +118,7 @@ at least $1+A\log_2 N$. Then $2^{-2s}\le N^{-A}/4$ and
 $R=36^{r+1}$ is at most a fixed power of $\log N$ times a constant
 depending on $A$. Take an integer $p_0$ above the common onset and
 at least four. Use consecutive disjoint intervals
-$[p_j,p_{j+1})$ with $p_{j+1}=3Rp_j$. Each contains a hit, since
+$[p_j,p_{j+1})$ with $p_{j+1}=3Rp_j$. Count only intervals with $3Rp_j\le N$. Each contains a hit, since
 $3Rp_j>R(p_j+4)$. At least $\lfloor\log(N/p_0)/\log(3R)\rfloor$
 intervals fit. For exponential tolerance take instead the least
 power of two $s\ge1+N^\delta$. Then $R=O(N^{\delta\log_2 36})=o(N)$,

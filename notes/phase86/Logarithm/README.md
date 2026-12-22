@@ -10,6 +10,13 @@ tends to infinity. This also supplies common hits of both literal
 heads. **Open** are the positive fraction required by LS-46, positive
 lower bit frequencies and infinitely many ternary ones.
 
+**Moving thresholds.** The [uniform waiting bound](Moving.md) also
+gives at least a constant times log *N* / log log *N* simultaneous
+visits by time *N* when the two thresholds approach the classical
+Dubickas level θ and 3θ − 1 from below with respective errors
+*N*⁻ᴬ and 3*N*⁻ᴬ for any fixed *A* > 0. This deduction uses no
+smooth-denominator preprint. It does not give a visit at θ itself.
+
 **Surrogates.** Sections 1–2 locate the transition in interval width,
 give an exact integer test and a separate exclusion region. Section
 3 shows how a single displacement can prescribe **any** first $M$
