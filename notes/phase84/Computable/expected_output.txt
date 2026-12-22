@@ -1,0 +1,6 @@
+C2 joins, signed division, zero pole, certified unit controls OK
+schedule r=0..64 births [0, 24, 36, 48, 60] starts 2982 empty 3
+toy starts [(18, 10, 19), (19, 10, 19), (20, 12, 21), (21, 12, 21), (22, 14, 23), (23, 14, 23)]
+past (1, 0, 0) nonzero 1152 tied tests 64 winner (1, 0, 1, 1) score units 18157256263 of 68719476736
+past (0, 1, 0) nonzero 1152 tied tests 64 winner (1, 0, 0, 0) score units 20934529449 of 68719476736
+all finite controls passed
