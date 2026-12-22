@@ -36,8 +36,8 @@ Figures are those of the Phase 84 receipt. Package H verifies them anew.
 | C · Common/ | One labelling for ln 2, ln 3 and π, all proper unions | LS-42, one series at a time | none | Open | — | — | — | Common index shells and window |
 | D · Mixed/ | Joint normality across the three sources | none across sources | none | Open | — | — | — | Latest-active-window estimate |
 | E · Field/ | Decidable normality on a symbolic computable field | LS-33, LS-39 §6, BA-330 | none | Open | — | — | — | Presentation and decision procedure |
-| F · Recombination/ | One new inequality for unchanged ln 2 | LS-41, no advance | none | Open | — | — | — | Joint test that surrogates fail |
-| G · ReleaseEng/ | Publisher repair and controlled release of the corrected sequel | Phase 84 recheck: REVISE on four findings | none | — | — | — | — | Four repairs, fresh recheck, author decisions |
+| F · Recombination/ | One new inequality for unchanged ln 2 | LS-41 and GF-322 | Proposed two-series obstruction at each sufficiently large selected scale, with rational targets 1 and 1/3 | Open pending review | `860efca4` → `37e8db6d` | Surrogates violate initialization. No original-digit bound | — | A positive proportion of starts away from the seam using the actual numerators |
+| G · ReleaseEng/ | Publisher repair and controlled release of the corrected sequel | Phase 84 recheck: REVISE on four findings | Author decisions received privately, no upload | — | — | Engineering and artifact reviews pending | — | Verify repairs, final build and release gates |
 | H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | none | — | — | — | — | Independent baseline |
 
 ## 4. Correction history
