@@ -1081,11 +1081,11 @@ theorem Ureal_sub_theta_le (u : ℕ) (ω : Om) :
         field_simp
         ring
 
-/-- **Phase error of the truncation.** The truncated observation of the start `s` of shell `r`
-differs from the phase of the real series by at most
-`2π · 3^s / ((u + 1) 3^u)` with `u = uc r s`. Since `u ≈ s - r + K_r`, this is **not** small
-(`3^{s-u} ≳ 3^{r-K_r}`): the transfer to the actual series is *not* a consequence of the
-truncation and is recorded as an open paper hypothesis (see the README). -/
+/-- **Phase error of the truncation (pointwise form).** The truncated observation of the start `s`
+of shell `r` differs from the phase of the real series by at most
+`2π · 3^s / ((u + 1) 3^u)` with `u = uc r s`. The factor `1 / (u + 1)` is the denominator of
+`a_m = 2 / (m 3^m)` and is *not* discarded: since `u + 1 ≥ s - r ≥ 3^r / 2` it cancels the
+factor `3^{r+1-K_r}` coming from `3^s / 3^u`, see `Zs_sub_real_shell_le`. -/
 theorem Zs_sub_real_le (r s : ℕ) (ω : Om) :
     ‖phase (-((3 : ℝ) ^ s * Ureal ω)) - Zs r s ω‖ ≤
       2 * Real.pi * ((3 : ℝ) ^ s * (1 / (((uc r s : ℝ) + 1) * 3 ^ uc r s))) := by
@@ -1099,6 +1099,89 @@ theorem Zs_sub_real_le (r s : ℕ) (ω : Om) :
       abs_of_nonneg (by positivity)]
   rw [this]
   gcongr
+
+
+theorem two_mul_succ_le_pow3 (r : ℕ) : 2 * r + 1 ≤ 3 ^ r := by
+  induction r with
+  | zero => simp
+  | succ n ih => rw [pow3_succ]; omega
+
+/-- Integer arithmetic of the upper cut on a shell `r ≥ 4`: `3^r ≤ 2 (u + 1)`, `s + K ≤ u + r + 1`
+and `u ≤ s`, where `u = uc r s`. -/
+theorem uc_facts {r s : ℕ} (hr : 4 ≤ r) (hs1 : 3 ^ r ≤ s) :
+    3 ^ r ≤ 2 * (uc r s + 1) ∧ s + Kc r ≤ uc r s + (r + 1) ∧ uc r s ≤ s := by
+  have h := two_mul_succ_le_pow3 r
+  have hK := four_Kc_le hr
+  unfold uc Bc
+  omega
+
+/-- **Uniform shell bound for the real series.** For every `r ≥ 4`, every start `s ≥ 3^r` of the
+shell `r` (safe or not) and every outcome,
+`‖e(-3^s U) - Z_s‖ ≤ 12 π / 3^{K_r}`, where `U = Ureal ω` and `Z_s = Zs r s ω`. -/
+theorem Zs_sub_real_shell_le {r s : ℕ} (hr : 4 ≤ r) (hs1 : 3 ^ r ≤ s) (ω : Om) :
+    ‖phase (-((3 : ℝ) ^ s * Ureal ω)) - Zs r s ω‖ ≤ 12 * Real.pi / (3 : ℝ) ^ Kc r := by
+  obtain ⟨h1, h2, -⟩ := uc_facts hr hs1
+  refine (Zs_sub_real_le r s ω).trans ?_
+  set u := uc r s with hu
+  have hu0 : (0 : ℝ) < (u : ℝ) + 1 := by positivity
+  have h3u : (0 : ℝ) < 3 ^ u := by positivity
+  have h3K : (0 : ℝ) < 3 ^ Kc r := by positivity
+  have hA : (3 : ℝ) ^ s * 3 ^ Kc r ≤ 3 ^ u * (3 * 3 ^ r) := by
+    calc (3 : ℝ) ^ s * 3 ^ Kc r = 3 ^ (s + Kc r) := (pow_add _ _ _).symm
+      _ ≤ 3 ^ (u + (r + 1)) := pow_le_pow_right₀ (by norm_num) h2
+      _ = 3 ^ u * (3 * 3 ^ r) := by ring
+  have hB : (3 : ℝ) ^ r ≤ 2 * ((u : ℝ) + 1) := by exact_mod_cast h1
+  have key : (3 : ℝ) ^ s * (1 / (((u : ℝ) + 1) * 3 ^ u)) ≤ 6 / 3 ^ Kc r := by
+    rw [mul_one_div, div_le_div_iff₀ (by positivity) h3K]
+    calc (3 : ℝ) ^ s * 3 ^ Kc r ≤ 3 ^ u * (3 * 3 ^ r) := hA
+      _ ≤ 3 ^ u * (3 * (2 * ((u : ℝ) + 1))) := by gcongr
+      _ = 6 * (((u : ℝ) + 1) * 3 ^ u) := by ring
+  calc 2 * Real.pi * ((3 : ℝ) ^ s * (1 / (((u : ℝ) + 1) * 3 ^ u)))
+      ≤ 2 * Real.pi * (6 / 3 ^ Kc r) := by gcongr
+    _ = 12 * Real.pi / (3 : ℝ) ^ Kc r := by ring
+
+/-- The phase of the real series and the stitched truncated process are asymptotically equal,
+uniformly in the outcome:
+`‖e(-3^n U) - Wtr n‖ ≤ 12 π / 3^{K_{⌊log₃ n⌋}} → 0`. -/
+theorem Wtr_sub_real_tendsto (ω : Om) :
+    Tendsto (fun n : ℕ => ‖phase (-((3 : ℝ) ^ n * Ureal ω)) - Wtr n ω‖) atTop (𝓝 0) := by
+  have hlog : Tendsto (fun n : ℕ => Nat.log 3 n) atTop atTop := by
+    refine Filter.tendsto_atTop_atTop.mpr fun b => ⟨3 ^ b, fun n hn => ?_⟩
+    exact Nat.le_log_of_pow_le (by norm_num) hn
+  have hK : Tendsto (fun n : ℕ => Kc (Nat.log 3 n)) atTop atTop := tendsto_Kc.comp hlog
+  have hpow : Tendsto (fun k : ℕ => (3 : ℝ) ^ k) atTop atTop :=
+    tendsto_pow_atTop_atTop_of_one_lt (by norm_num)
+  have hg : Tendsto (fun n : ℕ => 12 * Real.pi / (3 : ℝ) ^ Kc (Nat.log 3 n)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (hpow.comp hK)
+  refine squeeze_zero' (Filter.Eventually.of_forall fun n => norm_nonneg _) ?_ hg
+  filter_upwards [Filter.eventually_ge_atTop 81] with n hn
+  have hn0 : n ≠ 0 := by omega
+  have hr4 : 4 ≤ Nat.log 3 n := Nat.le_log_of_pow_le (by norm_num) (by omega)
+  have hs1 : 3 ^ Nat.log 3 n ≤ n := Nat.pow_log_le_self 3 hn0
+  exact Zs_sub_real_shell_le hr4 hs1 ω
+
+/-- **The real-series transfer, end to end (kernel-verified).** For the concrete product law of
+uniform block permutations, base `3`, scale `1`, frequency `-1` and the single label `0`, almost
+surely the Cesàro averages of the phases `e(-3^n U)` of the **actual infinite series**
+`U = Ureal ω = ∑_{m ∈ D₀(ω)} 2 / (m 3^m)` tend to `0`. -/
+theorem concrete_real_prefix_average :
+    ∀ᵐ ω ∂law, Tendsto (fun M : ℕ => (M : ℂ)⁻¹ *
+      ∑ n ∈ Finset.range M, phase (-(3 : ℝ) ^ n * Ureal ω)) atTop (𝓝 0) := by
+  filter_upwards [concrete_prefix_average] with ω hω
+  have h1 := hω ()
+  have hc := (Wtr_sub_real_tendsto ω).cesaro
+  have h2 : Tendsto (fun M : ℕ => (M : ℂ)⁻¹ *
+      ∑ n ∈ Finset.range M, (phase (-((3 : ℝ) ^ n * Ureal ω)) - Wtr n ω)) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun M => ?_) hc
+    have hM : ‖(M : ℂ)⁻¹‖ = (M : ℝ)⁻¹ := by simp
+    rw [norm_mul, hM]
+    gcongr
+    exact norm_sum_le _ _
+  have h3 := h2.add h1
+  rw [add_zero] at h3
+  refine h3.congr fun M => ?_
+  simp only [neg_mul, Finset.sum_sub_distrib, mul_sub]
+  ring
 
 
 end Model
