@@ -132,14 +132,21 @@ class OutcomeClassification:
     refusal_message: str | None
 
 
-def _contains_credential(text: str, key: str) -> bool:
-    """Check whole-key reflections, including mixed-case and layered percent escapes."""
-    if not key or not text:
-        return False
-    raw = key.encode("utf-8")
-    needles = {key.lower(), raw.hex()}
+def _credential_spellings(key: str) -> set[str]:
+    """Include JSON policy writers with optional solidus and HTML escaping."""
+    quoted = json.dumps(key, ensure_ascii=False)[1:-1]
+    forms = {key, quoted}
+    for fmt in ("04x", "04X"):
+        escapes = {ord(c): "\\u" + format(ord(c), fmt) for c in "<>&"}
+        forms.add(quoted.translate(escapes))
+        forms.add(quoted.translate({**escapes, ord("'"): r"\u0027"}))
+    return forms | {value.replace("/", r"\/") for value in forms}
+
+
+def _base64_fragments(raw: bytes) -> set[str]:
     # Each Base64 character consumes six bits. Match only characters wholly
     # inside the key, since both neighbouring bytes may belong to a wrapper.
+    fragments = set()
     for offset in range(3):
         padded = bytes(offset) + raw
         start = (8 * offset + 5) // 6
@@ -147,7 +154,19 @@ def _contains_credential(text: str, key: str) -> bool:
         for encode in (base64.b64encode, base64.urlsafe_b64encode):
             fragment = encode(padded)[start:stop]
             if fragment:
-                needles.add(fragment.decode("ascii").lower())
+                fragments.add(fragment.decode("ascii").lower())
+    return fragments
+
+
+def _contains_credential(text: str, key: str) -> bool:
+    """Check whole-key reflections, including mixed-case and layered percent escapes."""
+    if not key or not text:
+        return False
+    needles = set()
+    for value in _credential_spellings(key):
+        raw = value.encode("utf-8")
+        needles.update((value.lower(), raw.hex()))
+        needles.update(_base64_fragments(raw))
     # JSON and shell quoting have already been decoded at their respective boundaries.
     # Check before each pass too, as the key itself may contain literal escapes.
     for _ in range(5):

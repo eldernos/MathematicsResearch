@@ -1977,6 +1977,26 @@ class Phase85PublisherTests(unittest.TestCase):
                                 transport.assert_not_called()
         self.assertFalse(ap._contains_credential(base64.b64encode(b'{"valid":true}').decode(), self.key))
 
+    def test_serialized_policy_credentials_refused_before_transport(self):
+        url = "https://storage.googleapis.com/slot"
+        for key in ('a"b\\c/de', 'a<&>"/\\b', self.key):
+            for pad in ("", "x", "xy"):
+                policy = json.dumps({"conditions": [{"key": pad + key}]})
+                html = policy.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
+                upper = html.replace("003c", "003C").replace("003e", "003E")
+                for spelling in (policy, html, upper):
+                    for doc in (spelling, spelling.replace("/", r"\/")):
+                        self.assertEqual(json.loads(doc)["conditions"][0]["key"], pad + key)
+                        self.assertTrue(ap._contains_credential(doc, key))
+                        for encode in (base64.b64encode, base64.urlsafe_b64encode):
+                            value = encode(doc.encode()).decode("ascii")
+                            command = f'curl {url} -F "policy={value}"'
+                            with mock.patch.object(ap, "tool", return_value=command), \
+                                    mock.patch.object(ap, "_read_reply") as transport:
+                                with self.assertRaisesRegex(ap.Refusal, "credential material"):
+                                    ap.upload(b"%PDF-1", key)
+                                transport.assert_not_called()
+
     def test_interrupted_upload_and_post_call_failures(self):
         for i, target in enumerate(("upload", "tool", "parse_outcome", "classify_outcome", "build_result_record")):
             with self.subTest(target=target):
