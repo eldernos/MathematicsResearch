@@ -242,6 +242,7 @@ roots = [
   "NormalityChecker.Phase83AnalyticAlgebraic",
   "NormalityChecker.Phase83FieldReduction",
   "NormalityChecker.Phase83ShellAssembly",
+  "NormalityChecker.Phase84ConcreteMean",
 ]
 
 [[lean_lib]]

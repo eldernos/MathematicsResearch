@@ -29,3 +29,4 @@ import NormalityChecker.Phase82MovingWindow
 import NormalityChecker.Phase83AnalyticAlgebraic
 import NormalityChecker.Phase83FieldReduction
 import NormalityChecker.Phase83ShellAssembly
+import NormalityChecker.Phase84ConcreteMean
