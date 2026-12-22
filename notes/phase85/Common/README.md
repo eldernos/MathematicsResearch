@@ -327,7 +327,9 @@ cmp plain expected_output.txt && cmp opt expected_output.txt
 
 `expected_output.txt` is LF (20 lines, 3152 bytes, pinned by `.gitattributes`). Both modes perform 591,604 checks. The checker certifies finite statements only: no normality, no almost sure event and no limit.
 
-**Hail receipt.** The LF blob of `checker.py` was streamed as base64 over `ssh -o BatchMode=yes hail` into a private directory made by `mktemp -d /tmp/p85-Cgen.XXXXXXXX` (removed by an exit trap, checked absent afterwards), never WSL. Linux 7.0.0-43-generic, Python 3.14.4. Both modes exited 0 with empty standard error and identical output, which also equals a local Windows run after carriage returns are removed. See the final replay of the committed blobs below.
+**Hail receipt.** The LF blob of `checker.py` was streamed as base64 over `ssh -o BatchMode=yes hail` into a private directory made by `mktemp -d /tmp/p85-Cgen.XXXXXXXX` (removed by an exit trap, checked absent afterwards), never WSL. Linux 7.0.0-43-generic, Python 3.14.4. Both modes exited 0 with empty standard error and identical output, which also equals a local Windows run after carriage returns are removed. 
+
+*Replay of the committed blobs.* On 22 December 2026 at 09:11 UTC the two LF blobs `git show 0a5ce449b2f5c7bf1ece32be3e4883fdb1b70712:notes/phase85/Common/<file>` (the commit that introduced them; the later commit changes only this README) were streamed as base64 into a fresh `mktemp -d /tmp/p85-Creplay.XXXXXXXX` (umask 077). The exit trap removed it and `ls -d /tmp/p85-Creplay.*` then found nothing. Hail reported Linux 7.0.0-43-generic and Python 3.14.4. The SHA-256 values below matched the table. `python3 -I -B checker.py` and `python3 -I -B -O checker.py` both exited 0 (5.0 s and 5.1 s wall) with empty standard error, and `cmp` found `plain`, `opt` and `expected_output.txt` identical (20 lines, 3,152 bytes, output SHA-256 `70df03d5…843360`, no carriage return).
 
 | File | LF bytes | SHA-256 (LF blob) |
 | --- | --- | --- |
