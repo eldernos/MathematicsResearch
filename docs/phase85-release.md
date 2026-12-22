@@ -1,0 +1,56 @@
+# Phase 85 G · Independent release lane for the corrected sequel
+
+[Dispatch](phase85-dispatch.md) · [Phase 84 decision record](../reviews/phase84/Publication.md) · [Unresolved engineering review](../reviews/phase84/G4-eng-recheck-1.md) · [Prior release controls](phase84-release.md)
+
+**Start immediately, independently of the research waves.** Complete the publisher repairs and obtain the missing author decisions. The user has authorized the executing agent to submit the fully reviewed, ready preprint through the API. Carry forward that conditional authorization. It is not approval of missing metadata or a waiver of the outstanding security review. No live call until every applicable gate below passes. Do not send outreach, submit to a journal or publish a new research branch as a manuscript.
+
+## G0 · Baseline and scope
+
+- Preserve the local-only branch `local/phase-84-manuscript` at `2b737f3a246a5a78654cd01fe7bf7698635659cb` and the original delivery under `C:/Users/chaos/phase84-manuscript-delivery/`. Verify the new checkout against the [record](../reviews/phase84/Publication.md).
+- Baseline v0.6.1 paper SHA-256 is `6a3447e189fee63b03cc91b4d51412e9ddd5c29e912010322abecbf245aae66b`. The guide SHA-256 is `d2adc73b83df6f415486b125d1eb7ca6c2daee2c8a11e0a9da34605609821fa9`. These identify the unbylined files, not a later author-approved PDF.
+- Keep the title *Absolutely normal rational functions of logarithm subsums*. Retain the corrected affine space, moving-window location, exclusions, historical comparisons and accurate AI/Lean scope. The prior mathematical and editorial recheck accepted this scope as a disclosed unrefereed preprint. Cross-model review is not independent human peer review.
+- Freeze mathematical scope. Do not add LS-39 through LS-43 or Phase 85 discoveries merely because they are available. Record them as potential follow-up material. Reopen a mathematical claim only on an actual defect, documenting the correction and fresh review.
+- Work on a new private local delivery lineage. Keep sources, PDF, guide, author choices, outreach drafts, private reports, log files and raw responses outside all outgoing research commits. Preserve historical drafts. Only reviewed publisher code, offline tests and a sanitized release status belong in the research changes.
+
+## G1 · One author decision card
+
+Check decisions actually supplied for this version and ask only for what remains missing. Bundle the [14 items](../reviews/phase84/Publication.md#L56) into the following four groups. Do this early so engineering can continue while the author responds. Give a private preview of the actual proposed values and submission payload where helpful. Never ask for the key on this card.
+
+| Group | Answer needed | Proposed starting point, subject to author choice |
+| --- | --- | --- |
+| Identity (1, 2, 3, 6) | Ordered byline, affiliation or none, contact and whether printed, optional ORCID | Use only details supplied for this version. Specify any deliberate omissions. |
+| Rights (4, 5, 10, 11) | Right to publish, agreement of any coauthors, hosting-grant acceptance and separate optional CC choice | Explain retention and irrevocability. Offer hosting alone or an author-chosen public license, e.g. CC BY 4.0. Do not infer a license or consent. |
+| Disclosure (8, 9) | Confirm or correct all five AI stage ratings and an accurate model, harness and contribution list | Derive a proposed record from the actual draft history. Separate Lean, Mathlib and typesetting software from AI model entries. Avoid guesses, fabricated model names or unsupported human contributions. |
+| Publication (7, 12, 13, 14) | Categories, sequel versus revision, guide disposition and acceptance of an unrefereed release before human priority checks | AI Track, math.NT with math.PR and math.DS if available. New sequel ID `sequel-log2-rational-subsums`. Paper only, guide retained locally unless separately authorized. |
+
+Check the [live policy](https://www.alphaxiv.org/docs/submission-policy) and [official API](https://www.alphaxiv.org/docs/mcp) again. As checked 22 December 2026, direct AI-Track publication requires the structured disclosure for idea, literature, experiments, analysis and writing, using human, mixed or ai, and up to ten tool entries. The hosting grant is nonexclusive, perpetual and irrevocable. Optional Creative Commons terms are separate. Earlier versions can remain available after withdrawal. Do not substitute a different license or destination silently if the API lacks the author's chosen option. Screening is not peer review.
+
+If the author does not answer, proceed with G2 and offline work, leave live submission pending and report only the outstanding decisions. Do not interpret elapsed time, an old byline, a preselected answer or previous publication as consent.
+
+## G2 · Repair and challenge the publisher
+
+Assign a security engineer the [publisher](../scripts/alphaxiv_publish.py), [tests](../scripts/test_alphaxiv_publish.py) and a note under notes/phase85/ReleaseEng/. Supply both [the original review](../reviews/phase84/G4-eng-review.md) and [the recheck](../reviews/phase84/G4-eng-recheck-1.md). No credential or network access is needed for the offline tests. Use synthetic fixtures and mocked transport. No external transmission by builders or reviewers.
+
+1. **Bind the read to the checked directory.** Close the gap between checking parent components and opening the final file. Prefer verified directory handles or equivalent stable containment. Fail closed for unsupported live platforms. Demonstrate regular and linked-worktree success. Check POSIX paths on Hail and Windows native junction/reparse behavior before claiming Windows support. Follow link-only removal rules on isolated fixtures. Never rely on a simulated flag as evidence of a native run.
+2. **Manifest types and identity.** Require a strict Boolean when archived is present. An absent flag retains the documented active default. Reject malformed types and archived entries. Retest the exact pinned manifest, version, PDF digest, verified bytes, linked-worktree identity, changing refs and real clean default workflow.
+3. **Credential confinement.** Keep untrusted server text out of errors, traces and receipts. Use fixed diagnostics on all parsing, transport and rejection paths. Address supported key lengths and equivalent escaped or encoded forms. Test URL-safe encoding separately. Constrain output ancestors as well as the final destination. Never echo the key, server-supplied commands or raw credential-bearing payloads.
+4. **Ambiguous outcomes.** Include decoding, parsing, classification, hashing and requested result writing within the sanitized outcome protocol. Bound malformed inputs. After a possibly transmitted request, preserve a non-retryable pending or unknown record even if a reply cannot be classified. Test interrupted, malformed, ambiguous, deep and Unicode replies and storage failures. Require reconciliation before any retry.
+
+Retain the Phase 84 offline regressions and the ten legacy workflow dry runs. Run new tests ordinarily and under optimization on Hail. Require a fresh reviewer from a different provider to check the actual final SHA and each previous finding. A material change requires another recheck. Keep live submission closed if a release-path issue remains unresolved. Scope any platform restriction explicitly and enforce it in code. Keep the engineering correction independent of paper quality.
+
+## G3 · Final file, evidence and private dry run
+
+After author decisions, apply the selected byline to the local source. Rebuild on Hail in clean isolated checkouts, compare deterministic output, inspect the rendered front page and changed pages, and verify guide references, title, disclosure, bibliography and public metadata. Recheck both v0.5 corrections. Re-run the targeted mathematical or editorial review on affected material. Return any newly discovered substantive defect for repair. Pin the actual final PDF hash, size, source SHA and guide hash. Preserve a separately versioned local delivery with the new logs and claim ledger.
+
+Reconcile the proposed new sequel against the actual public records. Do not duplicate the two earlier logarithm papers. Use a revision only if the author selects the appropriate existing record and the live platform permits it. Prepare the smallest clean local release snapshot under the approved publisher format, separate from the private draft and the research checkout. Supply its valid manifest, root, checksum, control ref and approved local tag. No public tag push or change to main. Record owner confirmation only from actual authorization for this submission. Show the exact final artifact and metadata to the author if any material choice remains unconfirmed.
+
+Run the guarded default offline dry run, record the redacted output and compare every field to the decision record. Check both success on the approved fixture and refusal without confirmation. Verify the tested publisher commit still matches the intended executable and the exact approved bytes remain pinned. Record the expected destination, version, current duplicate check, status of every gate and reviewer dispositions before transmitting anything.
+
+## G4 · One controlled submission and two independent receipts
+
+Only the coordinator or designated release operator may perform this step. First require G1 complete, G2 fresh pass, G3 final-file acceptance, confirmed disclosure and rights, correct target, no conflicting active upload and no outstanding author decision. Do not request permission again for an unchanged, already authorized action. If a prerequisite fails, state exactly which one. Do not bypass it through another client, web form, branch or delegated agent.
+
+- Check for an approved secret by name only. If missing when all other gates pass, use the secure `request_secret` channel for `ALPHAXIV_API_KEY`. Never request the key in ordinary chat, place it in tool arguments, task text, Git, process command lines, receipts or logs. Scope it to the authorized process. If secure injection is unavailable, stop only the live action.
+- Follow the reviewed publisher's actual CLI and official upload instructions. Use only the approved local tag, snapshot root and pinned control ref. Keep a private result destination. Never execute a returned shell command. Upload only the approved PDF within the live size limit. Use the tested publisher and one publish attempt. Treat the initial file upload as an external transmission.
+- A successful response requires the actual public URL, target, title and version to be verified. Report in-review, rejection, failure and unknown outcomes accurately. For uncertainty or an interrupted call, preserve the sanitized receipt and reconcile platform state before further action. Never blindly retry. Use completion notifications, no polling or unsolicited monitoring.
+- Return a separate release record with final file path and hash, publisher SHA, owner decision status, engineering status and actual outcome. Record a public URL only after confirmation. Preserve the research receipt and release receipt separately. A pending or blocked release never delays the research close. Journal submission and communications to mathematicians remain outside this authorization.

@@ -1,6 +1,8 @@
 # Research directions after Phase 84
 
-*Research questions and proposed tests · 21 December 2026*
+*Research questions and proposed tests · 22 December 2026*
+
+**[Phase 85 dispatch](phase85-dispatch.md)** · [Efficient deterministic selection and computable fields](phase85-potentials.md) · [A common partition for ln 2, ln 3 and π](phase85-common-series.md) · [Separate preprint release instructions](phase85-release.md)
 
 **[Phase 84 handoff](../notes/phase84/Results.md)** · [Phase 84 dispatch](phase84-dispatch.md) · [What we know about ln 2 itself](phase84-logarithm.md) · [Computable partition argument](phase84-computability.md) · [Programme after Phase 83](../notes/phase83/Consolidation/proposed_roadmap.md)
 

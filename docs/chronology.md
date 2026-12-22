@@ -1085,7 +1085,7 @@ Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-ver
 
 Computable simultaneous block-permutation partition of the odd log 2 series covering all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli (LS-39); kernel-verified concrete hmean and end-to-end real-series Weyl vanishing concrete_real_prefix_average for base 3, h = -1, label 0 in Phase84ConcreteMean.lean (LS-40); binary carry and every-prefix agreement equivalences plus exact 3-adic valuation v_3(Q) = M + j with explicit no-advance verdict on unchanged ln 2 (LS-41); all-base transfers to log((q+1)/(q-1)) (incl. ln 3) and paired Machin pi series with factorial-window obstruction for e (LS-42); all-thin log* cohort law surviving the LS-19 alternating adversary, modulated progression steering, and universal exposure-lag hmean cost floors beyond BA-320 (LS-43); numerator-free coset and 2-adic logarithm window reductions for initialized ternary Stoneham (GF-614, paused); and full-permanent far-swap reduction with abstract CRT short-orbit barrier for prime pools (GF-615, paused).
 
-[notes/phase84](../notes/phase84) · [reviews/phase84](../reviews/phase84)
+[notes/phase84](../notes/phase84) · [reviews/phase84](../reviews/phase84) · [receipt Verification.md](../reviews/phase84/Verification.md)
 
 **Results:** [LS-39](results.md#ls-39) · [LS-40](results.md#ls-40) · [LS-41](results.md#ls-41) · [LS-42](results.md#ls-42) · [LS-43](results.md#ls-43) · [GF-614](results.md#gf-614) · [GF-615](results.md#gf-615)
 
