@@ -16,6 +16,14 @@ def head(q, n):
     return sum(term(q, i) for i in range(1, n+1, q-1))
 
 
+def valuation(n, prime):
+    power = 0
+    while n % prime == 0:
+        n //= prime
+        power += 1
+    return power
+
+
 def candidate(q, n, end, a):
     h = head(q, n)
     p, d = h.as_integer_ratio()
@@ -24,7 +32,7 @@ def candidate(q, n, end, a):
     den = q**n * lcm(*indices)
     check(h == F(sum((q-1)*(den//(i*q**i)) for i in indices), den))
     step = q**(n//12)
-    check(d % q**n == 0 and p % q != 0)
+    check(valuation(d, q) == n + valuation(n, q) and p % q != 0)
     w = head(q, end)-h
     f = term(q, end+q-1)
     lo, hi = w+f, w+f*(F(9,8) if q == 3 else 2)

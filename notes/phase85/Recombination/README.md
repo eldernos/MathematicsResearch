@@ -1,4 +1,4 @@
-﻿# Two synchronized heads of ln 2
+# Two synchronized heads of ln 2
 
 **Original digits — Open.** The proposed joint count below would give
 both binary digits positive lower frequency. In fact it reduces to
@@ -8,8 +8,20 @@ There is a **Paper proof** obstruction for a specified relaxation.
 Even simultaneously fixing both reduced denominators at the initial
 cuts, linearly many low numerator digits on each side, the exact next
 blocks and overlapping strict remainder bounds allows the same rational
-target at every large scale. This extends the *one-cut control* in
-LS-41 §6 to a pair. It leaves exact initialization across cuts untouched.
+target at each sufficiently large $M=3^j$ separately. The increment
+over the one-cut control [BA-334](../../../docs/barriers.md#ba-334)
+in LS-41 §6 is the binary coprime construction and its simultaneous
+use with the ternary construction for a common target.
+
+The comparison of the Taylor and atanh series already occurs in
+[GF-172](../../../docs/results.md#gf-172) and
+[GF-182](../../../docs/results.md#gf-182).
+[GF-545, part 2](../../../docs/results.md#gf-545)
+([Phase 63 B1](../../phase63/w1-b1-ln2-heads-sol.md)) synchronized
+the literal heads at unique valuation maxima, established their strict
+signed difference and proved rigidity of the endpoint. See also the
+denominator controls [BA-288](../../../docs/barriers.md#ba-288) and
+[BA-294](../../../docs/barriers.md#ba-294).
 
 ## Intended consequence and test
 
@@ -46,11 +58,11 @@ $P/Q=0/1$. At each index replace the pair by
 (iq^iP+(q-1)Q,\ iq^iQ)
 ~~~
 
-and divide by its positive gcd. Equivalently for $D=q^s$ times the
+and divide by its positive gcd. Equivalently for $D_s=q^s$ times the
 lcm of the included indices the initialized constraint is
 
 ~~~math
-DP=Q\sum_{i\le s}(q-1)D/(iq^i)
+D_sP=Q\sum_{i\le s}(q-1)D_s/(iq^i)
 ~~~
 
 on that grid. The signed error head minus endpoint is $-e_q(s)$,
@@ -107,6 +119,9 @@ here beyond what the proposed unsigned estimate would imply.
 
 ## Simultaneous rational controls (Paper proof)
 
+The moving-origin construction of GF-545 already preserves the signed
+difference, both valuations and the cleared numerator modulo each
+retained lcm. It subsumes the following elementary control.
 A common translation $X,Y,a\mapsto X+\delta,Y+\delta,a+\delta$
 preserves the exact difference and all tail inequalities. Taking
 $\delta=1-a$ kills every integer character's oscillation. It violates
@@ -136,11 +151,13 @@ f_q(t_q+q-1)<d-B_q/Q_q-W_q<c_q f_q(t_q+q-1).
 Thus even the corrected intervals have a common point. On multiplying
 by $k2^n$ the raw congruences persist, including after reduction modulo
 $Q_q$ since the protected power divides it. For $d=1$ neither restored
-head has any hits at either frequency eventually. For $d=1/3$ every
+head has any hits at either frequency eventually. At $d=1$ the corrected
+residue reaches one exactly, so subtracting the floor returns phase zero.
+Circle distance alone would not specify the representative. For $d=1/3$ every
 start hits at 1 and none at 3 by the uniform error bound. With the
 same $z$ and complement $d-z$, LS-41 §4 gives respective limiting
 carry means 1 and $1/2$, agreement means 0 and $2/3$.
-The latter complement need not be a subsum.
+Neither $1-z$ nor $1/3-z$ is the complementary subsum $a-z$.
 
 **Proof.** For 3 this is exactly LS-41 §6, including the choice of
 $R$ and $v_3(Q_3)=M+j$. For 2 the term at $J$ uniquely minimizes
@@ -174,8 +191,9 @@ $r=o(J)$ by splitting at $\sqrt J$ and using the upper theta bound.
 Each excludes one class of $h$. Chinese remaindering and
 inclusion-exclusion give at least $L2^{-r}-2^r>0$ survivors,
 allowing unit counting error per subset. The two choices are independent
-integer feasibility problems for the **same fixed** $d$. This proves
-the assertion without probabilistic independence.
+integer feasibility problems for the **same fixed** $d$. Once that target
+is fixed the problems decouple. Overlap follows automatically and adds
+no further restriction. The proof uses no probabilistic independence.
 
 Both replacements violate the displayed initialized constraint at
 their initial cuts. Indeed $2/3<a<3/4$ by the first ternary term
@@ -213,9 +231,12 @@ python3 -I -B -O checker.py | cmp - expected_output.txt
 **First missing estimate.** One needs a uniform positive fraction of
 starts away from the seam using the initialized numerator updates,
 already for the single LS-41 §5 count at frequency 1. A proposed
-two-head argument must exploit an additional constraint such as the
-literal determinant together with those updates and obtain a quantitative
-count. Testing overlap alone fails above. No new frequency bound,
+two-head argument must use the initialized updates across scales on
+at least one side. The literal determinant already follows from those
+updates. The next test is to find how long a block can be restored at
+one cut while retaining coprime substitutes for $1$ and $1/3$, and
+whether excluding them beyond that length yields a quantitative hit
+count beyond the endpoint rigidity of GF-545. No new frequency bound,
 normality, nonnormality or all-thin law follows. The
 [endpoint assessment](../../../docs/phase84-logarithm.md) remains
 unchanged. Cross-model review is not independent human peer review.
