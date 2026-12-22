@@ -65,6 +65,8 @@ On safe starts *s* ≥ *N* + *r* + 2*L* + 1, put κ = ⌊(*B* − *N*)/2⌋. The
 
 ## Deterministic interface and remaining work
 
+The separate [cube-root transfer](Deterministic.md) now treats A's actual cuts for any labelling, assuming cancellation of the true uncentered retained phases through every prefix. The following comparison concerns the earlier theorem in `Phase85Patterns`.
+
 [normal_of_truncated](../../../NormalityChecker/Phase85Patterns.lean#L633) applies to placements on the LS-39 and Phase 84 block widths. It can be used for the LS-39 partition underlying [the field construction](../Field/README.md), subject to the limit below. Choose the mesh `radix b hb` and an outcome ω encoding those placements. For a bounded pattern, the exact remaining premise is
 
 ~~~lean

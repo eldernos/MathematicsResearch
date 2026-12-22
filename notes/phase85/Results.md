@@ -23,8 +23,8 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | --- | ---: | ---: | ---: |
 | Registered results | 797 | 853 | 856 |
 | Barriers | 309 | 336 | 337 |
-| Lean modules | 379 | 398 | 402 |
-| Manifest theorems and lemmas | 5,336 | 5,685 | 5,777 |
+| Lean modules | 379 | 398 | 403 |
+| Manifest theorems and lemmas | 5,336 | 5,685 | 5,792 |
 | Benchmark status changes in the phase | — | 0 | 0 |
 
 ## 3. Package ledger
@@ -33,7 +33,7 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A · Efficient/ | One computable partition with label cost polynomial in the numerical index | LS-39, exhaustive search at exp(Θ(m log log m)) | Block selection by conditional expectations for zero background and every bounded post-selected integer pattern | Paper proof, Finite certificate for examples | `88ea2dba` | [Cost accepted](../../reviews/phase85/A-complexity.md) at `1054a5c8`, [method accepted with minor revisions](../../reviews/phase85/A-review.md) at `fa6270e5` | — | Blind reconstruction passed. Compare with C and E |
 | B · Formal/ | Absolute normality under the Phase 84 law | LS-40, frequency −1 only | One event for all integer bases ≥ 2 and all bounded nonconstant integer patterns | Kernel-verified | `62ae1118` → `49900a7d` | [Scope reviewed](../../reviews/phase85/B-review.md) by Opus 5.5 independently of the Astra builder | [Phase85Patterns.ae_patterns](../../NormalityChecker/Phase85Patterns.lean) | A uses different widths. Its forecasts still require a separate proof |
-| C · Common/ | One labelling for ln 2, ln 3 and π, all proper unions | LS-42, one series at a time | Marginal estimates on one law | Open pending review | `7e1bd0b8` | [Cost review](../../reviews/phase85/C-complexity.md) requests an explicit three-source precision rule | — | Repair the selector and recheck coverage |
+| C · Common/ | One labelling for ln 2, ln 3 and π, all proper unions | LS-42, one series at a time | Marginal estimates on one law | Paper proof for the three integer-pattern marginals | `7e1bd0b8` | [Proof review](../../reviews/phase85/C-review.md) accepts the common law and mesh. [Cost review](../../reviews/phase85/C-complexity.md) requests an explicit three-source precision rule | — | Repair the compact-family schedule, quantifiers, selector and finite controls |
 | D · Mixed/ | Joint absolute normality for every triple of bounded nonconstant integer patterns after one labelling | LS-42 treats separate sources | Mixed estimate on common shells and separate deterministic selector | Paper proof for the random theorem, Finite certificate for controls | `dd80b387` → `d3ed4abe` | [Proof review](../../reviews/phase85/D-review.md) accepted with minor revisions. [Cost review](../../reviews/phase85/D-complexity.md) requested repairs | — | Recheck revised §6 and compare with C |
 | E · Field/ | Decidable normality on a symbolic computable field | LS-33, LS-39 §6, BA-330 | Proposed decision for rational expressions in finitely many class sums, excluding ln 2 from the generators | Open pending review | `e921e277` | [A/E review](../../reviews/phase85/E-review.md) accepts the core with revisions | — | Repair residual tuple cases, input conventions and precision claims |
 | F · Recombination/ | One new inequality for unchanged ln 2 | LS-41, GF-322, GF-545 and BA-334 | Coprime substitutes on both sides at each sufficiently large selected scale separately | Paper proof and Finite certificate | `37e8db6d` → `3ff3a7f2` | [Review](../../reviews/phase85/F-review.md) R1–R5 addressed. No original-digit bound | — | Paused. A quantitative count from initialized updates remains open |
@@ -41,6 +41,8 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | Baseline audit reports zero discrepancies | Finite certificate | `0d2aca3c` → `1f691a5b` | [Baseline accepted](../../reviews/phase85/H-review.md) at `5e9d892c`. Forced discrepancy now exits 1 in both modes | — | Compare the final verification commit separately |
 
 ## 4. Correction history
+
+- **22 December 2026.** At `91de66b9`, the Hail unit checks, 9,456-job build, axiom audit, theorem index and 27 verification-tier tests passed. [The deterministic transfer](Formal/Deterministic.md) adds 45 audited declarations and 15 named theorems and lemmas. It uses A's actual cube-root schedule without sampling an outcome of B's law. Its retained-prefix cancellation premise remains a paper argument for A. Independent scope review is pending.
 
 - **22 December 2026.** The first registration checkpoint adds LS-44 (A), LS-45 (B), LS-46 (F) and BA-337. The strict portal check passed at 856 results. The [B review](../../reviews/phase85/B-review.md) confirmed the exact theorem and identified a schedule mismatch with A at shell 216, corrected in the formal note. The abstract potential bound does not verify the selector.
 

@@ -2,13 +2,13 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5777 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5792 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 856 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 871 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3389,6 +3389,28 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase84ConcreteMean.Zs_sub_real_shell_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1121) [LS-40](results.md#ls-40) | **Uniform shell bound for the real series.** For every `r ≥ 4`, every start `s ≥ 3^r` of the shell `r` (safe or not) and every outcome, `‖e(-3^s U) - Z_s‖ ≤… |
 | [`Phase84ConcreteMean.Wtr_sub_real_tendsto`](../NormalityChecker/Phase84ConcreteMean.lean#L1146) | The phase of the real series and the stitched truncated process are asymptotically equal, uniformly in the outcome: `‖e(-3^n U) - Wtr n‖ ≤ 12 π / 3^{K_{⌊log₃… |
 | [`Phase84ConcreteMean.concrete_real_prefix_average`](../NormalityChecker/Phase84ConcreteMean.lean#L1167) [LS-40](results.md#ls-40) | **The real-series transfer, end to end (kernel-verified).** For the concrete product law of uniform block permutations, base `3`, scale `1`, frequency `-1`… |
+
+### Phase85Deterministic
+
+[`NormalityChecker/Phase85Deterministic.lean`](../NormalityChecker/Phase85Deterministic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Deterministic.greedy_step_of_min`](../NormalityChecker/Phase85Deterministic.lean#L16) | The same estimate holds for every choice among tied minima, e.g. |
+| [`Phase85Deterministic.K_tendsto`](../NormalityChecker/Phase85Deterministic.lean#L31) |  |
+| [`Phase85Deterministic.four_K_le`](../NormalityChecker/Phase85Deterministic.lean#L35) |  |
+| [`Phase85Deterministic.upper_eq`](../NormalityChecker/Phase85Deterministic.lean#L53) |  |
+| [`Phase85Deterministic.upper_lt`](../NormalityChecker/Phase85Deterministic.lean#L61) | From shell 12 the upper cut is below the remainder even at the last start. |
+| [`Phase85Deterministic.discarded_le`](../NormalityChecker/Phase85Deterministic.lean#L76) | Charge all omissions in an arbitrary subset of the shell. |
+| [`Phase85Deterministic.oddTerm_le`](../NormalityChecker/Phase85Deterministic.lean#L110) |  |
+| [`Phase85Deterministic.summable_oddTerm`](../NormalityChecker/Phase85Deterministic.lean#L120) |  |
+| [`Phase85Deterministic.value_tail`](../NormalityChecker/Phase85Deterministic.lean#L130) | Preserve the denominator m when majorizing the tail beyond u. |
+| [`Phase85Deterministic.projection_error`](../NormalityChecker/Phase85Deterministic.lean#L153) | A retained observation has u ≥ N. |
+| [`Phase85Deterministic.restore`](../NormalityChecker/Phase85Deterministic.lean#L184) | Restore the untruncated phases on S. |
+| [`Phase85Deterministic.error_tendsto`](../NormalityChecker/Phase85Deterministic.lean#L218) |  |
+| [`Phase85Deterministic.discarded_small`](../NormalityChecker/Phase85Deterministic.lean#L224) | The omitted starts are negligible uniformly over all prefixes. |
+| [`Phase85Deterministic.transfer`](../NormalityChecker/Phase85Deterministic.lean#L238) | Transfer the true retained projection sums at one frequency to the Fourier mean over all starts. |
+| [`Phase85Deterministic.normal_of_truncated`](../NormalityChecker/Phase85Deterministic.lean#L276) | Conditional pathwise normality for A's cube-root cuts. |
 
 ### Phase85Mesh
 
