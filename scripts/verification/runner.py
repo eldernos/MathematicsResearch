@@ -54,8 +54,8 @@ def validate_axiom_output(output: str, *, mode: str | None = None) -> None:
         modules = re.findall(
             r"^Checked (\d+) declarations in (NormalityChecker\.Phase(?:7[3-9]|8[0-5])\w+)\.$",
             messages, re.MULTILINE)
-        if (len(integrated) != 1 or len(modules) != 53 or
-                len({name for _, name in modules}) != 53 or
+        if (len(integrated) != 1 or len(modules) != 54 or
+                len({name for _, name in modules}) != 54 or
                 any(int(count) == 0 for count, _ in modules) or
                 sum(int(count) for count, _ in modules) != int(integrated[0])):
             raise ValueError("incomplete Phase 73–85 module audit")

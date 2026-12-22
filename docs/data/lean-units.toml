@@ -86,7 +86,7 @@ modules = [
   "Phase82ExposureMartingale", "Phase82Extensions", "Phase82MovingWindow",
   "Phase83AnalyticAlgebraic", "Phase83FieldReduction", "Phase83ShellAssembly",
   "Phase84ConcreteMean",
-  "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential",
+  "Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential",
 ]
 
 [[unit]]

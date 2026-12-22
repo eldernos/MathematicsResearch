@@ -2235,5 +2235,5 @@ headline = "Polynomial-time labels for logarithm subsums, simultaneous absolute 
 review = "review/phases/85.html"
 folders = ["notes/phase85", "reviews/phase85"]
 receipts = []
-lean_modules = ["Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential"]
+lean_modules = ["Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential"]
 results = ["LS-44", "LS-45", "LS-46"]

@@ -63,6 +63,7 @@ run_cmd do
     `NormalityChecker.Phase83FieldReduction,
     `NormalityChecker.Phase83ShellAssembly,
     `NormalityChecker.Phase84ConcreteMean,
+    `NormalityChecker.Phase85Deterministic,
     `NormalityChecker.Phase85Mesh,
     `NormalityChecker.Phase85Normality,
     `NormalityChecker.Phase85Patterns,

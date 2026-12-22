@@ -30,6 +30,7 @@ import NormalityChecker.Phase83AnalyticAlgebraic
 import NormalityChecker.Phase83FieldReduction
 import NormalityChecker.Phase83ShellAssembly
 import NormalityChecker.Phase84ConcreteMean
+import NormalityChecker.Phase85Deterministic
 import NormalityChecker.Phase85Mesh
 import NormalityChecker.Phase85Normality
 import NormalityChecker.Phase85Patterns
