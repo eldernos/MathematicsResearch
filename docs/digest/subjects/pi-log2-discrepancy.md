@@ -108,7 +108,7 @@ For an irrational binary expansion the lower density of digit changes is the rec
 
 ### CC-76 · Simultaneous binary visits for ln 2 at fixed and shrinking margins
 
-Among the first N binary shifts of ln 2, at least a constant times log N put the fractional part between 106/257 and 151/257. At the same shifts the triple stays at least 61/257 from an integer and positive density remains open.
+Among the first N binary shifts of ln 2, at least a constant times log N have fractional part between 106/257 and 151/257 while 3·2ⁿ ln 2 stays at least 61/257 from every integer. Positive density remains open.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/cc-76-100.md#cc-76) · proof: [phase86/Logarithm/Literal.md](../../../notes/phase86/Logarithm/Literal.md), [phase86/Logarithm/Moving.md](../../../notes/phase86/Logarithm/Moving.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -116,7 +116,7 @@ Among the first N binary shifts of ln 2, at least a constant times log N put the
 
 ### CC-77 · Proportional windows for a simultaneous binary test of ln 2
 
-Using Krisman’s unrefereed estimate, for fixed positive ε the number of shifts n between p and (1+ε)p passing the simultaneous distance tests for 2ⁿ ln 2 and its triple tends to infinity with p. The count through N grows faster than log N, leaving positive density open.
+Using Krisman’s unrefereed estimate, for each fixed positive ε the number of n from p to (1+ε)p with 2ⁿ ln 2 and 3·2ⁿ ln 2 at least 106/257 and 61/257 from the integers respectively tends to infinity with p. The count through N outgrows log N, leaving positive density open.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/cc-76-100.md#cc-77) · proof: [phase86/Logarithm/Literal.md](../../../notes/phase86/Logarithm/Literal.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 

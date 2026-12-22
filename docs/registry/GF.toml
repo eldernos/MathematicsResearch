@@ -6539,7 +6539,7 @@ related = ["GF-335", "GF-342"]
 [[result]]
 id = "GF-344"
 title = "Offline proof-accessibility frontiers, exact adapters and resource recovery"
-blurb = "Finite regression tests replayed certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. All 112 arithmetic tests passed on Hail, and on Windows 110 passed with two Linux-only tests skipped."
+blurb = "Finite regression tests replayed certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. All 112 arithmetic tests passed on Linux, and on Windows 110 passed with two Linux-only tests skipped."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["finite-range"]

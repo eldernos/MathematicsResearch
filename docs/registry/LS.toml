@@ -1223,7 +1223,7 @@ depends_on = ["LS-61"]
 [[result]]
 id = "LS-64"
 title = "Seven jointly normal coordinates with harmonic weights"
-blurb = "Two harmonic sums extend a five-number construction for ln 2, π² and ζ(3) to seven jointly normal values in every integer base. This works almost surely and with a separate algorithm for nonempty proper unions, leaving the totals open."
+blurb = "Harmonic weights extend the five values built from ln 2, π² and ζ(3) to seven. For any seven separately chosen nonempty proper label sets, these values are jointly normal in every integer base, almost surely and for a new deterministic labelling."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law", "almost-every"]

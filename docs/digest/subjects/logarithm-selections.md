@@ -436,7 +436,7 @@ For the ln 2, π² and ζ(3) constructions, suppose one bound controls the magni
 
 ### LS-64 · Seven jointly normal coordinates with harmonic weights
 
-Two harmonic sums extend a five-number construction for ln 2, π² and ζ(3) to seven jointly normal values in every integer base. This works almost surely and with a separate algorithm for nonempty proper unions, leaving the totals open.
+Harmonic weights extend the five values built from ln 2, π² and ζ(3) to seven. For any seven separately chosen nonempty proper label sets, these values are jointly normal in every integer base, almost surely and for a new deterministic labelling.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-64) · proof: [phase86/Endpoints/Harmonic.md](../../../notes/phase86/Endpoints/Harmonic.md), [phase86/Endpoints](../../../notes/phase86/Endpoints/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
 

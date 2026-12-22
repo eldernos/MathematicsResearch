@@ -40,7 +40,7 @@ reader_digest.id_page(rid) -> str ; reader_digest.DIGEST_DIR == "docs/digest"
 - every local link and anchor: generated targets are checked against the generated text, and other targets against the checkout, including Markdown heading slugs, explicit `<a id>` anchors and `#L` line anchors past the end of a file. Links that leave the repository and missing generated pages are also reported;
 - with `on_disk=True`: drift between the generated text and the checkout, and orphaned generated parts left on disk.
 
-The exact `scripts/portal.py` patch that was tested is [portal-integration.patch](portal-integration.patch) (`git apply --check` passes at the base). It does five things:
+The exact `scripts/portal.py` patch that was tested is preserved in [the original integration patch](https://github.com/eldernos/MathematicsResearch/blob/c8366e5d3da18e8beb0de2f51feaea863bf16e77/notes/phase86/Reader/Digest/portal-integration.patch) (`git apply --check` passes at the base). It does five things:
 
 1. `import reader_digest` beside `lean_units`;
 2. in `derived()`: `files.update(build_digest_pages(results, papers, manifest, sources, groups, phases))`. The new helper passes `resolve(name, manifest)`, `provisional_text(r, sources)`, `paper_of(rid, papers)` and `benchmark_records(*load_benchmarks())`;

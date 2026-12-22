@@ -514,9 +514,33 @@ class Import(unittest.TestCase):
                 self.assertIn(message, self.rejected(r, "import", patch, "--replace", "--write", "--report", report))
             self.assertEqual(self.snapshot(r), before)
 
+    def test_interrupt_after_rename_restores_original(self):
+        r, second, _ = self.batch_fixture()
+        plan = rs.plan_import(r.path, GOOD, replace=True)
+        before = self.snapshot(r)
+        replace = os.replace
+        triggered = False
+
+        def interrupt(src, dst):
+            nonlocal triggered
+            replace(src, dst)
+            if not triggered:
+                triggered = True
+                raise KeyboardInterrupt
+
+        with mock.patch.object(os, "replace", side_effect=interrupt), self.assertRaises(KeyboardInterrupt):
+            rs.write_plan(plan)
+        self.assertEqual(self.snapshot(r), before)
+
+    def test_private_host_rejected_before_export(self):
+        for name in ("Hail", "H%61il"):
+            errors = rs.blurb_problems(f"All 112 arithmetic tests passed on {name}.")
+            self.assertIn("private", {code for code, _ in errors})
+
     def test_rollback_preserves_intervening_edit_and_restores_other_file(self):
         r, second, patch = self.batch_fixture()
         original = r.bytes()
+        backup = second.read_bytes()
 
         def intervene(root):
             second.write_bytes(b"# concurrent edit")
@@ -526,6 +550,7 @@ class Import(unittest.TestCase):
             self.assertIn("rollback incomplete", self.rejected(r, "import", patch, "--replace", "--write"))
         self.assertEqual(r.bytes(), original)
         self.assertEqual(second.read_bytes(), b"# concurrent edit")
+        self.assertIn(backup, [p.read_bytes() for p in second.parent.glob(".reader-*")])
 
     def test_cli_missing_merge_export(self):
         r = self.root(blurbs={"LS-02": GOOD["LS-02"]})

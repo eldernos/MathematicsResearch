@@ -45,10 +45,10 @@ Write \(a=\ln 2\), \(y_n=\|2^n a\|\) and \(x_n=2y_n\). Then \(x_{n+1}=F_2(x_n)\)
 The recurrence gives exactly
 
 \[
-h_2(0)=\tfrac23,\ 
-h_2(1)=\tfrac45,\ 
-h_2(2)=\tfrac{14}{17},\ 
-h_2(3)=\tfrac{212}{257},\ 
+h_2(0)=\tfrac23,\quad
+h_2(1)=\tfrac45,\quad
+h_2(2)=\tfrac{14}{17},\quad
+h_2(3)=\tfrac{212}{257},\quad
 h_2(4)=\tfrac{54062}{65537}.
 \]
 

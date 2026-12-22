@@ -81,7 +81,7 @@ def index_page(papers, base, results, figure, revision=""):
 {entry("CC-53", "How far from uniform can the shifts be?", "For the ordinary Erdős–Borwein value E(4), the limiting binary discrepancy lies in [0.1335, 0.1359], using Stefan Ringer’s digit law as an external input. The project’s earlier bound was at most 0.873994035096 (GF-376).")}
 {entry("AC-11", "Can an algorithm recognize normality?", "Even for programs giving the digits of transcendental numbers with limiting binary discrepancy zero or one, no algorithm always distinguishes the two.")}
 </div>
-<p class="jump"><a href="reader/index.html">Search result summaries</a> ? <a href="catalogue/index.html">All {len(reg):,} results</a> · <a href="declarations/index.html">Lean declarations</a> · <a href="progress/index.html">Benchmark and later work</a></p>
+<p class="jump"><a href="reader/index.html">Search result summaries</a> · <a href="catalogue/index.html">All {len(reg):,} results</a> · <a href="declarations/index.html">Lean declarations</a> · <a href="progress/index.html">Benchmark and later work</a></p>
 <h2>Five classical constants</h2>
 <p><a href="constants/index.html">All 50 benchmark constants</a> have statuses by objective.</p>
 <p><a href="constants/pi/index.html">π</a> and <a href="constants/log-2/index.html">log 2</a> have a quantitative gap from maximal discrepancy in each fixed base. This still allows discrepancy to tend to one.</p>

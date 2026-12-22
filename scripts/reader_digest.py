@@ -1022,7 +1022,14 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     results, groups, phases, kwargs = live_inputs()
     if args.overlay:
-        results = apply_overlay(results, load_overlay(args.overlay))
+        import reader_schema
+        patch = load_overlay(args.overlay)
+        try:
+            reader_schema.plan_import(ROOT, patch, replace=True)
+        except reader_schema.SchemaError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        results = apply_overlay(results, patch)
     files = build_digest(results, groups, phases, budget=args.budget, **kwargs)
     if args.cmd == "build":
         if not _outside_repo(args.out):

@@ -292,7 +292,7 @@ If local models leave only a sublinear number of digits uncovered and both total
 
 ### GF-344 · Offline proof-accessibility frontiers, exact adapters and resource recovery
 
-Finite regression tests replayed certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. All 112 arithmetic tests passed on Hail, and on Windows 110 passed with two Linux-only tests skipped.
+Finite regression tests replayed certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. All 112 arithmetic tests passed on Linux, and on Windows 110 passed with two Linux-only tests skipped.
 
 **Finite certificate** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-344) · proof: [phase44/w1-engine-proof-accessibility-sol.md](../../../notes/phase44/w1-engine-proof-accessibility-sol.md), [phase44/engine-resource-ops.md](../../../notes/phase44/engine-resource-ops.md), [phase44/computational-research-handoff.md](../../../notes/phase44/computational-research-handoff.md), [phase44/r2-review-engine-sonnet.md](../../../notes/phase44/r2-review-engine-sonnet.md), [phase44/r6-review-track-t-sonnet.md](../../../notes/phase44/r6-review-track-t-sonnet.md), [docs/engine/capabilities.md](../../engine/capabilities.md)
 

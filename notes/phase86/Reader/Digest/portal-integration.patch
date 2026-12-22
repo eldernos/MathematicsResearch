@@ -7,7 +7,7 @@ index 8d85eb0..d623174 100644
  import check_external_inputs as external  # noqa: E402  (register of preprint sources)
  import lean_units  # noqa: E402  (build units of the Lean library)
 +import reader_digest  # noqa: E402  (docs/digest/, the reader digest)
- 
+
  ROOT = pathlib.Path(__file__).resolve().parent.parent
  REPO = "https://github.com/eldernos/MathematicsResearch"
 @@ -2332,6 +2333,7 @@ def derived(refresh_checkpoint: bool):
@@ -20,8 +20,8 @@ index 8d85eb0..d623174 100644
          files[f"{folder}/README.md"] = build_phase_card(folder, p, results)
 @@ -2355,8 +2357,22 @@ def derived(refresh_checkpoint: bool):
      return files
- 
- 
+
+
 +def build_digest_pages(results, papers, manifest, sources, groups, phases):
 +    """docs/digest/: the reader digest (scripts/reader_digest.py), from each record's `blurb`."""
 +    c_data, f_data = load_benchmarks()

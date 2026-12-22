@@ -10574,7 +10574,7 @@ Write yₙ for the distance of 2ⁿ ln 2 from the nearest integer. At least a co
 
 **Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
 
-With the smooth-denominator estimate of Krisman, for every fixed ε > 0 the number of starts n between p and (1+ε)p satisfying both fixed bounds of CC-76 tends to infinity with p. Their count through N divided by log N tends to infinity. The same holds at each fixed level of the return argument.
+With the smooth-denominator estimate of Krisman, for every fixed ε > 0 the number of starts n between p and (1+ε)p with distances of 2ⁿ ln 2 and 3·2ⁿ ln 2 from the integers at least 106/257 and 61/257 respectively (CC-76) tends to infinity with p. Their count through N divided by log N tends to infinity. The same holds at each fixed level of the return argument.
 
 **Scope.** Paper deduction using an unrefereed external input for a fixed finite prime set. This strengthening does not extend to varying depth by the same reasoning.
 

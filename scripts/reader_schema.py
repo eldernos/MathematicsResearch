@@ -34,6 +34,9 @@ import unicodedata
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_DIR = "docs/registry"
 LEDGER_PATH = "docs/data/blurb-coverage.toml"
@@ -118,6 +121,10 @@ def blurb_problems(value, *, status: str | None = None, provisional: bool = Fals
         return [("type", f"blurb must be a string, not {type(value).__name__}")]
     out: list[tuple[str, str]] = []
     text = value
+    # Share the site's decoded marker rules, including its public glossary exceptions.
+    from site_glossary import public_leaks
+    if public_leaks(text):
+        out.append(("private", "blurb contains a private host, path or address"))
     if not text.strip():
         return [("empty", "blurb is empty")]
     if unicodedata.normalize("NFC", text) != text:
@@ -609,14 +616,14 @@ def _require_bytes(path, expected):
 @contextmanager
 def _batch(plan):
     """Require an exclusive checkout. Keep rollback copies through the caller's checks."""
-    with ExitStack() as stack:
+    with ExitStack() as stack, ExitStack() as recovery:
         staged, backups = {}, {}
         for path, data in plan.new_bytes.items():
             original = plan.originals[path]
             if hashlib.sha256(original).hexdigest() != plan.before[path]:
                 raise SchemaError(f"{path}: inconsistent before hash")
             staged[path] = _stage(stack, path, data)
-            backups[path] = _stage(stack, path, original)
+            backups[path] = _stage(recovery, path, original)
             mode = path.stat().st_mode & 0o777
             staged[path].chmod(mode)
             backups[path].chmod(mode)
@@ -629,20 +636,26 @@ def _batch(plan):
         try:
             for path, tmp in staged.items():
                 _require_bytes(path, plan.originals[path])
-                os.replace(tmp, path)
+                # An interrupt can arrive just after the rename.
                 written.append(path)
+                os.replace(tmp, path)
             yield
         except BaseException as cause:
             failures = []
             for path in reversed(written):
                 try:
+                    if not path.is_symlink() and path.read_bytes() == plan.originals[path]:
+                        continue
                     _require_bytes(path, plan.new_bytes[path])
                     os.replace(backups[path], path)
                     _require_bytes(path, plan.originals[path])
                 except (OSError, SchemaError) as exc:
                     failures.append(f"{path}: {exc}")
             if failures:
-                raise SchemaError("rollback incomplete, recover from snapshot: " + ", ".join(failures)) from cause
+                recovery.pop_all()
+                kept = ", ".join(str(p) for p in backups.values() if p.exists())
+                raise SchemaError("rollback incomplete, recover from snapshot: " + ", ".join(failures)
+                                  + "; retained backups: " + (kept or "none")) from cause
             raise
 
 

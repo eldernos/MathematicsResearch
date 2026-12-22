@@ -1679,7 +1679,7 @@ related = ["CC-73", "GF-501", "GF-522", "GF-528", "GF-596", "GF-599", "GF-604", 
 [[result]]
 id = "CC-76"
 title = "Simultaneous binary visits for ln 2 at fixed and shrinking margins"
-blurb = "Among the first N binary shifts of ln 2, at least a constant times log N put the fractional part between 106/257 and 151/257. At the same shifts the triple stays at least 61/257 from an integer and positive density remains open."
+blurb = "Among the first N binary shifts of ln 2, at least a constant times log N have fractional part between 106/257 and 151/257 while 3·2ⁿ ln 2 stays at least 61/257 from every integer. Positive density remains open."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "infinitely-often"]
@@ -1695,12 +1695,12 @@ related = ["CC-05", "GF-524", "LS-46"]
 [[result]]
 id = "CC-77"
 title = "Proportional windows for a simultaneous binary test of ln 2"
-blurb = "Using Krisman’s unrefereed estimate, for fixed positive ε the number of shifts n between p and (1+ε)p passing the simultaneous distance tests for 2ⁿ ln 2 and its triple tends to infinity with p. The count through N grows faster than log N, leaving positive density open."
+blurb = "Using Krisman’s unrefereed estimate, for each fixed positive ε the number of n from p to (1+ε)p with 2ⁿ ln 2 and 3·2ⁿ ln 2 at least 106/257 and 61/257 from the integers respectively tends to infinity with p. The count through N outgrows log N, leaving positive density open."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "moving-window"]
 status = "paper"
-statement = "With the smooth-denominator estimate of Krisman, for every fixed ε > 0 the number of starts n between p and (1+ε)p satisfying both fixed bounds of CC-76 tends to infinity with p. Their count through N divided by log N tends to infinity. The same holds at each fixed level of the return argument."
+statement = "With the smooth-denominator estimate of Krisman, for every fixed ε > 0 the number of starts n between p and (1+ε)p with distances of 2ⁿ ln 2 and 3·2ⁿ ln 2 from the integers at least 106/257 and 61/257 respectively (CC-76) tends to infinity with p. Their count through N divided by log N tends to infinity. The same holds at each fixed level of the return argument."
 scope = "Paper deduction using an unrefereed external input for a fixed finite prime set. This strengthening does not extend to varying depth by the same reasoning."
 proof = ["notes/phase86/Logarithm/Literal.md"]
 inputs = ["Krisman, Hexagon 2612.00426v1, Theorem 1.2, page 2."]
