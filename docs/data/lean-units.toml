@@ -88,6 +88,15 @@ modules = [
   "Phase84ConcreteMean",
   "Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential",
   "Phase86EqualRate",
+  "Phase86DetTree",
+  "Phase86DetBin",
+  "Phase86DetEnergy",
+  "Phase86DetGrid",
+  "Phase86DetMesh",
+  "Phase86DetMean",
+  "Phase86DetFourier",
+  "Phase86DetNormal",
+  "Phase86DetControls",
 ]
 
 [[unit]]

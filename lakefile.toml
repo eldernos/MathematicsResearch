@@ -249,6 +249,15 @@ roots = [
   "NormalityChecker.Phase85Patterns",
   "NormalityChecker.Phase85Potential",
   "NormalityChecker.Phase86EqualRate",
+  "NormalityChecker.Phase86DetTree",
+  "NormalityChecker.Phase86DetBin",
+  "NormalityChecker.Phase86DetEnergy",
+  "NormalityChecker.Phase86DetGrid",
+  "NormalityChecker.Phase86DetMesh",
+  "NormalityChecker.Phase86DetMean",
+  "NormalityChecker.Phase86DetFourier",
+  "NormalityChecker.Phase86DetNormal",
+  "NormalityChecker.Phase86DetControls",
 ]
 
 [[lean_lib]]

@@ -3146,7 +3146,16 @@ run_cmd do
     `NormalityChecker.Phase85Normality,
     `NormalityChecker.Phase85Patterns,
     `NormalityChecker.Phase85Potential,
-    `NormalityChecker.Phase86EqualRate]
+    `NormalityChecker.Phase86EqualRate,
+    `NormalityChecker.Phase86DetTree,
+    `NormalityChecker.Phase86DetBin,
+    `NormalityChecker.Phase86DetEnergy,
+    `NormalityChecker.Phase86DetGrid,
+    `NormalityChecker.Phase86DetMesh,
+    `NormalityChecker.Phase86DetMean,
+    `NormalityChecker.Phase86DetFourier,
+    `NormalityChecker.Phase86DetNormal,
+    `NormalityChecker.Phase86DetControls]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"

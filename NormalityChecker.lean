@@ -288,3 +288,12 @@ public import NormalityChecker.Phase85Normality
 public import NormalityChecker.Phase85Patterns
 public import NormalityChecker.Phase85Potential
 public import NormalityChecker.Phase86EqualRate
+public import NormalityChecker.Phase86DetTree
+public import NormalityChecker.Phase86DetBin
+public import NormalityChecker.Phase86DetEnergy
+public import NormalityChecker.Phase86DetGrid
+public import NormalityChecker.Phase86DetMesh
+public import NormalityChecker.Phase86DetMean
+public import NormalityChecker.Phase86DetFourier
+public import NormalityChecker.Phase86DetNormal
+public import NormalityChecker.Phase86DetControls

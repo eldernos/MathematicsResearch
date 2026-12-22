@@ -35,4 +35,13 @@ import NormalityChecker.Phase85Mesh
 import NormalityChecker.Phase85Normality
 import NormalityChecker.Phase85Patterns
 import NormalityChecker.Phase85Potential
+import NormalityChecker.Phase86DetBin
+import NormalityChecker.Phase86DetControls
+import NormalityChecker.Phase86DetEnergy
+import NormalityChecker.Phase86DetFourier
+import NormalityChecker.Phase86DetGrid
+import NormalityChecker.Phase86DetMean
+import NormalityChecker.Phase86DetMesh
+import NormalityChecker.Phase86DetNormal
+import NormalityChecker.Phase86DetTree
 import NormalityChecker.Phase86EqualRate

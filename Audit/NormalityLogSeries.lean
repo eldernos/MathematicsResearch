@@ -68,6 +68,15 @@ run_cmd do
     `NormalityChecker.Phase85Normality,
     `NormalityChecker.Phase85Patterns,
     `NormalityChecker.Phase85Potential,
+    `NormalityChecker.Phase86DetBin,
+    `NormalityChecker.Phase86DetControls,
+    `NormalityChecker.Phase86DetEnergy,
+    `NormalityChecker.Phase86DetFourier,
+    `NormalityChecker.Phase86DetGrid,
+    `NormalityChecker.Phase86DetMean,
+    `NormalityChecker.Phase86DetMesh,
+    `NormalityChecker.Phase86DetNormal,
+    `NormalityChecker.Phase86DetTree,
     `NormalityChecker.Phase86EqualRate]
   let mut checked : Nat := 0
   for m in modules do
