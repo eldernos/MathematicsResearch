@@ -2,16 +2,138 @@
 """Unit tests for the security and release guards in scripts/alphaxiv_publish.py."""
 from __future__ import annotations
 
+import contextlib
 import copy
+import hashlib
+import io
+import json
+import os
+import shutil
+import stat
+import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.response
 import urllib.request
+from email.message import Message
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alphaxiv_publish as ap
+
+
+def _rmtree_readonly(path: Path) -> None:
+    def _chmod_retry(func, target, _exc):
+        try:
+            os.chmod(target, stat.S_IWRITE | stat.S_IREAD)
+            func(target)
+        except OSError:
+            pass
+
+    if path.exists():
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=_chmod_retry)
+        else:
+            shutil.rmtree(path, onerror=_chmod_retry)
+
+
+def _git_run(repo: Path, *args: str) -> str:
+    res = subprocess.run(
+        ["git", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false", *args],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return res.stdout
+
+
+def _make_snapshot_repo(
+    root: Path,
+    *,
+    paper_dir_name: str = "sequel-log2-rational-subsums",
+    manuscript_id: str = "sequel-log2-rational-subsums",
+    version: str = "1.0",
+    release: str = "preprint-v1.0.0",
+    pdf_bytes: bytes = b"%PDF-1.7\n% snapshot test fixture\n%%EOF\n",
+    tag_owner_confirmed: object = False,
+    control_owner_confirmed: object = True,
+    control_records_toml: str = "",
+    url_slug: str = "absolutely-normal-rational-functions-logarithm-subsums",
+    create_tag: bool = True,
+) -> tuple[Path, str]:
+    """Create an isolated local release snapshot git repository and return (paper_dir, control_ref)."""
+    repo = root / "snapshot"
+    repo.mkdir(parents=True, exist_ok=True)
+    _git_run(repo, "init", "-b", "release")
+    _git_run(repo, "config", "user.name", "Test Author")
+    _git_run(repo, "config", "user.email", "test@example.invalid")
+
+    paper_dir = repo / "papers" / paper_dir_name
+    (paper_dir / "submission").mkdir(parents=True, exist_ok=True)
+
+    pdf_path = paper_dir / "paper.pdf"
+    pdf_path.write_bytes(pdf_bytes)
+    digest = hashlib.sha256(pdf_bytes).hexdigest()
+
+    (repo / "papers" / "manifest.toml").write_text(f'release = "{release}"\n', encoding="utf-8")
+    (repo / "papers" / "SHA256SUMS").write_text(
+        f"{digest}  papers/{paper_dir_name}/paper.pdf\n", encoding="utf-8"
+    )
+    (repo / "papers" / "alphaxiv-records.toml").write_text("", encoding="utf-8")
+
+    (paper_dir / "metadata.toml").write_text(
+        f'id = "{manuscript_id}"\n'
+        f'version = "{version}"\n'
+        'title = "Absolutely Normal Rational Functions of Logarithm Subsums"\n'
+        'abstract = "A fixed partition of the logarithm series produces normal rational images."\n'
+        'authors = ["Christopher Anderson"]\n',
+        encoding="utf-8",
+    )
+
+    def _sub_toml(owner_value: object) -> str:
+        lines = []
+        if owner_value is not None:
+            if isinstance(owner_value, bool):
+                lines.append(f"owner_confirmed = {'true' if owner_value else 'false'}")
+            else:
+                lines.append(f"owner_confirmed = {json.dumps(owner_value)}")
+        if url_slug:
+            lines.append(f'url_slug = "{url_slug}"')
+        lines.extend([
+            "",
+            "[ai_disclosure.stages]",
+            'idea = "mixed"',
+            'literature = "ai"',
+            'experiments = "ai"',
+            'analysis = "ai"',
+            'writing = "ai"',
+            "",
+            "[[ai_disclosure.tools]]",
+            'model = "Test-Model"',
+            'harness = "Test-Harness"',
+            'contribution = "Drafting and verification"',
+            "",
+        ])
+        return "\n".join(lines)
+
+    (paper_dir / "submission" / "alphaxiv.toml").write_text(_sub_toml(tag_owner_confirmed), encoding="utf-8")
+    _git_run(repo, "add", ".")
+    _git_run(repo, "commit", "-m", "Release snapshot")
+    release_sha = _git_run(repo, "rev-parse", "HEAD").strip()
+    if create_tag:
+        _git_run(repo, "tag", "-a", release, "-m", f"Release {release}")
+
+    _git_run(repo, "checkout", "-b", "control")
+    (paper_dir / "submission" / "alphaxiv.toml").write_text(_sub_toml(control_owner_confirmed), encoding="utf-8")
+    (repo / "papers" / "alphaxiv-records.toml").write_text(control_records_toml, encoding="utf-8")
+    _git_run(repo, "add", ".")
+    _git_run(repo, "commit", "--allow-empty", "-m", "Control ref submission state")
+
+    _git_run(repo, "checkout", "--detach", release_sha)
+    return paper_dir, "refs/heads/control"
 
 
 class TrustedHostTests(unittest.TestCase):
@@ -138,6 +260,7 @@ class LiveRecordTests(unittest.TestCase):
 
 # The release that papers/manifest.toml currently approves for submission.
 RELEASE = ap.read_toml("papers/manifest.toml")["release"]
+
 
 class ReleaseAndPdfGuardTests(unittest.TestCase):
     META = {"id": "VI", "version": "1.0"}
@@ -269,6 +392,471 @@ class UploadInstructionParsingTests(unittest.TestCase):
             self.assertIsNone(sent.get_header("Authorization"))
             self.assertEqual(sent.get_header("X-upload-token"), "tok-123")
             self.assertIn(b'name="pdf"; filename="paper.pdf"', sent.data)
+
+
+# ---- Phase 84 G4 offline test suite -----------------------------------------------------
+
+
+class SuccessorFormatAndSnapshotTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="alphaxiv_snap_"))
+        self.addCleanup(_rmtree_readonly, self.tmp)
+
+    def test_valid_and_invalid_manuscript_ids(self) -> None:
+        for valid in ("I", "VI", "XI", "sequel-log2-rational-subsums",
+                      "candidate-p-quadratic-binary-ones-short", "public-normal-subsums", "a" * 120):
+            self.assertTrue(ap.valid_manuscript_id(valid), valid)
+        for invalid in ("", "a" * 121, "Sequel-Log2", "VI-2", "../evil", "-leading",
+                        "trailing-", "double--hyphen", "under_score", "has space", "xi_1"):
+            self.assertFalse(ap.valid_manuscript_id(invalid), invalid)
+
+        paper_dir, _ = _make_snapshot_repo(self.tmp, manuscript_id="sequel-log2-rational-subsums")
+        root = paper_dir.parents[1]
+        for bad_toml_id in ('id = "Bad-Id"', 'id = "../escape"', 'id = 123', 'id = true', 'id = ""'):
+            (paper_dir / "metadata.toml").write_text(
+                f'{bad_toml_id}\nversion = "1.0"\ntitle = "T"\nabstract = "A"\nauthors = ["Author"]\n',
+                encoding="utf-8",
+            )
+            with self.assertRaises(ap.Refusal, msg=bad_toml_id):
+                ap.load_inputs(paper_dir, None, root=root)
+
+    def test_resolve_paper_dir_accepts_successor_and_rejects_traversal(self) -> None:
+        paper_dir, _ = _make_snapshot_repo(self.tmp, paper_dir_name="sequel-log2-v1.0")
+        root = paper_dir.parents[1]
+        (root / "papers" / "06-legacy-paper").mkdir()
+        (root / "papers" / "sequel-log2-v1.0" / "nested").mkdir()
+        (root / "papers" / ".hidden").mkdir()
+        (root / "papers" / "a..b").mkdir()
+        (root / "outside").mkdir()
+
+        self.assertEqual(ap.resolve_paper_dir(Path("papers/sequel-log2-v1.0"), root=root), paper_dir.resolve())
+        self.assertEqual(ap.resolve_paper_dir(paper_dir, root=root), paper_dir.resolve())
+        self.assertEqual(
+            ap.resolve_paper_dir(Path("papers/06-legacy-paper"), root=root),
+            (root / "papers" / "06-legacy-paper").resolve(),
+        )
+
+        bad_paths = [
+            "papers/.",
+            "papers/..",
+            "papers/./sequel-log2-v1.0",
+            "papers/../papers/sequel-log2-v1.0",
+            "../snapshot/papers/sequel-log2-v1.0",
+            Path("papers/.hidden"),
+            Path("papers/a..b"),
+            Path("papers/sequel-log2-v1.0/nested"),
+            Path("outside"),
+            root / "outside",
+            Path("papers/DoesNotExist"),
+        ]
+        for bad in bad_paths:
+            with self.assertRaises(ap.Refusal, msg=str(bad)):
+                ap.resolve_paper_dir(bad, root=root)
+
+        # Reject symlinked manuscript directory (works on all platforms via is_symlink check)
+        with mock.patch.object(Path, "is_symlink", return_value=True):
+            with self.assertRaises(ap.Refusal):
+                ap.resolve_paper_dir(Path("papers/sequel-log2-v1.0"), root=root)
+
+        # Also test a real filesystem symlink when the OS allows creating one
+        link_path = root / "papers" / "symlink-escape"
+        try:
+            os.symlink(root / "outside", link_path, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            pass
+        else:
+            with self.assertRaises(ap.Refusal):
+                ap.resolve_paper_dir(Path("papers/symlink-escape"), root=root)
+
+    def test_snapshot_dry_run_and_mocked_publish_with_preprint_tag(self) -> None:
+        paper_dir, control_ref = _make_snapshot_repo(
+            self.tmp,
+            paper_dir_name="sequel-log2-rational-subsums",
+            manuscript_id="sequel-log2-rational-subsums",
+            version="1.0",
+            release="preprint-v1.0.0",
+            tag_owner_confirmed=False,
+            control_owner_confirmed=True,
+        )
+        root = paper_dir.parents[1]
+
+        # Offline dry-run requires no network and works on unconfirmed working tree
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(ap.OPENER, "open", side_effect=AssertionError("dry run must not open network")), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            ap.main(["--root", str(root), "papers/sequel-log2-rational-subsums"])
+        dry = json.loads(out.getvalue())
+        self.assertEqual(dry["manuscript"], "sequel-log2-rational-subsums")
+        self.assertEqual(dry["version"], "1.0")
+        self.assertEqual(dry["pdf"], "papers/sequel-log2-rational-subsums/paper.pdf")
+        self.assertEqual(dry["root"], str(root.resolve()))
+        self.assertFalse(dry["owner_confirmed"])
+        self.assertEqual(dry["publish_paper"]["url_slug"], "absolutely-normal-rational-functions-logarithm-subsums")
+        self.assertIn("Dry run: nothing was sent to alphaXiv.", err.getvalue())
+        self.assertIn("Warning: the owner has not confirmed", err.getvalue())
+
+        # Guarded mocked publish against the isolated local snapshot
+        result_file = self.tmp / "result.json"
+        captured_calls: list[tuple[str, dict]] = []
+
+        def fake_tool(name: str, arguments: dict, key: str) -> str:
+            captured_calls.append((name, copy.deepcopy(arguments)))
+            return json.dumps({
+                "status": "published",
+                "url": "https://www.alphaxiv.org/abs/2612.sequel-log2-rational-subsums",
+            })
+
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.dict(os.environ, {"ALPHAXIV_API_KEY": "test-only-key"}, clear=False), \
+                mock.patch.object(ap, "upload", return_value="11112222-3333-4444-5555-666677778888"), \
+                mock.patch.object(ap, "tool", side_effect=fake_tool), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            ap.main([
+                "--root", str(root),
+                "papers/sequel-log2-rational-subsums",
+                "--publish",
+                "--release", "preprint-v1.0.0",
+                "--control-ref", control_ref,
+                "--result", str(result_file),
+            ])
+        self.assertEqual(len(captured_calls), 1)
+        self.assertEqual(captured_calls[0][0], "publish_paper")
+        self.assertEqual(captured_calls[0][1]["pdf_id"], "11112222-3333-4444-5555-666677778888")
+        saved = json.loads(result_file.read_text(encoding="utf-8"))
+        self.assertEqual(saved["id"], "sequel-log2-rational-subsums")
+        self.assertEqual(saved["release"], "preprint-v1.0.0")
+        self.assertEqual(saved["status"], "published")
+        self.assertIs(saved["published"], True)
+        self.assertEqual(saved["url"], "https://www.alphaxiv.org/abs/2612.sequel-log2-rational-subsums")
+
+    def test_snapshot_supports_roman_numeral_sequel_id(self) -> None:
+        paper_dir, control_ref = _make_snapshot_repo(
+            self.tmp,
+            paper_dir_name="11-log2-rational-subsums",
+            manuscript_id="XI",
+            version="1.0",
+            release="manuscripts-v2.2.0",
+        )
+        root = paper_dir.parents[1]
+        meta, sub = ap.load_inputs(paper_dir, control_ref, root=root)
+        self.assertEqual(meta["id"], "XI")
+        ap.check_release(meta, "manuscripts-v2.2.0", control_ref, root=root)
+        self.assertEqual(ap.check_pdf(paper_dir, "refs/tags/manuscripts-v2.2.0", root=root), paper_dir / "paper.pdf")
+
+    def test_non_git_root_refuses_publish(self) -> None:
+        plain = self.tmp / "not-a-repo"
+        pdir = plain / "papers" / "sequel-a"
+        (pdir / "submission").mkdir(parents=True)
+        pdf_bytes = b"%PDF-1.7\nbody\n%%EOF\n"
+        (pdir / "paper.pdf").write_bytes(pdf_bytes)
+        digest = hashlib.sha256(pdf_bytes).hexdigest()
+        (plain / "papers" / "SHA256SUMS").write_text(f"{digest}  papers/sequel-a/paper.pdf\n", encoding="utf-8")
+        (plain / "papers" / "manifest.toml").write_text('release = "preprint-v1.0.0"\n', encoding="utf-8")
+        (pdir / "metadata.toml").write_text(
+            'id = "sequel-a"\nversion = "1.0"\ntitle = "T"\nabstract = "A"\nauthors = ["Author"]\n',
+            encoding="utf-8",
+        )
+        (pdir / "submission" / "alphaxiv.toml").write_text(
+            'owner_confirmed = true\n[ai_disclosure.stages]\nidea = "human"\nliterature = "human"\n'
+            'experiments = "human"\nanalysis = "human"\nwriting = "human"\n',
+            encoding="utf-8",
+        )
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(plain), "papers/sequel-a", "--publish", "--release", "preprint-v1.0.0",
+                     "--control-ref", "HEAD"])
+        self.assertIn("not a git repository root", str(ctx.exception))
+
+
+class SnapshotSafeguardFailureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="alphaxiv_guard_"))
+        self.addCleanup(_rmtree_readonly, self.tmp)
+
+    def test_stale_and_mismatched_pdf_hashes_refused(self) -> None:
+        paper_dir, control_ref = _make_snapshot_repo(self.tmp)
+        root = paper_dir.parents[1]
+
+        # Modify PDF after tagging -> fails check_pdf against tag and dry-run
+        (paper_dir / "paper.pdf").write_bytes(b"%PDF-1.7\n% tampered bytes\n%%EOF\n")
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.check_pdf(paper_dir, "refs/tags/preprint-v1.0.0", root=root)
+        self.assertIn("does not match papers/SHA256SUMS", str(ctx.exception))
+        with self.assertRaises(ap.Refusal):
+            ap.main(["--root", str(root), "papers/sequel-log2-rational-subsums"])
+
+        # Non-PDF bytes refused even if listed in SHA256SUMS
+        bad_bytes = b"NOT-A-PDF-HEADER"
+        (paper_dir / "paper.pdf").write_bytes(bad_bytes)
+        (root / "papers" / "SHA256SUMS").write_text(
+            f"{hashlib.sha256(bad_bytes).hexdigest()}  papers/sequel-log2-rational-subsums/paper.pdf\n",
+            encoding="utf-8",
+        )
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.check_pdf(paper_dir, None, root=root)
+        self.assertIn("not a PDF", str(ctx.exception))
+
+        # Missing PDF refused cleanly
+        (paper_dir / "paper.pdf").unlink()
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.check_pdf(paper_dir, None, root=root)
+        self.assertIn("missing", str(ctx.exception))
+
+    def test_unconfirmed_disclosure_refused_on_publish(self) -> None:
+        for idx, bad_confirmed in enumerate((False, "true", 1, None)):
+            sub_tmp = self.tmp / f"case_{idx}"
+            paper_dir, control_ref = _make_snapshot_repo(sub_tmp, control_owner_confirmed=bad_confirmed)
+            root = paper_dir.parents[1]
+            with self.assertRaises(ap.Refusal, msg=f"owner_confirmed={bad_confirmed!r}") as ctx:
+                ap.main([
+                    "--root", str(root),
+                    "papers/sequel-log2-rational-subsums",
+                    "--publish",
+                    "--release", "preprint-v1.0.0",
+                    "--control-ref", control_ref,
+                ])
+            self.assertIn("not confirmed", str(ctx.exception))
+
+    def test_wrong_release_untagged_head_and_dirty_tree_refused(self) -> None:
+        # 1. Missing --release
+        paper_dir, control_ref = _make_snapshot_repo(self.tmp / "missing_rel")
+        root = paper_dir.parents[1]
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(root), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--control-ref", control_ref])
+        self.assertIn("--publish requires --release", str(ctx.exception))
+
+        # 2. Wrong --release (mismatch manifest)
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(root), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "preprint-v9.9.9", "--control-ref", control_ref])
+        self.assertIn("not the approved release", str(ctx.exception))
+
+        # 3. Malformed release tag even if placed in manifest.toml
+        paper_dir_bad, control_bad = _make_snapshot_repo(self.tmp / "bad_tag_fmt", release="custom-bad-tag")
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(paper_dir_bad.parents[1]), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "custom-bad-tag", "--control-ref", control_bad])
+        self.assertIn("not the approved release", str(ctx.exception))
+
+        # 4. Untagged HEAD (missing tag)
+        paper_dir_notag, control_notag = _make_snapshot_repo(self.tmp / "notag", create_tag=False)
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(paper_dir_notag.parents[1]), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "preprint-v1.0.0", "--control-ref", control_notag])
+        self.assertIn("does not exist", str(ctx.exception))
+
+        # 5. HEAD moved past the tagged commit
+        paper_dir_head, control_head = _make_snapshot_repo(self.tmp / "moved_head")
+        root_head = paper_dir_head.parents[1]
+        _git_run(root_head, "checkout", "control")
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(root_head), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "preprint-v1.0.0", "--control-ref", control_head])
+        self.assertIn("not the commit tagged", str(ctx.exception))
+
+        # 6. Dirty tracked file
+        paper_dir_dirty, control_dirty = _make_snapshot_repo(self.tmp / "dirty")
+        root_dirty = paper_dir_dirty.parents[1]
+        (paper_dir_dirty / "metadata.toml").write_text(
+            (paper_dir_dirty / "metadata.toml").read_text(encoding="utf-8") + "\n# dirty\n",
+            encoding="utf-8",
+        )
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(root_dirty), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "preprint-v1.0.0", "--control-ref", control_dirty])
+        self.assertIn("uncommitted changes", str(ctx.exception))
+
+        # 7. Untracked file inside papers/ even when tracked files are clean
+        paper_dir_untracked, control_untracked = _make_snapshot_repo(self.tmp / "untracked")
+        root_untracked = paper_dir_untracked.parents[1]
+        (root_untracked / "papers" / "stray-draft.pdf").write_bytes(b"%PDF-1.7\n")
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main(["--root", str(root_untracked), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "preprint-v1.0.0", "--control-ref", control_untracked])
+        self.assertIn("papers/ has untracked or uncommitted files", str(ctx.exception))
+
+        # 8. Non-existent control ref
+        paper_dir_noref, _ = _make_snapshot_repo(self.tmp / "noref")
+        with self.assertRaises(ap.Refusal):
+            ap.main(["--root", str(paper_dir_noref.parents[1]), "papers/sequel-log2-rational-subsums",
+                     "--publish", "--release", "preprint-v1.0.0", "--control-ref", "refs/heads/does-not-exist"])
+
+    def test_duplicate_version_refused_and_revision_allowed_on_snapshot(self) -> None:
+        dup_records = (
+            '[[record]]\n'
+            'id = "sequel-log2-rational-subsums"\n'
+            'alphaxiv = "https://www.alphaxiv.org/abs/2612.sequel-log2-rational-subsums"\n'
+            'versions = [{ version = "1.0", release = "preprint-v1.0.0" }]\n'
+        )
+        paper_dir, control_ref = _make_snapshot_repo(self.tmp / "dup", control_records_toml=dup_records)
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.main([
+                "--root", str(paper_dir.parents[1]),
+                "papers/sequel-log2-rational-subsums",
+                "--publish",
+                "--release", "preprint-v1.0.0",
+                "--control-ref", control_ref,
+            ])
+        self.assertIn("already recorded", str(ctx.exception))
+
+        # Earlier version recorded -> revision is allowed and switches to new_version_of
+        prior_records = (
+            '[[record]]\n'
+            'id = "sequel-log2-rational-subsums"\n'
+            'alphaxiv = "https://www.alphaxiv.org/abs/2612.sequel-log2-rational-subsums"\n'
+            'versions = [{ version = "0.9", release = "preprint-v0.9.0" }]\n'
+        )
+        paper_dir_rev, control_rev = _make_snapshot_repo(self.tmp / "rev", control_records_toml=prior_records)
+        root_rev = paper_dir_rev.parents[1]
+        meta, sub = ap.load_inputs(paper_dir_rev, control_rev, root=root_rev)
+        req, confirmed = ap.build_request(meta, sub, control_rev, root=root_rev)
+        self.assertTrue(confirmed)
+        self.assertEqual(req["new_version_of"], "https://www.alphaxiv.org/abs/2612.sequel-log2-rational-subsums")
+        self.assertNotIn("url_slug", req)
+        ap.check_release(meta, "preprint-v1.0.0", control_rev, root=root_rev)
+
+        # Duplicate [[record]] blocks sharing the same id refused
+        double_records = dup_records + "\n" + dup_records
+        paper_dir_dbl, control_dbl = _make_snapshot_repo(self.tmp / "dbl", control_records_toml=double_records)
+        with self.assertRaises(ap.Refusal) as ctx:
+            ap.find_record("sequel-log2-rational-subsums", control_dbl, root=paper_dir_dbl.parents[1])
+        self.assertIn("duplicate records", str(ctx.exception))
+
+
+class RedirectAndUploadSecurityTests(unittest.TestCase):
+    def _build_redirect_opener(self, code: int, location: str) -> tuple[urllib.request.OpenerDirector, list[str]]:
+        seen_urls: list[str] = []
+
+        class FakeHTTPSHandler(urllib.request.HTTPSHandler):
+            def https_open(self, req):
+                seen_urls.append(req.full_url)
+                headers = Message()
+                headers["Location"] = location
+                resp = urllib.response.addinfourl(io.BytesIO(b""), headers, req.full_url, code=code)
+                resp.msg = "Redirect"
+                return resp
+
+        return urllib.request.build_opener(FakeHTTPSHandler, ap._NoRedirect), seen_urls
+
+    def test_mcp_endpoint_rejects_redirects_through_opener(self) -> None:
+        for code in (301, 302, 303, 307, 308):
+            opener, seen = self._build_redirect_opener(code, "https://evil.example/steal")
+            with mock.patch.object(ap, "OPENER", opener):
+                with self.assertRaises(ap.Refusal, msg=f"HTTP {code}") as ctx:
+                    ap.post_json(ap.ENDPOINT, {"jsonrpc": "2.0", "id": "1", "method": "tools/call"}, "secret-key")
+            self.assertIn(f"refusing redirect {code}", str(ctx.exception))
+            self.assertEqual(seen, [ap.ENDPOINT])
+
+    def test_upload_endpoint_rejects_redirects_through_opener(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "paper.pdf"
+            pdf.write_bytes(b"%PDF-1.7\nhello\n%%EOF\n")
+            for upload_url in ("https://upload.alphaxiv.org/v1/pdf", "https://storage.googleapis.com/slot"):
+                for code in (301, 302, 307, 308):
+                    opener, seen = self._build_redirect_opener(code, "https://evil.example/collect")
+                    cmd = f'curl -X POST {upload_url} -F "file=@paper.pdf"'
+                    with mock.patch.object(ap, "tool", return_value=cmd), mock.patch.object(ap, "OPENER", opener):
+                        with self.assertRaises(ap.Refusal, msg=f"{upload_url} HTTP {code}") as ctx:
+                            ap.upload(pdf, "secret-key")
+                    self.assertIn(f"refusing redirect {code}", str(ctx.exception))
+                    self.assertEqual(seen, [upload_url])
+
+    def test_parse_upload_command_rejects_userinfo_and_bad_port(self) -> None:
+        with self.assertRaises(ap.Refusal):
+            ap.parse_upload_command("curl -X POST https://user:pass@storage.googleapis.com/upload -F file=@paper.pdf")
+        with self.assertRaises(ap.Refusal):
+            ap.parse_upload_command("curl -X POST https://storage.googleapis.com:notaport/upload -F file=@paper.pdf")
+
+    def test_upload_rejects_malformed_json_reply(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "paper.pdf"
+            pdf.write_bytes(b"%PDF-1.7\nhello\n%%EOF\n")
+
+            class BadResponse:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *exc):
+                    return False
+
+                def read(self):
+                    return b"<html>502 Bad Gateway</html>"
+
+            with mock.patch.object(ap, "tool", return_value='curl -X POST https://storage.googleapis.com/slot -F "file=@paper.pdf"'), \
+                    mock.patch.object(ap.OPENER, "open", return_value=BadResponse()):
+                with self.assertRaises(ap.Refusal) as ctx:
+                    ap.upload(pdf, "secret-key")
+            self.assertIn("malformed reply", str(ctx.exception))
+
+
+class AmbiguousResponseTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="alphaxiv_ambig_"))
+        self.addCleanup(_rmtree_readonly, self.tmp)
+        self.paper_dir, self.control_ref = _make_snapshot_repo(self.tmp)
+        self.root = self.paper_dir.parents[1]
+
+    def _run_publish_with_response(self, response_text: str, result_file: Path) -> tuple[str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.dict(os.environ, {"ALPHAXIV_API_KEY": "test-only-key"}, clear=False), \
+                mock.patch.object(ap, "upload", return_value="11112222-3333-4444-5555-666677778888"), \
+                mock.patch.object(ap, "tool", return_value=response_text), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            ap.main([
+                "--root", str(self.root),
+                "papers/sequel-log2-rational-subsums",
+                "--publish",
+                "--release", "preprint-v1.0.0",
+                "--control-ref", self.control_ref,
+                "--result", str(result_file),
+            ])
+        return out.getvalue(), err.getvalue()
+
+    def test_ambiguous_outcomes_write_result_and_refuse(self) -> None:
+        cases = [
+            ("empty-object", "{}"),
+            ("missing-status", '{"message": "queued for processing"}'),
+            ("non-dict-list", "[1, 2, 3]"),
+            ("list-wrapping-published", '[{"status": "published", "url": "https://www.alphaxiv.org/abs/2612.x"}]'),
+            ("json-string", '"published"'),
+            ("malformed-plain-text", "502 Bad Gateway - upstream timed out"),
+            ("unexpected-status-rejected", '{"status": "rejected", "reason": "policy"}'),
+            ("unexpected-status-queued", '{"status": "queued"}'),
+            ("non-string-status", '{"status": 200}'),
+            ("published-missing-url", '{"status": "published"}'),
+            ("published-empty-url", '{"status": "published", "url": ""}'),
+            ("published-http-url", '{"status": "published", "url": "http://www.alphaxiv.org/abs/2612.x"}'),
+            ("published-root-only-url", '{"status": "published", "url": "https://www.alphaxiv.org/"}'),
+            ("published-untrusted-host", '{"status": "published", "url": "https://evil.example/abs/2612.x"}'),
+            ("published-userinfo-url", '{"status": "published", "url": "https://api.alphaxiv.org@evil.example/abs/2612.x"}'),
+        ]
+        for label, payload in cases:
+            result_file = self.tmp / f"result_{label}.json"
+            with self.assertRaises(ap.Refusal, msg=label):
+                self._run_publish_with_response(payload, result_file)
+            self.assertTrue(result_file.is_file(), f"--result must still be written for {label}")
+            saved = json.loads(result_file.read_text(encoding="utf-8"))
+            self.assertIs(saved["published"], False, f"{label} must never be marked published")
+            self.assertIsNone(saved["url"], f"{label} must not emit an unverified URL")
+            self.assertIn("response", saved)
+
+    def test_in_review_preserved_without_claiming_published(self) -> None:
+        cases = [
+            ("no-url", '{"status": "in_review", "submission_id": "sub-42"}', None),
+            (
+                "tracking-url",
+                '{"status": "in_review", "url": "https://www.alphaxiv.org/abs/2612.pending-sequel"}',
+                "https://www.alphaxiv.org/abs/2612.pending-sequel",
+            ),
+        ]
+        for label, payload, expected_url in cases:
+            result_file = self.tmp / f"in_review_{label}.json"
+            _, err = self._run_publish_with_response(payload, result_file)
+            saved = json.loads(result_file.read_text(encoding="utf-8"))
+            self.assertEqual(saved["status"], "in_review")
+            self.assertIs(saved["published"], False)
+            self.assertEqual(saved["url"], expected_url)
+            self.assertIn("in_review (not published)", err)
 
 
 if __name__ == "__main__":
