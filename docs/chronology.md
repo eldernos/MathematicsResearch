@@ -91,6 +91,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 82](#phase-82) |  | 9 | 3 |
 | [Phase 83](#phase-83) |  | 11 | 3 |
 | [Phase 84](#phase-84) |  | 7 | 1 |
+| [Phase 85](#phase-85) |  | 3 | 4 |
 
 <a id="checkpoint-1"></a>
 
@@ -1090,3 +1091,15 @@ Computable simultaneous block-permutation partition of the odd log 2 series cove
 **Results:** [LS-39](results.md#ls-39) · [LS-40](results.md#ls-40) · [LS-41](results.md#ls-41) · [LS-42](results.md#ls-42) · [LS-43](results.md#ls-43) · [GF-614](results.md#gf-614) · [GF-615](results.md#gf-615)
 
 **Lean modules first added:** [Phase84ConcreteMean](../NormalityChecker/Phase84ConcreteMean.lean)
+
+<a id="phase-85"></a>
+
+## Phase 85
+
+Polynomial-time labels for logarithm subsums, simultaneous absolute normality under the permutation law and a limitation of synchronized partial sums.
+
+[notes/phase85](../notes/phase85) · [reviews/phase85](../reviews/phase85)
+
+**Results:** [LS-44](results.md#ls-44) · [LS-45](results.md#ls-45) · [LS-46](results.md#ls-46)
+
+**Lean modules first added:** [Phase85Mesh](../NormalityChecker/Phase85Mesh.lean) · [Phase85Normality](../NormalityChecker/Phase85Normality.lean) · [Phase85Patterns](../NormalityChecker/Phase85Patterns.lean) · [Phase85Potential](../NormalityChecker/Phase85Potential.lean)

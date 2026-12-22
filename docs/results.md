@@ -120,6 +120,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-41](#ls-41) | Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2) | Written proof | II |
 | [LS-42](#ls-42) | All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e | Written proof | II |
 | [LS-43](#ls-43) | All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors | Written proof | II |
+| [LS-44](#ls-44) | Polynomial-time labels for a partition of the odd series for ln 2 | Written proof | II |
+| [LS-45](#ls-45) | Simultaneous absolute normality under the permutation law for the odd series for ln 2 | Lean | II |
+| [LS-46](#ls-46) | Two simultaneous rational controls for the binary and ternary series for ln 2 | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -2884,6 +2887,7 @@ For every nonempty compact set C ⊂ ℝ of upper box dimension zero (C₀ = C �
 - **Phase:** Phase 81
 - **External inputs:** Y. Zhao, MIT 18.226 Probabilistic Methods in Combinatorics (Fall 2022), Theorem 9.2.8 (Azuma–Hoeffding inequality). L. Kuipers and H. Niederreiter, Uniform Distribution of Sequences (Wiley, 1974), Chapter 1, §3 Theorem 3.2 and §6 Theorem 6.2, Eq. (6.2), p. 48 (multidimensional Weyl criterion).
 - **Computation:** [checker.py](../notes/phase81/Partitions/checker.py)
+- **Formalized by:** [LS-45](#ls-45)
 - **Uses:** [LS-28](#ls-28)
 - **Used by:** [LS-30](#ls-30) · [LS-31](#ls-31) · [LS-32](#ls-32) · [LS-33](#ls-33) · [LS-34](#ls-34) · [LS-35](#ls-35) · [LS-36](#ls-36) · [LS-37](#ls-37) · [LS-38](#ls-38) · [LS-39](#ls-39) · [LS-40](#ls-40) · [LS-42](#ls-42) · [LS-43](#ls-43)
 - **Related:** [LS-15](#ls-15) · [LS-16](#ls-16) · [LS-19](#ls-19) · [LS-21](#ls-21) · [LS-22](#ls-22)
@@ -3085,6 +3089,7 @@ There is a single explicit algorithm assigning a label to each positive odd inde
 - **Phase:** Phase 84
 - **External inputs:** LS-28 §3 common moving-block stationary-phase bound; LS-31 §§2–5 frozen-slope and C² Hermite regularization framework; Weyl criterion.
 - **Computation:** [checker.py](../notes/phase84/Computable/checker.py)
+- **Improved by:** [LS-44](#ls-44)
 - **Uses:** [LS-28](#ls-28) · [LS-29](#ls-29) · [LS-31](#ls-31)
 - **Related:** [LS-30](#ls-30) · [LS-33](#ls-33) · [LS-40](#ls-40)
 
@@ -3103,6 +3108,7 @@ In Lean 4 without new axioms or placeholders, on the concrete infinite-product p
 - **Proof:** [README.md](../notes/phase84/Formal/README.md) · [Results.md](../notes/phase84/Results.md)
 - **Asserts:** every prefix, almost every number
 - **Phase:** Phase 84
+- **Improved by:** [LS-45](#ls-45)
 - **Uses:** [LS-29](#ls-29) · [LS-33](#ls-33)
 - **Related:** [LS-28](#ls-28) · [LS-39](#ls-39)
 
@@ -3122,6 +3128,7 @@ For any real target a (in particular a = ln 2, BC-09) split as a = z + w with z 
 - **External inputs:** LS-38 weak-limit pushforward Φ_*(λ ⊗ μ); GF-322 nearest-integer discrepancy equivalence; weak-* compactness of probability measures on 𝕋.
 - **Computation:** [checker.py](../notes/phase84/Logarithm/checker.py)
 - **Uses:** [LS-31](#ls-31) · [LS-38](#ls-38) · [GF-322](#gf-322)
+- **Used by:** [LS-46](#ls-46)
 - **Related:** [GF-307](#gf-307) · [GF-524](#gf-524) · [GF-587](#gf-587) · [LS-42](#ls-42)
 
 <a id="ls-42"></a>
@@ -3159,6 +3166,60 @@ Investigating all-thin partitions of the odd terms of ln 2 (BC-09) satisfying d_
 - **Computation:** [checker.py](../notes/phase84/Thin/checker.py)
 - **Uses:** [LS-16](#ls-16) · [LS-19](#ls-19) · [LS-21](#ls-21) · [LS-28](#ls-28) · [LS-29](#ls-29)
 - **Related:** [LS-22](#ls-22) · [LS-32](#ls-32) · [LS-39](#ls-39)
+
+<a id="ls-44"></a>
+
+### LS-44 · Polynomial-time labels for a partition of the odd series for ln 2
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+One deterministic algorithm labels each positive odd index *m* in time *m*^(7+o(1)) and space *m*^(2+o(1)), including earlier shells. For each fixed label the count through *X* has order *X*/(log *X*)^(1/3), with a uniform upper bound. Write *Wᵢ* for the sum of 2/(*m*·3ᵐ) over label *i*. After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum. For any bounded sequence of integer vectors *vᵢ* of fixed dimension put *X* = Σ *vᵢWᵢ*. Every rational function over ℚ(ln 2) nonconstant on ln 2 times *v₀* plus the real span of the column differences, with denominator nonzero as a polynomial there, is defined at *X* and gives an absolutely normal value.
+
+**Scope.** Paper proof for zero background. The cost is polynomial in the numerical index. The finite checks cover local completions and two artificial trees. No result for the constant pattern restoring ln 2 follows.
+
+- **Proof:** [README.md](../notes/phase85/Efficient/README.md)
+- **Asserts:** every prefix, eventually, limit law
+- **Phase:** Phase 85
+- **External inputs:** The Weyl criterion and the moving-window estimates described in the proof.
+- **Computation:** [checker.py](../notes/phase85/Efficient/checker.py)
+- **Improves:** [LS-39](#ls-39)
+- **Related:** [LS-29](#ls-29)
+
+<a id="ls-45"></a>
+
+### LS-45 · Simultaneous absolute normality under the permutation law for the odd series for ln 2
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Under the LS-40 product law, with probability one, for every integer base *b* ≥ 2 and every bounded nonconstant integer pattern on the labels, the sum of 2/(*m*·3ᵐ) weighted by the pattern at the label of each positive odd index *m* is normal in base *b*. The single event covers every label and every nonempty proper union chosen after sampling, including the exact infinite series Ureal for label zero.
+
+**Scope.** Kernel-verified. The LS-44 selector has different block widths. The almost-sure theorem does not apply to that deterministic choice or to the unchanged ln 2.
+
+- **Lean:** [`ae_patterns`](../NormalityChecker/Phase85Patterns.lean#L653) · [`ae_proper_unions`](../NormalityChecker/Phase85Patterns.lean#L664) · [`ae_all_labels`](../NormalityChecker/Phase85Patterns.lean#L677) · [`ae_absolute_Ureal`](../NormalityChecker/Phase85Patterns.lean#L750) · [`ae_normal_Ureal`](../NormalityChecker/Phase85Normality.lean#L492)
+- **Fully qualified:** `NormalityChecker.Phase85Patterns.ae_patterns`, `NormalityChecker.Phase85Patterns.ae_proper_unions`, `NormalityChecker.Phase85Patterns.ae_all_labels`, `NormalityChecker.Phase85Patterns.ae_absolute_Ureal`, `NormalityChecker.Phase85Normality.ae_normal_Ureal`
+- **Proof:** [README.md](../notes/phase85/Formal/README.md)
+- **Asserts:** every prefix, almost every number
+- **Phase:** Phase 85
+- **Improves:** [LS-40](#ls-40)
+- **Formalizes:** [LS-29](#ls-29)
+
+<a id="ls-46"></a>
+
+### LS-46 · Two simultaneous rational controls for the binary and ternary series for ln 2
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+At each sufficiently large cut *M* = 3ʲ separately, either target 1 or 1/3 can lie in both strict tail intervals after replacing the two initial numerators. The replacements are coprime to the original reduced denominators, retain at least ⌊*s*/12⌋ low base-*q* digits at the respective initial cuts *s*, and allow the exact next blocks of both series to be restored. The binary cut *J* is the first maximizer of *i* + ν₂(*i*) through ⌈log₂(3ᴹ)⌉. Its reduced denominator has valuation *J* + ν₂(*J*).
+
+**Scope.** Paper proof of BA-337. The substitutes violate the initialized numerator identities. The synchronized count yields no new frequency estimate for ln 2.
+
+- **Proof:** [README.md](../notes/phase85/Recombination/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 85
+- **External inputs:** The one-cut ternary control of LS-41, section 6.
+- **Computation:** [checker.py](../notes/phase85/Recombination/checker.py)
+- **Uses:** [LS-41](#ls-41)
+- **Related:** [GF-545](#gf-545) · [GF-322](#gf-322)
 
 <a id="gf-126"></a>
 

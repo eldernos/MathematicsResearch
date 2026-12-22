@@ -2225,3 +2225,15 @@ folders = ["notes/phase84", "reviews/phase84"]
 receipts = ["reviews/phase84/Verification.md"]
 lean_modules = ["Phase84ConcreteMean"]
 results = ["LS-39", "LS-40", "LS-41", "LS-42", "LS-43", "GF-614", "GF-615"]
+
+[[phase]]
+key = "phase-85"
+kind = "phase"
+number = 85
+title = "Phase 85"
+headline = "Polynomial-time labels for logarithm subsums, simultaneous absolute normality under the permutation law and a limitation of synchronized partial sums."
+review = "review/phases/85.html"
+folders = ["notes/phase85", "reviews/phase85"]
+receipts = []
+lean_modules = ["Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential"]
+results = ["LS-44", "LS-45", "LS-46"]

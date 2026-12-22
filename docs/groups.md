@@ -32,7 +32,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 44 | 10 | 14 | 20 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 47 | 11 | 14 | 22 | 0 |
 
 <a id="addition"></a>
 
@@ -1099,6 +1099,9 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-41](results.md#ls-41) | Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2) | Written proof | every prefix, limit law |
 | [LS-42](results.md#ls-42) | All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e | Written proof | every prefix, eventually, almost every number |
 | [LS-43](results.md#ls-43) | All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors | Written proof | every prefix, eventually, almost every number |
+| [LS-44](results.md#ls-44) | Polynomial-time labels for a partition of the odd series for ln 2 | Written proof | every prefix, eventually, limit law |
+| [LS-45](results.md#ls-45) | Simultaneous absolute normality under the permutation law for the odd series for ln 2 | Lean | every prefix, almost every number |
+| [LS-46](results.md#ls-46) | Two simultaneous rational controls for the binary and ternary series for ln 2 | Written proof | eventually |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

@@ -3447,7 +3447,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase85Normality.mean_of_truncated`](../NormalityChecker/Phase85Normality.lean#L459) | Deterministic transfer for any selected outcome satisfying the truncated limit. |
 | [`Phase85Normality.ae_all_frequencies`](../NormalityChecker/Phase85Normality.lean#L477) | One event for all integer frequencies. |
 | [`Phase85Normality.ae_normal_add`](../NormalityChecker/Phase85Normality.lean#L487) |  |
-| [`Phase85Normality.ae_normal_Ureal`](../NormalityChecker/Phase85Normality.lean#L492) | Full overlapping ternary word frequencies for the Phase 84 infinite series. |
+| [`Phase85Normality.ae_normal_Ureal`](../NormalityChecker/Phase85Normality.lean#L492) [LS-45](results.md#ls-45) | Full overlapping ternary word frequencies for the Phase 84 infinite series. |
 
 ### Phase85Patterns
 
@@ -3492,13 +3492,13 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase85Patterns.bounded_mul`](../NormalityChecker/Phase85Patterns.lean#L625) |  |
 | [`Phase85Patterns.normal_of_truncated`](../NormalityChecker/Phase85Patterns.lean#L633) | The pathwise input required of a deterministic selector. |
 | [`Phase85Patterns.ae_mesh`](../NormalityChecker/Phase85Patterns.lean#L644) | One event for every bound, every pattern chosen after sampling and all characters. |
-| [`Phase85Patterns.ae_patterns`](../NormalityChecker/Phase85Patterns.lean#L653) | Absolute normality simultaneously for all bounded nonconstant integer patterns. |
-| [`Phase85Patterns.ae_proper_unions`](../NormalityChecker/Phase85Patterns.lean#L664) | All nonempty proper unions, including unions chosen after sampling. |
-| [`Phase85Patterns.ae_all_labels`](../NormalityChecker/Phase85Patterns.lean#L677) |  |
+| [`Phase85Patterns.ae_patterns`](../NormalityChecker/Phase85Patterns.lean#L653) [LS-45](results.md#ls-45) | Absolute normality simultaneously for all bounded nonconstant integer patterns. |
+| [`Phase85Patterns.ae_proper_unions`](../NormalityChecker/Phase85Patterns.lean#L664) [LS-45](results.md#ls-45) | All nonempty proper unions, including unions chosen after sampling. |
+| [`Phase85Patterns.ae_all_labels`](../NormalityChecker/Phase85Patterns.lean#L677) [LS-45](results.md#ls-45) |  |
 | [`Phase85Patterns.rem_of_not_full`](../NormalityChecker/Phase85Patterns.lean#L684) | Every odd index outside a full block is in the deterministic remainder. |
 | [`Phase85Patterns.label_zero_iff`](../NormalityChecker/Phase85Patterns.lean#L703) |  |
 | [`Phase85Patterns.series_zero`](../NormalityChecker/Phase85Patterns.lean#L744) |  |
-| [`Phase85Patterns.ae_absolute_Ureal`](../NormalityChecker/Phase85Patterns.lean#L750) |  |
+| [`Phase85Patterns.ae_absolute_Ureal`](../NormalityChecker/Phase85Patterns.lean#L750) [LS-45](results.md#ls-45) |  |
 
 ### Phase85Potential
 

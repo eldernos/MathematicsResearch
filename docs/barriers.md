@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 336 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 84; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 337 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 84; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
 | [Limitations of a proof mechanism](#proof-mechanism-limitation) | 114 |
-| [Limitations of the available information](#information-limitation) | 136 |
+| [Limitations of the available information](#information-limitation) | 137 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -4712,6 +4712,25 @@ The 336 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proof audited ACCEPT WITH MINOR REVISIONS · PAUSE in reviews/phase84/F-review.md, with exact Hail-replayed checks in notes/phase84/Primes/check_revisits.py)
 - **Results:** [GF-615](results.md#gf-615)
 - **Sources:** [README.md](../notes/phase84/Primes/README.md) · [check_revisits.py](../notes/phase84/Primes/check_revisits.py)
+
+<a id="ba-337"></a>
+
+### BA-337 · Two-sided coprime replacements for the synchronized partial sums of ln 2
+
+**Evidence:** Paper proof · **Target:** A positive lower density of binary shifts away from integer boundaries for ln 2.
+
+**Blocked mechanism.** Use only the initial denominators, protected low digits of each numerator, literal subsequent blocks and overlapping strict tail intervals at each selected scale.
+
+**Statement.** For either fixed target 1 or 1/3, both sides admit coprime replacements at each sufficiently large selected scale separately. Once the target is fixed the two feasibility problems decouple.
+
+**Witness or bound.** LS-46 preserves at least one twelfth of each initial index in low radix digits, rounded down. Target 1 gives zero hits at frequencies 1 and 3.
+
+**To bypass.** Exploit exact numerator initialization across scales and obtain a quantitative count. The determinant of the literal pair follows from its two updates.
+
+- **Lean scope:** No formalization claimed.
+- **Results:** [LS-46](results.md#ls-46)
+- **Benchmarks:** [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase85/Recombination/README.md) · [checker.py](../notes/phase85/Recombination/checker.py)
 
 <a id="actual-restriction"></a>
 

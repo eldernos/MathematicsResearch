@@ -842,3 +842,52 @@ input_sources = []
 computation = ["notes/phase84/Thin/checker.py"]
 depends_on = ["LS-16", "LS-19", "LS-21", "LS-28", "LS-29"]
 related = ["LS-22", "LS-32", "LS-39"]
+
+[[result]]
+id = "LS-44"
+title = "Polynomial-time labels for a partition of the odd series for ln 2"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "eventually", "limit-law"]
+status = "paper"
+statement = "One deterministic algorithm labels each positive odd index *m* in time *m*^(7+o(1)) and space *m*^(2+o(1)), including earlier shells. For each fixed label the count through *X* has order *X*/(log *X*)^(1/3), with a uniform upper bound. Write *Wᵢ* for the sum of 2/(*m*·3ᵐ) over label *i*. After the partition is fixed, every bounded nonconstant integer pattern gives an absolutely normal weighted sum. For any bounded sequence of integer vectors *vᵢ* of fixed dimension put *X* = Σ *vᵢWᵢ*. Every rational function over ℚ(ln 2) nonconstant on ln 2 times *v₀* plus the real span of the column differences, with denominator nonzero as a polynomial there, is defined at *X* and gives an absolutely normal value."
+scope = "Paper proof for zero background. The cost is polynomial in the numerical index. The finite checks cover local completions and two artificial trees. No result for the constant pattern restoring ln 2 follows."
+proof = ["notes/phase85/Efficient/README.md"]
+inputs = ["The Weyl criterion and the moving-window estimates described in the proof."]
+input_sources = []
+computation = ["notes/phase85/Efficient/checker.py"]
+improves = ["LS-39"]
+related = ["LS-29"]
+
+[[result]]
+id = "LS-45"
+title = "Simultaneous absolute normality under the permutation law for the odd series for ln 2"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "almost-every"]
+status = "lean"
+statement = "Under the LS-40 product law, with probability one, for every integer base *b* ≥ 2 and every bounded nonconstant integer pattern on the labels, the sum of 2/(*m*·3ᵐ) weighted by the pattern at the label of each positive odd index *m* is normal in base *b*. The single event covers every label and every nonempty proper union chosen after sampling, including the exact infinite series Ureal for label zero."
+scope = "Kernel-verified. The LS-44 selector has different block widths. The almost-sure theorem does not apply to that deterministic choice or to the unchanged ln 2."
+lean = ["NormalityChecker.Phase85Patterns.ae_patterns", "NormalityChecker.Phase85Patterns.ae_proper_unions", "NormalityChecker.Phase85Patterns.ae_all_labels", "NormalityChecker.Phase85Patterns.ae_absolute_Ureal", "NormalityChecker.Phase85Normality.ae_normal_Ureal"]
+proof = ["notes/phase85/Formal/README.md"]
+inputs = []
+input_sources = []
+computation = []
+improves = ["LS-40"]
+formalizes = ["LS-29"]
+
+[[result]]
+id = "LS-46"
+title = "Two simultaneous rational controls for the binary and ternary series for ln 2"
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "At each sufficiently large cut *M* = 3ʲ separately, either target 1 or 1/3 can lie in both strict tail intervals after replacing the two initial numerators. The replacements are coprime to the original reduced denominators, retain at least ⌊*s*/12⌋ low base-*q* digits at the respective initial cuts *s*, and allow the exact next blocks of both series to be restored. The binary cut *J* is the first maximizer of *i* + ν₂(*i*) through ⌈log₂(3ᴹ)⌉. Its reduced denominator has valuation *J* + ν₂(*J*)."
+scope = "Paper proof of BA-337. The substitutes violate the initialized numerator identities. The synchronized count yields no new frequency estimate for ln 2."
+proof = ["notes/phase85/Recombination/README.md"]
+inputs = ["The one-cut ternary control of LS-41, section 6."]
+input_sources = []
+computation = ["notes/phase85/Recombination/checker.py"]
+depends_on = ["LS-41"]
+related = ["GF-545", "GF-322"]
