@@ -1,0 +1,6 @@
+ok: logarithm ratios, shell parity, ln 3 schedule, and large-q binary stride
+ok: exact interval enclosure for the real-frequency counting mesh
+ok: paired Machin identity, sign classes, phase errors, and secondary absorption
+ok: finite sampling second moment and single-exposure control
+ok: factorial fixed-radix obstruction fixtures
+PASS (Finite certificate)
