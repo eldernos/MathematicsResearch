@@ -9,7 +9,7 @@ statement about the listed parameters.
 import cmath
 import math
 import random
-from decimal import Decimal, getcontext
+from decimal import Decimal, getcontext, localcontext
 from fractions import Fraction as F
 from math import ceil, isqrt
 
@@ -144,25 +144,52 @@ def part_beta():
                     m = B - 2 * i - 1
                     require(q ** (n - m) == q**s * q ** (theta + 2 * i + 1), "exact common-scale identity")
                     require((q**s == N) == (q == 3), "beta convention distinguishes q=3")
-    print("scale identity b^n a_m m/(c sigma) = beta N q^(theta+2i+1) exact at b=q; beta=1 convention fails for q=2,5")
+    # the same identity for the rational weights themselves, with the Machin correction 1 - rho_m kept
+    for q in SOURCES:
+        for r in (5, 7):
+            N = 3**r
+            s = ilog(q, N)
+            for n in range(N, N + 12):
+                B = 2 * ((n - s) // 2)
+                theta = n - s - B
+                for i in range(0, 4):
+                    m = B - 2 * i - 1
+                    sigma = (-1) ** ((m - 1) // 2) if q == 5 else 1
+                    rho = F(5, 239) ** m / 4 if q == 5 else F(0)
+                    lhs = weight(q, m) * F(q) ** n * m / (CONST[q] * sigma * (1 - rho))
+                    require(lhs == q**s * q ** (theta + 2 * i + 1), "rational weight identity with the factor 1 - rho_m")
+    # beta = 1 iff q^s = 3^r: for q in {2,3,5} exactly q = 3; in general also e.g. q = 9 at even r
+    beta_one = {}
+    for q in (4, 6, 7, 9, 16, 27, 81):
+        beta_one[q] = [r for r in range(1, 61) if q ** ilog(q, 3**r) == 3**r]
+    require(beta_one[9] == list(range(2, 61, 2)) and beta_one[27] == list(range(3, 61, 3))
+            and beta_one[81] == list(range(4, 61, 4)), "beta = 1 at powers of 3 exactly on the divisible stages")
+    require(all(beta_one[q] == [] for q in (4, 6, 7, 16)), "beta < 1 for radices that are not powers of 3")
+    print("scale identity: power identity q^(n-m) = q^s q^(theta+2i+1) at b=q (r=7,9,12) and the rational identity"
+          " b^n a_(q,m) m/(c sigma_m (1-rho_m)) = q^s q^(theta+2i+1) (r=5,7); beta=1 convention fails for q=2,5;"
+          " for other radices beta=1 iff q^s=3^r (q=9: even r<=60; q=4,6,7,16: never)")
 
 
 # --------------------------------------------------------------- B: weights
 def part_weights():
     M = 261
-    atan_half = atan_inv(2)
-    atan_third = atan_inv(3)
-    pi = 4 * (atan_half + atan_third)
-    targets = {2: Decimal(3).ln(), 3: Decimal(2).ln(), 5: pi}
-    T = {2: Decimal(2), 3: Decimal(1), 5: Decimal(4)}
-    out = []
-    for q in SOURCES:
-        total = sum(dweight(q, m) for m in range(1, M + 1, 2))
-        tail = T[q] * Decimal(q) ** (-M) / (M + 1)
-        diff = abs(total - targets[q])
-        require(diff <= tail + Decimal(10) ** -70, "endpoint")
-        require(tail < Decimal(10) ** -60, "tail small")
-        out.append("%d:%.1e" % (q, float(diff)))
+    with localcontext() as ctx:
+        ctx.prec = 260
+        atan_half = atan_inv(2, 250)
+        atan_third = atan_inv(3, 250)
+        pi = 4 * (atan_half + atan_third)
+        targets = {2: Decimal(3).ln(), 3: Decimal(2).ln(), 5: pi}
+        T = {2: Decimal(2), 3: Decimal(1), 5: Decimal(4)}
+        out = []
+        for q in SOURCES:
+            total = sum(dweight(q, m) for m in range(1, M + 1, 2))
+            tail = T[q] * Decimal(q) ** (-M) / (M + 1)
+            first = abs(dweight(q, M + 2))
+            diff = abs(total - targets[q])
+            # rounding of the 260-digit computation is below 1e-240, far below every tail
+            require(first / 2 <= diff <= tail + Decimal(10) ** -240, "truncation residual between half the first omitted term and the tail bound")
+            require(tail < Decimal(10) ** -80, "tail small")
+            out.append("%d:%.2e<=%.2e" % (q, float(diff), float(tail)))
     # tangent identities for Machin
     require(F(120, 119) == (2 * F(5, 12)) / (1 - F(5, 12) ** 2), "tan 4 theta")
     require((F(120, 119) - F(1, 239)) / (1 + F(120, 119) * F(1, 239)) == 1, "Machin tangent one")
@@ -179,17 +206,18 @@ def part_weights():
     for q in (2, 3):
         for m in range(3, 302, 2):
             require(weight(q, m - 2) / weight(q, m) == F(q * q * m, m - 2), "log ratio")
-    print("endpoints: |partial sum - target| for q=2/3/5 (ln3, ln2, pi) = %s, all below the certified tail bound;"
-          " Machin tangent one, alternating ratios, secondary bounds checked to m=301" % "/".join(out))
+    print("endpoints (260-digit decimals, odd m<=261): truncation residual |partial sum - target| <= tail bound T_q q^-261/262"
+          " for q=2/3/5 (ln3, ln2, pi): %s, and each residual exceeds half the first omitted term;"
+          " Machin tangent one, alternating ratios, secondary bounds checked to m=301" % ", ".join(out))
 
 
-def atan_inv(n):
+def atan_inv(n, digits=90):
     x = Decimal(1) / n
     total = Decimal(0)
     k = 0
     while True:
         term = x ** (2 * k + 1) / (2 * k + 1)
-        if term < Decimal(10) ** -90:
+        if term < Decimal(10) ** -digits:
             break
         total += term if k % 2 == 0 else -term
         k += 1
@@ -198,11 +226,11 @@ def atan_inv(n):
 
 # ------------------------------------------------- C: shells differ in LS-42
 def part_shells():
-    m = 100
+    m = 101  # an odd index, as the law labels odd indices only
     shells = {q: (q ** ilog(q, m), q ** (ilog(q, m) + 1)) for q in SOURCES}
-    require(shells == {2: (64, 128), 3: (81, 243), 5: (25, 125)}, "LS-42 shells of index 100")
+    require(shells == {2: (64, 128), 3: (81, 243), 5: (25, 125)}, "LS-42 shells of index 101")
     require(len({v for v in shells.values()}) == 3, "different shells")
-    print("LS-42 shells containing index 100: q=2 %s, q=3 %s, q=5 %s (no common block law); common shell: [81,243) for N=3^4"
+    print("LS-42 shells containing the odd index 101: q=2 %s, q=3 %s, q=5 %s (no common block law); common shell: [81,243) for N=3^4"
           % (shells[2], shells[3], shells[5]))
 
 
@@ -251,12 +279,15 @@ def geometry(q, b, r, K, w):
     lower_rej = sum(1 for n, (l, B, u) in cut.items() if l < N)
     upper_rej = sum(1 for n, (l, B, u) in cut.items() if l >= N and u >= E)
     require(lower_rej <= (s + 2 * K + 2) / alpha + 1, "lower rejections bound")
+    require(lower_rej + upper_rej <= (s + 3 * K + 2 + 2 * s_r) / alpha + 2, "all rejections bound")
     if s >= K + 2 * w:
         require(upper_rej == 0, "no upper rejection when s >= K + 2w")
+    for n, Lx in table.items():
+        require(Lx < s + cut[n][1] + 2, "x < s + B + 2, so b^n < q^(s+B+2)")
     starts = [N + 2 * w * j for j in range(Q0)]
     for n in retained:
         l, B, u = cut[n]
-        require(q**s <= u + 1, "tail: q^s <= u+1")
+        require(q**s <= N <= l + 1 and l + 1 <= u + 1, "tails: q^s <= N <= l+1 <= u+1")
         require(l % 2 == 0 and (l + 1 - N) % 2 == 0 and B % 2 == 0, "parity at odd N")
         k0 = (l + 1 - N) // 2
         k1 = -(-k0 // w) * w
@@ -305,8 +336,9 @@ def part_geometry():
                 max_aff = max(max_aff, worst / K)
                 if (q, b) in ((5, 2), (3, 2), (2, 2), (3, 3), (5, 5)) and (r, K, w) == (5, 6, 2):
                     seen.append("q=%d b=%d obs=%d ret=%d aff=%d" % (q, b, n_obs, n_ret, worst))
-    print("geometry: %d (q,b,r,K,w) cases, exact cuts by integer powers, %d retained starts: containment, parity, Machin sign,"
-          " nesting at stride p, hidden blocks<=8, affected starts<=9K (max ratio %.2f)"
+    print("geometry: %d cases ((r,K,w) in (5,3,1),(5,6,2),(5,9,3),(6,12,4) x q=2,3,5 x 12 bases), exact cuts by integer powers,"
+          " %d retained starts: rejection counts, containment, parity, Machin sign, q^s<=N<=l+1 and b^n<q^(s+B+2)"
+          " (the inputs of the tail bounds), nesting at stride p, hidden blocks<=8, affected starts<=9K (max ratio %.2f)"
           % (rows, total_retained, max_aff))
     print("geometry r=5 K=6 w=2: " + "; ".join(seen))
     top = 0
@@ -315,9 +347,137 @@ def part_geometry():
         require(K >= 3 * w and 2 * w - 1 <= K and 5 * w >= K, "K/5 <= w <= K/3 and a block fits")
         top = max(top, -(-3 * K // (2 * w)))
     require(top == 8, "ceil(3K/(2w)) <= 8 for 3 <= K <= 5000, with equality at K=5")
-    # the exact slowest clock: b=2 observed through q=5 has alpha=log_5 2 < 1/2
-    require(2**2 < 5, "log_5 2 < 1/2")
-    print("slowest observation clock: alpha=log_5 2 < 1/2 (A's alpha > 1/2 needs the stride p=ceil((3K+2)/alpha), not 8K)")
+    # the slowest clock of the triple: b=2 observed through q=5, alpha=log_5 2 < 1/2 but 8 alpha > 3
+    require(2**2 < 5 and 2**8 > 5**3, "1/2 > log_5 2 > 3/8")
+    bad8 = [K for K in range(3, 5001) if 2 ** (8 * K) < 5 ** (3 * K + 2)]
+    require(bad8 == [3, 4] and 2**48 > 5**20, "stride 8K separates the cuts at q=5, b=2 exactly for K >= 5")
+    print("slowest clock alpha=log_5 2: 3/8 < alpha < 1/2; the fixed stride 8K separates the cuts (b^(8K) >= q^(3K+2))"
+          " for every 5<=K<=5000 and fails at K=3,4 (e.g. 2^48 > 5^20 at K=6); the note uses the exact stride p=ceil((3K+2)/alpha)")
+
+
+def part_radix16():
+    """q=16, b=2, r=64, K=6, w=2: a full block affected at 72 retained starts, more than 9K = 54.
+
+    Here alpha = log_16 2 = 1/4 and 2^n = 16^(n/4), so floor(x_n) = n // 4 exactly; no large power is formed."""
+    q, b, r, K, w = 16, 2, 64, 6, 2
+    N = 3**r
+    s = ilog(q, N)
+    s_r = N % w
+    E = 3 * N - 2 * s_r
+    m0 = N + 400
+    require((m0 - N) % (2 * w) == 0 and (m0 - N) // (2 * w) < N // w, "m0 = N + 400 starts a full block")
+    lo_x, hi_x = m0 - K + s - 4, m0 + 2 * K + s + 4
+    affected = []
+    for n in range(4 * lo_x, 4 * hi_x + 4):
+        Lx = n // 4
+        B = 2 * ((Lx - s) // 2)
+        l, u = B - 2 * K, B + K
+        if l >= N and u < E and l < m0 <= u:
+            affected.append((n, B))
+    Bs = sorted({B for _, B in affected})
+    require(s == 25 and len(Bs) == 9 and all(sum(1 for _, B in affected if B == Bv) == 8 for Bv in Bs),
+            "nine even centres with eight observations each")
+    require(Bs == list(range(m0 - K + 1, m0 + 2 * K + 1, 2)), "the centres are the even B in [m0-K+1, m0+2K+1)")
+    require(len(affected) == 72 > 9 * K and len(affected) <= (3 * K + 2) * 4 + 1, "72 > 9K, within floor((3K+2)/alpha)+1 = 81")
+    require(-(-3 * K // (2 * w)) <= 8, "hidden blocks still <= 8")
+    print("radix 16 (b=2, r=64, K=6, w=2, alpha=1/4 exactly): the full block at N+400 is affected at %d retained starts"
+          " > 9K=%d, within floor((3K+2)/alpha)+1=%d; hidden blocks ceil(3K/2w)=%d<=8"
+          % (len(affected), 9 * K, (3 * K + 2) * 4 + 1, -(-3 * K // (2 * w))))
+
+
+def env_zero(q, r):
+    """e_q(r) for C={0}: floor of the tail infimum over j>=r of min(j ln3/(4 ln q), sqrt(3^j/(j+1))).
+
+    Both entries increase in j, so the infimum is the value at j=r; floor(min) = min(floors), all exact."""
+    N = 3**r
+    k = 0
+    while q ** (4 * (k + 1)) <= N:
+        k += 1
+    return min(k, isqrt(N // (r + 1)))
+
+
+def common_K_zero(r):
+    """Common schedule of Mixed section 1 for C={0}: max(3, floor(inf_{j>=r} min(j^(1/3), sqrt(3^j/(j+1)))))."""
+    return max(3, min(icbrt(r), isqrt(3**r // (r + 1))))
+
+
+def part_countable():
+    RMAX = 3000
+    # the earlier diagonal rule K_r = max(3, min_{i<=J(r)} e_{q_i}(r)) is not monotone
+    qs = (2, 3, 5, 81)
+    entry = (8, 12, 18, 64)
+    for j, rj in enumerate(entry, start=1):
+        for r in range(rj, RMAX + 1, 7):
+            require(all(env_zero(qs[i], r) >= j for i in range(j)), "entry threshold e_{q_i}(r) >= j for i <= j")
+
+    def J(r):
+        return sum(1 for rj in entry if rj <= r)
+
+    def old_K(r):
+        return max(3, min(env_zero(qs[i], r) for i in range(J(r)))) if J(r) else 3
+
+    env63 = [env_zero(q, 63) for q in qs[:3]]
+    env64 = [env_zero(q, 64) for q in qs]
+    require(env63 == [24, 15, 10] and env64 == [25, 16, 10, 4], "envelopes at 63 and 64")
+    K63, K64 = old_K(63), old_K(64)
+    require((K63, max(1, K63 // 3), K64, max(1, K64 // 3)) == (10, 3, 4, 1), "old diagonal: K 10 -> 4 and w 3 -> 1")
+    # repaired diagonal K_r = max(3, J(r)) and the common schedule
+    prev = 0
+    for r in range(1, RMAX + 1):
+        Kd = max(3, J(r))
+        require(Kd >= prev, "repaired diagonal nondecreasing")
+        prev = Kd
+        for i in range(len(qs)):
+            if J(r) >= max(i + 1, 3):
+                require(Kd <= env_zero(qs[i], r), "repaired diagonal below every entered envelope")
+    prev = 0
+    onset = {}
+    radices = (2, 3, 5, 16, 81, 239)
+    last_bad = {q: 0 for q in radices}
+    for r in range(1, RMAX + 1):
+        K = common_K_zero(r)
+        require(K == max(3, icbrt(r)), "common schedule equals the cube-root schedule at C={0}")
+        require(K >= prev, "common schedule nondecreasing")
+        prev = K
+        w = max(1, K // 3)
+        for q in radices:
+            if q ** (4 * K) > 3**r or ilog(q, 3**r) < K + 2 * w:
+                last_bad[q] = r
+    for q in radices:
+        onset[q] = last_bad[q] + 1
+    require(onset[239] < RMAX // 2, "every listed radix enters well inside the checked range")
+    print("countable radices (C={0}, list 2,3,5,81 entering at r=8,12,18,64): envelopes e_q(63)=%s, e_q(64)=%s;"
+          " earlier diagonal min rule gives K=%d,w=%d at r=63 and K=%d,w=%d at r=64 (not monotone);"
+          " repaired max(3,J(r)) is nondecreasing and below each entered envelope, r<=%d"
+          % ("/".join(map(str, env63)), "/".join(map(str, env64)), K63, max(1, K63 // 3), K64, max(1, K64 // 3), RMAX))
+    print("common schedule max(3,floor(inf_(j>=r) min(j^(1/3),sqrt(3^j/(j+1))))) equals max(3,icbrt r) for r<=%d;"
+          " q^(4K)<=N and s_q>=K+2w hold from r=%s for q=%s, through r=%d"
+          % (RMAX, "/".join(str(onset[q]) for q in radices), "/".join(map(str, radices)), RMAX))
+
+
+def part_controls():
+    """Two finite controls for the deterministic interface (section 7 statements are repaired elsewhere)."""
+    # zero restriction: every phase is e(0)=1 whatever the labels, so Z_n = A_n = 1, the centred sums vanish
+    # and sum |A_n| equals the number of retained starts, of order 2N/alpha (no restoration without disagreement)
+    rows = []
+    for q, b in ((3, 2), (5, 2)):
+        n_obs, n_ret, _, _, _, _, _ = geometry(q, b, 5, 3, 1)
+        N = 3**5
+        alpha = math.log(b) / math.log(q)
+        require(n_ret > N and n_ret <= 2 * N / alpha + 1, "zero restriction: sum |A_n| = #retained > N")
+        rows.append("q=%d b=%d: %d retained, sum|A_n|/N=%.2f" % (q, b, n_ret, n_ret / N))
+    # clock 5: the retained start n=3N-1 at b=5 has b^n > 3^(3N), so a ternary precision 3^(3N) is too coarse
+    hits = []
+    for r in (5, 6):
+        N, K, w, Q0, s_r, E = schedule(r)
+        s = ilog(5, N)
+        n = 3 * N - 1
+        B = 2 * ((n - s) // 2)
+        require(B - 2 * K >= N and B + K < E, "n = 3N-1 is retained on the 5-clock at b=5")
+        require(5**n > 3 ** (3 * N), "5^(3N-1) > 3^(3N)")
+        hits.append(str(r))
+    print("controls: zero restriction has centred sums 0 but %s; clock 5, b=5: n=3N-1 retained with 5^n > 3^(3N) at r=%s"
+          % ("; ".join(rows), ",".join(hits)))
 
 
 # ----------------------------------------------------- E: mesh constants
@@ -367,7 +527,7 @@ def part_mesh():
                     if abs(Aprime) > 0:
                         max_resets_ratio = max(max_resets_ratio, Decimal(n_even) / (abs(Aprime) + 1))
                 cases += 1
-    print("mesh: %d (q,b,r) cases: pigeonhole |k alpha-2a'|<2/J0, Delta(1+|A'|)<=(alpha+4)/sqrt N (min relative margin %.3f),"
+    print("mesh (finite examples, 80-digit decimals; not the inequality for all r): %d (q,b,r) cases: pigeonhole |k alpha-2a'|<2/J0, Delta(1+|A'|)<=(alpha+4)/sqrt N (min relative margin %.3f),"
           " interior resets <= |A'|+1 (max ratio %.3f)" % (cases, float(worst_margin), float(max_resets_ratio)))
 
 
@@ -579,16 +739,23 @@ def exhaustive_scores(tables, NFREE):
 
 
 def greedy(tables, NFREE):
+    """Greedy potential choice; comparisons within the relative float tolerance 1e-9 count as ties."""
     bits = ()
-    ties = 0
+    ties = []
     for j in range(NFREE):
         children = []
         for bit in (0, 1):
-            phi, _ = potential_and_deltas(tables, bits + (bit,), NFREE)
-            children.append(phi)
-        if abs(children[0] - children[1]) <= 1e-9 * (1 + children[0]):
-            ties += 1  # lexicographically first permutation, as in the selector
-        bits += (0 if children[0] <= children[1] + 1e-9 * (1 + children[0]) else 1,)
+            phi, sums = potential_and_deltas(tables, bits + (bit,), NFREE)
+            children.append((phi, sums))
+        if abs(children[0][0] - children[1][0]) <= 1e-9 * (1 + children[0][0]):
+            ties.append(j)  # lexicographically first permutation, as in the selector
+            if j == 0:
+                # at the first decision the two centred child forecasts are negatives of each other,
+                # so the two child potentials are equal in exact arithmetic
+                for r0, r1 in zip(children[0][1], children[1][1]):
+                    for v0, v1 in zip(r0, r1):
+                        require(abs(v0 + v1) <= 1e-12 * (1 + abs(v0)), "first-decision forecasts are negatives")
+        bits += (0 if children[0][0] <= children[1][0] + 1e-9 * (1 + children[0][0]) else 1,)
     return bits, ties
 
 
@@ -632,17 +799,17 @@ def part_toy():
             require(abs((kids[0] + kids[1]) / 2 - (parent + drift)) < 1e-9 * (1 + parent + drift),
                     "conditional cross terms vanish: E[Phi_j | F_{j-1}] = Phi_{j-1} + E|Delta M|^2")
             nodes += 1
-    print("toy shell N=27 K=6 w=2 (artificial; blocks 1..%d of %d free, 2 orders each): %d tree nodes satisfy"
-          " E[Phi_j|F_(j-1)]=Phi_(j-1)+E|dM|^2 for the list CD; affected starts per block <= %d, |dM| <= 4*count"
+    print("toy shell N=27 K=6 w=2 (artificial; blocks 1..%d of %d free, 2 orders each): %d internal tree nodes satisfy"
+          " E[Phi_j|F_(j-1)]=Phi_(j-1)+E|dM|^2 for the list CD within float tolerance; affected starts per block <= %d, |dM| <= 4*count"
           % (NFREE, Q0, nodes, max_aff))
     winners = {}
-    ties_total = 0
+    ties_total = []
     for key, (tests, tables) in cache.items():
         scores = exhaustive_scores(tables, NFREE)
         ordered = sorted(scores.items(), key=lambda kv: (kv[1], kv[0]))
         require(ordered[1][1] - ordered[0][1] > 1e-9, "unique exhaustive minimizer")
         gbits, ties = greedy(tables, NFREE)
-        ties_total += ties
+        ties_total += [(key.split(":")[0], j) for j in ties]
         winners[key] = (ordered[0][0], ordered[0][1], gbits)
     out = []
     for key in lists:
@@ -660,9 +827,13 @@ def part_toy():
     differ_eg = any(winners[k][0] != winners[k][2] for k in lists)
     differ_lists_ex = len({winners[k][0] for k in lists}) > 1
     differ_lists_gr = len({winners[k][2] for k in lists}) > 1
+    require(all(j == 0 for _, j in ties_total), "every tolerance tie is at the first decision")
     print("toy: exhaustive differs from greedy for some list: %s; exhaustive winners differ between lists: %s;"
-          " greedy winners differ between lists: %s; greedy exact ties broken lexicographically: %d"
-          % (differ_eg, differ_lists_ex, differ_lists_gr, ties_total))
+          " greedy winners differ between lists: %s; greedy comparisons within the 1e-9 float tolerance: %d (%s),"
+          " each at the first decision, where the child potentials are equal in exact arithmetic, broken lexicographically;"
+          " floating point scores, artificial shell, not the actual selectors"
+          % (differ_eg, differ_lists_ex, differ_lists_gr, len(ties_total),
+             ", ".join("%s at decision %d" % t for t in ties_total)))
 
 
 def part_integral():
@@ -698,6 +869,9 @@ def main():
     part_weights()
     part_shells()
     part_geometry()
+    part_radix16()
+    part_countable()
+    part_controls()
     part_mesh()
     part_trig()
     part_integral()
