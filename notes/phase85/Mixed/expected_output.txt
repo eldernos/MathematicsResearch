@@ -1,0 +1,4 @@
+cuts: retained=697, clocks=2/3/5, linear and nonlinear completions=16
+controls: cancellation, exhaustive pair, singular slope, periodic 1/2 -> 1/8
+toy width=2, paths=16, forecasts=31, chosen=[0, 0, 0, 0], potential=13/4
+toy width=3, paths=1296, forecasts=1555, chosen=[0, 1, 2, 0], potential=89/81
