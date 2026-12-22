@@ -13,6 +13,7 @@
 [[result]]
 id = "LS-01"
 title = "Unsigned finite-support dichotomy"
+blurb = "For a positive integer s and a finite set of primes, sum 1/(mˢbᵐ) over positive integers m with all prime factors in the set. The sum is normal in base b if any listed prime does not divide b, and otherwise its base-b discrepancy tends to 1."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = ["eventually", "limit-law"]
@@ -50,6 +51,7 @@ related = ["LS-02", "LS-03", "LS-04"]
 [[result]]
 id = "LS-02"
 title = "Exact discrepancy from persistent cancellation at every order"
+blurb = "For the sum of 1/(mˢbᵐ) on a fixed finite prime support, base-b discrepancy differs by a vanishing error from the fraction of the prefix interval where all residue tests at orders 1 through s and at support primes not dividing b fail at every precision."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = ["eventually"]
@@ -104,6 +106,7 @@ related = ["LS-01", "LS-08"]
 [[result]]
 id = "LS-03"
 title = "Persistent failed regions are null"
+blurb = "For the unsigned sum of 1/(mˢbᵐ) on a finite prime support, at any support prime p not dividing b the order-s residue test fails at all precisions on a set of measure zero. The computable bounds for upper limiting discrepancy tend to zero."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = []
@@ -138,6 +141,7 @@ related = ["LS-01"]
 [[result]]
 id = "LS-04"
 title = "Two-generator localized logarithms: normality with a discrepancy rate"
+blurb = "Sum 1/(m·bᵐ) over m = qᵃpʲ with a,j ≥ 0, where q ≥ 2 divides the base b and p is an odd prime not dividing b. The sum is normal in base b, with discrepancy eventually at most a constant divided by log log N for prefix length N."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = ["eventually", "limit-law"]
@@ -180,6 +184,7 @@ related = ["LS-01", "LS-05"]
 [[result]]
 id = "LS-05"
 title = "Rational polynomial weights on two-generator supports"
+blurb = "Fix c ≥ 2 coprime to base b, a positive integer s and a nonzero rational polynomial P of degree below s. The sum of P(m)/(mˢbᵐ) over any infinite subset of the nonnegative powers of c is normal in base b."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -218,6 +223,7 @@ related = ["LS-04", "MW-03", "MW-04"]
 [[result]]
 id = "LS-06"
 title = "Finite-depth termination on two-prime full supports"
+blurb = "Sum 1/(mˢbᵐ) over numbers supported on two distinct primes p and q, with s a positive integer and p not dividing base b. At some finite precision every cell passes the order-s residue test at p."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = []
@@ -239,6 +245,7 @@ related = ["LS-07"]
 [[result]]
 id = "LS-07"
 title = "Finite-depth termination at large order"
+blurb = "For the unsigned sum of 1/(mˢbᵐ) on a finite prime support containing p, with p not dividing b, every cell passes the order-s test at some precision once s is large enough in terms of p alone. For p = 3, every integer s ≥ 2 works."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = []
@@ -257,6 +264,7 @@ related = ["LS-06"]
 [[result]]
 id = "LS-08"
 title = "Order two: a deeply failed cell need not clear the prime"
+blurb = "In a finite check at shift 186, the order-two residue test modulo 7³ fails for the base-36 sum of 1/(m²·36ᵐ) supported on primes 2, 3 and 7. The reduced denominator of the shifted prefix is still 7, even though every included index is at least 16 below the cutoff."
 topic = "counterexamples"
 group = "localized-logarithms"
 quantifiers = ["finite-range"]
@@ -280,6 +288,7 @@ related = ["LS-02"]
 [[result]]
 id = "LS-09"
 title = "Joint rectangle frequencies at distinct localized orders"
+blurb = "Sum P(m)/(mˢbᵐ) over integers supported on one fixed finite prime set with some prime not dividing b. If each sum uses a distinct positive integer s and a rational polynomial P with nonzero constant term, their simultaneous base-b shifts are jointly uniform."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -308,6 +317,7 @@ related = ["LS-01", "LS-10", "MW-01"]
 [[result]]
 id = "LS-10"
 title = "A computable common certificate depth for positive error"
+blurb = "Fix a base b, a finite prime support containing p not dividing b, finitely many positive orders and a positive rational error. A search at p finds a common depth beyond which the unsigned discrepancy certificates stay below the error."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = []
@@ -335,6 +345,7 @@ related = ["LS-02", "LS-03", "LS-06", "LS-07", "LS-09"]
 [[result]]
 id = "LS-11"
 title = "Mean square loss for choices of logarithm terms"
+blurb = "For independent uniform choices from a common b-option menu of logarithm terms, the expected squared Fourier loss at a nonzero integer frequency is at most the tested fraction of one period of length 4·5ᵏ divided by b to the power d, with d active levels."
 topic = "localized"
 group = "localized-logarithms"
 quantifiers = ["finite-range"]
@@ -349,6 +360,7 @@ related = ["GF-216"]
 [[result]]
 id = "LS-12"
 title = "One sparse subsum for a countable list of translations"
+blurb = "For any countable list of real numbers, one subsum of the odd series for ln 2 makes every listed number normal in every base divisible by 3 when subtracted from it. The subsum omits index 1 and uses at most log-star X indices up to X."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -362,6 +374,7 @@ related = ["LS-11"]
 [[result]]
 id = "LS-13"
 title = "Unequal rational forms and the diagonal of log 2"
+blurb = "The odd series for ln 2 splits into two positive sums so every weighting by distinct rational coefficients is normal in every base divisible by three. In any such base the two sums are jointly normal exactly when ln 2 is normal there."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -375,6 +388,7 @@ depends_on = ["LS-12"]
 [[result]]
 id = "LS-14"
 title = "A worst-case translation requires iterated-logarithm cost"
+blurb = "For a particular computable real x, any subsum of the odd series for ln two whose subtraction from x gives simple ternary normality must eventually have an index count through X of at least log-star X minus a constant."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["eventually", "limit-law"]
@@ -387,6 +401,7 @@ related = ["LS-12"]
 [[result]]
 id = "LS-15"
 title = "A partition normal on every nonempty proper union"
+blurb = "Given a countable list of shifts including zero, the odd series for ln two admits a partition into infinite classes whose every bounded nonconstant integer weighting is normal in each base divisible by 3 after every listed shift. This includes every nonempty proper union."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -401,6 +416,7 @@ related = ["LS-13"]
 [[result]]
 id = "LS-16"
 title = "A second partition with a thin bound on every class"
+blurb = "Given a countable list of shifts, partition the odd series for ln two into infinite classes so every nonzero finite integer combination is normal after every listed shift in each base divisible by 3. Each class uses at most max(1, log-star X) indices up to X."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -414,6 +430,7 @@ related = ["LS-15"]
 [[result]]
 id = "LS-17"
 title = "Avoiding the algebraic closure of a prescribed countable field"
+blurb = "Given a countable field of reals containing ln 2, split the odd series into two positive sums, one transcendental over the field. Every weighting by distinct rational coefficients is normal in bases divisible by three after any shift algebraic over the field."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -427,6 +444,7 @@ improves = ["LS-13"]
 [[result]]
 id = "LS-18"
 title = "An obstruction from bounded gaps between first indices"
+blurb = "In a partition of the odd series for ln 2, suppose infinitely many distinct classes with positive labels have increasing first indices with bounded gaps. For any fixed real shift, some bounded nonconstant integer weighting gives a shifted sum nonnormal in every base."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -440,6 +458,7 @@ related = ["LS-15", "LS-16"]
 [[result]]
 id = "LS-19"
 title = "A thin partition for all prescribed patterns and their stabilizing extensions"
+blurb = "For countable lists of shifts and bounded nonconstant integer weightings, one partition of the odd ln two series gives normality after each shift in bases divisible by 3, for listed weightings and all such weightings eventually constant on a chosen infinite label subsequence."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -454,6 +473,7 @@ related = ["LS-15"]
 [[result]]
 id = "LS-20"
 title = "Exchangeable color orderings and moments over the remaining pool"
+blurb = "For exchangeable draws on r ≥ 4 positions, condition on a color multiset of positive probability in which no color occurs more than r−2 times. Each specified order has probability at most the reciprocal of r choose 2."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = []
@@ -467,6 +487,7 @@ related = ["LS-19", "LS-11"]
 [[result]]
 id = "LS-21"
 title = "Binary steering obstruction for thin logarithm partitions"
+blurb = "Partition the odd indices of the ln 2 series into classes. If an infinite increasing sequence of class minima has gaps bounded by an even number G, some nonempty proper union of classes gives a sum that fails normality in base 3 to the power G+2."
 topic = "counterexamples"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -481,6 +502,7 @@ related = ["LS-15", "LS-18"]
 [[result]]
 id = "LS-22"
 title = "Growing-gap thin repair and limitation of size-only obstructions"
+blurb = "On a fixed infinite zero-density set of odd indices m, draw weights independently and uniformly from aₘ to (65/64)aₘ with aₘ = 2/(m·3ᵐ). Almost surely every nonempty subsum of these model weights is normal in every base after each shift on a fixed countable list."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law", "almost-every"]
@@ -495,6 +517,7 @@ related = ["LS-15", "LS-21"]
 [[result]]
 id = "LS-23"
 title = "Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost"
+blurb = "There is a compact binary subsum set of upper box dimension zero with coefficients asymptotic to 3 raised to minus the square of the index. Any odd ln 2 subsum whose subtraction makes every point of the set simply normal in base 3 needs Ω(log log X) indices up to X."
 topic = "counterexamples"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -512,6 +535,7 @@ related = ["LS-14", "LS-24"]
 [[result]]
 id = "LS-24"
 title = "Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion"
+blurb = "One log-star sparse subsum of the odd ln 2 series makes y minus that subsum normal in base 3 and its powers whenever y is a rational plus a number whose ternary shifts have average distance to the nearest integer tending to zero."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -529,6 +553,7 @@ related = ["LS-23", "GF-593"]
 [[result]]
 id = "LS-25"
 title = "Uniform base-3 and powers-of-3 normality over any compact zero-box-dimension background via one zero-density selector"
+blurb = "For every nonempty compact set of reals of upper box dimension zero, a single infinite subsum of the odd series for ln two uses indices of density zero. Subtracting it from each point gives normality in base 3 and its powers uniformly over the set."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -546,6 +571,7 @@ related = ["LS-24"]
 [[result]]
 id = "LS-26"
 title = "All-integer-bases moving-window uniform zero-density selector and effectivity dichotomy for compact zero-box-dimension backgrounds"
+blurb = "For any nonempty compact set of upper box dimension zero, subtracting one infinite zero-density subsum of the odd ln 2 series gives uniform normality over the set in every base. Some such sets defeat every computable selector even for simple ternary normality."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -563,6 +589,7 @@ related = ["LS-23"]
 [[result]]
 id = "LS-27"
 title = "Selection-cost laws for {0}, Q + Z, C_gamma and the LS-22 residual image, A-route floors, and carry-over thin grouping"
+blurb = "For any nondecreasing unbounded budget on the number of selected terms, a subsum on powers of 5 of the odd ln 2 series meets that budget. Subtracting the subsum from any rational gives a base-3 normal number."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -579,6 +606,7 @@ related = ["LS-12", "LS-21"]
 [[result]]
 id = "LS-28"
 title = "One-slot-per-block moving-window selector: Θ(X/log X) cost on C_gamma and o(X/L) conditional second-moment cost on Psi in all bases"
+blurb = "Fix a nonempty compact set of upper box dimension zero. Choose one odd ln 2 term independently and uniformly per complete block of suitable growing width, giving a zero-density selection whose subtraction almost surely gives uniform normality on the set in every base."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -596,6 +624,7 @@ related = ["LS-23"]
 [[result]]
 id = "LS-29"
 title = "Uniform-density-zero block-permutation partition normal on every proper union, bounded nonconstant pattern, and finite joint tuple in all bases"
+blurb = "Fix a nonempty compact set of upper box dimension zero. Random block permutations of the odd ln 2 series, with widths fitted to the set’s covering numbers, almost surely make all bounded nonconstant integer weightings normal in every base after every shift from the set."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -614,6 +643,7 @@ related = ["LS-15", "LS-16", "LS-19", "LS-21", "LS-22"]
 [[result]]
 id = "LS-30"
 title = "Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition"
+blurb = "For a fixed countable real field containing ln 2, random block permutations of its odd series with growing widths small compared with the square root of the shell scale almost surely make the countable family of class sums algebraically independent over that field."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -631,6 +661,7 @@ related = ["LS-28", "LS-31", "LS-32"]
 [[result]]
 id = "LS-31"
 title = "Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S)"
+blurb = "Under entropy-controlled random blocks of the odd ln 2 series, almost surely rational functions over a fixed countable field containing ln 2 give values normal in every base at bounded integer weighted sums if they vary as rational functions on the attainable affine space."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -648,6 +679,7 @@ related = ["LS-30", "LS-32"]
 [[result]]
 id = "LS-32"
 title = "Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S')"
+blurb = "For the specified compact sets of grouped leftover sums, a random partition of the odd ln 2 series uses o(X/log-star X) indices per class up to X. Almost surely every bounded nonconstant integer weighting is normal in every base after any shift from those sets."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -665,6 +697,7 @@ related = ["LS-30", "LS-31"]
 [[result]]
 id = "LS-33"
 title = "Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1: scalar equivalences, joint lattice classification, and exclusion of ln 2"
+blurb = "Almost surely the field generated over the rationals by the Cantor family of subsums from an entropy-controlled random partition of the odd ln 2 series has Hausdorff and packing dimension zero. Every irrational element is normal in every base."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -682,6 +715,7 @@ related = ["LS-34", "LS-35", "LS-38"]
 [[result]]
 id = "LS-34"
 title = "Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition"
+blurb = "With entropy-controlled random blocks of the odd ln 2 series, almost surely each analytic function on a fixed countable list maps tuples of bounded integer weighted sums to values normal in every base if it varies on the connected part of its affine domain containing the tuple."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -699,6 +733,7 @@ related = ["LS-33", "LS-38"]
 [[result]]
 id = "LS-35"
 title = "Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination"
+blurb = "Fix a countable real-closed field F containing ln 2. Under an entropy-controlled random partition of the odd series, almost surely every real algebraic element over F enlarged by all bounded integer weighted sums is normal in every base if it lies outside F."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -716,6 +751,7 @@ related = ["LS-33", "LS-38"]
 [[result]]
 id = "LS-36"
 title = "Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness"
+blurb = "If a fixed compact set C of upper box dimension zero meets the block entropy bound, the affine coordinates of bounded integer weighted sums from the random odd ln 2 partition are almost surely algebraically independent over a fixed countable field enlarged by C."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -732,6 +768,7 @@ related = ["LS-37"]
 [[result]]
 id = "LS-37"
 title = "Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S')"
+blurb = "Under the slower-width, entropy-controlled random law for the odd ln 2 series, almost surely every rational function over a fixed countable field containing ln 2 of bounded integer weighted sums is normal in every base when defined and nonconstant on their affine space."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -748,6 +785,7 @@ related = ["LS-36"]
 [[result]]
 id = "LS-38"
 title = "One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward"
+blurb = "Fix a countable real field containing ln 2. With an entropy-controlled random partition of its odd series, almost surely every nonempty proper union sum z gives a jointly normal pair (z, a/z) in every base for every nonzero target a in the field, including π if present."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -765,6 +803,7 @@ related = ["LS-33", "LS-34", "LS-35"]
 [[result]]
 id = "LS-39"
 title = "Computable simultaneous block-permutation partition of the odd log 2 series: all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli"
+blurb = "An explicit algorithm splits the odd series for ln 2 into infinite classes so that every bounded non-constant integer weighting gives a sum normal in every base. The algorithm is computable but far from practical, and the digits of ln 2 itself stay open."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "eventually", "limit-law"]
@@ -781,6 +820,7 @@ related = ["LS-30", "LS-33", "LS-40"]
 [[result]]
 id = "LS-40"
 title = "Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing for the odd log 2 block-permutation law at base 3, frequency -1, and label 0"
+blurb = "Lean proves that for a random block rearrangement of the odd series for ln 2, the averaged exponential sums at base 3, frequency −1 and class 0 tend to 0 almost surely. This covers one base, one frequency and one class; ln 2 itself stays open."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "almost-every"]
@@ -798,6 +838,7 @@ related = ["LS-28", "LS-39"]
 [[result]]
 id = "LS-41"
 title = "Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2)"
+blurb = "If a real number is split into two summands whose binary shifts are each uniform, the fraction of shifts whose fractional parts add to at least 1 differs from the total’s zero digit frequency by a vanishing error. Simple binary normality is equivalent to carry frequency 1/2."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -814,6 +855,7 @@ related = ["GF-307", "GF-524", "GF-587", "LS-42"]
 [[result]]
 id = "LS-42"
 title = "All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e"
+blurb = "For each integer q ≥ 2, the odd series for ln((q+1)/(q−1)) admits a partition whose every bounded nonconstant integer weighting is normal in every base. The same holds for a separate partition of the Machin series for π when each signed pair stays together."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "eventually", "almost-every"]
@@ -830,6 +872,7 @@ related = ["LS-39", "LS-41"]
 [[result]]
 id = "LS-43"
 title = "All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors"
+blurb = "A random partition of the odd ln 2 series gives every class at most max(1, log-star X) terms through X. Almost surely every union on a fixed countable list that splits all late permutation groups is normal in every base after each shift on a fixed countable list."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "eventually", "almost-every"]
@@ -846,6 +889,7 @@ related = ["LS-22", "LS-32", "LS-39"]
 [[result]]
 id = "LS-44"
 title = "Polynomial-time labels for a partition of the odd series for ln 2"
+blurb = "A deterministic procedure sorts the terms of the odd series for ln 2 into infinite classes, labelling each term in time polynomial in its index. Every bounded non-constant integer weighting of the classes then gives a sum normal in every base; ln 2 itself is not settled."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "eventually", "limit-law"]
@@ -862,6 +906,7 @@ related = ["LS-29"]
 [[result]]
 id = "LS-45"
 title = "Simultaneous absolute normality under the permutation law for the odd series for ln 2"
+blurb = "For the odd series for ln 2, permute labels independently and uniformly within the prescribed blocks. Almost surely every bounded nonconstant integer weighting of the classes gives a sum normal in every base, excluding the constant weighting that restores ln 2."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "almost-every"]
@@ -879,6 +924,7 @@ formalizes = ["LS-29"]
 [[result]]
 id = "LS-46"
 title = "Two simultaneous rational controls for the binary and ternary series for ln 2"
+blurb = "At each sufficiently large power of 3, one can replace the initial numerators in the paired binary and ternary cuts for ln 2 so that both tail intervals contain either chosen target, 1 or 1/3. These substitutes violate the numerator identities for ln 2."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["eventually"]
@@ -895,6 +941,7 @@ related = ["GF-545", "GF-322"]
 [[result]]
 id = "LS-47"
 title = "Joint absolute normality for shared labels across ln 3, ln 2 and π"
+blurb = "One random block labelling of the odd series for ln 3, ln 2 and π almost surely gives jointly normal sums in every base for every triple of bounded nonconstant integer label weights. A separate algorithm achieves this in time polynomial in the index."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law", "almost-every"]
@@ -911,6 +958,7 @@ related = ["LS-44"]
 [[result]]
 id = "LS-48"
 title = "Deterministic transfer from retained prefix bounds on the cube-root schedule"
+blurb = "Lean proves base-b normality for a bounded integer weighting of the odd logarithm series if, at each nonzero frequency, the truncated Fourier sums over retained starts divided by 3ʳ tend uniformly to zero across prefixes of shell r."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law"]
@@ -928,6 +976,7 @@ related = ["LS-45"]
 [[result]]
 id = "LS-49"
 title = "Deciding normality on a symbolic field of logarithm subsums"
+blurb = "For either of two constructed partitions of the odd ln 2 series, an algorithm decides definedness, equality and normality for finite rational expressions in class sums. It leaves normality of irrational values in the field generated by ln 2 alone undecided."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
@@ -943,6 +992,7 @@ depends_on = ["LS-33", "LS-39", "LS-44"]
 [[result]]
 id = "LS-50"
 title = "One labelling for countably many logarithm series and the paired series for π"
+blurb = "Almost surely one random labelling works for every series for ln((q+1)/(q−1)) with integer q ≥ 2 and the paired series for π. Every bounded nonconstant integer weighting of its classes gives a sum normal in every base for each source separately."
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "limit-law", "almost-every"]
@@ -955,3 +1005,169 @@ input_sources = []
 computation = ["notes/phase85/Common/checker.py"]
 improves = ["LS-42"]
 related = ["LS-44", "LS-47"]
+
+[[result]]
+id = "LS-51"
+title = "A computable partition with absolute normality for all bounded nonconstant integer rows"
+blurb = "Lean verifies a single deterministic labelling of the odd series for ln 2. Every bounded nonconstant integer weighting of its classes gives a sum normal in every integer base, even when the weights are chosen afterwards."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean"
+statement = "Bin assigns a natural label to each positive odd index by a terminating recursion over finite permutation trees. Every label occurs infinitely often. For every base b ≥ 2 and every bounded nonconstant sequence c of integers, the sum over odd m of 2c(λ(m))/(m·3ᵐ) is normal in base b. In particular every nonempty proper union of classes gives an absolutely normal sum."
+scope = "Kernel-verified for the linear histogram algorithm. Bin proves the retained-prefix premise on its own output. No claim of polynomial running time, nonlinear transfer or normality of the constant row restoring ln 2."
+lean = ["NormalityChecker.Phase86Det.normal_patterns", "NormalityChecker.Phase86Det.normal_union", "NormalityChecker.Phase86Det.normal_zero", "NormalityChecker.Phase86Det.infinite_label", "NormalityChecker.Phase86Det.prefix_small", "NormalityChecker.Phase86Det.constant_control"]
+proof = ["notes/phase86/Deterministic/README.md", "notes/phase86/Deterministic/Audit.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["LS-48"]
+related = ["LS-44", "LS-45"]
+
+[[result]]
+id = "LS-52"
+title = "Early visible class sums by finite reassignment and a genuine finite optimization"
+blurb = "Moving two early terms of the odd ln 2 series makes three class sums visible while preserving the normality theorem. A second algorithm makes its first strict choice at index 15 and recomputes later scores using that choice."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law", "finite-range"]
+status = "paper"
+statement = "Seed reassigns the odd indices 1, 3 and 5 to labels 0, 1 and 2 after computing the original partition. Early chooses three blocks at stage two and continues using the new history. Both preserve the all-base linear and rational-image conclusions of LS-44 on their respective affine spaces. In Early the first strict winner at slot 15 changes the next winner relative to forcing the identity."
+scope = "Paper proof for transfer. Finite certificates for scores, complementary sums and the first 64 and 128 binary places of three classes per algorithm. The original sum remains ln 2. Neither edit improves the asymptotic cancellation onset."
+proof = ["notes/phase86/Selection/Early/README.md", "notes/phase86/Selection/Early/Certificate.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase86/Selection/Early/replay.py"]
+depends_on = ["LS-44"]
+related = ["LS-49"]
+
+[[result]]
+id = "LS-53"
+title = "Sparse polynomial-time selectors for logarithm and arctangent subsums"
+blurb = "One polynomial-time labelling keeps each class sparse while preserving joint normality of selected ln 3, ln 2 and π subsums in all bases. For proper unions a second algorithm uses only order X/log X positions per class through X."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "eventually", "limit-law"]
+status = "paper"
+statement = "Wide attains uniform class count O(X log log log X / log X), time X^(3+o(1)) and space X^(1+o(1)) through numerical index X. It covers arbitrary bounded integer columns and rational images in the zero-background ordinary and periodic families of LS-47. WideFast achieves order X/log X for a restricted family including three independently chosen nonempty proper unions for ln 3, ln 2 and π. Their sums are jointly absolutely normal."
+scope = "Paper proof with the precise column restriction in section 1. Neither selector proves the full all-thin target. Time is measured in the numerical index. The finite oracle checks small trees."
+proof = ["notes/phase86/Selection/Wide/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase86/Selection/Wide/checker.py"]
+related = ["LS-47", "LS-50"]
+
+[[result]]
+id = "LS-54"
+title = "A priori separation and digit precision for polynomial expressions in class sums"
+blurb = "For one computable partition of the odd ln 2 series, degree, coefficient height and label bounds give an explicit lower bound for every nonzero integer polynomial in distinct class sums. The bound can be enormous."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For the zero-background LS-44 algorithm, integer polynomials of total degree at most D and height at most H in d distinct class sums with labels at most I have absolute value at least 2 to the power −B(d,D,H,I) unless formally zero. B is primitive recursive. A separate bound allows ln 2 as a formal variable. For a fixed nonconstant rational image and fixed base b, any positive fractional overhead in the precision n log₂ b suffices eventually for n digits, with an explicit cutoff."
+scope = "Paper proof. The degree induction uses one bounded Fourier estimate at each degree and no enclosure search on the target value. It does not prove normality of the coefficient field or a practical runtime."
+proof = ["notes/phase86/Separation/README.md", "notes/phase86/Separation/Log.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase86/Separation/checker.py"]
+depends_on = ["LS-44"]
+related = ["LS-49"]
+
+[[result]]
+id = "LS-55"
+title = "A shared partition for different inverse powers with the same geometric decay"
+blurb = "Pair consecutive terms of the dyadic series with inverse first, second and third powers. A single labelling gives jointly normal sums in every integer base for three separately chosen nonempty proper unions of labels."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "limit-law", "almost-every"]
+status = "paper"
+statement = "At odd m assign both m and m+1 to one label across the series with terms 1/(nˢ·2ⁿ), s = 1, 2, 3. Every triple of bounded nonconstant integer patterns gives jointly absolutely normal sums. One probability-one event covers all post-selections. A separate deterministic selector achieves the conclusion in polynomial time in the numerical index. Sections 2–6 extend to same-radix rational functions and rational packet orders after eliminating exact dependencies."
+scope = "Paper proof for zero background and the cube-root schedule. For rational images, denominators must be nonzero as polynomials on the attainable affine space. Lean verifies finite comparisons only. The constant rows give no conclusion for the original totals."
+proof = ["notes/phase86/Mixed/README.md", "notes/phase86/Mixed/Selector.md", "notes/phase86/Mixed/Checks.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase86/Mixed/checker.py"]
+related = ["LS-47", "LS-50"]
+
+[[result]]
+id = "LS-56"
+title = "Finite comparison bounds for inverse powers on a moving window"
+blurb = "Lean bounds the error when an inverse power is held fixed across a short interval. It also verifies the exact cancellation of the leading order for two consecutive reciprocal terms with opposite signs."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "lean"
+statement = "The finite real inequalities in Phase86EqualRate bound differences of powers and of reciprocal powers and the error in replacing an inverse-power prefactor on a window. A separate identity rewrites m² times the difference between consecutive reciprocals minus one as −1/(m+1) for m positive."
+scope = "Kernel-verified finite algebra. These implications do not prove the moving-window limit or the mixed normality theorem."
+lean = ["NormalityChecker.Phase86EqualRate.freeze_prefactor", "NormalityChecker.Phase86EqualRate.inverse_power_gap", "NormalityChecker.Phase86EqualRate.unit_power_gap", "NormalityChecker.Phase86EqualRate.opposite_pair"]
+proof = ["notes/phase86/Mixed/Checks.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["LS-55"]
+
+[[result]]
+id = "LS-57"
+title = "A sharp width threshold for rational replacements of the two ln 2 heads"
+blurb = "For two partial sums for ln 2, preserving more low numerator digits and restoring more terms spend the same budget. Above the transition at most one replacement survives on each side, and it need not exist."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "On the binary and ternary grids of LS-46, let s be the initial index, t the restored index and u the number of protected low base-q digits, at most the q-adic valuation of the reduced denominator. Write w = u + t − s. For fixed positive ε and w ln q ≤ (1−ε)s the coprime count for a prescribed rational target is exp(s − w ln q + o(s)). For w ln q ≥ (1+ε)s there is at most one candidate and an exact strict interval and gcd test decides it."
+scope = "Paper proof using the prime number theorem. Each scale has its own test and the narrow side alone does not give nonexistence. No genuine digit-frequency claim follows."
+proof = ["notes/phase86/Logarithm/README.md", "notes/phase86/Logarithm/Interface.md"]
+inputs = ["Prime number theorem."]
+input_sources = []
+computation = ["notes/phase86/Logarithm/checker.py"]
+depends_on = ["LS-46"]
+
+[[result]]
+id = "LS-58"
+title = "How many bits can one common displacement prescribe across both denominator histories?"
+blurb = "At each large ternary cutoff M, one can force any binary word shorter than about M/ln 2 by shifting both ln 2 partial sums together. Even preserving intermediate reduced denominators does not force the genuine digits."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Fix C > 2. At each sufficiently large M = 3ʲ preserve the exact next terms, reduced denominators and all native low numerator digits through each valuation at both grids from the initial cuts through CM. For fixed ε > 0, every binary word of length at most (1−ε)M/ln 2 is attained by some common rational displacement on the shifted endpoint and both final heads. For lengths at least (1+ε)M/ln 2 universal prescription fails even on the shifted endpoint."
+scope = "Paper proof. The displacement may depend on the word and scale and violates initialization at zero. No assertion at equality or about any given word on the upper side."
+proof = ["notes/phase86/Logarithm/README.md"]
+inputs = ["Prime number theorem."]
+input_sources = []
+computation = ["notes/phase86/Logarithm/checker.py"]
+depends_on = ["LS-57"]
+related = ["GF-545"]
+
+[[result]]
+id = "LS-59"
+title = "Exclusion and reset costs for shifted logarithm histories"
+blurb = "Using Krisman’s unrefereed denominator estimate, keeping the same rational shift across two successive scales cannot suppress every simultaneous test of the two ln 2 partial sums at the second scale."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For a fixed rational target, the replacement test of LS-57 eventually fails if w ln q ≥ (2+ε)s. Under the common displacement conditions of LS-58, zero hits for either fixed multiplier 1 or 3 at the next scale require the larger of the two absolute displacement changes to exceed exp(−(2+γ)M) for every fixed γ > 0 and all sufficiently large M = 3ʲ."
+scope = "Uses an unrefereed denominator theorem for rational translates of ln 2. This does not prove a positive density of hits for the true number."
+proof = ["notes/phase86/Logarithm/README.md"]
+inputs = ["Krisman, Hexagon 2612.00577v1, Theorem 1.1, equation (1.1)."]
+input_sources = ["krisman-2026-ridout"]
+computation = ["notes/phase86/Logarithm/checker.py"]
+depends_on = ["LS-57", "LS-58"]
+
+[[result]]
+id = "LS-60"
+title = "Separation under finite edits, recomputed histories and wider schedules"
+blurb = "For four deterministic partitions of the odd ln 2 series, explicit bounds on polynomial values give sufficient precision for evaluating quotients and extracting digits. Moving early labels and recomputing later choices require different estimates."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For Seed, Early, Wide and WideFast, primitive recursive bounds in degree, height, dimension and label cap separate nonzero integer polynomials in finitely many distinct class sums and optionally ln 2 from zero. The digit and quotient bounds use the corresponding selector’s own history. For the wider selectors a separate coefficient estimate treats one ordinary logarithm or π."
+scope = "Paper proof. Several simultaneous endpoint coefficients require additional separation hypotheses. There is no uniform decision for arbitrary programs naming real numbers."
+proof = ["notes/phase86/Separation/Transfers.md", "notes/phase86/Separation/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase86/Separation/transfers.py"]
+depends_on = ["LS-52", "LS-53", "LS-54"]

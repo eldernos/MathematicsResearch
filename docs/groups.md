@@ -26,13 +26,13 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
-| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 22 | 5 | 7 | 8 | 2 |
+| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 24 | 5 | 7 | 10 | 2 |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 148 | 18 | 31 | 99 | 0 |
 | [21 · Several bases and simultaneous digits](#several-bases) | 25 | 1 | 9 | 15 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 51 | 12 | 14 | 25 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 61 | 14 | 14 | 33 | 0 |
 
 <a id="addition"></a>
 
@@ -715,6 +715,8 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 | [CC-27](results.md#cc-27) | Certified changes in overlapping words on seven shells of ln 2 | Exact computation | moving window, finite range |
 | [CC-31](results.md#cc-31) | A radial criterion for strict binary discrepancy | Lean | every prefix, eventually |
 | [CC-38](results.md#cc-38) | Incomplete runs and lower transition density | Written proof | density one |
+| [CC-76](results.md#cc-76) | Simultaneous binary visits for ln 2 at fixed and shrinking margins | Written proof | eventually, infinitely often |
+| [CC-77](results.md#cc-77) † | Proportional windows for a simultaneous binary test of ln 2 | Written proof | eventually, moving window |
 | [GF-322](results.md#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Lean + written deduction | eventually, density one |
 | [GF-348](results.md#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Lean + written deduction | eventually |
 | [GF-402](results.md#gf-402) † | Restricted approximation forces more than squared-log unwrapped shifts | Written proof | eventually |
@@ -1106,6 +1108,16 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-48](results.md#ls-48) | Deterministic transfer from retained prefix bounds on the cube-root schedule | Lean | every prefix, limit law |
 | [LS-49](results.md#ls-49) | Deciding normality on a symbolic field of logarithm subsums | Written proof | limit law |
 | [LS-50](results.md#ls-50) | One labelling for countably many logarithm series and the paired series for π | Written proof | every prefix, limit law, almost every number |
+| [LS-51](results.md#ls-51) | A computable partition with absolute normality for all bounded nonconstant integer rows | Lean | every prefix, limit law |
+| [LS-52](results.md#ls-52) | Early visible class sums by finite reassignment and a genuine finite optimization | Written proof | limit law, finite range |
+| [LS-53](results.md#ls-53) | Sparse polynomial-time selectors for logarithm and arctangent subsums | Written proof | every prefix, eventually, limit law |
+| [LS-54](results.md#ls-54) | A priori separation and digit precision for polynomial expressions in class sums | Written proof | eventually |
+| [LS-55](results.md#ls-55) | A shared partition for different inverse powers with the same geometric decay | Written proof | every prefix, limit law, almost every number |
+| [LS-56](results.md#ls-56) | Finite comparison bounds for inverse powers on a moving window | Lean |  |
+| [LS-57](results.md#ls-57) | A sharp width threshold for rational replacements of the two ln 2 heads | Written proof | eventually |
+| [LS-58](results.md#ls-58) | How many bits can one common displacement prescribe across both denominator histories? | Written proof | eventually |
+| [LS-59](results.md#ls-59) † | Exclusion and reset costs for shifted logarithm histories | Written proof | eventually |
+| [LS-60](results.md#ls-60) | Separation under finite edits, recomputed histories and wider schedules | Written proof | eventually |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

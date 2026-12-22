@@ -7,6 +7,7 @@
 [[result]]
 id = "AC-01"
 title = "Normality from rational orbit models on most blocks"
+blurb = "A real is base-b normal if, on a fixed geometric block schedule, all but an arbitrarily small share of blocks admit rational orbit models with arbitrarily small mean error. Their reduced denominators must grow, stay polynomial in block length and use fixed primes coprime to b."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["limit-law"]
@@ -47,6 +48,7 @@ related = ["AC-04", "AC-10"]
 [[result]]
 id = "AC-02"
 title = "Partial coverage bounds the discrepancy"
+blurb = "If disjoint pieces of every long radix prefix cover an asymptotic share of at least g and each has discrepancy at most d ≤ 1, upper discrepancy is at most 1−g(1−d). Uniform limiting frequencies of the 256 binary words of length 8 give the bound 1/128."
 topic = "coverage"
 group = "certificates"
 quantifiers = ["every-prefix"]
@@ -81,6 +83,7 @@ related = ["AC-07", "CC-04"]
 [[result]]
 id = "AC-03"
 title = "Rigidity of overlapping smooth rational models"
+blurb = "Two rational base-b orbit models distinct modulo one have a uniform positive lower bound on their combined mean error on an overlap if their denominators are polynomial in its length and use fixed primes coprime to b."
 topic = "coverage"
 group = "certificates"
 quantifiers = []
@@ -109,6 +112,7 @@ related = ["AC-01", "AC-04"]
 [[result]]
 id = "AC-04"
 title = "Cancellation in short radix orbits with smooth denominators"
+blurb = "For coprime b and c, exponential sums along base-b orbits of rationals with denominators supported on c become arbitrarily small relative to orbit length, uniformly once denominators are large but at most a fixed power of that length."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["every-prefix"]
@@ -130,6 +134,7 @@ related = ["AC-01", "AC-03"]
 [[result]]
 id = "AC-05"
 title = "Exact rational discrepancy certificates for prime-restricted logarithmic series"
+blurb = "For the sum of 1/(mˢbᵐ) over positive integers with prime factors in a fixed finite set, with integer s ≥ 1, a residue test at a listed prime coprime to b bounds upper discrepancy by the upper density of failed positions. Arbitrarily small bounds imply normality."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["every-prefix"]
@@ -171,6 +176,7 @@ related = ["AC-04"]
 [[result]]
 id = "AC-06"
 title = "Charging only simultaneous failures of several prime tests"
+blurb = "For the sum of 1/(m·2ᵐ) over positive integers with prime factors among 2, 5 and 13, the first-precision tests at 5 and 13 bound upper binary discrepancy by 0.234 by counting only simultaneous failures. Either test at precision two proves binary normality."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["eventually"]
@@ -201,6 +207,7 @@ improves = ["AC-05"]
 [[result]]
 id = "AC-07"
 title = "Discrepancy bounds from certified paths between prefix endpoints"
+blurb = "A radix orbit has finite-prefix discrepancy at most D when, for every test interval, certified edges connect 0 to N with total cost at most D times N. Paths may depend on the interval, reuse vertices, traverse edges backward and overshoot N."
 topic = "coverage"
 group = "certificates"
 quantifiers = ["every-prefix"]
@@ -224,6 +231,7 @@ related = ["AC-02"]
 [[result]]
 id = "AC-08"
 title = "Square-root bound for incomplete orbits of 2 modulo powers of 3"
+blurb = "For k ≥ 2 and A not divisible by 3, the sum of the complex phases exp(2πiA·2ⁿ/3ᵏ) over any consecutive range of nonnegative exponents n has absolute value at most 5√(3ᵏ)(1+log(3ᵏ))."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["every-prefix"]
@@ -251,6 +259,7 @@ related = ["AC-04", "CR-06"]
 [[result]]
 id = "AC-09"
 title = "Concentration near finitely many residues forces nonnormality"
+blurb = "A real fails normality in base b if some fixed positive fraction of its orbit visits arbitrarily small neighborhoods of a fixed finite set modulo one. For each neighborhood radius the same fraction must occur in infinitely many prefixes."
 topic = "counterexamples"
 group = "certificates"
 quantifiers = ["limit-law"]
@@ -277,6 +286,7 @@ related = ["CR-01", "DS-06"]
 [[result]]
 id = "AC-10"
 title = "Accurate polynomial-denominator models are rare on a fixed schedule"
+blurb = "On the prescribed geometric block schedule, for Lebesgue-almost every real only finitely many blocks admit a rational radix-orbit model with denominator at most a fixed power of the block length and mean distance modulo one at most 1/(16b⁴)."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = ["almost-every"]
@@ -299,6 +309,7 @@ related = ["AC-01"]
 [[result]]
 id = "AC-11"
 title = "Method-obstruction taxonomy, computable undecidability on digit-oracle codes and Rosser independence"
+blurb = "Binary normality of digit-oracle programs is neither decidable nor semidecidable in either direction, even when the program is promised to name a transcendental real whose binary discrepancy has limit 0 or 1."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = []

@@ -127,6 +127,16 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-48](#ls-48) | Deterministic transfer from retained prefix bounds on the cube-root schedule | Lean | II |
 | [LS-49](#ls-49) | Deciding normality on a symbolic field of logarithm subsums | Written proof | II |
 | [LS-50](#ls-50) | One labelling for countably many logarithm series and the paired series for π | Written proof | II |
+| [LS-51](#ls-51) | A computable partition with absolute normality for all bounded nonconstant integer rows | Lean | II |
+| [LS-52](#ls-52) | Early visible class sums by finite reassignment and a genuine finite optimization | Written proof | II |
+| [LS-53](#ls-53) | Sparse polynomial-time selectors for logarithm and arctangent subsums | Written proof | II |
+| [LS-54](#ls-54) | A priori separation and digit precision for polynomial expressions in class sums | Written proof | II |
+| [LS-55](#ls-55) | A shared partition for different inverse powers with the same geometric decay | Written proof | II |
+| [LS-56](#ls-56) | Finite comparison bounds for inverse powers on a moving window | Lean | II |
+| [LS-57](#ls-57) | A sharp width threshold for rational replacements of the two ln 2 heads | Written proof | II |
+| [LS-58](#ls-58) | How many bits can one common displacement prescribe across both denominator histories? | Written proof | II |
+| [LS-59](#ls-59) | Exclusion and reset costs for shifted logarithm histories | Written proof | II |
+| [LS-60](#ls-60) | Separation under finite edits, recomputed histories and wider schedules | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -487,6 +497,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-73](#cc-73) | Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling | Lean + written deduction |  |
 | [CC-74](#cc-74) | Primary-source verification of Ringer v1, Ding-Li-Zhang v2, and OpenAI2026, two-point barrier for pushed Lambert onsets, and prime-subseries notation audit | Written proof |  |
 | [CC-75](#cc-75) | Primary-source audit of external inputs, qualitative transcendence of pi/e from external Lean independence, outward rounding of mu(pi), and certified arithmetic transition bounds for BC-14, BC-15, BC-19, BC-20 | Written proof |  |
+| [CC-76](#cc-76) | Simultaneous binary visits for ln 2 at fixed and shrinking margins | Written proof |  |
+| [CC-77](#cc-77) | Proportional windows for a simultaneous binary test of ln 2 | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -3190,7 +3202,7 @@ One deterministic algorithm labels each positive odd index *m* in time *m*^(7+o(
 - **Computation:** [checker.py](../notes/phase85/Efficient/checker.py)
 - **Improves:** [LS-39](#ls-39)
 - **Formalized by:** [LS-48](#ls-48)
-- **Used by:** [LS-49](#ls-49)
+- **Used by:** [LS-49](#ls-49) · [LS-52](#ls-52) · [LS-54](#ls-54)
 - **Related:** [LS-29](#ls-29)
 
 <a id="ls-45"></a>
@@ -3227,6 +3239,7 @@ At each sufficiently large cut *M* = 3ʲ separately, either target 1 or 1/3 can 
 - **External inputs:** The one-cut ternary control of LS-41, section 6.
 - **Computation:** [checker.py](../notes/phase85/Recombination/checker.py)
 - **Uses:** [LS-41](#ls-41)
+- **Used by:** [LS-57](#ls-57)
 - **Related:** [GF-545](#gf-545) · [GF-322](#gf-322)
 
 <a id="ls-47"></a>
@@ -3263,6 +3276,7 @@ For any labelling of the positive odd indices, bounded integer pattern and integ
 - **Asserts:** every prefix, limit law
 - **Phase:** Phase 85
 - **Formalizes:** [LS-44](#ls-44)
+- **Used by:** [LS-51](#ls-51)
 - **Related:** [LS-45](#ls-45)
 
 <a id="ls-49"></a>
@@ -3299,6 +3313,180 @@ Fix a compact set of upper box dimension zero. A common block schedule on the po
 - **Computation:** [checker.py](../notes/phase85/Common/checker.py)
 - **Improves:** [LS-42](#ls-42)
 - **Related:** [LS-44](#ls-44) · [LS-47](#ls-47)
+
+<a id="ls-51"></a>
+
+### LS-51 · A computable partition with absolute normality for all bounded nonconstant integer rows
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Bin assigns a natural label to each positive odd index by a terminating recursion over finite permutation trees. Every label occurs infinitely often. For every base b ≥ 2 and every bounded nonconstant sequence c of integers, the sum over odd m of 2c(λ(m))/(m·3ᵐ) is normal in base b. In particular every nonempty proper union of classes gives an absolutely normal sum.
+
+**Scope.** Kernel-verified for the linear histogram algorithm. Bin proves the retained-prefix premise on its own output. No claim of polynomial running time, nonlinear transfer or normality of the constant row restoring ln 2.
+
+- **Lean:** [`normal_patterns`](../NormalityChecker/Phase86DetNormal.lean#L118) · [`normal_union`](../NormalityChecker/Phase86DetControls.lean#L28) · [`normal_zero`](../NormalityChecker/Phase86DetNormal.lean#L131) · [`infinite_label`](../NormalityChecker/Phase86DetNormal.lean#L134) · [`prefix_small`](../NormalityChecker/Phase86DetNormal.lean#L85) · [`constant_control`](../NormalityChecker/Phase86DetControls.lean#L13)
+- **Fully qualified:** `NormalityChecker.Phase86Det.normal_patterns`, `NormalityChecker.Phase86Det.normal_union`, `NormalityChecker.Phase86Det.normal_zero`, `NormalityChecker.Phase86Det.infinite_label`, `NormalityChecker.Phase86Det.prefix_small`, `NormalityChecker.Phase86Det.constant_control`
+- **Proof:** [README.md](../notes/phase86/Deterministic/README.md) · [Audit.md](../notes/phase86/Deterministic/Audit.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 86
+- **Uses:** [LS-48](#ls-48)
+- **Related:** [LS-44](#ls-44) · [LS-45](#ls-45)
+
+<a id="ls-52"></a>
+
+### LS-52 · Early visible class sums by finite reassignment and a genuine finite optimization
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Seed reassigns the odd indices 1, 3 and 5 to labels 0, 1 and 2 after computing the original partition. Early chooses three blocks at stage two and continues using the new history. Both preserve the all-base linear and rational-image conclusions of LS-44 on their respective affine spaces. In Early the first strict winner at slot 15 changes the next winner relative to forcing the identity.
+
+**Scope.** Paper proof for transfer. Finite certificates for scores, complementary sums and the first 64 and 128 binary places of three classes per algorithm. The original sum remains ln 2. Neither edit improves the asymptotic cancellation onset.
+
+- **Proof:** [README.md](../notes/phase86/Selection/Early/README.md) · [Certificate.md](../notes/phase86/Selection/Early/Certificate.md)
+- **Asserts:** limit law, finite range
+- **Phase:** Phase 86
+- **Computation:** [replay.py](../notes/phase86/Selection/Early/replay.py)
+- **Uses:** [LS-44](#ls-44)
+- **Used by:** [LS-60](#ls-60)
+- **Related:** [LS-49](#ls-49)
+
+<a id="ls-53"></a>
+
+### LS-53 · Sparse polynomial-time selectors for logarithm and arctangent subsums
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Wide attains uniform class count O(X log log log X / log X), time X^(3+o(1)) and space X^(1+o(1)) through numerical index X. It covers arbitrary bounded integer columns and rational images in the zero-background ordinary and periodic families of LS-47. WideFast achieves order X/log X for a restricted family including three independently chosen nonempty proper unions for ln 3, ln 2 and π. Their sums are jointly absolutely normal.
+
+**Scope.** Paper proof with the precise column restriction in section 1. Neither selector proves the full all-thin target. Time is measured in the numerical index. The finite oracle checks small trees.
+
+- **Proof:** [README.md](../notes/phase86/Selection/Wide/README.md)
+- **Asserts:** every prefix, eventually, limit law
+- **Phase:** Phase 86
+- **Computation:** [checker.py](../notes/phase86/Selection/Wide/checker.py)
+- **Used by:** [LS-60](#ls-60)
+- **Related:** [LS-47](#ls-47) · [LS-50](#ls-50)
+
+<a id="ls-54"></a>
+
+### LS-54 · A priori separation and digit precision for polynomial expressions in class sums
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For the zero-background LS-44 algorithm, integer polynomials of total degree at most D and height at most H in d distinct class sums with labels at most I have absolute value at least 2 to the power −B(d,D,H,I) unless formally zero. B is primitive recursive. A separate bound allows ln 2 as a formal variable. For a fixed nonconstant rational image and fixed base b, any positive fractional overhead in the precision n log₂ b suffices eventually for n digits, with an explicit cutoff.
+
+**Scope.** Paper proof. The degree induction uses one bounded Fourier estimate at each degree and no enclosure search on the target value. It does not prove normality of the coefficient field or a practical runtime.
+
+- **Proof:** [README.md](../notes/phase86/Separation/README.md) · [Log.md](../notes/phase86/Separation/Log.md)
+- **Asserts:** eventually
+- **Phase:** Phase 86
+- **Computation:** [checker.py](../notes/phase86/Separation/checker.py)
+- **Uses:** [LS-44](#ls-44)
+- **Used by:** [LS-60](#ls-60)
+- **Related:** [LS-49](#ls-49)
+
+<a id="ls-55"></a>
+
+### LS-55 · A shared partition for different inverse powers with the same geometric decay
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+At odd m assign both m and m+1 to one label across the series with terms 1/(nˢ·2ⁿ), s = 1, 2, 3. Every triple of bounded nonconstant integer patterns gives jointly absolutely normal sums. One probability-one event covers all post-selections. A separate deterministic selector achieves the conclusion in polynomial time in the numerical index. Sections 2–6 extend to same-radix rational functions and rational packet orders after eliminating exact dependencies.
+
+**Scope.** Paper proof for zero background and the cube-root schedule. For rational images, denominators must be nonzero as polynomials on the attainable affine space. Lean verifies finite comparisons only. The constant rows give no conclusion for the original totals.
+
+- **Proof:** [README.md](../notes/phase86/Mixed/README.md) · [Selector.md](../notes/phase86/Mixed/Selector.md) · [Checks.md](../notes/phase86/Mixed/Checks.md)
+- **Asserts:** every prefix, limit law, almost every number
+- **Phase:** Phase 86
+- **Computation:** [checker.py](../notes/phase86/Mixed/checker.py)
+- **Related:** [LS-47](#ls-47) · [LS-50](#ls-50)
+
+<a id="ls-56"></a>
+
+### LS-56 · Finite comparison bounds for inverse powers on a moving window
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+The finite real inequalities in Phase86EqualRate bound differences of powers and of reciprocal powers and the error in replacing an inverse-power prefactor on a window. A separate identity rewrites m² times the difference between consecutive reciprocals minus one as −1/(m+1) for m positive.
+
+**Scope.** Kernel-verified finite algebra. These implications do not prove the moving-window limit or the mixed normality theorem.
+
+- **Lean:** [`freeze_prefactor`](../NormalityChecker/Phase86EqualRate.lean#L46) · [`inverse_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L30) · [`unit_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L15) · [`opposite_pair`](../NormalityChecker/Phase86EqualRate.lean#L66)
+- **Fully qualified:** `NormalityChecker.Phase86EqualRate.freeze_prefactor`, `NormalityChecker.Phase86EqualRate.inverse_power_gap`, `NormalityChecker.Phase86EqualRate.unit_power_gap`, `NormalityChecker.Phase86EqualRate.opposite_pair`
+- **Proof:** [Checks.md](../notes/phase86/Mixed/Checks.md)
+- **Phase:** Phase 86
+- **Related:** [LS-55](#ls-55)
+
+<a id="ls-57"></a>
+
+### LS-57 · A sharp width threshold for rational replacements of the two ln 2 heads
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+On the binary and ternary grids of LS-46, let s be the initial index, t the restored index and u the number of protected low base-q digits, at most the q-adic valuation of the reduced denominator. Write w = u + t − s. For fixed positive ε and w ln q ≤ (1−ε)s the coprime count for a prescribed rational target is exp(s − w ln q + o(s)). For w ln q ≥ (1+ε)s there is at most one candidate and an exact strict interval and gcd test decides it.
+
+**Scope.** Paper proof using the prime number theorem. Each scale has its own test and the narrow side alone does not give nonexistence. No genuine digit-frequency claim follows.
+
+- **Proof:** [README.md](../notes/phase86/Logarithm/README.md) · [Interface.md](../notes/phase86/Logarithm/Interface.md)
+- **Asserts:** eventually
+- **Phase:** Phase 86
+- **External inputs:** Prime number theorem.
+- **Computation:** [checker.py](../notes/phase86/Logarithm/checker.py)
+- **Uses:** [LS-46](#ls-46)
+- **Used by:** [LS-58](#ls-58) · [LS-59](#ls-59)
+
+<a id="ls-58"></a>
+
+### LS-58 · How many bits can one common displacement prescribe across both denominator histories?
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Fix C > 2. At each sufficiently large M = 3ʲ preserve the exact next terms, reduced denominators and all native low numerator digits through each valuation at both grids from the initial cuts through CM. For fixed ε > 0, every binary word of length at most (1−ε)M/ln 2 is attained by some common rational displacement on the shifted endpoint and both final heads. For lengths at least (1+ε)M/ln 2 universal prescription fails even on the shifted endpoint.
+
+**Scope.** Paper proof. The displacement may depend on the word and scale and violates initialization at zero. No assertion at equality or about any given word on the upper side.
+
+- **Proof:** [README.md](../notes/phase86/Logarithm/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 86
+- **External inputs:** Prime number theorem.
+- **Computation:** [checker.py](../notes/phase86/Logarithm/checker.py)
+- **Uses:** [LS-57](#ls-57)
+- **Used by:** [LS-59](#ls-59)
+- **Related:** [GF-545](#gf-545)
+
+<a id="ls-59"></a>
+
+### LS-59 · Exclusion and reset costs for shifted logarithm histories
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For a fixed rational target, the replacement test of LS-57 eventually fails if w ln q ≥ (2+ε)s. Under the common displacement conditions of LS-58, zero hits for either fixed multiplier 1 or 3 at the next scale require the larger of the two absolute displacement changes to exceed exp(−(2+γ)M) for every fixed γ > 0 and all sufficiently large M = 3ʲ.
+
+**Scope.** Uses an unrefereed denominator theorem for rational translates of ln 2. This does not prove a positive density of hits for the true number.
+
+- **Proof:** [README.md](../notes/phase86/Logarithm/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 86
+- **External inputs:** Krisman, Hexagon 2612.00577v1, Theorem 1.1, equation (1.1).
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00577v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
+- **Computation:** [checker.py](../notes/phase86/Logarithm/checker.py)
+- **Uses:** [LS-57](#ls-57) · [LS-58](#ls-58)
+
+<a id="ls-60"></a>
+
+### LS-60 · Separation under finite edits, recomputed histories and wider schedules
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For Seed, Early, Wide and WideFast, primitive recursive bounds in degree, height, dimension and label cap separate nonzero integer polynomials in finitely many distinct class sums and optionally ln 2 from zero. The digit and quotient bounds use the corresponding selector’s own history. For the wider selectors a separate coefficient estimate treats one ordinary logarithm or π.
+
+**Scope.** Paper proof. Several simultaneous endpoint coefficients require additional separation hypotheses. There is no uniform decision for arbitrary programs naming real numbers.
+
+- **Proof:** [Transfers.md](../notes/phase86/Separation/Transfers.md) · [README.md](../notes/phase86/Separation/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 86
+- **Computation:** [transfers.py](../notes/phase86/Separation/transfers.py)
+- **Uses:** [LS-52](#ls-52) · [LS-53](#ls-53) · [LS-54](#ls-54)
 
 <a id="gf-126"></a>
 
@@ -10288,6 +10476,41 @@ Comprehensive primary-source audit of the external-input register and classical 
 - **Computation:** [check_sources.py](../notes/phase83/Sources/check_sources.py)
 - **Uses:** [CC-74](#cc-74) · [GF-560](#gf-560) · [GF-603](#gf-603) · [GF-608](#gf-608)
 - **Related:** [CC-73](#cc-73) · [GF-501](#gf-501) · [GF-522](#gf-522) · [GF-528](#gf-528) · [GF-596](#gf-596) · [GF-599](#gf-599) · [GF-604](#gf-604) · [GF-609](#gf-609)
+
+<a id="cc-76"></a>
+
+### CC-76 · Simultaneous binary visits for ln 2 at fixed and shrinking margins
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+Write yₙ for the distance of 2ⁿ ln 2 from the nearest integer. At least a constant times log N starts n below N have yₙ ≥ 106/257 (fractional part between 106/257 and 151/257) and distance of 3·2ⁿ ln 2 from the integers at least 61/257. For every fixed A > 0 at least order log N / log log N starts reach the Dubickas level θ minus N^(−A) and the corresponding tripled level 3θ − 1 − 3N^(−A). Here θ is one half minus one quarter of the product of 1 − 2^(−2ⁱ) over nonnegative i.
+
+**Scope.** Paper proof with a common onset in the recursion depth. Neither a hit at the limiting threshold nor infinitely many ternary ones follows. The simultaneous test strengthens the event, without improving the logarithmic order for individual bit counts.
+
+- **Proof:** [Literal.md](../notes/phase86/Logarithm/Literal.md) · [Moving.md](../notes/phase86/Logarithm/Moving.md)
+- **Asserts:** eventually, infinitely often
+- **Phase:** Phase 86
+- **External inputs:** Prime number theorem. The threshold comparison cites Dubickas and Akiyama–Kaneko.
+- **Computation:** [checker.py](../notes/phase86/Logarithm/checker.py) · [check_moving.py](../notes/phase86/Logarithm/check_moving.py)
+- **Used by:** [CC-77](#cc-77)
+- **Related:** [CC-05](#cc-05) · [GF-524](#gf-524) · [LS-46](#ls-46)
+
+<a id="cc-77"></a>
+
+### CC-77 · Proportional windows for a simultaneous binary test of ln 2
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+With the smooth-denominator estimate of Krisman, for every fixed ε > 0 the number of starts n between p and (1+ε)p satisfying both fixed bounds of CC-76 tends to infinity with p. Their count through N divided by log N tends to infinity. The same holds at each fixed level of the return argument.
+
+**Scope.** Paper deduction using an unrefereed external input for a fixed finite prime set. This strengthening does not extend to varying depth by the same reasoning.
+
+- **Proof:** [Literal.md](../notes/phase86/Logarithm/Literal.md)
+- **Asserts:** eventually, moving window
+- **Phase:** Phase 86
+- **External inputs:** Krisman, Hexagon 2612.00426v1, Theorem 1.2, page 2.
+- **Provisional:** This result rests on a source not yet published after refereeing: Shawn Krisman, Hexagon 2612.00426v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
+- **Uses:** [CC-76](#cc-76)
 
 <a id="sy-08"></a>
 

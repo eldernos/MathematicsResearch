@@ -2237,3 +2237,15 @@ folders = ["notes/phase85", "reviews/phase85"]
 receipts = ["reviews/phase85/Verification.md"]
 lean_modules = ["Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential"]
 results = ["LS-44", "LS-45", "LS-46", "LS-47", "LS-48", "LS-49", "LS-50"]
+
+[[phase]]
+key = "phase-86"
+kind = "phase"
+number = 86
+title = "Phase 86"
+headline = "Simultaneous visits for binary shifts of ln 2, a computable normal partition in Lean, explicit separation, sparse labels, equal-rate series and a short guide to each registered result."
+review = "review/phases/86.html"
+folders = ["notes/phase86", "reviews/phase86"]
+receipts = []
+lean_modules = ["Phase86DetBin", "Phase86DetControls", "Phase86DetEnergy", "Phase86DetFourier", "Phase86DetGrid", "Phase86DetMean", "Phase86DetMesh", "Phase86DetNormal", "Phase86DetTree", "Phase86EqualRate"]
+results = ["CC-76", "CC-77", "LS-51", "LS-52", "LS-53", "LS-54", "LS-55", "LS-56", "LS-57", "LS-58", "LS-59", "LS-60"]

@@ -3555,9 +3555,9 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase86Det.constant_control`](../NormalityChecker/Phase86DetControls.lean#L13) | All-constant integer rows contribute exactly zero to every bin score. |
+| [`Phase86Det.constant_control`](../NormalityChecker/Phase86DetControls.lean#L13) [LS-51](results.md#ls-51) | All-constant integer rows contribute exactly zero to every bin score. |
 | [`Phase86Det.constant_projection`](../NormalityChecker/Phase86DetControls.lean#L25) |  |
-| [`Phase86Det.normal_union`](../NormalityChecker/Phase86DetControls.lean#L28) |  |
+| [`Phase86Det.normal_union`](../NormalityChecker/Phase86DetControls.lean#L28) [LS-51](results.md#ls-51) |  |
 | [`Phase86Det.tiny_tree`](../NormalityChecker/Phase86DetControls.lean#L43) |  |
 | [`Phase86Det.clock_controls`](../NormalityChecker/Phase86DetControls.lean#L58) |  |
 
@@ -3639,11 +3639,11 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase86Det.small_stride`](../NormalityChecker/Phase86DetNormal.lean#L17) |  |
 | [`Phase86Det.all_prefixes`](../NormalityChecker/Phase86DetNormal.lean#L32) |  |
 | [`Phase86Det.trunc_eq`](../NormalityChecker/Phase86DetNormal.lean#L66) |  |
-| [`Phase86Det.prefix_small`](../NormalityChecker/Phase86DetNormal.lean#L85) |  |
-| [`Phase86Det.normal_patterns`](../NormalityChecker/Phase86DetNormal.lean#L118) |  |
+| [`Phase86Det.prefix_small`](../NormalityChecker/Phase86DetNormal.lean#L85) [LS-51](results.md#ls-51) |  |
+| [`Phase86Det.normal_patterns`](../NormalityChecker/Phase86DetNormal.lean#L118) [LS-51](results.md#ls-51) |  |
 | [`Phase86Det.normal_label`](../NormalityChecker/Phase86DetNormal.lean#L123) |  |
-| [`Phase86Det.normal_zero`](../NormalityChecker/Phase86DetNormal.lean#L131) |  |
-| [`Phase86Det.infinite_label`](../NormalityChecker/Phase86DetNormal.lean#L134) |  |
+| [`Phase86Det.normal_zero`](../NormalityChecker/Phase86DetNormal.lean#L131) [LS-51](results.md#ls-51) |  |
+| [`Phase86Det.infinite_label`](../NormalityChecker/Phase86DetNormal.lean#L134) [LS-51](results.md#ls-51) |  |
 
 ### Phase86DetTree
 
@@ -3672,10 +3672,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase86EqualRate.unit_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L15) | Lipschitz estimate on the unit interval, including order zero. |
-| [`Phase86EqualRate.inverse_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L30) | At a slot between the shell edge and the observation, replace the normalized inverse power by its value at the observation. |
-| [`Phase86EqualRate.freeze_prefactor`](../NormalityChecker/Phase86EqualRate.lean#L46) | Equal-rate freezing for a rational prefactor with a certified Laurent error. |
-| [`Phase86EqualRate.opposite_pair`](../NormalityChecker/Phase86EqualRate.lean#L66) | An opposing pair drops exactly one Laurent order, with explicit residual. |
+| [`Phase86EqualRate.unit_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L15) [LS-56](results.md#ls-56) | Lipschitz estimate on the unit interval, including order zero. |
+| [`Phase86EqualRate.inverse_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L30) [LS-56](results.md#ls-56) | At a slot between the shell edge and the observation, replace the normalized inverse power by its value at the observation. |
+| [`Phase86EqualRate.freeze_prefactor`](../NormalityChecker/Phase86EqualRate.lean#L46) [LS-56](results.md#ls-56) | Equal-rate freezing for a rational prefactor with a certified Laurent error. |
+| [`Phase86EqualRate.opposite_pair`](../NormalityChecker/Phase86EqualRate.lean#L66) [LS-56](results.md#ls-56) | An opposing pair drops exactly one Laurent order, with explicit residual. |
 
 ### Polylog
 

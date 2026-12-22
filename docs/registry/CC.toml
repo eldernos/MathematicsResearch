@@ -7,6 +7,7 @@
 [[result]]
 id = "CC-01"
 title = "Half-rate denominators for binary shifts of ln 2"
+blurb = "Truncate the base-four and alternating base-eight series for ln 2 at binary exponent N and scale by 2ᴺ. The error is at most 4/(N+1), and the natural logarithm of the reduced denominator divided by N tends to 1/2."
 topic = "classical"
 group = "denominators"
 quantifiers = ["every-prefix"]
@@ -52,6 +53,7 @@ related = ["CC-02", "CC-03", "CC-12"]
 [[result]]
 id = "CC-02"
 title = "The rate 1/2 is optimal among finite dyadic logarithm identities"
+blurb = "For finite integer combinations of log(1−2⁻ᵏ) giving a nonzero integer multiple of ln 2, truncate at binary exponent N and scale by 2ᴺ. The log of the reduced denominator divided by N has limit at least 1/2, with equality exactly when the first coefficient vanishes."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -85,6 +87,7 @@ related = ["CC-01", "CC-06"]
 [[result]]
 id = "CC-03"
 title = "Exact prime cancellation in the standard series for ln 2"
+blurb = "Multiply the first n terms of the series for ln 2 with terms 1/(j·2ʲ) by 2ⁿ. The natural logarithm of the reduced denominator divided by n tends to 1."
 topic = "classical"
 group = "denominators"
 quantifiers = ["every-prefix", "eventually"]
@@ -118,6 +121,7 @@ related = ["CC-01", "CC-10"]
 [[result]]
 id = "CC-04"
 title = "Binary discrepancy below one is equivalent to positive density of digit transitions"
+blurb = "A real number has upper limiting binary interval discrepancy below 1 exactly when adjacent binary digits differ with positive lower density. Use terminating expansions for dyadic rationals."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "density-one"]
@@ -148,6 +152,7 @@ related = ["CC-05", "AC-02"]
 [[result]]
 id = "CC-05"
 title = "An unconditional logarithmic count of digit transitions in ln 2"
+blurb = "Every sufficiently late interval of binary shifts from n up to but excluding 34n contains a change between adjacent digits of ln 2. This guarantees logarithmically many changes in a prefix and leaves positive lower density open."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["every-prefix", "moving-window"]
@@ -181,6 +186,7 @@ related = ["CC-03", "CC-04"]
 [[result]]
 id = "CC-06"
 title = "Denominator rate 1/k for the dyadic logarithms"
+blurb = "For each positive integer k, sum 1/(j·2ᵏʲ) over positive j with kj ≤ N and multiply by 2ᴺ. The log of the reduced denominator divided by N tends to 1/k."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -208,6 +214,7 @@ related = ["CC-02"]
 [[result]]
 id = "CC-07"
 title = "A Zeckendorf criterion for the binary discrepancy of the golden ratio"
+blurb = "The golden ratio has upper limiting binary discrepancy below 1 exactly if, for some fixed K, a positive lower density of exponents n give 2ⁿ whose expansion in nonconsecutive Fibonacci numbers uses an index at most K."
 topic = "classical"
 group = "binary-quadratic"
 quantifiers = ["eventually"]
@@ -235,6 +242,7 @@ depends_on = ["CC-04"]
 [[result]]
 id = "CC-08"
 title = "Exponentially accurate rational models and surviving primes for hexadecimal shifts of π"
+blurb = "Truncate the hexadecimal Bailey–Borwein–Plouffe series for π through index n and scale by 16ⁿ. Every prime above 4n+3 and at most 8n+1 congruent to 1 or 5 modulo 8 divides the reduced denominator."
 topic = "classical"
 group = "denominators"
 quantifiers = ["every-prefix"]
@@ -264,6 +272,7 @@ related = ["CC-12"]
 [[result]]
 id = "CC-09"
 title = "Periodic residues and short returns of the Taylor numerators of e"
+blurb = "Write the Taylor sum for e through degree n over the unreduced denominator n factorial. For prime p and positive gap h, at most h−1 starts n from zero through p−1 have numerators divisible by p at both n and n+h."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -291,6 +300,7 @@ related = []
 [[result]]
 id = "CC-10"
 title = "Rational Fourier criteria for the binary normality of ln 2"
+blurb = "Starting at zero, double the previous value and add 1/n at step n. Binary normality of ln 2 is equivalent to uniform distribution of these rational values modulo one and remains open."
 topic = "classical"
 group = "denominators"
 quantifiers = ["limit-law"]
@@ -327,6 +337,7 @@ related = ["CC-03"]
 [[result]]
 id = "CC-11"
 title = "Large denominators for the diagonally corrected models of ln 2 in moving windows"
+blurb = "For the rational approximations to 2ⁿ ln 2 obtained by adding n beta integral corrections to the shifted standard series, at least one of the reduced denominators at n and n+1 reaches 2ⁿ for every n."
 topic = "classical"
 group = "denominators"
 quantifiers = ["density-one", "moving-window"]
@@ -361,6 +372,7 @@ related = ["CC-03", "CC-13"]
 [[result]]
 id = "CC-12"
 title = "Denominator rate 2/3 for binary arctangent models of π"
+blurb = "Combining binary series for arctan(1/3) and arctan(1/7) at exponent N gives a rational approximation to 2ᴺπ with error O(1/N). The log of its reduced denominator divided by N tends to 2/3."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -384,6 +396,7 @@ related = ["CC-08"]
 [[result]]
 id = "CC-13"
 title = "Corrected two-stride models of ln 2 with common denominators and explicit errors"
+blurb = "The base-four and base-eight series for 2ᴺ ln 2 admit separate rational tail corrections. With r and s corrections the denominator divides the least common multiple through max(⌊N/2⌋+r, ⌊N/3⌋+s) times 3 raised to max(r,2s)."
 topic = "classical"
 group = "denominators"
 quantifiers = ["every-prefix"]
@@ -416,6 +429,7 @@ related = ["CC-01", "CC-11"]
 [[result]]
 id = "CC-14"
 title = "A Gaussian logarithm prefix with denominator exponent 5/12"
+blurb = "Using the real part of a complex logarithm series at (1+i)/8 gives rational approximations to 2ᴺ ln 2 with error O(1/(N+1)). The log of the reduced denominator divided by N tends to 5/12."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -454,6 +468,7 @@ related = ["CC-01", "CC-02", "CC-12"]
 [[result]]
 id = "CC-15"
 title = "Short returns of the regular part of the two-stride logarithm prefix"
+blurb = "In the shifted binary series for ln 2 built from strides two and three, omit terms whose binary exponent is divisible by a prime p above 3. Any residue modulo p occurs at most O(T to the power 2/3) times in T consecutive prefixes for T ≤ p."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -482,6 +497,7 @@ related = ["CC-16", "CC-17"]
 [[result]]
 id = "CC-16"
 title = "A Fourier deficit for the joint logarithm prefix modulo a prime square"
+blurb = "Scale the two-stride prefix of 2ⁿ ln 2 by a prime p above 3. On T consecutive indices starting at L ≥ 0 with T ≤ p and L+T below p², the first Fourier average modulo p² has limiting upper modulus at most one minus 2/27 as T/(√p log p) tends to infinity."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually", "moving-window"]
@@ -507,6 +523,7 @@ related = ["CC-01", "CC-15"]
 [[result]]
 id = "CC-17"
 title = "Incidence bounds for actual residues of corrected logarithm prefixes"
+blurb = "Let yₙ be the diagonally corrected prefix for 2ⁿ ln 2. Among primes p above n+2 and at most 2n with p above 3, at most one makes p times three consecutive values starting at n fit an affine function of 2ʲ modulo p at offsets j = 0, 1, 2."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -539,6 +556,7 @@ related = ["CC-13", "CC-15", "CC-18"]
 [[result]]
 id = "CC-18"
 title = "Certified digit changes on four complete binary shells of ln 2"
+blurb = "A finite computation certifies at least 76, 143, 354 and 680 changes between adjacent binary digits of ln 2 within tested blocks at shifts from A up to but excluding 2A, for A equal to 256, 512, 1024 and 2048 respectively."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["moving-window", "finite-range"]
@@ -560,6 +578,7 @@ related = ["CC-13", "CC-17", "CC-19"]
 [[result]]
 id = "CC-19"
 title = "A squared-logarithm discrepancy gap at every large prefix of ln 2"
+blurb = "For every sufficiently large N, the interval discrepancy of the first N binary shifts of ln 2 falls short of 1 by at least k²/N, where k is half the base-68 logarithm of N rounded down. This guaranteed gap tends to zero."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually"]
@@ -585,6 +604,7 @@ related = ["CC-04", "CC-05", "CC-18"]
 [[result]]
 id = "CC-20"
 title = "From an Erdős–Borwein word count to a Fourier deficit"
+blurb = "For odd h and 2ᵏ at least 2π times its magnitude, count C starts of a one followed by k−1 zeros among H consecutive binary shifts of the Erdős–Borwein constant. The Fourier sum at h has modulus at most H+1−C/2, including starts whose words extend past the window."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["moving-window"]
@@ -610,6 +630,7 @@ related = ["CC-21", "CC-22"]
 [[result]]
 id = "CC-21"
 title = "Positive lower word frequencies in Erdős–Borwein windows"
+blurb = "Mira Cult’s unverified claim gives each fixed nonempty binary word a positive proportion of wholly contained copies in every sufficiently late Erdős–Borwein window after digit N of length between N raised to a and N, for fixed a above 7/12 and at most 1."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "density-one", "moving-window"]
@@ -627,6 +648,7 @@ related = ["CC-20", "CC-22"]
 [[result]]
 id = "CC-22"
 title = "Localization of the divisor Fourier sum for the Erdős–Borwein constant"
+blurb = "For the Erdős–Borwein constant, fixed-frequency binary phases at shifts n from N to twice N can be approximated using only divisor counts at n+j with j within 4√(T log T) of T = log log N. The mean absolute error is O(1/T³)."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["moving-window"]
@@ -650,6 +672,7 @@ related = ["CC-20", "CC-21"]
 [[result]]
 id = "CC-23"
 title = "The two smallest rates for real parts of dyadic Gaussian logarithms"
+blurb = "Represent ln 2 by finite rational combinations of real parts of logarithm series at ±2⁻ᵏ or (±1±i)/2ᵗ for positive integers k,t. Retaining powers of magnitude at least 2⁻ᴺ and scaling by 2ᴺ gives smallest limiting log denominator rates per N of 5/12 and 13/30."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -674,6 +697,7 @@ related = ["CC-01", "CC-02", "CC-14"]
 [[result]]
 id = "CC-24"
 title = "Simultaneous cancellation of prime-primary logarithm characters"
+blurb = "For prime p above 3 and 2p ≤ n below 3p, the part of the two-stride rational prefix of 2ⁿ ln 2 having p-power order modulo one equals 2ⁿ⁻¹/p modulo one."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -704,6 +728,7 @@ related = ["CC-15", "CC-16"]
 [[result]]
 id = "CC-25"
 title = "Cancellation for most complements away from equal frequencies"
+blurb = "Split the two-stride rational prefix of 2ⁿ ln 2 modulo one into selected prime components and the remainder. Equal integer frequencies on both parts reproduce the original phase for every selection, leaving cancellation on this diagonal open."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -732,6 +757,7 @@ related = ["CC-10"]
 [[result]]
 id = "CC-26"
 title = "Overlapping binary words and a transition criterion for ln 2"
+blurb = "For every sufficiently large B and each length T from 2 through B, there are T−1 consecutive binary shifts of ln 2 between B and 68B exclusive of the upper end whose first T bits each contain a digit change."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "moving-window"]
@@ -755,6 +781,7 @@ related = ["CC-04", "CC-05", "CC-18", "CC-19", "CC-27"]
 [[result]]
 id = "CC-27"
 title = "Certified changes in overlapping words on seven shells of ln 2"
+blurb = "A finite computation for each power of two N from 2⁸ through 2¹⁴ certifies at least N/4 adjacent changes inside every N-bit word of ln 2 starting at a shift from N up to but excluding 2N."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["moving-window", "finite-range"]
@@ -774,6 +801,7 @@ related = ["CC-17", "CC-18", "CC-26"]
 [[result]]
 id = "CC-28"
 title = "A local law for individual Erdős–Borwein divisor coefficients"
+blurb = "In the Erdős–Borwein series move each divisor count left by the number of factors of two it contains. For n uniform from N through 2N−1 and fixed positive d, the expected number of terms landing at n+d tends to one."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["moving-window", "limit-law"]
@@ -801,6 +829,7 @@ related = ["CC-20", "CC-21", "CC-29", "CC-30"]
 [[result]]
 id = "CC-29"
 title = "A narrower divisor band for the Erdős–Borwein Fourier phase"
+blurb = "Put T = log log N and let A grow arbitrarily slowly to infinity. For binary shifts n from N through 2N−1, divisor counts at n+j with positive j within A√T of T approximate the Erdős–Borwein phase at each fixed integer frequency with vanishing mean absolute error."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["moving-window"]
@@ -829,6 +858,7 @@ related = ["CC-20", "CC-28", "CC-30"]
 [[result]]
 id = "CC-30"
 title = "A 32-position obstruction to the independent Poisson model for Erdős–Borwein"
+blurb = "If the binary ones of the Erdős–Borwein constant have limiting frequency 1/2, the packed sum from 32 displaced divisor columns on doubling intervals has lower limiting total variation distance above 0.006 from the independent Poisson model with matching individual marks."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -853,6 +883,7 @@ related = ["CC-20", "CC-21", "CC-28", "CC-29"]
 [[result]]
 id = "CC-31"
 title = "A radial criterion for strict binary discrepancy"
+blurb = "At radius exp(−2⁻ᴺ), subtract the real part of the Fredholm series at angle 2πx from its positive-axis value. The difference divided by N has positive lower limit exactly when x has upper limiting binary discrepancy below one."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["every-prefix", "eventually"]
@@ -866,6 +897,7 @@ computation = ["scripts/phase15_fredholm.py"]
 [[result]]
 id = "CC-32"
 title = "A moving product parameter can miss maximal discrepancy"
+blurb = "Given any positive sequence a approaching one from below, some irrational x has binary discrepancy tending to one. The product over its first N doubling phases z of factors one plus az has log magnitude per factor tending to zero when a is the Nth parameter."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = ["eventually"]
@@ -878,6 +910,7 @@ related = ["CC-31"]
 [[result]]
 id = "CC-33"
 title = "The mesh contribution to pooled prime variance"
+blurb = "In the moving prime band for shifted Taylor sums, conditioning the first prime component phase on a fixed equal cell of the remainder can give positive mean conditional variance even for a zero target. The grid alone contributes a positive floor."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -892,6 +925,7 @@ related = ["CC-24", "CC-25"]
 [[result]]
 id = "CC-34"
 title = "Exact feasibility and error of affine denominator removal"
+blurb = "Given a nonempty finite list of fractions over a common denominator, integer coefficients summing to one can combine them into an integer exactly when the gcd of that denominator and all numerator differences divides the first numerator."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -905,6 +939,7 @@ computation = ["scripts/phase15_affine.py"]
 [[result]]
 id = "CC-35"
 title = "Short-window radial growth deficit for the Erdős–Borwein orbit"
+blurb = "Assuming Mira Cult’s unverified word counts, the Erdős–Borwein radial deficit grows by at least a positive multiple of H minus four on sufficiently late windows after N with H between N raised to a and N, for fixed a above 7/12 and at most one."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "moving-window"]
@@ -920,6 +955,7 @@ related = ["CC-30"]
 [[result]]
 id = "CC-36"
 title = "Multiplier height and escape from a sparse binary orbit"
+blurb = "For any subexponential bound on integer multipliers, some irrational binary orbit has mean cosine deficit tending to zero even when each shift gets its own multiplier maximizing the deficit."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = ["eventually"]
@@ -932,6 +968,7 @@ computation = ["scripts/phase15_fredholm.py"]
 [[result]]
 id = "CC-37"
 title = "Normal fixed-width projections of the logarithm"
+blurb = "In the binary Taylor series for ln two, strip all factors from a fixed finite set of primes containing three from each index. Keeping terms whose remaining cofactor is at most a fixed positive integer gives a binary normal sum."
 topic = "classical"
 group = "computability-barriers"
 quantifiers = ["limit-law"]
@@ -945,6 +982,7 @@ computation = ["scripts/phase15_projection.py"]
 [[result]]
 id = "CC-38"
 title = "Incomplete runs and lower transition density"
+blurb = "For an irrational binary expansion the lower density of digit changes is the reciprocal of the upper mean gap between changes. Ignoring the unfinished run can invalidate a density test based on excess run lengths."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["density-one"]
@@ -957,6 +995,7 @@ computation = ["scripts/phase15_projection.py"]
 [[result]]
 id = "CC-39"
 title = "Rational ambiguity in eventual upper-band data"
+blurb = "For diagonally corrected logarithm prefixes, fixing all displacements, common denominator bounds and first upper prime band residues from some point onward leaves precisely rational translations of the limiting number possible. The starting point may vary."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -969,6 +1008,7 @@ computation = ["scripts/phase15_variation.py"]
 [[result]]
 id = "CC-40"
 title = "Affine combinations of nearby Taylor cutoffs retain the odd-denominator rate"
+blurb = "Take shifted binary Taylor sums for ln two cut between K and K+h with h = o(K), all shifted equally. Every integer combination with coefficients summing to one has reduced odd denominator with logarithm K+o(K), uniformly even for growing coefficients."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -983,6 +1023,7 @@ related = ["CC-03", "CC-34"]
 [[result]]
 id = "CC-41"
 title = "Cyclotomic trace sources with half-integral binary exponents"
+blurb = "When all roots of a monic integer polynomial after dyadic scaling are roots of unity times the same positive integer power of 1/√2, each homogeneous cutoff of its logarithmic trace reduces to an integer combination of real and Gaussian dyadic prefixes."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -998,6 +1039,7 @@ related = ["CC-34"]
 [[result]]
 id = "CC-42"
 title = "Adaptive 5/12 denominator obstruction, linear-height thresholds and sharpness"
+blurb = "At binary cutoff N, rational formulas for ln 2 using real and Gaussian dyadic logarithms may vary with N. If the reduced parameter height is subexponential, the lower limit of the log reduced denominator divided by N after scaling by 2ᴺ is at least 5/12."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -1024,6 +1066,7 @@ related = ["CC-43", "CC-44"]
 [[result]]
 id = "CC-43"
 title = "Universal balanced completeness for algebraic logarithmic trace sources"
+blurb = "Suppose every root of a monic integer polynomial is a root of unity times the same nonnegative rational power of two. At integer scaling exponents above that power, every homogeneous logarithmic trace prefix reduces to real and Gaussian dyadic logarithms."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -1045,6 +1088,7 @@ related = ["CC-42", "CC-44"]
 [[result]]
 id = "CC-44"
 title = "Explicit ln 2-free rounded Chebyshev-pole integrals below the 5/12 rate"
+blurb = "Rounding Chebyshev polynomial coefficients for the integral of 1/(1+x) from zero to one gives rational approximations to 2ᴺ ln 2 with error O(1/N). The upper limiting log denominator per N is at most (ln 2)/(2 ln(1+√2)), below 5/12."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -1071,6 +1115,7 @@ related = ["CC-23", "CC-42", "CC-43"]
 [[result]]
 id = "CC-45"
 title = "Weighted Lambert series for ln 2 and structural failure of local isolation"
+blurb = "In the Lambert series for ln 2, the weight on 1/(2ᵐ−1) is the product of 1−p over distinct primes dividing m, divided by m. For m ≥ 2 the largest prime factor of m survives to full multiplicity in the reduced denominator of the weight."
 topic = "classical"
 group = "denominators"
 quantifiers = ["limit-law"]
@@ -1097,6 +1142,7 @@ related = ["CC-01", "CC-20", "CC-46"]
 [[result]]
 id = "CC-46"
 title = "Non-normality and exact disjunctive word order for character Lambert series"
+blurb = "For any nonprincipal real Dirichlet character χ, sum χ(m)/(2ᵐ−1) over positive m. Every fixed binary word containing a one occurs on the order of N/√log N times in the first N bits, so all words occur although ones have limiting frequency zero."
 topic = "classical"
 group = "character-lambert"
 quantifiers = ["eventually", "moving-window", "limit-law"]
@@ -1119,6 +1165,7 @@ related = ["CC-20", "CC-28", "CC-35", "CC-45", "CC-47"]
 [[result]]
 id = "CC-47"
 title = "Two-source local Euler factors and mesoscopic Poisson correlations for Erdős–Borwein"
+blurb = "For the shifts of divisor counts in the Erdős–Borwein series, each prime’s local correlation factor for two sources averages to one over a uniformly distributed p-adic gap. The mesoscopic Poisson conclusion assumes a two-form Kubilius comparison."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1137,6 +1184,7 @@ related = ["CC-20", "CC-28", "CC-29", "CC-30", "CC-35"]
 [[result]]
 id = "CC-48"
 title = "Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series"
+blurb = "For every odd Dirichlet character χ, including imprimitive ones, the sum of χ(m)/(2ᵐ−1) over positive m is transcendental."
 topic = "classical"
 group = "character-lambert"
 quantifiers = ["eventually", "moving-window", "limit-law"]
@@ -1179,6 +1227,7 @@ related = ["CC-20", "CC-45", "CC-47"]
 [[result]]
 id = "CC-49"
 title = "Sharp 16-column statistic, parity Bonferroni threshold and trigonometric degree barrier for Erdős–Borwein"
+blurb = "In the Erdős–Borwein carry model, matching the independent comparison law through any depth up to 15 and respecting the discarded tail mean bound still permits a one-bit probability of at least 1/2. These constraints alone cannot certify a bias toward zero."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -1202,6 +1251,7 @@ related = ["CC-20", "CC-28", "CC-29", "CC-30", "CC-47"]
 [[result]]
 id = "CC-50"
 title = "Legendre–Bezout linear windows, nearest-grid identification and the window–denominator barrier for ln 2"
+blurb = "For rational approximations to 2ᴺ ln 2 whose denominators q grow at least exponentially in N, the number of accurate binary places cannot reach any fixed positive power of q for all large N."
 topic = "counterexamples"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -1229,6 +1279,7 @@ related = ["CC-01", "CC-42", "CC-43", "CC-44"]
 [[result]]
 id = "CC-51"
 title = "Word probabilities for five Lambert series"
+blurb = "Using Ringer’s unrefereed preprint, the sums of 1/(Bⁿ−1) over positive, odd or squarefree n and of 1/(Bⁿ+1) over positive or squarefree n are normal in base B exactly when B is not a power of two. For powers of two every binary word has positive limiting frequency."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1243,6 +1294,7 @@ related = ["CC-49", "GF-134"]
 [[result]]
 id = "CC-52"
 title = "Binary zero bias in all five dyadic families"
+blurb = "Using Ringer’s unrefereed preprint, for B = 2ᵏ with positive integer k, zeros have limiting binary frequency above one half in sums of 1/(Bⁿ−1) over positive, odd or squarefree n and of 1/(Bⁿ+1) over positive or squarefree n."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1259,6 +1311,7 @@ related = ["CC-49"]
 [[result]]
 id = "CC-53"
 title = "Limiting binary discrepancy and the squarefree carry"
+blurb = "Using Ringer’s unrefereed preprint, the sum over positive n of the reciprocals of (4ⁿ minus one) has limiting binary interval discrepancy between 0.133510888463 and 0.135868337935. No convergence rate follows."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "limit-law"]
@@ -1275,6 +1328,7 @@ related = ["CC-52"]
 [[result]]
 id = "CC-54"
 title = "Digit laws as the dyadic stretch increases"
+blurb = "Using Ringer’s unrefereed preprint, sum 1/(Bⁿ+1) over all positive n or just squarefree n for B = 2ᵏ. Taking digit limits first and then letting k grow, the binary zero frequency tends to 2/3 and the binary discrepancy tends to 1."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1290,6 +1344,7 @@ related = ["CC-53"]
 [[result]]
 id = "CC-55"
 title = "Thin supports and complements in Erdős problem 257"
+blurb = "Ringer’s unrefereed preprint implies that if the sum of 1/(2ᵃ−1) over an infinite set of positive integers is rational, both the nonprimes in the set and the positive integers outside it have divergent reciprocal sums."
 topic = "classical"
 group = "divisibility-chains"
 quantifiers = []
@@ -1304,6 +1359,7 @@ related = ["GF-425", "GF-426"]
 [[result]]
 id = "CC-56"
 title = "How often fixed-state predictors err on five Lambert expansions"
+blurb = "Using Ringer’s unrefereed preprint, the lower and upper binary finite-state dimensions of the Erdős–Borwein constant both equal its digit entropy rate, between 0.9996387084 and 0.9996408503 bits per bit."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "limit-law"]
@@ -1320,6 +1376,7 @@ related = ["CC-52", "CC-54"]
 [[result]]
 id = "CC-57"
 title = "Divisor-order series and the observation radix"
+blurb = "Let dᵣ(n) count ordered factorizations into r positive integers. By Ringer’s unrefereed preprint, for integers b,r ≥ 2 and k ≥ 1, the sum of dᵣ(n)/bᵏⁿ over positive n is normal in base b exactly when b and r have no common positive power."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1334,6 +1391,7 @@ related = ["CC-51", "CC-55"]
 [[result]]
 id = "CC-58"
 title = "A single bit separates the parity laws of the fourth divisor series"
+blurb = "Using Ringer’s unrefereed preprint, weight 2⁻ᵏⁿ by the number of ordered quadruples of positive integers with product n and sum over positive n. For every positive integer k the limiting binary zero frequency exceeds one half."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1349,6 +1407,7 @@ related = ["CC-51", "CC-52", "CC-57"]
 [[result]]
 id = "CC-59"
 title = "Five separated limiting binary discrepancies and a reversal of bias"
+blurb = "Under Ringer’s unrefereed transfer, adding one third to the Erdős–Borwein constant makes its limiting binary zero frequency strictly less than one half. Before translation its limiting binary interval discrepancy lies between 0.013967238058 and 0.013971991967."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "limit-law"]
@@ -1365,6 +1424,7 @@ related = ["CC-51", "CC-52", "CC-56"]
 [[result]]
 id = "CC-60"
 title = "Strict dependence of discrepancy and entropy on the stretch"
+blurb = "Using Ringer’s unrefereed preprint, sum the reciprocals of (Bⁿ minus one) over positive integers n with B = 2ᵏ. As the positive integer k increases, the limiting binary interval discrepancy increases strictly and the binary entropy rate decreases strictly."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1379,6 +1439,7 @@ related = ["CC-51", "CC-54", "CC-55", "CC-59"]
 [[result]]
 id = "CC-61"
 title = "Entropy-preserving rational shifts and the scale of discrepancy"
+blurb = "Assuming Ringer’s unrefereed transfer, add a/q in lowest terms with q a positive power of 3 to the sum of 1/(Bⁿ−1) over positive n for B a positive power of two. Both binary finite-state dimensions are preserved and limiting binary discrepancy lies above zero and at most 2/q."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["eventually", "limit-law"]
@@ -1393,6 +1454,7 @@ related = ["CC-55", "CC-60", "GF-483"]
 [[result]]
 id = "CC-62"
 title = "Alternating order of the fourth-divisor zero frequencies"
+blurb = "Using Ringer’s unrefereed preprint, sum 2⁻ᵏⁿ times the number of ordered positive quadruples with product n over positive n. Counting from one, odd binary places have higher limiting zero frequency than even places for even positive k and lower for odd positive k."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1408,6 +1470,7 @@ depends_on = ["CC-58"]
 [[result]]
 id = "CC-63"
 title = "Finite dyadic averages on the actual orbit of three"
+blurb = "For J ≥ 2 take M = ⌊log₂ J⌋+2 and any fixed odd c. Over J consecutive nonnegative j, the mean of exp(−λ times the sum of 1−cos(2πc·3ʲ/2ⁱ) for i from 1 to M) is at most 8 times the Mth power of (1+exp(−2λ))/2 for λ positive."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["moving-window"]
@@ -1421,6 +1484,7 @@ related = ["CC-61"]
 [[result]]
 id = "CC-64"
 title = "An effective rate for each translation exponent"
+blurb = "Using Ringer’s unrefereed preprint, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive integer k = o(log j/log log j), the limiting binary discrepancy times 3ʲ tends to zero, without a digit sampling onset."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["limit-law"]
@@ -1435,6 +1499,7 @@ improves = ["CC-61"]
 [[result]]
 id = "CC-65"
 title = "Polynomial decay averaged over consecutive translation exponents"
+blurb = "Using Ringer’s unrefereed preprint, translate the Erdős–Borwein constant by a/3ʲ with a coprime to three. Over any J consecutive positive exponents j, the mean limiting binary discrepancy weighted by 3ʲ is O((1+log J) divided by J raised to 0.901)."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["limit-law"]
@@ -1450,6 +1515,7 @@ related = ["CC-61", "CC-63", "CC-64"]
 [[result]]
 id = "CC-66"
 title = "The word length at which rationally shifted Lambert laws depart from uniformity"
+blurb = "Under Ringer’s unrefereed transfer, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. For integers k ≥ j and large j, the first length where limiting binary word frequencies exceed 0.1 in total variation from uniform lies from ⌊j log₂ 3⌋−1 to ⌈j log₂ 3⌉+3."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["limit-law"]
@@ -1464,6 +1530,7 @@ related = ["CC-55", "CC-61", "CC-64"]
 [[result]]
 id = "CC-67"
 title = "Total variation after one and several independent jumps"
+blurb = "On a finite additive group mix a law with its distributions after one and two independent jumps. Replacing the last component by uniform changes total variation from uniform by at most its weight times the distance from uniform after one jump."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = []
@@ -1477,6 +1544,7 @@ related = ["CC-63", "CC-66"]
 [[result]]
 id = "CC-68"
 title = "Five first crossings for a translated Lambert sum"
+blurb = "Assuming Ringer’s unrefereed transfer, add 1/3¹⁰⁰ to the sum of 1/(2¹⁰⁰⁰ʳ−1) over positive r. The limiting distribution of overlapping binary words first exceeds 80% total variation from uniform at length 163."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["limit-law"]
@@ -1493,6 +1561,7 @@ related = ["CC-66", "CC-61"]
 [[result]]
 id = "CC-69"
 title = "Fair binary digits with biased pairs in a signed Lambert sum"
+blurb = "Assuming Ringer’s unrefereed transfer, sum 1/(2ᵏᵈ+1) over positive odd squarefree d for any positive integer k. On every fixed arithmetic progression of starts the binary digits are fair but 00 has limiting frequency above 1/4."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -1508,6 +1577,7 @@ related = ["CC-52"]
 [[result]]
 id = "CC-70"
 title = "First-order discrepancy of the prime decimal"
+blurb = "Based on Anderson’s unrefereed manuscript, the decimal formed by concatenating primes in order has interval discrepancy of order 1/log N for its first N shifts, including the effects of words that cross prime boundaries."
 topic = "classical"
 group = "extremal-measures"
 quantifiers = ["eventually"]
@@ -1523,6 +1593,7 @@ related = ["GF-564"]
 [[result]]
 id = "CC-71"
 title = "Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series"
+blurb = "For any real number, suppose aligned blocks of L base-2ᵏ digits have limiting frequencies whenever they can display a specified n-bit word at one of the k offsets. If kL ≥ k−1+n, the overlapping frequency converges to the average of those offset probabilities."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
@@ -1537,6 +1608,7 @@ related = ["CC-51", "CC-52", "CC-67", "CC-68", "CC-69"]
 [[result]]
 id = "CC-72"
 title = "Effective Lambert observable ledgers, universal word-TV and W_1 floors, coarse-modulus aliasing, and strided CC-71 transfer for CC-69"
+blurb = "For any binary expansion, the empirical distribution of n-bit words at N starts has total variation distance at least 1−N/2ⁿ from uniform. An effective sampling onset for the translated Lambert sum still requires a quantitative convergence estimate."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
@@ -1554,6 +1626,7 @@ related = ["CC-51", "CC-52", "CC-67"]
 [[result]]
 id = "CC-73"
 title = "Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling"
+blurb = "With high probability, all independent-block model prefixes from 5 × 10¹⁰ onward have 10-bit frequencies within 0.01 in total variation of the model law. Its transfer to the translated Lambert sum uses an unrefereed preprint, and an effective arithmetic onset is open."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
@@ -1572,6 +1645,7 @@ related = ["CC-68", "CC-69", "CC-71", "GF-591", "GF-593"]
 [[result]]
 id = "CC-74"
 title = "Primary-source verification of Ringer v1, Ding-Li-Zhang v2, and OpenAI2026, two-point barrier for pushed Lambert onsets, and prime-subseries notation audit"
+blurb = "For the Erdős–Borwein series at base 2 raised to 1000 translated by 3⁻⁷, Ringer’s unrefereed progression estimate requires an auxiliary length of at least 3 raised to 600. This route cannot certify the proposed 10-bit frequency bound before a trillion starts."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
@@ -1588,6 +1662,7 @@ related = ["CC-71", "CC-72"]
 [[result]]
 id = "CC-75"
 title = "Primary-source audit of external inputs, qualitative transcendence of pi/e from external Lean independence, outward rounding of mu(pi), and certified arithmetic transition bounds for BC-14, BC-15, BC-19, BC-20"
+blurb = "Assuming the unrefereed external Lean result that e and π are algebraically independent, π/e is transcendental. This deduction supplies neither an irrationality measure nor a rate for its digit changes."
 topic = "classical"
 group = "denominators"
 quantifiers = ["every-prefix", "eventually"]
@@ -1600,3 +1675,35 @@ input_sources = ["ringer-2026", "ding-li-zhang-2026", "openai-prime-gaps-2026", 
 computation = ["notes/phase83/Sources/check_sources.py"]
 depends_on = ["CC-74", "GF-560", "GF-603", "GF-608"]
 related = ["CC-73", "GF-501", "GF-522", "GF-528", "GF-596", "GF-599", "GF-604", "GF-609"]
+
+[[result]]
+id = "CC-76"
+title = "Simultaneous binary visits for ln 2 at fixed and shrinking margins"
+blurb = "Among the first N binary shifts of ln 2, at least a constant times log N put the fractional part between 106/257 and 151/257. At the same shifts the triple stays at least 61/257 from an integer and positive density remains open."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "infinitely-often"]
+status = "paper"
+statement = "Write yₙ for the distance of 2ⁿ ln 2 from the nearest integer. At least a constant times log N starts n below N have yₙ ≥ 106/257 (fractional part between 106/257 and 151/257) and distance of 3·2ⁿ ln 2 from the integers at least 61/257. For every fixed A > 0 at least order log N / log log N starts reach the Dubickas level θ minus N^(−A) and the corresponding tripled level 3θ − 1 − 3N^(−A). Here θ is one half minus one quarter of the product of 1 − 2^(−2ⁱ) over nonnegative i."
+scope = "Paper proof with a common onset in the recursion depth. Neither a hit at the limiting threshold nor infinitely many ternary ones follows. The simultaneous test strengthens the event, without improving the logarithmic order for individual bit counts."
+proof = ["notes/phase86/Logarithm/Literal.md", "notes/phase86/Logarithm/Moving.md"]
+inputs = ["Prime number theorem. The threshold comparison cites Dubickas and Akiyama–Kaneko."]
+input_sources = []
+computation = ["notes/phase86/Logarithm/checker.py", "notes/phase86/Logarithm/check_moving.py"]
+related = ["CC-05", "GF-524", "LS-46"]
+
+[[result]]
+id = "CC-77"
+title = "Proportional windows for a simultaneous binary test of ln 2"
+blurb = "Using Krisman’s unrefereed approximation theorem, every sufficiently late interval from p to (1+ε)p contains arbitrarily many shifts of ln 2 passing both fixed distance tests, for each fixed ε above zero. This gives no positive density."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "moving-window"]
+status = "paper"
+statement = "With the smooth-denominator estimate of Krisman, for every fixed ε > 0 the number of starts n between p and (1+ε)p satisfying both fixed bounds of CC-76 tends to infinity with p. Their count through N divided by log N tends to infinity. The same holds at each fixed level of the return argument."
+scope = "Paper deduction using an unrefereed external input for a fixed finite prime set. This strengthening does not extend to varying depth by the same reasoning."
+proof = ["notes/phase86/Logarithm/Literal.md"]
+inputs = ["Krisman, Hexagon 2612.00426v1, Theorem 1.2, page 2."]
+input_sources = ["krisman-2026"]
+computation = []
+depends_on = ["CC-76"]

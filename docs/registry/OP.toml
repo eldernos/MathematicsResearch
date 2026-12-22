@@ -1,6 +1,7 @@
 [[result]]
 id = "OP-01"
 title = "Exact limiting discrepancy spectrum for addition"
+blurb = "In any integer base, α, β and γ in the unit interval can be the full limits of the extreme discrepancies of x, y and x+y exactly when γ is at least max(0,α+β−1) and at most 1 minus the absolute difference of α and β."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["every-prefix", "eventually"]
@@ -15,6 +16,7 @@ related = ["SY-03","SY-04"]
 [[result]]
 id = "OP-02"
 title = "Uniform cubic realization with algebraically independent inputs"
+blurb = "Every admissible triple of limiting discrepancies for x, y and x+y can be realized with all-prefix error O(N to the power −1/3) for fixed base and retained odd prime coprime to it. The inputs can be algebraically independent and are computable from computable target weights."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["every-prefix"]
@@ -28,6 +30,7 @@ computation = ["scripts/phase19_addition.py"]
 [[result]]
 id = "OP-03"
 title = "Spectrum of any finite family of summands and its sum"
+blurb = "For at least two summands, the possible limiting discrepancy deficits of the summands and their total form the unit cube subject to one condition: each deficit is at most the sum of all the others."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["eventually"]
@@ -40,6 +43,7 @@ improves = ["OP-01"]
 [[result]]
 id = "OP-04"
 title = "Finite rational forms and approximating their joint spectra"
+blurb = "For any fixed rational matrix, the joint limiting discrepancy spectrum of its linear forms is the image of invariant joint laws under scalar discrepancy. Finite approximations from stationary block flows have effective Hausdorff error bounds."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["eventually"]
@@ -53,6 +57,7 @@ computation = ["scripts/phase19_addition.py"]
 [[result]]
 id = "OP-05"
 title = "Translation deficits form finite and asymptotic pseudometrics"
+blurb = "One minus the extreme discrepancy of x−y defines a translation-invariant pseudometric at every positive sample length, as does its upper limit. Integer scaling is Lipschitz with constant at most the multiplier’s absolute value."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["every-prefix", "eventually"]
@@ -67,6 +72,7 @@ related = ["SY-04"]
 [[result]]
 id = "OP-06"
 title = "Rational scalar ring and fixed-point lifts"
+blurb = "A rational multiplier carries every number with discrepancy tending to one into the same class exactly when its reduced denominator divides a radix power. The common class for radices aʳ and aˢ is the class for a raised to gcd(r,s)."
 topic = "discrepancy"
 group = "sparse-carries"
 quantifiers = []
@@ -79,6 +85,7 @@ related = ["OP-05"]
 [[result]]
 id = "OP-07"
 title = "Boundary spectrum and inverse inequality for integer dilation"
+blurb = "For a nonzero integer m whose largest off-base divisor is m₀, if the discrepancy of mx tends to 1 then the possible full discrepancy limits of x are exactly the closed interval from 1/m₀ to 1. A separate inverse estimate forces discrepancy of x to 0 when that of mx tends to 0."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["eventually"]
@@ -91,6 +98,7 @@ related = ["OP-05","SY-13"]
 [[result]]
 id = "OP-08"
 title = "Exact prime-power grid inside a complete rational orbit"
+blurb = "For a modulus pᵉQ coprime to the radix, with odd prime p coprime to Q, take the least stride whose radix power is one modulo pQ. From any unit, the orbit along that stride forms an equally spaced prime-power grid on the circle, possibly a singleton."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = []
@@ -105,6 +113,7 @@ related = ["SY-06"]
 [[result]]
 id = "OP-09"
 title = "Normal Liouville series retaining every odd prime"
+blurb = "An explicit binary series using every odd prime power is both normal and Liouville, with all-prefix discrepancy O(1/log N). Its terms sit at positions 2 to the power 4m, with coefficient 1/m except 1/m² at powers of 3."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix", "limit-law"]
@@ -119,6 +128,7 @@ computation = ["scripts/phase19_grids.py"]
 [[result]]
 id = "OP-10"
 title = "Full-support series with superpolynomial denominators"
+blurb = "Accelerated positive series can use every prime coprime to the radix at selectable depths and still be normal, even with superpolynomial reduced denominators. Their actual periods stay subpolynomial in the shift."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -132,6 +142,7 @@ inputs = ["Ford, Luca and Pomerance, the shifted-prime least-common-multiple est
 [[result]]
 id = "OP-11"
 title = "Superpolynomial rational periods for actual Taylor prefixes"
+blurb = "For the reduced odd denominator of the binary Taylor prefix of ln 2 at shift N, the lower limit of log(order of 2)/(log N · log log N) is at least 1/(2 log 2). The bound persists after deleting any one prime-power axis."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -146,6 +157,7 @@ computation = ["scripts/test_phase19_geometry.py"]
 [[result]]
 id = "OP-12"
 title = "Sparse numerical preservers with visible product and sharp rates"
+blurb = "For every base b and integer r ≥ 2, two explicit irrational numbers each preserve every limiting discrepancy under translation, while their product bʳ/(bʳ−1) has discrepancy below one."
 topic = "counterexamples"
 group = "sparse-carries"
 quantifiers = ["eventually"]
@@ -158,6 +170,7 @@ related = ["OP-06","SY-04"]
 [[result]]
 id = "OP-13"
 title = "Numerical classification of horizontal logarithm rows"
+blurb = "A finite rational combination of the dyadic logarithm rows at positions d·2ʲ+j for distinct odd d, plus a rational constant, has binary discrepancy tending to one exactly when all coefficients and the constant are dyadic."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -170,6 +183,7 @@ related = ["OP-06","SY-04","SY-15"]
 [[result]]
 id = "OP-14"
 title = "Normality of the flagship square and quadratic forms"
+blurb = "On the schedule t·kᵈ with d ≥ 3 and t the base’s order modulo an odd prime coprime to it, every nonconstant rational polynomial of degree at most two in the series of distinct positive valuation orders is normal in the construction base."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -187,6 +201,7 @@ computation = ["scripts/phase19_nonlinear.py"]
 [[result]]
 id = "OP-15"
 title = "Every polynomial on rapidly varying power schedules"
+blurb = "Every nonconstant rational polynomial of a positive-order valuation series is base-b normal on a rapidly varying increasing schedule of multiples of the order of b modulo an odd prime p, if the radix powers tend to one p-adically along indices increasingly divisible by p."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -199,6 +214,7 @@ related = ["SY-17","SY-19","AC-04"]
 [[result]]
 id = "OP-16"
 title = "Polynomial-normal algebras with separated pole depths"
+blurb = "Finitely many series on one prime, with rationally independent depth-growth weights, can be constructed so every nonconstant rational polynomial in them is both normal and Liouville."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -211,6 +227,7 @@ related = ["OP-15"]
 [[result]]
 id = "OP-17"
 title = "A polynomial-normal algebra on distinct retained primes"
+blurb = "For any finite list of distinct off-radix primes, dedicated positive series can be constructed so every nonconstant rational polynomial in the generators is normal and Liouville. The generators are therefore algebraically independent."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -224,6 +241,7 @@ computation = ["scripts/phase19_independent_axes.py"]
 [[result]]
 id = "OP-18"
 title = "Quantitative joint box distribution from an algebraic direction"
+blurb = "In every dimension d ≥ 2, computable positive rational-coefficient series on a common cubic schedule have joint box discrepancy O(N to the power −1/(3d+1) times log(2N) to the power d) relative to uniform measure on the full torus."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix"]
@@ -237,6 +255,7 @@ computation = ["scripts/test_phase19_forms.py"]
 [[result]]
 id = "OP-19"
 title = "Earliest positive dyadic group containing a prime-index logarithm term"
+blurb = "For prime p ≥ 5, the smallest possible maximum index in a finite dyadic-sum group of ln 2 Taylor terms containing term p is O(p√p). Outside a relative-density-zero set of primes it is at least (1−o(1))p log₂ p."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -252,6 +271,7 @@ computation = ["scripts/phase19_classical.py"]
 [[result]]
 id = "OP-20"
 title = "Mean denominator loss in the shifted binary Taylor series"
+blurb = "For shifted binary Taylor prefixes of ln 2, let Qₙ be the reduced denominator and Lₙ the least common multiple of 1 through n. The mean of log(Lₙ/Qₙ) over n ≤ X is O(X to the power 3/7)."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -265,6 +285,7 @@ computation = ["scripts/phase19_classical.py"]
 [[result]]
 id = "OP-21"
 title = "Wieferich bands in the actual logarithm and dilogarithm prefixes"
+blurb = "For prime p ≥ 5, integer a ≥ 1 and (p−1)pᵃ ≤ n ≤ pᵃ⁺¹−1, the shifted binary logarithm prefix denominator retains pᵃ exactly when p is not base-2 Wieferich. The binary dilogarithm prefix denominator retains p to the power 2a under the same condition."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -279,6 +300,7 @@ computation = ["scripts/phase19_classical.py"]
 [[result]]
 id = "OP-22"
 title = "Moving-tail and period obstruction for a signed logarithm transform"
+blurb = "Euler’s dyadic product writes ln 2 as an alternating sum of sparse Mahler rows. For moving truncation K, shifted error tends to zero exactly when K+1+log₂(K+1)−N→∞, yet the chronological rational prefix retains a superpolynomial complementary period."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]

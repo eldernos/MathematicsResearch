@@ -8,7 +8,7 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 20 | 50 |
+| Preprints not yet published after refereeing | 20 | 52 |
 | Public claims without a paper | 4 | 5 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
@@ -109,7 +109,7 @@ arXiv shows no journal reference. Crossref lists a revised publication, Explicit
 
 Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6. PDF SHA-256 07cd587c93d3ac4f8d9ab05e5a5956a231908aa44b0b08fcf0b231988ea1d07f. Repository https://github.com/telaviv/log-base-b-irrationality-exponent/commit/7c531763a45e8d40ad13b902afd3579614e035c6
 
-**Results resting on it:** [GF-402](results.md#gf-402) · [GF-441](results.md#gf-441) · [GF-524](results.md#gf-524) · [GF-525](results.md#gf-525) · [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-552](results.md#gf-552)
+**Results resting on it:** [CC-77](results.md#cc-77) · [GF-402](results.md#gf-402) · [GF-441](results.md#gf-441) · [GF-524](results.md#gf-524) · [GF-525](results.md#gf-525) · [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-552](results.md#gf-552)
 
 <a id="krisman-2026-ridout"></a>
 
@@ -119,7 +119,7 @@ Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6. PDF SH
 
 PDF SHA-256 32ca15f27bbeca3a681b3a15ad76a6c177ddc1bd0f7b209878d9dd6a0fa78b1e.
 
-**Results resting on it:** [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-538](results.md#gf-538)
+**Results resting on it:** [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-538](results.md#gf-538) · [LS-59](results.md#ls-59)
 
 <a id="matomaki-radziwill-2020"></a>
 

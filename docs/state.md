@@ -2,7 +2,7 @@
 
 # State of the project
 
-What is proved, by subject, through Phase 85. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
+What is proved, by subject, through Phase 86. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
 
 Evidence labels follow the [verification guide](verification.md). A result marked † rests on a source not yet published after refereeing ([external sources](external-inputs.md)). Cross-model review is not independent human peer review.
 
@@ -26,13 +26,13 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | [GF-559](results.md#gf-559) Kernel-verified general-denominator Euler floors (Appendix B1), GF-469 linear 2-adic sharpening (sharp cutoffs 16/32), uniform variable-lag exclusions across even bases (Appendix B2), and n ≥ 449 signed decimal 418/5 transfer |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | [GF-512](results.md#gf-512) Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | [GF-567](results.md#gf-567) A square-root alternative for equal outer pairs and middle trits |
-| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 22 | [GF-501](results.md#gf-501) Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π |
+| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 24 | [GF-501](results.md#gf-501) Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 148 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
 | [21 · Several bases and simultaneous digits](#several-bases) | 25 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
 | [24 · Beyond the main families](#beyond-families) | 42 | [GF-336](results.md#gf-336) Composite Kempner ladders and periodic Stern or Gould weights |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 51 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 61 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
 
 <a id="addition"></a>
 
@@ -1255,6 +1255,8 @@ Advances direct native-arithmetic analysis of π (`BC-08`; `OB-07`, *D*<sup>−<
   - improves: [GF-552](results.md#gf-552) Even-base rounded-increment vs. discrepancy equivalence W_N / F_N → 1 (Appendix C1), odd-base and no-lookahead obstructions (BA-298), and quantified common-share criterion for ln 2 and π † (Written proof · Phase 64)
 - [GF-441](results.md#gf-441) Fixed-support and bounded-period consequences of restricted exponent one † (Written proof · Phase 46)
 - [GF-402](results.md#gf-402) Restricted approximation forces more than squared-log unwrapped shifts † (Written proof · Phase 46)
+- [CC-77](results.md#cc-77) Proportional windows for a simultaneous binary test of ln 2 † (Written proof · Phase 86)
+- [CC-76](results.md#cc-76) Simultaneous binary visits for ln 2 at fixed and shrinking margins (Written proof · Phase 86)
 - [CC-38](results.md#cc-38) Incomplete runs and lower transition density (Written proof · Phase 15)
 - [CC-27](results.md#cc-27) Certified changes in overlapping words on seven shells of ln 2 (Exact computation · Phase 14)
 - [CC-18](results.md#cc-18) Certified digit changes on four complete binary shells of ln 2 (Exact computation · Phase 13)
@@ -1775,6 +1777,8 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [LS-20](results.md#ls-20) Exchangeable color orderings and moments over the remaining pool (Lean · Phase 77)
 - [LS-45](results.md#ls-45) Simultaneous absolute normality under the permutation law for the odd series for ln 2 (Lean · Phase 85)
   - improves: [LS-40](results.md#ls-40) Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing for the odd log 2 block-permutation law at base 3, frequency -1, and label 0 (Lean · Phase 84)
+- [LS-56](results.md#ls-56) Finite comparison bounds for inverse powers on a moving window (Lean · Phase 86)
+- [LS-51](results.md#ls-51) A computable partition with absolute normality for all bounded nonconstant integer rows (Lean · Phase 86)
 - [LS-48](results.md#ls-48) Deterministic transfer from retained prefix bounds on the cube-root schedule (Lean · Phase 85)
 - [LS-38](results.md#ls-38) One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward (Lean + written deduction · Phase 83)
 - [LS-35](results.md#ls-35) Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination (Lean + written deduction · Phase 83)
@@ -1805,6 +1809,14 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [GF-270](results.md#gf-270) Disproof of R_G ≥ M_G, two-term dyadic group classification, sharp overlap/open-group polylog synthesis (μ = Ω = 2, C_t ≤ 1), universal Ω ≤ 2 squared-log floor and partition trade-offs (Written proof · Phase 42)
 - [GF-248](results.md#gf-248) Odd-denominator conservation of the unfinished aggregate, the 0.72 N compression barrier and the positional bound \|U_N\| ≥ (1 − o(1)) N / log N (Written proof · Phase 41)
 - [GF-247](results.md#gf-247) Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) (Written proof · Phase 41)
+- [LS-60](results.md#ls-60) Separation under finite edits, recomputed histories and wider schedules (Written proof · Phase 86)
+- [LS-59](results.md#ls-59) Exclusion and reset costs for shifted logarithm histories † (Written proof · Phase 86)
+- [LS-58](results.md#ls-58) How many bits can one common displacement prescribe across both denominator histories? (Written proof · Phase 86)
+- [LS-57](results.md#ls-57) A sharp width threshold for rational replacements of the two ln 2 heads (Written proof · Phase 86)
+- [LS-55](results.md#ls-55) A shared partition for different inverse powers with the same geometric decay (Written proof · Phase 86)
+- [LS-54](results.md#ls-54) A priori separation and digit precision for polynomial expressions in class sums (Written proof · Phase 86)
+- [LS-53](results.md#ls-53) Sparse polynomial-time selectors for logarithm and arctangent subsums (Written proof · Phase 86)
+- [LS-52](results.md#ls-52) Early visible class sums by finite reassignment and a genuine finite optimization (Written proof · Phase 86)
 - [LS-49](results.md#ls-49) Deciding normality on a symbolic field of logarithm subsums (Written proof · Phase 85)
 - [LS-46](results.md#ls-46) Two simultaneous rational controls for the binary and ternary series for ln 2 (Written proof · Phase 85)
 - [LS-43](results.md#ls-43) All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors (Written proof · Phase 84)
