@@ -12,6 +12,8 @@
 | Phase 84 snapshot S and lock C | `e9b3fd23`, `9465e689` |
 | `origin/main` | `7823139193cb44a1836ba78dd343b43c3e3334b5` |
 | Toolchain | Lean 4.36.0, 21 local tags |
+| Ledger baseline | `dcde1c9b03b48c7392775475128fd01a527c7ad1` (tree `81dae210ece594f944c87769b5c52e0122e94411`) |
+| First research checkout on Hail | `88ea2dba451de0e032d1fc8272bbb58ce3eeadde` (tree `078e0d385c1c2071e55e21058e6b465341afa6ed`), clean detached full history, 21 tags, matching main and unchanged Lake manifest |
 
 ## 2. Baseline inventory
 
@@ -29,7 +31,7 @@ Figures are those of the Phase 84 receipt. Package H verifies them anew.
 
 | Package | Target claim | Strongest prior result | Change so far | Evidence | Source SHA | Objection or review | Formal declaration | Next missing step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A · Efficient/ | One computable partition with label cost polynomial in the numerical index | LS-39, exhaustive search at exp(Θ(m log log m)) | none | Open | — | — | — | Local conditional forecast and bit count |
+| A · Efficient/ | One computable partition with label cost polynomial in the numerical index | LS-39, exhaustive search at exp(Θ(m log log m)) | Block selection by conditional expectations, with a proposed all-prefix bound for post-selected bounded columns | Open for the theorem and cost, Finite certificate for examples | `88ea2dba` | Blind reconstruction, proof review and bit count pending | — | Check the forecast at straddling blocks and audit precision and earlier-shell costs |
 | B · Formal/ | For almost every ω under the Phase 84 law, `NormalIn 3 (Ureal ω)` | LS-40, frequency −1 only | none | Open | — | — | — | Every nonzero integer frequency |
 | C · Common/ | One labelling for ln 2, ln 3 and π, all proper unions | LS-42, one series at a time | none | Open | — | — | — | Common index shells and window |
 | D · Mixed/ | Joint normality across the three sources | none across sources | none | Open | — | — | — | Latest-active-window estimate |
@@ -41,3 +43,4 @@ Figures are those of the Phase 84 receipt. Package H verifies them anew.
 ## 4. Correction history
 
 - **22 December 2026.** Baseline created from the dispatch commit. No claim promoted.
+- **22 December 2026.** Recovered the A draft from its isolated worktree. The first independent attempt produced no report. A fresh reconstruction starts at the ledger baseline. In `notes/phase85/Efficient/`, both `python3 -I -B checker.py` and `python3 -I -B -O checker.py` on Hail matched `expected_output.txt` (SHA-256 `2adabc107887a94813c20623a19c0f18194f635233e6d65217c12783198e890f`). This checks a local phase at stage 216 and two artificial finite trees. It leaves asymptotic complexity open.
