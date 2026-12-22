@@ -1,0 +1,4 @@
+retained 4168 actual r=216 order=2 M=6 shift 684 exposed 27
+freeze comparisons 180 opposing pivot 2
+grid 256 Taylor degree 24 nodes times components 378
+minimizers 0 0 1 0 1 final score in grid units 2615141/8
