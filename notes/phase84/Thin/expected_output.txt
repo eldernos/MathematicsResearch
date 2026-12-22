@@ -1,0 +1,10 @@
+Phase 84 Package E (Thin) - Exact Certificate Checker
+=====================================================
+[A] Slack & Multi-Epoch E1: tower_classes=151, multi_epoch_classes=803, epoch1_cuts=260, steered=[260, 260, 260], alt_control_zeros=[2, 2, 1]
+[B] Punctured Positive-Density & Progression E2: max_odd=120001, births=30011, forced_hole_births=0, prog_cuts=78, prog_steered=78, alt_zeros=0
+[C] Cohort-Permuted Staircase E3: max_odd=200001, classes=21648, cohorts=5414, marks=10, exhaustive_S_w_widths=[2, 4, 6]
+[D] Universal Exposure-Lag Floor E4: shells_r=[3, 4, 5], lags_delta=[6, 9, 12], expander_degree_cap=3
+[E] Entropy vs Capacity (r=1..160): r160_net_bits_digits=76, r160_macro_prog_steps=20
+[F] Negative Controls: X=1 budget convention, 6/5->1 two-arc failure, B-law count verified
+checks: 562699  failures: 0
+ALL CHECKS PASSED

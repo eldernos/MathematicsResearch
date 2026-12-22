@@ -1,0 +1,57 @@
+{
+  "package": "Phase 84 Wave 1 - Package E (Thin)",
+  "tower_thresholds": [1, 2, 4, 16, 65536],
+  "slack_scan_max_odd": 1201,
+  "multi_epoch": {
+    "range_rho": 4,
+    "epoch1_end": 1616,
+    "horizon_end": 6416,
+    "steering_k": 6,
+    "translations_num_den": [
+      [0, 1],
+      [1, 7],
+      [-5, 11]
+    ]
+  },
+  "punctured_layout": {
+    "max_odd": 120001,
+    "activation_min_odd": 33,
+    "stage1_period": 48,
+    "stage1_hole": 24,
+    "higher_stages_max_check_k": 30,
+    "progression_k": 6,
+    "progression_M": 8,
+    "progression_a": 4,
+    "steering_max_odd": 3841
+  },
+  "cohort_law": {
+    "max_odd": 200001,
+    "fixture_marks_by_stage": [
+      [3],
+      [5, 7],
+      [17, 19, 21],
+      [65537, 65539, 65541, 65543]
+    ],
+    "pythagorean_unit_phases": [
+      [3, 4, 5],
+      [-5, 12, 13],
+      [8, -15, 17],
+      [-7, -24, 25],
+      [20, 21, 29],
+      [-9, 40, 41],
+      [12, -35, 37],
+      [-11, -60, 61]
+    ],
+    "exhaustive_widths": [2, 4, 6]
+  },
+  "exposure_floor": {
+    "shells_r": [3, 4, 5],
+    "lags_delta": [6, 9, 12],
+    "oscillating_shell_schedule": [3, 4, 5]
+  },
+  "entropy_capacity": {
+    "max_r": 160,
+    "ln2_lower_num_den": [6931471805599453, 10000000000000000],
+    "ln2_upper_num_den": [6931471805599454, 10000000000000000]
+  }
+}
