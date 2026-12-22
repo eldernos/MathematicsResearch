@@ -4,7 +4,7 @@
 
 ## Statement and scope
 
-Use the [Phase 84 product measure](../../../NormalityChecker/Phase84ConcreteMean.lean#L242) on independent uniform permutations indexed by pairs of natural numbers. For shell *r* ≥ 0 let *N* = 3ʳ, *K* = max(1, ⌊*r*/4⌋), *w* = max(1, ⌊*K*/3⌋) and *q* = ⌊*N*/*w*⌋. Label the *N* odd indices *N* + 2*k*, 0 ≤ *k* < *N*, as follows.
+Use the [Phase 84 product measure](../../../NormalityChecker/Phase84ConcreteMean.lean#L255) on independent uniform permutations indexed by pairs of natural numbers. For shell *r* ≥ 0 let *N* = 3ʳ, *K* = max(1, ⌊*r*/4⌋), *w* = max(1, ⌊*K*/3⌋) and *q* = ⌊*N*/*w*⌋. Label the *N* odd indices *N* + 2*k*, 0 ≤ *k* < *N*, as follows.
 
 * Each full block *j* < *q* uses permutation ω(*r*, *j*) of the *w* labels. It sends a label to a slot. At slot *t* the label λω is therefore the inverse permutation applied to *t*.
 * Give *N* + 2(*qw* + *i*) label *i* for 0 ≤ *i* < *N* − *qw*. Extra coordinates of the product play no role. The slot at 1 has label zero.
@@ -65,7 +65,7 @@ On safe starts *s* ≥ *N* + *r* + 2*L* + 1, put κ = ⌊(*B* − *N*)/2⌋. The
 
 ## Deterministic interface and remaining work
 
-[normal_of_truncated](../../../NormalityChecker/Phase85Patterns.lean#L633) is a pathwise theorem for A and E. Choose the mesh `radix b hb` and an outcome ω encoding the chosen placements. For a bounded pattern, the exact remaining premise is
+[normal_of_truncated](../../../NormalityChecker/Phase85Patterns.lean#L633) applies to placements on the LS-39 and Phase 84 block widths. It can be used for the LS-39 partition underlying [the field construction](../Field/README.md), subject to the limit below. Choose the mesh `radix b hb` and an outcome ω encoding those placements. For a bounded pattern, the exact remaining premise is
 
 ~~~lean
 ∀ D : ℤ, D ≠ 0 → Tendsto (fun M : ℕ => (M : ℂ)⁻¹ *
@@ -74,13 +74,15 @@ On safe starts *s* ≥ *N* + *r* + 2*L* + 1, put κ = ⌊(*B* − *N*)/2⌋. The
 
 Here `stitched` uses the raw upper cut and the shell of the integer clock. In comparing with [LS-39](../../phase84/Computable/README.md#1-schedule-and-observation-cuts), invert permutation lists written in slot order. Physical widths agree, including the first 24 shells of width one. For *r* ≥ 12 the original *K* agrees too. Writing ρ = *N* mod *w*, we have *u* ≤ 3*N* − 1 − *r* + *K* < 3*N* − 2ρ, so the upper clamp is inactive. Charge excluded starts trivially. Earlier differences are finite, including the shell-zero ternary start *n* = 2 where the raw upper cut is 3 and the clamped one is 2. The deterministic premise requires the restored actual phases through **all** prefixes. A concentration statement almost everywhere supplies no evidence for an individually selected path.
 
-[Phase85Potential](../../../NormalityChecker/Phase85Potential.lean#L30) verifies a finite step independently. For a finite nonempty candidate set *S*, finite test set *T*, current forecasts *f* and increments *d* with sum zero over candidates for each test, define Φ(*f*) as the sum of squared moduli. Expanding real and imaginary parts cancels the linear terms. Thus
+The [Phase 85 deterministic algorithm](../Efficient/README.md) has a different schedule. At shell 216 its cube-root rule gives width 2. The Phase 84 rule gives width 18, so the first block contains every label from 0 to 17. Only 0 and 1 occur anywhere in the corresponding deterministic shell. No outcome in `Om` encodes that partition. This mismatch arises before the limit premise. The deterministic selection theorem remains a **Paper proof**. See the [combined review](../../../reviews/phase85/B-review.md).
+
+[Phase85Potential](../../../NormalityChecker/Phase85Potential.lean#L40) verifies a finite step independently. For a finite nonempty candidate set *S*, finite test set *T*, current forecasts *f* and increments *d* with sum zero over candidates for each test, define Φ(*f*) as the sum of squared moduli. Expanding real and imaginary parts cancels the linear terms. Thus
 
 ~~~math
 \sum_{a\in S}\Phi(f+d_a)=|S|\Phi(f)+\sum_{a\in S}\Phi(d_a).
 ~~~
 
-If each increment has modulus at most *L*, a minimizing child has potential at most Φ(*f*) + |*T*|*L*². The first open integration step is to instantiate the zero-sum and increment hypotheses with the actual finite completion forecasts. The module proves neither the bit complexity nor lexicographic implementation of that search. Nonlinear images and the computable field also require separate arguments.
+If each increment has modulus at most *L*, a minimizing child has potential at most Φ(*f*) + |*T*|*L*². In the notation of A, take *L* = 32*K* and one test per prefix and restriction. The increase is at most 1024 times the number of tests times *K* squared. All minimizers attain the same value, so the bound applies to the lexicographically first one. The first open integration step is to instantiate the zero-sum and increment hypotheses with the actual finite completion forecasts. The module proves neither the bit complexity nor lexicographic implementation of that search. Nonlinear images and the computable field also require separate arguments.
 
 ## Replay and provenance
 
@@ -94,4 +96,13 @@ lake env bash notes/phase85/Formal/replay.sh
 
 The script builds fresh Phase 85 objects in a temporary directory with warnings fatal and audits every imported declaration of the four modules, including generated names. Expected counts in order are 73, 59, 119 and 4. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. Lean 4.36.0 on Hail passed with 255 checked and zero rejected. The replay includes explicit characters −6, −2, 2, 3 and 5, a signed pattern in base 5, the original sum in bases 2 and 10, the first slot, the shell 24 remainder, the failed old cutoff at frequency 2 and a bound-zero negative control.
 
-This is a module replay. The coordinator owns registration of all four modules in `NormalityLogSeries`, root imports, the integrated audit, generated indexes and final phase verification. Cross-model review is not independent human peer review.
+The independent review replayed the four modules and checked them with `leanchecker`. The reviewed Git blob IDs at `49900a7d` are listed below.
+
+| Module | Git blob |
+| --- | --- |
+| Phase85Normality | `3682e4e47f4800d00c00d5f2158012e817bf7c82` |
+| Phase85Mesh | `9110f835ad395119f9f6cd3178e76c0a8283b704` |
+| Phase85Patterns | `8ccfa65fcf32e186112d92afe2d6f34c068da870` |
+| Phase85Potential | `ff1e8e1c5e41594609aef94f37ecaa7c32140508` |
+
+The integrated Hail build at `6c6be766` included all four in `NormalityLogSeries` and passed the full axiom audit. The regenerated index records 92 new public theorems and lemmas. Cross-model review is not independent human peer review.
