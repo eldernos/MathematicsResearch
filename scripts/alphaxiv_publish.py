@@ -25,6 +25,7 @@ metadata that is not yet confirmed (with a warning). It works on any branch or c
 is needed.
 
 Publishing is refused unless:
+- the live host is Linux with descriptor-relative, no-follow file operations;
 - the repository root is verified as a real Git worktree with sanitized Git subprocess environments;
 - the owner has confirmed the disclosure (literal boolean `true` on the pinned control commit);
 - `--release` names the approved release in pinned `papers/manifest.toml` and matches its `[[paper]]` entry;
@@ -69,9 +70,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
-if os.name == "nt":
-    import msvcrt
-else:
+if sys.platform == "linux":
     import fcntl
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +86,7 @@ DEFAULT_CONTROL_REF = "refs/remotes/origin/main"
 MAX_TEXT_BYTES = 2 * 1024 * 1024
 MAX_PDF_BYTES = 50 * 1024 * 1024
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
+UNKNOWN_MESSAGE = "unknown platform outcome, do not retry until the account and pending receipt are reconciled"
 
 # Narrow allowlists for upload instructions. Authorization is never taken from server instructions.
 FORWARDED_HEADER = re.compile(r"(?:x-upload-[a-z0-9-]+|x-goog-[a-z0-9-]+|x-alphaxiv-[a-z0-9-]+)", re.I | re.ASCII)
@@ -132,68 +132,41 @@ class OutcomeClassification:
     refusal_message: str | None
 
 
-def _sanitize_url_for_log(url: object) -> str:
-    """Return only scheme://host (never userinfo, path, query, or fragment) for safe diagnostics."""
-    if not isinstance(url, str) or not url or len(url) > 4096:
-        return "<redacted-url>"
-    try:
-        parts = urllib.parse.urlsplit(url)
-    except ValueError:
-        return "<invalid-url>"
-    scheme = (parts.scheme or "").lower()
-    host = (parts.hostname or "").lower()
-    if scheme not in ("http", "https") or not host:
-        return "<redacted-url>"
-    if not all(LABEL.fullmatch(lbl) for lbl in host.rstrip(".").split(".")):
-        return "<redacted-url>"
-    return f"{scheme}://{host}"
-
-
-def _credential_needles(key: str) -> tuple[str, ...]:
-    if not key:
-        return ()
-    raw_bytes = key.encode("utf-8")
-    needles = {
-        key,
-        urllib.parse.quote(key, safe=""),
-        urllib.parse.quote_plus(key),
-    }
-    if len(key) >= 4:
-        needles.add(base64.b64encode(raw_bytes).decode("ascii").rstrip("="))
-        needles.add(base64.urlsafe_b64encode(raw_bytes).decode("ascii").rstrip("="))
-        needles.add(raw_bytes.hex())
-    return tuple(n for n in needles if n)
-
-
 def _contains_credential(text: str, key: str) -> bool:
+    """Check whole-key reflections, including mixed-case and layered percent escapes."""
     if not key or not text:
         return False
-    if len(key) < 4:
-        return text == key
-    lower_text = text.lower()
-    for needle in _credential_needles(key):
-        if needle in text or (len(needle) >= 8 and needle.lower() in lower_text):
+    raw = key.encode("utf-8")
+    needles = (
+        key.lower(), raw.hex(),
+        base64.b64encode(raw).decode("ascii").rstrip("=").lower(),
+        base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=").lower(),
+    )
+    # JSON and shell quoting have already been decoded at their respective boundaries.
+    # Check before each pass too, as the key itself may contain literal escapes.
+    for _ in range(5):
+        folded = text.lower()
+        if any(needle in folded for needle in needles):
             return True
-    return False
+        decoded = urllib.parse.unquote(text)
+        decoded = re.sub(r"\\(?:x|u00)([0-9a-fA-F]{2})", lambda m: chr(int(m[1], 16)), decoded)
+        if decoded == text:
+            return False
+        text = decoded
+    return True  # refuse excessive encoding depth
 
 
-def _scrub_secret(text: str, key: str) -> str:
-    if not key or len(key) < 4 or not text:
-        return text
-    out = text
-    for needle in sorted(_credential_needles(key), key=len, reverse=True):
-        if needle in out:
-            out = out.replace(needle, "[REDACTED]")
-        elif len(needle) >= 8 and needle.lower() in out.lower():
-            out = re.sub(re.escape(needle), "[REDACTED]", out, flags=re.I)
-    return out
+def _require_live_platform() -> None:
+    if sys.platform != "linux" or not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
+        raise Refusal("publication requires Linux with no-follow directory handles")
 
 
 def _validate_api_key(key: str) -> str:
-    if not isinstance(key, str) or not key.strip():
+    _require_live_platform()
+    if not isinstance(key, str) or not key:
         raise Refusal("ALPHAXIV_API_KEY is not set")
-    if any(ch in key for ch in ("\r", "\n", "\x00")):
-        raise Refusal("ALPHAXIV_API_KEY contains invalid control characters")
+    if not re.fullmatch(r"[!-~]{8,512}", key):
+        raise Refusal("unsupported ALPHAXIV_API_KEY format")
     return key
 
 
@@ -201,13 +174,46 @@ def _no_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
     obj: dict[str, object] = {}
     for k, v in pairs:
         if k in obj:
-            raise ValueError(f"duplicate JSON key: {k!r}")
+            raise ValueError("duplicate JSON key")
         obj[k] = v
     return obj
 
 
+def _bounded_utf8(text: str) -> bytes:
+    if not isinstance(text, str) or len(text) > MAX_RESPONSE_BYTES:
+        raise ValueError("invalid response text")
+    data = text.encode("utf-8")
+    if len(data) > MAX_RESPONSE_BYTES:
+        raise ValueError("oversized response")
+    return data
+
+
 def _strict_json_loads(text: str) -> object:
-    return json.loads(text, object_pairs_hook=_no_duplicate_keys)
+    _bounded_utf8(text)
+    # Bound nesting before calling the recursive decoder, ignoring brackets in strings.
+    depth = 0
+    quoted = escaped = False
+    for ch in text:
+        if escaped:
+            escaped = False
+        elif quoted and ch == "\\":
+            escaped = True
+        elif ch == '"':
+            quoted = not quoted
+        elif not quoted:
+            if ch in "[{":
+                depth += 1
+                if depth > 64:
+                    raise ValueError("excessive JSON depth")
+            elif ch in "]}":
+                depth -= 1
+    try:
+        value = json.loads(text, object_pairs_hook=_no_duplicate_keys)
+        # Reject escaped unpaired surrogates (including in keys) and non-finite numbers.
+        json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (ValueError, RecursionError):
+        raise ValueError("invalid JSON response") from None
+    return value
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -216,10 +222,9 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if fp is not None:
             fp.close()
-        raise Refusal(
-            f"refusing redirect {code} from {_sanitize_url_for_log(req.full_url)} "
-            f"to {_sanitize_url_for_log(newurl)}"
-        )
+        if code in (301, 302, 303, 307, 308):
+            raise Refusal(f"refusing redirect {code}")
+        raise Refusal("refusing redirect")
 
     http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
 
@@ -352,6 +357,22 @@ def _walk_contained(
     return cur
 
 
+@contextlib.contextmanager
+def _directory_fd(directory: Path) -> Iterator[int]:
+    """Open each component from the preceding handle, never by re-resolving its name."""
+    directory = directory.absolute()
+    if directory.anchor != "/" or ".." in directory.parts:
+        raise Refusal("invalid directory path")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    with contextlib.ExitStack() as stack:
+        fd = os.open("/", flags)
+        stack.callback(os.close, fd)
+        for part in directory.parts[1:]:
+            fd = os.open(part, flags, dir_fd=fd)
+            stack.callback(os.close, fd)
+        yield fd
+
+
 def _read_safe_file_bytes(
     base: Path,
     rel_path: str,
@@ -361,113 +382,94 @@ def _read_safe_file_bytes(
 ) -> bytes | None:
     """Safely read a regular file strictly inside base without following any link, junction, or special file."""
     parts = _validate_rel_posix_parts(rel_path)
-    target = _walk_contained(base, parts, expect_dir=False, allow_missing=allow_missing)
-    if target is None:
-        return None
+    target = base.joinpath(*parts)
     try:
-        lst = os.lstat(target)
-    except OSError as err:
-        raise Refusal(f"cannot stat {rel_path}: {err.strerror or type(err).__name__}") from None
-    if _is_link_or_reparse(target) or not stat.S_ISREG(lst.st_mode):
-        raise Refusal(f"{rel_path} is not a regular file")
-    if lst.st_size > max_bytes:
-        raise Refusal(f"{rel_path} exceeds the {max_bytes}-byte limit")
-    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
-    try:
-        fd = os.open(target, flags)
-    except OSError as err:
-        raise Refusal(f"refusing or unable to open {rel_path}: {err.strerror or type(err).__name__}") from None
-    try:
-        with os.fdopen(fd, "rb") as fh:
-            fst = os.fstat(fh.fileno())
-            if not stat.S_ISREG(fst.st_mode):
+        with contextlib.ExitStack() as stack:
+            if sys.platform == "linux":
+                parent = stack.enter_context(_directory_fd(target.parent))
+                name = target.name
+                flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY
+            else:
+                # Dry runs only on other platforms, under a stable trusted namespace.
+                if _walk_contained(base, parts, expect_dir=False, allow_missing=allow_missing) is None:
+                    return None
+                parent = None
+                name = os.fspath(target)
+                flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+            before = os.lstat(name, dir_fd=parent)
+            if not stat.S_ISREG(before.st_mode) or getattr(before, "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT:
                 raise Refusal(f"{rel_path} is not a regular file")
-            if lst.st_ino and fst.st_ino and (fst.st_ino != lst.st_ino or fst.st_dev != lst.st_dev):
-                raise Refusal(f"{rel_path} changed during open")
-            data = fh.read(max_bytes + 1)
-    except Refusal:
-        raise
-    except OSError as err:
-        raise Refusal(f"failed to read {rel_path}: {err.strerror or type(err).__name__}") from None
+            if before.st_size > max_bytes:
+                raise Refusal(f"{rel_path} exceeds the {max_bytes}-byte limit")
+            with os.fdopen(os.open(name, flags, dir_fd=parent), "rb") as fh:
+                after = os.fstat(fh.fileno())
+                if not stat.S_ISREG(after.st_mode) or not os.path.samestat(before, after):
+                    raise Refusal(f"{rel_path} changed during open")
+                data = fh.read(max_bytes + 1)
+    except FileNotFoundError:
+        if allow_missing:
+            return None
+        raise Refusal(f"{rel_path} is missing") from None
+    except OSError:
+        raise Refusal(f"cannot safely open or read {rel_path}") from None
     if len(data) > max_bytes:
         raise Refusal(f"{rel_path} exceeds the {max_bytes}-byte limit")
     return data
 
 
 def _read_safe_direct_pdf(pdf: Path) -> bytes:
-    """Safely read a standalone PDF path (for direct unit-test calls to upload())."""
-    if _is_link_or_reparse(pdf):
-        raise Refusal(f"{pdf} must not be a symlink or reparse point")
-    try:
-        lst = os.lstat(pdf)
-    except FileNotFoundError:
-        raise Refusal(f"{pdf} is missing or not a regular file") from None
-    except OSError as err:
-        raise Refusal(f"cannot inspect {pdf}: {err.strerror or type(err).__name__}") from None
-    if not stat.S_ISREG(lst.st_mode):
-        raise Refusal(f"{pdf} is missing or not a regular file")
-    if lst.st_size > MAX_PDF_BYTES:
-        raise Refusal(f"{pdf} is not a PDF under 50 MB")
-    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
-    try:
-        fd = os.open(pdf, flags)
-    except OSError as err:
-        raise Refusal(f"cannot open {pdf}: {err.strerror or type(err).__name__}") from None
-    with os.fdopen(fd, "rb") as fh:
-        fst = os.fstat(fh.fileno())
-        if not stat.S_ISREG(fst.st_mode):
-            raise Refusal(f"{pdf} is not a regular file")
-        data = fh.read(MAX_PDF_BYTES + 1)
-    if not data.startswith(b"%PDF-") or len(data) > MAX_PDF_BYTES:
-        raise Refusal(f"{pdf} is not a PDF under 50 MB")
+    data = _read_safe_file_bytes(pdf.absolute().parent, pdf.name, max_bytes=MAX_PDF_BYTES)
+    if not data or not data.startswith(b"%PDF-"):
+        raise Refusal("invalid PDF")
     return data
 
 
-def _validate_private_output_path(path: Path) -> None:
-    """Ensure a receipt/state output path is not a link/junction and has an existing safe parent directory."""
-    raw = os.fspath(path)
-    if not raw or "\x00" in raw:
-        raise Refusal("invalid result file path")
-    parent = path.parent
-    if _is_link_or_reparse(parent):
-        raise Refusal(f"refusing to write receipt under symlink or reparse point directory: {parent}")
-    if not parent.is_dir():
-        raise Refusal(f"result parent directory does not exist: {parent}")
-    if _is_link_or_reparse(path):
-        raise Refusal(f"refusing to write receipt through symlink or reparse point: {path}")
+def _check_output_leaf(parent: int, path: Path, *, must_be_new: bool = False) -> None:
+    if not path.name or path.name == ".." or path.is_symlink():
+        raise Refusal("unsafe receipt path")
     try:
-        lst = os.lstat(path)
+        old = os.lstat(path.name, dir_fd=parent)
     except FileNotFoundError:
         return
-    except OSError as err:
-        raise Refusal(f"cannot inspect receipt path {path}: {err.strerror or type(err).__name__}") from None
-    if not stat.S_ISREG(lst.st_mode):
-        raise Refusal(f"refusing to write receipt to non-regular file: {path}")
+    if must_be_new or not stat.S_ISREG(old.st_mode) or old.st_nlink != 1:
+        raise Refusal("receipt destination exists or is unsafe")
 
 
-def write_private_text(path: Path, text: str) -> None:
-    """Write text to path privately (0600 on POSIX) without following any symlink or reparse point."""
-    _validate_private_output_path(path)
-    payload = text.encode("utf-8")
-    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+def _validate_private_output_path(path: Path) -> None:
+    """Require a fresh result destination so an old receipt cannot masquerade as this attempt."""
     try:
-        fd = os.open(path, flags, 0o600)
-    except OSError as err:
-        raise Refusal(f"cannot privately open receipt path {path}: {err.strerror or type(err).__name__}") from None
+        with _directory_fd(path.parent) as parent:
+            _check_output_leaf(parent, path, must_be_new=True)
+    except (OSError, ValueError):
+        raise Refusal("cannot validate result destination") from None
+
+
+def write_private_text(path: Path, text: str, *, create_only: bool = False) -> None:
+    """Atomic replace within one checked directory. Never truncate an existing receipt."""
+    _require_live_platform()
     try:
-        fst = os.fstat(fd)
-        if not stat.S_ISREG(fst.st_mode):
-            raise Refusal(f"refusing to write receipt to non-regular file: {path}")
-        if hasattr(os, "fchmod"):
-            os.fchmod(fd, 0o600)
-        with os.fdopen(fd, "wb") as fh:
-            fd = -1
-            fh.write(payload)
-            fh.flush()
-            os.fsync(fh.fileno())
-    finally:
-        if fd >= 0:
-            os.close(fd)
+        with _directory_fd(path.parent) as parent:
+            _check_output_leaf(parent, path, must_be_new=create_only)
+            temp = f".receipt-{uuid.uuid4().hex}"
+            fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+            try:
+                with os.fdopen(fd, "wb") as fh:
+                    os.fchmod(fh.fileno(), 0o600)
+                    fh.write(text.encode("utf-8"))
+                    fh.flush()
+                    os.fsync(fh.fileno())
+                if create_only:
+                    # A competing creator after preflight must never be overwritten.
+                    os.link(temp, path.name, src_dir_fd=parent, dst_dir_fd=parent, follow_symlinks=False)
+                    os.unlink(temp, dir_fd=parent)
+                else:
+                    os.replace(temp, path.name, src_dir_fd=parent, dst_dir_fd=parent)
+                os.fsync(parent)
+            finally:
+                with contextlib.suppress(FileNotFoundError):
+                    os.unlink(temp, dir_fd=parent)
+    except (OSError, ValueError):
+        raise Refusal("cannot persist private receipt") from None
 
 
 # ---- Git environment sanitization, identity verification, and pinned blob reads --------
@@ -578,7 +580,8 @@ def verify_git_repo(root: Path | None = None) -> tuple[Path, Path, Path]:
         if _is_link_or_reparse(backlink) or not backlink.is_file():
             raise Refusal(f"{base}/.git points to a gitdir without a valid worktree backlink")
         try:
-            raw_backlink = Path(backlink.read_text(encoding="utf-8").strip())
+            pointer = _read_safe_file_bytes(abs_git_dir, "gitdir", max_bytes=4096)
+            raw_backlink = Path((pointer or b"").decode("utf-8").strip())
             if not raw_backlink.is_absolute():
                 raw_backlink = abs_git_dir / raw_backlink
             backlink_target = raw_backlink.resolve(strict=True)
@@ -824,7 +827,7 @@ def trusted_host(url: str) -> bool:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
         return False
-    if parts.scheme != "https" or parts.username or parts.password:
+    if parts.scheme != "https" or parts.username is not None or parts.password is not None:
         return False
     try:
         if parts.port not in (None, 443):
@@ -848,7 +851,7 @@ def allowed_upload_url(url: str) -> bool:
         parts = urllib.parse.urlsplit(url)
     except ValueError:
         return False
-    if parts.scheme != "https" or parts.username or parts.password:
+    if parts.scheme != "https" or parts.username is not None or parts.password is not None:
         return False
     try:
         if parts.port not in (None, 443):
@@ -1068,7 +1071,9 @@ def validate_manifest_entry(manifest: dict, release: str, paper_dir_name: str, m
             f"(found {len(matches)})"
         )
     entry = matches[0]
-    if entry.get("archived") is True:
+    if not isinstance(entry.get("archived", False), bool):
+        raise Refusal("papers/manifest.toml archived must be a Boolean")
+    if entry.get("archived", False):
         raise Refusal(f"papers/manifest.toml marks {paper_dir_name!r} as archived and not publishable")
     m_id = entry.get("id")
     m_ver = entry.get("version")
@@ -1349,16 +1354,16 @@ def check_release(
 
 def _state_dir_for_repo(common_git_dir: Path) -> Path:
     state_dir = common_git_dir / "alphaxiv-publish"
-    if _is_link_or_reparse(state_dir):
-        raise Refusal(f"refusing symlinked publish state directory: {state_dir}")
-    state_dir.mkdir(mode=0o700, exist_ok=True)
-    if hasattr(os, "chmod"):
-        try:
-            os.chmod(state_dir, 0o700)
-        except OSError:
-            pass
-    if _is_link_or_reparse(state_dir) or not state_dir.is_dir():
-        raise Refusal(f"invalid publish state directory: {state_dir}")
+    _require_live_platform()
+    try:
+        with _directory_fd(common_git_dir) as parent:
+            with contextlib.suppress(FileExistsError):
+                os.mkdir(state_dir.name, mode=0o700, dir_fd=parent)
+            with _directory_fd(state_dir) as fd:
+                os.fchmod(fd, 0o700)
+            os.fsync(parent)
+    except OSError:
+        raise Refusal("cannot secure publish state directory") from None
     return state_dir
 
 
@@ -1373,47 +1378,22 @@ def publish_lock(common_git_dir: Path) -> Iterator[Path]:
     """Serialize live publish attempts across processes with an exclusive non-blocking lock."""
     state_dir = _state_dir_for_repo(common_git_dir)
     lock_path = state_dir / "publish.lock"
-    _validate_private_output_path(lock_path)
-    flags = os.O_RDWR | os.O_CREAT | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
     try:
-        fd = os.open(lock_path, flags, 0o600)
-    except OSError as err:
-        raise Refusal(f"cannot open publish lock: {err.strerror or type(err).__name__}") from None
-    locked = False
+        with _directory_fd(state_dir) as parent:
+            _check_output_leaf(parent, lock_path)
+            fd = os.open(lock_path.name, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK,
+                         0o600, dir_fd=parent)
+    except OSError:
+        raise Refusal("cannot open publish lock") from None
     try:
-        fst = os.fstat(fd)
-        if not stat.S_ISREG(fst.st_mode):
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
             raise Refusal("publish lock path is not a regular file")
-        if os.name == "nt":
-            if fst.st_size == 0:
-                os.write(fd, b"0")
-            os.lseek(fd, 0, os.SEEK_SET)
-            try:
-                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
-                locked = True
-            except OSError:
-                raise Refusal(
-                    "another alphaXiv publish attempt is already in progress; refusing concurrent submission"
-                ) from None
-        else:
-            try:
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                locked = True
-            except BlockingIOError:
-                raise Refusal(
-                    "another alphaXiv publish attempt is already in progress; refusing concurrent submission"
-                ) from None
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Refusal("another alphaXiv publish attempt is already in progress") from None
         yield state_dir
     finally:
-        if locked:
-            try:
-                if os.name == "nt":
-                    os.lseek(fd, 0, os.SEEK_SET)
-                    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
-                else:
-                    fcntl.flock(fd, fcntl.LOCK_UN)
-            except OSError:
-                pass
         os.close(fd)
 
 
@@ -1423,29 +1403,43 @@ def publish_lock(common_git_dir: Path) -> Iterator[Path]:
 def _validate_jsonrpc_reply(parsed: object, expected_id: object) -> dict:
     if not isinstance(parsed, dict):
         raise Refusal("unexpected non-object JSON-RPC response")
-    if "jsonrpc" in parsed and parsed["jsonrpc"] != "2.0":
+    if parsed.get("jsonrpc") != "2.0":
         raise Refusal("unexpected JSON-RPC protocol version in reply")
-    if parsed.get("id") != expected_id:
+    if expected_id is None or type(parsed.get("id")) is not type(expected_id) or parsed["id"] != expected_id:
         raise Refusal("JSON-RPC response id does not match request id")
     has_result = "result" in parsed
     has_error = "error" in parsed
-    if has_result == has_error:
+    if has_result == has_error or "method" in parsed:
         raise Refusal("ambiguous JSON-RPC response (must contain exactly one of result or error)")
     return parsed
 
 
-def _read_response_bounded(response, limit: int) -> bytes:
-    """Read at most limit + 1 bytes from an HTTP response (compatible with zero-arg test doubles)."""
+def _read_reply(request: urllib.request.Request) -> bytes:
+    """Bound every read. Do not propagate transport exceptions or server-controlled details."""
     try:
-        return response.read(limit + 1)
-    except TypeError:
-        return response.read()
+        with OPENER.open(request, timeout=300) as response:
+            data = response.read(MAX_RESPONSE_BYTES + 1)
+    except Refusal as err:
+        if str(err) in {f"refusing redirect {code}" for code in (301, 302, 303, 307, 308)}:
+            raise
+        raise Refusal("request refused") from None
+    except urllib.error.HTTPError as err:
+        # HTTPError owns a response stream. Its finalizer can otherwise warn with
+        # the server's reason phrase even though the diagnostic below is fixed.
+        with contextlib.suppress(Exception):
+            err.close()
+        raise Refusal("HTTP request failed") from None
+    except Exception:
+        raise Refusal("request transport failed") from None
+    if not isinstance(data, bytes) or len(data) > MAX_RESPONSE_BYTES:
+        raise Refusal("invalid or oversized response")
+    return data
 
 
 def post_json(url: str, payload: dict, key: str) -> dict:
     _validate_api_key(key)
     if not trusted_host(url):
-        raise Refusal(f"refusing to send credentials to {_sanitize_url_for_log(url)}")
+        raise Refusal("untrusted API destination")
     expected_id = payload.get("id")
     request = urllib.request.Request(
         url,
@@ -1459,29 +1453,17 @@ def post_json(url: str, payload: dict, key: str) -> dict:
             "MCP-Protocol-Version": PROTOCOL,
         },
     )
-    safe_url = _sanitize_url_for_log(url)
     try:
-        with OPENER.open(request, timeout=300) as response:
-            raw = _read_response_bounded(response, MAX_RESPONSE_BYTES)
-    except Refusal as err:
-        raise Refusal(_scrub_secret(str(err), key)) from None
-    except urllib.error.HTTPError as err:
-        raise Refusal(f"HTTP {err.code} from {safe_url} (response body omitted)") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as err:
-        raise Refusal(f"transport error contacting {safe_url}: {type(err).__name__}") from None
-    if len(raw) > MAX_RESPONSE_BYTES:
-        raise Refusal(f"oversized response from {safe_url}")
-    try:
-        text = raw.decode("utf-8")
+        text = _read_reply(request).decode("utf-8")
     except UnicodeDecodeError:
-        raise Refusal(f"non-UTF-8 response from {safe_url}") from None
+        raise Refusal("non-UTF-8 JSON-RPC response") from None
 
     stripped = text.lstrip()
     if stripped.startswith("{"):
         try:
             parsed = _strict_json_loads(stripped)
-        except (json.JSONDecodeError, ValueError):
-            raise Refusal(f"malformed or duplicate-key JSON-RPC response from {safe_url}") from None
+        except ValueError:
+            raise Refusal("malformed JSON-RPC response") from None
         return _validate_jsonrpc_reply(parsed, expected_id)
 
     matches: list[dict] = []
@@ -1492,15 +1474,17 @@ def post_json(url: str, payload: dict, key: str) -> dict:
         data = "\n".join(data_lines)
         try:
             parsed = _strict_json_loads(data)
-        except (json.JSONDecodeError, ValueError):
-            raise Refusal(f"malformed or duplicate-key JSON-RPC SSE event from {safe_url}") from None
-        if isinstance(parsed, dict) and parsed.get("id") == expected_id and ("result" in parsed or "error" in parsed):
+        except ValueError:
+            raise Refusal("malformed JSON-RPC SSE event") from None
+        if not isinstance(parsed, dict):
+            raise Refusal("invalid JSON-RPC SSE event")
+        if parsed.get("id") == expected_id:
             matches.append(_validate_jsonrpc_reply(parsed, expected_id))
     if len(matches) == 1:
         return matches[0]
     if len(matches) > 1:
-        raise Refusal(f"ambiguous multiple JSON-RPC responses for request {expected_id} from {safe_url}")
-    raise Refusal(f"no JSON-RPC response for request {expected_id} from {safe_url}")
+        raise Refusal("ambiguous multiple JSON-RPC responses")
+    raise Refusal("no matching JSON-RPC response")
 
 
 def tool(name: str, arguments: dict, key: str) -> str:
@@ -1515,25 +1499,19 @@ def tool(name: str, arguments: dict, key: str) -> str:
         },
         key,
     )
-    if not isinstance(message, dict):
-        raise Refusal(f"alphaXiv {name} returned non-object JSON-RPC reply")
-    if "error" in message:
-        err_obj = message["error"]
-        code = err_obj.get("code") if isinstance(err_obj, dict) and isinstance(err_obj.get("code"), int) else "unknown"
-        raise Refusal(f"alphaXiv {name} returned JSON-RPC error (code={code})")
+    if not isinstance(message, dict) or "error" in message:
+        raise Refusal("alphaXiv JSON-RPC error")
     result = message.get("result")
-    if not isinstance(result, dict):
-        raise Refusal(f"alphaXiv {name} returned no result object")
-    if result.get("isError"):
-        raise Refusal(f"alphaXiv {name} failed (isError=true)")
-    content = result.get("content", [])
-    if not isinstance(content, list):
-        raise Refusal(f"alphaXiv {name} returned malformed content")
-    parts: list[str] = []
-    for part in content:
-        if isinstance(part, dict) and isinstance(part.get("text"), str):
-            parts.append(part["text"])
-    return "\n".join(parts)
+    if not isinstance(result, dict) or result.get("isError", False) is not False:
+        raise Refusal("alphaXiv tool failed")
+    content = result.get("content")
+    if ("structuredContent" in result or not isinstance(content, list)
+            or len(content) != 1 or not isinstance(content[0], dict)):
+        raise Refusal("ambiguous alphaXiv tool content")
+    part = content[0]
+    if part.get("type", "text") != "text" or not isinstance(part.get("text"), str):
+        raise Refusal("malformed alphaXiv tool content")
+    return part["text"]
 
 
 def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[str, str], str]:
@@ -1552,8 +1530,8 @@ def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[s
             break
     try:
         argv = shlex.split(" ".join(command))
-    except ValueError as err:
-        raise Refusal(f"cannot parse upload command: {type(err).__name__}") from None
+    except ValueError:
+        raise Refusal("cannot parse upload command") from None
     if not argv or argv[0] != "curl":
         raise Refusal("upload command must start with curl")
 
@@ -1570,7 +1548,7 @@ def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[s
                 raise Refusal("incomplete -X/--request option in upload command")
             method = argv[i + 1].upper()
             if method != "POST":
-                raise Refusal(f"refusing unsupported upload HTTP method {method!r}")
+                raise Refusal("refusing unsupported upload HTTP method")
             i += 2
         elif arg in ("-H", "--header"):
             if i + 1 >= len(argv):
@@ -1601,13 +1579,13 @@ def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[s
                 raise Refusal("unsafe form field value in upload command")
             if field_value.startswith("@"):
                 if not ALLOWED_FILE_FIELD.fullmatch(name):
-                    raise Refusal(f"refusing unapproved upload file field {name!r}")
+                    raise Refusal("refusing unapproved upload file field")
                 if file_field and file_field != name:
                     raise Refusal("ambiguous multiple file fields in upload command")
                 file_field = name
             else:
                 if not ALLOWED_FORM_FIELD.fullmatch(name):
-                    raise Refusal(f"refusing unapproved upload form field {name!r}")
+                    raise Refusal("refusing unapproved upload form field")
                 if len(fields) >= 32:
                     raise Refusal("too many form fields in upload command")
                 fields[name] = field_value
@@ -1615,7 +1593,7 @@ def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[s
         elif arg in BENIGN_CURL_FLAGS:
             i += 1
         elif arg.startswith("-"):
-            raise Refusal(f"refusing unsupported curl option {arg!r} in upload command")
+            raise Refusal("refusing unsupported curl option in upload command")
         elif re.match(r"https?://", arg, re.I):
             urls.append(arg)
             i += 1
@@ -1623,7 +1601,7 @@ def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[s
             raise Refusal("unexpected argument in upload command")
 
     if len(urls) != 1:
-        raise Refusal(f"expected one upload URL, found {len(urls)}")
+        raise Refusal("expected one upload URL")
     url = urls[0]
     try:
         parts = urllib.parse.urlsplit(url)
@@ -1631,7 +1609,7 @@ def parse_upload_command(instructions: str) -> tuple[str, dict[str, str], dict[s
     except ValueError:
         raise Refusal("refusing upload URL with invalid port or syntax") from None
     if not allowed_upload_url(url):
-        raise Refusal(f"refusing a non-https or unapproved upload URL ({_sanitize_url_for_log(url)})")
+        raise Refusal("refusing unapproved upload URL")
     return url, headers, fields, file_field or "file"
 
 
@@ -1658,7 +1636,14 @@ def upload(
     if not SAFE_FILENAME.fullmatch(upload_name):
         upload_name = "paper.pdf"
 
-    url, extra, fields, file_field = parse_upload_command(tool("get_upload_instructions", {}, key))
+    instructions = tool("get_upload_instructions", {}, key)
+    # Check both representations. Shell tokenization can remove backslashes or
+    # concatenate separately quoted fragments of the same credential.
+    if not isinstance(instructions, str) or len(instructions) > 65536:
+        raise Refusal("invalid upload instructions payload")
+    if _contains_credential(instructions, key):
+        raise Refusal("refusing upload instructions containing credential material")
+    url, extra, fields, file_field = parse_upload_command(instructions)
 
     # Refuse reflected credentials in ANY outbound upload URL, header, or form field before opening the socket.
     if _contains_credential(url, key):
@@ -1690,23 +1675,11 @@ def upload(
     ).encode("utf-8") + data + f"\r\n--{boundary}--\r\n".encode("utf-8")
     headers["content-type"] = f"multipart/form-data; boundary={boundary}"
 
-    safe_url = _sanitize_url_for_log(url)
     try:
-        with OPENER.open(urllib.request.Request(url, data=body, method="POST", headers=headers), timeout=300) as r:
-            raw_reply = _read_response_bounded(r, MAX_RESPONSE_BYTES)
-    except Refusal as err:
-        raise Refusal(_scrub_secret(str(err), key)) from None
-    except urllib.error.HTTPError as err:
-        raise Refusal(f"upload failed with HTTP {err.code} from {safe_url} (response body omitted)") from None
-    except (urllib.error.URLError, TimeoutError, OSError) as err:
-        raise Refusal(f"upload transport error contacting {safe_url}: {type(err).__name__}") from None
-
-    if len(raw_reply) > MAX_RESPONSE_BYTES:
-        raise Refusal(f"upload returned oversized reply from {safe_url}")
-    try:
-        reply = _strict_json_loads(raw_reply.decode("utf-8"))
-    except (json.JSONDecodeError, UnicodeDecodeError, ValueError):
-        raise Refusal(f"upload returned malformed reply from {safe_url}") from None
+        request = urllib.request.Request(url, data=body, method="POST", headers=headers)
+        reply = _strict_json_loads(_read_reply(request).decode("utf-8"))
+    except (ValueError, TypeError):
+        raise Refusal("upload returned malformed reply") from None
 
     pdf_id = reply.get("pdfId") if isinstance(reply, dict) else None
     if (
@@ -1723,8 +1696,10 @@ def upload(
 
 def parse_outcome(response: str) -> dict:
     """Strictly parse a top-level JSON object or a single unambiguous ```json fenced object."""
-    if not isinstance(response, str):
-        return {"raw": response}
+    try:
+        _bounded_utf8(response)
+    except ValueError:
+        return {"raw": None}
     stripped = response.strip()
     if not stripped:
         return {"raw": response}
@@ -1736,20 +1711,14 @@ def parse_outcome(response: str) -> dict:
             return {"raw": response}
 
     if "```" in response:
-        if response.count("```") % 2 != 0:
+        if response.count("```") != 2:
             return {"raw": response}
-        matches = list(re.finditer(r"```([^\n`]*)\n?(.*?)```", response, re.S))
-        if len(matches) != 1:
-            return {"raw": response}
-        m = matches[0]
-        lang = m.group(1).strip().lower()
-        if lang not in ("", "json"):
-            return {"raw": response}
-        outside = response[: m.start()] + response[m.end() :]
-        if any(ch in outside for ch in ("{", "}", "[", "]")):
+        before, block, after = response.split("```")
+        lang, _, body = block.partition("\n")
+        if lang.strip().lower() not in ("", "json") or any(ch in before + after for ch in "{}[]"):
             return {"raw": response}
         try:
-            value = _strict_json_loads(m.group(2).strip())
+            value = _strict_json_loads(body.strip())
             return value if isinstance(value, dict) else {"raw": response}
         except (json.JSONDecodeError, ValueError):
             return {"raw": response}
@@ -1766,7 +1735,12 @@ def classify_outcome(
     key: str = "",
 ) -> OutcomeClassification:
     """Classify the submission outcome once; drives both the sanitized receipt and exit status."""
-    resp_hash = hashlib.sha256(raw_text.encode("utf-8")).hexdigest() if isinstance(raw_text, str) else None
+    resp_hash = None
+    if raw_text is not None:
+        try:
+            resp_hash = hashlib.sha256(_bounded_utf8(raw_text)).hexdigest()
+        except ValueError as err:
+            call_error = err
     if call_error is not None:
         return OutcomeClassification(
             kind="unknown",
@@ -1777,11 +1751,8 @@ def classify_outcome(
             valid_json_object=False,
             submission_id=None,
             response_sha256=resp_hash,
-            error_code=type(call_error).__name__,
-            refusal_message=(
-                "alphaXiv publish_paper failed after submission started (unknown platform outcome; "
-                "do not resubmit blindly; check the account and reconcile the pending receipt)"
-            ),
+            error_code="unclassified_response",
+            refusal_message=UNKNOWN_MESSAGE,
         )
 
     if not isinstance(outcome, dict) or (set(outcome) == {"raw"} and "status" not in outcome):
@@ -1815,7 +1786,8 @@ def classify_outcome(
     raw_url = outcome.get("url")
     verified_url = (
         raw_url
-        if (valid_public_url(raw_url) and not _contains_credential(str(raw_url), key))
+        if (valid_public_url(raw_url) and re.fullmatch(r"https://[A-Za-z0-9.:/_~-]+", raw_url)
+            and not _contains_credential(raw_url, key))
         else None
     )
 
@@ -1971,8 +1943,10 @@ def main(argv: list[str] | None = None) -> None:
         "--control-ref",
         help=f"ref holding the submission state (publish default {DEFAULT_CONTROL_REF})",
     )
-    parser.add_argument("--result", type=Path, help="write the alphaXiv response as JSON here")
+    parser.add_argument("--result", type=Path, help="create a new private JSON receipt")
     args = parser.parse_args(argv)
+    if args.publish:
+        _require_live_platform()
 
     root: Path | None = None
     if args.root is not None:
@@ -2095,21 +2069,11 @@ def main(argv: list[str] | None = None) -> None:
     # Verify PDF bytes strictly against pinned release commit blob + SHA256SUMS; hold exact bytes in memory.
     pdf, verified_pdf_bytes, pdf_sha256 = verify_pdf_bytes(paper_dir, release_commit, root=root)
 
-    summary = {
-        "manuscript": meta["id"],
-        "version": meta["version"],
-        "pdf": _safe_relative_posix(pdf, base),
-        "submission_state": control_ref,
-        "owner_confirmed": confirmed,
-        "publish_paper": request,
-    }
-    if root is not None:
-        summary["root"] = str(base)
-    print(json.dumps(summary, indent=2, ensure_ascii=False))
-
     key = _validate_api_key(os.environ.get("ALPHAXIV_API_KEY", ""))
     if args.result is not None:
         _validate_private_output_path(args.result)
+        if args.result.absolute().is_relative_to(common_git_dir):
+            raise Refusal("result destination must be outside Git state")
 
     with publish_lock(common_git_dir):
         pending_file = pending_receipt_path(common_git_dir, meta["id"], meta["version"])
@@ -2119,10 +2083,7 @@ def main(argv: list[str] | None = None) -> None:
                 f"version {meta['version']} ({pending_file}); check the alphaXiv account and reconcile before retrying"
             )
 
-        # Upload the exact in-memory verified PDF bytes (never reopens paper.pdf from disk).
-        request["pdf_id"] = upload(pdf, key, pdf_bytes=verified_pdf_bytes, filename=pdf.name)
-
-        # Persist pending receipt BEFORE invoking publish_paper so even a crash/timeout blocks blind retry.
+        # Prepare the fallback independently of the decoder, classifier, and response digest.
         pending_record = {
             "id": meta["id"],
             "dir": paper_dir.name,
@@ -2145,52 +2106,44 @@ def main(argv: list[str] | None = None) -> None:
                 "error": "submission_in_progress",
             },
         }
-        write_private_text(pending_file, _serialize_sanitized_json(pending_record, key) + "\n")
-
-        raw_reply: str | None = None
-        call_error: BaseException | None = None
+        pending_text = _serialize_sanitized_json(pending_record, key) + "\n"
+        pending_record["outcome"] = "unknown"
+        pending_record["response"]["error"] = "unclassified_response"
+        unknown_text = _serialize_sanitized_json(pending_record, key) + "\n"
         try:
-            raw_reply = tool("publish_paper", request, key)
-        except BaseException as err:
-            if isinstance(err, KeyboardInterrupt):
-                raise
-            call_error = err
+            # Even obtaining instructions and uploading the PDF are external transmissions.
+            write_private_text(pending_file, pending_text, create_only=True)
+        except BaseException:
+            raise Refusal("cannot persist pending receipt, no request sent") from None
 
-        if call_error is not None:
-            classification = classify_outcome(None, call_error=call_error, key=key)
-            record = build_result_record(
-                meta,
-                paper_dir,
-                args.release,
-                None,
-                classification=classification,
-                release_commit=release_commit,
-                control_ref=control_ref,
-                control_commit=control_commit,
-                pdf_sha256=pdf_sha256,
-                key=key,
-            )
-        else:
-            parsed = parse_outcome(raw_reply if raw_reply is not None else "")
+        destinations = [pending_file]
+        if args.result is not None:
+            destinations.append(args.result)
+        try:
+            request["pdf_id"] = upload(pdf, key, pdf_bytes=verified_pdf_bytes, filename=pdf.name)
+            raw_reply = tool("publish_paper", request, key)
+            parsed = parse_outcome(raw_reply)
             classification = classify_outcome(parsed, raw_text=raw_reply, key=key)
             record = build_result_record(
-                meta,
-                paper_dir,
-                args.release,
-                parsed,
-                classification=classification,
-                release_commit=release_commit,
-                control_ref=control_ref,
-                control_commit=control_commit,
-                pdf_sha256=pdf_sha256,
-                key=key,
+                meta, paper_dir, args.release, parsed, classification=classification,
+                release_commit=release_commit, control_ref=control_ref, control_commit=control_commit,
+                pdf_sha256=pdf_sha256, key=key,
             )
-
-        serialized = _serialize_sanitized_json(record, key)
-        write_private_text(pending_file, serialized + "\n")
-        if args.result is not None:
-            write_private_text(args.result, serialized + "\n")
-        print(serialized)
+            serialized = _serialize_sanitized_json(record, key)
+            for destination in destinations:
+                write_private_text(destination, serialized + "\n", create_only=destination != pending_file)
+            print(serialized)
+        except BaseException:
+            # Include interrupts. Each destination gets an independent attempt. Atomic
+            # replace leaves the original interlock in place even if all writes fail.
+            failed = False
+            for destination in destinations:
+                try:
+                    write_private_text(destination, unknown_text, create_only=destination != pending_file)
+                except BaseException:
+                    failed = True
+            suffix = " (receipt storage failure)" if failed else ""
+            raise Refusal(UNKNOWN_MESSAGE + suffix) from None
 
         if not classification.accepted:
             raise Refusal(classification.refusal_message or "alphaXiv submission outcome refused")

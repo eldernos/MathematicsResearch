@@ -340,7 +340,7 @@ class TransportTests(unittest.TestCase):
 
     def test_credentials_never_leave_alphaxiv(self) -> None:
         with self.assertRaises(ap.Refusal):
-            ap.post_json("https://evil.example/mcp", {"id": "1"}, "secret")
+            ap.post_json("https://evil.example/mcp", {"id": "1"}, "test-secret")
 
     def test_sse_response_selects_matching_id(self) -> None:
         body = ('event: message\ndata: {"jsonrpc":"2.0","id":"other","result":{}}\n\n'
@@ -353,11 +353,11 @@ class TransportTests(unittest.TestCase):
             def __exit__(self, *exc):
                 return False
 
-            def read(self):
+            def read(self, _limit):
                 return body.encode()
 
         with mock.patch.object(ap.OPENER, "open", return_value=Response()):
-            message = ap.post_json(ap.ENDPOINT, {"id": "abc"}, "k")
+            message = ap.post_json(ap.ENDPOINT, {"id": "abc"}, "test-key")
         self.assertEqual(message["result"], {"ok": True})
 
     def test_outcome_parsing_handles_fenced_json(self) -> None:
@@ -396,7 +396,7 @@ class UploadInstructionParsingTests(unittest.TestCase):
                 def __exit__(self, *exc):
                     return False
 
-                def read(self):
+                def read(self, _limit):
                     return b'{"pdfId": "3f2b8c1e-9a4d-4e7b-8c2f-1d5e6a7b9c0d"}'
 
             def fake_open(req, timeout=300):
@@ -798,7 +798,7 @@ class RedirectAndUploadSecurityTests(unittest.TestCase):
                 def __exit__(self, *exc):
                     return False
 
-                def read(self):
+                def read(self, _limit):
                     return b"<html>502 Bad Gateway</html>"
 
             with mock.patch.object(ap, "tool", return_value='curl -X POST https://storage.googleapis.com/slot -F "file=@paper.pdf"'), \
@@ -1011,12 +1011,12 @@ class Finding1ContainmentAndPathTests(unittest.TestCase):
             st_file_attributes = ap.FILE_ATTRIBUTE_REPARSE_POINT
             st_reparse_tag = 0xA0000003
 
-        def fake_lstat(path):
+        def fake_lstat(path, **kwargs):
             if Path(path).name == "submission":
                 return FakeReparseStat()
-            return real_lstat(path)
+            return real_lstat(path, **kwargs)
 
-        with mock.patch.object(ap.os, "lstat", side_effect=fake_lstat):
+        with mock.patch.object(ap.os, "lstat", side_effect=fake_lstat), mock.patch.object(sys, "platform", "win32"):
             with self.assertRaises(ap.Refusal):
                 ap.load_inputs(pdir_rp, None, root=root_rp)
 
@@ -1399,11 +1399,12 @@ class Finding3CredentialSafetyTests(unittest.TestCase):
 
         # 2. HTTP 500 error body reflecting secret
         err_resp = urllib.error.HTTPError(
-            ap.ENDPOINT, 500, "Internal Server Error", Message(), io.BytesIO(f"echo Authorization: Bearer {key}".encode())
+            ap.ENDPOINT, 500, f"Internal Server Error {key}", Message(), io.BytesIO(f"echo Authorization: Bearer {key}".encode())
         )
         with mock.patch.object(ap.OPENER, "open", side_effect=err_resp):
             with self.assertRaises(ap.Refusal) as ctx:
                 ap.post_json(ap.ENDPOINT, {"jsonrpc": "2.0", "id": "1", "method": "tools/call"}, key)
+        self.assertTrue(err_resp.closed)
         self.assertNotIn(key, str(ctx.exception))
 
         # 3. JSON-RPC error object reflecting secret
@@ -1772,6 +1773,329 @@ class Finding5CanonicalRecordsAndConcurrencyTests(unittest.TestCase):
                         "--control-ref", control_ref,
                     ])
             self.assertIn("already in progress", str(ctx.exception))
+
+
+@unittest.skipUnless(sys.platform == "linux", "live operations require Linux")
+class Phase85PublisherTests(unittest.TestCase):
+    key = "aa?bbb>>test-key"
+    paper = "sequel-log2-rational-subsums"
+    success = '{"status":"published","url":"https://www.alphaxiv.org/abs/2612.example"}'
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.result = self.tmp / "result.json"
+        env = mock.patch.dict(os.environ, {"ALPHAXIV_API_KEY": self.key})
+        env.start()
+        self.addCleanup(env.stop)
+        self.out = io.StringIO()
+        self.err = io.StringIO()
+        for ctx in (contextlib.redirect_stdout(self.out), contextlib.redirect_stderr(self.err)):
+            ctx.__enter__()
+            self.addCleanup(ctx.__exit__, None, None, None)
+        wire = mock.patch.object(ap.OPENER, "open", side_effect=AssertionError("offline only"))
+        self.wire = wire.start()
+        self.addCleanup(wire.stop)
+        self.addCleanup(self.wire.assert_not_called)
+
+    def snapshot(self, where="fixture", **kwargs):
+        pdir, _ = _make_snapshot_repo(self.tmp / where, **kwargs)
+        self.root = pdir.parents[1]
+        self.pending = ap.pending_receipt_path(self.root / ".git", self.paper, "1.0")
+        self.args = ["papers/" + self.paper, "--publish", "--release", "preprint-v1.0.0",
+                     "--control-ref", "refs/heads/control", "--result", str(self.result)]
+
+    def attempt(self):
+        ap.main(["--root", str(self.root), *self.args])
+
+    def retry_blocked(self):
+        with mock.patch.object(ap, "upload") as send:
+            with self.assertRaisesRegex(ap.Refusal, "unreconciled"):
+                ap.main(["--root", str(self.root), *self.args[:-2]])
+            send.assert_not_called()
+
+    def test_no_live_non_linux(self):
+        with mock.patch.object(sys, "platform", "win32"):
+            for call in (lambda: ap.main(["papers/test", "--publish"]),
+                         lambda: ap.upload(b"%PDF-1", self.key),
+                         lambda: ap.post_json(ap.ENDPOINT, {}, self.key)):
+                with self.assertRaisesRegex(ap.Refusal, "Linux"):
+                    call()
+
+    def test_parent_swap_before_leaf_read_and_receipt_replace(self):
+        parent = self.tmp / "a" / "b"
+        moved = self.tmp / "moved"
+        outside = self.tmp / "outside"
+        parent.mkdir(parents=True)
+        outside.mkdir()
+        (parent / "input").write_bytes(b"internal")
+        (outside / "input").write_bytes(b"outside")
+        real_open = os.open
+
+        def swap(path, *args, **kwargs):
+            if Path(path).name == "input":
+                parent.rename(moved)
+                parent.symlink_to(outside, target_is_directory=True)
+            return real_open(path, *args, **kwargs)
+
+        with mock.patch.object(os, "open", side_effect=swap):
+            self.assertEqual(ap._read_safe_file_bytes(self.tmp, "a/b/input", max_bytes=64), b"internal")
+        self.assertTrue(parent.is_symlink())
+        with self.assertRaises(ap.Refusal):
+            ap._read_safe_file_bytes(self.tmp, "a/b/input", max_bytes=64)
+        parent.unlink()
+        moved.rename(parent)
+        real_replace = os.replace
+
+        def swap_output(*args, **kwargs):
+            parent.rename(moved)
+            parent.symlink_to(outside, target_is_directory=True)
+            return real_replace(*args, **kwargs)
+
+        with mock.patch.object(os, "replace", side_effect=swap_output):
+            ap.write_private_text(parent / "receipt", "safe")
+        self.assertEqual((moved / "receipt").read_text(), "safe")
+        self.assertFalse((outside / "receipt").exists())
+
+    def test_result_ancestor_symlink_and_existing_destinations(self):
+        self.snapshot()
+        sub = self.tmp / "outside" / "sub"
+        sub.mkdir(parents=True)
+        alias = self.tmp / "alias"
+        alias.symlink_to(sub.parent, target_is_directory=True)
+        existing = sub / "existing"
+        existing.write_text("original")
+        for target in (alias / "sub" / "receipt", existing, self.pending):
+            self.args[-1] = str(target)
+            with mock.patch.object(ap, "upload") as upload, self.assertRaises(ap.Refusal):
+                self.attempt()
+            upload.assert_not_called()
+        self.assertFalse((sub / "receipt").exists())
+        self.assertEqual(existing.read_text(), "original")
+
+    def test_strict_pinned_archive_flag(self):
+        manifest = (f'release = "preprint-v1.0.0"\n[[paper]]\nid = "{self.paper}"\n'
+                    f'dir = "{self.paper}"\nversion = "1.0"\n')
+        for i, value in enumerate(('""', '"false"', "0", "1", "[]", "{}", "true", "false")):
+            with self.subTest(value=value):
+                self.snapshot(str(i), manifest_toml=manifest + f"archived = {value}\n")
+                with mock.patch.object(ap, "upload", return_value="1234abcd") as send, \
+                        mock.patch.object(ap, "tool", return_value=self.success):
+                    if value == "false":
+                        self.attempt()
+                        send.assert_called_once()
+                    else:
+                        with self.assertRaisesRegex(ap.Refusal, "archived"):
+                            self.attempt()
+                        send.assert_not_called()
+
+    def test_real_default_clean_checkout_linked_worktree_and_moving_tag(self):
+        self.snapshot()
+        primary = self.root
+        linked = self.tmp / "linked"
+        release = _git_run(primary, "rev-parse", "HEAD").strip()
+        control = _git_run(primary, "rev-parse", "control").strip()
+        _git_run(primary, "update-ref", ap.DEFAULT_CONTROL_REF, control)
+        _git_run(primary, "worktree", "add", "--detach", str(linked), release)
+        self.assertEqual(ap.verify_git_repo(linked)[2], primary / ".git")
+        original = ap.read_pinned_blob
+
+        def move_tag(oid, path, **kwargs):
+            if path == "papers/manifest.toml":
+                _git_run(primary, "update-ref", "refs/tags/preprint-v1.0.0", control)
+            return original(oid, path, **kwargs)
+
+        with mock.patch.object(ap, "ROOT", linked), mock.patch.object(ap, "read_pinned_blob", side_effect=move_tag), \
+                mock.patch.object(ap, "upload", return_value="1234abcd") as send, \
+                mock.patch.object(ap, "tool", return_value=self.success):
+            ap.main(self.args[:4] + self.args[-2:])
+        saved = json.loads(self.result.read_text())
+        self.assertEqual(saved["release_commit"], release)
+        self.assertEqual(saved["control_commit"], control)
+        self.assertEqual(saved["pdf_sha256"], hashlib.sha256(send.call_args.kwargs["pdf_bytes"]).hexdigest())
+        self.assertEqual(saved, json.loads(self.pending.read_text()))
+        _git_run(primary, "update-ref", "refs/tags/preprint-v1.0.0", release)
+        self.retry_blocked()
+
+    def test_fixed_diagnostics_and_short_key_refusal(self):
+        for key in ("x", "1234567", "a" * 513, "unsafe\nkey", "bad key here"):
+            with self.assertRaises(ap.Refusal):
+                ap.upload(b"%PDF-1", key)
+        url = "https://storage.googleapis.com/upload"
+        for cmd in (f"curl -X {self.key} {url}", f"curl --{self.key} {url}",
+                    f"curl https://123456789.example/u", f"curl {url} -F 123456789=@file",
+                    f"curl {url} -F 123456789=plain"):
+            with self.assertRaises(ap.Refusal) as caught:
+                ap.parse_upload_command(cmd)
+            self.assertNotIn(self.key.upper(), str(caught.exception).upper())
+            self.assertNotIn("123456789", str(caught.exception))
+        with mock.patch.object(ap, "post_json", return_value={"error": {"code": 123456789}}):
+            with self.assertRaises(ap.Refusal) as caught:
+                ap.tool("publish_paper", {}, "123456789")
+            self.assertNotIn("123456789", str(caught.exception))
+        with mock.patch.object(ap.OPENER, "open", side_effect=ValueError(self.key)):
+            with self.assertRaises(ap.Refusal) as caught:
+                ap.post_json(ap.ENDPOINT, {"id": "1"}, self.key)
+            self.assertNotIn(self.key, str(caught.exception))
+
+    def test_mixed_escapes_and_distinct_urlsafe_base64(self):
+        raw = self.key.encode()
+        urlsafe = base64.urlsafe_b64encode(raw).decode()
+        self.assertNotEqual(urlsafe, base64.b64encode(raw).decode())
+        escaped = "".join(f"%{b:02x}" for b in raw)
+        for value in (urlsafe, urlsafe.rstrip("="), raw.hex().upper(), escaped,
+                      r"\u0061a?bbb>>test-key", r"\x61a?bbb>>test-key",
+                      escaped.replace("%", "%25"), "%61a%3fbbb%3E%3etest-key",
+                      urllib.parse.quote(base64.b64encode(raw).decode(), safe="")):
+            url = "https://storage.googleapis.com/slot"
+            for arg in (f"{url}?k={value}", f'{url} -H "X-Upload-Token: t{value}"',
+                        f'{url} -F "key=prefix{value}"'):
+                with mock.patch.object(ap, "tool", return_value="curl " + arg):
+                    with self.assertRaisesRegex(ap.Refusal, "credential material"):
+                        ap.upload(b"%PDF-1", self.key)
+            reply = {"status": "published", "url": f"https://www.alphaxiv.org/abs/{value}"}
+            self.assertFalse(ap.classify_outcome(reply, key=self.key).accepted)
+        split = f"curl https://storage.googleapis.com/slot -F key='{self.key[:4]}'{self.key[4:]}"
+        with mock.patch.object(ap, "tool", return_value=split):
+            with self.assertRaisesRegex(ap.Refusal, "outbound form field contains credential material"):
+                ap.upload(b"%PDF-1", self.key)
+
+    def test_interrupted_upload_and_post_call_failures(self):
+        for i, target in enumerate(("upload", "tool", "parse_outcome", "classify_outcome", "build_result_record")):
+            with self.subTest(target=target):
+                self.snapshot(str(i))
+                with mock.patch.object(ap, "upload", return_value="1234abcd"), \
+                        mock.patch.object(ap, "tool", return_value=self.success), \
+                        mock.patch.object(ap, target, side_effect=KeyboardInterrupt(self.key)):
+                    with self.assertRaisesRegex(ap.Refusal, "unknown platform outcome"):
+                        self.attempt()
+                saved = json.loads(self.pending.read_text())
+                self.assertEqual(saved["outcome"], "unknown")
+                self.assertEqual(saved, json.loads(self.result.read_text()))
+                self.assertNotIn(self.key, self.result.read_text() + self.out.getvalue() + self.err.getvalue())
+                self.retry_blocked()
+                self.result.unlink()
+
+    def test_deep_oversized_unicode_and_hash_failure(self):
+        for i, reply in enumerate((
+            '{"status":"in_review","more":' + "[" * 5000 + "]" * 5000 + "}",
+            '{"status":"in_review","note":"\\ud800"}',
+            '{"status":"in_review","note":"\ud800"}',
+            '{"status":"in_review","note":NaN}',
+            self.success + " " * ap.MAX_RESPONSE_BYTES,
+            self.success,
+        )):
+            with self.subTest(case=i):
+                self.snapshot(str(i))
+                original = hashlib.sha256
+
+                def digest(data):
+                    if data == self.success.encode():
+                        raise OSError(self.key)
+                    return original(data)
+
+                with mock.patch.object(ap, "upload", return_value="1234abcd"), \
+                        mock.patch.object(ap, "tool", return_value=reply), \
+                        mock.patch.object(hashlib, "sha256", side_effect=digest):
+                    with self.assertRaises(ap.Refusal):
+                        self.attempt()
+                saved = json.loads(self.pending.read_text())
+                self.assertFalse(saved["published"])
+                self.assertIn(saved["outcome"], ("unknown", "ambiguous"))
+                self.assertEqual(saved, json.loads(self.result.read_text()))
+                self.retry_blocked()
+                self.result.unlink()
+
+    def test_bounded_http_and_malformed_envelopes(self):
+        for data in (b"\xff", b"x" * (ap.MAX_RESPONSE_BYTES + 1),
+                     b'{"id":"1","result":' + b"[" * 5000 + b"]" * 5000 + b"}"):
+            with mock.patch.object(ap.OPENER, "open", return_value=io.BytesIO(data)):
+                with self.assertRaises(ap.Refusal):
+                    ap.post_json(ap.ENDPOINT, {"id": "1"}, self.key)
+        for result in ({"isError": 0, "content": [{"text": self.success}]},
+                       {"structuredContent": {"status": "rejected"}, "content": [{"text": self.success}]},
+                       {"content": [{"text": self.success}, {"type": "image"}]}):
+            with mock.patch.object(ap, "post_json", return_value={"result": result}):
+                with self.assertRaises(ap.Refusal):
+                    ap.tool("publish_paper", {}, self.key)
+
+    def test_real_default_control_and_mocked_http(self):
+        self.snapshot()
+        _git_run(self.root, "update-ref", ap.DEFAULT_CONTROL_REF, "control")
+        calls = []
+
+        def reply(request, timeout):
+            calls.append(request.full_url)
+            if request.full_url == ap.ENDPOINT:
+                params = json.loads(request.data)
+                command = "curl https://storage.googleapis.com/slot -F file=@paper.pdf"
+                value = command if params["params"]["name"] == "get_upload_instructions" else self.success
+                response = {"jsonrpc": "2.0", "id": params["id"],
+                            "result": {"content": [{"type": "text", "text": value}]}}
+                return io.BytesIO(json.dumps(response).encode())
+            self.assertEqual(json.loads(self.pending.read_text())["outcome"], "pending")
+            self.assertIsNone(request.get_header("Authorization"))
+            self.assertIn((self.root / "papers" / self.paper / "paper.pdf").read_bytes(), request.data)
+            return io.BytesIO(b'{"pdfId":"0123456789abcdef"}')
+
+        with mock.patch.object(ap, "ROOT", self.root), mock.patch.object(ap.OPENER, "open", side_effect=reply):
+            ap.main(self.args[:4] + self.args[-2:])
+        self.assertEqual(calls, [ap.ENDPOINT, "https://storage.googleapis.com/slot", ap.ENDPOINT])
+        self.assertTrue(json.loads(self.result.read_text())["published"])
+        self.assertNotIn(self.key, self.out.getvalue() + self.err.getvalue() + self.result.read_text())
+        self.assertNotIn("curl", self.out.getvalue() + self.err.getvalue() + self.result.read_text())
+
+    def test_result_created_after_preflight_is_preserved(self):
+        self.snapshot()
+
+        def compete(*args):
+            self.result.write_text("unrelated")
+            return self.success
+
+        with mock.patch.object(ap, "upload", return_value="1234abcd"), mock.patch.object(ap, "tool", side_effect=compete):
+            with self.assertRaisesRegex(ap.Refusal, "receipt storage failure"):
+                self.attempt()
+        self.assertEqual(self.result.read_text(), "unrelated")
+        self.assertEqual(json.loads(self.pending.read_text())["outcome"], "unknown")
+        self.retry_blocked()
+
+    def test_storage_failures_do_not_erase_interlock(self):
+        for i, failed in enumerate(("initial", "pending", "result", "both")):
+            with self.subTest(failed=failed):
+                self.snapshot(str(i))
+                replace, link = os.replace, os.link
+
+                def fail_write(operation, src, dst, **kwargs):
+                    if failed == "initial" or (self.pending.exists() and (
+                            failed == "both" or (failed == "result" and dst == self.result.name)
+                            or (failed == "pending" and dst == self.pending.name))):
+                        raise OSError(self.key)
+                    return operation(src, dst, **kwargs)
+
+                def upload(*args, **kwargs):
+                    self.assertEqual(json.loads(self.pending.read_text())["outcome"], "pending")
+                    return "1234abcd"
+
+                with mock.patch.object(os, "replace", side_effect=lambda *a, **kw: fail_write(replace, *a, **kw)), \
+                        mock.patch.object(os, "link", side_effect=lambda *a, **kw: fail_write(link, *a, **kw)), \
+                        mock.patch.object(ap, "upload", side_effect=upload) as send, \
+                        mock.patch.object(ap, "tool", return_value=self.success) as publish:
+                    with self.assertRaises(ap.Refusal) as caught:
+                        self.attempt()
+                self.assertNotIn(self.key, str(caught.exception))
+                if failed == "initial":
+                    send.assert_not_called()
+                    publish.assert_not_called()
+                    self.assertFalse(self.pending.exists())
+                    continue
+                publish.assert_called_once()
+                self.assertIn("receipt storage failure", str(caught.exception))
+                self.assertIn(json.loads(self.pending.read_text())["outcome"], ("pending", "unknown"))
+                if failed == "pending":
+                    self.assertEqual(json.loads(self.result.read_text())["outcome"], "unknown")
+                    self.result.unlink()
+                self.retry_blocked()
 
 
 if __name__ == "__main__":
