@@ -23,8 +23,8 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | --- | ---: | ---: | ---: |
 | Registered results | 797 | 853 | 853 |
 | Barriers | 309 | 336 | 336 |
-| Lean modules | 379 | 398 | 398 |
-| Manifest theorems and lemmas | 5,336 | 5,685 | 5,685 |
+| Lean modules | 379 | 398 | 402 |
+| Manifest theorems and lemmas | 5,336 | 5,685 | 5,777 |
 | Benchmark status changes in the phase | — | 0 | 0 |
 
 ## 3. Package ledger
@@ -32,15 +32,18 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | Package | Target claim | Strongest prior result | Change so far | Evidence | Source SHA | Objection or review | Formal declaration | Next missing step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A · Efficient/ | One computable partition with label cost polynomial in the numerical index | LS-39, exhaustive search at exp(Θ(m log log m)) | Block selection by conditional expectations for zero background and every bounded post-selected integer pattern | Paper proof, Finite certificate for examples | `88ea2dba` | [Cost accepted](../../reviews/phase85/A-complexity.md) at `1054a5c8`, [method accepted with minor revisions](../../reviews/phase85/A-review.md) at `fa6270e5` | — | Reconcile blind reconstruction and compare with B, C and E |
-| B · Formal/ | For almost every ω under the Phase 84 law, `NormalIn 3 (Ureal ω)` | LS-40, frequency −1 only | none | Open | — | — | — | Every nonzero integer frequency |
+| B · Formal/ | Absolute normality under the Phase 84 law | LS-40, frequency −1 only | One event for all integer bases ≥ 2 and all bounded nonconstant integer patterns | Kernel-verified | `62ae1118` → `49900a7d` | Independent scope review pending | [Phase85Patterns.ae_patterns](../../NormalityChecker/Phase85Patterns.lean) | Check A/B interface. The law gives no deterministic path |
 | C · Common/ | One labelling for ln 2, ln 3 and π, all proper unions | LS-42, one series at a time | none | Open | — | — | — | Common index shells and window |
-| D · Mixed/ | Joint absolute normality for every triple of bounded nonconstant integer patterns after one labelling | LS-42 treats separate sources | Draft derives the mixed estimate on common shells and proposes a separate deterministic algorithm | Open for proofs and cost, Finite certificate for controls | `990aa3e1` → `dd80b387` | Proof and complexity reviews pending | — | Compare C's law and verify coverage of mixed tests independently of A |
+| D · Mixed/ | Joint absolute normality for every triple of bounded nonconstant integer patterns after one labelling | LS-42 treats separate sources | Draft derives the mixed estimate on common shells and proposes a separate deterministic algorithm | Open for proofs and cost, Finite certificate for controls | `990aa3e1` → `dd80b387` | [Cost review](../../reviews/phase85/D-complexity.md) requires revisions | — | Specify periodic window lengths, derivative and precision bounds, then recheck |
 | E · Field/ | Decidable normality on a symbolic computable field | LS-33, LS-39 §6, BA-330 | none | Open | — | — | — | Presentation and decision procedure |
-| F · Recombination/ | One new inequality for unchanged ln 2 | LS-41 and GF-322 | Proposed two-series obstruction at each sufficiently large selected scale, with rational targets 1 and 1/3 | Open pending review | `860efca4` → `37e8db6d` | Surrogates violate initialization. No original-digit bound | — | A positive proportion of starts away from the seam using the actual numerators |
+| F · Recombination/ | One new inequality for unchanged ln 2 | LS-41, GF-322, GF-545 and BA-334 | Coprime substitutes on both sides at each sufficiently large selected scale separately | Paper proof and Finite certificate | `37e8db6d` → `3ff3a7f2` | [Review](../../reviews/phase85/F-review.md) R1–R5 addressed. No original-digit bound | — | Paused. A quantitative count from initialized updates remains open |
 | G · ReleaseEng/ | Publisher repair and controlled release of the corrected sequel | Phase 84 recheck: REVISE on four findings | Linux-only live path, 77 offline tests in both modes and ten synthetic dry runs reported by builder | Finite certificate | `2f1bc09e` → `d2c6f6e2` | Engineering and artifact reviews pending | — | Verify repairs and final build. Decisions received privately, no upload |
 | H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | Baseline audit reports zero discrepancies | Finite certificate | `0d2aca3c` → `1f691a5b` | Independent review pending | — | Repeat comparisons at the final verification commit |
 
 ## 4. Correction history
+
+- **22 December 2026.** The [blind A reconstruction](../../reviews/phase85/A-independent.md) supports the potential and asymptotic bit count. The old stage-32 onset does not transfer. A derives a new bound. On Hail at `6c6be766`, unit sync and check, the 9,452-job build, the axiom audit (255 declarations in the four new modules), index refresh and 27 verification-tier tests passed. The index update at `c91a9ebd` adds 92 public theorems and lemmas. Final verification is pending.
+- **22 December 2026.** F now attributes the literal synchronized pair and translation to earlier work and separates the two feasibility problems. Exact initial denominator valuations were added to the checker. Both Hail modes matched SHA-256 `16ea762d45e1df0caad80be41327f03a3627525671fbe6660f5a163479eec9cc`.
 
 - **22 December 2026.** At `1f691a5b`, the branch was 298 commits ahead of main and zero behind. The read-only merge returned the same tree as the branch. The portal count rose from 594 to 598 because [markdown_files](../../scripts/portal.py) includes all four dispatch briefs under docs but omits nested Phase 85 notes. The inherited BC-08 strict upper bound follows from [Zeilberger and Zudilin's stated bound](https://arxiv.org/abs/1912.06345). No benchmark label changed.
 
