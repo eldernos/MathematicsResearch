@@ -11,14 +11,13 @@ here is an asymptotic theorem, and none concerns the digits of ln 2, pi^2 or
 zeta(3) beyond the finitely many positions actually computed.
 """
 
-import cmath
 import itertools
 import math
 import sys
 from fractions import Fraction as Fr
 
 QUICK = "--quick" in sys.argv[1:]
-PREC = 160 if QUICK else 400          # bits of every certified enclosure
+PREC = 160 if QUICK else 400          # target for the seven identity comparisons
 CHECKS = 0
 
 
@@ -73,12 +72,13 @@ class I:
         return self.c + self.r
 
 
-def agree(x, y):
-    """Return log2 of the certified bound on |x - y| after checking consistency."""
+def agree(x, y, bits=PREC):
+    """Check overlap and an absolute error target separately, by rational arithmetic."""
     d = abs(x.c - y.c)
     rad = x.r + y.r
     require(d <= rad, "enclosures disagree")
-    return math.log2(rad)
+    require(d + rad < Fr(1, 2 ** bits), "difference exceeds target")
+    return -bits
 
 
 def series(term, n_max, tail):
@@ -158,13 +158,15 @@ e_T = agree(Ttot, Z3 * Fr(7, 8) - PI2 * Ltot * Fr(1, 12) + Ltot * Ltot * Ltot * 
 e_pi2 = agree(PI2, 12 * Dtot + 6 * Ltot * Ltot)
 e_z3 = agree(Z3, Fr(8, 7) * (Ttot + Ltot * Dtot + Ltot * Ltot * Ltot * Fr(1, 3)))
 print(f"identities (certified enclosures, {PREC}-bit target, {M} dyadic terms + tail <= 2^-{M}):")
-print(f"  L = 2 atanh(1/3): |diff| <= 2^{e_L:.1f}")
-print(f"  D = pi^2/12 - L^2/2: |diff| <= 2^{e_D:.1f}")
-print(f"  T = 7 zeta(3)/8 - pi^2 L/12 + L^3/6: |diff| <= 2^{e_T:.1f}")
-print(f"  pi^2 = 12 D + 6 L^2: |diff| <= 2^{e_pi2:.1f}")
-print(f"  zeta(3) = (8/7)(T + L D + L^3/3): |diff| <= 2^{e_z3:.1f}")
+print(f"  L = 2 atanh(1/3): |diff| < 2^{e_L}")
+print(f"  D = pi^2/12 - L^2/2: |diff| < 2^{e_D}")
+print(f"  T = 7 zeta(3)/8 - pi^2 L/12 + L^3/6: |diff| < 2^{e_T}")
+print(f"  pi^2 = 12 D + 6 L^2: |diff| < 2^{e_pi2}")
+print(f"  zeta(3) = (8/7)(T + L D + L^3/3): |diff| < 2^{e_z3}")
+scale = 10 ** 15
+lo, hi = math.floor(PI2.lo() * scale), math.ceil(PI2.hi() * scale)
 print(f"  (pi by Machin, zeta(3) by the Apery series, L by atanh(1/3); "
-      f"pi^2 lies in [{float(PI2.lo()):.15f}, {float(PI2.hi()):.15f}])")
+      f"pi^2 lies in [{lo // scale}.{lo % scale:015d}, {hi // scale}.{hi % scale:015d}])")
 
 # Rational-weight series: pi^2 = 12 sum H_n/(n 2^n), zeta(3) = (8/7) sum H_n^2/(n 2^n).
 # Tail bound: H_n <= n, so H_n^k/n <= n for k <= 2, and sum_{n>M} n 2^-n = (M+2) 2^-M.
@@ -177,8 +179,8 @@ for n in range(1, M + 1):
 tail = Fr(M + 2, 2 ** M)
 e_h1 = agree(I(12 * sH, 12 * tail).rnd(), PI2)
 e_h2 = agree(I(Fr(8, 7) * sH2, Fr(8, 7) * tail).rnd(), Z3)
-print(f"  pi^2 = 12 sum H_n/(n 2^n): |diff| <= 2^{e_h1:.1f}; "
-      f"zeta(3) = (8/7) sum H_n^2/(n 2^n): |diff| <= 2^{e_h2:.1f}")
+print(f"  pi^2 = 12 sum H_n/(n 2^n): |diff| < 2^{e_h1}; "
+      f"zeta(3) = (8/7) sum H_n^2/(n 2^n): |diff| < 2^{e_h2}")
 
 # Exact coefficient identities behind the rational series (Cauchy products):
 #   [x^n] (Li2 + l^2/2) = H_n/n,   [x^n] (Li3 + l Li2 + l^3/3) = H_n^2/n,  l = -log(1-x).
@@ -330,8 +332,7 @@ require(all((zab[i] - za[i] - zb[i]).is_zero() for i in range(3)), "additive all
 print("  disjoint S,R: P^tri(S+R)-P^tri(S)-P^tri(R) = 12 L(S)L(R); "
       "Z^tri cross = (8/7)(L(S)D(R)+L(R)D(S)+L(S)L(R)(L(S)+L(R))); additive allocation exact")
 
-# 2c. Inclusion-exclusion: for f with deg f = k and f(0) = 0, sum over nonempty I of
-# (-1)^(A-|I|) f(alpha_I) = f(all) when A > k.  Check the endpoint rows.
+# 2c. For deg f < A the alternating sum over all subsets vanishes.
 def incl_excl(A, comp_index, build):
     nvv = 3 * A
     vv = [P.var(nvv, i) for i in range(nvv)]
@@ -492,7 +493,7 @@ def predicted_rows(A, sets, construction):
 def check_family(A, sets, construction):
     rows, consts, nvv, nfree = family_system(A, sets, construction)
     ker = nullspace(rows, 3 * len(sets))
-    pred = nullspace(predicted_rows(A, sets, construction), 3 * len(sets)) if True else None
+    pred = nullspace(predicted_rows(A, sets, construction), 3 * len(sets))
     require(len(ker) == len(pred), "criterion dimension")
     for vec in pred:
         for r in rows:
@@ -519,9 +520,15 @@ NAMES = ("ln2", "pi^2", "zeta(3)")
 print("exceptional characters (generic: L, D, T independent symbols; criterion of README section 5 "
       "compared exactly):")
 for construction in ("tri", "add"):
+    require(check_family(1, [{0}], construction) == (3, 3, [True] * 3), "all labels")
+    print(f"  {construction} all labels: kernel dim 3, value rank 3")
     for A in (2, 3, 4):
         sets = proper_unions(A)
         kdim, vdim, vis = check_family(A, sets, construction)
+        require(all(set(range(A)) - s in sets for s in sets), "complement closure")
+        if construction == "tri":
+            require((kdim, vdim) == {2: (1, 1), 3: (5, 2), 4: (17, 3)}[A]
+                    and vis == [i < A - 1 for i in range(3)], "triangular pairs")
         seen = ",".join(n for n, f in zip(NAMES, vis) if f) or "none"
         print(f"  {construction} A={A} atoms, all {len(sets)} proper unions: kernel dim {kdim}, "
               f"value rank {vdim}, visible rows: {seen}")
@@ -613,9 +620,9 @@ for A, name, target in ((3, "pi^2", PI2), (4, "zeta(3)", Z3)):
             tt = sum((X[a][2] for a in Iset), I(0))
             val = 12 * dd + 6 * ll * ll if A == 3 else Fr(8, 7) * (tt + ll * dd + ll * ll * ll * Fr(1, 3))
             acc = acc + val * ((-1) ** (A - 1 - k))
-    e_ = agree(acc, target)
+    e_ = agree(acc, target, PREC + 1)
     print(f"toy residue-class partition, {A} atoms: alternating sum of {2 ** A - 2} triangular "
-          f"{'P' if A == 3 else 'Z'}-values equals {name} within 2^{e_:.1f}")
+          f"{'P' if A == 3 else 'Z'}-values vs {name}: |diff| < 2^{e_}")
 
 Sx = [atom_sums(2, 0, s) for s in (1, 2, 3)]
 Rx = [atom_sums(2, 1, s) for s in (1, 2, 3)]
@@ -624,9 +631,9 @@ Padd = lambda x: 12 * x[1] + 6 * Ltot * x[0]
 cross = Ptri([a + b for a, b in zip(Sx, Rx)]) - Ptri(Sx) - Ptri(Rx)
 agree(cross, 12 * Sx[0] * Rx[0])
 agree(Padd(Sx) + Padd(Rx), PI2)
-print(f"toy complementary pair (m = 1 mod 4 | m = 3 mod 4): P^tri(S)={float(Ptri(Sx).c):.12f}, "
+print(f"toy complementary pair (m = 1 mod 4 | m = 3 mod 4, approximate): P^tri(S)={float(Ptri(Sx).c):.12f}, "
       f"P^tri(R)={float(Ptri(Rx).c):.12f}, defect 12 L(S)L(R)={float(cross.c):.12f}; "
-      f"P(S)+P(R)=pi^2 exactly (enclosure)")
+      f"|P^add(S)+P^add(R)-pi^2| < 2^-{PREC}")
 
 
 # ------------------------------------------------ 5. prefix boundary (toy scale)
@@ -639,6 +646,7 @@ def floor_iv(x):
 def prefix(gamma, delta, b, kmax):
     """Largest k <= kmax with floor(b^k gamma) = floor(b^k (gamma - delta))."""
     y = gamma - delta
+    require(floor_iv(gamma) == floor_iv(y), "integer parts")
     best = 0
     for k in range(kmax + 1):
         if floor_iv(gamma * Fr(b) ** k) == floor_iv(y * Fr(b) ** k):
@@ -666,9 +674,20 @@ for m0 in m0s:
     dD = I(packet_sum(2, lambda m: m % 4 == m0 % 4, start=m0), Fr(1, 2 ** M)).rnd()
     dT = I(packet_sum(3, lambda m: m % 4 == m0 % 4, start=m0), Fr(1, 2 ** M)).rnd()
     require(dL.lo() >= Fr(1, 2 ** m0 * m0) and dL.hi() <= Fr(2, 2 ** m0 * m0), "delta_L bounds")
+    h, a, c = Fr(0), Fr(0), Fr(0)
+    for n in range(1, M + 1):
+        h += Fr(1, n)
+        if n >= m0 and (n - m0) % 4 in (0, 1):
+            a += h / (n * 2 ** n)
+            c += h ** 2 / (n * 2 ** n)
+    l_sel = Ltot - dL
     deltas = {"ln2": (Ltot, dL),
               "pi^2(add)": (PI2, 12 * dD + 6 * Ltot * dL),
               "pi^2(tri)": (PI2, 12 * dD + 6 * dL * (2 * Ltot - dL)),
+              "pi^2(harm)": (PI2, 12 * I(a, tail)),
+              "zeta3(harm)": (Z3, Fr(8, 7) * I(c, tail)),
+              "zeta3(tri)": (Z3, Fr(8, 7) * (dT + dL * Dtot + l_sel * dD
+                             + dL * (Ltot * Ltot + Ltot * l_sel + l_sel * l_sel) * Fr(1, 3))),
               "zeta3(add)": (Z3, Fr(8, 7) * (dT + Ltot * dD + Ltot * Ltot * dL * Fr(1, 3)))}
     parts = []
     for name, (g, dl) in deltas.items():
@@ -676,8 +695,13 @@ for m0 in m0s:
         for b in (2, 10):
             Jb = ilog_b_inv(dl, b)
             cpb = prefix(g, dl, b, Jb + 3)
-            require(cpb <= Jb, "cp <= J")
-            parts.append(f"{name} b={b}: J={Jb} cp={cpb}")
+            digits = floor_iv(g * b ** Jb)
+            z = 0
+            while z < Jb and digits % b == 0:
+                z += 1
+                digits //= b
+            require(Jb - z - 1 <= cpb <= Jb, "zero-run bound")
+            parts.append(f"{name} b={b}: J={Jb} z={z} cp={cpb}")
     print(f"  m0={m0}: " + "; ".join(parts))
 
 # Weyl comparison and the head-oblivious model -delta (b = 2, h = 1, eps = 1/4, beta = 1/2).
@@ -685,49 +709,28 @@ m0 = 125
 dL = I(packet_sum(1, lambda m: m % 4 == m0 % 4, start=m0), Fr(1, 2 ** M)).rnd()
 J2 = ilog_b_inv(dL, 2)
 eps, beta = Fr(1, 4), Fr(1, 2)
-Jp = J2 - math.ceil(math.log2(2 * math.pi / float(eps))) - 1
-y = Ltot - dL
-
-
-def e1(x):
-    f = x - math.floor(x)
-    return cmath.exp(2j * math.pi * float(f))
-
-
-S_orig = S_model = S_sub = 0
-worst = 0.0
+# 2^4 < 2*pi/eps <= 2^5. Certify via Lipschitz, even when n exceeds PREC.
+require(16 * eps < 2 * PI.lo() and 2 * PI.hi() <= 32 * eps, "clock rounding")
+Jp = J2 - 5
+require(Jp == 126, "comparison horizon")
+require(2 * PI.hi() * 2 ** (Jp - 1) * dL.hi() <= eps, "all first J' phases")
 n_hi = 3 * J2
-lower_ok = True
-for k in range(n_hi):
-    p2 = Fr(2) ** k
-    S_orig += e1(Ltot.c * p2)
-    S_sub += e1(y.c * p2)
-    S_model += e1(-dL.c * p2)
-    n = k + 1
-    if n <= Jp:
-        worst = max(worst, abs(S_orig - S_sub) / n)
-    lower = float(min(n, Jp) * (1 - eps) - max(0, n - Jp))
-    if abs(S_model) < lower - 1e-9:
-        lower_ok = False
-    if abs(S_model) / n <= float(beta):
-        require(n * (1 + float(beta)) >= float(Jp * (2 - eps)) - 1e-9, "head-oblivious threshold")
-require(worst <= float(eps), "Weyl comparison below J'")
-require(lower_ok, "model lower bound")
-print(f"  Weyl (b=2,h=1,m0={m0}): J={J2}, J'={Jp}; max_(n<=J') |A_n(L(S)) - A_n(ln2)| = {worst:.3e} <= 1/4;"
-      f" model -delta: |n A_n| >= J'(1-eps)-(n-J')+ for all n < {n_hi} (float)")
+for n in range(1, n_hi + 1):
+    lower = min(n, Jp) * (1 - eps) - max(0, n - Jp)
+    require((lower + max(0, n - Jp)) / min(n, Jp) + eps >= 1, "transfer")
+    if n * (1 + beta) < Jp * (2 - eps):
+        require(lower > n * beta, "early onset excluded")
+print(f"  Weyl (b=2,h=1,m0={m0}): J={J2}, J'={Jp}; phase distance <= 1/4 through J' terms;"
+      f" model bound min(n,J')(1-eps)-max(0,n-J') tested in transfer for 1 <= n <= {n_hi}")
 
-
-# Constant control: if the endpoint triple were rational, e.g. (1, 1/3, 0), an
-# exceptional row eta.gamma would have a non-vanishing average along 2^n.  The
-# exceptional rows therefore behave exactly like the constant they equal.
+# A pair of conjugate nontrivial cube roots sums to -1.
 ctrl = []
 for eta in ((1, 0, 0), (0, 1, 0), (1, 1, 0)):
-    val = Fr(eta[0]) + Fr(eta[1], 3)
-    n_avg = 600
-    tot = sum(cmath.exp(2j * math.pi * float((val * 2 ** k) % 1)) for k in range(n_avg)) / n_avg
-    exact = {(1, 0, 0): 1.0, (0, 1, 0): -0.5, (1, 1, 0): -0.5}[eta]
-    require(abs(tot.real - exact) < 1e-9 and abs(tot.imag) < 1e-9, "rational control average")
-    ctrl.append(f"eta={eta}: {tot.real:+.3f}")
+    residues = [(3 * eta[0] + eta[1]) * 2 ** k % 3 for k in range(600)]
+    require(residues.count(1) == residues.count(2), "conjugate counts")
+    avg = Fr(residues.count(0) - residues.count(1), len(residues))
+    require(avg == (1 if eta[1] == 0 else Fr(-1, 2)), "rational control average")
+    ctrl.append(f"eta={eta}: {avg}")
 print("constant control (rational triple (1,1/3,0), b=2, 600 terms): exceptional-row averages " + ", ".join(ctrl))
 
 

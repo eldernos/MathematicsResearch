@@ -1,35 +1,96 @@
-# Phase 86 E · Hail replay of the endpoint checker
+# Phase 86 E · Hail replay of the repaired endpoint checker
 
-Base `17e083832c2c20e5dfa7fa2a28b810eeb9a65f41`. The three files were copied
-over private SSH into a fresh `mktemp -d` directory on Hail, run with `python3 -I`,
-compared byte for byte with `cmp`, and the directory was removed afterwards.
-Nothing else from the repository was present. This is a finite replay only.
+**Finite certificate.** Repair base `4e36506bb18782fcc718e02d8ee2b4db455e0a22`.
+The [E review replay](../../../reviews/phase86/E-review.md) concerns the
+earlier checker. The following results apply to the replacement blobs.
+Private Hail scratch, Linux 7.0.0-43-generic, Python 3.14.4. Only the
+checker and two transcripts were required. The comparison used raw LF
+Git blobs, with each process in a separate empty directory.
 
-| Item | Value |
+| File | Git blob |
 | --- | --- |
-| Host | Hail, Linux 7.0.0-43-generic, Python 3.14.4 |
-| `checker.py` SHA-256 | `73f227c6ab1488c2bbedab171ac5621750e2cf19210a6573b9b97fb117202bd9` |
-| `expected_output.txt` SHA-256 (LF) | `85fcf2a778510372468c4e9f6ba15d2e40b810658538371e1461647b33659449` |
-| `expected_output_quick.txt` SHA-256 (LF) | `4364f575bafe0a94eefc267a95bb55acd19ffec83ac269742f27371fc79c375b` |
+| [checker.py](checker.py) | `1674caf00e09404cc382bd1f66ed7f8bff44e0cd` |
+| [Full output](expected_output.txt) | `6cf8873a263c0c46de3a333e74e6652aed30b747` |
+| [Quick output](expected_output_quick.txt) | `a6ff7590de0e6272f784bf17a9ddd860655e1b48` |
 
-| Flags | Mode | Exit | Output | Time | Checks |
-| --- | --- | --- | --- | --- | --- |
-| none | full | 0 | identical | 53 s | 48,965 |
-| none | `--quick` | 0 | identical | 3 s | 17,248 |
-| `-O` | full | 0 | identical | 61 s | 48,965 |
-| `-O` | `--quick` | 0 | identical | 4 s | 17,248 |
+~~~text
+00ae30343e2e19c450a55d6197c1348330a306f923f793dc54f69afc1ba0300d  checker.py
+7b8d0ed86126cc319ca72e513870cb1937cc52aaeca94cf300f46b50917faff1  expected_output.txt
+f5a32179d404b008ae9baebb2378bdef29aef12b064fb5fd6d817802c0560650  expected_output_quick.txt
+~~~
 
-The same four runs also match on the Windows host, Python 3.12.2, after
-normalizing CRLF.
+| Command in empty child directory | Exit | Checks | Byte comparison |
+| --- | --- | --- | --- |
+| `python3 -I -B ../checker.py` | 0 | 64,506 | full match |
+| `python3 -I -B -O ../checker.py` | 0 | 64,506 | full match |
+| `python3 -I -B ../checker.py --quick` | 0 | 24,578 | quick match |
+| `python3 -I -B -O ../checker.py --quick` | 0 | 24,578 | quick match |
 
-Command used (from `notes/phase86/Endpoints`):
+Replay from the directory containing the three blobs on Linux.
 
 ~~~sh
-D=$(ssh hail 'mktemp -d /tmp/p86E.XXXXXX')
-scp -q checker.py expected_output.txt expected_output_quick.txt hail:"$D"/
-ssh hail "cd $D && sha256sum checker.py expected_output*.txt &&
-  for f in '' '-O'; do for m in '' '--quick'; do
-    exp=expected_output.txt; [ -n \"\$m\" ] && exp=expected_output_quick.txt
-    python3 -I \$f checker.py \$m > out.txt; echo rc=\$? \$f \$m; cmp out.txt \$exp && echo MATCH
-  done; done; cd / && rm -rf $D"
+set -eu
+sha256sum checker.py expected_output*.txt
+for mode in full quick optfull optquick; do
+  mkdir "$mode"
+  (
+    cd "$mode"
+    case "$mode" in opt*) f=-O;; *) f=;; esac
+    case "$mode" in *quick) m=--quick; e=_quick;; *) m=; e=;; esac
+    python3 -I -B $f ../checker.py $m > out
+    cmp out "../expected_output${e}.txt"
+    tail -1 out
+    sha256sum out
+  )
+done
+~~~
+
+**Failure injection.** Separately, on Hail under `-I -B -O`, execute
+the checker prefix before `def series(` and put
+`e = Fr(1, 2**PREC)`. The overlapping inputs
+`agree(I(0, 3*e/4), I(e/2))` raised `difference exceeds target` as
+required, despite the radius sum alone being below the threshold.
+The disjoint inputs `agree(I(0), I(e/2))` raised `enclosures disagree`
+even though the distance was below threshold.
+
+The integer exponent bounds use rational inequalities. The printed π²
+endpoints are rounded outward. The decimal toy values are approximate.
+Quick mode skips the four-atom stride sample and ζ(3) minimality search.
+No replay establishes asymptotic normality, a selector implementation,
+or a digit law for a total.
+
+## Harmonic freezing control
+
+This separate Hail run with `python3 -I -B -O -` returned
+`1 8 9` and `2 4 9` (degree, shift, slot count). Integral comparison
+encloses the logarithm as indicated. The polynomial is increasing on
+the tested interval, so checking both endpoints suffices.
+
+~~~python
+from fractions import Fraction as F
+N, W = 3**7, 3
+H = [F(0)]
+for i in range(1, 3*N+1):
+    H.append(H[-1] + F(1, i))
+R = H[N]
+for d in (1, 2):
+    h = 0
+    while 2**(h+1)*R**d <= N:
+        h += 1
+    if not 2**h*R**d <= N < 2**(h+1)*R**d:
+        raise ValueError("clock")
+    P = lambda z: z**d - z**(d-1)
+    count = 0
+    for x in (N+100, 2*N, 3*N-100):
+        B = 2*((x-h)//2)
+        for i in range(W):
+            m = B-1-2*i
+            exact = 2**(x-m)*(P(H[m])/m + P(H[m+1])/(2*(m+1)))
+            # H[x] - R <= log(x/N) <= H[x] - R + 1/N
+            for z in (H[x], H[x] + F(1, N)):
+                frozen = 2**(x-m)*F(3, 2*x)*P(z)
+                if abs(exact-frozen) > F(10*2**(1+2*i)*(1+h+W), N):
+                    raise ValueError("freeze")
+            count += 1
+    print(d, h, count)
 ~~~
