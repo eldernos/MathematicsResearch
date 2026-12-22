@@ -497,138 +497,292 @@ value must be normal in that base, since all its nonzero multiples occur.
 
 ## 6. A deterministic joint partition
 
-For the cube-root schedule with zero background there is also a single
-computable partition satisfying both statements with $F$ the field
-generated over the rationals by **all** the indicated totals. Here is
-a direct construction with polynomial bit cost in the numerical odd index
-$m$. This is a paper algorithm, separate from any marginal selector.
-It instantiates [A2–4](../../../docs/phase85-potentials.md) on mixed
-tests, including the growing finite lists needed for the periodic argument.
+**Paper proof.** With $C=\{0\}$ and $F$ generated over the rationals by
+all the totals of §1, one computable partition satisfies both statements
+of §1. Its bit time and space from a cold start are polynomial in the
+numerical positive odd index $m$. We adapt
+[A2–4](../../../docs/phase85-potentials.md) to one list of mixed tests.
+The scoring rules and windows differ from those of
+[Package A](../Efficient/README.md). Whether the two algorithms give
+identical labels at every index remains open here. Different rules
+alone do not exhibit an index where the labels differ.
 
-At stage $r$ freeze earlier shells. Use the same auxiliary independent
-uniform product on the current full blocks and the same remainder.
-Use the following finite list, in lexicographic order where choices matter.
+### Shells and tests
 
-1. Take $2\le b\le r$, both source types of §1, $1\le p,M\le K$
-   in the periodic case, $p=M=1$ otherwise. Use $1\le d\le K$ scalar
-   input coordinates, each assigned a radix in $[2,K]$ and in the
-   periodic case a residue in $[0,p)$. In the ordinary case choose a
-   common logarithm or pair convention at 5. Use the **minimum assigned**
-   radix as clock. Take all $d w$ entries of the active columns in
-   $[-K,K]\cap\mathbb Z$. Unneeded slower inputs must be omitted when
-   representing a particular test. A template can add coordinates itself.
-2. Take the first $r$ binary strings in length-lexicographic order for
-   each input dimension. Decode a finite list of endpoint symbols, two
-   integer polynomials in these symbols and the inputs, then a cutoff
-   exponent $j$. Use the total template of §5. To be specific use unary
-   naturals (ones terminated by zero), list counts first, endpoint codes
-   $(0,q)$ for logarithms, $(1,5)$ for Machin and $(2,q,p,a)$ for
-   periodic totals with valid indices. Encode polynomials by a term
-   count followed by terms, each a signed coefficient (even code $2n$
-   for $n\ge0$, odd $-2n-1$ for $n<0$) followed by all natural exponents
-   in endpoint then input order. Invalid strings or trailing bits give
-   zero. This covers every needed test eventually, since coefficient
-   denominators can be cleared, integer frequencies included in the
-   numerator, and a polynomial represented with denominator 1.
-3. Compute $s$ by powers. Scan $0\le n\le 3NK$ using
-   $q^N\le b^n<q^{3N}$, and find the largest even $B$ with
-   $q^{s+B}\le b^n$ on that shell. These bounds follow from
-   $\alpha\ge1/K$ and $s\le N$. Use §2 cuts exactly, including equality.
-   Empty lists or prefixes contribute zero. Use grid prefix lengths
-   $\lfloor j' A/r\rfloor$, $0\le j'\le r$, for each ordered list of
-   $A$ retained observations, removing duplicates.
+Set $\lambda(1)=0$. For $m>1$ find the largest $R$ with $3^R\le m$
+by integer powers. Compute shells $r=1,\ldots,R$ in order, keeping all
+earlier labels fixed. In each use $N=3^r$, $K=\max(3,\lfloor\sqrt[3]r\rfloor)$
+by integer cubes, $w=\lfloor K/3\rfloor$, $B_0=\lfloor N/w\rfloor$ and
+$t=N\bmod w$. The $B_0$ full blocks of §1 have independent uniform
+permutations under the auxiliary law. Assign label $j$ at $3N-2t+2j$
+for $0\le j<t$. Select the full blocks below and use each label at
+every source. There are no base tests at $r=1$, and $w=1$ through
+$r=215$. The same rules apply to these shells.
 
-**Rational phase rule.** For every completion use the exact rational
-slot sums. For each described total take the rational partial sum through
-the least $t\ge0$ with
-$16\cdot2^{-t} K^{3N}(1+B_*)\le1/D_*$, where here $D_*$
-is the least power of two at least $4096r$ and $B_*$ bounds the sum
-of absolute endpoint derivatives of the template. For a computable bound
-take for each polynomial the sum over terms of absolute coefficient times
-$(1+k)(16K+1)^k$ where $k$ is the term's total degree,
-calling the two sums $B_P,B_Q$.
-All arguments including partials are bounded by $16K$ by §2.
-Use $B_*=B_P(7/a+17B_Q/a^2)$ from the cutoff formula.
-All endpoint tails satisfy the displayed geometric bound. The turn error
-is thus at most $1/D_*$. Evaluate the resulting fraction exactly, including
-cutoff ties, and reduce turns modulo one by floor. Approximate $\pi$ by
-the paired sum with least cutoff satisfying $16\cdot2^{-t}\le1/(2D_*)$.
-Round radians down on the $1/D_*$ grid. Evaluate the imaginary exponential
-by Taylor through the least degree $k\ge7$ with
-$7^{k+1}/(k+1)!\le1/D_*$ and round components down on that grid.
-The argument is in $[0,7]$, and the integral remainder is bounded by
-the stated term. Turn, angle, rounding, Taylor and final component errors
-sum to at most $13/D_*$ in complex modulus. This adapts the
-[LS-39 §2](../../phase84/Computable/README.md) precision rule.
-Call the result $\widehat U_n$, of modulus at most 2.
+For each base $2\le b\le r$ and dimension $1\le d\le K$ use ordered
+scalar inputs, allowing repetition. Each input has a radix in $[2,K]$
+and one integer entry in $[-K,K]$ for every label below $w$, including
+all constant choices. It sums its own weight times that entry at the
+common label. Earlier shells use only these labels by monotonicity.
+Use both lists below, with the minimum assigned radix $q$ as clock.
 
-**Selection.** Number full blocks $1,\ldots,B_0$ and let $s_n,t_n$
-count those starting by $l,u$. With $\mathcal G_i$ revealing the first
-$i$ blocks, center $\widehat U_n$ exactly at $\mathcal G_{s_n}$ under
-the auxiliary law. For each test and grid prefix sum these centered
-increments and let $M_{i,h}$ be its conditional expectation at
-$\mathcal G_i$, with $h$ indexing all test-prefix pairs. Start at zero.
-For each block in order try every permutation, evaluate
-$\Phi_i=\sum_h |M_{i,h}|^2$, and freeze the lexicographically first
-minimizer (labels in slot order). To evaluate a forecast, use zero for
-$i\le s_n$ by the tower property. Otherwise subtract the lower average
-from the average at $i$, the latter just the phase for $i\ge t_n$.
-Compute these averages by enumerating **whole** still hidden blocks
-through $t_n$ from the respective conditioning index, preserving all
-known blocks at that index. In particular the lower average undoes the
-trial choices after $s_n$. Coincident cuts give zero. Later blocks do
-not occur. Recompute shells $1$ through the queried shell in order.
-Index 1 is fixed separately.
+* **Ordinary.** Set $p=M=1$ and $L=K$. Use the logarithm weights,
+  taking both choices of a single convention at 5 for the whole test
+  (logarithm or signed pair), even if 5 is absent.
+* **Periodic.** Take every $1\le p,M\le K$ and **$L=MK$**. For each
+  input of radix $j$ choose one residue in $[0,p)$ and use $1/(mj^m)$
+  on that residue of $(m-1)/2$, zero elsewhere.
 
-At step $i$ only $s_n<i\le t_n$ can change a forecast. If $m_i$ is
-the first slot of that block, $m_i-L\le B<m_i+2L$.
-Thus at most $(3L+2)/\alpha+1=O(K^3)$ starts per test change, even
-with ties. Each change has modulus at most 4. Expanding the squared
-modulus, the conditional mean of the cross term is zero by iterated
-averaging. Hence the minimizing step raises the potential by at most
-$O(T'K^6)$ where $T'$ counts all grid tests. There are at most $N$
-steps, and
+For each assignment take the first $r$ binary strings in order of
+length, then lexicographically with $0<1$, starting with the empty
+string. Count each syntactic choice once, retaining multiplicities
+even for identical functions. Read each natural as that many ones
+followed by zero. Read an endpoint count $e_0$, that many endpoint
+codes in order, two polynomials $P,Q$ and a natural $j$.
+Codes are $(0,h)$ for a logarithm, $(1,5)$ for Machin and
+$(2,h,p',a')$ for a periodic total, with $h\ge2$, $p'\ge1$ and
+$0\le a'<p'$. These indices are independent of the input assignments.
+Each polynomial starts with a term count. Each term gives a coefficient
+$c$ (code $2c$ if nonnegative, $-2c-1$ otherwise), then one natural
+exponent per endpoint and per input in that order. Sum all terms,
+taking empty sums as zero and zeroth powers as one. Malformed,
+incomplete or trailing data give the zero template with no endpoints
+and $P=0,Q=1,j=0$. Otherwise use $f=P g_a(Q)$ of §5 with $a=2^{-j}$.
+
+Every required fixed test eventually occurs with all its restrictions.
+Indeed §5 uses finitely many endpoint values. Clearing coefficient
+denominators with nonzero values gives integer polynomials in endpoints
+and inputs, with frequencies absorbed in the numerator. Choose the
+cutoff after clearing, as in §5. A polynomial with integral coefficients
+can use $Q=1$. Use separate inputs for source coordinates, summing in
+the template, and omit formally eliminated slower sources before
+assigning the clock. This includes affine lifts and translations.
+Neither equality of endpoint expressions nor a derivative or pole
+test on an infinite sum is part of the algorithm.
+
+### Cuts, prefixes and count
+
+Use $s=\max\{i\ge0:q^i\le N\}$. Scan integers $0\le n\le3NK$ in
+order, keeping $q^N\le b^n<q^{3N}$, since $\alpha=\log_q b\ge1/K$.
+Find the largest even $B\ge0$ with $q^{s+B}\le b^n$ by powers
+($s\le N$, $B<3N$). Use the list's $L$ in **both** cuts
+$l=B-2L$ and $u=B+L$. Retain exactly $l\ge N$ and $u<3N-2t$.
+There is no mesh test in this scan. For each fixed $q,M$ the inequality
+$q^{2MK}\le\sqrt N$ holds eventually since $K=o(r)$, and
+$(M+1)w-1\le MK$ gives §2's block fit. Early failures of the mesh
+inequality do not affect selection.
+
+For $A$ retained observations use prefix lengths $\lfloor j'A/r\rfloor$,
+$0\le j'\le r$, removing duplicate lengths within that list only.
+The empty prefix has sum zero, also when $A=0$. Let $T'$ count the
+resulting test-prefix pairs. For each dimension the number of source
+assignments, including the choices of $M$, is
 
 ~~~math
-T'\le r^{O(1)}(2K^2)^{O(K)}(2K+1)^{Kw}=N^{o(1)} .
+C_d=(K-1)^d\left(2+K\sum_{p=1}^K p^d\right).
 ~~~
 
-Thus every final grid sum has modulus at most $O(\sqrt{NT'}K^3)=o(N)$.
-For each fixed test the gaps contain $O_{q,b}(N/r+1)$ increments
-bounded by 4. Replacing the surrogate by the exact phase costs at most
-$26/D_*$ per centered increment. This yields the §4 centered conclusion
-deterministically for every fixed test, simultaneously over restrictions.
-The finite conditional means used in §3 agree for the frozen history.
-Sections 2–5 therefore apply on this very partition, including the limit
-over fixed $M$. This argument supplies no effective onset uniform over
-post-selected patterns.
+Counting bases, strings, grid indices and all $dw$ entries gives
 
-**Bit count.** At most $1+3L/(2w)=O(K)$ whole blocks begin between cuts.
-One conditional average enumerates at most
-$(w!)^{O(K)}=\exp(O(K^2\log(K+1)))=N^{o(1)}$ completions.
-A direct recomputation per trial scans at most $3NK+1$ observations per
-grid test twice up to this completion factor, for at most $Nw!$ trials.
-For each phase, even recomputing all slots through $3N$ (including
-earlier history) uses denominators with product of bit length
-$O(N^2\log(K+239))$ per coordinate. Integer cut comparisons have
-polynomial length by the scan range. Unary description lengths, degrees,
-endpoint indices and cutoff exponents are $O(r+1)$, so derivative bounds
-have polynomial bit length in $r$, and the endpoint cutoff is
-$O(N\log(K+1)+\mathrm{poly}(r))$. Their rational sums obey the same
-product estimate with this cutoff and maximum radix $O(r+239)$.
-Monomial powering by repeated multiplication, direct summation of terms,
-cutoff evaluation and the Taylor polynomial (degree $O(1+\log D_*)$)
-all have polynomial bit length and operation count in $N$. For instance
-the bit length of a product is bounded by the sum of factor lengths,
-and each polynomial can use the product of term denominators. All
-forecast components have a common denominator dividing
-$D_*(w!)^{B_0}$, so summing, squaring and comparing scores also uses
-polynomial length. Enumerate permutations by lexicographic successor
-and store the frozen prefix and running rational sums. Even storing all
-current tests and local completions takes polynomial space. Summing
-polynomial bounds over the $O(\log m)$ earlier shells with $N\le m$
-preserves polynomial bit time and space. This is a numerical-index bound,
-with no claim of practical performance or polynomial time in $\log m$.
+~~~math
+T'\le (r-1)r(r+1)\sum_{d=1}^K C_d(2K+1)^{dw}.
+~~~
+
+For example at $r=8$ the three summands are $280,8624,301840$.
+Before merging grid lengths this gives $156614976$ pairs.
+Since $C_d\le (2+K^2)K^{2K}$, the log of the bound for $r\ge2$
+is $O(\log r+K^2\log(K+1))=o(r)$. Thus $T'\le N^{o(1)}$.
+
+### A total rational phase rule
+
+For each completion use the exact rational vector $Z_u$ through $u$,
+including all earlier slots and the full signed weight at 5 when
+specified. Only the endpoint arguments of $f$ need approximation.
+Write $D_*$ here for the least power of two at least $4096r$.
+All $v=d+e_0$ arguments, partial or complete, lie in the box of
+radius $16K$ in the maximum norm. Indeed each coordinate uses one
+weight, bounded absolutely by $16\cdot2^{-m}$ before its multiplier.
+This also bounds the absolute tail of any endpoint past index $h$
+by $16\cdot2^{-h}$, including endpoints of radix greater than $K$.
+
+For $H=P,Q$ sum over its terms of coefficient $c$ and total degree $k$,
+and define
+
+~~~math
+B_H=\sum |c|(1+k)(16K+1)^k,
+~~~
+
+~~~math
+B_*=v B_P(7/a+17B_Q/a^2).
+~~~
+
+On the box $B_H$ bounds both $|H|$ and each absolute first partial,
+by termwise differentiation. Inside the splice $|g_a|\le7/a$ and
+$|g_a'|\le17/a^2$ by summing the absolute coefficients in §5 and
+in its derivative. The reciprocal branch satisfies the same bounds
+also at $|Q|=a$. Hence $B_*$ bounds the sum of all
+absolute first partials of $f$ in endpoint **and** input variables.
+
+Use the same least integer $h\ge0$ for all endpoint sums through $h$,
+with $E_0=\max(1,e_0)$ and
+
+~~~math
+16 E_0(1+B_*) K^{3N}2^{-h}\le 1/D_*.
+~~~
+
+This deliberately allows a separate charge for every endpoint, even
+repeated ones. Changing them one at a time along box segments costs at
+most $16 e_0 B_*2^{-h}$ in function value. Thus $b^n<K^{3N}$ gives
+at most $1/D_*$ error in turns. Evaluate the template on those rationals
+exactly, using the reciprocal for $|Q|\ge a$ and the inner polynomial
+otherwise, including $Q=0$. Multiply by $b^n$ before reducing by floor
+to $y\in[0,1)$, also for negative turns. Periodicity bounds the complex
+error by $2\pi/D_*$ even across a wrap.
+
+Use the paired sum $\pi_0$ through the least integer $h'\ge0$ with
+$16\cdot2^{-h'}\le1/(2D_*)$. For real $z$ write
+$[z]_*=\lfloor D_*z\rfloor/D_*$. Put $x_0=[2\pi_0 y]_*$.
+Then $0\le x_0\le7$ (the alternating pair sum lies between zero
+and $16/5$). Take the least integer $k\ge7$ with
+$7^{k+1}/(k+1)!\le1/D_*$. Evaluate
+
+~~~math
+\sum_{\nu=0}^k \frac{(i x_0)^\nu}{\nu!}
+~~~
+
+exactly, then apply $[\,\cdot\,]_*$ separately to both components
+to obtain $\widehat U_n$. All grid ties stay fixed. The two angle
+errors cost at most $1/D_*$ each. The Taylor integral remainder costs
+at most $1/D_*$ since the exponential along the real argument has
+derivatives of modulus one. Final flooring costs at most $\sqrt2/D_*$.
+Together with the turn error this gives
+$|\widehat U_n-U_n|\le13/D_*$ for $U_n=e(b^nf(Z_u))$, with exact
+endpoints understood, and $|\widehat U_n|\le2$.
+These are rational decisions throughout, as in
+[LS-39 §2](../../phase84/Computable/README.md).
+
+### Selection and the prefix bound
+
+Let $\mathcal G_i$ reveal the first $i$ full blocks in slot order.
+Let $s_n,t_n$ count those starting by $l,u$, respectively, including
+equality. Write $A_{i,n}$ for the exact auxiliary average of
+$\widehat U_n$ given $\mathcal G_i$. For each test-prefix pair $h$
+sum $\widehat U_n-A_{s_n,n}$ over that prefix and let $M_{i,h}$ be
+the conditional expectation of this sum given $\mathcal G_i$. Never
+round these averages or sums.
+
+* For $i\le s_n$ the contribution is zero by iterated averaging.
+  Coincident counts give zero at every step.
+* For $s_n<i\le B_0$ use $A_{i,n}-A_{s_n,n}$. For either average
+  at index $j<t_n$ keep the first $j$ whole blocks fixed and enumerate
+  all tuples of within-block permutations for blocks $j+1,\ldots,t_n$
+  with equal weight.
+  In particular, undo every choice after $s_n$ for the lower average.
+  For $j\ge t_n$ just use the known phase. A straddling block is
+  revealed in full at its first slot, though the sum stops at $u$.
+  Later blocks integrate out.
+
+Start with $\Phi_0=0$. At each $i=1,\ldots,B_0$ try all $w!$
+permutations and freeze the lexicographically first minimizer of
+$\Phi_i=\sum_h |M_{i,h}|^2$, comparing exact rationals and ordering
+labels numerically in increasing slot order. An empty score therefore
+selects the identity. Return the label at $m$ after shell $R$.
+
+Only $s_n<i\le t_n$ can change a contribution. There the change is
+$A_{i,n}-A_{i-1,n}$, of modulus at most 4, including $i=s_n+1$.
+For the first slot $m_i$ of block $i$ this requires
+$m_i-L\le B<m_i+2L$. As $\alpha n=s+B+\theta$ with $0\le\theta<2$,
+the number of such starts per test is at most
+
+~~~math
+(3L+2)/\alpha+1\le 3K^3+2K+1\le4K^3 .
+~~~
+
+Thus $|\Delta M_{i,h}|\le16K^3$. At every already fixed history the
+average of each change over the next permutation is zero. Expanding
+squares cancels the cross terms, so the minimum is bounded by the
+average and
+
+~~~math
+\Phi_i\le\Phi_{i-1}+256T'K^6 .
+~~~
+
+After at most $N$ steps every centered surrogate grid sum has modulus
+at most $16K^3\sqrt{NT'}=o(N)$. A gap contains at most
+$\lceil A/r\rceil$ increments of modulus at most 4. Replacing the
+surrogate by the true phase costs at most $26/D_*$ per centered
+increment by averaging the same pointwise bound. The total additional
+error is at most $4\lceil A/r\rceil+26A/D_*=o(N)$ even with
+$A\le3NK+1$, since $K/r\to0$.
+
+For each fixed test this proves §4's centered estimate at every prefix,
+simultaneously over all current restrictions. Use the actual restriction
+unchanged across the auxiliary completions, even for patterns chosen
+after seeing the partition. The true finite lower means coincide with
+§3's for the frozen history. Restore them, the upper tails and rejected
+starts as in §4. For fixed $p$ take the shell limsup separately for each
+fixed $M$, then let $M$ tend to infinity in (3) for the same true sums.
+The shell summation and §5 now apply on this one partition. No onset
+uniform over post-selected patterns follows.
+
+### Termination and bit cost
+
+Block starts are $2w$ apart. At most $1+3L/(2w)$ lie in $(l,u]$,
+a bounded number for ordinary tests and $O(K)$ for periodic tests
+since $L\le K^2$ and $w\ge K/5$. Each required average therefore
+uses at most
+
+~~~math
+(w!)^{O(K)}=\exp(O(K^2\log(K+1)))=N^{o(1)}
+~~~
+
+completions. For example take $r=216$, $q=b=2$, $p=M=6$ and
+$n=2N+s$. Then $K=6$, $w=2$, $t=1$, $B=2N$ and $L=36$.
+The retained interval $(2N-72,2N+36]$ contains exactly 27 block
+starts, spaced four apart. Thus A's eight-block bound would fail.
+
+Generate permutations by lexicographic successor. At most $Nw!$ trials
+each scan at most $3NK+1$ starts per grid test and evaluate at most
+two such averages per start. This gives at most $N^{2+o(1)}$ phase
+visits. Constructing the lists, grids and cuts also takes polynomial
+time in $N$, even scanning powers through the stated limits.
+In particular $b^n$ in the scan uses $O(1+NK\log(r+1))$ bits.
+
+The first $r$ strings have length at most $\lfloor\log_2 r\rfloor$.
+Unary decoding is bounded by that length, rejecting missing fields
+immediately. Endpoint indices, term counts, degrees and $j$ are
+$O(\log(r+1))$, and $v\le K+O(\log(r+1))$. Thus the integer bounds
+$B_P,B_Q,B_*$ have polynomial bit length in $r$. Doubling until the
+cutoff inequalities hold gives $h=O(N\log K+\mathrm{poly}(r))$ and
+$h'=O(1+\log D_*)$. The Taylor search also stops in $O(1+\log D_*)$
+steps since successive bounds have ratio $7/(k+2)\le1/2$ from $k=12$.
+
+Recompute each input from stored labels through $u<3N$. The product
+of slot denominators per coordinate has bit length
+$O(N^2\log(K+239))$ by summing the lengths of $m$ and the radix
+powers, including both factors of the Machin pair. Endpoint sums use
+$O((h+1)^2\log(r+239))$ bits by the same estimate, also sufficient
+with $h'$ for the angle. Numerators over these products need only
+the additional bits for the magnitude bounds above. Use repeated
+multiplication for powers and products of term denominators for sums.
+The unary degree and term counts, fixed splice degree, exact division
+on the nonzero branch, integer floors and Taylor degree then give
+polynomial operand lengths and polynomially many bit operations per
+phase, even with elementary integer arithmetic.
+
+Every forecast component has denominator dividing
+$D_*(w!)^{B_0}$, since each average divides a grid sum by a power
+of $w!$. This common overestimate takes
+$O(1+\log D_*+NK\log(K+1))$ bits. Use its square for scores.
+Forecast magnitudes are at most $4A$, so summing the $T'$ squares
+and comparing scores still uses polynomial bit length. Even storing
+the current tests, local completions and $O(N)$ earlier labels takes
+polynomial space. Rebuilding once per shell through $R=O(\log m)$
+with $N\le m$ preserves polynomial bit time and space in $m$.
+This supplies no practical bound or polynomial bound in $\log m$.
+The §7 checker gives a finite certificate for its cuts, controls and
+artificial forecasts. It does not implement this selector or certify
+its asymptotic cost.
 
 ## 7. Replay and limits
 
