@@ -80,6 +80,8 @@ def actual(r):
     lo, hi = B-12, B+6
     starts = list(range(N, hi+1, 4))
     check((lo, hi, starts[-1]) == (N+1, N+19, N+16), "actual cuts")
+    check(starts[0] <= lo < starts[1] and starts[1]+2 <= hi and
+          len(starts[1:]) == 4, "actual fresh block and disclosure")
     D, phase = dyadic(r)
     phases = []
     for tail in product((0, 1), repeat=4):
@@ -87,10 +89,15 @@ def actual(r):
         slots = [m+offset*2 for m, offset in zip(starts, (1, *tail))]
         turn = sum(F(2*3**(n-m), m) for m in slots if m <= hi)
         phases.append(phase(turn))
-    delta = sub(scale(16, phases[0]), total(phases))
-    check(100*square(delta) > (16*(D+100))**2, "true centered norm > 1/10")
+    sums = total(phases)
+    squares = [square(sub(scale(16, z), sums)) for z in phases]
+    check(100*min(squares) > (16*(D+100))**2, "true centered norm > 1/10")
+    # product starts with four zero offsets (swaps) and ends with four ones.
+    swapped, identity = (F(squares[i], (16*D)**2) for i in (0, -1))
+    check(swapped == F(8220992501565, 8796093022208) and
+          identity == F(8220994596845, 8796093022208), "actual endpoint completions")
     print("actual r", r, "singleton 1, b=3 h=1, local phases", len(phases),
-          "centered square", F(square(delta), (16*D)**2), "true norm > 1/10")
+          "centered square", swapped, "true norm > 1/10")
 
 
 def inverse(t):
@@ -142,7 +149,16 @@ def toy(N, r, K, w, past, pieces):
     # Independent exhaustive law, grouping leaves by all disclosed permutations.
     raw = [[observe(i, a) for a in leaves] for i in range(len(tests))]
     centered = []
-    for i, (s, t) in enumerate(fields):
+    def disclosed(cut):
+        return len({slot//w for slot in range(q*w) if N+2*slot <= cut})
+
+    for i, (_, _, _, lo, hi) in enumerate(tests):
+        s, t = disclosed(lo), disclosed(hi)
+        check(fields[i] == (s, t), "slot disclosure")
+        check(0 <= t-s <= (3*K+2*w-1)//(2*w), "fresh block count")
+        if hi-lo == 3*K and hi-lo >= 4*w-2:
+            check(s < t and lo < blocks[s] and blocks[s]+2*(w-1) <= hi,
+                  "first fresh block fits")
         row = []
         for a, z in zip(leaves, raw[i]):
             group = [y for c, y in zip(leaves, raw[i]) if c[:s] == a[:s]]
@@ -189,7 +205,6 @@ def toy(N, r, K, w, past, pieces):
             check(potential(vectors[node]) == exhaustive[node], "prefix forecasts")
     check(counts["middle"] and potential(vectors[()]) == 0, "tower at root")
     check(any(exhaustive[a] > 0 for a in leaves), "point mass negative control")
-    check(all(sub(z, z) == zero for row in raw for z in row), "point mass score")
     for node, parent in vectors.items():
         if len(node) == q:
             continue
@@ -212,6 +227,8 @@ def toy(N, r, K, w, past, pieces):
         strict += exhaustive[winner] < max(exhaustive[a] for a in children)
         chosen = winner
     check(strict and exhaustive[chosen] <= q*len(ranges)*(32*K*unit)**2, "final")
+    if w == 3:
+        check(chosen != leaves[0], "point mass tie-breaking would select first leaf")
     loss = 0
     pos = leaves.index(chosen)
     for a in range(0, 3*length, length):

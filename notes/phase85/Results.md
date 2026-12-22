@@ -31,7 +31,7 @@ Figures are those of the Phase 84 receipt. Package H verifies them anew.
 
 | Package | Target claim | Strongest prior result | Change so far | Evidence | Source SHA | Objection or review | Formal declaration | Next missing step |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A · Efficient/ | One computable partition with label cost polynomial in the numerical index | LS-39, exhaustive search at exp(Θ(m log log m)) | Block selection by conditional expectations for zero background | Paper proof for the cost, Open for the normality argument, Finite certificate for examples | `88ea2dba` | [Cost accepted](../../reviews/phase85/A-complexity.md) at `1054a5c8` | — | Check the forecast and the all-prefix theorem for post-selected columns |
+| A · Efficient/ | One computable partition with label cost polynomial in the numerical index | LS-39, exhaustive search at exp(Θ(m log log m)) | Block selection by conditional expectations for zero background and every bounded post-selected integer pattern | Paper proof, Finite certificate for examples | `88ea2dba` | [Cost accepted](../../reviews/phase85/A-complexity.md) at `1054a5c8`, [method accepted with minor revisions](../../reviews/phase85/A-review.md) at `fa6270e5` | — | Reconcile blind reconstruction and compare with B, C and E |
 | B · Formal/ | For almost every ω under the Phase 84 law, `NormalIn 3 (Ureal ω)` | LS-40, frequency −1 only | none | Open | — | — | — | Every nonzero integer frequency |
 | C · Common/ | One labelling for ln 2, ln 3 and π, all proper unions | LS-42, one series at a time | none | Open | — | — | — | Common index shells and window |
 | D · Mixed/ | Joint absolute normality for every triple of bounded nonconstant integer patterns after one labelling | LS-42 treats separate sources | Draft derives the mixed estimate on common shells and proposes a separate deterministic algorithm | Open for proofs and cost, Finite certificate for controls | `990aa3e1` → `dd80b387` | Proof and complexity reviews pending | — | Compare C's law and verify coverage of mixed tests independently of A |
@@ -41,6 +41,8 @@ Figures are those of the Phase 84 receipt. Package H verifies them anew.
 | H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | none | — | — | — | — | Independent baseline |
 
 ## 4. Correction history
+
+- **22 December 2026.** The printed stage-216 example swaps the four fresh blocks. The corrected checker verifies both endpoint permutations and the true norm bound for all 16 completions, independently computes disclosure counts from slots and checks the greedy choice against point-mass tie-breaking. Both Hail modes again matched the original 685 bytes. The method review found no gap in the all-prefix argument or descent.
 
 - **22 December 2026.** The A cost review accepts cold time $m^{7+o(1)}$ and space $m^{2+o(1)}$ in the numerical index. The updated proof shows explicitly where schoolbook arithmetic squares the polynomial factor. The [blind D reconstruction](../../reviews/phase85/D-independent.md) at `8d5b57da` supports the linear and nonlinear reductions conditional on the common moving mesh for real frequencies. It does not review the deterministic cost or establish agreement with C.
 

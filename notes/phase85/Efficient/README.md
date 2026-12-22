@@ -677,12 +677,14 @@ series is inferred here.
   vanish. The cuts are $N+1,N+19$. The next four permutations give
   16 local completions. For each contributing slot compute
   $2\cdot3^{n-m}/m$ directly, with no huge common power. At the
-  all-identity local completion the squared surrogate centered norm
-  is $8220992501565/8796093022208$. The true centered norm exceeds
+  completion swapping all four fresh blocks the printed squared surrogate
+  centered norm is $8220992501565/8796093022208$. Keeping all four
+  at identity gives $8220994596845/8796093022208$. The checker verifies
+  both values. For all 16 completions the true centered norm exceeds
   $1/10$, allowing $10/D$ for the two rational-turn errors (five
   units each since no $\ell$ substitution is needed). This checks one
-  node and completion, without claiming that later greedy steps select
-  it. The checker also verifies the integer grid budget at this stage.
+  node, without predicting which completion later greedy steps select.
+  The checker also verifies the integer grid budget at this stage.
 * **Artificial miniatures.** Use ternary cuts with $r=2,K=3$ on
   $(N,w)=(9,2),(11,3)$. Both widths, both frozen biased pasts, reduced
   families and coarse grids are artificial, as is the second shell
@@ -693,7 +695,11 @@ series is inferred here.
   $(N-1,N),(N,N),(N,N+1)$ to test the empty lower field and coincident
   disclosure. The ordinary cuts include a lower straddler in the first
   block and an upper straddler in the last.
-* Enumerate all leaves and group by disclosed blocks for an independent
+* Count disclosed blocks again by assigning each slot through the cut
+  to its block. Compare with the block-start count and bound the number
+  of fresh blocks by $\lceil 3K/(2w)\rceil$. When the window length
+  guarantees a full fresh block, check that the first one fits.
+  Enumerate all leaves and group by disclosed blocks for an independent
   centered sum. At **every** node compare every local forecast with that
   exhaustive average. Check the tower law, conditional quadratic identity
   and step bound, greedy minimum against exhaustive child scores, final
@@ -726,9 +732,10 @@ wait "$a" && wait "$b" && cmp plain opt && cmp plain expected_output.txt
 sha256sum plain opt
 ~~~
 
-These computations establish finite facts only. The first **Open**
-review step is an independent count of §4, especially the discarded
-suffix in the lower mean, rational sizes and cold reconstruction.
+These computations establish finite facts only. The
+[proof review](../../../reviews/phase85/A-review.md) identified the
+completion labelling error corrected above. The separate
+[complexity review](../../../reviews/phase85/A-complexity.md) checked §4.
 An open algorithmic question is whether one can recover the LS-39
 width of order $r$ at polynomial cost. Direct enumeration of even one
 such block has $\log(w!)=\Theta(r\log r)$, beyond this time argument.
