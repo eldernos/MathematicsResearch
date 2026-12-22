@@ -79,7 +79,9 @@ def clocks():
         exact = sum((weight(2, m) - weight(3, m) + weight(5, m))
                     for m in range(1, u+1, 2) if owner(m, flips) == 0)
         model = mixed(l, flips) + head(2, u, flips) - head(2, l, flips)
-        require(exact == mixed(u, flips), "different owner at same slot")
+        require(exact == mixed(u, flips), "shared-owner sum consistency")
+        independent = head(2, u, flips) - head(3, u, flips ^ {89}) + head(5, u, flips)
+        require(exact != independent, "changing source 3 alone must break the identity")
         require(2**n * abs(exact-model) <= 2**(2*K+2) *
                 (F(2, 3)**l + 4*F(2, 5)**l), "mixed truncation")
         # f=x^2+xy+z has Hessian norm <=4 and gradient norm <=10
