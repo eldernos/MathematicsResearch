@@ -550,8 +550,13 @@ preserves (1). This proves §1, including tests chosen after the stream.
 
 ## 5. Bit costs
 
-Use elementary binary multiplication and division. Write $P_r$ below
+Use schoolbook multiplication and long division. Write $P_r$ below
 for a polynomial in $r$ that may increase from line to line.
+One multiplication of two $O(NP_r)$-bit integers costs
+$O(N^2P_r^2)$ bit operations before enlarging that polynomial.
+Scan retained starts and slots in increasing order within each trial
+and test. The cut never decreases, so extend $Z_l$ with the newly
+included terms, updating intercepts and window factors at each start.
 
 * Store the $T'$ parent forecasts in enumeration order. For each trial
   stream that tape and accumulate the score, then repeat the winning
@@ -572,7 +577,8 @@ for a polynomial in $r$ that may increase from line to line.
   degrees. The endpoint cutoff is $O(NP_r)$ by bit length.
   A scan of history for $R,Z_l$ and the endpoints uses $O(NP_r)$
   steps on $O(NP_r)$-bit operands with *small* multipliers of $P_r$
-  bits. Thus $O(N^2P_r)$ bit work suffices. Each trial has the needed
+  bits. In particular $h!\,j^h$ has $O(h\log(hj+1))=O(NP_r)$ bits.
+  Absorbing the polynomial factors gives $O(N^2P_r)$ bit work. Each trial has the needed
   lower history by (2). No recursive label calls are made.
 * Form all needed turns and factors, including the differentiated
   splice, with $P_r$ further big operations per visit. Polynomial
@@ -582,7 +588,8 @@ for a polynomial in $r$ that may increase from line to line.
   The angle Taylor degree is $O(1+\log D)$ by the factorial ratio.
   Floors use long division even for negative values. This costs
   $O(N^2P_r)$ bits of work and $O(NP_r)$ bits of scratch space.
-* The recursion can store integer numerators in units of $D^{-k}$
+* The unrounded product of $1+3L$ grid factors takes
+  $O(L\log D)=O(r^2\log r)$ bits. The recursion can store integer numerators in units of $D^{-k}$
   before the factorial division. Conditional means and forecasts use
   common denominator $D^{1+3rK}(w!)^{\lceil9r/2\rceil}$, and scores
   its square, since every remaining $k!$ divides $w!$. The intermediate
@@ -648,7 +655,12 @@ here apply **without changing the old labels**.
   monotone comparisons. Their rational input and endpoint cutoffs
   are $O(NP_r)$, with polynomially many monomial operations in $r$,
   so the factorial recurrence of §5 followed by **their** rational
-  phase evaluations costs $O(N^2P_r)$ per completion. Thus they too
+  phase evaluations costs $O(N^2P_r)$ per completion. As above,
+  scan starts and slots in order and update the lower history with
+  small multipliers. The denominator $h!\,j^h$ keeps each operand
+  within $O(NP_r)$ bits. A schoolbook product costs $O(N^2P_r^2)$
+  before absorbing polynomial factors. These selectors round the
+  whole phase, so no larger unrounded grid product is needed. Thus they too
   admit $X^{3+o(1)}$ cold and total streaming time, $X^{2+o(1)}$
   worst time per next label with state (buffer the chosen block),
   $X^{1+o(1)}$ space and $n^{3+o(1)}$ fixed-expression time.
@@ -780,6 +792,12 @@ $\gg 1/w\gg1/r$ eventually.
 Run in this directory on Hail in an isolated copy. Python 3.14.4,
 both modes exit zero, 419 LF bytes each, SHA-256
 **d2847d3d0d28c2eb5bc210e3d204bfb6d8af71e5ca174a0e368656189bdb8053**.
+The LF checker SHA-256 is
+`96942be8ac86643c00269b9f8cd68e58b31a3e64e62cb5258f9d9866b3eec456`.
+A CRLF checkout changes the bytes. Controls include constant rows,
+coincident disclosure and the nonlinear determinant. The [cost
+review](../../../../reviews/phase86/B2-cost.md) also checked that
+changing one byte of the fixture fails the comparison.
 
 ~~~sh
 python3 -I -B checker.py >plain & a=$!
