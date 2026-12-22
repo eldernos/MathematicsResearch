@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -432,6 +433,100 @@ class Import(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(rs.main(["--root", str(r.path), "check", "--strict"]), 0)
 
+    def batch_fixture(self):
+        r = self.root(blurbs={"LS-01": GOOD["LS-01"].replace("every base", "each base")})
+        second = r.file.with_name("ST.toml")
+        head, tail = r.bytes().split(b"[[result]]", 2)[1:]
+        r.file.write_bytes(b"[[result]]" + head)
+        second.write_bytes(b"[[result]]" + tail)
+        patch = r.path / "patch.json"
+        patch.write_text(rs.dump_patch(GOOD), encoding="utf-8")
+        return r, second, patch
+
+    def snapshot(self, r):
+        return ({p: p.read_bytes() for p in r.path.rglob("*") if p.is_file()},
+                rs.export_blurbs(r.path), rs.fingerprint_rows(r.path))
+
+    def rejected(self, r, *args):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(rs.main(["--root", str(r.path), *map(str, args)]), 1)
+        return out.getvalue()
+
+    def test_outputs_never_overwrite_inputs_or_existing_files(self):
+        r, second, patch = self.batch_fixture()
+        alias = r.path / "alias"
+        os.link(second, alias)
+        existing = r.path / "existing"
+        existing.write_bytes(b"keep")
+        before = self.snapshot(r)
+        for dest in (second, patch, alias, existing, second.with_name("new.toml"),
+                     r.path / rs.LEDGER_PATH, r.path / "missing" / "out", r.path):
+            for flags in ([], ["--write"]):
+                self.rejected(r, "import", patch, "--replace", "--report", dest, *flags)
+            self.rejected(r, "merge", patch, "--out", dest)
+            self.rejected(r, "export", "--out", dest)
+            self.rejected(r, "fingerprint", "--write", dest)
+            self.assertEqual(self.snapshot(r), before)
+
+    def test_report_created_during_validation_survives_and_batch_rolls_back(self):
+        r, second, patch = self.batch_fixture()
+        before = self.snapshot(r)
+        report = r.path / "report"
+
+        def competing_writer(root):
+            report.write_bytes(b"another writer")
+            return [], [], {}
+
+        with mock.patch.object(rs, "check_root", side_effect=competing_writer):
+            self.rejected(r, "import", patch, "--replace", "--write", "--report", report)
+        self.assertEqual(report.read_bytes(), b"another writer")
+        report.unlink()
+        self.assertEqual(self.snapshot(r), before)
+
+    def test_stale_later_target_aborts_before_any_replacement(self):
+        r, second, _ = self.batch_fixture()
+        plan = rs.plan_import(r.path, GOOD, replace=True)
+        second.write_bytes(second.read_bytes() + b"# later edit")
+        before = self.snapshot(r)
+        with mock.patch.object(os, "replace") as replace, self.assertRaisesRegex(rs.SchemaError, "stale"):
+            rs.write_plan(plan)
+        replace.assert_not_called()
+        self.assertEqual(self.snapshot(r), before)
+
+    def test_mixed_batch_recovers_bytes_map_and_fingerprint(self):
+        r, second, patch = self.batch_fixture()
+        before = self.snapshot(r)
+        report = r.path / "report"
+        replace = os.replace
+
+        def fail_second(src, dst):
+            if dst == second:
+                raise OSError("second replacement")
+            replace(src, dst)
+
+        for fault, message in (
+            (mock.patch.object(os, "fsync", side_effect=[None, None, OSError("staging")]), "staging"),
+            (mock.patch.object(os, "replace", side_effect=fail_second), "second replacement"),
+            (mock.patch.object(rs, "check_root", return_value=(["invalid batch"], [], {})), "invalid batch"),
+            (mock.patch.object(os, "link", side_effect=OSError("publication")), "publication"),
+        ):
+            with fault:
+                self.assertIn(message, self.rejected(r, "import", patch, "--replace", "--write", "--report", report))
+            self.assertEqual(self.snapshot(r), before)
+
+    def test_rollback_preserves_intervening_edit_and_restores_other_file(self):
+        r, second, patch = self.batch_fixture()
+        original = r.bytes()
+
+        def intervene(root):
+            second.write_bytes(b"# concurrent edit")
+            return ["invalid"], [], {}
+
+        with mock.patch.object(rs, "check_root", side_effect=intervene):
+            self.assertIn("rollback incomplete", self.rejected(r, "import", patch, "--replace", "--write"))
+        self.assertEqual(r.bytes(), original)
+        self.assertEqual(second.read_bytes(), b"# concurrent edit")
+
     def test_cli_missing_merge_export(self):
         r = self.root(blurbs={"LS-02": GOOD["LS-02"]})
         out = io.StringIO()
@@ -650,7 +745,9 @@ class Controls(unittest.TestCase):
         (root / "docs" / "data").mkdir(parents=True)
         for p in (REPO / "docs" / "registry").glob("*.toml"):
             text = p.read_bytes().decode("utf-8").replace("\r\n", "\n").replace("\n", eol)
-            (root / "docs" / "registry" / p.name).write_bytes(text.encode("utf-8"))
+            # Reconstruct a pre-import fixture even after pilot wording changes or full coverage.
+            source = rs.RegistryFile(p, text.encode("utf-8"))
+            (root / "docs" / "registry" / p.name).write_bytes(source.stripped().encode("utf-8"))
         (root / "docs" / "data" / "external-inputs.toml").write_bytes((REPO / "docs" / "data" / "external-inputs.toml").read_bytes())
 
     def test_pilot_imports_into_a_copy_of_the_real_registry_in_both_line_endings(self):

@@ -17,13 +17,13 @@ blurb = "One labelling of the odd terms serves the series for ln((q+1)/(q−1)) 
 topic = "localized"
 ~~~
 
-The blurb text for the example is quoted from [pilot.json](pilot.json), which is the only copy. The rules, the staged requirement and the import are specified in [SCHEMA.md](../../../../docs/registry/SCHEMA.md#plain-language-blurb) and enforced by [`scripts/reader_schema.py`](../../../../scripts/reader_schema.py) and [`scripts/portal.py check`](../../../../scripts/portal.py). Blurbs are not rendered anywhere yet: the digest, subject pages, site and search are the later G3 work and should read `result["blurb"]`.
+The blurb text for the example is quoted from [pilot.json](pilot.json), which is the only copy. The rules, the staged requirement and the import are specified in [SCHEMA.md](../../../../docs/registry/SCHEMA.md#plain-language-blurb) and enforced by [`scripts/reader_schema.py`](../../../../scripts/reader_schema.py) and [`scripts/portal.py check`](../../../../scripts/portal.py). The [digest](../../../../scripts/reader_digest.py) can render registry blurbs. Its preview overlay has separate checks at this pin. Run the schema check on the imported registry and generate production views from that registry without an overlay.
 
 Why this shape: a canonical one-line spelling means an import can insert or replace exactly one line and prove that every other byte is unchanged; plain text means no view has to guess what to escape; 280 characters counted as code points after NFC, with astral characters excluded, gives one count in Python, JavaScript and a screen reader; and a single source with views generated from it keeps the blurb from drifting from the statement.
 
 ## 2. The pilot
 
-[pilot.json](pilot.json) holds 23 proposed blurbs keyed by identifier, in registry order and canonical form. It is a valid patch: `reader_schema.py import pilot.json` validates all 23 against their records.
+[pilot.json](pilot.json) holds 23 proposed blurbs keyed by identifier, in registry order and canonical form. Use `reader_schema.py import pilot.json --replace` without `--write` to validate the examples even if live wording has changed.
 
 | Group | IDs | Why |
 | --- | --- | --- |
@@ -73,6 +73,16 @@ The patch is one JSON object `{"LS-44": "…", …}`. Duplicate keys, non-string
 
 [baseline-17e08383.tsv](baseline-17e08383.tsv) lists the 860 identifiers at the base with their status and the SHA-256 of the record without its blurb, so `fingerprint --check` fails on a missing or reordered identifier, a changed status and any other edit to a record, unless the identifier is named in `--allow`. The digests are the same for the CRLF working tree and for the LF blobs of the base. A permanent test checks the structural part (no identifier lost, reordered or duplicated) against the live registry.
 
+### Safe import and recovery
+
+Use an exclusive integration checkout. Stop other writers until verification finishes. Each named report, export, merge or fingerprint output requires a fresh filename in an existing directory outside the registry. This includes dry runs. Publication uses a hard link to a staged sibling, so use a filesystem that supports hard links. A competing output is preserved.
+
+1. Before writing, copy the entire registry byte for byte to a private directory outside the checkout. Record the file list and SHA-256 hashes. Save the old map with `export --out before.json` and the record fingerprint with `fingerprint --write before.tsv` there. Keep these files until the reviewed registry and ledger are committed together.
+2. Inspect a dry run and write with a different report name. The writer stages new and old bytes, checks the registry file set and original bytes, then checks each target again before replacement. If replacement, the registry check or report publication fails, it attempts to restore written files in reverse order. A changed target is left alone and reported as an incomplete rollback.
+3. After an interruption or incomplete rollback, stop writes and preserve the failed tree for comparison. Reconcile any intervening edits separately. Restore the registry from the private copy, including original line endings. Compare the complete filename list and every hash, compare a fresh export with `before.json` including absent IDs, then run `fingerprint --check before.tsv` and `check`. Inspect leftover `.reader-*` siblings before removing them. Repeat the dry run from the verified state.
+
+Replacement is atomic per file. The batch has no crash journal or lock against concurrent editors. An edit between the last read and replacement can still be lost. The fingerprint excludes blurbs, and importing the old map with `--replace` cannot delete newly inserted fields.
+
 ## 6. Implementation evidence
 
 | Check | Result |
@@ -98,7 +108,7 @@ python3 -I -B scripts/reader_schema.py import notes/phase86/Reader/Schema/pilot.
 python3 -I -B scripts/reader_schema.py fingerprint --check notes/phase86/Reader/Schema/baseline-17e08383.tsv
 ~~~
 
-The second and fourth commands print `0 errors` and `0 problems`; the third prints `"inserted": 23` and `"mode": "dry run"`. On Hail the replay used a private directory under `/tmp` from `git -c core.autocrlf=false archive d56cfc21… scripts docs notes/phase86 Audit.lean` and nothing outside it. To regenerate the baseline at another pin: `reader_schema.py fingerprint --write FILE`.
+At the original pre-import pin, the second and fourth commands print `0 errors` and `0 problems`; the third prints `"inserted": 23` and `"mode": "dry run"`. On Hail the replay used a private directory under `/tmp` from `git -c core.autocrlf=false archive d56cfc21… scripts docs notes/phase86 Audit.lean` and nothing outside it. To regenerate the baseline at another pin: `reader_schema.py fingerprint --write FILE`.
 
 ## 8. Migration instructions for the coordinator
 
@@ -113,7 +123,7 @@ The second and fourth commands print `0 errors` and `0 problems`; the third prin
 ## 9. Remaining steps and open points
 
 - G2 review of the 23 pilot blurbs and the backfill of the other 837. This package writes no blurb outside the pilot and edits no record.
-- `portal.py build`, the site and the digest do not yet use the field.
+- Verify portal, site and digest integration against the same imported registry. The digest still needs the shared contextual validator.
 - The ledger file does not exist yet; with none, nothing is required and `check` warns once blurbs are present. Creating it is step 2.
 - The heuristics (sentence count, CamelCase names, the inflation list) were tuned on 23 blurbs. The first backfill batches will find false positives. Widen a rule only in `reader_schema.py` with a control in `controls.json`; never add a per-record exemption.
 - A one-sentence blurb of a result whose statement has several independent conclusions (CC-73, LS-47) necessarily chooses; the scope in the registry remains the authority.

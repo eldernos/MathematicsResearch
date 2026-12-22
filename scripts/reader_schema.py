@@ -28,8 +28,10 @@ import json
 import os
 import re
 import sys
+import tempfile
 import tomllib
 import unicodedata
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -478,7 +480,9 @@ def merge_patches(patches: list[dict[str, str]]) -> dict[str, str]:
 class Plan:
     """The outcome of a validated import: new bytes for each touched file and one action per identifier."""
 
-    def __init__(self):
+    def __init__(self, directory, files):
+        self.directory = directory
+        self.originals = {f.path: f.data for f in files}
         self.actions: dict[str, str] = {}
         self.new_bytes: dict[Path, bytes] = {}
         self.before: dict[Path, str] = {}
@@ -534,7 +538,7 @@ def plan_import(root: Path, patch: dict[str, str], *, replace: bool = False) -> 
     if problems:
         raise SchemaError("patch rejected, nothing written:\n  " + "\n  ".join(problems))
 
-    plan = Plan()
+    plan = Plan(Path(root) / REGISTRY_DIR, files)
     by_file: dict[RegistryFile, dict[int, str]] = {}
     for rid, blurb in patch.items():
         f, k = where[rid]
@@ -587,26 +591,81 @@ def plan_import(root: Path, patch: dict[str, str], *, replace: bool = False) -> 
     return plan
 
 
-def write_plan(plan: Plan) -> None:
-    """Replace each touched file through a temporary sibling; no file is touched if a temporary write fails."""
-    temps = []
-    try:
+def _stage(stack, path, data):
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".reader-", delete=False) as fh:
+        tmp = Path(fh.name)
+        stack.callback(tmp.unlink, missing_ok=True)
+        fh.write(data)
+        fh.flush()
+        os.fsync(fh.fileno())
+    return tmp
+
+
+def _require_bytes(path, expected):
+    if path.is_symlink() or path.read_bytes() != expected:
+        raise SchemaError(f"{path}: stale plan or concurrent change")
+
+
+@contextmanager
+def _batch(plan):
+    """Require an exclusive checkout. Keep rollback copies through the caller's checks."""
+    with ExitStack() as stack:
+        staged, backups = {}, {}
         for path, data in plan.new_bytes.items():
-            tmp = path.with_name(path.name + f".tmp{os.getpid()}")
-            with open(tmp, "wb") as fh:
-                fh.write(data)
-                fh.flush()
-                os.fsync(fh.fileno())
-            temps.append((tmp, path))
-        for tmp, path in temps:
-            os.replace(tmp, path)
-        temps = []
-    finally:
-        for tmp, _path in temps:
-            try:
-                tmp.unlink()
-            except OSError:
-                pass
+            original = plan.originals[path]
+            if hashlib.sha256(original).hexdigest() != plan.before[path]:
+                raise SchemaError(f"{path}: inconsistent before hash")
+            staged[path] = _stage(stack, path, data)
+            backups[path] = _stage(stack, path, original)
+            mode = path.stat().st_mode & 0o777
+            staged[path].chmod(mode)
+            backups[path].chmod(mode)
+
+        if set(plan.directory.glob("*.toml")) != plan.originals.keys():
+            raise SchemaError("stale plan: registry file list changed")
+        for path, original in plan.originals.items():
+            _require_bytes(path, original)
+        written = []
+        try:
+            for path, tmp in staged.items():
+                _require_bytes(path, plan.originals[path])
+                os.replace(tmp, path)
+                written.append(path)
+            yield
+        except BaseException as cause:
+            failures = []
+            for path in reversed(written):
+                try:
+                    _require_bytes(path, plan.new_bytes[path])
+                    os.replace(backups[path], path)
+                    _require_bytes(path, plan.originals[path])
+                except (OSError, SchemaError) as exc:
+                    failures.append(f"{path}: {exc}")
+            if failures:
+                raise SchemaError("rollback incomplete, recover from snapshot: " + ", ".join(failures)) from cause
+            raise
+
+
+def write_plan(plan: Plan) -> None:
+    with _batch(plan):
+        pass
+
+
+@contextmanager
+def _output(root, name, text):
+    """Yield a create-only publisher. Stage before mutation so a failed publish can roll back."""
+    if name is None:
+        yield lambda: None
+        return
+    path = Path(name)
+    path = path.parent.resolve(strict=True) / path.name
+    if (path.is_relative_to((root / REGISTRY_DIR).resolve())
+            or path in {(root / LEDGER_PATH).resolve(), (root / EXTERNAL_PATH).resolve()}
+            or os.path.lexists(path) or (os.name == "nt" and ":" in path.name)):
+        raise SchemaError(f"{path}: choose a new output file outside the registry and its inputs")
+    with ExitStack() as stack:
+        tmp = _stage(stack, path, text.encode("utf-8"))
+        yield lambda: os.link(tmp, path)
 
 
 def export_blurbs(root: Path = ROOT) -> dict[str, str]:
@@ -680,27 +739,25 @@ def cmd_check(args) -> int:
 
 
 def cmd_import(args) -> int:
-    try:
-        patch = parse_patch(Path(args.patch).read_bytes())
-        plan = plan_import(Path(args.root), patch, replace=args.replace)
-    except (SchemaError, OSError) as exc:
-        _emit(f"error: {exc}")
-        return 1
+    patch = parse_patch(Path(args.patch).read_bytes())
+    plan = plan_import(Path(args.root), patch, replace=args.replace)
     counts = plan.counts()
     report = {"patch_entries": len(patch), "actions": counts, "files": {},
               "mode": "write" if args.write else "dry run"}
-    if args.write:
-        write_plan(plan)
     for path, data in sorted(plan.new_bytes.items()):
         report["files"][path.name] = {"sha256_before": plan.before[path], "sha256_after": hashlib.sha256(data).hexdigest()}
-    if args.write:
-        errors, _warnings, _stats = check_root(Path(args.root))
-        if errors:
-            _emit("error: registry check fails after the import:\n  " + "\n  ".join(errors[:20]))
-            return 1
-    _emit(json.dumps(report, indent=1))
-    if args.report:
-        Path(args.report).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    text = json.dumps(report, indent=1)
+    root = Path(args.root)
+    with _output(root, args.report, text + "\n") as publish:
+        if args.write:
+            with _batch(plan):
+                errors, _warnings, _stats = check_root(root)
+                if errors:
+                    raise SchemaError("registry check fails after the import:\n  " + "\n  ".join(errors[:20]))
+                publish()
+        else:
+            publish()
+    _emit(text)
     return 0
 
 
@@ -708,19 +765,17 @@ def cmd_export(args) -> int:
     blurbs = export_blurbs(Path(args.root))
     text = dump_patch(blurbs) if blurbs else "{}\n"
     if args.out:
-        Path(args.out).write_text(text, encoding="utf-8", newline="\n")
+        with _output(Path(args.root), args.out, text) as publish:
+            publish()
     else:
         sys.stdout.write(text)
     return 0
 
 
 def cmd_merge(args) -> int:
-    try:
-        merged = merge_patches([parse_patch(Path(p).read_bytes()) for p in args.patches])
-    except (SchemaError, OSError) as exc:
-        _emit(f"error: {exc}")
-        return 1
-    Path(args.out).write_text(dump_patch(merged), encoding="utf-8", newline="\n")
+    merged = merge_patches([parse_patch(Path(p).read_bytes()) for p in args.patches])
+    with _output(Path(args.root), args.out, dump_patch(merged)) as publish:
+        publish()
     _emit(f"merged {len(args.patches)} patches, {len(merged)} identifiers: {id_ranges(merged)}")
     return 0
 
@@ -737,8 +792,10 @@ def cmd_missing(args) -> int:
 def cmd_fingerprint(args) -> int:
     root = Path(args.root)
     if args.write:
-        Path(args.write).write_text(fingerprint_text(fingerprint_rows(root)), encoding="utf-8", newline="\n")
-        _emit(f"wrote {len(fingerprint_rows(root))} rows")
+        rows = fingerprint_rows(root)
+        with _output(root, args.write, fingerprint_text(rows)) as publish:
+            publish()
+        _emit(f"wrote {len(rows)} rows")
         return 0
     errors = fingerprint_check(root, Path(args.check).read_text(encoding="utf-8"), set(args.allow))
     for e in errors:
@@ -776,8 +833,12 @@ def main(argv=None) -> int:
     g.add_argument("--check")
     f.add_argument("--allow", nargs="*", default=[], help="identifiers whose record may differ from the baseline")
     args = ap.parse_args(argv)
-    return {"check": cmd_check, "import": cmd_import, "export": cmd_export, "merge": cmd_merge,
-            "missing": cmd_missing, "fingerprint": cmd_fingerprint}[args.cmd](args)
+    try:
+        return {"check": cmd_check, "import": cmd_import, "export": cmd_export, "merge": cmd_merge,
+                "missing": cmd_missing, "fingerprint": cmd_fingerprint}[args.cmd](args)
+    except (SchemaError, OSError) as exc:
+        _emit(f"error: {exc}")
+        return 1
 
 
 if __name__ == "__main__":
