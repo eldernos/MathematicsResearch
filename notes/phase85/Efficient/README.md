@@ -12,7 +12,8 @@ $$
 The series identity follows from the difference of the logarithm series
 at $\pm 1/3$. All classes are infinite. Each fixed class has count
 $\Theta(X/(\log X)^{1/3})$ through real $X$, with a common upper bound
-for all classes. The bit-cost claim in §4 is **pending independent complexity review**.
+for all classes. The [independent cost review](../../../reviews/phase85/A-complexity.md)
+accepts the bit bound in §4 for the zero-background algorithm.
 It gives polynomial time in the **numerical slot index** $m$ from a cold
 start and polynomial time in $n$ for absolute error $2^{-n}$ in a fixed $W_i$.
 
@@ -332,7 +333,7 @@ early guarantee.
 
 ## 4. Bit account independent of the checker
 
-**Paper proof, pending independent complexity review.** Fix the zero
+**Paper proof.** Fix the zero
 center. All bounds below are worst case. Use binary arithmetic with
 schoolbook multiplication and long division. Write $P_r$ here for an
 unspecified fixed polynomial in $r$ whose degree may increase between
@@ -345,14 +346,15 @@ chosen mathematical test is an input to the algorithm.
 | Grid and blocks | At most $32r+1$ lengths per test, $q\le5N/K$ steps, $w!$ trials each. Enumerate permutations by ordered unused labels, using polynomial work in $r$ per permutation. |
 | Starts | Scan $0\le n<6N$ twice per test and trial if desired, first counting $L$. Even a separate rescan for each grid length costs $O(N)$ starts per pair. Compare powers as in §1 using binary search for $B_n$. Exponents are $O(N)$, integers have $O(N\log(r+1))$ bits, and repeated squaring and search cost $P_r$ arithmetic operations per start. Compute $s_n,t_n$ by clipped integer division of cut offsets by $2w$. |
 | Local work | At most $2(w!)^8$ phase evaluations per retained visit. At most $2q(w!)^9(32r+1)T_r(4N+1)$ phase evaluations altogether. Here $\log(w!)\le w\log w=O(r^{1/3}\log r)=o(\log N)$. There are $N^{2+o(1)}$ visits including local completions. |
-| Precision | The derivative triple has bit length $P_r$ by the unary syntax, powers $K^{O(r)}$ and $a^{-1}\le2^{O(r)}$. Hence $t=3N+O(P_r)$ suffices for $\ell$, found by multiplying by 3 until the test passes. Both arctangent lengths and the Taylor degree are $O(1+\log D)$ by geometric decay (after degree 14 for the Taylor tail bound). Compute all rational bounds and comparisons exactly. |
+| Precision | The derivative triple has bit length $P_r$ by the unary syntax, powers $K^{O(1+\log r)}$ and $a^{-1}\le2^{O(1+\log r)}$. Hence $t=3N+O(P_r)$ suffices for $\ell$, found by multiplying by 3 until the test passes. Both arctangent lengths and the Taylor degree are $O(1+\log D)$ by geometric decay (after degree 14 for the Taylor tail bound). Compute all rational bounds and comparisons exactly. |
 | One observation | Rescan the stored labels and local permutations in order, never calling label recursively. Build the coordinate sums and the approximation to $\ell$ by successive additions. A product of slot denominators through $u$ has $O((u+1)^2)$ bits from $\sum_{m\le u}O(m+\log(m+1))$. Numerators obey the same bound plus $O(\log(K+1))$ from absolute sums. Use $u\le\max(3N,t)$ here. |
 | Function and phase | Compute each monomial by repeated multiplication, then add the terms. Even unreduced, these products, the denominator comparison with $a$, the fixed-degree inner polynomial or outer reciprocal, and multiplication by $hb^n$ have $O(N^2 P_r)$ bits. Reduce by floor division before angle evaluation. The arctangent sums and the Taylor denominator $k!D^k$ have $P_r$ bits. No unbounded accuracy search occurs near a pole or a grid boundary. |
 | Scores | Each mean denominator divides $D(w!)^8$. Accumulate real and imaginary sums in these units, then square with common denominator $D^2(w!)^{16}$. Numerators use $O(1+\log N+\log D+\log(w!)+\log(T'+1))$ bits by the magnitude bounds. A sum never multiplies successive unrelated denominators. |
 
 For clarity on the model, the observation row uses at most $O(NP_r)$
 integer operations on $O(N^2P_r)$ bits, generating consecutive powers
-by multiplication. Each operation costs $O(N^4P_r)$ bit operations.
+by multiplication. At this operand size each operation costs at most
+$O(N^4P_r^2)$ bit operations. The square is still polynomial in $r$.
 Sequential work tapes suffice with a bounded number of long integer
 buffers per coordinate or term, $P_r$ such buffers in all. Even scanning
 the label tape afresh for each slot fits this allowance. Rewind the
