@@ -186,7 +186,7 @@ def check_obstruction(width, slots):
             difference = ((terminal_seed << offsets[v]) * phase - center) % 1
             require(min(difference, 1 - difference) < terminal_bound,
                     "terminal-slot phase bound")
-    print(f"BA-333 width={width} shifts=0..{max_shift} max-terminal-gap={max_gap} "
+    print(f"BA-332 width={width} shifts=0..{max_shift} max-terminal-gap={max_gap} "
           f"first-far-deeper={deeper[0]} terminal-slots={slots} "
           f"grid={targets[all_primes[0]][1]}")
     return seed
@@ -237,7 +237,7 @@ def check_moments(width):
         second = Fraction(sum(x*x*n for x, n in histogram.items()), factorial(m))
         require(second <= mu + 6 * mu**2, "full-matching second moment")
         loss = sum(Fraction(x*n, 4+x) for x, n in histogram.items()) / factorial(m)
-        require(loss >= min(1, mu) / 11, "rational contraction inequality")
+        require(loss >= min(Fraction(1), mu) / 11, "rational contraction inequality")
     print(f"full matching width={width} prefix={v} primes={ps} "
           f"permutations={factorial(m)} shifts={2 * width - 1}")
 

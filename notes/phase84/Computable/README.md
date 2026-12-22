@@ -638,7 +638,12 @@ theorem, use the following conventions.
 * Take $K_0=w_0=1$ **only for the auxiliary observation shell zero**
   with physical slot 1 deterministic. The search starts at $r=1$.
   The unmodified $K=3$ at zero would make the two capacity inequalities
-  incompatible. With $c_r=\lfloor N/K\rfloor$, $c_rK\le N$ and
+  incompatible. Note that Package B ([Phase84ConcreteMean.lean](../../../NormalityChecker/Phase84ConcreteMean.lean))
+  uses `Kc r = max 1 (r / 4)`, which agrees with $K_0 = 1$ at $r = 0$ and
+  with $K_r = \lfloor r/4\rfloor$ on every $r \ge 12$, while taking
+  `Kc r ∈ {1, 2}` rather than $3$ on the finite prefix $1 \le r \le 11$
+  (affecting only $3 \le n < 3^{12}$, harmless for Cesàro limits). With
+  $c_r=\lfloor N/K\rfloor$, $c_rK\le N$ and
   $4N+1\le8Kc_r$. Check $r=0,1$ directly ($c=1$ in both), then
   $8Kc_r\ge8N-8(K-1)$ suffices since $N\ge3K$ for $r\ge2$.
   For a fixed linear height use $w$ and net size $m_r$ with

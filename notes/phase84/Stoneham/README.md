@@ -33,7 +33,7 @@ The GF-611 grid at level *k* − 1 writes *A*<sub>*k*−1</sub> ≡ 1 + 8*v* (mo
 
 Each control is computed exactly by the [checker](check.py) before any positive statement.
 
-**Shifted starts and clipped prefixes (BA-322, BA-327). Finite certificate.** For *k* = 5,…,9 the checker confirms that 3 has order *Q*<sub>*k*</sub>/4 modulo *Q*<sub>*k*</sub> and that *R*<sub>*k*</sub> mod 8 ∈ {1, 3}. The start *u* = *R*<sub>*k*</sub> mod 8 therefore lies in the cycle of the true start (*t* = 0). For depth *t* = 1, 2 the start is the least residue *R*<sub>*k*</sub> mod 8*Q*<sub>*k*</sub>/*Q*<sub>*k*−*t*</sub>. Perturbing *A*<sub>*k*−*t*</sub> by 8*v* and replaying every later update changes *R*<sub>*k*</sub> by exactly 8*v*·3<sup>*r*<sub>*k*</sub>−*k*+*t*</sup>*Q*<sub>*k*</sub>/*Q*<sub>*k*−*t*</sub>. The checker confirms this for five pairs (*k*, *t*) and four values of *v*.
+**Shifted starts and clipped prefixes (BA-322, BA-327). Finite certificate.** For *k* = 5,…,9 the checker confirms that 3 has order *Q*<sub>*k*</sub>/4 modulo *Q*<sub>*k*</sub> and that *R*<sub>*k*</sub> mod 8 ∈ {1, 3}. The start *u* = *R*<sub>*k*</sub> mod 8 therefore lies in the cycle of the true start (*t* = 0). For depth *t* = 1, 2 the start is the least residue *R*<sub>*k*</sub> mod 8*Q*<sub>*k*</sub>/*Q*<sub>*k*−*t*</sub>. Perturbing *A*<sub>*k*−*t*</sub> by 8*v* and replaying every later update changes *R*<sub>*k*</sub> by 8*v*·3<sup>*r*<sub>*k*</sub>−*k*+*t*</sup>*Q*<sub>*k*</sub>/*Q*<sub>*k*−*t*</sub> modulo *Q*<sub>*k*</sub>. The checker confirms this for five pairs (*k*, *t*) and four values of *v*.
 
 | *k* | *L*<sub>*k*</sub> | true *W*<sub>*k*</sub> | *t* = 0 zeros / *W* | *t* = 1 zeros / *W* | *t* = 2 zeros / *W* |
 | --- | --- | --- | --- | --- | --- |
@@ -43,9 +43,9 @@ Each control is computed exactly by the [checker](check.py) before any positive 
 | 8 | 8280 | 5543 | 4137 / 2712 | 1377 / 4594 | 458 / 5201 |
 | 9 | 24838 | 16632 | 12417 / 8331 | 4137 / 13767 | 1377 / 15637 |
 
-The leading zero runs have relative length tending to 1/2, 1/6 and 1/18. Clipped-prefix savings therefore fail, as in BA-327. Every one of these complete sections is still far above its cap. The controls say nothing adverse about complete sections.
+The guaranteed leading zero-run prefixes (*m*<sub>*k*</sub> − 3 for *t* = 0; *m*<sub>*k*−*t*</sub> − 4 for fixed *t* ≥ 1) have relative length tending to 1/2, 1/6 and 1/18 (giving matching liminf lower bounds for the measured maximal runs). Clipped-prefix savings therefore fail, as in BA-327. Every one of these complete sections is still far above its cap. The controls say nothing adverse about complete sections.
 
-**Rarity does not exclude one fixed start. Paper proof and finite certificate.** The cycle of 3 modulo *Q*<sub>*k*</sub> has *Q*<sub>*k*</sub>/4 elements. Its members whose first *j* centered digits vanish satisfy |*y*| < *Q*<sub>*k*</sub>/(2·3<sup>*j*</sup>), so their density is at most 4·3<sup>−*j*</sup> + 4/*Q*<sub>*k*</sub>. At *k* = 9 with *j* = 12417 this density is below 3<sup>−12415</sup>. The set still contains the explicit, recursion-defined start *R*<sub>9</sub> mod 8. On the 64-point GF-611 grid at *k* = 3 the true *v*<sub>\*</sub> = 24 ranks 29th of 64 by max(*W*<sub>3</sub>/*L*<sub>3</sub>, *W*<sub>4</sub>/*L*<sub>4</sub>). The lightest point is *v* = 23, with weights (16, 53). An *O*(3<sup>−*L*<sub>*k*</sub>/8</sup>) exceptional fraction, or any other density bound, therefore says nothing about one prescribed point.
+**Rarity does not exclude one fixed start. Paper proof and finite certificate.** The cycle of 3 modulo *Q*<sub>*k*</sub> has *Q*<sub>*k*</sub>/4 elements. Its members whose first *j* centered digits vanish satisfy |*y*| < *Q*<sub>*k*</sub>/(2·3<sup>*j*</sup>), so their density is at most 4·3<sup>−*j*</sup> + 4/*Q*<sub>*k*</sub>. At *k* = 9 with *j* = 12417 this density is below 3<sup>−12415</sup>. The set still contains the explicit replacement start *R*<sub>9</sub> mod 8. On the 64-point GF-611 grid at *k* = 3 the true *v*<sub>\*</sub> = 24 ranks 29th of 64 (tied with *v* = 5, 28) by max(*W*<sub>3</sub>/*L*<sub>3</sub>, *W*<sub>4</sub>/*L*<sub>4</sub>). The lightest point is *v* = 23, with weights (16, 53). The displayed *O*(3<sup>−*L*<sub>*k*</sub>/8</sup>) exceptional fraction permits a singleton and therefore does not by itself exclude one prescribed point.
 
 **Relaxed caps. Finite certificate.** An independent re-implementation of the GF-611 lists reproduces every published parameter (*s*, *t*, *w*, need) for *k* = 3,…,6. All the true-cap lists are empty, and the true block always decodes to *v*<sub>\*</sub>. With the caps relaxed to the observed 22 and 71, *v*<sub>\*</sub> = 24 and all 64 candidates stay in 𝓛<sub>3</sub> ∩ 𝓛<sub>4</sub>. Only 15 of them meet both complete caps. List membership is therefore weaker than the weight condition.
 
@@ -71,7 +71,7 @@ So the two-level light event is a single-window event for the explicit rational 
 For *k* ≥ 2 and an integer *e*, put ρ<sub>*k*</sub>(*e*) = 3<sup>*m*<sub>*k*</sub></sup> + *Q*<sub>*k*−1</sub>²*e* and let *W*<sub>*k*</sub>(*e*) be the complete weight of section *k* started at ρ<sub>*k*</sub>(*e*) modulo *Q*<sub>*k*</sub>. The residues ρ<sub>*k*</sub>(*e*) modulo *Q*<sub>*k*</sub> form the **last-update coset**, the class of 3<sup>*m*<sub>*k*</sub></sup> modulo *Q*<sub>*k*−1</sub>², with *Q*<sub>*k*−1</sub> elements. For the true numerator,
 
 ~~~math
-R_k=3^{m_k}\bigl(1+3Q_{k-1}^2A_{k-1}\bigr)=\rho_k(e_*),\qquad
+R_k\equiv 3^{m_k}\bigl(1+3Q_{k-1}^2A_{k-1}\bigr)\equiv \rho_k(e_*)\pmod{Q_k},\qquad
 e_*\equiv 3^{m_k+1}A_{k-1}\equiv e_{k-1}\pmod{Q_{k-1}} .
 ~~~
 
@@ -100,7 +100,7 @@ Suppose item 1 fails at *e*. Let *y* be the centered representative of ρ<sub>*k
 
 Conversely, let (*B*, *e*) satisfy item 3 and put *y* = 3<sup>*m*<sub>*k*</sub></sup> + *Q*<sub>*k*−1</sub>²*e*. Then |*y*/*Q*<sub>*k*</sub> − *B*/3<sup>*L*<sub>*k*</sub></sup>| < 1/(2·3<sup>*L*<sub>*k*</sub></sup>) and |*B*| ≤ (3<sup>*L*<sub>*k*</sub></sup> − 1)/2. Hence |*y*| < *Q*<sub>*k*</sub>/2, so *y* is the centered start. By the telescoping identity, *B* is the nearest integer to 3<sup>*L*<sub>*k*</sub></sup>*y*/*Q*<sub>*k*</sub>, which is the section word. Uniqueness of *e* holds because 3<sup>*L*<sub>*k*</sub></sup>*Q*<sub>*k*−1</sub>² > *Q*<sub>*k*</sub>. Dividing item 3 by 3<sup>*L*<sub>*k*</sub></sup>*Q*<sub>*k*−1</sub>² gives item 4. ∎
 
-**Corollary (Conditional on Theorem 2 at the caps for all large *k*; Paper proof of the implication).** Suppose items 1–4 hold with *C* = *C*<sub>*k*</sub> for all *k* ≥ *k*₀. Then the true sections satisfy *W*<sub>*k*</sub> > *L*<sub>*k*</sub>/64 for all *k* ≥ *k*₀. GF-606 criterion (3) holds with *H* = 1 and θ = 1/64, and therefore
+**Corollary (Conditional on the equivalent conditions of Theorem 2 at the caps for all large *k*; Paper proof of the implication).** Suppose items 1–4 hold with *C* = *C*<sub>*k*</sub> for all *k* ≥ *k*₀. Then the true sections satisfy *W*<sub>*k*</sub> > *L*<sub>*k*</sub>/64 for all *k* ≥ *k*₀. GF-606 criterion (3) holds with *H* = 1 and θ = 1/64, and therefore
 
 ~~~math
 \liminf_{N\to\infty} D_+(N)/N>0 .
@@ -112,8 +112,8 @@ In particular the weaker two-level exclusion of GF-611 holds for all *k* ≥ *k*
 
 * GF-606 bounds the *number* of low-energy points on the class-one sub-coset of size *Q*<sub>*k*−1</sub>/8 by 3<sup>10*L*/64</sup>. These are the points with energy at most *L*/2304, which forces weight at most *L*/64. GF-611 bounds the light *fraction* of the level-(*k* − 1) grid by *O*(3<sup>−*L*<sub>*k*</sub>/8</sup>) through lossy block lists, keeping *v*<sub>\*</sub> fixed.
 * Theorem 2 instead characterizes **emptiness** on the full coset, which is eight times larger, through the complete word. It is an exact equivalence, so it does not lose the information that the lists discard.
-* Item 2 shows that any argument not using the value of *A*<sub>*k*−1</sub> mod *Q*<sub>*k*−1</sub> is a proof of item 4. Item 4 contains no Stoneham numerator, only 3<sup>*m*<sub>*k*</sub></sup>, *Q*<sub>*k*−1</sub> and the cut length *L*<sub>*k*</sub>.
-* Counting can never prove item 4. The number of admissible words is 3<sup>(0.083…+o(1))*L*<sub>*k*</sub></sup>, and in particular exceeds one. The checker prints the exact lower bounds 4, 20, 72, 226, 683, 2060 on log<sub>3</sub> of this number for *k* = 4,…,9.
+* Item 2 shows that any bound proved uniformly for **all integer antecedents** *A*′ with only the final update imposed (without even restricting *A*′ modulo 8) is equivalent to item 4. (Restricting to *A*′ ≡ 1 (mod 8) can already raise the minimum weight strictly, e.g. at *k* = 3 where the full coset attains *W*<sub>3</sub> = 12 at *e* = 40 while the class-one sub-coset has minimum 16.) Item 4 contains no Stoneham numerator, only 3<sup>*m*<sub>*k*</sub></sup>, *Q*<sub>*k*−1</sub> and the cut length *L*<sub>*k*</sub>.
+* The admissible-word count alone does not force emptiness: the number of admissible words is 3<sup>(0.083…+o(1))*L*<sub>*k*</sub></sup>, which exceeds one (the checker prints the exact lower bounds 4, 20, 72, 226, 683, 2060 on log<sub>3</sub> of this number for *k* = 4,…,9).
 * The class-one sub-coset, where *A*′ ≡ 1 (mod 8), gives an equally sufficient but weaker variant.
 
 ## 4. Discrete-logarithm coordinates
@@ -127,7 +127,7 @@ Let Log be the 2-adic logarithm. On 1 + 4ℤ<sub>2</sub> it is an isometric isom
 u\equiv\lambda^{-1}3^{-m_{i+1}}e\pmod{Q_i}.
 ~~~
 
-The last-update coset of section *i* + 1 is therefore the set of windows of length *L*<sub>*i*+1</sub> in the centered ternary expansion of 2<sup>−3<sup>*i*+1</sup></sup> that start at positions *p* ≡ *m*<sub>*i*+1</sub> (mod 2<sup>2·3<sup>*i*</sup>−2</sup>). There are 2<sup>3<sup>*i*</sup></sup> such positions. The true section *i* + 1 is the window at
+The last-update coset of section *i* + 1 is therefore the set of windows of length *L*<sub>*i*+1</sub> in the centered ternary expansion of 2<sup>−3<sup>*i*+1</sup></sup> that start at positions *p* ≡ *m*<sub>*i*+1</sub> (mod 2<sup>2·3<sup>*i*</sup>−2</sup>). There are 2<sup>3<sup>*i*</sup></sup> such positions **per period** of 2<sup>−3<sup>*i*+1</sup></sup> (parameterized by 0 ≤ *u* < *Q*<sub>*i*</sub>). The true section *i* + 1 is the window at
 
 ~~~math
 \Pi_{i+1}=m_{i+1}+\tfrac{Q_i^2}{4}\,u_{i+1},\qquad
@@ -161,9 +161,9 @@ The true start is ρ = 3<sup>*m*<sub>*i*+1</sub></sup>*A*<sub>*i*+1</sub>, which
 * If 3<sup>*L*<sub>*k*</sub>−*a*</sup> > 1.5*Q*<sub>*k*</sub>, then δ = ε*Q*<sub>*k*</sub>, which contradicts |δ| < *Q*<sub>*k*</sub>/2.
 * Otherwise 3<sup>*a*</sup> ≥ 3<sup>*L*<sub>*k*</sub></sup>/(1.5*Q*<sub>*k*</sub>), and |δ| < 0.75*Q*<sub>*k*</sub>²/3<sup>*L*<sub>*k*</sub></sup> < 1 forces δ = 0. ∎
 
-At weight two the same peeling stops. It confines both nonzero digits to explicit ranges, but leaves a residue δ ≡ −3<sup>*M*<sub>*k*</sub>−*a*</sup> (mod *Q*<sub>*k*−1</sub>²) bounded only by about 1.9*Q*<sub>*k*</sub>³/3<sup>*L*<sub>*k*</sub></sup> > *Q*<sub>*k*−1</sub>³/5. That range is larger than the modulus. The next case would need lower bounds for the centered residues of 3<sup>*x*</sup> modulo *Q*<sub>*k*−1</sub>² on explicit ranges of *x*, and none are available here.
+At weight two the same peeling stops: for *B* = 3<sup>*a*</sup>(ε + σ3<sup>*b*</sup>) (*b* ≥ 1, *h* = *L*<sub>*k*</sub> − *a* − *b* ≥ 1), writing δ = ε*Q*<sub>*k*</sub> + 3<sup>*b*</sup>*d* with *d* = σ*Q*<sub>*k*</sub> − 3<sup>*h*</sup>*y* gives |δ| < (9/8)*Q*<sub>*k*</sub>³/3<sup>*L*<sub>*k*</sub></sup>, which still exceeds *Q*<sub>*k*</sub>/8 ≥ *Q*<sub>*k*−1</sub>². Thus the congruence δ ≡ −3<sup>*M*<sub>*k*</sub>−*a*</sup> (mod *Q*<sub>*k*−1</sub>²) alone gives no contradiction from that bound.
 
-Two other standard methods fall short. The Liouville bound for item 4 is 1/(3<sup>*L*<sub>*k*</sub></sup>*Q*<sub>*k*−1</sub>²), which falls short of the target by the factor *Q*<sub>*k*−1</sub>³/2. Counting fails for the reason given in §3. The cap ⌊*L*<sub>*k*</sub>/64⌋ grows linearly, while these elementary arguments reach only bounded weight. *Assessment, not a theorem:* we know of no method in the repository or the cited sources that bounds the weight from below by more than a constant on every coset point. The classical lower bounds for digit counts of integers in two multiplicatively independent bases are of iterated-logarithmic size (C. L. Stewart, J. reine angew. Math. 319, 1980). That is an **External input** recalled from the literature and not re-verified in this phase.
+Two other standard methods fall short. The Liouville bound for item 4 is 1/(3<sup>*L*<sub>*k*</sub></sup>*Q*<sub>*k*−1</sub>²), which falls short of the target by the factor *Q*<sub>*k*−1</sub>³/2. Simple admissible-word counting fails for the reason given in §3. The cap ⌊*L*<sub>*k*</sub>/64⌋ grows linearly, while these elementary arguments reach only bounded weight. *Assessment, not a theorem:* we know of no method in the repository or the cited sources that bounds the weight from below by more than a constant on every coset point. For background context only (not used by any proof here), C. L. Stewart (*J. reine angew. Math.* 319 (1980), Theorem 1, pp. 63–64, verified from primary PDF) proves that for bases *a*, *b* > 1 with log *a*/log *b* irrational and *n* > 25, the *sum* of the canonical nonzero-digit counts of *n* in bases *a* and *b* exceeds (log log *n*)/(log log log *n* + *C*) − 1, which gives no direct lower bound on a single balanced ternary window.
 
 ## 6. Finite certificates
 
@@ -186,7 +186,7 @@ All numbers below are exact and come from [check.py](check.py).
 \Bigl\|\,\frac{2^{3^{k-1}}B}{3^{L_k}}-\frac{3^{m_k}}{4^{3^{k-1}}}\,\Bigr\|\;\ge\;\frac{2^{3^{k-1}}}{2\cdot 3^{L_k}} ,
 ~~~
 
-or equivalently **DW**<sub>*k*</sub>(⌊*L*<sub>*k*</sub>/64⌋). Either is a uniform, numerator-free sufficient condition. The necessary target, which remains open as well, is the seed-specific inequality *W*<sub>*k*</sub> > *C*<sub>*k*</sub> or *W*<sub>*k*+1</sub> > *C*<sub>*k*+1</sub> for the window positions Π<sub>*k*</sub>, Π<sub>*k*+1</sub> of Theorem 3. A light coset point found at some large *k* would be an alternative numerator obeying the same last update. It would refute only the uniform statement, not the prescribed-seed exclusion.
+or equivalently **DW**<sub>*k*</sub>(⌊*L*<sub>*k*</sub>/64⌋). Either is a uniform, numerator-free sufficient condition. The corresponding seed-specific sufficient target for GF-606 (which also permits other gaps and thresholds), remaining open as well, is the inequality *W*<sub>*k*</sub> > *C*<sub>*k*</sub> or *W*<sub>*k*+1</sub> > *C*<sub>*k*+1</sub> for the window positions Π<sub>*k*</sub>, Π<sub>*k*+1</sub> of Theorem 3. A single light coset point at level *k* refutes Theorem 2 at that level (and unboundedly many failing levels refute the eventual uniform statement), whereas refuting the initialized two-level test requires unboundedly many consecutive light pairs along the prescribed path.
 
 **The exact one-sided conclusion if either is proved.** liminf<sub>*N*→∞</sub> *D*₊(*N*)/*N* > 0. Equivalently, the starts whose greedy ternary pair of α<sub>2,3</sub> lies in {00, 22} have upper density strictly below one. The uniform form gives this with gap *H* = 1 and the seed-specific two-level form with *H* = 2, both with θ = 1/64 in the GF-606 weight criterion.
 
@@ -196,7 +196,7 @@ or equivalently **DW**<sub>*k*</sub>(⌊*L*<sub>*k*</sub>/64⌋). Either is a un
 
 **Strongest objection.** Theorem 2 *strengthens* the target. It asks for every numerator on the coset, a set of 2<sup>3<sup>*k*−1</sup></sup> points, rather than the prescribed one. It might fail at infinitely many *k* while the seed statement holds. The reduction does not make the problem provably easier. It trades the seed for an inhomogeneous approximation of an explicit dyadic point by a dilated sparse ternary set, a problem that counting, the Liouville bound and elementary peeling all fail to reach. One may also object that item 4 is the GF-606 last-update grid with emptiness in place of counting. The answer has three parts:
 
-* the equivalence with item 2 makes it the exact frontier of every seed-free argument;
+* the equivalence with item 2 makes it the exact frontier of every uniform argument over all integer antecedents using only the final update;
 * it removes the numerator;
 * the discrete-logarithm form, which identifies the coset with a progression of windows of one dyadic expansion, is not in GF-606 or GF-611.
 
@@ -214,17 +214,17 @@ The seed is not extremal, and uniform statements over clipped prefixes fail.
 
 | Claim | Label | Evidence |
 | --- | --- | --- |
-| Lemma 1, double word and ±1 carry cost | Paper proof | §2; exact check for *k* ≤ 8 and \|*b*\| ≤ (3⁹ − 1)/2 |
-| Theorem 2, numerator-free coset criterion | Paper proof | §3; full equivalence test at *k* = 2, 3 |
-| Corollary, criterion ⇒ liminf *D*₊/*N* > 0 | Paper proof of the implication (uses GF-606); the hypothesis is Open | §3 |
-| Theorem 3, discrete-logarithm coordinates | Paper proof | §4; exact check for sections 2,…,8 |
+| Lemma 1, double word and ±1 carry cost | Paper proof | §2; exact check for *k* ≤ 8 and −9841 ≤ *b* < 9841 |
+| Theorem 2, numerator-free coset criterion | Paper proof | §3; forward check exhaustive at *k* = 2, 3; reverse check exhausted through wt ≤ 6 (*k* = 2) and wt ≤ 3 (*k* = 3) |
+| Corollary, equivalent conditions ⇒ liminf *D*₊/*N* > 0 | Paper proof of the implication (uses GF-606); the hypothesis is Open | §3 |
+| Theorem 3, discrete-logarithm coordinates | Paper proof | §4; exhaustive at *i* = 1, 2; 64 deterministic probes per *i* = 3,…,7; affine recurrence checked for sections 2,…,8 |
 | Proposition 4, weight ≥ 2 on every coset | Paper proof | §5; exact check for *k* = 2,…,8 |
 | Controls (BA-322, BA-327, rarity, relaxed caps, carries) | Finite certificate | §1 |
 | Theorem 2 at the caps for *k* = 2,…,6 | Finite certificate | §6 |
 | GF-611 lists re-derived, empty for *k* = 3,…,6 | Finite certificate | §1 |
 | Uniform-model exponents | Heuristic, not evidence | §6 |
-| Stewart's lower bound | External input, not re-verified | §5 |
-| Criterion for all large *k*; seed-specific exclusion; EOP-01 | Open | §7 |
+| Stewart (1980) Theorem 1 (context only; unused by proofs) | External input | §5 (primary PDF verified in `reviews/phase84/D-review.md`) |
+| Equivalent conditions of Theorem 2 for all large *k*; seed-specific exclusion; EOP-01 | Open | §7 |
 
 No Lean is claimed. The finite certificates are exact computations at the stated levels and do not certify later levels. Cross-model review is not independent human peer review.
 

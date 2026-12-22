@@ -100,7 +100,7 @@ The two Machin residue classes modulo four in $m$ correspond to the even and odd
 For the observation mesh put $J_0=\lfloor\sqrt N\rfloor$. Among the $J_0+1$ fractional parts of $j\alpha/2$, $0\le j\le J_0$, two lie in the same one of $J_0$ equal bins. This gives integers $1\le k\le J_0$ and $a'\in\mathbb Z$ with $|k\alpha-2a'|\le2/J_0$. On $n=z+kj$ the spacing in $v$ is $\Delta=\alpha k/N$. Set $A'=(\alpha-2a'/k)N/\alpha$ and $c_z=2a'z/k-r$. Then $c_z+A'v_n=x-r-2a'j$, and
 $\Delta(1+|A'|)\le(\alpha+4)/\sqrt N$ since $J_0\ge\sqrt N/2$.
 
-On $[1,q]$ reduce $c_z+A'v$ modulo two to $\theta(v)\in[0,2)$ and set $T_z(v)=q^{\theta(v)}/v$. This agrees with $t_n$ at the samples. There are at most $(q-1)|A'|/2+2$ resets including endpoints if $A'\ne0$, and none otherwise. Between resets, $1/q\le T_z\le q^2$, $T_z'=T_z g_0$ where $g_0=A'\log q-1/v$, and $g_0'=1/v^2\ge1/q^2$.
+On $[1,q]$ reduce $c_z+A'v$ modulo two to $\theta(v)\in[0,2)$ and set $T_z(v)=q^{\theta(v)}/v$. This agrees with $t_n$ at the samples. There are at most $(q-1)|A'|/2+1$ interior resets of $\theta$ on $[1,q]$ if $A'\ne0$ (giving at most $(q-1)|A'|/2+2$ smooth pieces), and none if $A'=0$. Between resets, $1/q\le T_z\le q^2$, $T_z'=T_z g_0$ where $g_0=A'\log q-1/v$, and $g_0'=1/v^2\ge1/q^2$.
 
 - If $|A'|\ge4$, then $|g_0|\ge|A'|/4$ since $\log q\ge\log 2>1/2$. There are at most $q|A'|$ smooth pieces, each with integral of $|p_I(\xi T_z)|^2$ at most $4qD_\delta K/|A'|$ by substitution.
 - If $|A'|<4$, the region $|g_0|<K^{-1/2}$ has length at most $2q^2 K^{-1/2}$, charged at height $K^2$. Outside it, at most $4q+4$ monotone pieces remain and $|T_z'|\ge K^{-1/2}/q$. Each contributes at most $qD_\delta K^{3/2}$ by substitution.
@@ -112,7 +112,7 @@ Thus $G_z(v)=|p_I(\xi T_z(v))|^2$ has integral at most $C_1K^{3/2}$ for $C_1=4q^
 \le\frac{N}{\alpha}\left(C_1K^{3/2}+C_2(\alpha+4)|\xi|Kq^{2K}/\sqrt N\right). \tag{2}
 ~~~
 
-Round both ends of the moving $I_n$ down to the grid $\lfloor jK/J_1\rfloor$, $0\le j\le J_1$, with $J_1=\lceil K^{1/8}\rceil$. The change costs at most $2\lceil K/J_1\rceil$ summands. Bound the squared rounded sum by the sum of squares over at most $(J_1+1)^2$ fixed intervals. Apply Cauchy–Schwarz with at most $(q-1)N/\alpha+1$ starts, then (2) and $w\ge K/5$ for $K\ge3$. The bound for $N^{-1}\sum_{\rm retained}|M_n(\xi)|$ is the right side of (1) plus
+Round both ends of the moving $I_n$ down to the grid $\lfloor jK/J_1\rfloor$, $0\le j\le J_1$, with $J_1=\lceil K^{1/8}\rceil$. The change costs at most $2\lceil K/J_1\rceil$ summands. Bound the squared rounded sum by the sum of squares over at most $(J_1+1)^2$ fixed intervals. Apply Cauchy–Schwarz with at most $M_{\mathrm{ret}}\le (q-1)N/\alpha+1$ starts, then (2) and $w\ge K/5$ for $K\ge3$. The bound for $N^{-1}\sum_{\rm retained}|M_n(\xi)|$ is $((q-1)/\alpha+1/N)$ times the right side of (1) plus
 
 ~~~math
 O_{q,\alpha,\delta}\left(J_1^{-1}+K^{-1}+(J_1+1)
