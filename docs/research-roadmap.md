@@ -1,5 +1,7 @@
 # Research roadmap for Phases 78–83
 
+**Next programme** · [Phase 84 dispatch](phase84-dispatch.md) · [Assessment of the unchanged logarithm](phase84-logarithm.md) · [Phases 84–89 proposal](../notes/phase83/Consolidation/proposed_roadmap.md)
+
 *Proposed programme · 19 December 2026 · Starting point [78231391](https://github.com/eldernos/MathematicsResearch/commit/7823139193cb44a1836ba78dd343b43c3e3334b5) on main, after Phase 77 and the documentation audit.*
 
 **[Phase 83 results and handoff](../notes/phase83/Results.md)** · [Phase 83 dispatch instructions](phase83-dispatch.md) · [Second programme review & Phase 84–89 proposed roadmap](../notes/phase83/Consolidation/proposed_roadmap.md) · [Manuscript status](../reviews/phase83/Publication.md)

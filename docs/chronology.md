@@ -1012,7 +1012,7 @@ The interval after Phase 77 integrated the Lean modules of Phases 73–77, regis
 
 Uniform exceptional-multiplier interval counts (kernel-verified core), reciprocal-prime placement normality vs. base-b ≥ 3 nonnormality (kernel-verified finite core), a joint Pell grid countermodel and two-cut incompatibility, and thin-partition steering vs. growing-gap size-only barriers.
 
-[notes/phase78](../notes/phase78) · [reviews/phase78](../reviews/phase78)
+[notes/phase78](../notes/phase78) · [reviews/phase78](../reviews/phase78) · [receipt Verification.md](../reviews/phase78/Verification.md)
 
 **Results:** [GF-588](results.md#gf-588) · [GF-589](results.md#gf-589) · [GF-590](results.md#gf-590) · [GF-591](results.md#gf-591) · [LS-21](results.md#ls-21) · [LS-22](results.md#ls-22)
 
@@ -1024,7 +1024,7 @@ Uniform exceptional-multiplier interval counts (kernel-verified core), reciproca
 
 Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) cost vs. o(X) digit-mass uniformity (kernel-verified finite core), symmetric conditional prime-tail transfer (kernel-verified finite core), explicit Lean Lambert transfer interface, algebraic-base zero-run/height study, and formal stop-rule pause of the recurrence route.
 
-[notes/phase79](../notes/phase79) · [reviews/phase79](../reviews/phase79)
+[notes/phase79](../notes/phase79) · [reviews/phase79](../reviews/phase79) · [receipt Verification.md](../reviews/phase79/Verification.md)
 
 **Results:** [GF-592](results.md#gf-592) · [GF-593](results.md#gf-593) · [GF-594](results.md#gf-594) · [LS-23](results.md#ls-23) · [LS-24](results.md#ls-24) · [CC-71](results.md#cc-71)
 
@@ -1036,7 +1036,7 @@ Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) c
 
 One zero-density selector gives all-base uniform normality on every compact zero-box-dimension set (Lean-supported), paired with selection-cost laws, almost-sure absolute normality for permuted continuing prime reciprocals and conditional full-binary T₂ nonnormality, matched-height radical/golden-mean shift bounds, Wallis–exponential π/e exclusions, and effective Lambert observables with strided CC-69 transfer.
 
-[notes/phase80](../notes/phase80) · [reviews/phase80](../reviews/phase80)
+[notes/phase80](../notes/phase80) · [reviews/phase80](../reviews/phase80) · [receipt Verification.md](../reviews/phase80/Verification.md)
 
 **Results:** [LS-25](results.md#ls-25) · [LS-26](results.md#ls-26) · [LS-27](results.md#ls-27) · [GF-595](results.md#gf-595) · [GF-596](results.md#gf-596) · [GF-597](results.md#gf-597) · [GF-598](results.md#gf-598) · [GF-599](results.md#gf-599) · [CC-72](results.md#cc-72)
 
@@ -1048,7 +1048,7 @@ One zero-density selector gives all-base uniform normality on every compact zero
 
 One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all bases, discharging a uniform-density-zero partition normal on every proper union, bounded pattern and finite joint tuple (Lean-supported); paired with 1 − α prime-prefix dimension collapse, joint digit-tail equivalence and ternary Stoneham mode-1 reduction, exact μ_sq(x²) = 3 and Tribonacci separation, higher-order π/e deformations, and pushed Lambert onsets plus DLZ prime-gap doubling.
 
-[notes/phase81](../notes/phase81) · [reviews/phase81](../reviews/phase81)
+[notes/phase81](../notes/phase81) · [reviews/phase81](../reviews/phase81) · [receipt Verification.md](../reviews/phase81/Verification.md)
 
 **Results:** [LS-28](results.md#ls-28) · [LS-29](results.md#ls-29) · [GF-600](results.md#gf-600) · [GF-601](results.md#gf-601) · [GF-602](results.md#gf-602) · [GF-603](results.md#gf-603) · [GF-604](results.md#gf-604) · [CC-73](results.md#cc-73)
 
@@ -1060,7 +1060,7 @@ One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all b
 
 Simultaneous transcendence, class-sum algebraic independence, and exact adaptive affine-rank classification on one log-2 partition (LS-30), simultaneous all-base polynomial and rational normality under schedule (S) without A3 (LS-31), and sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) under schedule (S') (LS-32) — backed by 98 new kernel-verified Lean 4 declarations across three modules — paired with O(1/log M) joint-tail multiplier coverage in every fixed dimension, balanced ternary Stoneham weight equivalence, eventual half-prefix prime-pool Fourier contraction, degree-d Pisot-free orbit separation and exact cubic Liouville exponent 3, 3-adic pi/e branch criteria, and primary-source external-preprint and BC-24 notation audits.
 
-[notes/phase82](../notes/phase82) · [reviews/phase82](../reviews/phase82)
+[notes/phase82](../notes/phase82) · [reviews/phase82](../reviews/phase82) · [receipt Verification.md](../reviews/phase82/Verification.md)
 
 **Results:** [LS-30](results.md#ls-30) · [LS-31](results.md#ls-31) · [LS-32](results.md#ls-32) · [GF-605](results.md#gf-605) · [GF-606](results.md#gf-606) · [GF-607](results.md#gf-607) · [GF-608](results.md#gf-608) · [GF-609](results.md#gf-609) · [CC-74](results.md#cc-74)
 
@@ -1072,7 +1072,7 @@ Simultaneous transcendence, class-sum algebraic independence, and exact adaptive
 
 Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-verified irrationality of ln 2 (LS-33), countable real-analytic images and derivative descent (LS-34), unconditional real-closed and combined (exp, ln)-closed extensions via Sylvester resultants (LS-35), blind reconstructions of F(C) under (S) (LS-36) and nonlinear normality under (S') (LS-37), and one common log-series factor for every prescribed classical constant (LS-38) — backed by 59 new kernel-verified Lean 4 declarations (49 manifest theorems/lemmas) across three modules — paired with power-saving joint multiplier coverage and initialized ternary Stoneham word inversion (GF-610–GF-611), simultaneous odd-CRT multi-slot prime-pool obstructions and coupled shift-averaged bridges (GF-612), exact Pisot orbit-constant criteria, quartic Liouville bounds with Gap-Lemma refutation, and 3-adic Hensel indistinguishability (GF-613), primary-source external-input audits and qualitative pi/e transcendence (CC-75), and the Second Programme Review with Phase 84+ agenda.
 
-[notes/phase83](../notes/phase83) · [reviews/phase83](../reviews/phase83)
+[notes/phase83](../notes/phase83) · [reviews/phase83](../reviews/phase83) · [receipt Verification.md](../reviews/phase83/Verification.md)
 
 **Results:** [LS-33](results.md#ls-33) · [LS-34](results.md#ls-34) · [LS-35](results.md#ls-35) · [LS-36](results.md#ls-36) · [LS-37](results.md#ls-37) · [LS-38](results.md#ls-38) · [GF-610](results.md#gf-610) · [GF-611](results.md#gf-611) · [GF-612](results.md#gf-612) · [GF-613](results.md#gf-613) · [CC-75](results.md#cc-75)
 

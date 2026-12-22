@@ -2,6 +2,8 @@
 
 *Research questions and proposed tests · 21 December 2026*
 
+**[Phase 84 dispatch](phase84-dispatch.md)** · [What we know about ln 2 itself](phase84-logarithm.md) · [Computable partition argument](phase84-computability.md) · [Programme after Phase 83](../notes/phase83/Consolidation/proposed_roadmap.md)
+
 Can we prove that **one specified digit recurs infinitely often** in a familiar constant in a base of at least three? A first target is the digit 1 in the ternary expansion of ln 2. We would also count a proof for a different named digit, constant or base as progress. A prediction about an unspecified digit has a different meaning. In any infinite digit string over a finite alphabet at least one digit must recur.
 
 The [research frontier](research-frontier.md) records results by phase. This page suggests what to try next. The [benchmark tables](benchmarks/progress.md), [open problems](open-problems.md) and [result registry](results.md) give the current evidence and scope.
