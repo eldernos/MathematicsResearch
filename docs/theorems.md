@@ -2,13 +2,13 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5796 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5867 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 875 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 946 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3531,6 +3531,140 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase85Potential.square_sum`](../NormalityChecker/Phase85Potential.lean#L14) | Sum over uniform children of one node, before dividing by the number of children. |
 | [`Phase85Potential.potential_sum`](../NormalityChecker/Phase85Potential.lean#L30) | No independence between tests is required. |
 | [`Phase85Potential.greedy_step`](../NormalityChecker/Phase85Potential.lean#L40) | A minimizing child increases the quadratic potential by at most the number of tests times the squared bound on each forecast change. |
+
+### Phase86DetBin
+
+[`NormalityChecker/Phase86DetBin.lean`](../NormalityChecker/Phase86DetBin.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.wpos`](../NormalityChecker/Phase86DetBin.lean#L12) |  |
+| [`Phase86Det.wmono`](../NormalityChecker/Phase86DetBin.lean#L14) |  |
+| [`Phase86Det.wlim`](../NormalityChecker/Phase86DetBin.lean#L22) |  |
+| [`Phase86Det.view_place`](../NormalityChecker/Phase86DetBin.lean#L50) |  |
+| [`Phase86Det.view_lt`](../NormalityChecker/Phase86DetBin.lean#L60) |  |
+| [`Phase86Det.clock_eq`](../NormalityChecker/Phase86DetBin.lean#L72) |  |
+| [`Phase86Det.starts_iff`](../NormalityChecker/Phase86DetBin.lean#L88) |  |
+| [`Phase86Det.geometry`](../NormalityChecker/Phase86DetBin.lean#L96) |  |
+| [`Phase86Det.state_lt`](../NormalityChecker/Phase86DetBin.lean#L160) |  |
+| [`Phase86Det.stable`](../NormalityChecker/Phase86DetBin.lean#L166) |  |
+
+### Phase86DetControls
+
+[`NormalityChecker/Phase86DetControls.lean`](../NormalityChecker/Phase86DetControls.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.constant_control`](../NormalityChecker/Phase86DetControls.lean#L13) | All-constant integer rows contribute exactly zero to every bin score. |
+| [`Phase86Det.constant_projection`](../NormalityChecker/Phase86DetControls.lean#L25) |  |
+| [`Phase86Det.normal_union`](../NormalityChecker/Phase86DetControls.lean#L28) |  |
+| [`Phase86Det.tiny_tree`](../NormalityChecker/Phase86DetControls.lean#L43) |  |
+| [`Phase86Det.clock_controls`](../NormalityChecker/Phase86DetControls.lean#L58) |  |
+
+### Phase86DetEnergy
+
+[`NormalityChecker/Phase86DetEnergy.lean`](../NormalityChecker/Phase86DetEnergy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.view_update`](../NormalityChecker/Phase86DetEnergy.lean#L15) |  |
+| [`Phase86Det.obs_fixed`](../NormalityChecker/Phase86DetEnergy.lean#L29) |  |
+| [`Phase86Det.delta_abs`](../NormalityChecker/Phase86DetEnergy.lean#L39) |  |
+| [`Phase86Det.incidence`](../NormalityChecker/Phase86DetEnergy.lean#L51) |  |
+| [`Phase86Det.delta_inactive`](../NormalityChecker/Phase86DetEnergy.lean#L84) |  |
+| [`Phase86Det.total_step`](../NormalityChecker/Phase86DetEnergy.lean#L112) |  |
+| [`Phase86Det.selected_energy`](../NormalityChecker/Phase86DetEnergy.lean#L130) |  |
+
+### Phase86DetFourier
+
+[`NormalityChecker/Phase86DetFourier.lean`](../NormalityChecker/Phase86DetFourier.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.kpos`](../NormalityChecker/Phase86DetFourier.lean#L14) |  |
+| [`Phase86Det.bin_lt`](../NormalityChecker/Phase86DetFourier.lean#L16) |  |
+| [`Phase86Det.bin_error`](../NormalityChecker/Phase86DetFourier.lean#L23) |  |
+| [`Phase86Det.approx_error`](../NormalityChecker/Phase86DetFourier.lean#L47) |  |
+| [`Phase86Det.reconstruct_eq`](../NormalityChecker/Phase86DetFourier.lean#L56) |  |
+| [`Phase86Det.residual`](../NormalityChecker/Phase86DetFourier.lean#L66) |  |
+| [`Phase86Det.synthesis`](../NormalityChecker/Phase86DetFourier.lean#L90) |  |
+
+### Phase86DetGrid
+
+[`NormalityChecker/Phase86DetGrid.lean`](../NormalityChecker/Phase86DetGrid.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.large`](../NormalityChecker/Phase86DetGrid.lean#L12) |  |
+| [`Phase86Det.budget`](../NormalityChecker/Phase86DetGrid.lean#L17) |  |
+| [`Phase86Det.grid_bound`](../NormalityChecker/Phase86DetGrid.lean#L36) |  |
+| [`Phase86Det.grid_total`](../NormalityChecker/Phase86DetGrid.lean#L50) |  |
+| [`Phase86Det.grid_index`](../NormalityChecker/Phase86DetGrid.lean#L75) |  |
+| [`Phase86Det.grid_tail`](../NormalityChecker/Phase86DetGrid.lean#L84) |  |
+
+### Phase86DetMean
+
+[`NormalityChecker/Phase86DetMean.lean`](../NormalityChecker/Phase86DetMean.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.cavg_bound`](../NormalityChecker/Phase86DetMean.lean#L17) |  |
+| [`Phase86Det.actual_eq`](../NormalityChecker/Phase86DetMean.lean#L27) |  |
+| [`Phase86Det.change_block`](../NormalityChecker/Phase86DetMean.lean#L35) |  |
+| [`Phase86Det.block_phase`](../NormalityChecker/Phase86DetMean.lean#L81) |  |
+| [`Phase86Det.factor`](../NormalityChecker/Phase86DetMean.lean#L99) |  |
+| [`Phase86Det.mean_bound`](../NormalityChecker/Phase86DetMean.lean#L121) |  |
+
+### Phase86DetMesh
+
+[`NormalityChecker/Phase86DetMesh.lean`](../NormalityChecker/Phase86DetMesh.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.safe_geom`](../NormalityChecker/Phase86DetMesh.lean#L23) |  |
+| [`Phase86Det.freq_cube`](../NormalityChecker/Phase86DetMesh.lean#L35) |  |
+| [`Phase86Det.mesh_small`](../NormalityChecker/Phase86DetMesh.lean#L52) |  |
+| [`Phase86Det.slot_match`](../NormalityChecker/Phase86DetMesh.lean#L67) |  |
+| [`Phase86Det.mesh_block`](../NormalityChecker/Phase86DetMesh.lean#L92) |  |
+| [`Phase86Det.single_mass`](../NormalityChecker/Phase86DetMesh.lean#L109) |  |
+| [`Phase86Det.finite_mass`](../NormalityChecker/Phase86DetMesh.lean#L117) |  |
+| [`Phase86Det.majorant_small`](../NormalityChecker/Phase86DetMesh.lean#L129) |  |
+
+### Phase86DetNormal
+
+[`NormalityChecker/Phase86DetNormal.lean`](../NormalityChecker/Phase86DetNormal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.small_stride`](../NormalityChecker/Phase86DetNormal.lean#L17) |  |
+| [`Phase86Det.all_prefixes`](../NormalityChecker/Phase86DetNormal.lean#L32) |  |
+| [`Phase86Det.trunc_eq`](../NormalityChecker/Phase86DetNormal.lean#L66) |  |
+| [`Phase86Det.prefix_small`](../NormalityChecker/Phase86DetNormal.lean#L85) |  |
+| [`Phase86Det.normal_patterns`](../NormalityChecker/Phase86DetNormal.lean#L118) |  |
+| [`Phase86Det.normal_label`](../NormalityChecker/Phase86DetNormal.lean#L123) |  |
+| [`Phase86Det.normal_zero`](../NormalityChecker/Phase86DetNormal.lean#L131) |  |
+| [`Phase86Det.infinite_label`](../NormalityChecker/Phase86DetNormal.lean#L134) |  |
+
+### Phase86DetTree
+
+[`NormalityChecker/Phase86DetTree.lean`](../NormalityChecker/Phase86DetTree.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.avg_const`](../NormalityChecker/Phase86DetTree.lean#L19) |  |
+| [`Phase86Det.avg_sub`](../NormalityChecker/Phase86DetTree.lean#L24) |  |
+| [`Phase86Det.avg_sum`](../NormalityChecker/Phase86DetTree.lean#L28) |  |
+| [`Phase86Det.avg_mono`](../NormalityChecker/Phase86DetTree.lean#L33) |  |
+| [`Phase86Det.avg_abs`](../NormalityChecker/Phase86DetTree.lean#L36) |  |
+| [`Phase86Det.forecast_abs`](../NormalityChecker/Phase86DetTree.lean#L48) |  |
+| [`Phase86Det.forecast_sum`](../NormalityChecker/Phase86DetTree.lean#L55) |  |
+| [`Phase86Det.forecast_fixed`](../NormalityChecker/Phase86DetTree.lean#L63) |  |
+| [`Phase86Det.centered_const`](../NormalityChecker/Phase86DetTree.lean#L77) |  |
+| [`Phase86Det.centered_abs`](../NormalityChecker/Phase86DetTree.lean#L80) |  |
+| [`Phase86Det.centered_fixed`](../NormalityChecker/Phase86DetTree.lean#L90) |  |
+| [`Phase86Det.forecast_cancel`](../NormalityChecker/Phase86DetTree.lean#L95) |  |
+| [`Phase86Det.pick_spec`](../NormalityChecker/Phase86DetTree.lean#L125) |  |
+| [`Phase86Det.descend_le`](../NormalityChecker/Phase86DetTree.lean#L148) |  |
 
 ### Phase86EqualRate
 
