@@ -218,9 +218,9 @@ def _require_live_platform() -> None:
 def _validate_api_key(key: str) -> str:
     _require_live_platform()
     if not isinstance(key, str) or not key:
-        raise Refusal("ALPHAXIV_API_KEY is not set")
+        raise _PublicRefusal("ALPHAXIV_API_KEY is not set")
     if not re.fullmatch(r"[!-~]{8,512}", key):
-        raise Refusal("unsupported ALPHAXIV_API_KEY format")
+        raise _PublicRefusal("unsupported ALPHAXIV_API_KEY format")
     return key
 
 
@@ -1448,7 +1448,7 @@ def publish_lock(common_git_dir: Path) -> Iterator[Path]:
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise Refusal("another alphaXiv publish attempt is already in progress") from None
+            raise _PublicRefusal("another alphaXiv publish attempt is already in progress") from None
         yield state_dir
     finally:
         os.close(fd)
@@ -2016,6 +2016,8 @@ class _Attempt:
     publish_possible: bool = False
     failure: str | None = None
     storage_failure: bool = False
+    result_tried: bool = False
+    storage_operation: str | None = None
 
     def http(self, code: object) -> None:
         self.status = code if type(code) is int and 100 <= code <= 599 else None
@@ -2036,9 +2038,13 @@ class _Attempt:
             self.status = None
         try:
             write_private_text(self.path, self.text() + "\n")
-        except BaseException:
+        except Refusal:
             self.storage_failure = True
-            raise
+            self.storage_operation = self.storage_operation or operation
+            # Preserve the reply already in hand. All request intents and
+            # the classified write remain mandatory.
+            if operation not in ("reply_parse", "classification", "receipt_build"):
+                raise
 
     def received(self) -> None:
         confirmed, operation = {
@@ -2050,13 +2056,13 @@ class _Attempt:
 
     def failed(self, err: BaseException, result: Path | None) -> str:
         # Never revert a classified record, even if rename succeeded but sync failed.
-        if self.storage_failure or self.operation in ("durable_write", "result_write"):
+        if isinstance(err, (KeyboardInterrupt, SystemExit)) and not isinstance(err, Refusal):
+            self.failure = "interrupted"
+        elif isinstance(err, Refusal) and (self.storage_failure or self.operation == "result_write"):
             self.storage_failure = True
             self.failure = "storage"
         elif self.operation == "display":
             self.failure = "display"
-        elif isinstance(err, (KeyboardInterrupt, SystemExit)) and not isinstance(err, Refusal):
-            self.failure = "interrupted"
         elif isinstance(err, TimeoutError):
             self.failure = "timeout"
         elif not self.failure:
@@ -2069,18 +2075,30 @@ class _Attempt:
         # A secondary copy is attempted at most once. Keep the interlock even
         # when the filesystem cannot accept another diagnostic.
         for path in (self.path, result):
-            if path is None or (path == result and self.operation in ("result_write", "display", "complete")):
+            if path is None or (path == result and self.result_tried):
                 continue
             try:
                 write_private_text(path, self.text() + "\n", create_only=path != self.path)
-            except BaseException:
+            except Refusal:
                 self.storage_failure = True
-        message = UNKNOWN_MESSAGE if unknown else "check classified receipt and reconcile before retrying"
+            except (KeyboardInterrupt, SystemExit):
+                self.failure = "interrupted"
+                break
+            except Exception:
+                self.failure = "internal"
+                break
+        message = UNKNOWN_MESSAGE if unknown else "reconcile before retrying"
         if self.storage_failure:
             message += " (receipt storage failure)"
+            if self.storage_operation:
+                message += f" (storage_operation={self.storage_operation})"
         if self.failure == "display":
             message += " (display failure)"
-        return message
+        if not unknown:
+            message += f" (platform outcome: {self.record['outcome']})"
+            if self.storage_failure:
+                message += " (classification may not have been saved)"
+        return f"{message} (operation={self.operation}, failure={self.failure})"
 
 
 # Bind the nested HTTP decoder to this attempt only. Standalone helper calls
@@ -2157,7 +2175,7 @@ def main(argv: list[str] | None = None) -> None:
     # ---- Guarded --publish flow --------------------------------------------------------
     _, _, common_git_dir = verify_git_repo(root)
     if not args.release:
-        raise Refusal("--publish requires --release <approved tag>")
+        raise _PublicRefusal("--publish requires --release <approved tag>")
     if control_ref is None or not valid_control_ref(control_ref):
         raise Refusal(
             f"invalid control ref {control_ref!r} "
@@ -2168,12 +2186,12 @@ def main(argv: list[str] | None = None) -> None:
     wt_manifest = read_toml("papers/manifest.toml", root=root, allow_missing=False)
     wt_approved = wt_manifest.get("release")
     if not valid_release_tag(args.release) or args.release != wt_approved:
-        raise Refusal(f"{args.release!r} is not the approved release ({wt_approved!r})")
+        raise _PublicRefusal("requested tag is not the approved release")
 
     # Pin both release commit and control commit ONCE.
     release_commit = resolve_commit_ref(f"refs/tags/{args.release}", root=root)
     if not release_commit:
-        raise Refusal(f"the release tag {args.release} does not exist in this clone")
+        raise _PublicRefusal("the release tag does not exist in this clone")
     control_commit = resolve_commit_ref(control_ref, root=root)
     if not control_commit:
         raise Refusal(f"the control ref {control_ref} is not available; fetch the default branch first")
@@ -2181,11 +2199,11 @@ def main(argv: list[str] | None = None) -> None:
     # Verify HEAD and clean working tree (including ignored files under papers/).
     head = _git(root, "rev-parse", "HEAD").strip()
     if head != release_commit:
-        raise Refusal(f"the checkout ({head[:12]}) is not the commit tagged {args.release} ({release_commit[:12]})")
+        raise _PublicRefusal("the checkout is not the commit tagged for release")
     if _git(root, "status", "--porcelain", "--untracked-files=no").strip():
-        raise Refusal("the working tree has uncommitted changes")
+        raise _PublicRefusal("the working tree has uncommitted changes")
     if _git(root, "status", "--porcelain", "--untracked-files=all", "--ignored=matching", "--", "papers").strip():
-        raise Refusal("papers/ has untracked or uncommitted files (including ignored files)")
+        raise _PublicRefusal("papers/ has untracked or uncommitted files (including ignored files)")
 
     # Bind ALL release inputs strictly to the single pinned release commit (and verify working-tree consistency).
     rel_dir = _safe_relative_posix(paper_dir, base)
@@ -2223,22 +2241,22 @@ def main(argv: list[str] | None = None) -> None:
         meta, sub, control_commit, root=root, record=record_entry, record_loaded=True
     )
     if not confirmed:
-        raise Refusal(
-            f"the owner has not confirmed this disclosure on {control_ref} "
-            "(set owner_confirmed = true after review and commit it to the control ref)"
-        )
+        raise _PublicRefusal("the owner has not confirmed this disclosure")
     if record_entry is not None:
         if any(entry["version"] == meta["version"] for entry in record_entry["versions"]):
-            raise Refusal(f"manuscript {meta['id']} version {meta['version']} is already recorded on alphaXiv")
+            raise _PublicRefusal("this version is already recorded on alphaXiv")
 
     # Verify PDF bytes strictly against pinned release commit blob + SHA256SUMS; hold exact bytes in memory.
     pdf, verified_pdf_bytes, pdf_sha256 = verify_pdf_bytes(paper_dir, release_commit, root=root)
 
     key = _validate_api_key(os.environ.get("ALPHAXIV_API_KEY", ""))
     if args.result is not None:
-        _validate_private_output_path(args.result)
+        try:
+            _validate_private_output_path(args.result)
+        except (Refusal, OSError, ValueError):
+            raise _PublicRefusal("result destination is unavailable or unsafe") from None
         if args.result.absolute().is_relative_to(common_git_dir):
-            raise Refusal("result destination must be outside Git state")
+            raise _PublicRefusal("result destination must be outside Git state")
 
     with publish_lock(common_git_dir):
         pending_file = pending_receipt_path(common_git_dir, meta["id"], meta["version"])
@@ -2298,7 +2316,9 @@ def main(argv: list[str] | None = None) -> None:
             attempt.advance("classified", "durable_write")
             if args.result is not None:
                 attempt.advance("durable_write", "result_write")
-                write_private_text(args.result, attempt.text() + "\n", create_only=True)
+                copy_text = attempt.text() + "\n"
+                attempt.result_tried = True
+                write_private_text(args.result, copy_text, create_only=True)
             attempt.advance("result_write" if args.result else "durable_write", "display")
             print(attempt.text(), flush=True)
             if classification.kind == "in_review":
@@ -2308,6 +2328,8 @@ def main(argv: list[str] | None = None) -> None:
                     file=sys.stderr, flush=True,
                 )
             attempt.advance("display", "complete")
+            if attempt.storage_failure:
+                raise Refusal("cannot persist private receipt")
         except BaseException as err:
             message = attempt.failed(err, args.result)
         else:
