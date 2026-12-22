@@ -14,7 +14,7 @@ Reviewed `ece79b113dec8b4cbd5252928e448159fb7d6b60`, checked on 22 December 2026
 | `openai-euler-pi-2026` | Declaration present at the pinned commit and on `main`. Third-party verification page consistent with the register note. | Keep `unrefereed-claim`. |
 | `openai-math-2026`, `grh-lean-2026`, `cult-claim-0002` | Pinned commits resolve in public repositories. | Keep `unrefereed-claim`; record repository URLs. |
 | `yaroshevskaya-2026a`, `yaroshevskaya-2026b` | DOIs resolve in DataCite. Titles recovered. DOI registration date of `b` contradicts the register. Landing pages inaccessible. | Keep `preprint`; correct title and date fields. |
-| `anderson-2026` | No public locator. Not verifiable here. | Keep `preprint`. |
+| `anderson-2026` | Public listing and archived upload hash verified in the coordinator follow-up. | Keep `preprint`. |
 | 11 arXiv-hosted preprints | arXiv API shows no journal reference, DOI or withdrawal. No version change from the registered one. | No change. |
 
 No registered source reached the evidence needed to move to `published` by this review. No source is withdrawn.
@@ -26,7 +26,7 @@ No registered source reached the evidence needed to move to `published` by this 
 - 41 registered sources, 24 not yet published after refereeing, and no registered source unused.
 - Twelve arXiv-hosted unsettled sources were queried. Eleven returned no journal reference, no DOI, no withdrawal and the registered latest version: `bugeaud-2022` v1, `matomaki-radziwill-2020` v1, `tao-teravainen-2025` v2, `kalisch-2026` v1, `bergelson-downarowicz-2025` v1, `broadhurst-1998` v1, `dusart-2010` v1, `arndt-2012` v3, `yu-2026-arxiv` v1, `yu-2026-ridout` v1 and `ding-li-zhang-2026` v2.
 - One returned publication data. `borwein-bradley-zeta21` (arXiv `math/0502034`, latest v2) carries journal reference `International Journal of Number Theory, Vol. 2, No. 1 (2006), pp. 65--103. MR2217795 (2007e:11109)` and DOI `10.1142/S1793042106000383`.
-- Twelve non-arXiv sources were flagged "check by hand": `ringer-2026`, `anderson-2026`, `cult-claim-0002`, `yu-2026`, `krisman-2026`, `krisman-2026-ridout`, `openai-math-2026`, `grh-lean-2026`, `yaroshevskaya-2026a`, `yaroshevskaya-2026b`, `openai-prime-gaps-2026` and `openai-euler-pi-2026`. Section 3 covers each of them, except `anderson-2026`, which cannot be located. The script cannot check a source outside arXiv, so its silence on those rows is not evidence.
+- Twelve non-arXiv sources were flagged "check by hand": `ringer-2026`, `anderson-2026`, `cult-claim-0002`, `yu-2026`, `krisman-2026`, `krisman-2026-ridout`, `openai-math-2026`, `grh-lean-2026`, `yaroshevskaya-2026a`, `yaroshevskaya-2026b`, `openai-prime-gaps-2026` and `openai-euler-pi-2026`. Section 3 covers each of them, including the coordinator follow-up for `anderson-2026`. The script cannot check a source outside arXiv, so its silence on those rows is not evidence.
 
 ## 2 · Borwein–Bradley, 672 ζ(3) row (`borwein-bradley-zeta21`)
 
@@ -57,15 +57,11 @@ I rendered page 6 of both PDFs and compared the rows visually. They agree term b
 
 > ζ(3) = (1/672) Σ_{k≥0} 2^(−12k) [ 2048/(24k+1)³ − 11264/(24k+2)³ − 1024/(24k+3)³ + 11776/(24k+4)³ − 512/(24k+5)³ + 4096/(24k+6)³ + 256/(24k+7)³ + 3456/(24k+8)³ + 128/(24k+9)³ − 704/(24k+10)³ − 64/(24k+11)³ − 128/(24k+12)³ − 32/(24k+13)³ − 176/(24k+14)³ + 16/(24k+15)³ + 216/(24k+16)³ + 8/(24k+17)³ + 64/(24k+18)³ − 4/(24k+19)³ + 46/(24k+20)³ − 2/(24k+21)³ − 11/(24k+22)³ + 1/(24k+23)³ ].
 
-An exact-decimal evaluation of the 23 transcribed coefficients with 40 terms of the sum differs from the 60-digit value of ζ(3) by 1.6 × 10⁻⁶⁰ in magnitude, which is the working precision. This is a **finite certificate** that the transcribed row is a correct identity. It says nothing about the published pagination or typesetting, so it does not satisfy the direct-comparison condition.
+An exact-decimal evaluation of the 23 transcribed coefficients with 40 terms of the sum differs from the 60-digit value of ζ(3) by 1.6 × 10⁻⁶⁰ in magnitude, which is the working precision. This is a finite numerical consistency check on the transcription. It cannot establish the infinite identity. It says nothing about the published pagination or typesetting, so it does not satisfy the direct-comparison condition.
 
-**Verdict: unresolved, published page not compared.** The publication of this work in the IJNT is identified beyond doubt. The cited row is correct as an identity and agrees on both accessible preprint hosts. What remains uncompared is the version of record, whose pp. 65–103 (39 pages) differ in length from the 41-page arXiv v2.
+**Verdict: unresolved, published page not compared.** The publication of this work in the IJNT is identified beyond doubt. The cited row agrees on both accessible preprint hosts. What remains uncompared is the version of record, whose pp. 65–103 (39 pages) differ in length from the 41-page arXiv v2.
 
-**Status recommendation.**
-
-1. Under this review's rule (no change on metadata alone), **keep `preprint`**. Replace the register note with: "Publication identified (arXiv journal reference, Crossref, MR 2217795). Published page not accessible (publisher blocks automated access; no open copy of the version of record). The row for 672 ζ(3) is identical on arXiv v2 and carma `z21.pdf` p. 6 and reproduces ζ(3) to 60 digits (checked 22 December 2026, Phase 85)."
-2. If the owner prefers the register's own policy, `published` with `published_ref = "Int. J. Number Theory 2 (2006), 65–103"`, `doi = "10.1142/S1793042106000383"` and a note that the published numbering is uncompared is permitted. The risk is small because `GF-261` cites a row and the row has now been certified numerically. This is the owner's call. I do not make it here.
-3. The manual step that would close this: someone with institutional access to World Scientific opens the DOI page and compares the displayed 672 ζ(3) equation in the published §1, item (2), with the row above. Record the page and the row.
+**Disposition.** Keep `preprint` until the published equation is compared directly with the preprint row. The registry records the journal citation and the limitation of this check.
 
 ## 3 · Manual non-arXiv sources
 
@@ -103,7 +99,7 @@ Hexagon intermittently answered 503 "temporarily busy" for PDFs. The first Ringe
 
 The register describes `b` as "5 Dec 2026", gives no titles and says the order of the two dates was not stated. The date for `a` (3 Dec) agrees with DataCite. The DOI for `b` was registered six days after the register's date. The text may have been uploaded earlier and the DOI minted later, which cannot be settled without the landing page. Recommendation: keep `preprint`, fill both titles, and replace "5 Dec 2026" with "DOI registered 11 Dec 2026 (DataCite)" in the title and notes of `yaroshevskaya-2026b`. Check what the cited registry results claim about the date before editing.
 
-**Not verifiable.** `anderson-2026` ("alphaXiv 2612.copeland-erdos-discrepancy, manuscript v1.1") has no URL and is not an arXiv identifier. A Crossref title query found no match. It is the owner's own manuscript, so I did not look for it on any server or upload anything. Keep `preprint` and record a stable URL when one exists.
+**Coordinator follow-up.** The [December submissions index](https://www.alphaxiv.org/submissions/2026-12) lists Christopher Anderson and the Copeland–Erdős paper. The [record](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) is identified in [the upload inventory](../../papers/public-2612/README.md). The archived PDF matches the inventory digest. The individual page could not be retrieved, so the platform bytes were not compared. Keep `preprint`.
 
 ## 4 · Other preprint-status sources
 

@@ -19,9 +19,9 @@ Some registered results combine a proof in this repository with a theorem from a
 
 ### Christopher Anderson, *First-order discrepancy of the Copeland–Erdős decimal*
 
-**Source:** alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1) · **Last checked:** 2026-12-17
+**Source:** [alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1)](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) · **Last checked:** 2026-12-22
 
-Owner's own manuscript; no stable URL recorded in the registry.
+The title and author appear in the alphaXiv December 2026 submissions index. The archived upload copy in papers/public-2612/prime-decimal matches the recorded SHA-256. The individual page was inaccessible during this check.
 
 **Results resting on it:** [CC-70](results.md#cc-70)
 
@@ -47,9 +47,9 @@ Author's copy carries v3 stamp (June 2012, https://www.jjj.de/pub/arndt-lambert-
 
 ### Jonathan M. Borwein; David M. Bradley, *Thirty-two Goldbach Variations (carma Zeta21 / arXiv:math/0502034v2, §1.4 p. 6)*
 
-**Source:** [carma Zeta21 preprint / arXiv:math/0502034v2](https://carmamaths.org/resources/jon/Preprints/Papers/Published-InPress/Zeta21/z21.pdf#page=6) · **Last checked:** 2026-12-21
+**Source:** [carma Zeta21 preprint / arXiv:math/0502034v2](https://carmamaths.org/resources/jon/Preprints/Papers/Published-InPress/Zeta21/z21.pdf#page=6) · **Last checked:** 2026-12-22
 
-Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on both carma PDF and arXiv:math/0502034v2 §1.4 p. 6 (authors credit Broadhurst). Published in Int. J. Number Theory 2 (2006), 65–103, DOI 10.1142/S1793042106000383; kept as preprint until the published page/row is compared directly (Phase 83 F4).
+Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on both carma PDF and arXiv:math/0502034v2 §1.4 p. 6 (authors credit Broadhurst). Published in Int. J. Number Theory 2 (2006), 65–103, DOI 10.1142/S1793042106000383; kept as preprint until the published page/row is compared directly (Phase 83 F4). Phase 85 reconfirmed the row in both preprints. Access to the journal text was blocked. The numerical comparison checks transcription only.
 
 **Results resting on it:** [GF-261](results.md#gf-261)
 
@@ -105,9 +105,9 @@ arXiv shows no journal reference. Crossref lists a revised publication, Explicit
 
 ### Shawn Krisman, *The base-b irrationality exponent of the logarithm of a rational number is one*
 
-**Source:** [Hexagon 2612.00426v1](https://hexagonmath.org/pdf/2612.00426v1) · **Last checked:** 2026-12-17
+**Source:** [Hexagon 2612.00426v1](https://hexagonmath.org/pdf/2612.00426v1) · **Last checked:** 2026-12-22
 
-Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6.
+Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6. PDF SHA-256 07cd587c93d3ac4f8d9ab05e5a5956a231908aa44b0b08fcf0b231988ea1d07f. Repository https://github.com/telaviv/log-base-b-irrationality-exponent/commit/7c531763a45e8d40ad13b902afd3579614e035c6
 
 **Results resting on it:** [GF-402](results.md#gf-402) · [GF-441](results.md#gf-441) · [GF-524](results.md#gf-524) · [GF-525](results.md#gf-525) · [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-552](results.md#gf-552)
 
@@ -115,7 +115,9 @@ Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6.
 
 ### Shawn Krisman, *Ridout's theorem for logarithms of rational numbers: the denominator form*
 
-**Source:** [Hexagon 2612.00577v1](https://hexagonmath.org/pdf/2612.00577v1) · **Last checked:** 2026-12-21
+**Source:** [Hexagon 2612.00577v1](https://hexagonmath.org/pdf/2612.00577v1) · **Last checked:** 2026-12-22
+
+PDF SHA-256 32ca15f27bbeca3a681b3a15ad76a6c177ddc1bd0f7b209878d9dd6a0fa78b1e.
 
 **Results resting on it:** [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-538](results.md#gf-538)
 
@@ -161,21 +163,21 @@ v2 is the latest version on arXiv.
 
 <a id="yaroshevskaya-2026a"></a>
 
-### I. Yaroshevskaya, *ResearchGate preprint (3 Dec 2026)*
+### I. Yaroshevskaya, *Digit Changes in Several Coprime Bases: Above and at the Critical Ratio*
 
-**Source:** [ResearchGate DOI 10.13140/rg.2.2.14607.21924](https://doi.org/10.13140/rg.2.2.14607.21924) · **Last checked:** 2026-12-17
+**Source:** [ResearchGate DOI 10.13140/rg.2.2.14607.21924](https://doi.org/10.13140/rg.2.2.14607.21924) · **Last checked:** 2026-12-22
 
-Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated).
+DataCite records DOI registration on 3 December 2026. The original posting date was not independently verified.
 
 **Results resting on it:** [GF-544](results.md#gf-544) · [GF-553](results.md#gf-553)
 
 <a id="yaroshevskaya-2026b"></a>
 
-### I. Yaroshevskaya, *ResearchGate preprint (5 Dec 2026)*
+### I. Yaroshevskaya, *Digit Changes at the Critical Ratio*
 
-**Source:** [ResearchGate DOI 10.13140/rg.2.2.35110.15686](https://doi.org/10.13140/rg.2.2.35110.15686) · **Last checked:** 2026-12-17
+**Source:** [ResearchGate DOI 10.13140/rg.2.2.35110.15686](https://doi.org/10.13140/rg.2.2.35110.15686) · **Last checked:** 2026-12-22
 
-Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated).
+DataCite records DOI registration on 11 December 2026. This does not establish the original posting date. The earlier 5 December attribution remains unverified.
 
 **Results resting on it:** [GF-544](results.md#gf-544) · [GF-553](results.md#gf-553)
 
@@ -183,9 +185,9 @@ Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the
 
 ### Yin-Kai Yu, *The base-b irrationality exponent of π is one*
 
-**Source:** [Hexagon 2612.00356v3](https://hexagonmath.org/pdf/2612.00356v3) · **Last checked:** 2026-12-17
+**Source:** [Hexagon 2612.00356v3](https://hexagonmath.org/pdf/2612.00356v3) · **Last checked:** 2026-12-22
 
-Registry pins repository commit 96ae451c6e9d88c68289832334c981ebd6b1bf74; a v4 does not exist on Hexagon at check time. Same title as arXiv:2612.06532 (see yu-2026-arxiv).
+Registry pins repository commit 96ae451c6e9d88c68289832334c981ebd6b1bf74; a v4 does not exist on Hexagon at check time. Same title as arXiv:2612.06532 (see yu-2026-arxiv). PDF SHA-256 8d63667b233fac2d3cff16bfa3e868db16e35c690e10e59bfc54549950082f02.
 
 **Results resting on it:** [GF-441](results.md#gf-441) · [GF-524](results.md#gf-524) · [GF-528](results.md#gf-528) · [GF-530](results.md#gf-530) · [GF-552](results.md#gf-552)
 
@@ -213,9 +215,9 @@ arXiv posting of the same result as Hexagon 2612.00356.
 
 ### Mira Cult, *Public unrefereed claim 0002*
 
-**Source:** commit 149831943806a656c9efaa14cacbd9c915b2a2ba · **Last checked:** 2026-12-17
+**Source:** [commit 149831943806a656c9efaa14cacbd9c915b2a2ba](https://github.com/Mira-Cult/math/commit/149831943806a656c9efaa14cacbd9c915b2a2ba) · **Last checked:** 2026-12-22
 
-Repository URL not recorded in the registry; pinned commit only.
+The pinned repository commit resolves. This check confirms provenance only.
 
 **Results resting on it:** [GF-127](results.md#gf-127)
 
@@ -223,9 +225,9 @@ Repository URL not recorded in the registry; pinned commit only.
 
 ### lsernau, *grh-lean (external formal proof of the Dirichlet GRH)*
 
-**Source:** [lsernau/grh-lean@72fead10](https://github.com/lsernau/grh-lean) · **Last checked:** 2026-12-17
+**Source:** [lsernau/grh-lean@72fead10](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207) · **Last checked:** 2026-12-22
 
-Used strictly as a Conditional / External-GRH input; URL inferred from the repository slug.
+Confirmed the repository and pinned commit. Used only as a conditional external GRH input.
 
 **Results resting on it:** [GF-56](results.md#gf-56)
 
@@ -243,9 +245,9 @@ Direct Lean 4 declaration AlgebraicIndependent ℚ ![Real.exp 1, Real.pi] (famil
 
 ### OpenAI, *OpenAI math (OAI.NumberTheory.ABC.Main and related Lean developments)*
 
-**Source:** commit 0a7d702ba75db81ba09de7600adeefcd637588c1 · **Last checked:** 2026-12-17
+**Source:** [commit 0a7d702ba75db81ba09de7600adeefcd637588c1](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) · **Last checked:** 2026-12-22
 
-Public repository claim at a pinned commit, 12 Dec 2026; repository URL not recorded in the registry.
+The pinned public repository commit of 12 December 2026 resolves. This check confirms provenance only.
 
 **Results resting on it:** [GF-555](results.md#gf-555) · [GF-560](results.md#gf-560)
 

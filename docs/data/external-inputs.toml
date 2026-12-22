@@ -37,14 +37,14 @@ key = "anderson-2026"
 authors = "Christopher Anderson"
 title = "First-order discrepancy of the Copeland–Erdős decimal"
 identifier = "alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1)"
-url = ""
+url = "https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy"
 kind = "alphaxiv"
 arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Owner's own manuscript; no stable URL recorded in the registry."
+checked = 2026-12-22
+notes = "The title and author appear in the alphaXiv December 2026 submissions index. The archived upload copy in papers/public-2612/prime-decimal matches the recorded SHA-256. The individual page was inaccessible during this check."
 
 [[source]]
 key = "matomaki-radziwill-2020"
@@ -93,14 +93,14 @@ key = "cult-claim-0002"
 authors = "Mira Cult"
 title = "Public unrefereed claim 0002"
 identifier = "commit 149831943806a656c9efaa14cacbd9c915b2a2ba"
-url = ""
+url = "https://github.com/Mira-Cult/math/commit/149831943806a656c9efaa14cacbd9c915b2a2ba"
 kind = "repository"
 arxiv = ""
 review_status = "unrefereed-claim"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Repository URL not recorded in the registry; pinned commit only."
+checked = 2026-12-22
+notes = "The pinned repository commit resolves. This check confirms provenance only."
 
 [[source]]
 key = "sondow-2003"
@@ -365,8 +365,8 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Registry pins repository commit 96ae451c6e9d88c68289832334c981ebd6b1bf74; a v4 does not exist on Hexagon at check time. Same title as arXiv:2612.06532 (see yu-2026-arxiv)."
+checked = 2026-12-22
+notes = "Registry pins repository commit 96ae451c6e9d88c68289832334c981ebd6b1bf74; a v4 does not exist on Hexagon at check time. Same title as arXiv:2612.06532 (see yu-2026-arxiv). PDF SHA-256 8d63667b233fac2d3cff16bfa3e868db16e35c690e10e59bfc54549950082f02."
 
 [[source]]
 key = "yu-2026-arxiv"
@@ -407,8 +407,8 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6."
+checked = 2026-12-22
+notes = "Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6. PDF SHA-256 07cd587c93d3ac4f8d9ab05e5a5956a231908aa44b0b08fcf0b231988ea1d07f. Repository https://github.com/telaviv/log-base-b-irrationality-exponent/commit/7c531763a45e8d40ad13b902afd3579614e035c6"
 
 [[source]]
 key = "krisman-2026-ridout"
@@ -421,8 +421,8 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-21
-notes = ""
+checked = 2026-12-22
+notes = "PDF SHA-256 32ca15f27bbeca3a681b3a15ad76a6c177ddc1bd0f7b209878d9dd6a0fa78b1e."
 
 [[source]]
 key = "bilu-2008"
@@ -443,28 +443,28 @@ key = "openai-math-2026"
 authors = "OpenAI"
 title = "OpenAI math (OAI.NumberTheory.ABC.Main and related Lean developments)"
 identifier = "commit 0a7d702ba75db81ba09de7600adeefcd637588c1"
-url = ""
+url = "https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1"
 kind = "repository"
 arxiv = ""
 review_status = "unrefereed-claim"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Public repository claim at a pinned commit, 12 Dec 2026; repository URL not recorded in the registry."
+checked = 2026-12-22
+notes = "The pinned public repository commit of 12 December 2026 resolves. This check confirms provenance only."
 
 [[source]]
 key = "grh-lean-2026"
 authors = "lsernau"
 title = "grh-lean (external formal proof of the Dirichlet GRH)"
 identifier = "lsernau/grh-lean@72fead10"
-url = "https://github.com/lsernau/grh-lean"
+url = "https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207"
 kind = "repository"
 arxiv = ""
 review_status = "unrefereed-claim"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Used strictly as a Conditional / External-GRH input; URL inferred from the repository slug."
+checked = 2026-12-22
+notes = "Confirmed the repository and pinned commit. Used only as a conditional external GRH input."
 
 [[source]]
 key = "borwein-bradley-zeta21"
@@ -477,8 +477,8 @@ arxiv = "math/0502034"
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-21
-notes = "Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on both carma PDF and arXiv:math/0502034v2 §1.4 p. 6 (authors credit Broadhurst). Published in Int. J. Number Theory 2 (2006), 65–103, DOI 10.1142/S1793042106000383; kept as preprint until the published page/row is compared directly (Phase 83 F4)."
+checked = 2026-12-22
+notes = "Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on both carma PDF and arXiv:math/0502034v2 §1.4 p. 6 (authors credit Broadhurst). Published in Int. J. Number Theory 2 (2006), 65–103, DOI 10.1142/S1793042106000383; kept as preprint until the published page/row is compared directly (Phase 83 F4). Phase 85 reconfirmed the row in both preprints. Access to the journal text was blocked. The numerical comparison checks transcription only."
 
 [[source]]
 key = "moree-2008"
@@ -497,7 +497,7 @@ notes = "Reference from Crossref. The registry cites the MPIM preprint 2008-111;
 [[source]]
 key = "yaroshevskaya-2026a"
 authors = "I. Yaroshevskaya"
-title = "ResearchGate preprint (3 Dec 2026)"
+title = "Digit Changes in Several Coprime Bases: Above and at the Critical Ratio"
 identifier = "ResearchGate DOI 10.13140/rg.2.2.14607.21924"
 url = "https://doi.org/10.13140/rg.2.2.14607.21924"
 kind = "repository"
@@ -505,13 +505,13 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated)."
+checked = 2026-12-22
+notes = "DataCite records DOI registration on 3 December 2026. The original posting date was not independently verified."
 
 [[source]]
 key = "yaroshevskaya-2026b"
 authors = "I. Yaroshevskaya"
-title = "ResearchGate preprint (5 Dec 2026)"
+title = "Digit Changes at the Critical Ratio"
 identifier = "ResearchGate DOI 10.13140/rg.2.2.35110.15686"
 url = "https://doi.org/10.13140/rg.2.2.35110.15686"
 kind = "repository"
@@ -519,8 +519,8 @@ arxiv = ""
 review_status = "preprint"
 published_ref = ""
 doi = ""
-checked = 2026-12-17
-notes = "Title not recorded in the registry; date as given there (Dec 3 and Dec 5 for the two preprints, order not stated)."
+checked = 2026-12-22
+notes = "DataCite records DOI registration on 11 December 2026. This does not establish the original posting date. The earlier 5 December attribution remains unverified."
 
 [[source]]
 key = "gpy-2011"
