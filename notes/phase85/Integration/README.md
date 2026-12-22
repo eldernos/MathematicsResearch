@@ -34,7 +34,7 @@ Use Python 3.11 or later and Git supporting `merge-tree --write-tree`. Pass `--r
 
 Output and script SHA-256 on Hail: `28e94a37e2201cae6bb14b9b34bfac7f458bfe3f47a2ced7450af393fab37ca0` (output, all three files identical) and `e855266e7a3007bf76ab7b52beb73fe3e2009f9e45640fa1951b6939d13cfd2e` (script, zero CR bytes). The bundle (`HEAD` and `origin/main`, SHA-256 `5ed1b3be09eab296d63198f5cab9836dbc84ec2d4722f082e5379c07dfebea11`) was cloned into a `mktemp -d /tmp/p85_H.XXXXXX` directory removed by an `EXIT` trap; `~/wave3b-timing` and `~/phase83-hail` were not touched. WSL was not used. A first Hail replay differed at one line, because `git log --format=%h` abbreviates to 7 characters on Hail and 8 locally; the script now prints full hashes, and the table above records the corrected replay.
 
-The [independent review](../../reviews/phase85/H-review.md) confirmed strict portal checks exited zero at the Phase 84 receipt and the baseline, with eight inherited warnings. The count rose from 594 to 598 because the portal scans all four dispatch briefs under docs and excludes nested Phase 85 notes. Check links in the latter separately.
+The [independent review](../../../reviews/phase85/H-review.md) confirmed strict portal checks exited zero at the Phase 84 receipt and the baseline, with eight inherited warnings. The count rose from 594 to 598 because the portal scans all four dispatch briefs under docs and excludes nested Phase 85 notes. Check links in the latter separately.
 
 ## Comparisons actually made
 
