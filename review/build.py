@@ -211,6 +211,9 @@ def placeholders(sha: str, commits: list[dict], labels: Counter, rows: list[list
     full = Counter(c.get("full_normality", "") for c in bench)
     last_phase = max(int(re.match(r"\d+", p.stem).group(0)) for p in phase_files())
     return {
+        **{"blurb_" + rec["id"].replace("-", "_"): esc(rec["blurb"])
+           for path in (ROOT / "docs/registry").glob("[A-Z][A-Z].toml")
+           for rec in load_toml(f"docs/registry/{path.name}")["result"]},
         "snapshot": sha,
         "snapshot_short": sha[:8],
         "last_phase": str(last_phase),
