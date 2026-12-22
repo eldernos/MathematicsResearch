@@ -60,11 +60,14 @@ env -i PATH=/usr/bin:/bin HOME="$work/home" TMPDIR="$work/tmp" LC_ALL=C.UTF-8 \
   python3 -I -B notes/phase86/ReleaseEngineering/offline.py "$work/base.py"
 ```
 
-Hail Linux, Python 3.14.4 and Git 2.53.0. The staged Git blobs were transferred privately with the synthetic replay inputs. Both ordinary and optimized runs passed 89 tests each. Both streams matched byte for byte on all ten historical workflow choices in each mode.
+Hail Linux, Python 3.14.4 and Git 2.53.0. The staged Git blobs were transferred privately with the synthetic replay inputs. Both ordinary and optimized runs passed 90 tests each. Both streams matched byte for byte on all ten historical workflow choices in each mode.
 
 | Source | SHA-256 |
 | --- | --- |
-| Publisher | `b4b9d3a400e6203bd8eb46d33b38a10aea2ba828cac62f38d98a21c2ec281f67` |
-| Tests | `1d1a6624d3b38d69bdbfee36e4c647d894eed7ad84c058487c7534f5a37e42b6` |
+| Publisher | `76462a7c9bdaaee5600b8d2ac22494fde83ac1fab3b5698d9affc47e24f03b83` |
+| Tests | `15bb42af93046f81233d4d0f195d8879ab86f3bec7be705d4a3b3a9bfd6bf23b` |
 
 The [tests](../../../scripts/test_alphaxiv_publish.py) inspect intent at each mocked transport, inject malformed replies, interruption, timeout, invalid status types, failing sync and broken flush, and check sentinel exclusion. A child exits inside the publication mock without unwinding. A subsequent attempt remains blocked. A competing result survives unchanged while the primary retains publication. The [review](../../../reviews/phase86/H-review.md) repairs start at `fbac7eb5e9200de8c0bfbfeefba572d2e2358835`. In both modes the old publisher lost the accepted outcome on each of three injected stream write failures after reply arrival (baseline comparison omitted the new message-token assertion). The repaired publisher retains the outcome and URL in both receipts. A separate test injects one disk error and one interrupt in separate runs at each of 28 sync points, including the six syncs between publication reply and classified write. It checks request order, the retry block wherever a marker exists, classification and secondary copy behavior. Persistent disk faults can still leave an earlier marker. An interrupt before classification can still leave the outcome unknown. The tests do not simulate power loss or coordinate separate clones. They establish no live compatibility, actual incident outcome or authorization to publish. Fresh independent review of the repair remains outstanding. Keep the live path closed. Cross-model review is not independent human peer review.
+
+
+The [first recheck](../../../reviews/phase86/H-recheck-1.md) found that a transient failure to write a progress note could mask a subsequent invalid response. Mandatory receipt failures now have their own exception type. The two failures are recorded separately. The new regression reproduces the combined fault. All 90 synthetic tests passed in both Hail modes, and both output streams matched across all ten synthetic dry runs in each mode.

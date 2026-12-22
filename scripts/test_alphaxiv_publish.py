@@ -2280,6 +2280,36 @@ class Phase85PublisherTests(unittest.TestCase):
             self.retry_blocked()
             self.result.unlink()
 
+    def test_platform_error_after_broken_note_is_not_storage(self):
+        self.snapshot()
+        fdopen, fired, calls = os.fdopen, [], []
+
+        def open_file(fd, mode, *args, **kwargs):
+            stream = fdopen(fd, mode, *args, **kwargs)
+            attempt = ap._active.get()
+            if mode == "wb" and attempt and attempt.operation == "reply_parse" and not fired:
+                fired.append(1)
+                stream.write = mock.Mock(side_effect=OSError(28, self.key))
+            return stream
+
+        def transport(request, timeout):
+            calls.append(request)
+            if len(calls) == 2:
+                return io.BytesIO(b'{"pdfId":"abcd1234abcd1234"}')
+            command = "curl https://storage.googleapis.com/slot -F file=@paper.pdf"
+            body = ({"result": {"content": [{"text": command}]}} if len(calls) == 1
+                    else {"error": {"code": -1, "message": self.key}})
+            body.update(jsonrpc="2.0", id=json.loads(request.data)["id"])
+            return io.BytesIO(json.dumps(body).encode())
+
+        with mock.patch.object(os, "fdopen", open_file), mock.patch.object(ap.OPENER, "open", side_effect=transport):
+            with self.assertRaisesRegex(ap.Refusal, "failure=invalid_response"):
+                self.attempt()
+        diagnostic = json.loads(self.pending.read_text())["diagnostic"]
+        self.assertEqual(diagnostic["failure"], "invalid_response")
+        self.assertTrue(diagnostic["storage_failure"])
+        self.retry_blocked()
+
     def test_broken_write_after_reply(self):
         for operation in ("reply_parse", "classification", "receipt_build"):
             with self.subTest(operation=operation):

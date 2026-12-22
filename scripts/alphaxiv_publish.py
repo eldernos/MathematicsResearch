@@ -119,6 +119,10 @@ class Refusal(SystemExit):
     pass
 
 
+class _StorageRefusal(Refusal):
+    """A mandatory receipt operation failed, independently of any earlier fault."""
+
+
 class _PublicRefusal(Refusal):
     """Fixed owner-facing message, safe to emit from the CLI."""
 
@@ -2044,7 +2048,7 @@ class _Attempt:
             # Preserve the reply already in hand. All request intents and
             # the classified write remain mandatory.
             if operation not in ("reply_parse", "classification", "receipt_build"):
-                raise
+                raise _StorageRefusal("cannot persist private receipt") from None
 
     def received(self) -> None:
         confirmed, operation = {
@@ -2058,7 +2062,7 @@ class _Attempt:
         # Never revert a classified record, even if rename succeeded but sync failed.
         if isinstance(err, (KeyboardInterrupt, SystemExit)) and not isinstance(err, Refusal):
             self.failure = "interrupted"
-        elif isinstance(err, Refusal) and (self.storage_failure or self.operation == "result_write"):
+        elif isinstance(err, _StorageRefusal) or (isinstance(err, Refusal) and self.operation == "result_write"):
             self.storage_failure = True
             self.failure = "storage"
         elif self.operation == "display":
@@ -2329,7 +2333,7 @@ def main(argv: list[str] | None = None) -> None:
                 )
             attempt.advance("display", "complete")
             if attempt.storage_failure:
-                raise Refusal("cannot persist private receipt")
+                raise _StorageRefusal("cannot persist private receipt")
         except BaseException as err:
             message = attempt.failed(err, args.result)
         else:
