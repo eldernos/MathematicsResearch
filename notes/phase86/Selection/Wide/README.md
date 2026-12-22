@@ -15,7 +15,9 @@ so Wide saves a factor of order $\log r/\log\log r$ over the first
 requested count. Wide has the full deterministic scope of
 [LS-47 §§1,6](../../../phase85/Mixed/README.md). WideFast includes
 independent arbitrary proper unions on the three ordinary sources and
-a larger subclass specified below. Both give every-prefix estimates.
+a larger subclass specified below. WideFastCode in §6 also allows
+polynomial-time column programs together with arbitrary indicator
+rows. Both schedules give every-prefix estimates.
 There is no assertion about the digits of any unchanged total.
 
 ## 1. Statements and conventions
@@ -612,5 +614,179 @@ $O_{\rm expr}(n+1)$ and geometric summation gives time
 $n^{3+\sigma+o(1)}$, space $n^{1+o(1)}$. No uniform lower bound for
 small divisors or exact digit cost near a boundary follows.
 
+## 6. Comparison and limits
 
+All rows below concern the zero-background deterministic selectors.
+The almost-sure assertions with prescribed compact translates are
+separate. Write $r=\lfloor\log_3 X\rfloor$. Counts are orders for
+each fixed label and for the supremum. Each old selector already
+controls every prefix for its covered tests.
 
+| Earlier proof | Published count and cost | Prefix and scope comparison |
+|---|---|---|
+| [LS-44 §§3–6](../../../phase85/Efficient/README.md) | $X/r^{1/3}$, time $X^{7+o(1)}$, space $X^{2+o(1)}$. Separate §4 variant $X(\log r)^2/r$ at the same cost. | Odd ternary logarithm, arbitrary bounded columns and rational images. Centered $2/r$ from 32 on the main schedule, separated $O(K^{-1/8})$ with explicit modulus. Variant has eventual estimates. |
+| [LS-47 §6](../../../phase85/Mixed/README.md#6-a-deterministic-joint-partition) | $X/r^{1/3}$, polynomial time and space. | Joint ordinary and periodic, centered grid error $16K^3\sqrt{T'/N}$ plus interpolation and rounding. Ordinary mesh $O(K^{-1/8})$, periodic residual $(2/\alpha+1/N)(1-1/p)^M+o(1)$ for fixed $M$. |
+| [LS-50 §7.4](../../../phase85/Common/README.md) | $X/r^{1/3}$, time $X^{7+o(1)}$, space $X^{2+o(1)}$. | Three marginal lists, centered $2/r$ from 216 with unique permutations earlier, ordinary mesh $O(K^{-1/8})$. The §7.3 exhaustive alternative reaches $X/r$ at $\exp(\Theta(X\log\log X))$ cost. |
+
+The published bounds pay for earlier shells. A single sweep to the
+last shell also suffices for streaming and for each fixed expression
+on those streams, by the argument in §5. The displayed costs are
+upper bounds for particular implementations. In fact two savings
+here apply **without changing the old labels**.
+
+* For all three old potential selectors keep their own exact phase
+  rule, cutoff, grid, weights, whole-permutation candidates and first
+  minimizer. Use (2) at **block** boundaries only, adding the difference
+  of the two actual conditional averages by enumeration. Their changed
+  starts per pair are at most $8K,4K^3,9K$ respectively. The numbers
+  of tests and trials per block are $N^{o(1)}$ and each average needs
+  at most $(w!)^8$ for LS-44/50 and $(w!)^{O(K)}$ for LS-47,
+  all $N^{o(1)}$ on their own schedules (including the separate
+  LS-44 variant for the eight-block rule). Denominators divide the
+  corresponding phase grid denominator times these factorial powers,
+  with polynomially many bits in $r$. Their cut searches use the same
+  monotone comparisons. Their rational input and endpoint cutoffs
+  are $O(NP_r)$, with polynomially many monomial operations in $r$,
+  so the factorial recurrence of §5 followed by **their** rational
+  phase evaluations costs $O(N^2P_r)$ per completion. Thus they too
+  admit $X^{3+o(1)}$ cold and total streaming time, $X^{2+o(1)}$
+  worst time per next label with state (buffer the chosen block),
+  $X^{1+o(1)}$ space and $n^{3+o(1)}$ fixed-expression time.
+  Equality of every candidate score follows by telescoping (2)
+  from the zero root, so this is a different implementation only.
+* The proof of (5) only needs $q^{4L}\le N$, the given cut geometry
+  and a fixed frequency per shell. Thus it sharpens the ordinary
+  separated rate on those same streams to $O(K^{-1/2})$ where
+  their centered, tail and interpolation terms are smaller. Indeed
+  $w\ge K/5$, and for LS-47 interpolation is $O(1/r)$ at fixed
+  clock. For its periodic tests take $M=\lceil p\log K\rceil\le K$
+  eventually for fixed $p$. Then $L=MK=o(r)$ and its uniform
+  centered bound still applies. The proof above with its true
+  truncated means gives $O_p((\log K)^{3/2}/\sqrt K)$ with constants
+  also depending on the other stratum data. The improvement in counts
+  on Wide needs the new construction.
+
+**Parameter tradeoffs.** The following are separately named refinements,
+without any assumption that they return the same labels.
+
+* **WideFast$(B,Q,C)$** for fixed positive integers $B,Q,C$ with
+  $Q\ge2$, $Q^{12}\le3^C$, $2^B<3^C$, replaces 16 in (1) by $B$,
+  239 as radix cap by $Q$ and 96 in the width by $C$.
+  From $r\ge C$, $q^{12w}\le3^r$. Replace $\rho$ by
+  $B\log_3(2)/C<1$ everywhere in the cost. For (3) replace the
+  numerical onset by taking the histogram and other overhead bits
+  below $r(\log_2 3-B/C)/2$ using the two decreasing ratios in §3.
+  Use $w\ge r/(2C)$ for late $r$. This handles any **preassigned**
+  finite letter budget, including any fixed height and dimension,
+  at the $X/r$ order. The default is $(16,239,96)$.
+* **WideFastCode** adds the following tests to default WideFast.
+  Treat the first $r$ binary strings in length-lex order as single-tape
+  deterministic Turing machines. Use symbols blank, zero, one numbered
+  0 through 2, states $1,\ldots,k$ with initial state 1 and halt 0.
+  Encode $k\ge1$ followed in state-symbol order by each new state,
+  new symbol and direction (0 left, 1 right), each natural as that
+  many ones then a zero. Ignore malformed or trailing codes. Start
+  at cell 0 on a two-way tape containing $1^w0$ followed by any
+  binary string of length at most $16w$, otherwise blank. Run for
+  at most $2^{\lfloor\sqrt r\rfloor}$ steps. From cell 0 to the first
+  blank at halt, parse a positive dimension then a matrix of signed
+  entries in row order using §2's unary conventions. Keep only exact
+  parses of width $w$ within the current dimension and height caps.
+  For each nonempty subset of its rows, in order, test the resulting
+  matrix with every ordinary assignment, base, template and grid of
+  its dimension, keeping multiplicities.
+
+  Thus in place of (1) it also suffices that every sufficiently late
+  stack restriction is an output, possibly from different programs
+  and advice strings. Explicit row subsets cover eliminations.
+  Simulation and parsing cost polynomial time in $r+2^{\sqrt r}$
+  per string even with sequential table lookup. The additional list
+  has at most $2^{16w+1+c}r(2r)^{2c+14}$ pairs including row subsets.
+  The combined bound is still $\le2^{r/2}$ at §3's threshold. Both
+  cost exponents persist, and the estimates apply with a supplied
+  coverage onset. Any fixed bounded integer stack computable in
+  time polynomial in the numerical label qualifies, since producing
+  $w$ columns is polynomial in $r$. The program can also read sixteen
+  arbitrary bits per label, for instance sixteen indicator rows chosen
+  after seeing this stream. No decision about totality is used.
+* **WideSlow$(g)$** permits any nondecreasing unbounded positive
+  integer $g(r)\le J_r$ computable in time polynomial in $r$.
+  Use $g(i)$ in the running width maximum and set
+  $j=g(\lfloor\sqrt r\rfloor)$, $c=\lfloor j^{1/3}\rfloor$,
+  $H=2^c$. Then $r/(2g(r))\le w\le2r/j$ eventually by the same
+  split. Hence the unrestricted count is $O(Xg(r)/r)$ uniformly.
+  Replace $J_r$ by $j$ in the test budget and periodic choice of
+  $M$, using $j\le J_r$ in all growth upper bounds. Both the
+  $o(r)$ log test cost and the effective tail follow unchanged
+  since $j$ tends monotonically to infinity. The shell estimates
+  still tend to zero, which suffices by geometric summation.
+  This allows arbitrarily slow prescribed losses within that class
+  of schedules. No doubling regularity or matching lower order in
+  terms of $g(r)$ is assumed.
+
+**First missing implication.** For $w\asymp r$, the recursion still
+pays for the local averages. A full list of $A^w$ arbitrary words
+has log cost $w\log A$. With an unbounded alphabet cap this exceeds
+every fixed multiple of $\log N$ eventually. Even a sufficiently
+large fixed alphabet defeats the slack $T' r^6=o(N)$ in (3)
+for that full enumeration. For example with independent uniform
+letters from $2^{17}$ symbols the fraction of length-$w$ words
+accepted by default (1) is at most
+$\sqrt r(w+1)^{\sqrt r\,2^{17}}2^{-w}$, tending to zero.
+Thus the subclass condition genuinely excludes some infinite rows
+(the bound is summable, so almost every such sequence eventually
+fails). A smaller permutation space alone cannot repair this count.
+For a general periodic test the mesh also asks for arbitrarily
+many blocks with $q^{4MK}\le N$, impossible at fixed positive $K/r$.
+We lack simultaneous control at linear width for unrestricted
+bounded rows on one polynomial-time stream, already for the single
+ordinary logarithm. These are limits of this argument. In particular
+they give no exclusion for arbitrary thin laws. Each fixed class here
+has divergent reciprocal sum since shell $r$ alone contributes
+$\gg 1/w\gg1/r$ eventually.
+
+## 7. Finite certificate and replay
+
+[Checker](checker.py) · [Expected output](expected_output.txt)
+
+* Through stage 4096 it verifies births and sample width inequalities.
+  It checks the factorial recurrence against direct rational sums
+  through 81 at radices 2, 3, 5 and 239, including the paired signs.
+  A reduced one-bit histogram test counts 2,097 accepted word-modulus
+  pairs among 2,187 by comparison with full grouping. It checks 90
+  signed or unsigned fourth moments against exact pair-sum counts.
+* In the actual Wide shell $r=4$, $N=81$, $K=6$, $w=2$, take
+  $q=b=3$, label 1, projection, first retained starts $n=98$ ordinary
+  and $n=110$ periodic with $p=M=2$ and residue zero.
+  Earlier shells have no label 1 and the first block is identity.
+  Both lower cuts are 82, so slot 83 is fixed as a lower straddler.
+  Upper cuts 100 and 118 give four and nine fresh blocks, respectively.
+  The integer product sums agree with all 16 and 512 completions
+  and the leaves have distinct values in each case (at least two).
+  The printed digests use the first 20 hexadecimal places of SHA-256
+  of the Python integer-pair representation. These are local checks,
+  independent of later decisions.
+* A separate **artificial** three-block tree of width three with
+  a past slot, constant, quadratic and signed linear rows includes
+  equal disclosure counts, partially used blocks and repeated letters.
+  The oracle groups all 216 leaves directly. All 9,690 node-observation
+  comparisons, including zero root updates, agree with (2), and the
+  quadratic identity holds over all internal nodes. The winning labels
+  are $(2,0,1),(1,2,0),(1,2,0)$ with unequal scores at six steps.
+  This miniature scores all its prefixes. The checker also verifies
+  the rank-two obstruction. It does not run a full Wide shell or
+  certify an asymptotic estimate.
+
+Run in this directory on Hail in an isolated copy. Python 3.14.4,
+both modes exit zero, 419 LF bytes each, SHA-256
+**d2847d3d0d28c2eb5bc210e3d204bfb6d8af71e5ca174a0e368656189bdb8053**.
+
+~~~sh
+python3 -I -B checker.py >plain & a=$!
+python3 -I -B -O checker.py >opt & b=$!
+wait "$a" && wait "$b" && cmp plain opt && cmp plain expected_output.txt
+wc -c plain && sha256sum plain opt checker.py
+~~~
+
+Prepared with AI assistance from the [interface](Interface.md) base.
+The proof is on paper. Cross-model review is not independent human peer review.

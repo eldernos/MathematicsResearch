@@ -1,0 +1,7 @@
+births {'Wide': 4, 'WideFast': 192} widths at 4096 1024 42
+toy histogram pairs accepted 2097 of 2187
+fourth moments 90 filters OK
+shell 4 M 1 n 98 cuts 82 100 fresh 4 leaves 16 sum 423a04c90d6070a8cf24
+shell 4 M 2 n 110 cuts 82 118 fresh 9 leaves 512 sum ff99966e3866c0a5eb3d
+toy leaves 216 nodes 646 increments 9690 winner (2, 0, 1, 1, 2, 0, 1, 2, 0) unequal steps 6 score 946c35e66395d74d51ba
+nonlinear determinant 2
