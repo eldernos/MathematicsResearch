@@ -23,7 +23,7 @@
     "docs/registry/CR.toml": "aba9a78a7fd1ea443a8f5b8d0765bca1808830062a4b8dd66860fe9eee02544f",
     "docs/registry/DS.toml": "fd2ec1d964a4c2fe33079cc7e9251b9eb04f478b0eab68cd7db05e09f63efc5f",
     "docs/registry/GF.toml": "0f22bc92347604746a07dcb93168dfcd3f288bbbdfc8469a11ba4ae36d4d4c3e",
-    "docs/registry/LS.toml": "e1183f65bea4ab4d4602e24b1cab4b444e4488c324100136716f53a3f6a5d163",
+    "docs/registry/LS.toml": "c53f9bfec98531c2e8004d59226756e839f40842558686de4b99110d35ab8898",
     "docs/registry/MW.toml": "c32c7bd3d0a5da6c7b57d2e2ba1c22d1dfc1aca7a8cc3a8c5a4a341c0f88d7cb",
     "docs/registry/OP.toml": "ceb971675817eabe246fca1aa8b4566878275bc5c728765114d45ad81570f22e",
     "docs/registry/ST.toml": "3b211002149d61a295f45be91f1c159266657a1b85c97107a47c1b1d1b3c0d2a",
@@ -31,7 +31,7 @@
   },
   "linked_hash": "ab11c6b5e3c586404fa617875cc2e7b7f90d503d76f9ffc0166fc2a9ad0c4734",
   "notes_hash": "1c8bbcfacd19f988e2acd123ea1073ef62126a7c3f878556fc0b5ef0a7f35e77",
-  "pin": "b0f2b45f0f252ef81dde25ff43165e13fb3ee275",
+  "pin": "ee2507df7fed38fed38bdf12e0efd1ff83c76df7",
   "private_extensions": [
     "99f3bd338d90636632517fd3039f21cd1a246473133f062a30a8b3b4a2480c05",
     "df3d7e409cb0e2d68eda44594ce7c1ec8ea238adaeca727cc260f12aea0213d6",
@@ -39,5 +39,5 @@
     "0e4bdbe74bbb4041039fd5aa0a42b2fb829b1451e93edbfb95fcf926ff617e17"
   ],
   "private_manifest": "7e948311aec62227a6cb4d7b9fe06a8b2b2e54644ebd6740c260cdba35e79bc5",
-  "public_manifest": "6662c794110c7383195f192960a581b2fb638d3a27c8fd53a2fccdf88ac9e565"
+  "public_manifest": "88733263f0cd9af770fd6747bd99b66beae2404d14e531fd4aefbeef8b8505b2"
 }
