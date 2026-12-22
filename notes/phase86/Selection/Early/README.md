@@ -75,8 +75,10 @@ In **Seed** first run the zero-background LS-44 algorithm unchanged,
 retaining its original history for all later scores. Return labels 0, 1, 2
 at slots 1, 3, 5 instead. All had label zero, so the only changes are
 $(-a_3-a_5,a_3,a_5)$ in those three class sums. For the corresponding
-edits on the respective [LS-47 §1](../../../phase85/Mixed/README.md)
-or [LS-50 §7](../../../phase85/Common/README.md) partitions the inputs are
+edits on the respective [LS-47 §§1,6](../../../phase85/Mixed/README.md)
+or [LS-50 §7](../../../phase85/Common/README.md) partitions the inputs
+are as follows. For the LS-50 §7.4 selector we transfer only the linear
+marginal conclusion.
 
 | Total | Term moved to class 1 | Term moved to class 2 |
 |---|---|---|
@@ -366,7 +368,12 @@ fraction in the symbols equal to a scalar in $F$ would have proportional
 numerator and denominator by independence, and comparing a nonzero
 coefficient makes the scalar rational.
 
-Consequently [LS-49 §§2–4, 7](../../../phase85/Field/README.md) applies.
+Consequently [LS-49 §§2–4](../../../phase85/Field/README.md) apply.
+The interval and digit arguments in §§7.1 and 7.3 and Corollary 7.4(1)–(3)
+use H1 from the costs below, H2 from our theorem and H3 from §4.
+The birth hypothesis H4 and §7.5 fail for the early labels 1 and 2.
+The explicit-output obstruction in §7.2 still follows using labels
+at least 3.
 For finite rational expression trees in the class symbols test each
 division by polynomial identity after clearing earlier defined
 denominators. Decide equality by cross multiplication and rationality

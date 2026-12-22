@@ -47,10 +47,28 @@ def congruence(s, roots, p):
     print("scaled roots", roots, "s", s, "c0", c0, "p", p, "residue", residue)
 
 
+def unary(n):
+    return "1" * n + "0"
+
+
+def encode(terms):
+    return unary(len(terms)) + "".join(
+        unary(2*a if a >= 0 else -2*a-1) + "".join(map(unary, powers))
+        for a, powers in terms
+    )
+
+
 def cutoff():
     # d=D=H=A=I=1, J=2, b=2, g=4, Y=1. Integer eighth root is exact.
     c = 1 + 4 * (2 + 1 + 1 + 3)
     length = 2 * c + 1
+    # All three allowed monomials for total degree 1, not the product z*x.
+    poly = encode([(1, (0, 0)), (1, (0, 1)), (1, (1, 0))])
+    unit = encode([(1, (0, 0))])
+    require(len(poly) == 21 and len(unit) == 7)
+    require(len(poly + unit + unary(0)) == 29 <= length)
+    require(len(poly + poly + unary(2)) == 45 <= 2*c + 3)
+    require(len(encode([(-1, (1, 0))])) < len(encode([(1, (1, 0))])))
     u = 2 * (18 + 36 * 17 + 6 * (3000 * 8 + 10))
     z = 12 + 1080 * 8 + 100 + 75 * u + 25 * 3 + 40 * (1 + 9 * 4 + 27 * 4)
     root = 32 * z

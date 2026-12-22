@@ -63,7 +63,7 @@ $$
 $$
 
 Thus $p$ is coprime to $s A(0)c_0$ and can be composite.
-We have $\deg f\le(m+1)p\le n$. Both the coefficient one-norm
+We have $\deg f\le(m+1)p-1\le n-1$. Both the coefficient one-norm
 of $f$ and its supremum on $|x|\le R$ are at most $V^p$,
 since every linear factor has coefficient norm and supremum
 at most $2HR$. In particular $|F(0)|\le n! V^n$ by summing
@@ -77,8 +77,8 @@ $$
 
 Indeed derivatives of order below $p-1$ vanish everywhere on the list,
 and order $p-1$ contributes only at zero. For each $j\ge p$,
-$f^{(j)}(x)/j!$ is an integer polynomial in $sx$ by the binomial
-formula, with an additional factor $s^j$. Its weighted sum over
+$f^{(j)}(x)/j!$ is $s^j$ times an integer polynomial in $sx$ by the
+binomial formula. Its weighted sum over
 **all** subsets is integral by the same symmetry as above.
 The factor $j!/(p-1)!$ is divisible by $p$. The residue is a unit,
 so $|J|\ge1$. There is no integrality claim for a single nonreal root.
@@ -96,8 +96,15 @@ The sum of absolute weighted errors divided by $(p-1)!$ is at most
 $CV^p/(p-1)!$ since $|e^{\gamma-x}|\le e^R\le3^R$.
 With $h=(p-1)/2\ge t$, the last $h$ factors give
 $(p-1)!\ge h^h\ge (4CV^2)^h$.
-Thus the error is at most $CV/(4C)^h<1/2$ since $h\ge4V^2$
-and $4^h>2V$. It follows that $|\Pi|\,|F(0)|\ge(p-1)!/2$.
+Since $p=2h+1$, the bound simplifies to
+
+$$
+\frac{CV^{2h+1}}{(4CV^2)^h}=\frac{CV}{(4C)^h}
+\le\frac{V}{4^h}<\frac12.
+$$
+
+Here $C\ge1$, $h\ge4V^2$ and $4^h>2V$. It follows that
+$|\Pi|\,|F(0)|\ge(p-1)!/2$.
 
 Finally each factor of $\Pi$ has modulus at most
 $3^{R+1}|L-\alpha_i|$ by integrating the derivative of

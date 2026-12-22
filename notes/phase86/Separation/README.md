@@ -137,7 +137,14 @@ $$
 
 A polynomial takes at most $c$ bits internally. Its term count costs
 at most $m+1$, a signed coefficient at most $2H+1$ and the $d+1$
-exponents together at most $D+d+1$. Two polynomials and cutoff index
+exponents together at most $D+d+1$. Indeed the length is
+$\sum_{j=0}^d(e_j+1)=d+1+\sum_j e_j$ and the **total** degree
+condition gives $\sum_j e_j\le D$. The box count $m$ bounds the
+number of terms, but only monomials in this simplex are encoded.
+At $d=D=H=1$ the longest collected polynomial uses $1,z,x_1$
+with coefficients one. It takes 21 bits. Two copies with cutoff
+index 2 take 45 bits, below the 61-bit budget. The product $zx_1$
+has degree two and is excluded. Two polynomials and cutoff index
 $j$ therefore take at most $2c+j+1$. On the box each polynomial has
 bounds for value and sums of absolute first and second partials
 
@@ -435,6 +442,13 @@ sha256sum checker.py plain opt expected_output.txt
 
 On Hail with Python 3.14.4 both processes exited zero and matched
 the same 608 bytes. SHA-256 of the checker is
-`bad589db7d54e26182f2d46bf66b14d0406808443367cb131e557d45838c958e`
+`639b5a5b88a29f292e3349ebe83f08ea1ae4e6c85a663c30e2c993183c90a48b`
 and of each output is
 `d21c0a85c5cb8e875ab52b4d7fdc754e77d5c0c747c5888c45ecfb56a4fc2615`.
+
+The [first review](../../../reviews/phase86/C-review.md) proposed larger
+encoding and remainder bounds. The calculation in §2 uses total degree
+and the [remainder calculation](Log.md) retains the factor *C* raised
+to the power *h* in the denominator. Both estimates therefore stand.
+The new unary tests exercise the previously untested syntax directly.
+See also the [coefficient review](../../../reviews/phase86/C-coefficients.md).
