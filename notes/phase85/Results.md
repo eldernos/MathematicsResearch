@@ -17,7 +17,7 @@
 
 ## 2. Baseline inventory
 
-Figures are those of the Phase 84 receipt. Package H verifies them anew.
+The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt counts from Git objects at `dcde1c9b`. All 797 result IDs on main remain present. The 56 additions comprise 5 CC, 28 GF and 23 LS results. All 120 benchmark entries retain the same evidence labels across the two snapshots. The Phase 84 metadata date alone does not establish when each entry last received an evidence review.
 
 | Metric | `origin/main` | Phase 84 close | Phase 85 now |
 | --- | ---: | ---: | ---: |
@@ -38,9 +38,11 @@ Figures are those of the Phase 84 receipt. Package H verifies them anew.
 | E · Field/ | Decidable normality on a symbolic computable field | LS-33, LS-39 §6, BA-330 | none | Open | — | — | — | Presentation and decision procedure |
 | F · Recombination/ | One new inequality for unchanged ln 2 | LS-41 and GF-322 | Proposed two-series obstruction at each sufficiently large selected scale, with rational targets 1 and 1/3 | Open pending review | `860efca4` → `37e8db6d` | Surrogates violate initialization. No original-digit bound | — | A positive proportion of starts away from the seam using the actual numerators |
 | G · ReleaseEng/ | Publisher repair and controlled release of the corrected sequel | Phase 84 recheck: REVISE on four findings | Linux-only live path, 77 offline tests in both modes and ten synthetic dry runs reported by builder | Finite certificate | `2f1bc09e` → `d2c6f6e2` | Engineering and artifact reviews pending | — | Verify repairs and final build. Decisions received privately, no upload |
-| H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | none | — | — | — | — | Independent baseline |
+| H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | Baseline audit reports zero discrepancies | Finite certificate | `0d2aca3c` → `1f691a5b` | Independent review pending | — | Repeat comparisons at the final verification commit |
 
 ## 4. Correction history
+
+- **22 December 2026.** At `1f691a5b`, the branch was 298 commits ahead of main and zero behind. The read-only merge returned the same tree as the branch. The portal count rose from 594 to 598 because [markdown_files](../../scripts/portal.py) includes all four dispatch briefs under docs but omits nested Phase 85 notes. The inherited BC-08 strict upper bound follows from [Zeilberger and Zudilin's stated bound](https://arxiv.org/abs/1912.06345). No benchmark label changed.
 
 - **22 December 2026.** The printed stage-216 example swaps the four fresh blocks. The corrected checker verifies both endpoint permutations and the true norm bound for all 16 completions, independently computes disclosure counts from slots and checks the greedy choice against point-mass tie-breaking. Both Hail modes again matched the original 685 bytes. The method review found no gap in the all-prefix argument or descent.
 
