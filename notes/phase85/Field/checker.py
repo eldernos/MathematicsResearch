@@ -278,7 +278,7 @@ def parse(s):
 
 
 NUM = re.compile(r"-?[0-9]+(/[0-9]*[1-9][0-9]*)?\Z")
-WSYM = re.compile(r"w[0-9]+\Z")
+WSYM = re.compile(r"w(?:0|[1-9][0-9]*)\Z")
 SSYM = re.compile(r"s_[0-9A-Za-z]+\Z")
 NAT = re.compile(r"[0-9]+\Z")
 
@@ -582,7 +582,8 @@ def joint_relation(exprs):
         first = next(c for c in iv[1:] if c)
         if first < 0:
             iv = [-c for c in iv]
-        rels.append((iv[1:], -iv[0]))
+        g = gcd(*iv[1:])
+        rels.append(([c // g for c in iv[1:]], Fraction(-iv[0], g)))
     return rk, len(exprs) + 1, rels
 
 
@@ -960,7 +961,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", newline="\n")  # identical bytes on every host
 
     print("== 0. grammar: the S-expression reader validates its input ==")
-    for bad in data["rejected"]:
+    for bad in data["rejected"] + ["(- w01 w1)", "(/ 1 (- w01 w1))"]:
         try:
             validate(parse(bad))
             rejected = False
@@ -1044,6 +1045,7 @@ def main():
     ok("the formal quotient w0 + w1 would be 4 there", divide_exact(rf.n, rf.d).evalQ(pt) == 4)
 
     print("== 4. finite-tuple criterion: rank of (1, f_1, ..., f_n) over Q ==")
+    ok("primitive row for one half", joint_relation(["(/ 1 2)"])[2] == [([1], Fraction(1, 2))])
     for jt in data["joint"]:
         res = joint_relation(jt["tuple"])
         rk, need, rels = res
@@ -1057,7 +1059,7 @@ def main():
         rfs_, LF_, LQ_ = row_lattices(jt["tuple"])
         same = LF_ == LQ_ and len(LQ_) == len(rels) and \
             (not LQ_ or rank_and_null(LQ_ + [r[0] for r in rels])[0] == len(LQ_))
-        ok(jt["id"] + " derivative lattices (F-returning = rational for tuples in E) agree with the rank test",
+        ok(jt["id"] + " derivative lattices (F-returning = rational for L-free tuples) agree with the rank test",
            same)
 
     print("== 4b. tuples in E_F = Q(L, w): rational lattice, F-returning lattice, verdict ==")
@@ -1187,7 +1189,7 @@ def main():
     ok("nine nested squares of the constant 2: tree size %d, exact value 2^512 with %d bits" %
        (size(parse(c2)), v2.numerator.bit_length()),
        v2 == 2 ** 512 and v2.numerator.bit_length() == 513 and size(parse(c2)) == 19,
-       "exact rational output can be exponentially longer than the tree, even with unit exponents")
+       "exact rational output can be exponentially longer than the tree, even with exponents equal to two")
 
     print("== 9. ultimately periodic paths: canonical form decides equality ==")
     strs = [""]
@@ -1209,6 +1211,11 @@ def main():
        "(and on 64 places) for %d descriptions (%d pairs)"
        % (len(descr), len(descr) * (len(descr) + 1) // 2), mism == 0)
     ok("0^w and (00)^w and 0(0)^w share one canonical form", can[("", "0")] == can[("00", "0")] == can[("0", "00")])
+
+    identities = {word: "s_" + str(i) for i, word in enumerate(sorted(set(can.values())))}
+    first, second = (identities[can[desc]] for desc in (("", "0"), ("0", "00")))
+    difference, _ = run(f"(- {first} {second})")
+    ok("equal periodic descriptions subtract to zero", difference.n.iszero())
 
     print("== 10. outward-rounded evaluation of a FIXED expression on SYNTHETIC oracles (not the W_i) ==")
     for ev in data["eval"]:
@@ -1259,7 +1266,7 @@ def main():
     champ = "".join(str(k) for k in range(1, 40))
     def champ_x(tau, n):
         return "".join(champ[i - 1] if (tau is None or i < max(tau, 1)) else "0" for i in range(1, n + 1))
-    ok("base-10 Champernowne gadget: halting at 15 gives 123456789101112 followed by zeros",
+    ok("base-10 Champernowne gadget: halting at 15 gives 12345678910111 followed by zeros",
        champ_x(15, 24) == champ[:14] + "0" * 10 and champ_x(None, 24) == champ[:24])
     ok("a halt at step 0 zeroes every digit, so the value is the rational 0",
        champ_x(0, 24) == "0" * 24)

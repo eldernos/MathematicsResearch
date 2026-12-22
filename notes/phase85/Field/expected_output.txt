@@ -17,6 +17,8 @@ PASS rejected '(neg w0 w1)'
 PASS rejected '(pow w0)'
 PASS rejected '(pow w0 -1)'
 PASS rejected '(pow w0 w1)'
+PASS rejected '(- w01 w1)'
+PASS rejected '(/ 1 (- w01 w1))'
 PASS every fixture expression and tuple member satisfies the grammar
 == 1. decision procedure on the fixtures ==
 PASS F01 removable pole | ABSOLUTELY_NORMAL depends on w0,w1; value w0 + w1; smallest field Q(w) (in E = Q(w): yes)
@@ -96,34 +98,35 @@ PASS equal? (/ (+ L w0) (+ L w0)) ~ 1 | True
 PASS tree evaluation undefined at w0 = w1 = 2
 PASS the formal quotient w0 + w1 would be 4 there
 == 4. finite-tuple criterion: rank of (1, f_1, ..., f_n) over Q ==
+PASS primitive row for one half
 PASS J01 w0 ; w1 | independent (rank 3 of 3)
-PASS J01 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J01 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J02 w0 ; (+ (* 2 w0) 1) | dependent, row [2, -1] has rational value -1
-PASS J02 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J02 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J03 w0 ; w1 ; (+ w0 w1 3) | dependent, row [1, 1, -1] has rational value -3
-PASS J03 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J03 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J04 w0 ; (* w0 w0) | independent (rank 3 of 3)
-PASS J04 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J04 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J05 (/ w0 (+ w0 w1)) ; (/ w1 (+ w0 w1)) | dependent, row [1, 1] has rational value 1
-PASS J05 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J05 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J06 (/ w0 w1) ; (/ w1 w0) | independent (rank 3 of 3)
-PASS J06 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J06 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J07 (- (+ w0 w1 w3 w7) (+ w0 w1 w3 w8)) ; w7 ; w8 | dependent, row [1, -1, 1] has rational value 0
-PASS J07 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J07 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J08 (/ w0 w0) | dependent, row [1] has rational value 1
-PASS J08 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J08 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J09 (/ (+ w0 w1) (+ w0 w2)) ; (/ (+ w1 w2) (+ w0 w2)) ; (/ (* w0 w1) (+ w0 w2)) | independent (rank 4 of 4)
-PASS J09 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J09 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J11 w0 ; (* 2 w0) | dependent, row [2, -1] has rational value 0
-PASS J11 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J11 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J12 w0 ; w0 | dependent, row [1, -1] has rational value 0
-PASS J12 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J12 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J10 (/ (+ w0 w1) (+ w0 w2)) ; (/ (+ w1 w2) (+ w0 w2)) ; (/ (- w0 w1) (+ w0 w2)) | dependent, row [0, 1, 1] has rational value 1
-PASS J10 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J10 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J13 (- s_0inf s_01inf) ; s_0inf ; s_01inf | dependent, row [1, -1, 1] has rational value 0
-PASS J13 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J13 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 PASS J14 s_0inf ; s_01inf ; w0 | independent (rank 4 of 4)
-PASS J14 derivative lattices (F-returning = rational for tuples in E) agree with the rank test
+PASS J14 derivative lattices (F-returning = rational for L-free tuples) agree with the rank test
 == 4b. tuples in E_F = Q(L, w): rational lattice, F-returning lattice, verdict ==
 PASS JF01 L ; L -> REJECT | rational row [1, -1] with value 0 (rational lattice rank 1, F-returning rank 2)
 PASS JF02 L -> RESIDUAL | F-returning lattice rank 1, rational lattice 0; basis rows [[1]] with values L; normality needs EVERY nonzero row, not only the basis
@@ -162,10 +165,11 @@ PASS (/ 1 w1) has 3 nodes (8 characters); 1/W_1 exceeds 2^(3N/2) with N = 3^24 (
 PASS (w0+w1+w2+w3)^8 expands to C(11,3) = 165 monomials
 PASS nine nested squares: tree size 37, degree 512, 257 monomials
 PASS (w0+w1)^64: tree size 5, 65 monomials, largest coefficient C(64,32) has 61 bits (exponent charged in binary)
-PASS nine nested squares of the constant 2: tree size 19, exact value 2^512 with 513 bits | exact rational output can be exponentially longer than the tree, even with unit exponents
+PASS nine nested squares of the constant 2: tree size 19, exact value 2^512 with 513 bits | exact rational output can be exponentially longer than the tree, even with exponents equal to two
 == 9. ultimately periodic paths: canonical form decides equality ==
 PASS canonical (preperiod, primitive period) equality = equality on the first max(|u|)+lcm(|v|) places (and on 64 places) for 210 descriptions (22155 pairs)
 PASS 0^w and (00)^w and 0(0)^w share one canonical form
+PASS equal periodic descriptions subtract to zero
 == 10. outward-rounded evaluation of a FIXED expression on SYNTHETIC oracles (not the W_i) ==
 PASS V01 ordinary quotient of three synthetic surds | size 9, 5 leaves, p* = 4, log2 Lambda < 3, final precisions and endpoint bits (n->p: bits<=bound): 20->23: 27<=30 100->103: 107<=110 300->303: 308<=310
 PASS V02 denominator very small compared with the expression size | size 5, 2 leaves, p* = 64, log2 Lambda < 124, final precisions and endpoint bits (n->p: bits<=bound): 20->144: 208<=210 100->224: 287<=290 300->424: 487<=490
@@ -175,8 +179,8 @@ PASS control: intersecting disjoint enclosures raises, so a wrong anchor cannot 
 == 11. halting gadgets with the index-zero convention (illustration of README section 6) ==
 PASS c^M for a machine halting at step 5 is 0000011111, for a non-halting machine identically 0
 PASS a machine halting at step 0 or 1 gives 0111111111 (nonconstant), never the constant-one pattern
-PASS base-10 Champernowne gadget: halting at 15 gives 123456789101112 followed by zeros
+PASS base-10 Champernowne gadget: halting at 15 gives 12345678910111 followed by zeros
 PASS a halt at step 0 zeroes every digit, so the value is the rational 0
 PASS base-b digits of a fixed irrational are found by refinement: floor(sqrt(2) b^n) for b = 2, 3, 10, n = 30, 120
 == summary ==
-checks: 167, failures: 0
+checks: 171, failures: 0

@@ -3396,7 +3396,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase85Deterministic.greedy_step_of_min`](../NormalityChecker/Phase85Deterministic.lean#L16) | The same estimate holds for every choice among tied minima, e.g. |
+| [`Phase85Deterministic.greedy_step_of_min`](../NormalityChecker/Phase85Deterministic.lean#L16) [LS-48](results.md#ls-48) | The same estimate holds for every choice among tied minima, e.g. |
 | [`Phase85Deterministic.K_tendsto`](../NormalityChecker/Phase85Deterministic.lean#L31) |  |
 | [`Phase85Deterministic.four_K_le`](../NormalityChecker/Phase85Deterministic.lean#L35) |  |
 | [`Phase85Deterministic.upper_eq`](../NormalityChecker/Phase85Deterministic.lean#L53) |  |
@@ -3410,7 +3410,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase85Deterministic.error_tendsto`](../NormalityChecker/Phase85Deterministic.lean#L218) |  |
 | [`Phase85Deterministic.discarded_small`](../NormalityChecker/Phase85Deterministic.lean#L224) | The omitted starts are negligible uniformly over all prefixes. |
 | [`Phase85Deterministic.transfer`](../NormalityChecker/Phase85Deterministic.lean#L238) | Transfer the true retained projection sums at one frequency to the Fourier mean over all starts. |
-| [`Phase85Deterministic.normal_of_truncated`](../NormalityChecker/Phase85Deterministic.lean#L276) | Conditional pathwise normality for A's cube-root cuts. |
+| [`Phase85Deterministic.normal_of_truncated`](../NormalityChecker/Phase85Deterministic.lean#L276) [LS-48](results.md#ls-48) | Conditional pathwise normality for A's cube-root cuts. |
 
 ### Phase85Mesh
 

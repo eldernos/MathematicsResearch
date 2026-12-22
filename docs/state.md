@@ -32,7 +32,7 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
 | [24 · Beyond the main families](#beyond-families) | 42 | [GF-336](results.md#gf-336) Composite Kempner ladders and periodic Stern or Gould weights |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 47 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 50 | [LS-12](results.md#ls-12) One sparse subsum for a countable list of translations |
 
 <a id="addition"></a>
 
@@ -1775,6 +1775,7 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [LS-20](results.md#ls-20) Exchangeable color orderings and moments over the remaining pool (Lean · Phase 77)
 - [LS-45](results.md#ls-45) Simultaneous absolute normality under the permutation law for the odd series for ln 2 (Lean · Phase 85)
   - improves: [LS-40](results.md#ls-40) Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing for the odd log 2 block-permutation law at base 3, frequency -1, and label 0 (Lean · Phase 84)
+- [LS-48](results.md#ls-48) Deterministic transfer from retained prefix bounds on the cube-root schedule (Lean · Phase 85)
 - [LS-38](results.md#ls-38) One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward (Lean + written deduction · Phase 83)
 - [LS-35](results.md#ls-35) Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination (Lean + written deduction · Phase 83)
 - [LS-34](results.md#ls-34) Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition (Lean + written deduction · Phase 83)
@@ -1794,6 +1795,8 @@ For any lists of real translations and bounded integer patterns, one partition a
       - improves: [GF-232](results.md#gf-232) Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier ★ (Lean + written deduction · Phase 40)
     - improves: [GF-245](results.md#gf-245) Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 (Written proof · Phase 41)
 - [GF-282](results.md#gf-282) Stage 0 audit of the polylogarithmic subset-sum banks: elementary joint prime-power bank O(L^(4S+3) l^2), elementary scalar bank O((log p)^7 (log log p)^2) and an independent 0.994440814 certificate for the critical squarefree Lambert value (Written proof · Phase 43)
+- [LS-47](results.md#ls-47) Joint absolute normality for shared labels across ln 3, ln 2 and π (Written proof · Phase 85)
+  - improves: [LS-42](results.md#ls-42) All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e (Written proof · Phase 84)
 - [LS-44](results.md#ls-44) Polynomial-time labels for a partition of the odd series for ln 2 (Written proof · Phase 85)
   - improves: [LS-39](results.md#ls-39) Computable simultaneous block-permutation partition of the odd log 2 series: all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli (Written proof · Phase 84)
 - [GF-288](results.md#gf-288) Sharp reduced-depth cancellation with E_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups (Written proof · Phase 43)
@@ -1801,9 +1804,9 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [GF-270](results.md#gf-270) Disproof of R_G ≥ M_G, two-term dyadic group classification, sharp overlap/open-group polylog synthesis (μ = Ω = 2, C_t ≤ 1), universal Ω ≤ 2 squared-log floor and partition trade-offs (Written proof · Phase 42)
 - [GF-248](results.md#gf-248) Odd-denominator conservation of the unfinished aggregate, the 0.72 N compression barrier and the positional bound \|U_N\| ≥ (1 − o(1)) N / log N (Written proof · Phase 41)
 - [GF-247](results.md#gf-247) Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) (Written proof · Phase 41)
+- [LS-49](results.md#ls-49) Deciding normality on a symbolic field of logarithm subsums (Written proof · Phase 85)
 - [LS-46](results.md#ls-46) Two simultaneous rational controls for the binary and ternary series for ln 2 (Written proof · Phase 85)
 - [LS-43](results.md#ls-43) All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors (Written proof · Phase 84)
-- [LS-42](results.md#ls-42) All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e (Written proof · Phase 84)
 - [LS-41](results.md#ls-41) Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2) (Written proof · Phase 84)
 - [LS-37](results.md#ls-37) Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S') (Written proof · Phase 83)
 - [LS-36](results.md#ls-36) Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness (Written proof · Phase 83)
