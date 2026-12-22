@@ -1,8 +1,10 @@
 # Phase 86 · Effective normality, shared series and the original constants
 
-**Current verdict, 22 December 2026.** No new conclusion on the digits of unchanged ln 2, ln 3, π, π² or ζ(3) has been established at this checkpoint. Phase 86 research claims remain **Open** until reviewed. The [Phase 85 handoff](../phase85/Results.md) and [verification receipt](../../reviews/phase85/Verification.md) give the prior evidence. Finite checks establish only their stated finite facts. Cross-model review is not independent human peer review.
+**Current verdict, 22 December 2026.** There is a quantitative result on unchanged ln 2. Among the first *N* binary shifts, at least a constant times log *N* shifts put the fractional part in [106/257, 151/257]. At the same starts its triple stays at distance at least 61/257 from an integer. [The proof](Logarithm/Literal.md) also gives [moving thresholds](Logarithm/Moving.md) with a smaller guaranteed count. These are paper proofs. The stronger proportional-window conclusion uses an unrefereed external input. Positive lower density and infinitely many ternary ones remain open. There is no new digit law here for unchanged ln 3, π, π² or ζ(3).
 
-The [deterministic transfer](../phase85/Formal/Deterministic.md) proves normality from a bound on the true retained phase sums through every prefix. The [random theorem](../phase85/Formal/README.md) uses a different block width. No random outcome on that schedule can stand in for the computed partition. Taking every class restores the full series, outside the nonconstant-pattern conclusion.
+**Kernel-verified.** The [Bin program](Deterministic/README.md) computes a single partition for which every bounded nonconstant integer weighting gives a sum normal in every integer base. The first nonzero label occurs near 3²¹⁶. This is a different algorithm from [LS-44](../phase85/Efficient/README.md). Its histogram proof discharges [LS-48](../phase85/Formal/Deterministic.md) without choosing a random outcome. It does not prove a polynomial running time. Selecting every class is a constant row and restores ln 2.
+
+See the [previous handoff](../phase85/Results.md) and [verification receipt](../../reviews/phase85/Verification.md). Finite checks establish only their stated finite facts. Cross-model review is not independent human peer review.
 
 ## Questions and interfaces
 
@@ -19,7 +21,18 @@ The [deterministic transfer](../phase85/Formal/Deterministic.md) proves normalit
 | I · Publication | Prior candidate decisions | Manual-only inventory, proof review and private preparation. No uploads or authenticated actions. |
 | J · Integration | [Dispatch](../../docs/phase86-dispatch.md) | Reconcile proofs and evidence, verify on Hail and prepare a merge assessment. |
 
-## First submissions under review
+## Reviewed evidence and open questions
+
+| Work | Integration | Evidence and boundary |
+| --- | --- | --- |
+| [Bin](Deterministic/README.md) | `4398667f` | [Review](../../reviews/phase86/A-review.md) accepted the nine modules. [normal_patterns](../../NormalityChecker/Phase86DetNormal.lean) proves the full linear conclusion. |
+| [Seed and Early](Selection/Early/README.md) | `639600a8`, `f32815b5` | [Paper proof](../../reviews/phase86/B1-review.md) and [finite certificate](../../reviews/phase86/B1-computation.md). The earlier birth bound fails for the first two positive labels. |
+| [Wide](Selection/Wide/README.md) | `c3223011`, `02472f79` | [Proof](../../reviews/phase86/B2-review.md) and [cost review](../../reviews/phase86/B2-cost.md). The linear-width conclusion has a restricted family. |
+| [Separation](Separation/README.md) | `f32815b5` | [Independent recheck](../../reviews/phase86/C-recheck-1.md) upheld the total-degree count and factorial estimate. The [transfers](Separation/Transfers.md) need their own check. |
+| [Equal-rate series](Mixed/README.md) | `d96f2222`, `e18137d9` | [Analytic review](../../reviews/phase86/D-review.md) and [selector review](../../reviews/phase86/D-selector.md). Zero background, with separate algorithms. The [allocation draft](Endpoints/README.md) needs the [complementary-row repairs](../../reviews/phase86/E-review.md). |
+| [Initialized heads](Logarithm/README.md) | `87efe445`, `9410781d`, `4bfe7351` | [Literal visits](../../reviews/phase86/F-literal.md), [uniform wait](../../reviews/phase86/F-moving.md), [replacement history](../../reviews/phase86/F-history.md) and [blind reconstruction](../../reviews/phase86/F-independent.md). Substitute heads do not prove a positive frequency for the original. |
+
+## First submissions at their original pins
 
 The following are submitted claims. The separate finite checks do not settle them.
 
@@ -44,6 +57,8 @@ The [machine-readable comparison](Integration/baseline.json) reads the committed
 The fixed rosters contain 50 constants, 27 families, 15 external problems and 28 occurrence targets. The dispatch links the real Phase 85 receipt. The eight inherited portal warnings concern GF-483, GF-526, GF-529, GF-543, GF-549 and GF-557 through GF-559.
 
 ## Change history
+
+- **Second integration.** The full Hail build at `19603735` passed with 413 modules, 5,867 public theorems and lemmas and 259 newly audited declarations. The original LS-44 nonlinear formalization remains open. The indexed labels in the early example are actual outputs of Early. The toy tree in Bin checks a separate abstract step. The [publisher review](../../reviews/phase86/H-review.md) requested persistence repairs, integrated in `94946ea9` and awaiting recheck. The first [reader sample](../../reviews/phase86/G-pilot.md) was revised before backfill.
 
 - **First integrations.** The coordinator replayed Early, Separation and the baseline at `bb2e15c8` in both isolated Python modes on Hail. Both outputs matched each fixture. The offline publisher replay also matched all ten synthetic workflow choices in both modes. The [reviewer map generator](Integration/README.md) produced identical outputs across modes, covering the 63 results and 456 public declarations added between main and dispatch. The live site lacked LS-39 through LS-50 at the initial check.
 
