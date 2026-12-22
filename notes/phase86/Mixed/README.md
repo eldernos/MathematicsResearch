@@ -53,6 +53,9 @@ joint selector for inverse first powers. We reuse its sampling and
 centering arguments. The new steps are elimination at a shared radix,
 the order-dependent clock, freezing and mesh, and scoring all surviving
 orders on the same stream. No priority claim beyond this comparison.
+The extension concerns zero background on the cube-root schedule.
+LS-47 also treats compact backgrounds and other schedules, which
+are outside the present comparison.
 
 ## 2. The theorem and the exact affine restriction
 
@@ -222,6 +225,9 @@ costs $O(q^{2H}(1+h+2H)/N)=o(1)$, also for $K=o(r)$ tending to
 infinity. The order shift and the factor $v^{-s}$ must change together.
 
 ## 4. Mesh and sampling
+
+Keep the source, base, period and number of blocks $M$ fixed as
+the shell index tends to infinity.
 
 Write $e(y)=\exp(2\pi i y)$. For any chosen block and one specified
 leading residue the mean over retained starts, normalized by $N$, of
