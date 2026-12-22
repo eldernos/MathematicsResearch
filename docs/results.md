@@ -119,7 +119,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-40](#ls-40) | Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing for the odd log 2 block-permutation law at base 3, frequency -1, and label 0 | Lean | II |
 | [LS-41](#ls-41) | Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2) | Written proof | II |
 | [LS-42](#ls-42) | All-base linear and nonlinear block-permutation transfers for odd geometric logarithm series log((q+1)/(q-1)) (including ln 3) and paired Machin pi series, with factorial-window obstruction for e | Written proof | II |
-| [LS-43](#ls-43) | All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density (H_{k,r}) escape with modulated progression steering, and universal exposure-lag hmean cost floors | Written proof | II |
+| [LS-43](#ls-43) | All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -3144,7 +3144,7 @@ The LS-29 / LS-31 block-permutation construction transfers to two classical geom
 
 <a id="ls-43"></a>
 
-### LS-43 · All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density (H_{k,r}) escape with modulated progression steering, and universal exposure-lag hmean cost floors
+### LS-43 · All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors
 
 **Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
 

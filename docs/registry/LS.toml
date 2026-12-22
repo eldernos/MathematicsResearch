@@ -829,7 +829,7 @@ related = ["LS-39", "LS-41"]
 
 [[result]]
 id = "LS-43"
-title = "All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density (H_{k,r}) escape with modulated progression steering, and universal exposure-lag hmean cost floors"
+title = "All-thin log* cohort-permutation law surviving the LS-19 alternating residual adversary, positive-density H(k, r) escape with modulated progression steering, and universal exposure-lag hmean cost floors"
 topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["every-prefix", "eventually", "almost-every"]
