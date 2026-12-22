@@ -68,7 +68,7 @@ For every integer base b ≥ 2, some sets M of positive integers have upper dens
 
 ### GF-29 · Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} ∖ K_b
 
-For the square of Euler’s product ∏(1−2⁻ᵏ) over positive k, both binary digits have lower limiting frequency at least 1/40000.
+Using a Matomäki–Radziwiłł preprint for carry control, both binary digits of the square of Euler’s product ∏(1−2⁻ᵏ) have lower limiting frequency at least 1/40000.
 
 **Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-29) · proof: [phase23/euler-square-and-higher-order-tower.md](../../../notes/phase23/euler-square-and-higher-order-tower.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -100,7 +100,7 @@ For the binary square of Euler’s product, a signed model matches the first-ord
 
 ### GF-74 · Unconditional β-sieve upgrade for Euler's square E_2² (BC-29: c_* > 0.114825295084), Jacobsthal doubling-map & Θ_3^{3,4} barriers, T_b-invariance defect conservation, P_b 3-param q-Padé barrier, and C_1(3)³ depth plateaus
 
-For the square of the product of all 1 − 2⁻ᵏ with k at least 1, each binary digit and each block of one repeated digit has lower frequency at least 0.114825293, and upper frequency at most 1 minus that. Simple normality stays open.
+Using carry control that rests on a Matomäki–Radziwiłł preprint, each binary digit and each block of one repeated digit of the square of Euler’s product has lower frequency at least 0.114825293, and upper frequency at most 1 minus that. Simple normality stays open.
 
 **Paper proof** · [Phase 28](../phases.md#phase-28) · [statement, scope and proofs](../id/gf-51-75.md#gf-74) · proof: [phase28/modular-reciprocal-boundaries.md](../../../notes/phase28/modular-reciprocal-boundaries.md), [phase28/reviews/audit-0-euler-beta-sieve.md](../../../notes/phase28/reviews/audit-0-euler-beta-sieve.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-43 Divisor-sum Lambert value Σ σ(n) 2^{−n}](../../constants/bc-43.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

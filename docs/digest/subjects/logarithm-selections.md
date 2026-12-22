@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-61 registered results: Kernel-verified 14, Lean-supported paper proof 14, Paper proof 33. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+64 registered results: Kernel-verified 14, Lean-supported paper proof 14, Paper proof 36. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -68,7 +68,7 @@ In a partition of the odd series for ln 2, suppose infinitely many distinct clas
 
 ### GF-587 · Sharp support tests from six bins on the true logarithm split
 
-Split the odd series for ln 2 at indices 3ⁱ5ʲ. If a test on six bins summed over nine windows holds with strict margin for arbitrarily late packets, then the ternary digits zero and two of ln 2 both recur; the packet hypotheses are open.
+Split the odd series for ln 2 at indices 3ⁱ5ʲ and add the two sixth-bin indices modulo six on the prescribed nine windows. Both outer ternary digits recur if four times the sum of squared bin counts is below the squared total on arbitrarily late packets, a condition still open.
 
 **Kernel-verified** · [Phase 77](../phases-2.md#phase-77) · [statement, scope and proofs](../id/gf-576-600.md#gf-587) · proof: [phase77/Results.md](../../../notes/phase77/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -76,7 +76,7 @@ Split the odd series for ln 2 at indices 3ⁱ5ʲ. If a test on six bins summed o
 
 ### LS-17 · Avoiding the algebraic closure of a prescribed countable field
 
-Given a countable field of reals containing ln 2, split the odd series into two positive sums, one transcendental over the field. Every weighting by distinct rational coefficients is normal in bases divisible by three after any shift algebraic over the field.
+Given a countable field of reals containing ln 2, split the odd series for ln 2 into two positive sums, one transcendental over the field. Every weighting by distinct rational coefficients is normal in bases divisible by three after any shift algebraic over the field.
 
 **Kernel-verified** · [Phase 76](../phases-2.md#phase-76) · [statement, scope and proofs](../id/ls-01-25.md#ls-17) · proof: [phase76/Results.md](../../../notes/phase76/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -164,7 +164,7 @@ Fix a nonempty compact set of upper box dimension zero. Random block permutation
 
 ### LS-30 · Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition
 
-For a fixed countable real field containing ln 2, random block permutations of its odd series with growing widths small compared with the square root of the shell scale almost surely make the countable family of class sums algebraically independent over that field.
+For a fixed countable real field containing ln 2, random block permutations of the odd ln 2 series with widths small compared with the square root of the shell scale almost surely make the countably many class sums algebraically independent over that field.
 
 **Lean-supported paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-30) · proof: [phase82/Independence](../../../notes/phase82/Independence/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -172,7 +172,7 @@ For a fixed countable real field containing ln 2, random block permutations of i
 
 ### LS-31 · Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S)
 
-Under entropy-controlled random blocks of the odd ln 2 series, almost surely rational functions over a fixed countable field containing ln 2 give values normal in every base at bounded integer weighted sums if they vary as rational functions on the attainable affine space.
+With entropy-controlled random blocks of the odd ln 2 series, almost surely rational functions over a fixed countable field containing ln 2 give all-base normal values at bounded integer weighted sums if nonconstant, with nonzero denominator, on their affine space.
 
 **Lean-supported paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-31) · proof: [phase82/Nonlinear](../../../notes/phase82/Nonlinear/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -180,7 +180,7 @@ Under entropy-controlled random blocks of the odd ln 2 series, almost surely rat
 
 ### LS-32 · Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S')
 
-For the specified compact sets of grouped leftover sums, a random partition of the odd ln 2 series uses o(X/log-star X) indices per class up to X. Almost surely every bounded nonconstant integer weighting is normal in every base after any shift from those sets.
+For two fixed compact sets of grouped leftover sums, or their union, a random partition of the odd ln 2 series uses o(X/log-star X) indices per class up to X. Almost surely every bounded nonconstant integer weighting is normal in every base after shifts from the set.
 
 **Lean-supported paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-32) · proof: [phase82/Costs](../../../notes/phase82/Costs/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [reviews/phase82/ABC-combined-review.md](../../../reviews/phase82/ABC-combined-review.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -204,7 +204,7 @@ With entropy-controlled random blocks of the odd ln 2 series, almost surely each
 
 ### LS-35 · Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination
 
-Fix a countable real-closed field F containing ln 2. Under an entropy-controlled random partition of the odd series, almost surely every real algebraic element over F enlarged by all bounded integer weighted sums is normal in every base if it lies outside F.
+Fix a countable real-closed field F containing ln 2. Under an entropy-controlled random partition of the odd ln 2 series, almost surely every real number algebraic over F and all bounded integer weighted sums is normal in every base if it lies outside F.
 
 **Lean-supported paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-35) · proof: [phase83/RealClosure](../../../notes/phase83/RealClosure/README.md), [phase83/Formal](../../../notes/phase83/Formal/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -212,7 +212,7 @@ Fix a countable real-closed field F containing ln 2. Under an entropy-controlled
 
 ### LS-36 · Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness
 
-If a fixed compact set C of upper box dimension zero meets the block entropy bound, the affine coordinates of bounded integer weighted sums from the random odd ln 2 partition are almost surely algebraically independent over a fixed countable field enlarged by C.
+Fit the block widths of a random partition of the odd ln 2 series to a compact set C of upper box dimension zero. Almost surely its bounded integer weighted sums have only affine algebraic relations over a fixed countable real field containing ln 2, enlarged by C.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-36) · proof: [phase83/Parameters](../../../notes/phase83/Parameters/README.md), [phase83/Results.md](../../../notes/phase83/Results.md)
 
@@ -228,7 +228,7 @@ Under the slower-width, entropy-controlled random law for the odd ln 2 series, a
 
 ### LS-38 · One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward
 
-Fix a countable real field containing ln 2. With an entropy-controlled random partition of its odd series, almost surely every nonempty proper union sum z gives a jointly normal pair (z, a/z) in every base for every nonzero target a in the field, including π if present.
+Fix a countable real field containing ln 2 and π. For an entropy-controlled random partition of the odd ln 2 series, almost surely each nonempty proper union sum z and nonzero a in the field give a jointly normal pair z, a/z in every base, with no digit law of a.
 
 **Lean-supported paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-38) · proof: [phase83/Factors](../../../notes/phase83/Factors/README.md), [phase83/Formal](../../../notes/phase83/Formal/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -356,7 +356,7 @@ One polynomial-time labelling keeps each class sparse while preserving joint nor
 
 ### LS-54 · A priori separation and digit precision for polynomial expressions in class sums
 
-For one computable partition of the odd ln 2 series, degree, coefficient height and label bounds give an explicit lower bound for every nonzero integer polynomial in distinct class sums. The bound can be enormous.
+For one computable partition of the odd ln 2 series, degree, coefficient height and label bounds give an explicit positive lower bound for the absolute value of every formally nonzero integer polynomial in distinct class sums. This lower bound can be extremely small.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-54) · proof: [phase86/Separation](../../../notes/phase86/Separation/README.md), [phase86/Separation/Log.md](../../../notes/phase86/Separation/Log.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -380,7 +380,7 @@ Lean bounds the error when an inverse power is held fixed across a short interva
 
 ### LS-57 · A sharp width threshold for rational replacements of the two ln 2 heads
 
-For two partial sums for ln 2, preserving more low numerator digits and restoring more terms spend the same budget. Above the transition at most one replacement survives on each side, and it need not exist.
+For rational replacements of the two partial sums for ln 2, kept low digits and restored terms share one budget. Once that budget times the log of the base exceeds the start index by a fixed proportion, each large scale allows at most one replacement per sum, maybe none.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-57) · proof: [phase86/Logarithm](../../../notes/phase86/Logarithm/README.md), [phase86/Logarithm/Interface.md](../../../notes/phase86/Logarithm/Interface.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -404,9 +404,33 @@ Using Krisman’s unrefereed denominator estimate, keeping the same rational shi
 
 ### LS-60 · Separation under finite edits, recomputed histories and wider schedules
 
-For four deterministic partitions of the odd ln 2 series, explicit bounds on polynomial values give sufficient precision for evaluating quotients and extracting digits. Moving early labels and recomputing later choices require different estimates.
+For four deterministic partitions of the odd ln 2 series, explicit lower bounds for nonzero polynomial values give enough precision for quotients and digit extraction. Moving early labels and recomputing later choices require different estimates.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-60) · proof: [phase86/Separation/Transfers.md](../../../notes/phase86/Separation/Transfers.md), [phase86/Separation](../../../notes/phase86/Separation/README.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="ls-61"></a>
+
+### LS-61 · Five jointly normal coordinates from selections for ln 2, π² and ζ(3)
+
+One labelling produces five jointly normal numbers in every integer base from nonempty proper unions. Two constructions split the formulas for π² and ζ(3) differently, and only the additive one respects disjoint unions.
+
+**Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-61) · proof: [phase86/Endpoints](../../../notes/phase86/Endpoints/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
+
+<a id="ls-62"></a>
+
+### LS-62 · Sharp numbers of proper unions needed to recover the three totals
+
+For the polynomial construction, an integer combination constant on the allowed space needs at least 2, 6 or 14 distinct proper unions to include the ln 2, π² or ζ(3) term respectively. All three bounds are attained.
+
+**Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-62) · proof: [phase86/Endpoints](../../../notes/phase86/Endpoints/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
+
+<a id="ls-63"></a>
+
+### LS-63 · A prefix obstruction to transferring cancellation from nearly complete unions
+
+A subsum can share a long digit prefix with a total. A single magnitude estimate that also covers the difference from the total cannot yield a nontrivial bound by the direct prefix comparison.
+
+**Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-63) · proof: [phase86/Endpoints](../../../notes/phase86/Endpoints/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
 
 <a id="gf-232"></a>
 
@@ -468,7 +492,7 @@ For dyadic groups of terms of the ln 2 series, the reduced binary depth of a gro
 
 ### GF-271 · Selective ℤ[1/S] partitions: polylogarithmic Stoneham isolation, unconditional rescue of Li₃(2/3) and Li₄(3/4), and four scoped template-match obstructions
 
-If a fixed finite set of primes may appear in denominators, the ln 2 series can be grouped with polylogarithmic delay while keeping chosen terms single; this also rescues certain polylogarithms such as Li₃(2/3). No digit law follows.
+Allowing only 2 and a fixed odd prime p in group denominators, the ln 2 series admits finite groups closing by N times a polylogarithmic factor while every index of the form 2ᵃpᵇ stays single. This gives no digit law.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-251-275.md#gf-271) · proof: [phase42/w1-partitions-gemini.md](../../../notes/phase42/w1-partitions-gemini.md), [phase42/r1a-review-cgem-wson-sol.md](../../../notes/phase42/r1a-review-cgem-wson-sol.md), [phase42/w3-cross-track-exploitation-astra.md](../../../notes/phase42/w3-cross-track-exploitation-astra.md), [phase42/r7-review-w3-util-gemini.md](../../../notes/phase42/r7-review-w3-util-gemini.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

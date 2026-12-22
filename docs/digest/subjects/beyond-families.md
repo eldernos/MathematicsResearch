@@ -44,7 +44,7 @@ The binary expansion that marks positive integers divisible by no Fermat number 
 
 ### GF-555 · External-input audit & Lean 4.34.1 composition of OpenAI 0a7d702b: discharge of all 13 Phase59AbcRadicals theorems, curve-period Subspace digit laws & regular-path ζ(3) ∈ F + Paper S extension, and Vojta shifted-norm & golden-prefix radicals
 
-Relying on an unrefereed external Lean release of 12 December 2026, this work derives radical estimates and common-block limits for π and ln 2, and places ζ(3) in a class with discrepancy consequences. These conclusions remain external inputs.
+Using an unrefereed external Lean release, the work bounds radicals of quadratic prefixes, shows common base-b blocks of π and ln 2 within the first N digits have length o(N), and places ζ(3) in a class with discrepancy bounds. These conclusions rely on external inputs.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-551-575.md#gf-555) · proof: [phase64/add1-abc-composition-opus.md](../../../notes/phase64/add1-abc-composition-opus.md), [phase64/r1-add1-abc-review-sol.md](../../../notes/phase64/r1-add1-abc-review-sol.md), [phase64/add2-curve-periods-astra.md](../../../notes/phase64/add2-curve-periods-astra.md), [phase64/r1-add2-curve-periods-review-opus.md](../../../notes/phase64/r1-add2-curve-periods-review-opus.md), [phase64/add3-vojta-shifted-norm-opus.md](../../../notes/phase64/add3-vojta-shifted-norm-opus.md), [phase64/r1-add3-vojta-review-astra.md](../../../notes/phase64/r1-add3-vojta-review-astra.md), [phase65/abc-polar-check.md](../../../notes/phase65/abc-polar-check.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -172,7 +172,7 @@ Concatenate twelve-bit blocks encoding 63 and 126 in Thue–Morse order to form 
 
 ### GF-317 · Exact order steps at every order and linear decision certificates
 
-For every base b and k ≥ 2, selecting between two rotations of a de Bruijn cycle by the Thue–Morse sequence gives an irrational number of exact order k. Each length-k word frequency among the first N starts is within bᵏ/N of uniform.
+For every base b and k≥2, choose two distinct rotations of a de Bruijn cycle starting at the same nonzero word of length one less than k. Concatenating them in Thue–Morse order gives an irrational of exact order k with each length-k frequency within bᵏ/N of uniform over N starts.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-317) · proof: [phase44/w1-order-extension-sol.md](../../../notes/phase44/w1-order-extension-sol.md), [phase44/w1-engine-proof-accessibility-sol.md](../../../notes/phase44/w1-engine-proof-accessibility-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md)
 
@@ -188,7 +188,7 @@ For the mixed polynomial-clock laws, a finite linear-dependence calculation find
 
 ### GF-337 · Exact discrepancy of the positive Gould clock at every odd denominator
 
-Divide the positive Gould series by an odd d=3ᵉm with 3 coprime to m, spacing its polynomial clock by the multiplicative order of 2 modulo d. Its limiting binary discrepancy is 1/(2ᵉm) and its zero frequency is 1/2 plus half that discrepancy.
+For odd d=3ᵉm with 3 coprime to m, let o be the order of 2 modulo d, taking o=1 for d=1. The positive Gould series with exponents o·nᵏ for integer k≥2, divided by d, has binary limiting discrepancy 1/(2ᵉm) and zero frequency 1/2 plus half that discrepancy.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-337) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
 
@@ -236,7 +236,7 @@ For the sum of reciprocals of factorials minus one starting at n = 2, rationalit
 
 ### GF-367 · Adjustable factorial lookahead characterizes rationality
 
-For bounded integer shifts with nonzero factorial denominators, rationality forces the reciprocal sum eventually to equal the first multiple of the reciprocal of N factorial above the partial sum through n = N. A longer partial sum supplies the error bound for this test.
+For the sum of reciprocals of n factorial plus bounded integers bₙ, denominators nonzero, rationality is equivalent to passing, on suitably spaced N, an error test comparing a longer partial sum with the first multiple of the reciprocal of N factorial above the Nth one.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-367) · proof: [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md)
 
@@ -316,7 +316,7 @@ For every K ≥ 2 there is an irrational whose binary digits are uniform for sin
 
 ### GF-423 · Higher-order rational corridors for factorial denominators
 
-For any fixed number of primes, infinitely many bounded-length blocks of factorial-minus-one denominators contain that many primes each dividing just one denominator in the block. Earlier denominators can still interfere with an irrationality argument.
+For the sum of reciprocals of factorials minus one, rationality is equivalent to success of higher-order rational tests on suitably spaced cuts. Infinitely many short blocks hold any fixed number of primes each dividing one term there, but irrationality stays open.
 
 **Paper proof** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-401-425.md#gf-423) · proof: [phase46/w1-o-external-problems-sol.md](../../../notes/phase46/w1-o-external-problems-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md)
 
@@ -324,7 +324,7 @@ For any fixed number of primes, infinitely many bounded-length blocks of factori
 
 ### GF-424 · Recovering bounded factorial shifts from the sum
 
-For bounded integer shifts giving positive denominators, the sum of the reciprocals of n factorial plus the corresponding shift, starting at n = 2, is computable exactly when the shifts are computable. Noncomputable shifts therefore give a transcendental sum.
+For bounded integer shifts giving nonzero denominators, the sum of the reciprocals of n factorial plus the corresponding shift, starting at n = 2, is computable exactly when the shifts are computable. Noncomputable shifts therefore give a transcendental sum.
 
 **Paper proof** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-401-425.md#gf-424) · proof: [phase46/w1-o-external-problems-sol.md](../../../notes/phase46/w1-o-external-problems-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md)
 

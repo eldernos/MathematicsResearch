@@ -28,7 +28,7 @@ In even base b, let P be the absolute difference between limiting frequencies of
 
 ### GF-558 · Resolution of Phase 64 Q4.4: kernel-verified sharp parity excess law lim_{δ→0+} η_b(δ) log_b(1/δ)/δ = 1/(bm) (η'_b(0+) = 0), single-orbit = invariant-measure parity frontier, and strict base-4 one-step Markov ceiling (< 0.307)
 
-For even bases of at least 4, take invariant measures whose parity contrast exceeds its critical value by δ. The least possible excess discrepancy behaves like a constant times δ/log(1/δ) as δ decreases to 0, so its right derivative at 0 is zero.
+In even base b ≥ 4, among invariant probability measures whose parity contrast exceeds its critical value by δ, the least excess over contrast divided by b is asymptotic to 2δ/(b²L), with L the base-b logarithm of 1/δ. Its right derivative at 0 is zero.
 
 **Lean-supported paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-558) · proof: [phase65/w1-w-sharp-parity-opus.md](../../../notes/phase65/w1-w-sharp-parity-opus.md), [phase65/r1-w-sharp-parity-review-astra.md](../../../notes/phase65/r1-w-sharp-parity-review-astra.md), [phase65/r1-w-recheck-astra.md](../../../notes/phase65/r1-w-recheck-astra.md), [phase65/w2-ex-wlp-astra.md](../../../notes/phase65/w2-ex-wlp-astra.md), [phase65/r2-ex-wlp-review-neon.md](../../../notes/phase65/r2-ex-wlp-review-neon.md), [phase65/w3-lean-sharp-parity-sol.md](../../../notes/phase65/w3-lean-sharp-parity-sol.md), [phase65/r3-lean-sharp-parity-review-neon.md](../../../notes/phase65/r3-lean-sharp-parity-review-neon.md)
 
@@ -92,7 +92,7 @@ For the sum of 2 raised to −n² over all integers n, the binary discrepancy of
 
 ### GF-590 · Normality of concatenated reciprocal-prime blocks and exponential-collision converse
 
-For each prime, take a block of digits of its reciprocal whose length is the prime's length in base b. Joining the blocks in prime order gives a number normal in base b, while block families with exponentially many collisions can fail even simple normality.
+Concatenate fractional digits k through 2k−1 of 1/p in base b ≥ 2 for each k-digit prime p, in increasing prime order, to obtain a base-b normal number. Exponentially many collisions can spoil simple normality in other block families.
 
 **Lean-supported paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-590) · proof: [phase78/Primes](../../../notes/phase78/Primes/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
 
@@ -100,7 +100,7 @@ For each prime, take a block of digits of its reciprocal whose length is the pri
 
 ### GF-591 · Shifted reciprocal-prime blocks: nonnormality in every base at least three
 
-Placing each prime's reciprocal digit block at a position shifted by the prime gives a number that is not normal in any base of at least 3, because long stretches of zeros have positive lower density. Base 2 with full block lengths remains open.
+For each k-digit prime p in base b ≥ 3, place digits k through 2k−1 of 1/p at positions p+k through p+2k−1 and add the blocks. Every fixed all-zero word has lower frequency at least 1−1/log b, so the sum fails normality in that base, with base 2 still open.
 
 **Lean-supported paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-591) · proof: [phase78/Primes](../../../notes/phase78/Primes/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
 
@@ -116,7 +116,7 @@ Write the sum of 1/(p·bᵖ) over primes p as a number of shifted reciprocal blo
 
 ### GF-595 · Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations
 
-Randomly permuting primes of equal length k in base b, even while preserving their first ⌊√k⌋ digits, gives a shifted sum of reciprocals that is almost surely normal in every integer base. The natural prime order remains open.
+Independently and uniformly permute primes within each base-b length class k, or within its groups sharing the first ⌊√k⌋ digits. The continuing reciprocal-prime sum is almost surely normal in every integer base, with normality in natural prime order still open.
 
 **Lean-supported paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-595) · proof: [phase80/Primes](../../../notes/phase80/Primes/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
@@ -124,7 +124,7 @@ Randomly permuting primes of equal length k in base b, even while preserving the
 
 ### GF-596 · Full-length binary prime-block gap-excess identity, 1/log 2 threshold audit, and conditional binary nonnormality of T_2
 
-Assuming a theorem of Ding, Li and Zhang from an unrefereed preprint, in the binary number built from full-length shifted reciprocal-prime blocks every run of zeros has lower frequency at least a fixed positive constant, so the number is not normal in base 2.
+Assuming the unrefereed theorem of Ding, Li and Zhang, in the binary sum of full-length shifted reciprocal-prime blocks, every fixed all-zero word has lower frequency at least the same positive constant. This implies base-2 nonnormality of that shifted sum.
 
 **Lean-supported paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-596) · proof: [phase80/Primes](../../../notes/phase80/Primes/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
@@ -132,7 +132,7 @@ Assuming a theorem of Ding, Li and Zhang from an unrefereed preprint, in the bin
 
 ### GF-600 · Prefix-pool prime permutations: exact 1 − α cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew
 
-Permuting primes only within groups sharing their leading digits, up to a fraction α of their length, gives a random reciprocal sum whose distribution and support have dimension exactly 1−α. The natural prime order, where α = 1, remains open.
+Independently and uniformly permute k-digit primes in base b within groups sharing their first ⌊αk⌋ digits, for 0 ≤ α ≤ 1. The continuing reciprocal sum’s law and support have Hausdorff and packing dimension 1−α, with normality at α = 1, natural order, still open.
 
 **Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-576-600.md#gf-600) · proof: [phase81/Primes](../../../notes/phase81/Primes/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
 
@@ -140,7 +140,7 @@ Permuting primes only within groups sharing their leading digits, up to a fracti
 
 ### GF-607 · Eventual half-prefix prime-pool Fourier contraction, K(1/2) escape, decoupled dimension-1/2 control, and conditional base-2 normality of permuted prime reciprocals
 
-For primes permuted within half-prefix groups, large-pool Fourier averages contract for k ≥ 1024 at all nonzero modes up to 2 to the ⌊k/4⌋. Base-2 normality would follow from uniform dyadic equidistribution, which is not proved.
+For k-digit binary primes permuted within half-prefix groups, large-pool Fourier averages contract for k ≥ 1024 at integer modes from 1 to 2 raised to ⌊k/4⌋ in absolute value. Almost-sure base-2 normality would follow from uniform dyadic equidistribution, which is open.
 
 **Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/gf-601-625.md#gf-607) · proof: [phase82/Primes](../../../notes/phase82/Primes/README.md), [phase82/Results.md](../../../notes/phase82/Results.md)
 
@@ -156,6 +156,6 @@ For primes permuted within half-prefix groups, explicit odd frequencies defeat a
 
 ### GF-615 · Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule)
 
-For primes permuted within half-prefix groups, far swaps reduce a needed correlation estimate to showing that bad shifts are rare. An abstract example shows that full-period rarity need not control a particular seed, where the estimate remains open.
+For half-prefix permutations of binary primes, far swaps reduce a correlation estimate to counting low-loss shifts. An abstract model shows full-period rarity need not control short orbits at fixed seeds, and the actual estimate remains open on the paused route.
 
 **Paper proof** · [Phase 84](../phases-2.md#phase-84) · [statement, scope and proofs](../id/gf-601-625.md#gf-615) · proof: [phase84/Primes](../../../notes/phase84/Primes/README.md), [phase84/Results.md](../../../notes/phase84/Results.md)

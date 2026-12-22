@@ -44,7 +44,7 @@ For any positive definite integral binary quadratic form Q, sum b to the power �
 
 ### SY-12 · A finite circle bound for sparse translations
 
-Adding the binary number whose ones are at the positions k(k+1) for positive integers k changes finite-prefix discrepancy by O(log(2N)/√N), uniformly in the original number.
+Adding a real changes finite-prefix discrepancy by at most twice a tolerance plus the share of shifts farther than that tolerance from an integer. For binary ones at k(k+1), a square-root exception count holds; a logarithmic width then gives the paper rate O(log(2N)/√N).
 
 **Kernel-verified** · [Phase 18](../phases.md#phase-18) · [statement, scope and proofs](../id/sy-01-25.md#sy-12) · proof: [phase18/translations.md](../../../notes/phase18/translations.md)
 
@@ -60,7 +60,7 @@ A rational multiplier carries every number with discrepancy tending to one into 
 
 ### OP-12 · Sparse numerical preservers with visible product and sharp rates
 
-For every base b and integer r ≥ 2, two explicit irrational numbers each preserve every limiting discrepancy under translation, while their product bʳ/(bʳ−1) has discrepancy below one.
+For every base b and integer r ≥ 2, two explicit irrational numbers each preserve every limiting discrepancy under translation, while their rational product bʳ/(bʳ−1) has limiting discrepancy strictly below one and is not a numerical discrepancy preserver.
 
 **Paper proof** · [Phase 19](../phases.md#phase-19) · [statement, scope and proofs](../id/op-01-25.md#op-12) · proof: [phase19/products-of-remainders.md](../../../notes/phase19/products-of-remainders.md)
 

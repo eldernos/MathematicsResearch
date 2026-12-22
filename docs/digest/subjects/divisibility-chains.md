@@ -84,7 +84,7 @@ Sum 1/(b raised to aⱼ minus 1) over a chain starting at a₁ ≥ 2 in which ea
 
 ### GF-343 · Outward exact discrepancies for divisibility-chain Lambert examples
 
-A finite rational calculation puts the limiting binary discrepancy of the geometric divisibility-chain example between 0.211806683357029269532497753 and 0.211806683357029269532497755. Its reciprocal Fermat complement has the same discrepancy.
+Using proved grid and tail bounds, a finite rational calculation encloses the limiting binary discrepancy of the geometric doubling series and its reciprocal Fermat complement between 0.211806683357029269532497753 and 0.211806683357029269532497755.
 
 **Finite certificate** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-343) · proof: [phase44/w1-wildcard-sonnet.md](../../../notes/phase44/w1-wildcard-sonnet.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md)
 

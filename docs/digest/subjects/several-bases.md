@@ -68,7 +68,7 @@ For any real x in any integer base b ≥ 2, at least one of x and x + 1/(b+1) ha
 
 ### GF-483 · Sharp universal all-base pair discrepancy b/(b+1) (Lean 4), exact all-base Run-to-Zero law (Lean 4), Weyl–Parseval–LeVeque cubic inequality (min binary prime 11), and m ∈ {3, 5} signed coboundaries
 
-In any integer base b, take the smaller of the two lower limiting discrepancies of x and x + 1/(b+1). Its maximum over real x is b/(b+1), attained at x = 1/(b²−1).
+In any integer base b ≥ 2, take the smaller of the two lower limiting discrepancies of x and x + 1/(b+1). Its maximum over real x is b/(b+1), attained at x = 1/(b²−1).
 
 **Lean-supported paper proof** · [Phase 53](../phases-2.md#phase-53) · [statement, scope and proofs](../id/gf-476-500.md#gf-483) · proof: [phase53/w1-w-wildcard-neon.md](../../../notes/phase53/w1-w-wildcard-neon.md), [phase53/r1-pubw-review-sol.md](../../../notes/phase53/r1-pubw-review-sol.md), [phase53/r3-lean-review-opus.md](../../../notes/phase53/r3-lean-review-opus.md) · benchmark: [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BC-45 Kempner–Fredholm number](../../constants/bc-45.md), [BF-21 Lacunary 0–1 series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -132,7 +132,7 @@ For every irrational, the larger gap between 1 and the first N shifts’ discrep
 
 ### GF-589 · Uniform count of exceptional multipliers in every translated interval
 
-For an integer base and irrational x, among M consecutive multipliers m only o(M) give mx whose expansion eventually avoids a fixed nonempty finite list of words. In base 2, no positive multiple eventually omits either digit.
+For an integer base b ≥ 2, irrational x and a fixed nonempty finite list of nonempty words, among M consecutive positive multipliers only o(M) give mx whose expansion eventually avoids every listed word. In base 2 every positive multiple has both digits recurring.
 
 **Lean-supported paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-589) · proof: [phase78/Multipliers](../../../notes/phase78/Multipliers/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
 
@@ -140,7 +140,7 @@ For an integer base and irrational x, among M consecutive multipliers m only o(M
 
 ### GF-594 · Greedy β-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589
 
-For x and β above 1, the greedy base-β expansion of x has integer part written 10 exactly when β lies between max(√x, x−1) and x, with an explicit run of following zeros. A separation lemma used for integer-base multipliers fails for non-integer bases.
+For x and β both above 1, the greedy base-β expansion of x starts with 10 and has a nonzero fractional tail exactly when β strictly exceeds max(√x, x−1) and is below x. In that window the initial fractional zero run has length ⌈−log(x−β)/log β⌉ − 1.
 
 **Paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/gf-576-600.md#gf-594) · proof: [phase79/Bases](../../../notes/phase79/Bases/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
 
@@ -148,7 +148,7 @@ For x and β above 1, the greedy base-β expansion of x has integer part written
 
 ### GF-597 · Matched-height radical bases: counting exponent 2, Farey-neighbour impossibility for powers, Liouville separation and reflection disambiguation
 
-Among kth roots of rationals in a fixed interval above 1, the number of height at most T grows like a constant times T². No two distinct ℓth powers of positive rationals, where ℓ ≥ 2, are Farey neighbours.
+For fixed integer k ≥ 2, the degree-k roots of positive rationals in a fixed interval above 1 with primitive minimal polynomial height at most T number asymptotically a positive constant times T². No distinct positive rational ℓth powers with ℓ ≥ 2 are Farey neighbours.
 
 **Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-597) · proof: [phase80/Bases](../../../notes/phase80/Bases/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
@@ -156,7 +156,7 @@ Among kth roots of rationals in a fixed interval above 1, the number of height a
 
 ### GF-598 · Golden-mean greedy shift: exact Parry cylinder masses, non-commutation, naive GF-589 refutation and restricted separation analogues
 
-For the golden-mean shift, every admissible cylinder has an explicit invariant mass. The separation of multiples available in integer bases fails there, but weaker lower bounds survive, including one of order 1/Q for almost every x.
+For the golden-mean greedy map T and almost every x, for every Q ≥ 1 a positive lower density of times n satisfies the following separation for all 1 ≤ q ≤ Q at once. Each q times the nth iterate of x under T stays at least 1/(4Q) from the nearest integer.
 
 **Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-598) · proof: [phase80/Bases](../../../notes/phase80/Bases/README.md), [phase80/Results.md](../../../notes/phase80/Results.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md)
 
@@ -180,7 +180,7 @@ For a specific Liouville number, the exponent for approximating its square by no
 
 ### GF-605 · Explicit finite-horizon joint torus coverage, cubic power-tuple window theorem, and O(1/log M) exceptional multiplier density in every fixed dimension
 
-For fixed dimension, base and resolution, the fraction of consecutive integer multipliers for which the d-fold sumset of the joint tail limit set is not nearly dense is O(1/log M), uniformly over linearly independent starting points. Optimality is open.
+Fix a base, dimension d and resolution. For a point whose coordinates together with 1 are rationally independent, the fraction of multipliers in any M consecutive positive integers that fail to make its d-fold tail-limit sumset dense at that resolution is O(1/log M).
 
 **Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/gf-601-625.md#gf-605) · proof: [phase82/Joint](../../../notes/phase82/Joint/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-05 ∛2](../../constants/bc-05.md)
 
@@ -188,7 +188,7 @@ For fixed dimension, base and resolution, the fraction of consecutive integer mu
 
 ### GF-608 · General degree-d Pisot-free greedy-orbit separation 1/(C Q^(2d-1)), exact cubic Liouville exponent 3, and primary-source dossiers for BC-14, BC-15, BC-19, BC-20
 
-For Pisot units of degree d, a point outside the number field has infinitely many greedy iterates whose multiples by q up to Q stay at least order Q to the power 1−2d from integers. Cubes of factorial-gap series get exact non-cube exponent 3.
+For a degree-d Pisot unit with d ≥ 2 and x between 0 and 1 outside its field, every positive integer Q has infinitely many greedy iterates whose multiples by 1 through Q all stay at least a constant times Q to the power 1−2d from integers.
 
 **Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/gf-601-625.md#gf-608) · proof: [phase82/Bases](../../../notes/phase82/Bases/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-14 Gelfond's constant e^π](../../constants/bc-14.md), [BC-15 Gelfond–Schneider constant 2^√2](../../constants/bc-15.md), [BC-19 Γ(1/4)](../../constants/bc-19.md), [BC-20 Γ(1/3)](../../constants/bc-20.md)
 
@@ -196,7 +196,7 @@ For Pisot units of degree d, a point outside the number field has infinitely man
 
 ### GF-610 · Power-saving exceptional-multiplier coverage for joint limit sums, sparse-axis resolution obstruction, and unconditional quartic power-tuple horizon
 
-For joint limit sets in any dimension, the fraction of exceptional consecutive multipliers falls like a negative power of the interval length, improving on 1/log M. A sparse-axis example shows no positive exponent survives uniformly as resolution shrinks.
+Fix a base, a dimension d and a resolution. For a point whose coordinates and 1 are rationally independent, the fraction of multipliers in any M consecutive positive integers failing to make its d-fold tail-limit sumset dense at that resolution is O(M⁻ᶜ) for some positive c.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/gf-601-625.md#gf-610) · proof: [phase83/Joint](../../../notes/phase83/Joint/README.md), [phase83/Results.md](../../../notes/phase83/Results.md)
 
@@ -204,6 +204,6 @@ For joint limit sets in any dimension, the fraction of exceptional consecutive m
 
 ### GF-613 · Exact Pisot-free orbit-constant criterion, lacunary quartic approximation bounds 3 <= mu_4(x^4) <= 11/3 with Gap-Lemma refutation, and 3-adic tower sparsity and Hensel indistinguishability for pi/(2e)
 
-For very sparse Liouville series, the fourth power has non-fourth-power approximation exponent between 3 and 11/3, and a proposed scale-by-scale gap lemma is false. Further results concern Pisot orbits and 3-adic sparsity for π/(2e).
+For x = 1 + Σ b raised to −nₖ with integer b ≥ 2 and nₖ₊₁/nₖ tending to infinity, the exponent for approximating x⁴ by rationals that are not fourth powers lies between 3 and 11/3. A proposed gap lemma is false and equality with 3 remains open.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/gf-601-625.md#gf-613) · proof: [phase83/Arithmetic](../../../notes/phase83/Arithmetic/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md)

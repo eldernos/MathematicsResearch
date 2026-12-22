@@ -164,7 +164,7 @@ In any odd base b ≥ 3, every rational quartic evaluated at the parameter-two S
 
 ### ST-24 · Parameter-two polynomial normality in degrees three through fifteen
 
-For the parameter-two Stoneham number in any odd base, all rational polynomial images of degrees 3 through 15 are normal in that base. Its powers with exponents 3 through 15 are jointly normal with either the first power or the square.
+For the parameter-two Stoneham number in any odd base, all rational polynomial images of degrees 3 through 15 are normal in that base. Its powers with exponents 3 through 15 together with either the first power or the square have jointly uniformly distributed base-b shifts.
 
 **Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-01-25.md#st-24) · proof: [phase14/higher-degrees.md](../../../notes/phase14/higher-degrees.md), [phase14/reviews/higher-degrees.md](../../../notes/phase14/reviews/higher-degrees.md)
 
@@ -316,7 +316,7 @@ For binary Stoneham α(2,3), any fixed nonempty set of offsets in a digit window
 
 ### GF-396 · Full-clearance Stoneham zero windows with discrepancy lower bounds
 
-Sum over positive k the products of 2⁻ᵏ and six raised to the power −2ᵏ. In base six every fixed all-zero word has limiting frequency one, and extreme discrepancy tends to one.
+If the radix contains every prime in a Stoneham-type series’ denominators and a clearing inequality holds, long zero windows bound lower discrepancy above zero. Summing 2⁻ᵏ times six to the power −2ᵏ gives base-six discrepancy tending to one.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-396) · proof: [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md)
 
@@ -420,7 +420,7 @@ For the Stoneham numbers α₃,₅ and α₂,₃ in base 6, each fixed word has 
 
 ### GF-602 · Ternary Stoneham α(2, 3) (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control
 
-For the Stoneham number in base 3 built from powers of 2 and 3, positive lower density of outer or middle digit-pair defects holds exactly when every bounded run of ternary sections has one uniformly clear of an endpoint. Neither is proved.
+For the base-3 expansion of the sum of 1/(m·2ᵐ) over positive powers m of 3, positive lower pair-defect density holds exactly when sections uniformly separated from the relevant endpoint occur with bounded gaps. Both conditions are open for each defect family.
 
 **Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-602) · proof: [phase81/Joint](../../../notes/phase81/Joint/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)
 
@@ -428,7 +428,7 @@ For the Stoneham number in base 3 built from powers of 2 and 3, positive lower d
 
 ### GF-606 · Balanced ternary weight equivalence, O(3^(-L/96)) free-antecedent rarity, and fixed-depth shifted-start obstruction for ternary Stoneham outer pairs
 
-For the ternary Stoneham constant, positive lower density of outer digit pairs is equivalent to proportional, bounded-gap balanced ternary weight in its sections. Low-weight starting data are exponentially rare, but the actual seed is not controlled.
+For the sum of 1/(m·2ᵐ) over positive powers m of 3, positive lower base-3 outer-pair defect density is equivalent to proportional balanced ternary weight in sections with bounded gaps. Low weight is exponentially rare on the free grid, with the actual case open.
 
 **Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/gf-601-625.md#gf-606) · proof: [phase82/Joint](../../../notes/phase82/Joint/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)
 
@@ -436,7 +436,7 @@ For the ternary Stoneham constant, positive lower density of outer digit pairs i
 
 ### GF-611 · Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3)
 
-For the ternary Stoneham constant, low-weight antecedents of a section are exponentially rare. Positive lower density of outer digit-pair defects would follow if one explicit modular coincidence were excluded for all large sections; that is open.
+For the sum of 1/(m·2ᵐ) over positive powers m of 3, low-weight sections are exponentially rare on the last-update grid. Positive lower ternary outer-pair defect density would follow if the true seed eventually avoided low weight in two successive sections, which is open.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/gf-601-625.md#gf-611) · proof: [phase83/Joint](../../../notes/phase83/Joint/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)
 
@@ -444,6 +444,6 @@ For the ternary Stoneham constant, low-weight antecedents of a section are expon
 
 ### GF-614 · Numerator-free coset criterion, 2-adic logarithm window coordinates, and uniform weight >= 2 for initialized ternary Stoneham alpha(2, 3) (paused under Phase 84 stop rule)
 
-For the ternary Stoneham constant, sections obtained from any integer antecedent have balanced ternary weight at least 2 once k ≥ 2, and larger weight bounds reduce to a numerator-free inequality. The growth needed for digit-pair density is open.
+For the sum of 1/(m·2ᵐ) over positive powers m of 3, every ternary section from the second onward has balanced weight at least 2 on its last-update grid. A numerator-free test for higher uniform bounds leaves exclusion at caps of one sixty-fourth of section length open.
 
 **Paper proof** · [Phase 84](../phases-2.md#phase-84) · [statement, scope and proofs](../id/gf-601-625.md#gf-614) · proof: [phase84/Stoneham](../../../notes/phase84/Stoneham/README.md), [phase84/Results.md](../../../notes/phase84/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)

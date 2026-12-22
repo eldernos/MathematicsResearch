@@ -100,7 +100,7 @@ On Pell rows for √2, if six averaged harmonics of an explicit phase all have a
 
 ### GF-580 · Counting exceptional ternary triples by a fivefold multiple
 
-For a real root of a monic integer quadratic, the number of length-three ternary words among the first N places lying outside five listed words grows at least like √N. This does not identify any particular recurring digit.
+For any real root of a monic integer quadratic, count overlapping triples in the first N ternary fractional digits other than 002, 022, 220, 200 and 111. This count divided by √N has lower limit at least 1.
 
 **Kernel-verified** · [Phase 73](../phases-2.md#phase-73) · [statement, scope and proofs](../id/gf-576-600.md#gf-580) · proof: [phase73/Results.md](../../../notes/phase73/Results.md) · benchmark: [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -132,7 +132,7 @@ If arbitrarily late selected Pell rows pass a stated negative sign test, then 2�
 
 ### GF-585 · A signed-product criterion on a covering set of ternary cuts
 
-For irrational x, take successive sines v, w of its ternary orbit on cuts that cover all late positions within G steps. If summed 2vw over summed w² has lower limit below 2/3 plus an explicit margin, the digits zero and two both recur; that bound is open on the Pell clock.
+For irrational x, sample successive tripling-orbit sines v, w so every late index falls fewer than G places at or after a sampled second cut, and put H = (9ᴳ−1)/8. A lower limit of Σ2vw/Σw² below 2/3 + 2/(81H²) forces both outer ternary digits to recur, with the Pell case open.
 
 **Kernel-verified** · [Phase 75](../phases-2.md#phase-75) · [statement, scope and proofs](../id/gf-576-600.md#gf-585) · proof: [phase75/Products.md](../../../notes/phase75/Products.md)
 
@@ -260,7 +260,7 @@ For the golden ratio, a test forcing all three ternary digits covers over 58.381
 
 ### GF-537 · Ternary quadratic irrationals (φ, √5, √2, √8): arbitrary-shift primitive signed-norm bounds, two near-doubling tests forcing triadic rigidity, Evertse S-unit finite bounded-norm cuts, Schlickewei pair-sum & stripped post-2 pair-product separation of old-square bins, and exponential Θ(ℓ ρ^ℓ) / sparse double-pass countermodels (BA-287)
 
-An infinite ternary sequence omitting 1 passes every sufficiently late applicable rotation test for exits from the cycle of two zeros followed by two twos. The number of distinct blocks grows exponentially with their length.
+An infinite ternary sequence omitting 1 passes every eligible late positive-exit rotation test for the cycle of two zeros followed by two twos. It still contains exponentially many distinct blocks as their length grows.
 
 **Paper proof** · [Phase 62](../phases-2.md#phase-62) · [statement, scope and proofs](../id/gf-526-550.md#gf-537) · proof: [phase62/w1-a1-ternary-shallow-sol.md](../../../notes/phase62/w1-a1-ternary-shallow-sol.md), [phase62/r1-a1-ternary-shallow-review-neon.md](../../../notes/phase62/r1-a1-ternary-shallow-review-neon.md), [phase62/w1-a2-ternary-complexity-astra.md](../../../notes/phase62/w1-a2-ternary-complexity-astra.md), [phase62/r1-a2-ternary-complexity-review-neon.md](../../../notes/phase62/r1-a2-ternary-complexity-review-neon.md), [phase62/w2-ex-ternary-a-astra.md](../../../notes/phase62/w2-ex-ternary-a-astra.md), [phase62/r2-ex-ternary-a-review-neon.md](../../../notes/phase62/r2-ex-ternary-a-review-neon.md), [phase62/w1-hail-engine-sol.md](../../../notes/phase62/w1-hail-engine-sol.md), [phase62/r1-hail-review-neon.md](../../../notes/phase62/r1-hail-review-neon.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -268,7 +268,7 @@ An infinite ternary sequence omitting 1 passes every sufficiently late applicabl
 
 ### GF-562 · Unconditional balanced-ternary √2 digit-count jump liminf W_*(n)/n^{1/3} > 1.975422 (> 0.987711 per switch under 1-omission), φ outer-digit ≥ 1/3 − o(1) law, reflected binary carry energy ≥ (87/500 − o(1))X, and sharp 1/2 reflected clean-chain retention
 
-The number of nonzero balanced ternary digits among the first n of √2 has lower limit, divided by the cube root of n, above 1.975422, with no unproved hypothesis. This does not show that any particular ternary digit of √2 recurs.
+For √2, the number of nonzero balanced ternary digits among the first n places, divided by the cube root of n, has lower limit above 1.975422. Recurrence of the ordinary ternary digit 1 remains open.
 
 **Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-562) · proof: [phase65/w1-q1-reflected-quad-opus.md](../../../notes/phase65/w1-q1-reflected-quad-opus.md), [phase65/r1-q1-reflected-quad-review-grok.md](../../../notes/phase65/r1-q1-reflected-quad-review-grok.md), [phase65/w1-q2-ternary-quad-astra.md](../../../notes/phase65/w1-q2-ternary-quad-astra.md), [phase65/r1-q2-ternary-quad-review-neon.md](../../../notes/phase65/r1-q2-ternary-quad-review-neon.md), [phase65/w2-ex-qh-sol.md](../../../notes/phase65/w2-ex-qh-sol.md), [phase65/r2-ex-qh-recheck-neon.md](../../../notes/phase65/r2-ex-qh-recheck-neon.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -284,7 +284,7 @@ For a quadratic irrational root of a monic integer quadratic, weighted counts of
 
 ### GF-572 · Optimal disjoint cosine drops on initialized Pell blocks
 
-On the Pell rows, the largest total of drops over disjoint blocks has an exact two-state formula and is at most the true count of ternary ones of 2√2 plus a summable error. Arbitrarily late large drops would force recurrence, but are not proved.
+On the initialized Pell rows, the largest sum of positive drops after subtracting one half per drop over disjoint blocks has a two-state formula and is bounded by the count of ternary ones of 2√2 plus accumulated summable error. An unbounded maximum remains open.
 
 **Kernel-verified** · [Phase 71](../phases-2.md#phase-71) · [statement, scope and proofs](../id/gf-551-575.md#gf-572) · proof: [phase71/Blocks.md](../../../notes/phase71/Blocks.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -300,7 +300,7 @@ On late Pell rows, polynomially bounded integer combinations of two residue coor
 
 ### GF-588 · Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test
 
-An artificial sequence on the Pell scales of √2 satisfies several proven equidistribution and separation laws yet avoids the middle third on all late rows, so those laws alone cannot force a digit. An unproved mean bound on the true orbit would give digit 2.
+An artificial sequence on the Pell scales of √2 passes projection and separation tests while avoiding the middle third at offset zero on late rows. A limiting signed mean at most 3 on growing intervals of the true orbit would force recurring ternary twos, which is open.
 
 **Paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-588) · proof: [phase78/Pell](../../../notes/phase78/Pell/README.md), [phase78/Results.md](../../../notes/phase78/Results.md) · benchmark: [BC-01 √2](../../constants/bc-01.md)
 
@@ -308,6 +308,6 @@ An artificial sequence on the Pell scales of √2 satisfies several proven equid
 
 ### GF-592 · Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity
 
-On Pell rows for √2, of any two successive rows at least one has an explicit trigonometric score more than 1/400 from 3. If late block means have lower limit below 3+33/64, the digit 2 recurs in ternary √2; that bound is not proved.
+On Pell rows for √2, at least one of every two successive scores differs from 3 by more than 1/400. A lower limit below 3+33/64 for score means on growing late blocks would force recurring ternary twos, and the route is paused with that estimate open.
 
 **Paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/gf-576-600.md#gf-592) · proof: [phase79/Pell](../../../notes/phase79/Pell/README.md), [phase79/Results.md](../../../notes/phase79/Results.md) · benchmark: [BC-01 √2](../../constants/bc-01.md)

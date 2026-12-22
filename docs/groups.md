@@ -32,7 +32,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 61 | 14 | 14 | 33 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 64 | 14 | 14 | 36 | 0 |
 
 <a id="addition"></a>
 
@@ -1118,6 +1118,9 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-58](results.md#ls-58) | How many bits can one common displacement prescribe across both denominator histories? | Written proof | eventually |
 | [LS-59](results.md#ls-59) † | Exclusion and reset costs for shifted logarithm histories | Written proof | eventually |
 | [LS-60](results.md#ls-60) | Separation under finite edits, recomputed histories and wider schedules | Written proof | eventually |
+| [LS-61](results.md#ls-61) | Five jointly normal coordinates from selections for ln 2, π² and ζ(3) | Written proof | limit law, almost every number |
+| [LS-62](results.md#ls-62) | Sharp numbers of proper unions needed to recover the three totals | Written proof |  |
+| [LS-63](results.md#ls-63) | A prefix obstruction to transferring cancellation from nearly complete unions | Written proof | every prefix |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

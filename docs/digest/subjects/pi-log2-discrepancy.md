@@ -20,7 +20,7 @@ For every real algebraic irrational in every integer base, multiply the gap betw
 
 ### GF-524 · All-radix discrepancy gap divergence N(1 − D_N(x; b))/(log N)² → +∞ for ln 2, π, and their rational-affine classes in every base b ≥ 2 (Phase60AllRadixDiscrepancy, 34 Lean 4 theorems + pinned external Lean replays), superlogarithmic & proportional-window hit counts, and base-4 4/17 folded-lag waiting bound
 
-Using unrefereed preprints by Krisman and Yu, for ln 2 and π in every integer base the gap between 1 and the discrepancy of the first N shifts, multiplied by N/(log N)², tends to infinity. A fixed positive gap remains open.
+Using Krisman’s unrefereed preprint for ln 2 and Yu’s for π, the gap between 1 and the discrepancy of the first N shifts in every integer base b ≥ 2, multiplied by N/(log N)², tends to infinity. A fixed positive gap remains open for both constants.
 
 **Lean-supported paper proof** · [Phase 60](../phases-2.md#phase-60) · [statement, scope and proofs](../id/gf-501-525.md#gf-524) · proof: [phase60/w1-a-allradix-logpi-sol.md](../../../notes/phase60/w1-a-allradix-logpi-sol.md), [phase60/r1-a-allradix-review-neon.md](../../../notes/phase60/r1-a-allradix-review-neon.md), [phase60/w3-lean-allradix-sol.md](../../../notes/phase60/w3-lean-allradix-sol.md), [phase60/r3-lean-allradix-review-neon.md](../../../notes/phase60/r3-lean-allradix-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -28,7 +28,7 @@ Using unrefereed preprints by Krisman and Yu, for ln 2 and π in every integer b
 
 ### GF-530 · Kernel-verified discrepancy-gap sharpness in bases 2 and 16 (Phase61DiscrepancySharpness), closed end-to-end Lean 4 compositions for π (4.36.0) and log 2 (4.34.1), and two-sided finite-prime Ridout sharpness across every power-of-two base 2^k (BA-282)
 
-Using unrefereed preprints by Yu and Krisman, separate Lean proofs for π and ln 2 show in every integer base that N times the gap between 1 and the discrepancy of the first N shifts, divided by (log N)², tends to infinity.
+Lean compositions use Yu’s unrefereed preprint for π and Krisman’s for ln 2. In each integer base b ≥ 2, the gap between 1 and the discrepancy of the first N shifts, multiplied by N/(log N)², tends to infinity for each constant.
 
 **Lean-supported paper proof** · [Phase 61](../phases-2.md#phase-61) · [statement, scope and proofs](../id/gf-526-550.md#gf-530) · proof: [phase61/w1-p1-sharpness-twosided-astra.md](../../../notes/phase61/w1-p1-sharpness-twosided-astra.md), [phase61/r1-p1-sharpness-review-neon.md](../../../notes/phase61/r1-p1-sharpness-review-neon.md), [phase61/w1-f1-lean-compositions-sol.md](../../../notes/phase61/w1-f1-lean-compositions-sol.md), [phase61/r1-f1-lean-comp-review-neon.md](../../../notes/phase61/r1-f1-lean-comp-review-neon.md), [phase61/w1-f2-lean-sharpness-sol.md](../../../notes/phase61/w1-f2-lean-sharpness-sol.md), [phase61/r1-f2-lean-sharpness-review-neon.md](../../../notes/phase61/r1-f2-lean-sharpness-review-neon.md), [phase61/w1-l-lit-novelty-neon.md](../../../notes/phase61/w1-l-lit-novelty-neon.md), [phase61/r1-l-lit-novelty-review-sol.md](../../../notes/phase61/r1-l-lit-novelty-review-sol.md), [phase61/r1-l-recheck-sol.md](../../../notes/phase61/r1-l-recheck-sol.md), [phase61/r3-paper-positive-review-neon.md](../../../notes/phase61/r3-paper-positive-review-neon.md), [phase61/r3-paper-sharpness-meta-review-neon.md](../../../notes/phase61/r3-paper-sharpness-meta-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -148,7 +148,7 @@ Assume Krisman’s unrefereed bound holds for ln 2: for every positive ε and al
 
 ### GF-441 · Fixed-support and bounded-period consequences of restricted exponent one
 
-If a real has restricted approximation exponent one in base b, errors at most b to the power −(1+ε)m preserve its first m digits for every fixed positive ε and all sufficiently large m. Applications to π and selected logarithms depend on unrefereed preprints.
+If a real has restricted approximation exponent one in a base, with the needed fixed-multiplier bounds, fixed-period runs are short relative to their start and digit changes outgrow the logarithm of prefix length. Uses for π and logarithms depend on unrefereed preprints.
 
 **Paper proof** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-426-450.md#gf-441) · proof: [phase46/s0-hexagon-preprints-audit-sol.md](../../../notes/phase46/s0-hexagon-preprints-audit-sol.md), [phase46/w1-de-log-order-sol.md](../../../notes/phase46/w1-de-log-order-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md)
 
@@ -156,7 +156,7 @@ If a real has restricted approximation exponent one in base b, errors at most b 
 
 ### GF-495 · Kernel-verified sharp finite displacement discrepancy inequality A_{N,h}(y) ≤ 1 − D_N(y; b) and return-to-x scaling, and (log N)²/N asymptotic hexadecimal discrepancy lower bound for π
 
-For π in base 16, the gap between 1 and the discrepancy of the first N shifts is eventually at least a positive constant times (log N)²/N. This bound still allows discrepancy to tend to 1.
+Using the Bailey–Borwein–Plouffe series and Zeilberger and Zudilin’s irrationality bound, for π in base 16 the gap between 1 and the discrepancy of the first N shifts is eventually at least a positive constant times (log N)²/N. A fixed positive gap remains open.
 
 **Lean-supported paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-495) · proof: [phase55/w1-pi-discrepancy-astra.md](../../../notes/phase55/w1-pi-discrepancy-astra.md), [phase55/w2-ex-pi-bbp-exchange-astra.md](../../../notes/phase55/w2-ex-pi-bbp-exchange-astra.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-pib-review-grok.md](../../../notes/phase55/r1-pib-review-grok.md), [phase55/r2-ex-pi-review-grok.md](../../../notes/phase55/r2-ex-pi-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -188,7 +188,7 @@ For e, let D be the discrepancy of its first N binary shifts. The lower limit of
 
 ### GF-552 · Even-base rounded-increment vs. discrepancy equivalence W_N / F_N → 1 (Appendix C1), odd-base and no-lookahead obstructions (BA-298), and quantified common-share criterion for ln 2 and π
 
-For an even base and irrational x, if the discrepancy deficit N(1 − D) is o(N), it is asymptotically an explicit count built from short constant runs of rounded increments. Only the transfer of an earlier rate to π and ln 2 depends on unrefereed preprints.
+For irrational x in an even base, along unbounded prefixes with discrepancy D tending to 1, N(1 − D) is asymptotic to an optimized cost of constant runs of rounded increments using lookahead. Transferring prior rates to this cost for π and ln 2 uses unrefereed preprints.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-551-575.md#gf-552) · proof: [phase64/w1-lp-ln2-pi-opus.md](../../../notes/phase64/w1-lp-ln2-pi-opus.md), [phase64/r1-lp-ln2-pi-review-sol.md](../../../notes/phase64/r1-lp-ln2-pi-review-sol.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -196,6 +196,6 @@ For an even base and irrational x, if the discrepancy deficit N(1 − D) is o(N)
 
 ### GF-563 · Mode-by-mode D^- < 1 equivalence with zero-error bound (1.2''), odd-base pooled K = 2 and shifted K = 1 repairs, circle-limit D^-/D^+ < 1 criteria, Baker Theorem 1.6 replacement, and ln 2 / π perturbation barriers (BA-305)
 
-For a number in a given base, lower discrepancy below 1 is characterized mode by mode with an explicit finite bound, with repairs for odd bases. The criterion is not verified for ln 2 or π, and countermodels block certain perturbation arguments.
+In even base b, round bⁱx to integers aᵢ and form the increments aᵢ₊₁−baᵢ. Lower limiting discrepancy is below 1 exactly when, on unbounded prefixes, these differ from every integer of magnitude below (b−1)/2 on a fixed positive fraction of starts, still open for ln 2 and π.
 
 **Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-563) · proof: [phase65/w1-lp-ln2-pi-neon.md](../../../notes/phase65/w1-lp-ln2-pi-neon.md), [phase65/r1-lp-ln2-pi-review-sol.md](../../../notes/phase65/r1-lp-ln2-pi-review-sol.md), [phase65/r1-lp-recheck-sol.md](../../../notes/phase65/r1-lp-recheck-sol.md), [phase65/w2-ex-wlp-astra.md](../../../notes/phase65/w2-ex-wlp-astra.md), [phase65/r2-ex-wlp-review-neon.md](../../../notes/phase65/r2-ex-wlp-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)

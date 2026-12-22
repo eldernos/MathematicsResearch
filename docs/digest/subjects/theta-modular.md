@@ -92,7 +92,7 @@ For residue automata with d states that emit length-k words in base b, all words
 
 ### GF-255 · Exact finite procedure for word frequencies of quadratic-exponent q-series, the sharp denominator bound b^k ≤ d + 1 and unbounded finite orders of normality inside one Jacobi theta family
 
-For series summing c(n)/(d·b to the power Q(n)) with quadratic Q, integer quasipolynomial c and d coprime to b, every word frequency is computable. Simple normality of order k forces bᵏ≤d+1, a sharp bound, and every positive order occurs.
+For sums of c(n)/(d·b to the power Q(n)) with integer-valued quadratic Q of positive leading coefficient, integer-valued quasipolynomial c and positive d coprime to b, base-b word frequencies are computable. Uniform overlapping length-k words force bᵏ≤d+1, sharply.
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-255) · proof: [phase41/w1-qseries-automata-wildcard-astra.md](../../../notes/phase41/w1-qseries-automata-wildcard-astra.md), [phase41/reviews/r3b-mopq-sonnet.md](../../../notes/phase41/reviews/r3b-mopq-sonnet.md) · benchmark: [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -116,7 +116,7 @@ For particular pairs of Euler and theta series evaluated at q=1/2, the joint bin
 
 ### GF-272 · Universal multi-clock quadratic q-series algebraic word-frequency algorithm, dense degree-2^r frequency spectrum, fixed-argument theta exclusions and exhaustive polynomial Euler-operator decisions
 
-Every finite rational combination of quadratic-exponent series at 1/b, with quasipolynomial coefficients, has computable word frequencies, and suitable ones have binary frequencies of algebraic degree 2ʳ for any given r≥1.
+Finite rational sums of series with growing integer-valued quadratic exponents and rational quasipolynomial coefficients at 1/b have computable base-b word frequencies. Only a separate coefficient analysis uses the Matomäki–Radziwiłł preprint.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-251-275.md#gf-272) · proof: [phase42/w1-automata-astra.md](../../../notes/phase42/w1-automata-astra.md), [phase42/r3-review-dghw-sonnet.md](../../../notes/phase42/r3-review-dghw-sonnet.md), [phase42/r8-review-lean-sonnet.md](../../../notes/phase42/r8-review-lean-sonnet.md), [phase43/s0-audit-banks-automata-cm-sol.md](../../../notes/phase43/s0-audit-banks-automata-cm-sol.md) · benchmark: [BC-31 Euler's fourth power E\_2⁴](../../constants/bc-31.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -124,7 +124,7 @@ Every finite rational combination of quadratic-exponent series at 1/b, with quas
 
 ### GF-289 · Universal mixed-degree multi-clock algebraic digit-frequency theorem: every higher-degree polynomial-exponent series has computable exact word frequencies, and every algebraic degree D ≥ 2 is realized by two clocks
 
-Series with polynomial exponents of degree at least two and rational quasipolynomial coefficients, evaluated at 1/b, have computable word frequencies. Two such series together realize digit frequencies of every algebraic degree at least 2.
+At 1/b, series with eventually increasing integer-valued polynomial exponents of degree at least two and rational quasipolynomial coefficients have computable base-b word frequencies. Differences of two such series realize digit frequencies of every algebraic degree ≥2.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-289) · proof: [phase43/w1-automata-discrepancy-gemini.md](../../../notes/phase43/w1-automata-discrepancy-gemini.md), [phase43/r4-review-ef-sol.md](../../../notes/phase43/r4-review-ef-sol.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md) · benchmark: [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

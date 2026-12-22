@@ -108,7 +108,7 @@ Weighted finite geometric groups sum to their designated final inverse radix pow
 
 ### SY-16 · Quantitative convergence on polynomial schedules
 
-For valuation-weighted insertions at positions t·kᵈ, where t is the radix order modulo an odd coprime prime, the discrepancy estimate has power savings s/d and (d−s−1)/d when d exceeds s+1 and s is positive. In the binary cubic case with p=3 and s=1 the rate is O(1/∛N).
+Insert valuation weights at t·kᵈ, with t the order of the base modulo an odd prime coprime to it. For positive s and d exceeding s+1 the discrepancy error has savings s/d and (d−s−1)/d plus a logarithmic neighborhood term, and the binary cubic case p=3, s=1 has rate O(1/∛N).
 
 **Paper proof** · [Phase 18](../phases.md#phase-18) · [statement, scope and proofs](../id/sy-01-25.md#sy-16) · proof: [phase18/principal.md](../../../notes/phase18/principal.md)
 
@@ -172,7 +172,7 @@ On the schedule t·kᵈ with d ≥ 3 and t the base’s order modulo an odd prim
 
 ### OP-15 · Every polynomial on rapidly varying power schedules
 
-Every nonconstant rational polynomial of a positive-order valuation series is base-b normal on a rapidly varying increasing schedule of multiples of the order of b modulo an odd prime p, if the radix powers tend to one p-adically along indices increasingly divisible by p.
+On multiples of the radix order modulo an odd off-base prime p, if floor(ck) over kth position tends to 0 for fixed c in (0,1) and radix powers freeze p-adically on deeply p-divisible indices, nonconstant rational polynomials of a valuation series of positive order are normal.
 
 **Paper proof** · [Phase 19](../phases.md#phase-19) · [statement, scope and proofs](../id/op-01-25.md#op-15) · proof: [phase19/nonlinear.md](../../../notes/phase19/nonlinear.md)
 

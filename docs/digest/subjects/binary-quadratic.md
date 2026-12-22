@@ -52,7 +52,7 @@ For a monic irreducible integer quadratic with real roots, count fractional bina
 
 ### GF-551 · Reflected-quadratic clipped hole reduction and disjoint post-gap demand ≥ (2/3 − o(1)) G_long (Ridout upgrade 2 − o(1)), plus simultaneous ternary outer-digit runs for √2 and φ and one-trit precision obstruction (BA-296, BA-297)
 
-For √2 and, separately, the golden ratio, every large H has a ternary digit 1 between a fifth of the base-3 logarithm of H and H, or a long unbroken run of cuts below H where the counts of 0s and of 2s both exceed the square root of 4n/π. Recurrence of the digit 1 stays open.
+For √2 and φ separately, every large H has a ternary 1 after ⌊log₃(H)/5⌋ and by H, or a run of at least a constant times H to the power five eighths cuts below H where both outer counts at cut t exceed √(4t/π). Recurrence of 1 remains open.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-551-575.md#gf-551) · proof: [phase64/w1-q1-reflected-quad-astra.md](../../../notes/phase64/w1-q1-reflected-quad-astra.md), [phase64/r1-q1-reflected-quad-review-opus.md](../../../notes/phase64/r1-q1-reflected-quad-review-opus.md), [phase64/w1-t-ternary-quad-astra.md](../../../notes/phase64/w1-t-ternary-quad-astra.md), [phase64/r1-t-ternary-review-opus.md](../../../notes/phase64/r1-t-ternary-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -92,7 +92,7 @@ Lean shows that the upper binary discrepancy of √2 is below 1 exactly when the
 
 ### GF-73 · Algebraic irrationals & Pell–Ostrowski dynamics: Wieferich dichotomy (5/14 vs 71/182), piecewise grid-switching equivalence, 7-carry Ostrowski transducer, perturbed arcsine Hankel closed forms, and σ_1 ≤ χ_N ≤ 2 σ_1
 
-For the square root of 3 and the golden ratio, upper binary discrepancy below 1 is equivalent to positive lower density of a ground state in their Ostrowski expansions at powers of two. No new digit bound for either number follows.
+Upper binary discrepancy below 1 is equivalent to positive lower density of Ostrowski index 1 at powers of two for the square root of 3, and of Zeckendorf index 2 for the golden ratio. No new digit bound for either number follows.
 
 **Lean-supported paper proof** · [Phase 28](../phases.md#phase-28) · [statement, scope and proofs](../id/gf-51-75.md#gf-73) · proof: [phase28/algebraic-pell-dynamics.md](../../../notes/phase28/algebraic-pell-dynamics.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -204,7 +204,7 @@ Let n be the largest endpoint for which pair sums of k nonnegative integers can 
 
 ### GF-500 · Unconditional Lean 4 kernel-verified 23/20 additive 2-basis and √(23/10) quadratic binary digit bounds, unconditional N^{1/10} binary 1-count overshoot above √(8N/π) for √2 and φ, degree-11 4-copy dual obstruction and degree-12 separator, and Candidate Q/P v4 drafts
 
-For each of √2 and the golden ratio, infinitely many N have more than √(8N/π) binary ones in the first N places by at least the tenth root of N divided by 480.
+For each of √2 and the golden ratio, the first N fractional binary places contain more than √(8N/π) plus the tenth root of N divided by 480 ones for infinitely many N.
 
 **Lean-supported paper proof** · [Phase 56](../phases-2.md#phase-56) · [statement, scope and proofs](../id/gf-476-500.md#gf-500) · proof: [phase56/w1-quad-formal-2320-sol.md](../../../notes/phase56/w1-quad-formal-2320-sol.md), [phase56/w2-lean-2320-closure-sol.md](../../../notes/phase56/w2-lean-2320-closure-sol.md), [phase56/w1-quad-discrete-dual-sol.md](../../../notes/phase56/w1-quad-discrete-dual-sol.md), [phase56/w2-ex-quad-rescaling-astra.md](../../../notes/phase56/w2-ex-quad-rescaling-astra.md), [phase56/r1-quadformal-review-grok.md](../../../notes/phase56/r1-quadformal-review-grok.md), [phase56/r2-lean-2320-review-grok.md](../../../notes/phase56/r2-lean-2320-review-grok.md), [phase56/r2-ex-quad-review-grok.md](../../../notes/phase56/r2-ex-quad-review-grok.md), [papers/candidate-q-additive-bases-v4/paper.tex](../../../papers/candidate-q-additive-bases-v4/paper.tex), [papers/candidate-p-quadratic-binary-digits-v4/paper.tex](../../../papers/candidate-p-quadratic-binary-digits-v4/paper.tex) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -252,6 +252,6 @@ For 2 − √2 and 2 minus the golden ratio, the total weight of gaps passing th
 
 ### GF-554 · Higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet–Abel & β_d > 1 bounds for BC-05/BC-06/BC-07, 63/63 Rivoal binary class-S quadratic crossover closure, and universal non-monic binary N^{1/4} overshoot
 
-Without outside theorems, lower bounds are proved for binary and decimal digit counts of the cube root of 2, the plastic constant and √2+√3, and 63 cases of a comparison with Rivoal's bounds are covered. Positive digit density and normality stay unproved.
+For ∛2, the plastic constant and √2+√3, unconditional lower bounds are proved for the lower limits of the counts of nonzero binary and decimal digits scaled by N to the reciprocal of the algebraic degree. Positive digit density remains open.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-551-575.md#gf-554) · proof: [phase64/w1-wc-wildcard-neon.md](../../../notes/phase64/w1-wc-wildcard-neon.md), [phase64/r1-wc-wildcard-review-opus.md](../../../notes/phase64/r1-wc-wildcard-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)

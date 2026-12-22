@@ -44,7 +44,7 @@ For J ≥ 2 take M = ⌊log₂ J⌋+2 and any fixed odd c. Over J consecutive no
 
 ### CC-64 · An effective rate for each translation exponent
 
-Using Ringer’s unrefereed preprint, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive integer k = o(log j/log log j), the limiting binary discrepancy times 3ʲ tends to zero, without a digit sampling onset.
+Using Ringer’s unrefereed preprint and Bugeaud’s linear-forms bound, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive k = o(log j/log log j), limiting binary discrepancy times 3ʲ tends to zero, without a sampling onset.
 
 **Paper proof** · [Phase 71](../phases-2.md#phase-71) · [statement, scope and proofs](../id/cc-51-75.md#cc-64) · proof: [phase71/Rates.md](../../../notes/phase71/Rates.md), [phase71/Words.md](../../../notes/phase71/Words.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

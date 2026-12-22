@@ -137,6 +137,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-58](#ls-58) | How many bits can one common displacement prescribe across both denominator histories? | Written proof | II |
 | [LS-59](#ls-59) | Exclusion and reset costs for shifted logarithm histories | Written proof | II |
 | [LS-60](#ls-60) | Separation under finite edits, recomputed histories and wider schedules | Written proof | II |
+| [LS-61](#ls-61) | Five jointly normal coordinates from selections for ln 2, π² and ζ(3) | Written proof | II |
+| [LS-62](#ls-62) | Sharp numbers of proper unions needed to recover the three totals | Written proof | II |
+| [LS-63](#ls-63) | A prefix obstruction to transferring cancellation from nearly complete unions | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -3399,6 +3402,7 @@ At odd m assign both m and m+1 to one label across the series with terms 1/(nˢ�
 - **Asserts:** every prefix, limit law, almost every number
 - **Phase:** Phase 86
 - **Computation:** [checker.py](../notes/phase86/Mixed/checker.py)
+- **Used by:** [LS-61](#ls-61)
 - **Related:** [LS-47](#ls-47) · [LS-50](#ls-50)
 
 <a id="ls-56"></a>
@@ -3487,6 +3491,57 @@ For Seed, Early, Wide and WideFast, primitive recursive bounds in degree, height
 - **Phase:** Phase 86
 - **Computation:** [transfers.py](../notes/phase86/Separation/transfers.py)
 - **Uses:** [LS-52](#ls-52) · [LS-53](#ls-53) · [LS-54](#ls-54)
+
+<a id="ls-61"></a>
+
+### LS-61 · Five jointly normal coordinates from selections for ln 2, π² and ζ(3)
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Use the paired dyadic packets of orders 1, 2 and 3. The five coordinates are the selected logarithm, the two values obtained by substituting selected sums into the polynomial identities for π² and ζ(3), and the two additive allocations using the actual ln 2. Almost surely on the common law, and separately for EqualRate86, every five independently chosen nonempty proper label sets give a jointly absolutely normal tuple.
+
+**Scope.** These are constructed subsums and images. Taking every class returns the original totals, with no new information on their digit frequencies. The separate harmonic weights are outside this statement.
+
+- **Proof:** [README.md](../notes/phase86/Endpoints/README.md)
+- **Asserts:** limit law, almost every number
+- **Phase:** Phase 86
+- **External inputs:** The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6.
+- **Computation:** [checker.py](../notes/phase86/Endpoints/checker.py)
+- **Uses:** [LS-55](#ls-55)
+- **Used by:** [LS-62](#ls-62) · [LS-63](#ls-63)
+
+<a id="ls-62"></a>
+
+### LS-62 · Sharp numbers of proper unions needed to recover the three totals
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+Among formal constant characters of the triangular allocation, a nonzero coefficient of ln 2, π² or ζ(3) requires respectively at least 2, 6 or 14 distinct nonempty proper label sets. Signed inclusion and exclusion attain these counts. In contrast, one complementary pair in the additive allocation recovers all three totals.
+
+**Scope.** Counts refer to the formal coefficient vector. No independence of the three real totals is assumed. Section 5 describes the remaining orbit measures separately for each construction.
+
+- **Proof:** [README.md](../notes/phase86/Endpoints/README.md)
+- **Phase:** Phase 86
+- **External inputs:** The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6.
+- **Computation:** [checker.py](../notes/phase86/Endpoints/checker.py)
+- **Uses:** [LS-61](#ls-61)
+
+<a id="ls-63"></a>
+
+### LS-63 · A prefix obstruction to transferring cancellation from nearly complete unions
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For the allocations of ln 2, π² and ζ(3) in section 6, fix a nonzero integer frequency and a base. If the same bound controls the modulus of the averaged exponentials for a selected coordinate and for that coordinate minus its total, the direct comparison that charges the common initial shifts and the remaining terms separately always yields an upper bound of at least one.
+
+**Scope.** This excludes the specified comparison alone. The sharp carry correction and the separate lower bound using external irrationality exponents have different hypotheses.
+
+- **Proof:** [README.md](../notes/phase86/Endpoints/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 86
+- **External inputs:** The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6.
+- **Computation:** [checker.py](../notes/phase86/Endpoints/checker.py)
+- **Uses:** [LS-61](#ls-61)
 
 <a id="gf-126"></a>
 

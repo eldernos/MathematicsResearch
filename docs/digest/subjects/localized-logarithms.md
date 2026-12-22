@@ -44,7 +44,7 @@ Sum P(m)/(mˢbᵐ) over positive integers m with prime factors in a fixed finite
 
 ### MW-03 · Masks on a single prime-power axis
 
-Sum P(m)/(mᵗbᵐ) over selected powers m of a prime coprime to the base, where t ≥ 1 is an integer and P is rational polynomial with P(0) nonzero. The sum is base-b normal exactly when infinitely many powers are retained.
+Sum P(m)/(mᵗbᵐ) over selected powers m of a prime coprime to the base, where t ≥ 1 is an integer and P is a rational polynomial with P(0) nonzero. The sum is base-b normal exactly when infinitely many powers are retained.
 
 **Kernel-verified** · [Checkpoint 10](../phases.md#checkpoint-10) · [statement, scope and proofs](../id/mw-01-25.md#mw-03) · proof: [polynomial-masks.md § periodic and bounded gap masks](../../../notes/polynomial-masks.md#periodic-and-bounded-gap-masks) · benchmark: [BF-07 Masked supports and polynomial weights](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

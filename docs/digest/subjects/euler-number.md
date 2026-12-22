@@ -28,7 +28,7 @@ For every integer n ≥ 2, some j strictly between n and 2n has unequal j-th and
 
 ### GF-559 · Kernel-verified general-denominator Euler floors (Appendix B1), GF-469 linear 2-adic sharpening (sharp cutoffs 16/32), uniform variable-lag exclusions across even bases (Appendix B2), and n ≥ 449 signed decimal 418/5 transfer
 
-For Euler's number e and every integer n ≥ 449, the distance from 9·10ⁿe to the nearest integer, multiplied by 9·10ⁿ, exceeds 418/5. In every even base, long repeats at variable lags are eventually excluded under an integer-power start test.
+For n ≥ 449, the distance from 9·10ⁿe to the nearest integer times 9·10ⁿ exceeds 418/5. In even base b with 2ʷ dividing b, for all large j, length-j digit blocks of e after cuts i and j with i below j differ if 2 to the power iw exceeds 16(bj+4).
 
 **Lean-supported paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-559) · proof: [phase65/w1-e2-euler-lags-astra.md](../../../notes/phase65/w1-e2-euler-lags-astra.md), [phase65/r1-e2-euler-lags-review-neon.md](../../../notes/phase65/r1-e2-euler-lags-review-neon.md), [phase65/w2-ex-e1e2-astra.md](../../../notes/phase65/w2-ex-e1e2-astra.md), [phase65/r2-ex-e1e2-review-neon.md](../../../notes/phase65/r2-ex-e1e2-review-neon.md), [phase65/w3-lean-euler-variable-lags-sol.md](../../../notes/phase65/w3-lean-euler-variable-lags-sol.md), [phase65/r3-lean-euler-variable-lags-review-neon.md](../../../notes/phase65/r3-lean-euler-variable-lags-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
@@ -52,7 +52,7 @@ For z equal to Euler's number e or e/2 and every N ≥ 1 except N = 2, the terna
 
 ### GF-584 · Signed corrections for Euler’s number and its double
 
-For irrational z, recurrence of the middle ternary digit is equivalent to arbitrarily late windows whose absolute corrections sum to at least two, with a parity-weighted version for 2z. For Euler's number e and 2e these late-window conditions remain open.
+For irrational z, the middle ternary digit recurs exactly when arbitrarily late windows have a signed correction sum of magnitude at least 2. The counterpart for 2z weights summands by floor parity, and the late-window conditions for e and 2e remain open.
 
 **Kernel-verified** · [Phase 74](../phases-2.md#phase-74) · [statement, scope and proofs](../id/gf-576-600.md#gf-584) · proof: [phase74/Results.md](../../../notes/phase74/Results.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
@@ -68,7 +68,7 @@ For e in any integer base, the factorial rational approximations and the true di
 
 ### GF-121 · Growing factorial-block digit counts and common-lift obstruction for e
 
-In every integer base, the lower limit of e’s overlapping unequal-pair count in the factorial source, divided by log N, is at least 1/log 2. The same bound holds for the count of digits different from any prescribed positive digit.
+In every integer base, the overlapping unequal-pair count in e’s factorial source, divided by log N, has lower limit at least 1/log 2. On the original schedule that bound holds for digits different from any prescribed positive digit, and internal mixed pairs remain open.
 
 **Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-121) · proof: [phase33/factorial.md](../../../notes/phase33/factorial.md)
 
@@ -180,7 +180,7 @@ For every sufficiently large n, the decimal digits of e from fractional position
 
 ### GF-550 · All-base e ℓ-adic interpolation, uniform growing-threshold bound O_{b,s}(U log(2U)(1 + log* X)) for primitive hits (unrestricted when gcd(b, 30) > 1), and fixed-center window log* sparsity
 
-Fix a base b sharing a prime factor with 30 and a positive integer s. For q = s·bⁿ, the count of n ≤ X with q times the distance from qe to the nearest integer below a fixed positive threshold grows at most as fast as the iterated logarithm of X.
+Fix a base b sharing a prime factor with 30, a positive integer s and a positive threshold. The count of n ≤ X for which s·bⁿ times the distance from s·bⁿe to the nearest integer is below the threshold grows at most like the number of logarithms needed to reduce X to at most 1.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-526-550.md#gf-550) · proof: [phase64/w1-e2-euler-allbases-astra.md](../../../notes/phase64/w1-e2-euler-allbases-astra.md), [phase64/r1-e2-euler-allbases-review-opus.md](../../../notes/phase64/r1-e2-euler-allbases-review-opus.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
@@ -188,6 +188,6 @@ Fix a base b sharing a prime factor with 30 and a positive integer s. For q = s�
 
 ### GF-561 · Uniform all-multiplier ℓ-adic near-hit count on e (Appendix B3), all-lag near-doubling sparsity & tail first-repeat dichotomy, sharpened 35/22 Padé floor, exact 2-adic isometry v₂(Q_k − Q_l) = 1 + v₂(k − l), and 4-column Padé-product consecutive-wait strip
 
-For Euler's number e, long near-repetitions of digit blocks in a fixed base are very sparse, uniformly over lags, and certain consecutive delayed waits are excluded in a polynomial range. Normality of e remains open.
+Fix an integer base b ≥ 2, α strictly between 0 and 1, and K ≥ 0. There are O(log X) later cuts j ≤ X for which the base-b digits of e after j match at least j−K digits after some cut i from j to the power α up to but excluding j.
 
 **Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-561) · proof: [phase65/w1-e2-euler-lags-astra.md](../../../notes/phase65/w1-e2-euler-lags-astra.md), [phase65/w1-e3a-euler-literal-opus.md](../../../notes/phase65/w1-e3a-euler-literal-opus.md), [phase65/w1-e3b-euler-greedy-astra.md](../../../notes/phase65/w1-e3b-euler-greedy-astra.md), [phase65/w2-ex-e2e3-neon.md](../../../notes/phase65/w2-ex-e2e3-neon.md), [phase65/r2-ex-e2e3-recheck-astra.md](../../../notes/phase65/r2-ex-e2e3-recheck-astra.md) · benchmark: [BC-16 e](../../constants/bc-16.md)

@@ -76,7 +76,7 @@ A computable real with continued-fraction partial quotients at most 14 can make 
 
 ### GF-63 · Closing M = 13, slanted-strip caps M = 11 / 7 (polynomials & rational functions) and zero-Kloosterman cap M = 4 (linear), refutation of iterated Φ_6/Φ_3 for base-3 δ_{1/2}, E_2² β-sieve diagnosis, and C_1(3)³ exclusion to 9.715 × 10^{36}
 
-Written proofs with exact certificates construct a computable number with continued-fraction partial quotients at most 4 that is normal in every integer base. At bound 11, every nonconstant rational polynomial of the constructed number is also normal in every base.
+One computable number with continued-fraction partial quotients at most 4 is normal in every integer base. A separate construction with partial quotients at most 11 makes every nonconstant rational polynomial of that number normal in every integer base.
 
 **Paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-63) · proof: [phase27/constructive-modular-boundaries.md](../../../notes/phase27/constructive-modular-boundaries.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-32 Partition constant P\_2](../../constants/bc-32.md), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -132,7 +132,7 @@ Using Li’s estimate, a computably presented field gives tuples rationally inde
 
 ### GF-242 · Cap-two individual-window logarithmic raw lower bound through M ≤ T/4, reciprocal Stoneham √3/2 obstruction, weighted-cube deficits and all-orders logarithmic signed cubic cancellation
 
-In a selected computable field of continued fractions with partial quotients at most two, each transcendental element in any base has windows of every length up to T/4 among the first T shifts where raw discrepancy is large, at least logarithmic in T for long windows.
+In a computable real closed field built from selected continued fractions with digits 1 and 2, each transcendental element in each base has a window of every length M≤T/4 within T shifts with raw discrepancy at least a constant times min(M, log T) for large T.
 
 **Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-242) · proof: [phase40/w1-cyclotomic-classical-sol.md](../../../notes/phase40/w1-cyclotomic-classical-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -148,6 +148,6 @@ Using a Fourier decay theorem of Li for stationary measures, continued fractions
 
 ### GF-340 · Rationally related cap-M clocks and an almost-sure rate
 
-Under the bounded continued-fraction measure, analytic observables at shifts ⌊λᵢn⌋+hᵢ with positive rational λᵢ are jointly uniform if each effective-base group admits no nontrivial constant rational combination.
+For Bernoulli continued-fraction digits on a finite alphabet of at least two positive integers, real analytic observables at shifts ⌊λᵢn⌋+hᵢ with positive rational λᵢ are almost surely jointly uniform if no effective-base group has a nontrivial constant rational combination.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-340) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md)

@@ -20,7 +20,7 @@ Lean shows that two half-place binary approximation sequences with the same limi
 
 ### AC-01 · Normality from rational orbit models on most blocks
 
-A real is base-b normal if, on a fixed geometric block schedule, all but an arbitrarily small share of blocks admit rational orbit models with arbitrarily small mean error. Their reduced denominators must grow, stay polynomial in block length and use fixed primes coprime to b.
+A real is base-b normal if rationals track its radix shifts and most blocks on a fixed geometric schedule have rational models with small mean error against those rationals. Denominators must grow, stay polynomial in block length and use primes of a fixed integer coprime to b.
 
 **Kernel-verified** · [Checkpoint 8](../phases.md#checkpoint-8) · [statement, scope and proofs](../id/ac-01-25.md#ac-01) · proof: [polynomial-certificates.md § approximate blocks and quantitative control](../../../notes/polynomial-certificates.md#approximate-blocks-and-quantitative-control), [results.md § normality from rational prefixes](../../../notes/results.md#normality-from-rational-prefixes)
 
@@ -68,7 +68,7 @@ An offline research engine is added that replays exact certificates and computes
 
 ### GF-421 · Seven certificate tests and their required depth coverage
 
-A word occurs infinitely often if, at arbitrarily late digit shifts, an enclosure of the shifted fractional part lies wholly inside the word’s base-b interval. A single finite prefix cannot supply this guarantee.
+Seven tests on rational enclosures of shifted digits cover infinite occurrence, lower counts and frequencies, strict upper discrepancy, first- and higher-order normality and nonnormality. Each needs hits or coverage at unbounded depth; no single finite prefix suffices.
 
 **Paper proof** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-401-425.md#gf-421) · proof: [phase46/w1-de-log-order-sol.md](../../../notes/phase46/w1-de-log-order-sol.md), [phase46/w2-t234-occurrence-adapters-sol.md](../../../notes/phase46/w2-t234-occurrence-adapters-sol.md), [phase46/r1-review-abcdew1-sonnet.md](../../../notes/phase46/r1-review-abcdew1-sonnet.md), [phase46/r6-review-t234-sonnet.md](../../../notes/phase46/r6-review-t234-sonnet.md)
 
@@ -84,7 +84,7 @@ For coprime b and c, exponential sums along base-b orbits of rationals with deno
 
 ### AC-05 · Exact rational discrepancy certificates for prime-restricted logarithmic series
 
-For the sum of 1/(mˢbᵐ) over positive integers with prime factors in a fixed finite set, with integer s ≥ 1, a residue test at a listed prime coprime to b bounds upper discrepancy by the upper density of failed positions. Arbitrarily small bounds imply normality.
+Sum 1/(mˢ bᵐ) over positive m whose prime factors lie in a fixed finite set, with integer s ≥ 1. A residue test at a listed prime coprime to b bounds upper discrepancy by a prefix maximum of a failed-cell formula, and arbitrarily small such bounds imply normality in base b.
 
 **Kernel-verified** · [Checkpoint 8](../phases.md#checkpoint-8) · [statement, scope and proofs](../id/ac-01-25.md#ac-05) · proof: [finite-support-discrepancy.md § partial certificates and unfinished scales](../../../notes/finite-support-discrepancy.md#partial-certificates-and-unfinished-scales), [results.md § quantitative discrepancy on finite prime supports](../../../notes/results.md#quantitative-discrepancy-on-finite-prime-supports)
 
@@ -116,7 +116,7 @@ Lean shows that a linear inequality on fixed-length words, with nonnegative mult
 
 ### GF-77 · Three combined constraints on binary words and transitions
 
-Lean proves joint word-frequency inequalities: if digit 1 has lower frequency at least α and visits to the interval from 3/16 to 13/16 have upper frequency at most 2ρ, then the word 1111 has lower frequency at least α − 3ρ.
+Lean proves that if digit 1 has lower frequency at least α and visits to 3/16 inclusive through 13/16 exclusive have upper frequency at most 2ρ, then the word 1111 has lower frequency at least α − 3ρ.
 
 **Kernel-verified** · [Phase 29](../phases.md#phase-29) · [statement, scope and proofs](../id/gf-76-100.md#gf-77) · proof: [phase29/distributional-constraint-synthesis.md](../../../notes/phase29/distributional-constraint-synthesis.md)
 
@@ -276,7 +276,7 @@ Eight further exact-arithmetic actions are added to a research software toolbox 
 
 ### GF-304 · Two independent complement budgets and arithmetic digit-frequency examples
 
-Independent upper bounds for the binary digit sums of x and 1−x bracket the ones frequency of x. If both bounds are asymptotically half the prefix length, x is simply normal in binary.
+For non-dyadic x between zero and one, upper bounds for the first N binary digit sums of x and 1−x bracket the ones frequency of x. If both bounds are asymptotic to half the prefix length, x is simply normal in binary.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-304) · proof: [phase44/w1-arithmetic-balance-sol.md](../../../notes/phase44/w1-arithmetic-balance-sol.md), [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -292,7 +292,7 @@ If local models leave only a sublinear number of digits uncovered and both total
 
 ### GF-344 · Offline proof-accessibility frontiers, exact adapters and resource recovery
 
-Finite offline tests replayed exact certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. The Hail run passed all 112 arithmetic tests.
+Finite offline tests replayed exact certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. The suite passed all 112 arithmetic tests.
 
 **Finite certificate** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-344) · proof: [phase44/w1-engine-proof-accessibility-sol.md](../../../notes/phase44/w1-engine-proof-accessibility-sol.md), [phase44/engine-resource-ops.md](../../../notes/phase44/engine-resource-ops.md), [phase44/computational-research-handoff.md](../../../notes/phase44/computational-research-handoff.md), [phase44/r2-review-engine-sonnet.md](../../../notes/phase44/r2-review-engine-sonnet.md), [phase44/r6-review-track-t-sonnet.md](../../../notes/phase44/r6-review-track-t-sonnet.md), [docs/engine/capabilities.md](../../engine/capabilities.md)
 
@@ -300,7 +300,7 @@ Finite offline tests replayed exact certificates for five arithmetic adapters, i
 
 ### GF-346 · Dependency-aware verification and Hail execution receipts
 
-Finite Hail trials measured which checks ran and which reused dependency-keyed receipts across verification tiers. Linux regression fixtures also checked process-group cleanup after a timeout.
+Finite trials measured which checks ran and which reused dependency-keyed receipts across verification tiers. Linux regression fixtures also checked process-group cleanup after a timeout.
 
 **Finite certificate** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-346) · proof: [phase44/dependency-aware-verification.md](../../../notes/phase44/dependency-aware-verification.md), [phase44/r1-review-infra-sonnet.md](../../../notes/phase44/r1-review-infra-sonnet.md)
 

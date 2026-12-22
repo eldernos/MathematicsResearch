@@ -19,7 +19,7 @@ The [kernel-verified equivalence](NormalityChecker/AdditionSpectrum.lean#L1486) 
 The project began with an attempt to understand the binary digits of ln 2 through the arithmetic of its rational approximations. It grew into a study of when arithmetic structure forces or prevents normality, pursued through the four objectives below: prove normality, prove nonnormality, describe digit distributions exactly, and prove that given methods cannot succeed. Each claim carries an evidence label, and [verification](docs/verification.md) explains how each kind is checked.
 
 <!-- BEGIN STATUS -->
-**Status.** 872 registered results ([by subject](docs/groups.md), [index](docs/results.md)) · 5,867 Lean theorems and lemmas ([directory](docs/theorems.md)) · 9 preprints posted on alphaXiv ([papers](#research-papers)) · research through Phase 86 ([chronology](docs/chronology.md)) · benchmark statuses as of 21 December 2026 (Phase 84) ([benchmarks](docs/benchmarks/progress.md)).
+**Status.** 875 registered results ([by subject](docs/groups.md), [index](docs/results.md)) · 5,867 Lean theorems and lemmas ([directory](docs/theorems.md)) · 9 preprints posted on alphaXiv ([papers](#research-papers)) · research through Phase 86 ([chronology](docs/chronology.md)) · benchmark statuses as of 21 December 2026 (Phase 84) ([benchmarks](docs/benchmarks/progress.md)).
 
 [![Lean verification](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml/badge.svg)](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml)
 <!-- END STATUS -->
@@ -74,7 +74,7 @@ Browse the [results by subject](docs/groups.md), every family in the [catalogue]
 | Family | Registered results | Kernel-verified | Lean-supported paper proof | Paper proof | Finite certificate | Manuscripts | Survey |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | **Stoneham polynomial images and products** | [35](docs/results.md#st-01) (ST-01 to ST-35) | 20 | 11 | 4 | 0 | I, VIII | [survey](docs/survey.md#stoneham-polynomial-images-and-products) |
-| **Localized logarithms and polylogarithms** | [60](docs/results.md#ls-01) (LS-01 to LS-60) | 22 | 13 | 25 | 0 | II | [survey](docs/survey.md#localized-logarithms-and-polylogarithms) |
+| **Localized logarithms and polylogarithms** | [63](docs/results.md#ls-01) (LS-01 to LS-63) | 22 | 13 | 28 | 0 | II | [survey](docs/survey.md#localized-logarithms-and-polylogarithms) |
 | **Polynomial weights and masked supports** | [10](docs/results.md#mw-01) (MW-01 to MW-10) | 10 | 0 | 0 | 0 | II | [survey](docs/survey.md#polynomial-weights-and-masked-supports) |
 | **Cyclotomic resonance and finite combinations** | [7](docs/results.md#cr-01) (CR-01 to CR-07) | 7 | 0 | 0 | 0 | III | [survey](docs/survey.md#cyclotomic-resonance-and-signed-expansions) |
 | **Exact discrepancy and symbolic spectra** | [11](docs/results.md#ds-01) (DS-01 to DS-11) | 9 | 1 | 1 | 0 | III | [survey](docs/survey.md#exact-discrepancy-and-symbolic-spectra) |

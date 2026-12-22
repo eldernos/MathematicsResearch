@@ -132,7 +132,7 @@ If the binary ones of the Erdős–Borwein constant have limiting frequency 1/2,
 
 ### CC-35 · Short-window radial growth deficit for the Erdős–Borwein orbit
 
-Assuming Mira Cult’s unverified word counts, the Erdős–Borwein radial deficit grows by at least a positive multiple of H minus four on sufficiently late windows after N with H between N raised to a and N, for fixed a above 7/12 and at most one.
+Assuming Mira Cult’s unverified word counts, the Erdős–Borwein radial deficit grows by at least c times H, minus four, for a positive c on late windows after N whose length H is between N raised to a and N, with fixed a above 7/12 and at most one.
 
 **Lean-supported paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-26-50.md#cc-35) · proof: [phase15 § an external comparison on the actual real orbit](../../../notes/phase15/README.md#an-external-comparison-on-the-actual-real-orbit), [phase13/reviews/erdos-local-limit.md](../../../notes/phase13/reviews/erdos-local-limit.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md)
 
@@ -188,7 +188,7 @@ For any binary expansion, the empirical distribution of n-bit words at N starts 
 
 ### CC-73 · Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling
 
-With high probability, all independent-block model prefixes from 5 × 10¹⁰ onward have 10-bit frequencies within 0.01 in total variation of the model law. Its transfer to the translated Lambert sum uses an unrefereed preprint, and an effective arithmetic onset is open.
+In an independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) plus 3⁻⁷, with high probability all prefixes from 5 × 10¹⁰ have 10-bit total variation at most 0.01 from the model law. Transfer to the sum uses an unrefereed preprint; an effective onset there is open.
 
 **Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/cc-51-75.md#cc-73) · proof: [phase81/Rates](../../../notes/phase81/Rates/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
 
@@ -396,7 +396,7 @@ If words of length at most s+1 with positive lower frequency, not all constant, 
 
 ### GF-124 · Absolute far-tail cleaning at signed Lambert midpoint sites
 
-For each of two specified midpoint families of the signed Lambert sum E₊(8), shifts of lower density greater than 1/15000 have an absolute signed-digit tail beyond the first sixteen columns smaller than 1/16.
+For each of two specified midpoint families of the signed Lambert sum E₊(8), shifts of lower density greater than 1/15000 have an absolute nonadjacent-form tail beyond the first sixteen columns smaller than 1/16.
 
 **Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-124) · proof: [phase33/signed-isolation.md § an unconditional sixteen column bound](../../../notes/phase33/signed-isolation.md#an-unconditional-sixteen-column-bound)
 
@@ -436,7 +436,7 @@ Write ω(n) for the number of distinct prime factors of n. For k≥1, the sum of
 
 ### GF-134 · Completed words in ordinary, signed and odd-index Lambert series at every dyadic stretch
 
-Using a reconstruction of an unrefereed claim, every fixed word in a power-of-two radix has positive lower frequency in the ordinary, signed and odd-index sums E(2ᵏ) for k≥1, uniformly on late windows Nᵃ≤H≤N for fixed a above 7/12 and at most 1.
+Using a reconstruction of an unrefereed claim, every fixed power-of-two word has positive lower frequency in the ordinary, signed and odd-index dyadic Lambert sums at each fixed stretch k≥1, uniformly on late windows Nᵃ≤H≤N for fixed a above 7/12 and at most 1.
 
 **Lean-supported paper proof** · [Phase 34](../phases.md#phase-34) · [statement, scope and proofs](../id/gf-126-150.md#gf-134) · proof: [phase34/marked-lambert.md](../../../notes/phase34/marked-lambert.md), [phase34/spacer-and-carry.md § word frequencies on aligned windows](../../../notes/phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -524,7 +524,7 @@ Using a reconstruction of an unrefereed claim, any fixed lower bounds on success
 
 ### GF-167 · Joint bounded-width exact arrival clusters
 
-Under the harmonic lattice hypotheses, each large scale has linearly many source-disjoint collections of any fixed number of fixed-size collision groups. Completed arrivals coincide within each group, near prescribed sufficiently separated lattice offsets.
+Under the bounded scalar prime-weight collision hypotheses, each large scale has linearly many source-disjoint collections of any fixed number of fixed-size groups. Completed arrivals coincide within each group, near prescribed sufficiently separated lattice offsets.
 
 **Paper proof** · [Phase 35](../phases.md#phase-35) · [statement, scope and proofs](../id/gf-151-175.md#gf-167) · proof: [phase35/lambert-aggregation.md § 5 joint bounded width many source constellations](../../../notes/phase35/lambert-aggregation.md#5-joint-bounded-width-many-source-constellations) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

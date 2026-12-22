@@ -28,7 +28,7 @@ Fix a base and any real η below 1. Two positive numbers normal in that base can
 
 ### CR-07 · Every ordered partial sum of a decomposition of ln 2 is binary normal
 
-Group the terms 1/(n·2ⁿ) of ln 2 by the part of n left after removing all factors of 3. For every K ≥ 1 the sum of the groups with label at most K is binary normal.
+Group the terms 1/(n·2ⁿ) of ln 2 by the part of n left after removing all factors of 3, so that for every K ≥ 1 the sum of the groups with label at most K is binary normal. This gives no digit-frequency control of ln 2 itself.
 
 **Kernel-verified** · [Checkpoint 2](../phases.md#checkpoint-2) · [statement, scope and proofs](../id/cr-01-25.md#cr-07) · proof: [finite-sums.md § consequences and scope](../../../notes/finite-sums.md#consequences-and-scope), [results.md § which digit questions the proofs settle](../../../notes/results.md#which-digit-questions-the-proofs-settle) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -276,7 +276,7 @@ For two sums T₁ and T₂ built on ternary rays of the ln 2 series, long blocks
 
 ### GF-259 · Reset defects, exact natural resets for BC-01 to BC-05, the doubling-block pole obstruction for logarithmic rows, binomial √2 footprint concurrency and sparse Lambert rows of finite-state dimension zero
 
-Prefixes of the binomial-type series for √2, √3, √5, the golden ratio and the cube root of 2 have no odd denominator, whereas for logarithm-type series such as ln 2, no block that at least doubles the length clears all odd poles. No normality follows.
+The binomial series for √2 has dyadic partial sums, while the displayed series for ∛2 has partial denominators dividing powers of six. In the binary ln 2 series, every block from K+1 to K′ with K′≥2K retains an odd denominator factor for large K.
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-259) · proof: [phase41/w1-joint-cell-packets-sonnet.md](../../../notes/phase41/w1-joint-cell-packets-sonnet.md), [phase41/s0-captwo-crossapp-sonnet.md](../../../notes/phase41/s0-captwo-crossapp-sonnet.md), [phase41/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase41/reviews/r1-sonnet-tracks-sol.md), [phase41/reviews/r1b-sonnet-repair-verification-sol.md](../../../notes/phase41/reviews/r1b-sonnet-repair-verification-sol.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -284,7 +284,7 @@ Prefixes of the binomial-type series for √2, √3, √5, the golden ratio and 
 
 ### GF-267 · Sixteenfold widening and super-logarithmic full-head breakthrough for consecutive logarithm-ray normality, exact zero-valuation theorem and Fouvry global-modulus cutoff wall
 
-For consecutive blocks of ray terms from the ln 2 series in base 2, with end index at most γ·log N for any γ below 1, discrepancy is at most N to the power −(1−γ)/2+o(1). The full ln 2 series is not reached.
+For nonempty consecutive blocks of binary ln 2 rays with seeds not divisible by 3 and cutoff at most γ log N for fixed positive γ below 1, discrepancy is at most N to the power −(1−γ)/2+o(1). This does not reach the full series.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-251-275.md#gf-267) · proof: [phase42/w1-intrinsic-transfer-gemini.md](../../../notes/phase42/w1-intrinsic-transfer-gemini.md), [phase42/r1b-review-trackb-sol.md](../../../notes/phase42/r1b-review-trackb-sol.md), [phase42/r8-review-lean-sonnet.md](../../../notes/phase42/r8-review-lean-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -300,7 +300,7 @@ Four explicit binary numbers built from series are each normal, and pairs involv
 
 ### GF-285 · Growing normal heads of the logarithm rays: active-prefix zero valuation, iterated stride differencing, power-saving uniformity up to S ≈ (log N)(log log N)^2/log log log N and smooth sub-heads bypassing the global-modulus wall BA-128
 
-For growing partial sums of logarithm rays in base 2 or 3, discrepancy tends to zero while the number of rays is up to a small multiple of log N times (log log N)² over log log log N, using a sieve. The full ln 2 series remains open.
+For the binary and ternary logarithm series, taking all native rays with seeds up to S gives discrepancy tending uniformly to zero for S up to a small multiple of log N times (log log N)² divided by log log log N. This leaves the full ln 2 series open.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-285) · proof: [phase43/w1-rays-remainders-gemini.md](../../../notes/phase43/w1-rays-remainders-gemini.md), [phase43/r3-review-campaign1-sonnet.md](../../../notes/phase43/r3-review-campaign1-sonnet.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -308,7 +308,7 @@ For growing partial sums of logarithm rays in base 2 or 3, discrepancy tends to 
 
 ### GF-286 · Countable four-ray collective-cancellation dichotomy (full normality for 19^a scalings versus simple nonnormality for synchronized Mersenne scalings), phase-aligned positive-density packing and the native ternary four-ray family
 
-Summing explicit groups of four ln 2 terms along multipliers that are sparse powers of 19 gives a number normal in base 2, while sparse Mersenne multipliers give one that is not simply normal. Neither result concerns ln 2 itself.
+For groups of four rays of the ln 2 series, selected powers of 19 as seed multipliers give a binary normal sum. Synchronized Mersenne multipliers give a nonnormal sum that fails simple normality after multiplication by the original seeds’ least common multiple.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-286) · proof: [phase43/w1-rays-remainders-gemini.md](../../../notes/phase43/w1-rays-remainders-gemini.md), [phase43/r3-review-campaign1-sonnet.md](../../../notes/phase43/r3-review-campaign1-sonnet.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
