@@ -1,0 +1,60 @@
+import NormalityChecker.Phase86DetControls
+import Lean.Util.CollectAxioms
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut total := 0
+  for m in [`NormalityChecker.Phase86DetTree,
+            `NormalityChecker.Phase86DetBin,
+            `NormalityChecker.Phase86DetEnergy,
+            `NormalityChecker.Phase86DetGrid,
+            `NormalityChecker.Phase86DetMesh,
+            `NormalityChecker.Phase86DetMean,
+            `NormalityChecker.Phase86DetFourier,
+            `NormalityChecker.Phase86DetNormal,
+            `NormalityChecker.Phase86DetControls] do
+    let some i := env.getModuleIdx? m | throwError "Missing module {m}"
+    let names := env.header.moduleData[i.toNat]!.constNames
+    if names.isEmpty then throwError "Empty module {m}"
+    for n in names do
+      unless env.contains n do throwError "Missing declaration {n}"
+      let axs ← collectAxioms n
+      if axs.any (fun a => !allowed.contains a) then
+        throwError "Unexpected dependency for {n}: {axs}"
+    logInfo m!"Checked {names.size} declarations in {m}."
+    total := total + names.size
+  logInfo m!"Total {total}"
+
+open NormalityChecker.Phase86Det
+#check selected_energy
+#print axioms selected_energy
+#check grid_total
+#print axioms grid_total
+#check mean_bound
+#print axioms mean_bound
+#check all_prefixes
+#print axioms all_prefixes
+#check prefix_small
+#print axioms prefix_small
+#check normal_patterns
+#print axioms normal_patterns
+#check normal_label
+#print axioms normal_label
+#check normal_zero
+#print axioms normal_zero
+#check infinite_label
+#print axioms infinite_label
+#check normal_union
+#print axioms normal_union
+#check constant_control
+#print axioms constant_control
+#check constant_projection
+#print axioms constant_projection
+#check tiny_tree
+#print axioms tiny_tree
+#check clock_controls
+#print axioms clock_controls
+#eval (labels 1, labels 3, labels 7, bin 1 (-1/3))
+#eval (([0,1] : List ℕ).map (descend 2 Finset.univ (fun _ : Unit => tiny) 2 (fun _ => 0)))
