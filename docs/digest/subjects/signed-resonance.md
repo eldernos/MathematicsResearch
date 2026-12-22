@@ -180,7 +180,7 @@ For signed cyclotomic sums with exponent ratios avoiding powers of an odd prime 
 
 ### GF-190 · Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues
 
-In each integer base b ≥ 2, a cyclotomic sum translated by an order-L de Bruijn rational has uniform overlapping L-digit frequencies and a nonuniform frequency for every (L+1)-digit word, for every L ≥ 1.
+For each base b ≥ 2 and L ≥ 1, a cyclotomic sum shifted by a de Bruijn rational has uniform overlapping L-digit frequencies. For every word of length L+1, its frequency fails to converge to the uniform value.
 
 **Lean-supported paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-190) · proof: [phase37/w1-cyclotomic-transfer-sonnet.md](../../../notes/phase37/w1-cyclotomic-transfer-sonnet.md), [phase37/audits/s0-audit-gf177-181-sol.md](../../../notes/phase37/audits/s0-audit-gf177-181-sol.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -220,7 +220,7 @@ An explicit square-packet digit construction realizes every equal pair of lower 
 
 ### GF-216 · q-adic unique-minimum CR-01 normality criterion, protected-prime ordered heads and native ternary heads of ln 2
 
-Grouping the Taylor series for ln 2 by the part of each index coprime to 3 gives binary-normal finite ordered heads at every positive cutoff. The proof uses a unique extremal prime valuation within each head.
+Group the Taylor terms for ln 2 by the part of their index left after removing all factors of 3. Summing the groups with that part at most K gives a binary-normal subsum for every integer K ≥ 1.
 
 **Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-216) · proof: [phase39/w1-frontier-escape-sonnet.md](../../../notes/phase39/w1-frontier-escape-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -228,7 +228,7 @@ Grouping the Taylor series for ln 2 by the part of each index coprime to 3 gives
 
 ### GF-226 · Dense cyclotomic equal-dimension realization (threshold 13), two-prime NN-cell Haar law, individual cap-two windows and cubic packet obstructions
 
-For positive k coprime to 3, let aₖ sum the terms 3⁻ʲ times 4 to the power −k·3ʲ over j ≥ 0. Sums of these rays with integer coefficients between 0 and K fill the whole interval from zero to their maximum exactly when K ≥ 13.
+For positive k coprime to 3, sum 3⁻ʲ times 4 raised to −k·3ʲ over j ≥ 0 to get aₖ. For a positive integer K, sums of the aₖ with integer coefficients from 0 through K fill the entire interval from zero to their maximum exactly when K ≥ 13.
 
 **Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-226-250.md#gf-226) · proof: [phase39/w1-classical-general-sol.md](../../../notes/phase39/w1-classical-general-sol.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -252,7 +252,7 @@ For rays using one odd prime p coprime to the base and one common cyclotomic ord
 
 ### GF-236 · Complete consecutive CR-07 and native ternary block normality, exact 2-adic window theorem, CC-01 protected heads (K ≥ 58) and exponentially weighted ray dichotomy
 
-Using Dusart’s preprint estimates for primes, every nonempty consecutive block of rays in the binary ln 2 decomposition is normal in base 2. The rays group Taylor indices by their part coprime to 3.
+Using prime estimates from Dusart’s preprint, every nonempty finite consecutive block of rays in the binary ln 2 decomposition is normal in base 2. The rays group Taylor indices by their part coprime to 3.
 
 **Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-236) · proof: [phase40/w1-joint-log-rays-astra.md](../../../notes/phase40/w1-joint-log-rays-astra.md), [phase40/w1-joint-log-rays-sonnet.md](../../../notes/phase40/w1-joint-log-rays-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -316,6 +316,6 @@ For groups of four rays of the ln 2 series, selected powers of 19 as seed multip
 
 ### GF-310 · Signed-digit orbit events and independent binary charges
 
-For the repaired signed binary rule, events occur in the phase intervals from 1/6 to 1/3 and from 2/3 to 5/6, including only the left endpoints. Each event charges a distinct zero and a distinct one in the ordinary digits.
+For the signed binary rule, a nonzero signed digit occurs when the phase lies from 1/6 to 1/3 or from 2/3 to 5/6, including only left endpoints. These events are nonadjacent and can be matched to distinct zeros and distinct ones in the ordinary digits.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-310) · proof: [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)

@@ -28,7 +28,7 @@ In even base b, let P be the absolute difference between limiting frequencies of
 
 ### GF-558 · Resolution of Phase 64 Q4.4: kernel-verified sharp parity excess law lim_{δ→0+} η_b(δ) log_b(1/δ)/δ = 1/(bm) (η'_b(0+) = 0), single-orbit = invariant-measure parity frontier, and strict base-4 one-step Markov ceiling (< 0.307)
 
-In even base b ≥ 4, among invariant probability measures whose parity contrast exceeds its critical value by δ, the least excess over contrast divided by b is asymptotic to 2δ/(b²L), with L the base-b logarithm of 1/δ. Its right derivative at 0 is zero.
+In even base b ≥ 4, fix the absolute difference P between even and odd digit masses at (b−2)/(2(b−1)) + δ. Among shift-invariant probability laws, the least discrepancy minus P/b is asymptotic to 2δ/(b² L) as δ tends to zero from above, with L the base-b logarithm of 1/δ.
 
 **Lean-supported paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-558) · proof: [phase65/w1-w-sharp-parity-opus.md](../../../notes/phase65/w1-w-sharp-parity-opus.md), [phase65/r1-w-sharp-parity-review-astra.md](../../../notes/phase65/r1-w-sharp-parity-review-astra.md), [phase65/r1-w-recheck-astra.md](../../../notes/phase65/r1-w-recheck-astra.md), [phase65/w2-ex-wlp-astra.md](../../../notes/phase65/w2-ex-wlp-astra.md), [phase65/r2-ex-wlp-review-neon.md](../../../notes/phase65/r2-ex-wlp-review-neon.md), [phase65/w3-lean-sharp-parity-sol.md](../../../notes/phase65/w3-lean-sharp-parity-sol.md), [phase65/r3-lean-sharp-parity-review-neon.md](../../../notes/phase65/r3-lean-sharp-parity-review-neon.md)
 
@@ -52,7 +52,7 @@ Based on Anderson’s unrefereed manuscript, the decimal formed by concatenating
 
 ### GF-389 · Finite-cycle rational Markov discrepancy and exact-order disjunctivity
 
-Take a stationary base-b Markov law with finitely many states and rational probabilities. If every positive cycle has an edge probability below 1 and the product of b times each edge probability is at least 1, limiting extreme discrepancy and extremizing endpoints are rational.
+For a stationary rational finite-state Markov law in base b, weight each edge by b times its probability. If every positive-probability cycle has weight product at least 1 and an edge of probability below 1, limiting extreme discrepancy and attaining endpoints are rational.
 
 **Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-389) · proof: [phase45/w1-wildcard-sol.md](../../../notes/phase45/w1-wildcard-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
@@ -68,7 +68,7 @@ For finite rational Markov digit laws with vanishing maximum cylinder mass and i
 
 ### GF-435 · An exact octal Markov discrepancy of 23/56
 
-For one explicit digit law in base eight, exact arithmetic gives a total range of 23/56 for the deviation of its distribution function from the uniform line. It is a finite example, not a general bound.
+Choose independent octal digits with probabilities (0,8,1,1,4,0,2,0)/16 in digit order. A finite computation for the distribution function F gives the maximum of F(x)−x as 15/56 and the minimum is −1/7, giving a range of 23/56.
 
 **Finite certificate** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-426-450.md#gf-435) · proof: [phase46/w1-fg-partitions-lambert-general-sol.md](../../../notes/phase46/w1-fg-partitions-lambert-general-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md)
 
@@ -108,7 +108,7 @@ For each k-digit prime p in base b ≥ 3, place digits k through 2k−1 of 1/p a
 
 ### GF-593 · Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer
 
-Write the sum of 1/(p·bᵖ) over primes p as a number of shifted reciprocal blocks plus a remainder. In a base b of at least 3, if the sum or the remainder is normal, every word has positive lower frequency in the other; that premise is unproved.
+In base b ≥ 3 let P sum 1/(p·bᵖ) over primes p and obtain R by subtracting each term’s block at places p+k through p+2k−1 for k-digit p. If P or R is normal, every word has positive lower frequency in the other, but the premise is open.
 
 **Lean-supported paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/gf-576-600.md#gf-593) · proof: [phase79/Tails](../../../notes/phase79/Tails/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
 
@@ -148,7 +148,7 @@ For k-digit binary primes permuted within half-prefix groups, large-pool Fourier
 
 ### GF-612 · Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges
 
-For primes permuted within half-prefix groups, explicit odd frequencies defeat averaging over only a few final slots, although full-period mean squares are small. Almost-sure base-2 normality follows only under unproved shift-averaged decay.
+For binary primes shuffled within groups sharing their leading half of digits, some odd frequencies defeat averaging over a few final slots despite small full-period mean squares. A still unproved decay estimate averaged over shifts would imply almost-sure binary normality.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/gf-601-625.md#gf-612) · proof: [phase83/Primes](../../../notes/phase83/Primes/README.md), [phase83/Results.md](../../../notes/phase83/Results.md)
 

@@ -76,7 +76,7 @@ Reproducible experiments apply the repository’s constants to numerical integra
 
 ### GF-277 · All-modulus density classification of Stern partial sums H(n) mod d and single- and multi-clock polynomial-gap Stern digit and discrepancy laws
 
-For Stern’s sequence, the partial sums have a natural density in every residue class modulo every d and are uniformly distributed exactly when d is coprime to 6. Certain series with widely spaced Stern digits then have computable word laws.
+The partial sums of Stern’s sequence have natural densities in each residue class modulo d, uniform exactly when d is coprime to 6. Certain series with widely spaced Stern coefficients have computable word frequencies.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-276-300.md#gf-277) · proof: [phase42/w1-wildcard-astra.md](../../../notes/phase42/w1-wildcard-astra.md), [phase42/r3-review-dghw-sonnet.md](../../../notes/phase42/r3-review-dghw-sonnet.md), [phase42/w3-cross-track-exploitation-astra.md](../../../notes/phase42/w3-cross-track-exploitation-astra.md), [phase42/r7-review-w3-util-gemini.md](../../../notes/phase42/r7-review-w3-util-gemini.md), [phase42/r8-review-lean-sonnet.md](../../../notes/phase42/r8-review-lean-sonnet.md)
 
@@ -108,7 +108,7 @@ Let d be coprime to b with no prime factor p for which b has a power-of-two orde
 
 ### GF-291 · Exact discrepancies of the Period-Doubling, Mephisto Waltz, Tribonacci and Baum–Sweet constants and the Sturmian plateau separation P_2 ⊊ P_3 via the algorithmic finite-depth endpoint criterion
 
-Limiting discrepancies are determined for the Period-Doubling, Mephisto Waltz, Tribonacci and Baum–Sweet constants, with further results on Sturmian constants. For instance, the Baum–Sweet constant has discrepancy 1 in every base.
+For each integer base b, the real formed by reading the Baum–Sweet sequence as base-b digits has limiting discrepancy 1 in that base. The same analysis gives exact discrepancies for the Period-Doubling, Mephisto Waltz and Tribonacci sequences in their construction bases.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-291) · proof: [phase43/w1-automata-discrepancy-gemini.md](../../../notes/phase43/w1-automata-discrepancy-gemini.md), [phase43/r4-review-ef-sol.md](../../../notes/phase43/r4-review-ef-sol.md)
 
@@ -228,7 +228,7 @@ Given suitable cyclic rational templates of exact orders k and k+1, sparse radix
 
 ### GF-366 · One-sided factorial carry corridor for Erdős problem 68
 
-For the sum of reciprocals of factorials minus one starting at n = 2, rationality is equivalent to eventual equality of the sum with the first multiple of the reciprocal of N factorial above its partial sum through n = N.
+Sum the reciprocals of n factorial minus one over n ≥ 2. The sum is rational exactly when, for every large N, it equals the smallest multiple of the reciprocal of N factorial strictly greater than the partial sum through N.
 
 **Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-366) · proof: [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
@@ -236,7 +236,7 @@ For the sum of reciprocals of factorials minus one starting at n = 2, rationalit
 
 ### GF-367 · Adjustable factorial lookahead characterizes rationality
 
-For the sum of reciprocals of n factorial plus bounded integers bₙ, denominators nonzero, rationality is equivalent to passing, on suitably spaced N, an error test comparing a longer partial sum with the first multiple of the reciprocal of N factorial above the Nth one.
+For reciprocals of factorials with bounded integer shifts and nonzero denominators, rationality is equivalent to eventually passing a finite error test along suitably spaced cutoffs. It compares a tail-corrected partial sum to the next point on the factorial grid.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-367) · proof: [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md)
 
@@ -316,7 +316,7 @@ For every K ≥ 2 there is an irrational whose binary digits are uniform for sin
 
 ### GF-423 · Higher-order rational corridors for factorial denominators
 
-For the sum of reciprocals of factorials minus one, rationality is equivalent to success of higher-order rational tests on suitably spaced cuts. Infinitely many short blocks hold any fixed number of primes each dividing one term there, but irrationality stays open.
+For each integer n from two onward, subtract one from its factorial and take the reciprocal. If the sum is rational, all late admissible cuts pass the approximation test, and nested successes with the required shrinking errors and lattice spacing imply rationality.
 
 **Paper proof** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-401-425.md#gf-423) · proof: [phase46/w1-o-external-problems-sol.md](../../../notes/phase46/w1-o-external-problems-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md)
 

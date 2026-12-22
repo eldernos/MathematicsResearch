@@ -148,7 +148,7 @@ For x and β both above 1, the greedy base-β expansion of x starts with 10 and 
 
 ### GF-597 · Matched-height radical bases: counting exponent 2, Farey-neighbour impossibility for powers, Liouville separation and reflection disambiguation
 
-For fixed integer k ≥ 2, the degree-k roots of positive rationals in a fixed interval above 1 with primitive minimal polynomial height at most T number asymptotically a positive constant times T². No distinct positive rational ℓth powers with ℓ ≥ 2 are Farey neighbours.
+Fix k ≥ 2 and a bounded open interval above one. The number of reals there with primitive minimal polynomial qXᵏ−p for positive integers p,q with p ≤ T is asymptotic to a positive constant times T².
 
 **Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-597) · proof: [phase80/Bases](../../../notes/phase80/Bases/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 

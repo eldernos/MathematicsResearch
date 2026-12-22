@@ -188,7 +188,7 @@ For any binary expansion, the empirical distribution of n-bit words at N starts 
 
 ### CC-73 · Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling
 
-In an independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) plus 3⁻⁷, with high probability all prefixes from 5 × 10¹⁰ have 10-bit total variation at most 0.01 from the model law. Transfer to the sum uses an unrefereed preprint; an effective onset there is open.
+In the independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) plus 3⁻⁷, with high probability all prefixes from 5 × 10¹⁰ have 10-bit total variation error at most 0.01. This transfer to the actual sum needs an effective orbit estimate missing from Ringer’s unrefereed preprint.
 
 **Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/cc-51-75.md#cc-73) · proof: [phase81/Rates](../../../notes/phase81/Rates/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
 
@@ -276,7 +276,7 @@ For B = 2ᵏ with k ≥ 1, sum 1/(Bⁿ−1) over all positive n or just odd n, o
 
 ### GF-65 · Optimal single-source CRT disjunctivity ((1 + ε)/k L² log L), unconditional positive lower word density, E^*(4) collisions ≫ N/(log N)^6 without Maynard–Tao, explicit k_0 = 17 for D^+(E_+(2^k); 2) < 1, base-128 E_+(8) barrier, and asymmetric (1, m) Lambert transfer
 
-For three families of Lambert sums in base 2 to the power k, each binary word has positive lower frequency once k is large enough for that word. Written sieve proofs give this; there is no single threshold for all words and no normality claim.
+For B=2ᵏ, sum 1/(Bⁿ−1) over positive n or just odd n, or sum 1/(Bⁿ+1) over positive n. Each fixed binary word has positive lower frequency in all three sums for sufficiently large k, with the threshold allowed to depend on the word.
 
 **Paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-65) · proof: [phase27/lambert-frontier-continuation.md](../../../notes/phase27/lambert-frontier-continuation.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -292,7 +292,7 @@ Lean proves that for every k at least 3, the sum of 1/(2ᵏⁿ+1) over positive 
 
 ### GF-69 · Intrinsic Lambert classifications: E^*(4) simple nonnormality (preprint-dependent) & all-prefix −c/(log N)^6 bound, k_0 = 16 for E_+(2^k), lowered word thresholds, moving windows to a > 6/25 and 1/5, and infinite odd-base prime-discriminant families
 
-For k at least 16, the binary discrepancy of the sum of 1/(2ᵏⁿ+1) stays between 0 and 1, away from both, in the limit, by a written sieve proof. A separate simple-nonnormality claim for a squarefree-index Lambert sum on dyadic scales relies on an unrefereed preprint.
+For B = 2ᵏ with integer k ≥ 16, the binary discrepancy of the sum of 1/(Bⁿ+1) over positive n has positive lower limit and upper limit below 1. A separate simple-nonnormality result for the squarefree-index sum of 1/(4ⁿ−1) uses an unrefereed preprint.
 
 **Paper proof** · [Phase 28](../phases.md#phase-28) · [statement, scope and proofs](../id/gf-51-75.md#gf-69) · proof: [phase28/lambert-intrinsic-classifications.md](../../../notes/phase28/lambert-intrinsic-classifications.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -332,7 +332,7 @@ In the binary expansion of the sum of 1/(4ⁿ−1), the words 01 and 10 each hav
 
 ### GF-107 · All-alignment zero-word bounds for ordinary Lambert values
 
-For the sum of 1/(2ᵏⁿ−1) with k at least L+1, the binary word of L zeros has lower frequency at least 1−(L+0.436088)/k. In base 64 the word 0000 has lower frequency at least 0.260666.
+For B = 2ᵏ and the sum of 1/(Bⁿ−1) over positive n with k ≥ L+1, the binary word of L zeros has lower frequency at least 1−(L+0.436088)/k. For the sum with denominator 64ⁿ−1, the binary word 0000 has lower frequency at least 0.260666.
 
 **Paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-107) · proof: [phase31/lambert-reciprocal.md](../../../notes/phase31/lambert-reciprocal.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -404,7 +404,7 @@ For each of two specified midpoint families of the signed Lambert sum E₊(8), s
 
 ### GF-127 · Reconstructed positive lower word frequencies for ordinary E(2)
 
-For the Erdős–Borwein constant, fix a binary word and an exponent a above 7/12 and at most 1. In every late window starting at N of length from N to the power a up to N, the fraction of starts of complete occurrences is bounded away from zero, as in an unrefereed claim.
+A written reconstruction of an unrefereed claim gives each fixed binary word a positive lower frequency in the Erdős–Borwein constant, uniformly over sufficiently late windows starting at N of length Nᵃ to N for fixed a above 7/12 and at most 1.
 
 **Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-126-150.md#gf-127) · proof: [phase33/mira-audit.md](../../../notes/phase33/mira-audit.md), [phase33/reviews/mira-signed.md](../../../notes/phase33/reviews/mira-signed.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -596,7 +596,7 @@ For every θ between 0 and 1, a family of marked Lambert series has a symbolic l
 
 ### GF-209 · Signed Lambert simple nonnormality for E₊(2^k) (k ≥ 17), E₊*(2^k) (k ≥ 15), E₊*(8) in every base 2^ℓ (ℓ ≥ 2) and E₊(8) in every base 2^ℓ (ℓ ≥ 8)
 
-The sum of 1/(Bⁿ+1) over positive n, with B = 2ᵏ, is simply nonnormal in binary for every integer k ≥ 17. With the sum restricted to squarefree n, the threshold is k ≥ 15.
+The sum of 1/(Bⁿ+1) over positive n is simply nonnormal in binary for B = 2ᵏ with integer k ≥ 17. Restricting n to squarefree integers gives binary simple nonnormality for k ≥ 15 and, at B = 8, simple nonnormality in every base 2ˡ with integer l ≥ 2.
 
 **Lean-supported paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-209) · proof: [phase38/w3-lambert-exploitation-sol.md](../../../notes/phase38/w3-lambert-exploitation-sol.md), [phase38/w1-lambert-closure-sol.md](../../../notes/phase38/w1-lambert-closure-sol.md), [phase38/reviews/r6-w3-lambert-sonnet.md](../../../notes/phase38/reviews/r6-w3-lambert-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -652,7 +652,7 @@ Among stationary integer column-load models meeting the tested squarefree Lamber
 
 ### GF-230 · Ordinary Lambert E(4), E(8), E(16): sharpened discrepancy ceilings, E(4) carry floor 6.637 × 10^(−12), packed-residue entropy and stationary barriers
 
-For ordinary Lambert series at parameters 4, 8 and 16, the upper binary interval discrepancies are at most 0.873994321622952, 0.815649906271320 and 0.797087898843704, respectively.
+For the sums of the reciprocals of (Bⁿ minus one) over positive n with B = 4, 8 and 16, upper binary interval discrepancies are at most 0.873994321622952, 0.815649906271320 and 0.797087898843704, respectively.
 
 **Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-230) · proof: [phase40/w1-ordinary-lambert-sol.md](../../../notes/phase40/w1-ordinary-lambert-sol.md), [phase40/w3-cross-track-exploitation-astra.md](../../../notes/phase40/w3-cross-track-exploitation-astra.md), [phase40/reviews/r2-astra-lambert-euler-sonnet.md](../../../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md), [phase40/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase40/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -668,7 +668,7 @@ Every limiting base-16 prefix digit distribution of the sum of 1/(8ⁿ+1) has to
 
 ### GF-252 · All-period octal separate-source price obstruction: any universal separate-source lower test uses at most 98 percent of the arithmetic budget; pair matching saves more than 2.01 × 10⁻²⁸ per octal digit
 
-For a signed Lambert series in base 8, any lower test that prices each source term separately uses at most 98 percent of the available budget. Matching pairs of terms saves a little more, but simple normality of the series stays open.
+For the octal digits of the Lambert sum of 1/(8ⁿ+1), every universal cost test that prices signed sources separately reaches at most 98 percent of the required budget. Pairing sources saves more than 2.01 × 10⁻²⁸ per octal digit, with simple normality still open.
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-252) · proof: [phase41/w1-signed-octal-binary-astra.md](../../../notes/phase41/w1-signed-octal-binary-astra.md), [phase41/w3-cross-track-exploitation-astra.md](../../../notes/phase41/w3-cross-track-exploitation-astra.md), [phase41/reviews/r2-astrasol-part1-sonnet.md](../../../notes/phase41/reviews/r2-astrasol-part1-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -676,7 +676,7 @@ For a signed Lambert series in base 8, any lower test that prices each source te
 
 ### GF-253 · Critical squarefree Lambert value E∗(2): upper binary discrepancy D⁺ ≤ 0.996864033, gap family 10^g 1 for g < 476, boundary-flux transport and growing-width total variation separation
 
-For the sum of μ(n)²/(2ⁿ−1), the binary upper discrepancy is at most 0.996864033, and the words 1, then g zeros, then 1, for g at least 1 and below 476 taken together have positive lower frequency. This does not decide whether the number is normal.
+For the sum of 1/(2ⁿ−1) over positive squarefree n, upper binary discrepancy is at most 0.996864033. The words formed by two ones with g zeros between them, for 1 ≤ g below 476, have positive combined lower frequency.
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-253) · proof: [phase41/w3-cross-track-exploitation-astra.md](../../../notes/phase41/w3-cross-track-exploitation-astra.md), [phase41/w1-lambert-residues-sol.md](../../../notes/phase41/w1-lambert-residues-sol.md), [phase41/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase41/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -692,7 +692,7 @@ The sum of μ(n)²/(2ⁿ−1) has binary upper discrepancy at most 0.994440814, 
 
 ### GF-274 · Signed Lambert virtual-band mark clamping, 450× stronger coupled source-disjoint octal recoding, fixed-stretch Fourier convergence criterion and multi-block pricing minimality
 
-In two signed Lambert series families, binary upper bounds on digit frequency are sharpened and pair savings in the octal case improved. Convergence of the limiting word laws and simple nonnormality of the octal series remain open.
+For the sum of 1/(Bⁿ+1) over positive n, the upper binary ones frequency is at most 0.502541799 at B = 2 to the power 15. Restricting n to squarefree integers gives an upper bound of 0.506904887 at B = 2 to the power 14.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-251-275.md#gf-274) · proof: [phase42/w1-lambert-astra.md](../../../notes/phase42/w1-lambert-astra.md), [phase42/r5-review-lambert-gemini.md](../../../notes/phase42/r5-review-lambert-gemini.md), [phase42/w3-cross-track-exploitation-astra.md](../../../notes/phase42/w3-cross-track-exploitation-astra.md), [phase42/r7-review-w3-util-gemini.md](../../../notes/phase42/r7-review-w3-util-gemini.md), [phase42/r8-review-lean-sonnet.md](../../../notes/phase42/r8-review-lean-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -724,7 +724,7 @@ In the binary Lambert column model, leftward motion of units changes the nominal
 
 ### GF-329 · Physical displacement and supply obstructions for the seven-unit octal packet
 
-At stretch three, a source-disjoint packing of the negative seven-unit octal packets with length parameter at least 11 yields at most 7/60 units of credit per octal digit.
+For the sum of reciprocals of 8ⁿ plus one, disjoint groups of the specified seven-unit octal saving pattern earn at most 7/60 per octal digit if each group uses at least fifteen negative sources.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-329) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -732,7 +732,7 @@ At stretch three, a source-disjoint packing of the negative seven-unit octal pac
 
 ### GF-330 · One Fejér-weighted Fourier projection tests signed binary first-order balance
 
-For the signed binary Lambert rule, if the seam and absolute mark estimates hold, one iterated Fejér-weighted imaginary Fourier projection tests whether the ones frequency converges and whether its limit is one half.
+For a signed binary Lambert sum, a Fejér-weighted Fourier statistic detects convergence of the ones frequency and whether it tends to one half. This requires control of the truncation error and zero mass at the two digit boundaries in every limiting orbit law.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-330) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -740,7 +740,7 @@ For the signed binary Lambert rule, if the seam and absolute mark estimates hold
 
 ### GF-331 · Raw collisions control fixed-order completed binary entropy
 
-In a stationary joint prefix law for the critical binary Lambert model, a raw log collision deficit sublinear in width along an unbounded sequence of widths forces the completed law to be fair. Conversely, fairness bounds the raw deficit by a logarithm of width.
+For a stationary limit of the squarefree binary Lambert model, a sublinear collision entropy deficit for packed raw counts along unbounded widths forces the completed digits to be independent fair bits. Such a fair law also bounds the raw deficit by a logarithm of width.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-331) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

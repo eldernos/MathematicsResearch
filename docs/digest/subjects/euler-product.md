@@ -12,7 +12,7 @@ Euler’s cubed binary product contains all 32 five-bit words by digit 251, but 
 
 ### GF-442 · Exact binary word-coverage classification for Euler's cube
 
-In the first N fractional bits of the cube of Euler’s product at 1/2, the largest length for which every binary word occurs grows like half of log₂ N. The difference from half of log₂ N has upper and lower limits 1/2 and −1/2.
+For the cube of Euler’s product at 1/2, Lean verifies that the longest length for which every word occurs in the first N bits is half of log₂ N up to bounded error. A paper argument gives limsup 1/2 and liminf −1/2 for that error.
 
 **Lean-supported paper proof** · [Phase 47](../phases-2.md#phase-47) · [statement, scope and proofs](../id/gf-426-450.md#gf-442) · proof: [phase47/w1-c-euler-cube-coverage-sonnet.md](../../../notes/phase47/w1-c-euler-cube-coverage-sonnet.md), [phase47/w2-c-euler-general-audit-sol.md](../../../notes/phase47/w2-c-euler-general-audit-sol.md), [phase47/r4-review-lean-sonnet.md](../../../notes/phase47/r4-review-lean-sonnet.md), [phase48/w1-a-euler-exact-audit-sonnet.md](../../../notes/phase48/w1-a-euler-exact-audit-sonnet.md), [phase48/r-a-review-euler-opus.md](../../../notes/phase48/r-a-review-euler-opus.md), [phase48/r-jacobi-review-opus.md](../../../notes/phase48/r-jacobi-review-opus.md)
 
@@ -124,7 +124,7 @@ Apply q times differentiation in q to Euler’s product and to its cube, then ev
 
 ### GF-239 · Euler-square 0.114825295084 barrier anatomy, Serre-list lacunary support catalogue, 8× sharper CM prime-subseries thresholds and η(12τ)² prime-subseries enclosure [1/16, 15/16]
 
-Bombieri–Davenport estimates bound the lower and upper binary digit frequencies of the prime subseries of η(12τ)² between 1/16 and 15/16. A separate Euler-square analysis uses a Matomäki–Radziwiłł preprint.
+For the prime-index q-series of η(12τ)² at q equal to one half, prime-pair estimates bound both binary digit frequencies between 1/16 and 15/16 in the lower and upper limits. A separate Euler-square analysis uses a Matomäki–Radziwiłł preprint.
 
 **Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-239) · proof: [phase40/w1-euler-modular-sonnet.md](../../../notes/phase40/w1-euler-modular-sonnet.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md) · benchmark: [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-12 Integer-coefficient weight-one modular forms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -132,7 +132,7 @@ Bombieri–Davenport estimates bound the lower and upper binary digit frequencie
 
 ### GF-334 · Euler prime-power obstructions and completed-tail balance reduction
 
-If b generates the units modulo an odd prime power pᵃ and bᵏ divides p−1, the length-k digit law of each Euler or Euler-cube polynomial operator mixes the uniform law with positive mass on the all-zero and all-(b−1) words.
+If b generates the units modulo an odd prime power pᵃ and bᵏ divides p−1, apply a nonzero integer polynomial in q d/dq to Euler’s product or its cube, evaluate at 1/b and divide by pᵃ. The length-k word law mixes uniformity with positive mass on the two extreme words.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-334) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

@@ -134,7 +134,7 @@ related = ["AC-01", "AC-03"]
 [[result]]
 id = "AC-05"
 title = "Exact rational discrepancy certificates for prime-restricted logarithmic series"
-blurb = "Sum 1/(mˢ bᵐ) over positive m whose prime factors lie in a fixed finite set, with integer s ≥ 1. A residue test at a listed prime coprime to b bounds upper discrepancy by a prefix maximum of a failed-cell formula, and arbitrarily small such bounds imply normality in base b."
+blurb = "Sum 1/(mˢ bᵐ) over positive m supported on a fixed finite prime set, with integer s ≥ 1. If the fraction of cells failing a residue test at a listed prime coprime to b can be made arbitrarily small by choosing the precision, the sum is normal in base b."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["every-prefix"]

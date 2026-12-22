@@ -36,7 +36,7 @@ In the binary Taylor series for ln two, strip all factors from a fixed finite se
 
 ### GF-326 · Cap-two profiles and packet popcounts allow opposite digit bias
 
-Repeat a dyadic digit pattern consisting of 2, then a ones, a zero and b ones, with a,b ≥ 1, to obtain ones frequency (a+1)/(a+b+2) after carries. Swapping a and b preserves the support profile and packet popcounts while reversing any strict bias.
+Repeat coefficient blocks consisting of 2, then a ones, a zero and b ones, with a,b ≥ 1, in a binary series. After carries the ones frequency is (a+1)/(a+b+2), and swapping a and b keeps the nonzero positions and individual coefficient bit counts while reversing a strict bias.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-326) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -156,7 +156,7 @@ Start with a uniform density on a single interval specified by N binary digits a
 
 ### GF-401 · Run-length constraints force only logarithmic transition order
 
-If successive binary digit-change positions satisfy pᵢ₊₁ ≤ νpᵢ+C with ν greater than 1, their count through N is at least the base-ν logarithm of N minus a constant. The stream with ones only at powers of three attains logarithmic order and has upper discrepancy 1.
+If a binary stream changes digits infinitely often and successive change positions obey pᵢ₊₁ ≤ νpᵢ+C with ν above 1, their count through N is at least log base ν of N minus a constant. Ones only at powers of three give logarithmic order and upper discrepancy 1.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-401-425.md#gf-401) · proof: [phase45/w1-abc-alternative-sonnet.md](../../../notes/phase45/w1-abc-alternative-sonnet.md), [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/r5-review-abc-w2-sol.md](../../../notes/phase45/r5-review-abc-w2-sol.md)
 

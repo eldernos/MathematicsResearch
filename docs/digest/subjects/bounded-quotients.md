@@ -28,7 +28,7 @@ A written proof gives a computable transcendental x with all continued-fraction 
 
 ### GF-101 · Uniform relative cap-two selection and a computable real closed field tower
 
-For a computably presented real closed field, an algorithm picks a computable transcendental with partial quotients 1 or 2 whose new algebraic elements are normal in every base. Iterating gives a computable field tower of infinite transcendence degree.
+Given a computably presented real closed field K with a uniformly computable real embedding, an algorithm selects a computable x transcendental over K with partial quotients 1 or 2. Every real algebraic over K(x) outside K is normal in every integer base.
 
 **Paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-101) · proof: [phase31/cap-two-fields.md](../../../notes/phase31/cap-two-fields.md), [phase31/reviews/relative-selection.md](../../../notes/phase31/reviews/relative-selection.md), [phase31/reviews/field-tower.md](../../../notes/phase31/reviews/field-tower.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -36,7 +36,7 @@ For a computably presented real closed field, an algorithm picks a computable tr
 
 ### GF-126 · Quantitative joint discrepancy in a computable cap-two field
 
-In a computably presented real closed field of infinite transcendence degree, every tuple rationally independent modulo real algebraic numbers is jointly normal in every integer base. The discrepancy rate uses Li’s published estimate with non-effective constants.
+There exists a computably presented real closed field of infinite transcendence degree in which every tuple linearly independent over the rationals modulo real algebraic numbers is jointly normal in every integer base. The rate uses Li’s non-effective estimate.
 
 **Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-126-150.md#gf-126) · proof: [phase33/cap-two.md](../../../notes/phase33/cap-two.md)
 
@@ -100,7 +100,7 @@ Lean checks elementary counts of modular inverse pairs in a horizontal strip and
 
 ### GF-102 · Joint uniformity and sharp continued-fraction bounds at cap two
 
-For suitably independent tuples from the computable fields at partial-quotient bound 2, the digit orbits are jointly uniform in every integer base. Lean checks the transfer and independence steps; the field construction and sharp bounds are written proofs.
+In the constructed computable fields with generators of partial quotients at most 2, tuples linearly independent over the rationals modulo real algebraic numbers are jointly uniform in every integer base. Lean checks the transfer and independence steps.
 
 **Lean-supported paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-102) · proof: [phase31/cap-two-fields.md](../../../notes/phase31/cap-two-fields.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -108,7 +108,7 @@ For suitably independent tuples from the computable fields at partial-quotient b
 
 ### GF-150 · Higher-moment discrepancy bounds and computable coefficient type in cap-two fields
 
-In a computably presented real closed field, each d-tuple rationally independent modulo real algebraic numbers has discrepancy O((log N)ᵈ√(log log N)/√N) in every integer base, using Li’s published estimate with non-effective constants.
+One can construct a computably presented real closed field where each fixed d-tuple rationally independent modulo real algebraic numbers has discrepancy O((log N)ᵈ√(log log N)/√N) in every integer base. The proof uses Li’s estimate with non-effective constants.
 
 **Paper proof** · [Phase 34](../phases.md#phase-34) · [statement, scope and proofs](../id/gf-126-150.md#gf-150) · proof: [phase34/constructive-normality.md](../../../notes/phase34/constructive-normality.md)
 
@@ -116,7 +116,7 @@ In a computably presented real closed field, each d-tuple rationally independent
 
 ### GF-152 · Direct rectangle moments remove the harmonic logarithms in a cap-two field
 
-In a computably presented field, each fixed tuple rationally independent modulo real algebraic numbers has joint rectangle discrepancy O(√((1+log log(4N))/N)) in every integer base. The proof uses Li’s published estimate with non-effective constants.
+A computably presented field can be chosen so that each fixed tuple rationally independent modulo real algebraic numbers has joint rectangle discrepancy O(√((1+log log(4N))/N)) in every integer base. The proof uses Li’s estimate with non-effective constants.
 
 **Paper proof** · [Phase 34](../phases.md#phase-34) · [statement, scope and proofs](../id/gf-151-175.md#gf-152) · proof: [phase34/rectangle-followup.md](../../../notes/phase34/rectangle-followup.md)
 
@@ -132,7 +132,7 @@ Using Li’s estimate, a computably presented field gives tuples rationally inde
 
 ### GF-242 · Cap-two individual-window logarithmic raw lower bound through M ≤ T/4, reciprocal Stoneham √3/2 obstruction, weighted-cube deficits and all-orders logarithmic signed cubic cancellation
 
-In a computable real closed field built from selected continued fractions with digits 1 and 2, each transcendental element in each base has a window of every length M≤T/4 within T shifts with raw discrepancy at least a constant times min(M, log T) for large T.
+In a computable real closed field generated by selected continued fractions with digits 1 and 2, take a transcendental element in any base. For large T and each M ≤ T/4, some length-M window among the first T shifts has raw discrepancy at least a constant times min(M, log T).
 
 **Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-242) · proof: [phase40/w1-cyclotomic-classical-sol.md](../../../notes/phase40/w1-cyclotomic-classical-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -140,7 +140,7 @@ In a computable real closed field built from selected continued fractions with d
 
 ### GF-262 · Unpaired bounded continued fractions and cap-M Fourier decay via Li's Theorem 1.5: the two-step bridge, prescribed windows and the dimension of ν
 
-Using a Fourier decay theorem of Li for stationary measures, continued fractions with bounded partial quotients and unpaired digits acquire decay in prescribed digit windows. The resulting rates and thresholds are not effective.
+Li’s theorem gives polynomial Fourier decay for the distributions arising from independently chosen bounded continued-fraction digits, also for analytic phase functions used to study prescribed windows. The analytic constants and thresholds are ineffective.
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-262) · proof: [phase41/s0-captwo-audit-sol.md](../../../notes/phase41/s0-captwo-audit-sol.md), [phase41/s0-captwo-crossapp-sonnet.md](../../../notes/phase41/s0-captwo-crossapp-sonnet.md), [phase41/w3-cross-track-exploitation-astra.md](../../../notes/phase41/w3-cross-track-exploitation-astra.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -148,6 +148,6 @@ Using a Fourier decay theorem of Li for stationary measures, continued fractions
 
 ### GF-340 · Rationally related cap-M clocks and an almost-sure rate
 
-For Bernoulli continued-fraction digits on a finite alphabet of at least two positive integers, real analytic observables at shifts ⌊λᵢn⌋+hᵢ with positive rational λᵢ are almost surely jointly uniform if no effective-base group has a nontrivial constant rational combination.
+For independent bounded continued-fraction digits with at least two possible digits, analytic observables sampled at rationally related shift rates are almost surely jointly uniform modulo one if no nontrivial rational combination within an equal-growth group is constant.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-340) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md)

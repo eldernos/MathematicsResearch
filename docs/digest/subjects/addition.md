@@ -68,7 +68,7 @@ For a nonzero integer m whose largest off-base divisor is m₀, if the discrepan
 
 ### GF-197 · Finite-window entropy triangle and entropy approximation with quantitative floors
 
-For x = y + z in any integer base, on any common finite set of starts the entropy of the length-L blocks of y is at most the sum of those for x and z plus ln 2. The related dimension inequalities appear in a Bergelson–Downarowicz preprint.
+For x = y + z in any integer base, on any common nonempty finite set of starts the entropy of the length-L blocks of y is at most the sum of those for x and z plus ln 2. The related dimension inequalities appear in a Bergelson–Downarowicz preprint.
 
 **Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-176-200.md#gf-197) · proof: [phase38/w1-collective-remainder-sonnet.md](../../../notes/phase38/w1-collective-remainder-sonnet.md), [phase38/w2-synthesis-literature-sonnet.md](../../../notes/phase38/w2-synthesis-literature-sonnet.md)
 
@@ -100,6 +100,6 @@ For m decompositions of the same real into a head and a tail, take r integer lin
 
 ### GF-218 · Isometric Hamming-cube slice heads, continuum non-separability of (ℝ/D_b, d_b), splice convergence and cyclic-tiling barrier
 
-In each base, a continuum of normal numbers has pairwise distance 1/2 when distance is strong finite-state dimension of the difference. The related deterministic-product counterexample uses the Bergelson–Downarowicz preprint.
+In each base there is a continuum of normal numbers whose pairwise differences have strong finite-state dimension 1/2. A separate result from the Bergelson–Downarowicz preprint gives two numbers of binary dimension zero whose product is binary normal.
 
 **Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-218) · proof: [phase39/w1-entropy-rank-sonnet.md](../../../notes/phase39/w1-entropy-rank-sonnet.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md)

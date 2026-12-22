@@ -1122,7 +1122,7 @@ def build_status_block(results, entries, phases):
     latest, as_of = facts["latest"], facts["as_of"]
     parts = [f"{facts['results']} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
              f"{facts['declarations']:,} Lean theorems and lemmas ([directory](docs/theorems.md))",
-             f"{facts['preprints']} preprints posted on alphaXiv ([papers](#research-papers))",
+             f"{facts['preprints']} preprints in the archived alphaXiv ledger ([papers](#research-papers))",
              f"research through {latest['title']} ([chronology](docs/chronology.md))"]
     if as_of:
         parts.append(f"benchmark statuses as of {as_of} ([benchmarks](docs/benchmarks/progress.md))")

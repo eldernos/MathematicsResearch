@@ -52,7 +52,7 @@ For a monic irreducible integer quadratic with real roots, count fractional bina
 
 ### GF-551 · Reflected-quadratic clipped hole reduction and disjoint post-gap demand ≥ (2/3 − o(1)) G_long (Ridout upgrade 2 − o(1)), plus simultaneous ternary outer-digit runs for √2 and φ and one-trit precision obstruction (BA-296, BA-297)
 
-For √2 and φ separately, every large H has a ternary 1 after ⌊log₃(H)/5⌋ and by H, or a run of at least a constant times H to the power five eighths cuts below H where both outer counts at cut t exceed √(4t/π). Recurrence of 1 remains open.
+For √2 and the golden ratio separately, every large H gives either a ternary 1 after ⌊(log₃ H)/5⌋ and by H, or a run of consecutive prefix lengths t ≤ H where zeros and twos each occur more than √(4t/π) times. The run length is at least a constant times H raised to five eighths.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-551-575.md#gf-551) · proof: [phase64/w1-q1-reflected-quad-astra.md](../../../notes/phase64/w1-q1-reflected-quad-astra.md), [phase64/r1-q1-reflected-quad-review-opus.md](../../../notes/phase64/r1-q1-reflected-quad-review-opus.md), [phase64/w1-t-ternary-quad-astra.md](../../../notes/phase64/w1-t-ternary-quad-astra.md), [phase64/r1-t-ternary-review-opus.md](../../../notes/phase64/r1-t-ternary-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -116,7 +116,7 @@ For specified powers-of-two orbits of √2, √3 and the golden ratio, the gaps 
 
 ### GF-105 · Spacing of actual quadratic return defects
 
-For powers-of-two orbits of √2, √3 and the golden ratio, the integer norm defects in the specified ranges are distinct, so a window of H integers holds only about H over the square root of log H of them. Strict discrepancy remains open.
+For the doubling orbits of √2, √3 and the golden ratio, absolute norm defects are distinct within each specified index shell. Any interval of H integers contains at most O(H/√log(2H)) such defects from that shell.
 
 **Paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-105) · proof: [phase31/classical-innovation-frontiers.md](../../../notes/phase31/classical-innovation-frontiers.md)
 
@@ -252,6 +252,6 @@ For 2 − √2 and 2 minus the golden ratio, the total weight of gaps passing th
 
 ### GF-554 · Higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet–Abel & β_d > 1 bounds for BC-05/BC-06/BC-07, 63/63 Rivoal binary class-S quadratic crossover closure, and universal non-monic binary N^{1/4} overshoot
 
-For ∛2, the plastic constant and √2+√3, unconditional lower bounds are proved for the lower limits of the counts of nonzero binary and decimal digits scaled by N to the reciprocal of the algebraic degree. Positive digit density remains open.
+For ∛2, the plastic constant and √2+√3, let d be the algebraic degree. In binary and decimal, the number of nonzero digits in the first N fractional places is at least a positive constant times the dth root of N for all large N, leaving positive density open.
 
 **Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-551-575.md#gf-554) · proof: [phase64/w1-wc-wildcard-neon.md](../../../notes/phase64/w1-wc-wildcard-neon.md), [phase64/r1-wc-wildcard-review-opus.md](../../../notes/phase64/r1-wc-wildcard-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)

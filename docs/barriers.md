@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 337 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 85; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 339 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 86; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 114 |
-| [Limitations of the available information](#information-limitation) | 137 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 115 |
+| [Limitations of the available information](#information-limitation) | 138 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2163,6 +2163,25 @@ The 337 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [LS-43](results.md#ls-43)
 - **Benchmarks:** [BC-09](constants/bc-09.md)
 - **Sources:** [README.md](../notes/phase84/Thin/README.md) · [checker.py](../notes/phase84/Thin/checker.py)
+
+<a id="ba-339"></a>
+
+### BA-339 · A shared magnitude bound cannot transfer cancellation to a complete allocation
+
+**Evidence:** Paper proof · **Target:** Vanishing averaged exponentials for ln 2, π² or ζ(3) by approximation with nearly complete selections.
+
+**Blocked mechanism.** Use a magnitude bound valid both for a selected coordinate and its difference from the total, then apply the direct common-prefix comparison.
+
+**Statement.** For every prefix length the resulting upper bound for the original normalized magnitude is at least one. The negative defect stays near phase zero through the very shifts used in the transfer.
+
+**Witness or bound.** The lower bound on the onset of such a magnitude estimate meets the upper endpoint of the range in which the comparison would help.
+
+**To bypass.** Distinguish the actual head from the negative defect or exploit signed cancellation outside the common prefix.
+
+- **Lean scope:** No formalization claimed.
+- **Results:** [LS-63](results.md#ls-63)
+- **Benchmarks:** [BC-09](constants/bc-09.md) · [BC-12](constants/bc-12.md) · [BC-22](constants/bc-22.md)
+- **Sources:** [README.md](../notes/phase86/Endpoints/README.md) · [checker.py](../notes/phase86/Endpoints/checker.py)
 
 <a id="information-limitation"></a>
 
@@ -4731,6 +4750,25 @@ The 337 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [LS-46](results.md#ls-46)
 - **Benchmarks:** [BC-09](constants/bc-09.md)
 - **Sources:** [README.md](../notes/phase85/Recombination/README.md) · [checker.py](../notes/phase85/Recombination/checker.py)
+
+<a id="ba-338"></a>
+
+### BA-338 · Prescribing a binary prefix while retaining two histories of reduced denominators
+
+**Evidence:** Paper proof · **Target:** Positive lower frequency of visits away from integer boundaries in the binary orbit of ln 2.
+
+**Blocked mechanism.** Use a fixed multiple of the cutoff length of exact updates, both denominator histories and all native low digits, allowing one common displacement at each scale.
+
+**Statement.** At every sufficiently large cutoff M equal to a power of three, any binary word of length at most (1−ε)M/ln 2 can be prescribed on the displaced endpoint and both final heads. The displacement can vary with the scale and word.
+
+**Witness or bound.** Universal prescription fails above (1+ε)M/ln 2 for any fixed ε positive. No assertion at equality.
+
+**To bypass.** Use exact initialization at zero or control the displacement across scales and still prove a count on the unshifted orbit.
+
+- **Lean scope:** No formalization claimed.
+- **Results:** [LS-58](results.md#ls-58)
+- **Benchmarks:** [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase86/Logarithm/README.md) · [checker.py](../notes/phase86/Logarithm/checker.py)
 
 <a id="actual-restriction"></a>
 

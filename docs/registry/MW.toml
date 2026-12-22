@@ -117,7 +117,7 @@ related = ["MW-02", "LS-05"]
 [[result]]
 id = "MW-04"
 title = "Dense polynomial weights on power intervals"
-blurb = "For coprime integers b,c ≥ 2, sum P(n)/(cˢʲbⁿ) over positive n, with j the integer part of the base-c logarithm of n. The sum is normal in base b if P is a nonzero rational polynomial and s exceeds its degree."
+blurb = "For coprime integers b,c ≥ 2, sum P(n)/(cˢʲbⁿ) over positive n, with j the integer part of the base-c logarithm of n. The sum is normal in base b if P is a nonzero rational polynomial and s is an integer exceeding its degree."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -256,7 +256,7 @@ related = ["MW-01"]
 [[result]]
 id = "MW-08"
 title = "Joint uniformity at distinct orders on a common mask"
-blurb = "On one prime-power axis coprime to the base, the shifts of weighted series of distinct positive orders with polynomial numerators nonzero at zero are jointly uniform exactly when their common mask retains infinitely many powers."
+blurb = "On one prime-power axis coprime to the base, series of distinct positive integer orders with rational polynomial numerators nonzero at zero have jointly uniform shifts exactly when their common mask retains infinitely many powers."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]

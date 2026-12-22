@@ -21,7 +21,7 @@ Some registered results combine a proof in this repository with a theorem from a
 
 **Source:** [alphaXiv 2612.copeland-erdos-discrepancy (manuscript v1.1)](https://www.alphaxiv.org/abs/2612.copeland-erdos-discrepancy) · **Last checked:** 2026-12-22
 
-The title and author appear in the alphaXiv December 2026 submissions index. The archived upload copy in papers/public-2612/prime-decimal matches the recorded SHA-256. The individual page was inaccessible during this check.
+The title and author appear in the alphaXiv December 2026 submissions index. The archived upload copy in papers/public-2612/prime-decimal matches the recorded SHA-256. The record page was retrieved on 22 December 2026 and its PDF matches the archived SHA-256.
 
 **Results resting on it:** [CC-70](results.md#cc-70)
 

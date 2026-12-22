@@ -809,7 +809,7 @@ related = ["ST-12", "ST-13", "ST-20"]
 [[result]]
 id = "ST-29"
 title = "Removing full rectangles from the mixed-product discrepancy bound"
-blurb = "For the binary Stoneham product with parameters 3 and 5, upper limiting binary discrepancy is at most 0.37047223953703. Shifted prefixes containing a full rectangle of index pairs still retain a growing power of 3 in the denominator and are excluded from the failure count."
+blurb = "For the product of the binary Stoneham numbers with parameters 3 and 5, Lean bounds upper binary discrepancy by 0.37048 and a paper proof gives 0.37047223953703. When the retained index pairs form a full rectangle, the denominator retains a growing power of 3."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]

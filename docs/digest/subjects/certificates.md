@@ -12,7 +12,7 @@ Two incomplete views of the same expansion can force an exact word frequency eve
 
 ### GF-87 · Two calibrated frontiers force exact binary word frequencies
 
-Lean shows that two half-place binary approximation sequences with the same limit, one obeying a lower bound 2/5 and the other an upper bound 1/5 on certain increments, force the word 100 to have frequency 1/5 and the digit 1 frequency 2/5.
+Take two monotone half-place binary lower approximations to the same real. If increment 2 has lower frequency at least 2/5 in the first and triples 020, 021, 100 and 101 together have upper frequency at most 1/5 in the second, the real has frequencies 1/5 for 100 and 2/5 for 1.
 
 **Kernel-verified** · [Phase 30](../phases.md#phase-30) · [statement, scope and proofs](../id/gf-76-100.md#gf-87) · proof: [phase30/convergence-dynamics.md](../../../notes/phase30/convergence-dynamics.md)
 
@@ -84,7 +84,7 @@ For coprime b and c, exponential sums along base-b orbits of rationals with deno
 
 ### AC-05 · Exact rational discrepancy certificates for prime-restricted logarithmic series
 
-Sum 1/(mˢ bᵐ) over positive m whose prime factors lie in a fixed finite set, with integer s ≥ 1. A residue test at a listed prime coprime to b bounds upper discrepancy by a prefix maximum of a failed-cell formula, and arbitrarily small such bounds imply normality in base b.
+Sum 1/(mˢ bᵐ) over positive m supported on a fixed finite prime set, with integer s ≥ 1. If the fraction of cells failing a residue test at a listed prime coprime to b can be made arbitrarily small by choosing the precision, the sum is normal in base b.
 
 **Kernel-verified** · [Checkpoint 8](../phases.md#checkpoint-8) · [statement, scope and proofs](../id/ac-01-25.md#ac-05) · proof: [finite-support-discrepancy.md § partial certificates and unfinished scales](../../../notes/finite-support-discrepancy.md#partial-certificates-and-unfinished-scales), [results.md § quantitative discrepancy on finite prime supports](../../../notes/results.md#quantitative-discrepancy-on-finite-prime-supports)
 
@@ -124,7 +124,7 @@ Lean proves that if digit 1 has lower frequency at least α and visits to 3/16 i
 
 ### GF-81 · A global run-coverage test for binary discrepancy
 
-For irrational binary expansions, upper discrepancy below one is equivalent to a fixed shortfall in the share of positions covered by long runs. A product inequality that would give the bound 0.9999 for ln 2 is open.
+For an irrational binary expansion, upper discrepancy is below one exactly when, for some small positive fraction of the prefix length as a budget for run starts, the long runs selected within that budget leave a fixed positive fraction uncovered in all large prefixes.
 
 **Paper proof** · [Phase 29](../phases.md#phase-29) · [statement, scope and proofs](../id/gf-76-100.md#gf-81) · proof: [phase29/classical-targeted-frontiers.md](../../../notes/phase29/classical-targeted-frontiers.md)
 
@@ -292,7 +292,7 @@ If local models leave only a sublinear number of digits uncovered and both total
 
 ### GF-344 · Offline proof-accessibility frontiers, exact adapters and resource recovery
 
-Finite offline tests replayed exact certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. The suite passed all 112 arithmetic tests.
+Finite regression tests replayed certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. All 112 arithmetic tests passed on Hail, and on Windows 110 passed with two Linux-only tests skipped.
 
 **Finite certificate** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-344) · proof: [phase44/w1-engine-proof-accessibility-sol.md](../../../notes/phase44/w1-engine-proof-accessibility-sol.md), [phase44/engine-resource-ops.md](../../../notes/phase44/engine-resource-ops.md), [phase44/computational-research-handoff.md](../../../notes/phase44/computational-research-handoff.md), [phase44/r2-review-engine-sonnet.md](../../../notes/phase44/r2-review-engine-sonnet.md), [phase44/r6-review-track-t-sonnet.md](../../../notes/phase44/r6-review-track-t-sonnet.md), [docs/engine/capabilities.md](../../engine/capabilities.md)
 

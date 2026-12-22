@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 85"
+status_as_of = "Phase 86"
 category_count = 5
-record_count = 337
+record_count = 339
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -5427,3 +5427,35 @@ bypass_conditions = "Exploit exact numerator initialization across scales and ob
 evidence_level = "Paper proof"
 lean_scope = "No formalization claimed."
 sources = ["notes/phase85/Recombination/README.md", "notes/phase85/Recombination/checker.py"]
+
+[[barrier]]
+id = "BA-338"
+name = "Prescribing a binary prefix while retaining two histories of reduced denominators"
+category = "information_limitation"
+registry_ids = ["LS-58"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Positive lower frequency of visits away from integer boundaries in the binary orbit of ln 2."
+blocked_mechanism = "Use a fixed multiple of the cutoff length of exact updates, both denominator histories and all native low digits, allowing one common displacement at each scale."
+statement = "At every sufficiently large cutoff M equal to a power of three, any binary word of length at most (1−ε)M/ln 2 can be prescribed on the displaced endpoint and both final heads. The displacement can vary with the scale and word."
+witness_or_bound = "Universal prescription fails above (1+ε)M/ln 2 for any fixed ε positive. No assertion at equality."
+bypass_conditions = "Use exact initialization at zero or control the displacement across scales and still prove a count on the unshifted orbit."
+evidence_level = "Paper proof"
+lean_scope = "No formalization claimed."
+sources = ["notes/phase86/Logarithm/README.md", "notes/phase86/Logarithm/checker.py"]
+
+[[barrier]]
+id = "BA-339"
+name = "A shared magnitude bound cannot transfer cancellation to a complete allocation"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-63"]
+expansion_ids = []
+benchmarks = ["BC-09", "BC-12", "BC-22"]
+target_property = "Vanishing averaged exponentials for ln 2, π² or ζ(3) by approximation with nearly complete selections."
+blocked_mechanism = "Use a magnitude bound valid both for a selected coordinate and its difference from the total, then apply the direct common-prefix comparison."
+statement = "For every prefix length the resulting upper bound for the original normalized magnitude is at least one. The negative defect stays near phase zero through the very shifts used in the transfer."
+witness_or_bound = "The lower bound on the onset of such a magnitude estimate meets the upper endpoint of the range in which the comparison would help."
+bypass_conditions = "Distinguish the actual head from the negative defect or exploit signed cancellation outside the common prefix."
+evidence_level = "Paper proof"
+lean_scope = "No formalization claimed."
+sources = ["notes/phase86/Endpoints/README.md", "notes/phase86/Endpoints/checker.py"]

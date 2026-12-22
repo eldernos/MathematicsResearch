@@ -20,7 +20,7 @@ Ringer’s unrefereed preprint implies that if the sum of 1/(2ᵃ−1) over an i
 
 ### GF-298 · Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary ones frequency 0.462989…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d
 
-The sum of 1/(2 to the power 2ⁿ, plus 1) has binary ones frequency about 0.462989, so it is not simply normal. In the companion sum with minus 1 in place of plus 1, every finite binary word has positive limiting frequency.
+Summing 1/(2 raised to 2ⁿ, plus 1) over n ≥ 0 gives binary ones frequency about 0.462989. In the complementary sum with −1 in the denominator and n starting at 1, every finite binary word has positive limiting frequency.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-298) · proof: [phase43/w3-cross-track-exploitation-sol.md](../../../notes/phase43/w3-cross-track-exploitation-sol.md), [phase43/w1-wildcard-sonnet.md](../../../notes/phase43/w1-wildcard-sonnet.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md), [phase43/r8-review-w3-exploitation-gemini.md](../../../notes/phase43/r8-review-w3-exploitation-gemini.md)
 
@@ -36,7 +36,7 @@ In base b ≥ 2, sum the reciprocals of b raised to aⱼ minus 1 along strictly 
 
 ### GF-385 · Strict-chain Lambert word laws and simple nonnormality in every radix
 
-For b ≥ 2, sum the reciprocals of b raised to aⱼ minus 1 along strictly increasing periods starting at 2 or greater, each dividing the next. Every base-b word has a limiting frequency computable from the chain, and extreme discrepancy converges strictly between zero and one.
+Sum 1/(b raised to aⱼ minus 1) in base b ≥ 2 along strictly increasing integer periods starting at 2 or greater, each dividing the next. All limiting word frequencies are computable with access to the chain, and extreme discrepancy converges strictly between zero and one.
 
 **Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-385) · proof: [phase45/w1-hj-phases-chains-sol.md](../../../notes/phase45/w1-hj-phases-chains-sol.md), [phase45/w1-p-manuscripts-priority-sonnet.md](../../../notes/phase45/w1-p-manuscripts-priority-sonnet.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r6-review-p-manuscripts-sol.md](../../../notes/phase45/r6-review-p-manuscripts-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [papers/candidate-l-divisibility-chain-v2/paper.tex](../../../papers/candidate-l-divisibility-chain-v2/paper.tex), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean), [phase46/s0-audit-phase45-sol.md](../../../notes/phase46/s0-audit-phase45-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [NormalityChecker/DigitRecurrenceConsolidation.lean § L581](../../../NormalityChecker/DigitRecurrenceConsolidation.lean#L581)
 
@@ -68,7 +68,7 @@ For b,c≥2, the base-b digits of the sum of 1/(b to the power cⁿ, minus 1) fo
 
 ### GF-335 · Increment-clock histograms, affine and joint laws
 
-Local corrections give all word frequencies for increment-clock digit series. The geometric binary example has ones frequency about 0.53701074643456627 and its reciprocal Fermat complement about 0.46298925356543373.
+For a digit series built by repeating prefix blocks and incrementing the last copy, local changes give every limiting word frequency. The binary doubling example has ones frequency about 0.53701074643456627 and its reciprocal Fermat complement about 0.46298925356543373.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-335) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md)
 
@@ -84,7 +84,7 @@ Sum 1/(b raised to aⱼ minus 1) over a chain starting at a₁ ≥ 2 in which ea
 
 ### GF-343 · Outward exact discrepancies for divisibility-chain Lambert examples
 
-Using proved grid and tail bounds, a finite rational calculation encloses the limiting binary discrepancy of the geometric doubling series and its reciprocal Fermat complement between 0.211806683357029269532497753 and 0.211806683357029269532497755.
+Using proved grid and tail bounds, a finite rational calculation encloses the common limiting binary discrepancy of the reciprocal Fermat constant and its complement between 0.211806683357029269532497753 and 0.211806683357029269532497755.
 
 **Finite certificate** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-343) · proof: [phase44/w1-wildcard-sonnet.md](../../../notes/phase44/w1-wildcard-sonnet.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md)
 

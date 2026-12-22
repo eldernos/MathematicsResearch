@@ -728,7 +728,7 @@ related = ["CC-15", "CC-16"]
 [[result]]
 id = "CC-25"
 title = "Cancellation for most complements away from equal frequencies"
-blurb = "Split the two-stride prefix of 2ⁿ ln 2 modulo one into a fixed number of prime parts and a remainder. For most prime choices, unequal small frequencies on the two give power-saving cancellation on short windows; equal frequencies restore the original phase and stay open."
+blurb = "For most fixed-size selections in the specified prime band, unequal small frequencies on the selected part of the two-stride ln 2 prefix and its remainder give power-saving cancellation on windows of at least a fixed power of the scale. Equal frequencies remain open."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -1484,7 +1484,7 @@ related = ["CC-61"]
 [[result]]
 id = "CC-64"
 title = "An effective rate for each translation exponent"
-blurb = "Using Ringer’s unrefereed preprint and Bugeaud’s linear-forms bound, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive k = o(log j/log log j), limiting binary discrepancy times 3ʲ tends to zero, without a sampling onset."
+blurb = "Using Ringer’s unrefereed transfer and Bugeaud’s preprint bound, add a/3ʲ with a coprime to 3 to the sum of 1/(2ᵏⁿ−1) over positive n. As j grows with positive k = o(log j/log log j), limiting binary discrepancy times 3ʲ tends to zero."
 topic = "classical"
 group = "rational-shifts"
 quantifiers = ["limit-law"]
@@ -1626,7 +1626,7 @@ related = ["CC-51", "CC-52", "CC-67"]
 [[result]]
 id = "CC-73"
 title = "Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling"
-blurb = "In an independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) plus 3⁻⁷, with high probability all prefixes from 5 × 10¹⁰ have 10-bit total variation at most 0.01 from the model law. Transfer to the sum uses an unrefereed preprint; an effective onset there is open."
+blurb = "In the independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) plus 3⁻⁷, with high probability all prefixes from 5 × 10¹⁰ have 10-bit total variation error at most 0.01. This transfer to the actual sum needs an effective orbit estimate missing from Ringer’s unrefereed preprint."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
@@ -1695,7 +1695,7 @@ related = ["CC-05", "GF-524", "LS-46"]
 [[result]]
 id = "CC-77"
 title = "Proportional windows for a simultaneous binary test of ln 2"
-blurb = "Using Krisman’s unrefereed approximation theorem, every sufficiently late interval from p to (1+ε)p contains arbitrarily many shifts of ln 2 passing both fixed distance tests, for each fixed ε above zero. This gives no positive density."
+blurb = "Using Krisman’s unrefereed estimate, for fixed positive ε the number of shifts n between p and (1+ε)p passing the simultaneous distance tests for 2ⁿ ln 2 and its triple tends to infinity with p. The count through N grows faster than log N, leaving positive density open."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "moving-window"]

@@ -102,11 +102,19 @@ def generic_rows(category: str, records: list[dict], summary_key: str, skip=("id
 
 def result_rows(sha: str) -> tuple[list[list[str]], Counter]:
     rows, labels = [], Counter()
+    digest_links = {}
+    for path in sorted((ROOT / "docs/digest/id").glob("*.md")):
+        for anchor in re.findall(r'<a id="([a-z]{2}-\d+)"></a>', path.read_text(encoding="utf-8")):
+            rid = anchor.upper()
+            if rid in digest_links:
+                raise ValueError(f"Duplicate digest anchor for {rid}")
+            digest_links[rid] = path.relative_to(ROOT).as_posix() + "#" + anchor
     for path in sorted((ROOT / "docs" / "registry").glob("[A-Z][A-Z].toml")):
         for rec in load_toml(f"docs/registry/{path.name}")["result"]:
             label = STATUS_LABEL.get(rec["status"], rec["status"])
             labels[label] += 1
             out = [f"<strong>{esc(label)} · {esc(rec.get('topic', ''))}</strong>",
+                   f"<p>{esc(rec['blurb'])}</p>",
                    f"<p><b>Statement</b> &nbsp; {esc(rec.get('statement', ''))}</p>",
                    f"<p><b>Scope</b> &nbsp; {esc(rec.get('scope', ''))}</p>"]
             proofs = rec.get("proof", [])
@@ -120,8 +128,14 @@ def result_rows(sha: str) -> tuple[list[list[str]], Counter]:
                 if rec.get(key):
                     out.append(f"<p><b>{title}</b> &nbsp; {render_value(rec[key])}</p>")
             anchor = rec["id"].lower()
-            out.append(f'<a href="{esc(blob(sha, "docs/results.md"))}#{anchor}">Typeset source record ↗</a>')
+            # Use the generated index, including split parts, rather than assuming
+            # a record lies on the first page of its identifier range.
+            href = digest_links[rec["id"]]
+            out.append(f'<a href="{esc(blob(sha, href))}">Short proof route ↗</a> · '
+                       f'<a href="{esc(blob(sha, "docs/results.md"))}#{anchor}">Full index ↗</a>')
             rows.append(["Results", rec["id"], rec["title"], "".join(out)])
+    if set(digest_links) != {row[1] for row in rows}:
+        raise ValueError("Digest and review result IDs differ")
     return rows, labels
 
 

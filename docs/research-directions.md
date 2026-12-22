@@ -1,16 +1,14 @@
-# Research directions after Phase 85
+# Research directions after Phase 86
 
 *Research questions and proposed tests · 22 December 2026*
 
-**[Phase 86 dispatch](phase86-dispatch.md)** · Effective deterministic normality, equal-rate series, tests on unchanged constants, the results digest and manual publication kits. These are proposed tasks.
+**[Phase 86 findings](../notes/phase86/Results.md)** · [Results digest](digest/README.md) · [Dispatch](phase86-dispatch.md)
 
-**[Phase 85 results](../notes/phase85/Results.md)** · [Common law](../notes/phase85/Common/README.md) · [Joint distributions](../notes/phase85/Mixed/README.md) · [Symbolic field](../notes/phase85/Field/README.md)
+1. **Count genuine visits for ln 2.** The [binary return argument](../notes/phase86/Logarithm/Literal.md) gives at least logarithmically many simultaneous hits. First try to bound the sum of waiting times over consecutive returns using the initialized numerators. Even the unrefereed estimate on proportional windows leaves a positive frequency open. Stop relaxing the initial value. The [common shift](../notes/phase86/Logarithm/README.md) can encode an arbitrary short word despite preserving two denominator histories.
+2. **Transfer to the complete sums.** In the [allocation proof](../notes/phase86/Endpoints/README.md), a bound shared with the negative defect cannot help through the common prefix. Test a signed estimate for the actual head beyond that prefix. The seven-coordinate conclusion with [harmonic weights](../notes/phase86/Endpoints/Harmonic.md) concerns constructed values. On the original equal-rate algorithm first prove centering for a single new harmonic test.
+3. **Quantify computation.** [Bin](../notes/phase86/Deterministic/README.md) settles the linear deterministic Lean question. First formalize one nonlinear Taylor remainder for a retained prefix of the efficient selector. For [separation](../notes/phase86/Separation/README.md) compute the degree-one losses before attempting smaller uniform bounds. A polynomial cost in the term index still permits impractical onsets. [WideFast](../notes/phase86/Selection/Wide/README.md) restricts the test family.
 
-The digit laws of ln 2, ln 3 and π remain open. The [two-series obstruction](../notes/phase85/Recombination/README.md) shows why overlap of the two tail intervals for ln 2 is insufficient. A future test should determine how long a block can be restored while retaining coprime replacements. Excluding replacements would still leave the task of proving a positive density of shifts away from integer boundaries. Keep the initialized Pell, ternary Stoneham and prime-pool routes paused.
-
-For subsums, [LS-44](results.md#ls-44) and [LS-50](results.md#ls-50) give polynomial label costs in the numerical index. The mixed selector of [LS-47](results.md#ls-47) also handles joint characters, with its own cost proof. Compare fixed tests only after their full codes enter the lists. The first nontrivial stage already disproves stagewise containment. The all-thin problem remains open.
-
-For formalization, the [random theorem](../notes/phase85/Formal/README.md) covers all bounded nonconstant integer patterns. The [deterministic transfer](../notes/phase85/Formal/Deterministic.md) leaves a specific task. Define the actual label algorithm in Lean and verify its retained-prefix hypothesis for every nonzero frequency. For the symbolic field, an explicit separation bound for nonzero denominator values would quantify the preliminary precision search.
+Keep the all-thin target open. Leave initialized Pell, ternary Stoneham, natural prime order, prime pools, the 4/11 plateau and the π/e branch search paused under their existing stop rules. No benchmark status has changed.
 
 **[Phase 85 dispatch](phase85-dispatch.md)** · [Efficient deterministic selection and computable fields](phase85-potentials.md) · [A common partition for ln 2, ln 3 and π](phase85-common-series.md) · [Separate preprint release instructions](phase85-release.md)
 

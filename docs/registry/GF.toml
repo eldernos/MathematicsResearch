@@ -202,7 +202,7 @@ related = ["OP-08", "OP-16", "OP-17"]
 [[result]]
 id = "GF-11"
 title = "Higher-degree polynomial normality on power schedules below the schedule degree"
-blurb = "In base b fix an odd prime p coprime to b, with t the order of b modulo p and weight positions t times i to power d by a fixed positive integer power of the reciprocal p-part of i. For d ≥ 2 every rational polynomial of degree 1 to d−1 in the sum is normal in base b."
+blurb = "Fix an odd prime p coprime to base b and let t be the order of b modulo p. For integers d ≥ 2 and s ≥ 1, placing coefficients p⁻ˢᵛ at positions t·iᵈ, where v is the exponent of p in i, gives a sum whose nonconstant rational polynomials of degree below d are normal in base b."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -271,7 +271,7 @@ related = ["GF-07", "GF-17", "GF-18"]
 [[result]]
 id = "GF-14"
 title = "Effective nonlinear discrepancy rates, multivariate distinct-order normality, and the d = r boundary"
-blurb = "For an odd prime p coprime to b, place terms at t times i to power d, with t the order of b modulo p, and use distinct positive powers of the reciprocal p-part of i as weights for the sums. Every rational polynomial of total degree 1 to d−1 in them is normal in base b."
+blurb = "Let t be the order of base b modulo an odd prime p coprime to b, and v the exponent of p in i. For base-b sums with coefficients p⁻ˢᵛ at positions t·iᵈ for distinct positive integers s, any rational polynomial of total degree 1 to d−1 in them is normal in base b."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["eventually", "limit-law"]
@@ -336,7 +336,7 @@ related = ["GF-03", "GF-04", "GF-08", "GF-17"]
 [[result]]
 id = "GF-17"
 title = "Partition carry-window obstructions, iterated derivatives in K_b, and the weight-2 width-density wall"
-blurb = "For the partition generating function evaluated at 1/b, reciprocals of truncated Euler products can follow the genuine digits for only order √m extra places beyond the denominator scale, where m is the last retained exponent. Their periods grow at least linearly in m."
+blurb = "Truncate Euler’s pentagonal series at exponent m and take its reciprocal. Its base-b digits agree with the partition generating function at 1/b for at most O(√m) places beyond the denominator scale, while its period grows at least linearly in m."
 topic = "classical"
 group = "theta-modular"
 quantifiers = ["every-prefix"]
@@ -524,7 +524,7 @@ related = ["GF-11", "GF-14", "GF-25"]
 [[result]]
 id = "GF-25"
 title = "Uniform short-orbit cancellation for all d ≥ r + 1 and non-Liouville all-prime polynomial normality with exact irrationality exponents"
-blurb = "For a base b and odd prime p coprime to it, let t be the order of b modulo p and weight terms at t times i to power d by a fixed positive integer power of the reciprocal p-part of i. Rational polynomials of degree 1 to d−1 in the sum have discrepancy O((log log N)⁻ᵈ⁄⁽ᵈ⁻¹⁾)."
+blurb = "Let t be the order of base b modulo an odd prime p coprime to b, and v the exponent of p in i. With coefficients p⁻ˢᵛ at positions t·iᵈ for fixed positive integer s, rational polynomials of degree 1 to d−1 in the base-b sum have discrepancy O((log log N)⁻ᵈ⁄⁽ᵈ⁻¹⁾)."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["eventually", "limit-law"]
@@ -1004,7 +1004,7 @@ related = ["GF-10", "GF-11", "GF-15", "GF-24", "GF-25", "GF-33", "GF-39"]
 [[result]]
 id = "GF-47"
 title = "Fixed-distance collision & bounded-perturbation barriers for E(2) and E_+(2), all-p-adic BBP band law & O(log N)-reset barrier for ln 2, e band law, and √2 signed-digit equivalence"
-blurb = "For the binary Lambert sums with denominators 2ⁿ−1 or 2ⁿ+1, bounded coefficient perturbations preserve the fixed-shift correlation asymptotics while allowing either rational or normal values."
+blurb = "For each binary Lambert sum with denominators 2ⁿ−1 or 2ⁿ+1, bounded changes to its binary series coefficients can preserve fixed-shift correlation asymptotics yet give a rational value or a binary normal one. These statistics alone cannot decide the original digits."
 topic = "classical"
 group = "denominators"
 quantifiers = ["density-one"]
@@ -1022,7 +1022,7 @@ related = ["CC-01", "CC-04", "CC-49", "CC-50", "GF-18", "GF-28"]
 [[result]]
 id = "GF-48"
 title = "Window discrepancy gap for multiplicative Lambert series, unconditional near-full GF-22 windows, additivity counterexamples, and conditional Dirichlet GRH a > 1/2 extensions"
-blurb = "Nonprincipal character Lambert sums formed by nonzero additive integer projections contain each word in every sufficiently late construction-base window of length between N exp(−c√(log N)) and N, for a suitable positive constant c."
+blurb = "For a nonprincipal character Lambert sum with a nonzero additive integer projection, fix a word in the construction base. For some positive c it occurs in every sufficiently late window starting at N with length between N exp(−c√(log N)) and N."
 topic = "classical"
 group = "character-lambert"
 quantifiers = ["eventually", "moving-window"]
@@ -1193,7 +1193,7 @@ related = ["GF-32", "GF-38", "GF-46", "GF-47"]
 [[result]]
 id = "GF-56"
 title = "Primary-source verification of external Dirichlet GRH Lean proofs, unconditional moving-window upgrades (7/12 all, 1/6 almost-all), universal Shiu halving and zero-block barrier, and conditional GRH windows"
-blurb = "For nonprincipal character Lambert sums with nonzero additive integer projections, each word occurs in all late windows from N to power a through N when 7/12 is below a ≤ 1. Shorter all-window bounds assume an unrefereed Dirichlet GRH source."
+blurb = "For nonzero additive integer projections of nonprincipal character Lambert sums, each fixed word occurs in all sufficiently late windows after N of length Nᵃ to N for fixed a above 7/12 and at most 1. The extension to fixed a above 1/2 assumes an unrefereed Dirichlet GRH claim."
 topic = "classical"
 group = "character-lambert"
 quantifiers = ["density-one", "moving-window"]
@@ -1405,7 +1405,7 @@ related = ["GF-53", "GF-55"]
 [[result]]
 id = "GF-64"
 title = "Translate-robust Rukhadze–Hata and P_1 Jacobi bounds (μ_2 ≤ 4.764573), Toeplitz 5-regime diagnostic and positivity traps, and unconditional L^2 log L / short-window (a > 1/3) GF-52 disjunctivity"
-blurb = "In three families of Lambert sums in base 2 to the power k, every binary word occurs in every sufficiently late window starting at N of length at least N to a fixed power a above 1/3. This is disjunctivity, not normality."
+blurb = "For B=2ᵏ with k≥1, sum 1/(Bⁿ−1) over positive n or just odd n, or sum 1/(Bⁿ+1) over positive n. For each fixed binary word and fixed a above 1/3, that word occurs in every sufficiently late window starting at N of length at least Nᵃ in each sum."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually", "moving-window"]
@@ -1422,7 +1422,7 @@ related = ["GF-47", "GF-49", "GF-56", "GF-57", "GF-60", "GF-65"]
 [[result]]
 id = "GF-65"
 title = "Optimal single-source CRT disjunctivity ((1 + ε)/k L² log L), unconditional positive lower word density, E^*(4) collisions ≫ N/(log N)^6 without Maynard–Tao, explicit k_0 = 17 for D^+(E_+(2^k); 2) < 1, base-128 E_+(8) barrier, and asymmetric (1, m) Lambert transfer"
-blurb = "For three families of Lambert sums in base 2 to the power k, each binary word has positive lower frequency once k is large enough for that word. Written sieve proofs give this; there is no single threshold for all words and no normality claim."
+blurb = "For B=2ᵏ, sum 1/(Bⁿ−1) over positive n or just odd n, or sum 1/(Bⁿ+1) over positive n. Each fixed binary word has positive lower frequency in all three sums for sufficiently large k, with the threshold allowed to depend on the word."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -1537,7 +1537,7 @@ related = ["CC-07", "GF-58"]
 [[result]]
 id = "GF-69"
 title = "Intrinsic Lambert classifications: E^*(4) simple nonnormality (preprint-dependent) & all-prefix −c/(log N)^6 bound, k_0 = 16 for E_+(2^k), lowered word thresholds, moving windows to a > 6/25 and 1/5, and infinite odd-base prime-discriminant families"
-blurb = "For k at least 16, the binary discrepancy of the sum of 1/(2ᵏⁿ+1) stays between 0 and 1, away from both, in the limit, by a written sieve proof. A separate simple-nonnormality claim for a squarefree-index Lambert sum on dyadic scales relies on an unrefereed preprint."
+blurb = "For B = 2ᵏ with integer k ≥ 16, the binary discrepancy of the sum of 1/(Bⁿ+1) over positive n has positive lower limit and upper limit below 1. A separate simple-nonnormality result for the squarefree-index sum of 1/(4ⁿ−1) uses an unrefereed preprint."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "density-one", "moving-window"]
@@ -1750,7 +1750,7 @@ related = ["GF-50","CC-08"]
 [[result]]
 id = "GF-81"
 title = "A global run-coverage test for binary discrepancy"
-blurb = "For irrational binary expansions, upper discrepancy below one is equivalent to a fixed shortfall in the share of positions covered by long runs. A product inequality that would give the bound 0.9999 for ln 2 is open."
+blurb = "For an irrational binary expansion, upper discrepancy is below one exactly when, for some small positive fraction of the prefix length as a budget for run starts, the long runs selected within that budget leave a fixed positive fraction uncovered in all large prefixes."
 topic = "classical"
 group = "certificates"
 quantifiers = ["eventually"]
@@ -1848,7 +1848,7 @@ related = ["GF-84","GF-85","GF-32"]
 [[result]]
 id = "GF-87"
 title = "Two calibrated frontiers force exact binary word frequencies"
-blurb = "Lean shows that two half-place binary approximation sequences with the same limit, one obeying a lower bound 2/5 and the other an upper bound 1/5 on certain increments, force the word 100 to have frequency 1/5 and the digit 1 frequency 2/5."
+blurb = "Take two monotone half-place binary lower approximations to the same real. If increment 2 has lower frequency at least 2/5 in the first and triples 020, 021, 100 and 101 together have upper frequency at most 1/5 in the second, the real has frequencies 1/5 for 100 and 2/5 for 1."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["limit-law"]
@@ -1864,7 +1864,7 @@ related = ["GF-76","GF-84"]
 [[result]]
 id = "GF-88"
 title = "Taylor innovation and single-term correction laws for the logarithm of two"
-blurb = "For n at least 8, Taylor truncations of ln 2 about log₂ n terms short of the shift have scaled error between 1/8 and 4/15. Binary normality of ln 2 is equivalent to that of the resulting neutral or nonneutral pattern; frequency bounds remain open."
+blurb = "For ln 2 at binary shift n≥8, keeping n−⌊log₂ n⌋+2 Taylor terms gives scaled error between 1/8 and 4/15. Binary normality of the resulting neutral versus nonneutral pattern is equivalent to binary normality of ln 2, which remains open."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -2069,7 +2069,7 @@ related = ["GF-76","GF-87","GF-89"]
 [[result]]
 id = "GF-101"
 title = "Uniform relative cap-two selection and a computable real closed field tower"
-blurb = "For a computably presented real closed field, an algorithm picks a computable transcendental with partial quotients 1 or 2 whose new algebraic elements are normal in every base. Iterating gives a computable field tower of infinite transcendence degree."
+blurb = "Given a computably presented real closed field K with a uniformly computable real embedding, an algorithm selects a computable x transcendental over K with partial quotients 1 or 2. Every real algebraic over K(x) outside K is normal in every integer base."
 topic = "certificates"
 group = "bounded-quotients"
 quantifiers = ["limit-law"]
@@ -2086,7 +2086,7 @@ related = ["GF-70", "GF-78"]
 [[result]]
 id = "GF-102"
 title = "Joint uniformity and sharp continued-fraction bounds at cap two"
-blurb = "For suitably independent tuples from the computable fields at partial-quotient bound 2, the digit orbits are jointly uniform in every integer base. Lean checks the transfer and independence steps; the field construction and sharp bounds are written proofs."
+blurb = "In the constructed computable fields with generators of partial quotients at most 2, tuples linearly independent over the rationals modulo real algebraic numbers are jointly uniform in every integer base. Lean checks the transfer and independence steps."
 topic = "certificates"
 group = "bounded-quotients"
 quantifiers = ["limit-law"]
@@ -2138,7 +2138,7 @@ related = ["GF-47","GF-80","GF-90"]
 [[result]]
 id = "GF-105"
 title = "Spacing of actual quadratic return defects"
-blurb = "For powers-of-two orbits of √2, √3 and the golden ratio, the integer norm defects in the specified ranges are distinct, so a window of H integers holds only about H over the square root of log H of them. Strict discrepancy remains open."
+blurb = "For the doubling orbits of √2, √3 and the golden ratio, absolute norm defects are distinct within each specified index shell. Any interval of H integers contains at most O(H/√log(2H)) such defects from that shell."
 topic = "classical"
 group = "binary-quadratic"
 quantifiers = ["moving-window"]
@@ -2172,7 +2172,7 @@ related = ["GF-36", "GF-65", "CC-04", "GF-116", "GF-127", "GF-128"]
 [[result]]
 id = "GF-107"
 title = "All-alignment zero-word bounds for ordinary Lambert values"
-blurb = "For the sum of 1/(2ᵏⁿ−1) with k at least L+1, the binary word of L zeros has lower frequency at least 1−(L+0.436088)/k. In base 64 the word 0000 has lower frequency at least 0.260666."
+blurb = "For B = 2ᵏ and the sum of 1/(Bⁿ−1) over positive n with k ≥ L+1, the binary word of L zeros has lower frequency at least 1−(L+0.436088)/k. For the sum with denominator 64ⁿ−1, the binary word 0000 has lower frequency at least 0.260666."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -2386,7 +2386,7 @@ related = ["GF-65", "GF-69", "GF-106"]
 [[result]]
 id = "GF-120"
 title = "Growing-window reset bounds and paired rational laws for ln 2"
-blurb = "Along Taylor approximations to ln 2, all-neutral windows of length proportional to n, with ratio λ, have upper density at most 1−λ/2.377684, or zero. A different rational phase bit has collision probability 5/16, but no fixed-width digit gap follows."
+blurb = "On the offset-two Taylor orbit of ln 2, starts n of wholly neutral windows of length ⌈λn⌉ have upper density at most max(0,1−λ/2.377684). A separate rational phase bit at logarithmic lag has upper adjacent collision probability 5/16."
 topic = "classical"
 group = "denominators"
 quantifiers = ["density-one"]
@@ -2465,7 +2465,7 @@ related = ["GF-44", "GF-69"]
 [[result]]
 id = "GF-125"
 title = "Growing-harmonic resonance of the binary Stoneham reciprocal"
-blurb = "For the reciprocal of the binary Stoneham value α(2,3), use the numerator of the truncation at 3t as the harmonic, with t=3ᵏ. At shifts 3t+j for j up to (3−ε)t, its distance to an integer is O(2 to the power −εt) for fixed positive ε."
+blurb = "For the binary Stoneham constant α(2,3), take t=3ᵏ and the numerator h of the truncation at 3t. After 3t+j doublings, h/α(2,3) lies within a constant times 2 to the power −εt of an integer for fixed positive ε and j≤(3−ε)t, with h growing with t."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -2480,7 +2480,7 @@ related = ["GF-67", "GF-71", "GF-108"]
 [[result]]
 id = "GF-126"
 title = "Quantitative joint discrepancy in a computable cap-two field"
-blurb = "In a computably presented real closed field of infinite transcendence degree, every tuple rationally independent modulo real algebraic numbers is jointly normal in every integer base. The discrepancy rate uses Li’s published estimate with non-effective constants."
+blurb = "There exists a computably presented real closed field of infinite transcendence degree in which every tuple linearly independent over the rationals modulo real algebraic numbers is jointly normal in every integer base. The rate uses Li’s non-effective estimate."
 topic = "localized"
 group = "bounded-quotients"
 quantifiers = ["eventually"]
@@ -2498,7 +2498,7 @@ related = ["GF-94", "GF-102"]
 [[result]]
 id = "GF-127"
 title = "Reconstructed positive lower word frequencies for ordinary E(2)"
-blurb = "For the Erdős–Borwein constant, fix a binary word and an exponent a above 7/12 and at most 1. In every late window starting at N of length from N to the power a up to N, the fraction of starts of complete occurrences is bounded away from zero, as in an unrefereed claim."
+blurb = "A written reconstruction of an unrefereed claim gives each fixed binary word a positive lower frequency in the Erdős–Borwein constant, uniformly over sufficiently late windows starting at N of length Nᵃ to N for fixed a above 7/12 and at most 1."
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "moving-window"]
@@ -2884,7 +2884,7 @@ related = ["GF-90", "GF-121", "GF-139"]
 [[result]]
 id = "GF-150"
 title = "Higher-moment discrepancy bounds and computable coefficient type in cap-two fields"
-blurb = "In a computably presented real closed field, each d-tuple rationally independent modulo real algebraic numbers has discrepancy O((log N)ᵈ√(log log N)/√N) in every integer base, using Li’s published estimate with non-effective constants."
+blurb = "One can construct a computably presented real closed field where each fixed d-tuple rationally independent modulo real algebraic numbers has discrepancy O((log N)ᵈ√(log log N)/√N) in every integer base. The proof uses Li’s estimate with non-effective constants."
 topic = "localized"
 group = "bounded-quotients"
 quantifiers = ["every-prefix"]
@@ -2918,7 +2918,7 @@ related = ["GF-10", "GF-15"]
 [[result]]
 id = "GF-152"
 title = "Direct rectangle moments remove the harmonic logarithms in a cap-two field"
-blurb = "In a computably presented field, each fixed tuple rationally independent modulo real algebraic numbers has joint rectangle discrepancy O(√((1+log log(4N))/N)) in every integer base. The proof uses Li’s published estimate with non-effective constants."
+blurb = "A computably presented field can be chosen so that each fixed tuple rationally independent modulo real algebraic numbers has joint rectangle discrepancy O(√((1+log log(4N))/N)) in every integer base. The proof uses Li’s estimate with non-effective constants."
 topic = "localized"
 group = "bounded-quotients"
 quantifiers = ["every-prefix"]
@@ -3555,7 +3555,7 @@ related = ["GF-185"]
 [[result]]
 id = "GF-190"
 title = "Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues"
-blurb = "In each integer base b ≥ 2, a cyclotomic sum translated by an order-L de Bruijn rational has uniform overlapping L-digit frequencies and a nonuniform frequency for every (L+1)-digit word, for every L ≥ 1."
+blurb = "For each base b ≥ 2 and L ≥ 1, a cyclotomic sum shifted by a de Bruijn rational has uniform overlapping L-digit frequencies. For every word of length L+1, its frequency fails to converge to the uniform value."
 topic = "resonance"
 group = "signed-resonance"
 quantifiers = ["eventually", "limit-law"]
@@ -3626,7 +3626,7 @@ related = ["GF-182", "GF-183", "GF-196"]
 [[result]]
 id = "GF-194"
 title = "Fourth ln 2 clock, prime p=79 for e, transverse BBP projection and 2-adic plastic-number Apéry shell tree"
-blurb = "The four expressions for ln 2 give a smaller entropy ceiling for binary controls with no disagreements across the four truncation schemes. The bound concerns agreement between controls and leaves the digit entropy of ln 2 open."
+blurb = "For binary controls agreeing across four truncation schemes for ln 2, the entropy ceiling falls to 0.0847075 nats for clock values from 1.01 inclusive to 8/7 exclusive. The digit entropy of ln 2 remains open."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually", "infinitely-often"]
@@ -3676,7 +3676,7 @@ related = ["GF-185", "GF-192", "GF-193", "GF-195"]
 [[result]]
 id = "GF-197"
 title = "Finite-window entropy triangle and entropy approximation with quantitative floors"
-blurb = "For x = y + z in any integer base, on any common finite set of starts the entropy of the length-L blocks of y is at most the sum of those for x and z plus ln 2. The related dimension inequalities appear in a Bergelson–Downarowicz preprint."
+blurb = "For x = y + z in any integer base, on any common nonempty finite set of starts the entropy of the length-L blocks of y is at most the sum of those for x and z plus ln 2. The related dimension inequalities appear in a Bergelson–Downarowicz preprint."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["eventually", "limit-law"]
@@ -3840,7 +3840,7 @@ related = ["GF-09", "CC-01", "CC-02", "OP-22"]
 [[result]]
 id = "GF-207"
 title = "Complete classification of rational first-order hexadecimal representations of π, sparse-template exclusion and ray entropy budget"
-blurb = "All rational eight-slot first-order hexadecimal series for π form one affine line. Exactly two fixed coefficient vectors minimize the native odd-denominator logarithm, which grows as 6N + o(N) through N rows."
+blurb = "All first-order base-16 series for π with eight fixed rational coefficients form one affine line. Exactly two coefficient vectors give the smallest growth rate for the log of the odd part of the reduced denominator, 6N + o(N) after N rows."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -3872,7 +3872,7 @@ related = ["GF-193", "GF-196"]
 [[result]]
 id = "GF-209"
 title = "Signed Lambert simple nonnormality for E₊(2^k) (k ≥ 17), E₊*(2^k) (k ≥ 15), E₊*(8) in every base 2^ℓ (ℓ ≥ 2) and E₊(8) in every base 2^ℓ (ℓ ≥ 8)"
-blurb = "The sum of 1/(Bⁿ+1) over positive n, with B = 2ᵏ, is simply nonnormal in binary for every integer k ≥ 17. With the sum restricted to squarefree n, the threshold is k ≥ 15."
+blurb = "The sum of 1/(Bⁿ+1) over positive n is simply nonnormal in binary for B = 2ᵏ with integer k ≥ 17. Restricting n to squarefree integers gives binary simple nonnormality for k ≥ 15 and, at B = 8, simple nonnormality in every base 2ˡ with integer l ≥ 2."
 topic = "discrepancy"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -3929,7 +3929,7 @@ related = ["GF-196"]
 [[result]]
 id = "GF-212"
 title = "Cubic-character regrouping limitation, cap-two two-window Ω(log T) lower bound, reciprocal first-half reduction and 150-column C₁(3)³ gap"
-blurb = "An exact finite certificate excludes rational denominators through 6.388 × 10⁸³ for the series whose coefficient at m sums 3 to the minus v₃(xyz) over positive triples of cubes adding to m, times 4 to the minus m."
+blurb = "An exact finite calculation excludes rational denominators up to 6.388 × 10⁸³ for a base-four series. The coefficient of 4⁻ᵐ sums a weight over ordered positive triples with x³+y³+z³ = m, each weight the reciprocal of the largest power of three dividing xyz."
 topic = "discrepancy"
 group = "character-lambert"
 quantifiers = ["moving-window"]
@@ -3993,7 +3993,7 @@ related = ["GF-214", "GF-60", "GF-72", "GF-206", "CC-01", "CC-02", "CC-50", "AC-
 [[result]]
 id = "GF-216"
 title = "q-adic unique-minimum CR-01 normality criterion, protected-prime ordered heads and native ternary heads of ln 2"
-blurb = "Grouping the Taylor series for ln 2 by the part of each index coprime to 3 gives binary-normal finite ordered heads at every positive cutoff. The proof uses a unique extremal prime valuation within each head."
+blurb = "Group the Taylor terms for ln 2 by the part of their index left after removing all factors of 3. Summing the groups with that part at most K gives a binary-normal subsum for every integer K ≥ 1."
 topic = "resonance"
 group = "signed-resonance"
 quantifiers = ["limit-law"]
@@ -4028,7 +4028,7 @@ related = ["GF-197", "GF-198", "GF-199", "GF-200", "GF-202"]
 [[result]]
 id = "GF-218"
 title = "Isometric Hamming-cube slice heads, continuum non-separability of (ℝ/D_b, d_b), splice convergence and cyclic-tiling barrier"
-blurb = "In each base, a continuum of normal numbers has pairwise distance 1/2 when distance is strong finite-state dimension of the difference. The related deterministic-product counterexample uses the Bergelson–Downarowicz preprint."
+blurb = "In each base there is a continuum of normal numbers whose pairwise differences have strong finite-state dimension 1/2. A separate result from the Bergelson–Downarowicz preprint gives two numbers of binary dimension zero whose product is binary normal."
 topic = "discrepancy"
 group = "addition"
 quantifiers = []
@@ -4061,7 +4061,7 @@ related = ["GF-211", "GF-202", "GF-203", "GF-217", "GF-218"]
 [[result]]
 id = "GF-220"
 title = "Ray transducer affine-cycle law, sparse CRT release locality and linear-height obstruction, and protected-prime valuation localization"
-blurb = "In a signed dyadic regrouping of the Taylor series for ln 2 along odd rays, the integer states on each ray follow an exact eventually periodic cycle, which determines the signs and zero rates of that ray’s releases."
+blurb = "In a signed regrouping of ln 2 into dyadic sums, each sequence of indices d, 2d, 4d and so on, with odd d ≥ 3, has an eventually periodic sequence of integer states. Its cycle determines the signs and frequency of zero block sums along that sequence."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -4149,7 +4149,7 @@ related = ["GF-66", "GF-44"]
 [[result]]
 id = "GF-225"
 title = "Order-two π² top-band-eliminating fibre, mixed-order BBP joint uniformity, γ/Padé shells, Cahen fixed-support obstruction and algebraic Newton orbits"
-blurb = "Within a specified line of base-4096 series for π², exactly one representative eliminates the entire top band of primes from its partial-sum denominators. The construction uses Broadhurst’s dilogarithm-ladder preprint."
+blurb = "In a family of base-4096 series for π² built using Broadhurst’s dilogarithm-ladder preprint, exactly one member removes every prime above 12N and at most 24N from the reduced denominator after N rows."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually", "limit-law"]
@@ -4165,7 +4165,7 @@ related = ["GF-207", "GF-208", "GF-193", "GF-195", "GF-196", "SY-08"]
 [[result]]
 id = "GF-226"
 title = "Dense cyclotomic equal-dimension realization (threshold 13), two-prime NN-cell Haar law, individual cap-two windows and cubic packet obstructions"
-blurb = "For positive k coprime to 3, let aₖ sum the terms 3⁻ʲ times 4 to the power −k·3ʲ over j ≥ 0. Sums of these rays with integer coefficients between 0 and K fill the whole interval from zero to their maximum exactly when K ≥ 13."
+blurb = "For positive k coprime to 3, sum 3⁻ʲ times 4 raised to −k·3ʲ over j ≥ 0 to get aₖ. For a positive integer K, sums of the aₖ with integer coefficients from 0 through K fill the entire interval from zero to their maximum exactly when K ≥ 13."
 topic = "resonance"
 group = "signed-resonance"
 quantifiers = ["moving-window", "limit-law"]
@@ -4235,7 +4235,7 @@ related = ["GF-222", "GF-228", "GF-186", "GF-189"]
 [[result]]
 id = "GF-230"
 title = "Ordinary Lambert E(4), E(8), E(16): sharpened discrepancy ceilings, E(4) carry floor 6.637 × 10^(−12), packed-residue entropy and stationary barriers"
-blurb = "For ordinary Lambert series at parameters 4, 8 and 16, the upper binary interval discrepancies are at most 0.873994321622952, 0.815649906271320 and 0.797087898843704, respectively."
+blurb = "For the sums of the reciprocals of (Bⁿ minus one) over positive n with B = 4, 8 and 16, upper binary interval discrepancies are at most 0.873994321622952, 0.815649906271320 and 0.797087898843704, respectively."
 topic = "discrepancy"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -4341,7 +4341,7 @@ related = ["GF-214", "GF-215", "GF-216", "GF-232", "GF-236", "CC-01"]
 [[result]]
 id = "GF-236"
 title = "Complete consecutive CR-07 and native ternary block normality, exact 2-adic window theorem, CC-01 protected heads (K ≥ 58) and exponentially weighted ray dichotomy"
-blurb = "Using Dusart’s preprint estimates for primes, every nonempty consecutive block of rays in the binary ln 2 decomposition is normal in base 2. The rays group Taylor indices by their part coprime to 3."
+blurb = "Using prime estimates from Dusart’s preprint, every nonempty finite consecutive block of rays in the binary ln 2 decomposition is normal in base 2. The rays group Taylor indices by their part coprime to 3."
 topic = "resonance"
 group = "signed-resonance"
 quantifiers = ["limit-law"]
@@ -4392,7 +4392,7 @@ related = ["GF-16", "GF-17", "GF-20", "GF-04", "GF-53", "GF-237", "GF-254", "GF-
 [[result]]
 id = "GF-239"
 title = "Euler-square 0.114825295084 barrier anatomy, Serre-list lacunary support catalogue, 8× sharper CM prime-subseries thresholds and η(12τ)² prime-subseries enclosure [1/16, 15/16]"
-blurb = "Bombieri–Davenport estimates bound the lower and upper binary digit frequencies of the prime subseries of η(12τ)² between 1/16 and 15/16. A separate Euler-square analysis uses a Matomäki–Radziwiłł preprint."
+blurb = "For the prime-index q-series of η(12τ)² at q equal to one half, prime-pair estimates bound both binary digit frequencies between 1/16 and 15/16 in the lower and upper limits. A separate Euler-square analysis uses a Matomäki–Radziwiłł preprint."
 topic = "discrepancy"
 group = "euler-product"
 quantifiers = []
@@ -4425,7 +4425,7 @@ related = ["GF-225", "GF-211", "GF-190", "GF-177"]
 [[result]]
 id = "GF-241"
 title = "Parameter-two Stoneham polynomial normality at degree 129 and mixed-prime product bound D⁺(α(2, 3) α(2, 5); 2) ≤ 4/11 + 285/10^32"
-blurb = "Let X be the sum over j≥1 of 1/(2ʲ times b to the power 2ʲ), with b≥3 odd; every rational polynomial in X of exact degree 129 is normal in base b. A product of two related binary constants gets upper discrepancy at most 4/11+285/10³²."
+blurb = "Let X be the sum over j ≥ 1 of 1/(2ʲ times b to the power 2ʲ), with odd b ≥ 3. Every rational polynomial of exact degree 129 evaluated at X is normal in base b."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually", "limit-law"]
@@ -4442,7 +4442,7 @@ related = ["ST-33", "GF-226"]
 [[result]]
 id = "GF-242"
 title = "Cap-two individual-window logarithmic raw lower bound through M ≤ T/4, reciprocal Stoneham √3/2 obstruction, weighted-cube deficits and all-orders logarithmic signed cubic cancellation"
-blurb = "In a computable real closed field built from selected continued fractions with digits 1 and 2, each transcendental element in each base has a window of every length M≤T/4 within T shifts with raw discrepancy at least a constant times min(M, log T) for large T."
+blurb = "In a computable real closed field generated by selected continued fractions with digits 1 and 2, take a transcendental element in any base. For large T and each M ≤ T/4, some length-M window among the first T shifts has raw discrepancy at least a constant times min(M, log T)."
 topic = "classical"
 group = "bounded-quotients"
 quantifiers = ["moving-window"]
@@ -4518,7 +4518,7 @@ related = ["GF-247", "GF-248", "GF-251", "GF-270"]
 [[result]]
 id = "GF-246"
 title = "Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit"
-blurb = "The series for ln 2 has a positive grouping of its terms into finite sets with dyadic sums in which the first N indices are completed by index 64·N to the power 3/2 plus 64N. This improves an earlier constant and says nothing about the digits of ln 2."
+blurb = "There is a partition of the terms 1/(n·2ⁿ) of ln 2 into finite groups with dyadic sums. For each N, the largest index in any group meeting the first N terms is less than 64N√N + 64N."
 topic = "classical"
 group = "logarithm-selections"
 quantifiers = ["every-prefix"]
@@ -4538,7 +4538,7 @@ related = ["GF-247", "GF-248"]
 [[result]]
 id = "GF-247"
 title = "Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n)"
-blurb = "For every base b≥2, the terms 1 over n factorial times bⁿ cannot be partitioned into finite groups, each used with coefficient one, whose sums all have denominators dividing a power of b. Signed or weighted completions are not excluded."
+blurb = "For any base b ≥ 2, take the reciprocals of the products of n factorial and bⁿ. No partition of these terms into finite groups makes every group sum have a denominator dividing a power of b."
 topic = "counterexamples"
 group = "logarithm-selections"
 quantifiers = []
@@ -4585,7 +4585,7 @@ related = ["GF-245", "GF-246", "GF-232", "GF-259"]
 [[result]]
 id = "GF-249"
 title = "Twelve-node dyadic product identity for ln 2: exact band cancellation, positive short band and the normalized values 1/10 and 3/5 (finite kernel statements)"
-blurb = "An explicit identity with twelve logarithm terms equals log 2, cancels its leading term and cancels a whole band of primes p with 12n below p and p at most 24n. These are exact finite statements that imply no digit law."
+blurb = "An exact twelve-term logarithm identity for ln 2 cancels the first Taylor moment. At the specified cutoffs, Lean verifies that all primes p with 12n below p and p at most 24n cancel from the reduced denominator."
 topic = "classical"
 group = "denominators"
 quantifiers = ["finite-range"]
@@ -4635,7 +4635,7 @@ related = ["GF-235", "GF-236", "GF-232", "GF-251", "GF-264", "GF-266"]
 [[result]]
 id = "GF-251"
 title = "Prime-band cancellation for BC-24 and BC-25: log reduced denominator X/3 + o(X) away from the primes 2, 3, 7 and positive dyadic dissections"
-blurb = "For π/(3√3) and a companion quadratic-field logarithm constant, the native rational approximants of order X have log denominator X/3+o(X) once the primes 2, 3 and 7 are excluded. No normality or discrepancy statement follows."
+blurb = "For π/(3√3) and the natural logarithm of one plus √2 divided by √2, the order-X approximants have log denominator X/3 + o(X) after removing factors of 2, 3 and 7. The result concerns these specific approximating series."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -4654,7 +4654,7 @@ related = ["GF-245", "GF-250", "GF-243", "GF-235"]
 [[result]]
 id = "GF-252"
 title = "All-period octal separate-source price obstruction: any universal separate-source lower test uses at most 98 percent of the arithmetic budget; pair matching saves more than 2.01 × 10⁻²⁸ per octal digit"
-blurb = "For a signed Lambert series in base 8, any lower test that prices each source term separately uses at most 98 percent of the available budget. Matching pairs of terms saves a little more, but simple normality of the series stays open."
+blurb = "For the octal digits of the Lambert sum of 1/(8ⁿ+1), every universal cost test that prices signed sources separately reaches at most 98 percent of the required budget. Pairing sources saves more than 2.01 × 10⁻²⁸ per octal digit, with simple normality still open."
 topic = "counterexamples"
 group = "erdos-borwein-lambert"
 quantifiers = []
@@ -4684,7 +4684,7 @@ related = ["GF-231", "GF-224", "GF-253"]
 [[result]]
 id = "GF-253"
 title = "Critical squarefree Lambert value E∗(2): upper binary discrepancy D⁺ ≤ 0.996864033, gap family 10^g 1 for g < 476, boundary-flux transport and growing-width total variation separation"
-blurb = "For the sum of μ(n)²/(2ⁿ−1), the binary upper discrepancy is at most 0.996864033, and the words 1, then g zeros, then 1, for g at least 1 and below 476 taken together have positive lower frequency. This does not decide whether the number is normal."
+blurb = "For the sum of 1/(2ⁿ−1) over positive squarefree n, upper binary discrepancy is at most 0.996864033. The words formed by two ones with g zeros between them, for 1 ≤ g below 476, have positive combined lower frequency."
 topic = "discrepancy"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "finite-range"]
@@ -4856,7 +4856,7 @@ related = ["GF-258", "GF-233", "GF-234", "GF-236"]
 [[result]]
 id = "GF-260"
 title = "Stoneham polynomial images: three infinite families of degrees 3·2731^r, 4·43691^r and 4·262657^r, the mixed-product cluster set [0, D⁺] with D⁻ = 0 and a third-order residue obstruction"
-blurb = "For the Stoneham number built from powers of 2 in an odd base, polynomial normality is extended to three infinite families of degrees, such as 3·2731ʳ. Certain products have discrepancy limit values filling an interval from 0."
+blurb = "In each odd base b ≥ 3, rational polynomials of exact degrees 3·2731ʳ, 4·43691ʳ and 4·262657ʳ for integers r ≥ 0 give base-b normal values when evaluated at the Stoneham number α(b,2)."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -4896,7 +4896,7 @@ related = ["GF-251", "GF-193", "GF-207", "GF-211", "GF-225"]
 [[result]]
 id = "GF-262"
 title = "Unpaired bounded continued fractions and cap-M Fourier decay via Li's Theorem 1.5: the two-step bridge, prescribed windows and the dimension of ν"
-blurb = "Using a Fourier decay theorem of Li for stationary measures, continued fractions with bounded partial quotients and unpaired digits acquire decay in prescribed digit windows. The resulting rates and thresholds are not effective."
+blurb = "Li’s theorem gives polynomial Fourier decay for the distributions arising from independently chosen bounded continued-fraction digits, also for analytic phase functions used to study prescribed windows. The analytic constants and thresholds are ineffective."
 topic = "discrepancy"
 group = "bounded-quotients"
 quantifiers = ["moving-window"]
@@ -4976,7 +4976,7 @@ related = ["GF-249", "GF-250", "CC-01", "CC-02"]
 [[result]]
 id = "GF-265"
 title = "Twenty-four-node ln 2 identity beating CC-01's combined rate (ρ = 1/14, δ = 4/7), 15-metric Pareto frontier, sharp D = 191 floor and parity-sensitive binary depth laws"
-blurb = "A 24-term identity for ln 2 achieves combined denominator rate 1/14+(4/7)·ln 2, below the earlier benchmark 1/2, and one fixed search space needs a budget of exactly 192. The binary digits and normality of ln 2 remain open."
+blurb = "A 24-term identity for ln 2 gives a combined shifted log-denominator rate of 1/14 + (4/7)·ln 2 nats per precision bit. In a fixed search space the minimum denominator-clearing budget for the specified prime-band cancellation is 192."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -5228,7 +5228,7 @@ related = ["GF-229", "GF-274", "GF-282"]
 [[result]]
 id = "GF-274"
 title = "Signed Lambert virtual-band mark clamping, 450× stronger coupled source-disjoint octal recoding, fixed-stretch Fourier convergence criterion and multi-block pricing minimality"
-blurb = "In two signed Lambert series families, binary upper bounds on digit frequency are sharpened and pair savings in the octal case improved. Convergence of the limiting word laws and simple nonnormality of the octal series remain open."
+blurb = "For the sum of 1/(Bⁿ+1) over positive n, the upper binary ones frequency is at most 0.502541799 at B = 2 to the power 15. Restricting n to squarefree integers gives an upper bound of 0.506904887 at B = 2 to the power 14."
 topic = "discrepancy"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
@@ -5283,7 +5283,7 @@ related = ["GF-199", "GF-233", "GF-258", "GF-267"]
 [[result]]
 id = "GF-276"
 title = "Classical per-correct-digit denominator costs (BC-23, BC-26, e-Padé, BBP, BC-42/44), Stoneham degree 130 / 4·178481^r and 15-order slack cut for α(2,3)α(2,5), 1/α(2,3) moments, cubic residue gate and cap-M dimension comparison"
-blurb = "For odd b≥3, every rational polynomial of exact degree 130 in the Stoneham number built from powers of 2 in base b is normal. Denominator costs per correct digit are computed for several classical constants, whose normality stays open."
+blurb = "For odd b ≥ 3, every rational polynomial of exact degree 130 evaluated at the Stoneham number α(b,2) is normal in base b. A separate result computes denominator costs per certified digit for several classical constants."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually", "limit-law"]
@@ -5308,7 +5308,7 @@ related = ["GF-260", "GF-261", "GF-262", "ST-35"]
 [[result]]
 id = "GF-277"
 title = "All-modulus density classification of Stern partial sums H(n) mod d and single- and multi-clock polynomial-gap Stern digit and discrepancy laws"
-blurb = "For Stern’s sequence, the partial sums have a natural density in every residue class modulo every d and are uniformly distributed exactly when d is coprime to 6. Certain series with widely spaced Stern digits then have computable word laws."
+blurb = "The partial sums of Stern’s sequence have natural densities in each residue class modulo d, uniform exactly when d is coprime to 6. Certain series with widely spaced Stern coefficients have computable word frequencies."
 topic = "discrepancy"
 group = "beyond-families"
 quantifiers = ["density-one", "limit-law"]
@@ -5429,7 +5429,7 @@ related = ["GF-264", "GF-265", "GF-270", "GF-272", "GF-274", "GF-277", "GF-278"]
 [[result]]
 id = "GF-282"
 title = "Stage 0 audit of the polylogarithmic subset-sum banks: elementary joint prime-power bank O(L^(4S+3) l^2), elementary scalar bank O((log p)^7 (log log p)^2) and an independent 0.994440814 certificate for the critical squarefree Lambert value"
-blurb = "Using only elementary estimates, the terms of the ln 2 series admit a positive dyadic grouping that covers the first N terms by index of order N(log N)⁷(log log N)². A separate certificate reproves a discrepancy bound for a Lambert value."
+blurb = "Using elementary estimates, one partition of the ln 2 Taylor terms into finite groups with dyadic sums closes every group meeting the first N terms by index O(N(log N)⁷(log log N)²)."
 topic = "classical"
 group = "logarithm-selections"
 quantifiers = ["eventually"]
@@ -5618,7 +5618,7 @@ related = ["GF-245", "GF-269", "GF-270", "GF-271", "GF-276", "GF-287"]
 [[result]]
 id = "GF-289"
 title = "Universal mixed-degree multi-clock algebraic digit-frequency theorem: every higher-degree polynomial-exponent series has computable exact word frequencies, and every algebraic degree D ≥ 2 is realized by two clocks"
-blurb = "At 1/b, series with eventually increasing integer-valued polynomial exponents of degree at least two and rational quasipolynomial coefficients have computable base-b word frequencies. Differences of two such series realize digit frequencies of every algebraic degree ≥2."
+blurb = "Finite sums of series at 1/b with eventually increasing integer-valued polynomial exponents of degree ≥ 2 and rational quasipolynomial coefficients have computable base-b word frequencies. Differences of two such series realize digit frequencies of every algebraic degree ≥ 2."
 topic = "discrepancy"
 group = "theta-modular"
 quantifiers = ["limit-law"]
@@ -5646,7 +5646,7 @@ related = ["GF-290", "GF-293"]
 [[result]]
 id = "GF-290"
 title = "Undilated theta and Euler operators: minimal binary order-2 denominator 164365 for φ(−1/2)/d, an infinite order-2 family, order-3 exclusion through 10^6 and the universal Euler zero-row obstruction"
-blurb = "For the theta quotient φ(−1/2)/d, the least denominator d with binary normality order at least 2 is 164365. A finite computation shows no d up to one million gives order 3, and larger d are left open."
+blurb = "For the theta quotient φ(−1/2)/d, the least positive integer d giving uniform limiting binary pair frequencies is 164365. A finite search with a reduction of denominators excludes uniform limiting triple frequencies for d up to one million."
 topic = "discrepancy"
 group = "theta-modular"
 quantifiers = ["limit-law", "finite-range"]
@@ -5673,7 +5673,7 @@ related = ["GF-238", "GF-254", "GF-255", "GF-256", "GF-257", "GF-272", "GF-289"]
 [[result]]
 id = "GF-291"
 title = "Exact discrepancies of the Period-Doubling, Mephisto Waltz, Tribonacci and Baum–Sweet constants and the Sturmian plateau separation P_2 ⊊ P_3 via the algorithmic finite-depth endpoint criterion"
-blurb = "Limiting discrepancies are determined for the Period-Doubling, Mephisto Waltz, Tribonacci and Baum–Sweet constants, with further results on Sturmian constants. For instance, the Baum–Sweet constant has discrepancy 1 in every base."
+blurb = "For each integer base b, the real formed by reading the Baum–Sweet sequence as base-b digits has limiting discrepancy 1 in that base. The same analysis gives exact discrepancies for the Period-Doubling, Mephisto Waltz and Tribonacci sequences in their construction bases."
 topic = "discrepancy"
 group = "beyond-families"
 quantifiers = ["limit-law"]
@@ -5854,7 +5854,7 @@ related = ["GF-01", "GF-278"]
 [[result]]
 id = "GF-298"
 title = "Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary ones frequency 0.462989…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d"
-blurb = "The sum of 1/(2 to the power 2ⁿ, plus 1) has binary ones frequency about 0.462989, so it is not simply normal. In the companion sum with minus 1 in place of plus 1, every finite binary word has positive limiting frequency."
+blurb = "Summing 1/(2 raised to 2ⁿ, plus 1) over n ≥ 0 gives binary ones frequency about 0.462989. In the complementary sum with −1 in the denominator and n starting at 1, every finite binary word has positive limiting frequency."
 topic = "discrepancy"
 group = "divisibility-chains"
 quantifiers = ["infinitely-often", "limit-law"]
@@ -5915,7 +5915,7 @@ related = ["GF-283"]
 [[result]]
 id = "GF-301"
 title = "Exact Taylor wraps and integer carries for the binary logarithm"
-blurb = "For the binary Taylor series of ln 2, a positive wrap occurs exactly when the true doubled phase lies below the scaled tail. At every positive shift where this happens, the next binary digit is zero."
+blurb = "Scale the Taylor head and tail for ln 2 by 2ⁿ and take the head’s fractional part. Their sum wraps across 1 exactly when the fractional part of 2ⁿ·ln 2 is below the scaled tail, and at each such shift n ≥ 1 the next binary digit is zero."
 topic = "discrepancy"
 group = "denominators"
 quantifiers = ["every-prefix"]
@@ -6015,7 +6015,7 @@ computation = ["scripts/phase44_finite_family_sol.py"]
 [[result]]
 id = "GF-308"
 title = "A bounded-offset prime-seed obstruction for unweighted packets"
-blurb = "Exact unweighted reset packets for the binary logarithm series with a fixed cap on layer offsets and normalized spread below three exclude all sufficiently large prime seeds."
+blurb = "Group the binary Taylor terms of the natural logarithm of two by their odd parts. With a fixed cap on layer offsets and aligned index ratio below 3, unweighted packets that clear factors of 3 from every layer exclude all sufficiently large prime seeds."
 topic = "counterexamples"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -6045,7 +6045,7 @@ computation = ["scripts/phase44_balance_families_sonnet.py"]
 [[result]]
 id = "GF-310"
 title = "Signed-digit orbit events and independent binary charges"
-blurb = "For the repaired signed binary rule, events occur in the phase intervals from 1/6 to 1/3 and from 2/3 to 5/6, including only the left endpoints. Each event charges a distinct zero and a distinct one in the ordinary digits."
+blurb = "For the signed binary rule, a nonzero signed digit occurs when the phase lies from 1/6 to 1/3 or from 2/3 to 5/6, including only left endpoints. These events are nonadjacent and can be matched to distinct zeros and distinct ones in the ordinary digits."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -6175,7 +6175,7 @@ related = ["GF-284"]
 [[result]]
 id = "GF-319"
 title = "Actual logarithm transition windows from an odd-denominator Taylor recurrence"
-blurb = "On the tested prefix of the binary expansion of log two, a finite odd-denominator Taylor calculation certifies 1,044 of the 1,049 transitions enclosed by a longer Taylor prefix."
+blurb = "An odd-denominator Taylor calculation identifies binary digit changes of the natural logarithm of two at infinitely many shifts with bounded successive ratios. A finite replay certifies 1,044 of the 1,049 changes found by a longer Taylor prefix."
 topic = "classical"
 group = "denominators"
 quantifiers = ["infinitely-often"]
@@ -6206,7 +6206,7 @@ related = ["GF-283", "GF-284"]
 [[result]]
 id = "GF-321"
 title = "Hybrid full and smooth growing logarithm heads"
-blurb = "For the admissible binary and ternary logarithm heads, adjoining any subset of eligible smooth seeds through (log N) to the power A preserves discrepancy of order at most (log N) to the power −δ for fixed A above 1 and positive δ below 1/4."
+blurb = "For binary or ternary ln two, take all native rays up to a small multiple of (log N) times the square of log log N over log log log N. Adding any native seeds up to (log N)ᴬ with prime factors at most a small multiple of log N preserves vanishing discrepancy for fixed A above 1."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -6250,7 +6250,7 @@ related = ["GF-282", "GF-287"]
 [[result]]
 id = "GF-324"
 title = "Variable overlap needed for near-logarithmic deadlines"
-blurb = "If successive minima of L+1 consecutive active records grow by at most a factor R at each step, the last minimum is at most R to the power L times the first."
+blurb = "Partition the Taylor terms of ln 2 into finite groups whose sums have denominators supported on a fixed prime set containing 2. If every group meeting the first N terms closes by O(N log N), at least a constant times log log N groups are still open at each large cutoff."
 topic = "counterexamples"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -6280,7 +6280,7 @@ related = ["GF-288"]
 [[result]]
 id = "GF-326"
 title = "Cap-two profiles and packet popcounts allow opposite digit bias"
-blurb = "Repeat a dyadic digit pattern consisting of 2, then a ones, a zero and b ones, with a,b ≥ 1, to obtain ones frequency (a+1)/(a+b+2) after carries. Swapping a and b preserves the support profile and packet popcounts while reversing any strict bias."
+blurb = "Repeat coefficient blocks consisting of 2, then a ones, a zero and b ones, with a,b ≥ 1, in a binary series. After carries the ones frequency is (a+1)/(a+b+2), and swapping a and b keeps the nonzero positions and individual coefficient bit counts while reversing a strict bias."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = ["limit-law"]
@@ -6295,7 +6295,7 @@ related = ["GF-304", "GF-307"]
 [[result]]
 id = "GF-327"
 title = "Selective unsplit localization and the BC-26 radix distinction"
-blurb = "For the logarithm of two plus the square root of three, divided by that root, a Taylor row with rate 3/4 cannot use finitely many same-index integer-base lanes with positive rational slopes and rational-function weights. Its rate-1/3 row fits."
+blurb = "Divide the natural logarithm of (two plus √3) by √3. Its Taylor row of ratio 3/4 cannot be written using finitely many same-index integer-base series with positive rational slopes and rational-function weights, while the row of ratio 1/3 can."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -6323,7 +6323,7 @@ related = ["GF-294"]
 [[result]]
 id = "GF-329"
 title = "Physical displacement and supply obstructions for the seven-unit octal packet"
-blurb = "At stretch three, a source-disjoint packing of the negative seven-unit octal packets with length parameter at least 11 yields at most 7/60 units of credit per octal digit."
+blurb = "For the sum of reciprocals of 8ⁿ plus one, disjoint groups of the specified seven-unit octal saving pattern earn at most 7/60 per octal digit if each group uses at least fifteen negative sources."
 topic = "counterexamples"
 group = "erdos-borwein-lambert"
 quantifiers = []
@@ -6337,7 +6337,7 @@ related = ["GF-295"]
 [[result]]
 id = "GF-330"
 title = "One Fejér-weighted Fourier projection tests signed binary first-order balance"
-blurb = "For the signed binary Lambert rule, if the seam and absolute mark estimates hold, one iterated Fejér-weighted imaginary Fourier projection tests whether the ones frequency converges and whether its limit is one half."
+blurb = "For a signed binary Lambert sum, a Fejér-weighted Fourier statistic detects convergence of the ones frequency and whether it tends to one half. This requires control of the truncation error and zero mass at the two digit boundaries in every limiting orbit law."
 topic = "discrepancy"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -6351,7 +6351,7 @@ related = ["GF-294"]
 [[result]]
 id = "GF-331"
 title = "Raw collisions control fixed-order completed binary entropy"
-blurb = "In a stationary joint prefix law for the critical binary Lambert model, a raw log collision deficit sublinear in width along an unbounded sequence of widths forces the completed law to be fair. Conversely, fairness bounds the raw deficit by a logarithm of width."
+blurb = "For a stationary limit of the squarefree binary Lambert model, a sublinear collision entropy deficit for packed raw counts along unbounded widths forces the completed digits to be independent fair bits. Such a fair law also bounds the raw deficit by a logarithm of width."
 topic = "discrepancy"
 group = "erdos-borwein-lambert"
 quantifiers = ["limit-law"]
@@ -6394,7 +6394,7 @@ related = ["GF-290", "GF-345"]
 [[result]]
 id = "GF-334"
 title = "Euler prime-power obstructions and completed-tail balance reduction"
-blurb = "If b generates the units modulo an odd prime power pᵃ and bᵏ divides p−1, the length-k digit law of each Euler or Euler-cube polynomial operator mixes the uniform law with positive mass on the all-zero and all-(b−1) words."
+blurb = "If b generates the units modulo an odd prime power pᵃ and bᵏ divides p−1, apply a nonzero integer polynomial in q d/dq to Euler’s product or its cube, evaluate at 1/b and divide by pᵃ. The length-k word law mixes uniformity with positive mass on the two extreme words."
 topic = "discrepancy"
 group = "euler-product"
 quantifiers = ["limit-law"]
@@ -6408,7 +6408,7 @@ related = ["GF-289", "GF-290"]
 [[result]]
 id = "GF-335"
 title = "Increment-clock histograms, affine and joint laws"
-blurb = "Local corrections give all word frequencies for increment-clock digit series. The geometric binary example has ones frequency about 0.53701074643456627 and its reciprocal Fermat complement about 0.46298925356543373."
+blurb = "For a digit series built by repeating prefix blocks and incrementing the last copy, local changes give every limiting word frequency. The binary doubling example has ones frequency about 0.53701074643456627 and its reciprocal Fermat complement about 0.46298925356543373."
 topic = "discrepancy"
 group = "divisibility-chains"
 quantifiers = ["limit-law"]
@@ -6466,7 +6466,7 @@ related = ["ST-12", "ST-13", "ST-23"]
 [[result]]
 id = "GF-339"
 title = "Distinct reciprocal packet residues can have Weyl means tending to one"
-blurb = "In an abstract reciprocal-packet model, all 6t residues can be distinct while the corresponding complex exponential average tends to one. Distinct residues alone give no cancellation bound."
+blurb = "Modulo two raised to three times t, plus one, the first 6t powers of two are distinct, yet their complex exponential average tends to one as t grows. Distinct residues alone cannot ensure cancellation for the reciprocal Stoneham orbit."
 topic = "counterexamples"
 group = "stoneham-products"
 quantifiers = []
@@ -6480,7 +6480,7 @@ related = ["GF-338"]
 [[result]]
 id = "GF-340"
 title = "Rationally related cap-M clocks and an almost-sure rate"
-blurb = "For Bernoulli continued-fraction digits on a finite alphabet of at least two positive integers, real analytic observables at shifts ⌊λᵢn⌋+hᵢ with positive rational λᵢ are almost surely jointly uniform if no effective-base group has a nontrivial constant rational combination."
+blurb = "For independent bounded continued-fraction digits with at least two possible digits, analytic observables sampled at rationally related shift rates are almost surely jointly uniform modulo one if no nontrivial rational combination within an equal-growth group is constant."
 topic = "discrepancy"
 group = "bounded-quotients"
 quantifiers = ["limit-law", "almost-every"]
@@ -6524,7 +6524,7 @@ related = ["GF-297", "GF-298", "GF-335"]
 [[result]]
 id = "GF-343"
 title = "Outward exact discrepancies for divisibility-chain Lambert examples"
-blurb = "Using proved grid and tail bounds, a finite rational calculation encloses the limiting binary discrepancy of the geometric doubling series and its reciprocal Fermat complement between 0.211806683357029269532497753 and 0.211806683357029269532497755."
+blurb = "Using proved grid and tail bounds, a finite rational calculation encloses the common limiting binary discrepancy of the reciprocal Fermat constant and its complement between 0.211806683357029269532497753 and 0.211806683357029269532497755."
 topic = "discrepancy"
 group = "divisibility-chains"
 quantifiers = ["finite-range"]
@@ -6539,7 +6539,7 @@ related = ["GF-335", "GF-342"]
 [[result]]
 id = "GF-344"
 title = "Offline proof-accessibility frontiers, exact adapters and resource recovery"
-blurb = "Finite offline tests replayed exact certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. The suite passed all 112 arithmetic tests."
+blurb = "Finite regression tests replayed certificates for five arithmetic adapters, including Gould discrepancy and Taylor transitions, and rejected tampered witnesses. All 112 arithmetic tests passed on Hail, and on Windows 110 passed with two Linux-only tests skipped."
 topic = "certificates"
 group = "certificates"
 quantifiers = ["finite-range"]
@@ -6597,7 +6597,7 @@ related = ["GF-301","GF-302"]
 [[result]]
 id = "GF-348"
 title = "Squared-logarithmic unwrapped mass for the binary logarithm"
-blurb = "For binary ln 2, Marcovecchio’s published irrationality bound gives a lower bound on the number of shifts through N unwrapped by both native tails, growing as (ln N)² with asymptotic coefficient about 0.5663."
+blurb = "For binary ln 2, the lower limit of the count of shifts avoiding both native Taylor wraps, divided by (ln N)², is at least a constant of approximately 0.5928. Using only Marcovecchio’s published irrationality bound gives approximately 0.5663."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually"]
@@ -6614,7 +6614,7 @@ related = ["GF-302"]
 [[result]]
 id = "GF-349"
 title = "Exact digit sums for radix forcings"
-blurb = "With zero initial head, the first N radix-b digits sum to the first N forcing terms plus b−1 times the sum of head phases less their floor carries. Add b times the last carry minus b times the last head phase."
+blurb = "Let R be the sum through N of head phases minus their respective floor carries. With zero initial head, the first N base-b digits sum to the total forcing plus (b−1)R plus b times the final carry minus b times the final head phase."
 topic = "certificates"
 group = "denominators"
 quantifiers = ["every-prefix"]
@@ -6687,7 +6687,7 @@ related = ["GF-307"]
 [[result]]
 id = "GF-354"
 title = "Weighted finite-ray reset classification"
-blurb = "Positive conserving packets cover the entire native ray of each binary prime seed q ≥ 5 with spread below three, and each sufficiently large ternary prime seed with spread below five."
+blurb = "In binary, positive weighted packets of logarithm rays can absorb the entire ray seeded at each prime q ≥ 5 with aligned index ratio below three. In ternary the ratio is below five for all sufficiently large prime seeds."
 topic = "resonance"
 group = "denominators"
 quantifiers = []
@@ -6805,7 +6805,7 @@ related = ["GF-130","GF-360"]
 [[result]]
 id = "GF-362"
 title = "Protected approximation windows and rational mean transfer"
-blurb = "Approximate a real at increasing binary depths with bounded successive ratios, with error times two to the depth tending to zero. Its upper binary discrepancy is below 1 exactly when the approximations’ doubling orbits have positive lower mean distance to integers."
+blurb = "Take rational approximants at increasing binary depths of bounded successive ratio and error times two to the depth tending to zero. Upper discrepancy is below 1 exactly when the approximants’ mean orbit distances to integers over those prefixes have positive lower limit."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -6867,7 +6867,7 @@ related = ["GF-363", "ST-08", "ST-11", "GF-414", "GF-415"]
 [[result]]
 id = "GF-366"
 title = "One-sided factorial carry corridor for Erdős problem 68"
-blurb = "For the sum of reciprocals of factorials minus one starting at n = 2, rationality is equivalent to eventual equality of the sum with the first multiple of the reciprocal of N factorial above its partial sum through n = N."
+blurb = "Sum the reciprocals of n factorial minus one over n ≥ 2. The sum is rational exactly when, for every large N, it equals the smallest multiple of the reciprocal of N factorial strictly greater than the partial sum through N."
 topic = "classical"
 group = "beyond-families"
 quantifiers = ["every-prefix"]
@@ -6882,7 +6882,7 @@ related = ["GF-247"]
 [[result]]
 id = "GF-367"
 title = "Adjustable factorial lookahead characterizes rationality"
-blurb = "For the sum of reciprocals of n factorial plus bounded integers bₙ, denominators nonzero, rationality is equivalent to passing, on suitably spaced N, an error test comparing a longer partial sum with the first multiple of the reciprocal of N factorial above the Nth one."
+blurb = "For reciprocals of factorials with bounded integer shifts and nonzero denominators, rationality is equivalent to eventually passing a finite error test along suitably spaced cutoffs. It compares a tail-corrected partial sum to the next point on the factorial grid."
 topic = "classical"
 group = "beyond-families"
 quantifiers = ["eventually"]
@@ -7093,7 +7093,7 @@ related = ["GF-289","GF-332"]
 [[result]]
 id = "GF-382"
 title = "Theta order-one exclusion for a family of stable cores"
-blurb = "Divide the theta value φ(−1/2) by 5m for a positive divisor m of 2³⁵−1, with any extra power of two in the denominator. In binary the single digits have equal limiting frequencies and the two-digit words have unequal limiting frequencies."
+blurb = "Divide the theta value φ(−1/2) by 5m for a positive divisor m of 2³⁵−1, allowing any extra power of two in the denominator. The binary single digits have equal limiting frequencies, while the four overlapping pairs have a nonuniform limiting law."
 topic = "classical"
 group = "theta-modular"
 quantifiers = ["limit-law"]
@@ -7137,7 +7137,7 @@ related = ["GF-342", "GF-432"]
 [[result]]
 id = "GF-385"
 title = "Strict-chain Lambert word laws and simple nonnormality in every radix"
-blurb = "For b ≥ 2, sum the reciprocals of b raised to aⱼ minus 1 along strictly increasing periods starting at 2 or greater, each dividing the next. Every base-b word has a limiting frequency computable from the chain, and extreme discrepancy converges strictly between zero and one."
+blurb = "Sum 1/(b raised to aⱼ minus 1) in base b ≥ 2 along strictly increasing integer periods starting at 2 or greater, each dividing the next. All limiting word frequencies are computable with access to the chain, and extreme discrepancy converges strictly between zero and one."
 topic = "discrepancy"
 group = "divisibility-chains"
 quantifiers = ["limit-law"]
@@ -7196,7 +7196,7 @@ related = ["GF-338"]
 [[result]]
 id = "GF-389"
 title = "Finite-cycle rational Markov discrepancy and exact-order disjunctivity"
-blurb = "Take a stationary base-b Markov law with finitely many states and rational probabilities. If every positive cycle has an edge probability below 1 and the product of b times each edge probability is at least 1, limiting extreme discrepancy and extremizing endpoints are rational."
+blurb = "For a stationary rational finite-state Markov law in base b, weight each edge by b times its probability. If every positive-probability cycle has weight product at least 1 and an edge of probability below 1, limiting extreme discrepancy and attaining endpoints are rational."
 topic = "discrepancy"
 group = "extremal-measures"
 quantifiers = ["eventually", "limit-law"]
@@ -7296,7 +7296,7 @@ related = ["GF-313","GF-357","ST-08"]
 [[result]]
 id = "GF-396"
 title = "Full-clearance Stoneham zero windows with discrepancy lower bounds"
-blurb = "If the radix contains every prime in a Stoneham-type series’ denominators and a clearing inequality holds, long zero windows bound lower discrepancy above zero. Summing 2⁻ᵏ times six to the power −2ᵏ gives base-six discrepancy tending to one."
+blurb = "For a Stoneham-type series in a base that contains every denominator prime, if the clearing rate is below the growth rate of the next exponent, arbitrarily long zero blocks have a uniform positive lower frequency bound. This makes the lower limiting discrepancy positive."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -7366,7 +7366,7 @@ related = ["GF-350"]
 [[result]]
 id = "GF-401"
 title = "Run-length constraints force only logarithmic transition order"
-blurb = "If successive binary digit-change positions satisfy pᵢ₊₁ ≤ νpᵢ+C with ν greater than 1, their count through N is at least the base-ν logarithm of N minus a constant. The stream with ones only at powers of three attains logarithmic order and has upper discrepancy 1."
+blurb = "If a binary stream changes digits infinitely often and successive change positions obey pᵢ₊₁ ≤ νpᵢ+C with ν above 1, their count through N is at least log base ν of N minus a constant. Ones only at powers of three give logarithmic order and upper discrepancy 1."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = ["every-prefix"]
@@ -7511,7 +7511,7 @@ related = ["GF-411","GF-428"]
 [[result]]
 id = "GF-411"
 title = "Exact finite carry-graph exclusion censuses"
-blurb = "Exact finite graphs classify which carry patterns are excluded in listed small ternary, quaternary, binary and decimal cases, and in 56 strict real middle-third cases. These are finite censuses; nothing is claimed beyond the listed parameters."
+blurb = "A finite graph calculation classifies 56 intersections of the middle-thirds Cantor set with affine images for integer multipliers 1 through 8 and shifts 0, ±1/2, ±1/3 or ±1/4. The classification concerns exact membership."
 topic = "counterexamples"
 group = "ternary-quadratic"
 quantifiers = ["finite-range"]
@@ -7567,7 +7567,7 @@ related = ["GF-365","GF-413","GF-418"]
 [[result]]
 id = "GF-415"
 title = "Joint Stoneham word laws on synchronous cleared windows"
-blurb = "For α(b,c), take bases Bᵢ given by q times distinct increasing positive powers of b, with q coprime to b and bq coprime to c. Common cleared windows at equal levels have positive lower density exactly when the largest Bᵢ is below b raised to c times the smallest exponent."
+blurb = "For Stoneham’s α(b,c), take bases q times distinct positive powers of b, with q ≥ 2 coprime to b and bq coprime to c. If p is the smallest exponent, common same-level cleared windows have positive lower density exactly when the largest base is below b raised to the power cp."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["density-one"]
@@ -7683,7 +7683,7 @@ improves = ["GF-358", "GF-359"]
 [[result]]
 id = "GF-423"
 title = "Higher-order rational corridors for factorial denominators"
-blurb = "For the sum of reciprocals of factorials minus one, rationality is equivalent to success of higher-order rational tests on suitably spaced cuts. Infinitely many short blocks hold any fixed number of primes each dividing one term there, but irrationality stays open."
+blurb = "For each integer n from two onward, subtract one from its factorial and take the reciprocal. If the sum is rational, all late admissible cuts pass the approximation test, and nested successes with the required shrinking errors and lattice spacing imply rationality."
 topic = "classical"
 group = "beyond-families"
 quantifiers = ["eventually"]
@@ -7856,7 +7856,7 @@ related = ["GF-389","GF-390","GF-435"]
 [[result]]
 id = "GF-435"
 title = "An exact octal Markov discrepancy of 23/56"
-blurb = "For one explicit digit law in base eight, exact arithmetic gives a total range of 23/56 for the deviation of its distribution function from the uniform line. It is a finite example, not a general bound."
+blurb = "Choose independent octal digits with probabilities (0,8,1,1,4,0,2,0)/16 in digit order. A finite computation for the distribution function F gives the maximum of F(x)−x as 15/56 and the minimum is −1/7, giving a range of 23/56."
 topic = "discrepancy"
 group = "extremal-measures"
 quantifiers = []
@@ -7960,7 +7960,7 @@ related = ["GF-401","GF-402","GF-406"]
 [[result]]
 id = "GF-442"
 title = "Exact binary word-coverage classification for Euler's cube"
-blurb = "In the first N fractional bits of the cube of Euler’s product at 1/2, the largest length for which every binary word occurs grows like half of log₂ N. The difference from half of log₂ N has upper and lower limits 1/2 and −1/2."
+blurb = "For the cube of Euler’s product at 1/2, Lean verifies that the longest length for which every word occurs in the first N bits is half of log₂ N up to bounded error. A paper argument gives limsup 1/2 and liminf −1/2 for that error."
 topic = "classical"
 group = "euler-product"
 quantifiers = ["every-prefix"]
@@ -8198,7 +8198,7 @@ related = ["GF-365", "GF-446"]
 [[result]]
 id = "GF-454"
 title = "Recurrence window barrier and rational-translate gauge invariance for base-four digit zero in ln 2"
-blurb = "On a window starting at n ≥ 24 of length n − 4⌈log₂(2n+3)⌉, every real can mimic the binary Taylor recurrence, denominator grid and tail bounds for ln 2 with a freely chosen initial head. Reals with no zero digit in base four also pass this local test."
+blurb = "For each real y and n ≥ 24, one can choose an initial rational head so that y mimics the binary Taylor recurrence, denominator grid and tail bounds for ln 2 from n through n + L, where L = n − 4⌈log₂(2n+3)⌉. Even reals avoiding zero in base four pass."
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
@@ -8701,7 +8701,7 @@ related = ["GF-183", "GF-464", "GF-465"]
 [[result]]
 id = "GF-477"
 title = "Kernel-verified base-4 L-digit carry-overlap equivalence, overlapping prime-block lattice rigidity, and density-1 prime-twist collision theorem for ln 2"
-blurb = "Write ln 2 as a sum of two reals and read their aligned two-digit base-4 blocks as integers. Zero recurs infinitely often in ln 2 exactly when the block sums modulo 16 fall below 4 at infinitely many starts."
+blurb = "Write ln 2 as a sum of two reals and read their two-digit base-4 blocks at each common start as integers. Zero recurs infinitely often in the base-4 expansion of ln 2 exactly when the block sums modulo 16 fall below 4 at infinitely many starts."
 topic = "classical"
 group = "denominators"
 quantifiers = ["density-one"]
@@ -9408,7 +9408,7 @@ related = ["GF-498","GF-504","GF-509"]
 [[result]]
 id = "GF-509"
 title = "Circle constant π: coprime-denominator rational arctangent head F(P, t) rejecting every nonzero BA-260 shift, single fixed series ≤ √n shift-class bound, single-slot BBP prime band 3n < p ≤ 4n with overlapping-lag criterion, and exact D₁₉₂(π; 16)"
-blurb = "For any positive integer P, rational approximations to π from below can be made arbitrarily accurate using arctangent sums in which every reduced denominator is coprime to P."
+blurb = "For any positive integer P, finite sums of rational terms from arctangent series approximate π arbitrarily closely from below, with every term’s reduced denominator coprime to P."
 topic = "classical"
 group = "denominators"
 quantifiers = ["finite-range"]
@@ -9998,7 +9998,7 @@ related = ["GF-511","GF-517","GF-523","GF-525","GF-526"]
 [[result]]
 id = "GF-530"
 title = "Kernel-verified discrepancy-gap sharpness in bases 2 and 16 (Phase61DiscrepancySharpness), closed end-to-end Lean 4 compositions for π (4.36.0) and log 2 (4.34.1), and two-sided finite-prime Ridout sharpness across every power-of-two base 2^k (BA-282)"
-blurb = "Lean compositions use Yu’s unrefereed preprint for π and Krisman’s for ln 2. In each integer base b ≥ 2, the gap between 1 and the discrepancy of the first N shifts, multiplied by N/(log N)², tends to infinity for each constant."
+blurb = "Assuming Yu’s unrefereed bound for π and Krisman’s for ln 2, Lean verifies that for each constant in every integer base b ≥ 2, N(1 − D)/(log N)² tends to infinity, where D is the discrepancy of the first N shifts."
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually"]
@@ -10504,7 +10504,7 @@ related = ["GF-482","GF-543","GF-547","GF-548"]
 [[result]]
 id = "GF-551"
 title = "Reflected-quadratic clipped hole reduction and disjoint post-gap demand ≥ (2/3 − o(1)) G_long (Ridout upgrade 2 − o(1)), plus simultaneous ternary outer-digit runs for √2 and φ and one-trit precision obstruction (BA-296, BA-297)"
-blurb = "For √2 and φ separately, every large H has a ternary 1 after ⌊log₃(H)/5⌋ and by H, or a run of at least a constant times H to the power five eighths cuts below H where both outer counts at cut t exceed √(4t/π). Recurrence of 1 remains open."
+blurb = "For √2 and the golden ratio separately, every large H gives either a ternary 1 after ⌊(log₃ H)/5⌋ and by H, or a run of consecutive prefix lengths t ≤ H where zeros and twos each occur more than √(4t/π) times. The run length is at least a constant times H raised to five eighths."
 topic = "classical"
 group = "binary-quadratic"
 quantifiers = ["eventually", "infinitely-often"]
@@ -10558,7 +10558,7 @@ related = ["GF-536", "GF-546"]
 [[result]]
 id = "GF-554"
 title = "Higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet–Abel & β_d > 1 bounds for BC-05/BC-06/BC-07, 63/63 Rivoal binary class-S quadratic crossover closure, and universal non-monic binary N^{1/4} overshoot"
-blurb = "For ∛2, the plastic constant and √2+√3, unconditional lower bounds are proved for the lower limits of the counts of nonzero binary and decimal digits scaled by N to the reciprocal of the algebraic degree. Positive digit density remains open."
+blurb = "For ∛2, the plastic constant and √2+√3, let d be the algebraic degree. In binary and decimal, the number of nonzero digits in the first N fractional places is at least a positive constant times the dth root of N for all large N, leaving positive density open."
 topic = "classical"
 group = "binary-quadratic"
 quantifiers = ["eventually", "infinitely-often"]
@@ -10645,7 +10645,7 @@ related = ["GF-474","GF-488","GF-496","GF-554","GF-562"]
 [[result]]
 id = "GF-558"
 title = "Resolution of Phase 64 Q4.4: kernel-verified sharp parity excess law lim_{δ→0+} η_b(δ) log_b(1/δ)/δ = 1/(bm) (η'_b(0+) = 0), single-orbit = invariant-measure parity frontier, and strict base-4 one-step Markov ceiling (< 0.307)"
-blurb = "In even base b ≥ 4, among invariant probability measures whose parity contrast exceeds its critical value by δ, the least excess over contrast divided by b is asymptotic to 2δ/(b²L), with L the base-b logarithm of 1/δ. Its right derivative at 0 is zero."
+blurb = "In even base b ≥ 4, fix the absolute difference P between even and odd digit masses at (b−2)/(2(b−1)) + δ. Among shift-invariant probability laws, the least discrepancy minus P/b is asymptotic to 2δ/(b² L) as δ tends to zero from above, with L the base-b logarithm of 1/δ."
 topic = "coverage"
 group = "extremal-measures"
 quantifiers = ["eventually"]
@@ -10800,7 +10800,7 @@ related = ["GF-546"]
 [[result]]
 id = "GF-565"
 title = "Ternary four-window excess for two quadratic irrationals"
-blurb = "For √2 or the golden ratio, let H total, over 4-digit windows of the first N ternary places, the equal digit pairs minus two, and C be the rarest digit's count. Then H+12C divided by the cube root of N has lower limit at least the cube root of 4."
+blurb = "In the first N ternary places of √2 or the golden ratio, let C be the rarest digit’s count and H the sum over sliding four-digit windows of the number of unordered equal-digit pairs minus two per window. Then (H+12C)/∛N has lower limit at least ∛4."
 topic = "classical"
 group = "ternary-quadratic"
 quantifiers = ["eventually"]
@@ -10857,7 +10857,7 @@ related = ["GF-567"]
 [[result]]
 id = "GF-569"
 title = "Cosine drift and the exact transfer under doubling"
-blurb = "For every real x and prefix length, the number of ternary ones of x is at least a tenth of 3A−7R−5, where R is a sum of cosines along the tripling orbit and A sums their absolute values. A small enough signed sum would therefore force ones."
+blurb = "For any real x, sum cos(2π·3ʲx) over 0 ≤ j ≤ N−1 to get R, and sum the absolute values to get A. The first N fractional ternary digits of x contain at least (3A−7R−5)/10 ones."
 topic = "classical"
 group = "ternary-quadratic"
 quantifiers = ["every-prefix"]
@@ -10886,7 +10886,7 @@ related = ["GF-496", "GF-565", "GF-568"]
 [[result]]
 id = "GF-571"
 title = "An exact ternary reader on the doubled Pell rows"
-blurb = "For every l ≥ 2, one ternary digit of 2√2 at an explicit place is read exactly from a residue built from the Pell solution of index l. If a stated inequality holds for unboundedly many such rows, the ternary digits zero and two of √2 both recur; this is open."
+blurb = "Write p+q√2 = (1+√2)ˡ for l ≥ 2 and take t as the largest power of 3 at most pq. If the distance of 2tp/q to the nearest integer plus the distance of t/(pq) from 1/2 is below 1/6 for arbitrarily large l, an open condition, then zero and two both recur in ternary √2."
 topic = "classical"
 group = "ternary-quadratic"
 quantifiers = ["every-prefix"]
@@ -10931,7 +10931,7 @@ related = ["GF-197"]
 [[result]]
 id = "GF-574"
 title = "Multiplicative separation and short repetitions on Pell rows"
-blurb = "On late Pell rows, polynomially bounded integer combinations of two residue coordinates stay away from integers, up to a loss from coefficient factors outside a fixed prime set, and distinct digit blocks match on only o(j) places. The onset is ineffective."
+blurb = "For nonintegral combinations of two Pell row residues with polynomially bounded integer coefficients, a separation estimate allows losses from primes outside a fixed set. At offsets through Cj, blocks from distinct coordinate and offset pairs match for only o(j) digits."
 topic = "classical"
 group = "ternary-quadratic"
 quantifiers = ["eventually"]
@@ -11216,7 +11216,7 @@ related = ["GF-571", "GF-573", "GF-583"]
 [[result]]
 id = "GF-593"
 title = "Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer"
-blurb = "Write the sum of 1/(p·bᵖ) over primes p as a number of shifted reciprocal blocks plus a remainder. In a base b of at least 3, if the sum or the remainder is normal, every word has positive lower frequency in the other; that premise is unproved."
+blurb = "In base b ≥ 3 let P sum 1/(p·bᵖ) over primes p and obtain R by subtracting each term’s block at places p+k through p+2k−1 for k-digit p. If P or R is normal, every word has positive lower frequency in the other, but the premise is open."
 topic = "discrepancy"
 group = "extremal-measures"
 quantifiers = ["every-prefix", "limit-law"]
@@ -11286,7 +11286,7 @@ related = ["GF-595"]
 [[result]]
 id = "GF-597"
 title = "Matched-height radical bases: counting exponent 2, Farey-neighbour impossibility for powers, Liouville separation and reflection disambiguation"
-blurb = "For fixed integer k ≥ 2, the degree-k roots of positive rationals in a fixed interval above 1 with primitive minimal polynomial height at most T number asymptotically a positive constant times T². No distinct positive rational ℓth powers with ℓ ≥ 2 are Farey neighbours."
+blurb = "Fix k ≥ 2 and a bounded open interval above one. The number of reals there with primitive minimal polynomial qXᵏ−p for positive integers p,q with p ≤ T is asymptotic to a positive constant times T²."
 topic = "classical"
 group = "several-bases"
 quantifiers = ["limit-law"]
@@ -11528,7 +11528,7 @@ related = ["GF-611"]
 [[result]]
 id = "GF-611"
 title = "Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3)"
-blurb = "For the sum of 1/(m·2ᵐ) over positive powers m of 3, low-weight sections are exponentially rare on the last-update grid. Positive lower ternary outer-pair defect density would follow if the true seed eventually avoided low weight in two successive sections, which is open."
+blurb = "For the Stoneham number α(2,3), positive lower ternary outer-pair defect density would follow if every sufficiently late pair of consecutive sections included one with balanced ternary weight above one sixty-fourth of its length. This remains open for the actual sequence."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["every-prefix", "limit-law"]
@@ -11545,7 +11545,7 @@ related = ["GF-610"]
 [[result]]
 id = "GF-612"
 title = "Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges"
-blurb = "For primes permuted within half-prefix groups, explicit odd frequencies defeat averaging over only a few final slots, although full-period mean squares are small. Almost-sure base-2 normality follows only under unproved shift-averaged decay."
+blurb = "For binary primes shuffled within groups sharing their leading half of digits, some odd frequencies defeat averaging over a few final slots despite small full-period mean squares. A still unproved decay estimate averaged over shifts would imply almost-sure binary normality."
 topic = "classical"
 group = "extremal-measures"
 quantifiers = ["every-prefix", "eventually", "limit-law", "almost-every"]

@@ -148,7 +148,7 @@ For the reciprocal of the Stoneham constant α(2,3), written proofs give reduced
 
 ### GF-125 · Growing-harmonic resonance of the binary Stoneham reciprocal
 
-For the reciprocal of the binary Stoneham value α(2,3), use the numerator of the truncation at 3t as the harmonic, with t=3ᵏ. At shifts 3t+j for j up to (3−ε)t, its distance to an integer is O(2 to the power −εt) for fixed positive ε.
+For the binary Stoneham constant α(2,3), take t=3ᵏ and the numerator h of the truncation at 3t. After 3t+j doublings, h/α(2,3) lies within a constant times 2 to the power −εt of an integer for fixed positive ε and j≤(3−ε)t, with h growing with t.
 
 **Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-125) · proof: [phase33/reciprocal.md](../../../notes/phase33/reciprocal.md)
 

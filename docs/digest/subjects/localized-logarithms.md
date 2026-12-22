@@ -52,7 +52,7 @@ Sum P(m)/(mᵗbᵐ) over selected powers m of a prime coprime to the base, where
 
 ### MW-08 · Joint uniformity at distinct orders on a common mask
 
-On one prime-power axis coprime to the base, the shifts of weighted series of distinct positive orders with polynomial numerators nonzero at zero are jointly uniform exactly when their common mask retains infinitely many powers.
+On one prime-power axis coprime to the base, series of distinct positive integer orders with rational polynomial numerators nonzero at zero have jointly uniform shifts exactly when their common mask retains infinitely many powers.
 
 **Kernel-verified** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/mw-01-25.md#mw-08) · proof: [phase13/localized-joint.md § common masks](../../../notes/phase13/localized-joint.md#common-masks) · benchmark: [BF-07 Masked supports and polynomial weights](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -132,7 +132,7 @@ For a masked sum of P(m)/(mˢbᵐ) on finite prime support, assume the rational 
 
 ### MW-04 · Dense polynomial weights on power intervals
 
-For coprime integers b,c ≥ 2, sum P(n)/(cˢʲbⁿ) over positive n, with j the integer part of the base-c logarithm of n. The sum is normal in base b if P is a nonzero rational polynomial and s exceeds its degree.
+For coprime integers b,c ≥ 2, sum P(n)/(cˢʲbⁿ) over positive n, with j the integer part of the base-c logarithm of n. The sum is normal in base b if P is a nonzero rational polynomial and s is an integer exceeding its degree.
 
 **Kernel-verified** · [Checkpoint 8](../phases.md#checkpoint-8) · [statement, scope and proofs](../id/mw-01-25.md#mw-04) · proof: [polynomial-certificates.md § from every digit to the power boundaries](../../../notes/polynomial-certificates.md#from-every-digit-to-the-power-boundaries) · benchmark: [BF-07 Masked supports and polynomial weights](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

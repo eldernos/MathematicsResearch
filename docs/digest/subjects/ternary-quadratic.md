@@ -36,7 +36,7 @@ For any fixed degree at least two, the middle-thirds Cantor set contains no real
 
 ### GF-565 · Ternary four-window excess for two quadratic irrationals
 
-For √2 or the golden ratio, let H total, over 4-digit windows of the first N ternary places, the equal digit pairs minus two, and C be the rarest digit's count. Then H+12C divided by the cube root of N has lower limit at least the cube root of 4.
+In the first N ternary places of √2 or the golden ratio, let C be the rarest digit’s count and H the sum over sliding four-digit windows of the number of unordered equal-digit pairs minus two per window. Then (H+12C)/∛N has lower limit at least ∛4.
 
 **Paper proof** · [Phase 69](../phases-2.md#phase-69) · [statement, scope and proofs](../id/gf-551-575.md#gf-565) · proof: [reviews/phase69/Windows](../../../reviews/phase69/Windows/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -44,7 +44,7 @@ For √2 or the golden ratio, let H total, over 4-digit windows of the first N t
 
 ### GF-569 · Cosine drift and the exact transfer under doubling
 
-For every real x and prefix length, the number of ternary ones of x is at least a tenth of 3A−7R−5, where R is a sum of cosines along the tripling orbit and A sums their absolute values. A small enough signed sum would therefore force ones.
+For any real x, sum cos(2π·3ʲx) over 0 ≤ j ≤ N−1 to get R, and sum the absolute values to get A. The first N fractional ternary digits of x contain at least (3A−7R−5)/10 ones.
 
 **Kernel-verified** · [Phase 70](../phases-2.md#phase-70) · [statement, scope and proofs](../id/gf-551-575.md#gf-569) · proof: [phase70](../../../notes/phase70/README.md)
 
@@ -52,7 +52,7 @@ For every real x and prefix length, the number of ternary ones of x is at least 
 
 ### GF-571 · An exact ternary reader on the doubled Pell rows
 
-For every l ≥ 2, one ternary digit of 2√2 at an explicit place is read exactly from a residue built from the Pell solution of index l. If a stated inequality holds for unboundedly many such rows, the ternary digits zero and two of √2 both recur; this is open.
+Write p+q√2 = (1+√2)ˡ for l ≥ 2 and take t as the largest power of 3 at most pq. If the distance of 2tp/q to the nearest integer plus the distance of t/(pq) from 1/2 is below 1/6 for arbitrarily large l, an open condition, then zero and two both recur in ternary √2.
 
 **Kernel-verified** · [Phase 71](../phases-2.md#phase-71) · [statement, scope and proofs](../id/gf-551-575.md#gf-571) · proof: [phase71/Pell](../../../notes/phase71/Pell/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -172,7 +172,7 @@ An irrational real and its double cannot both omit the same specified ternary di
 
 ### GF-411 · Exact finite carry-graph exclusion censuses
 
-Exact finite graphs classify which carry patterns are excluded in listed small ternary, quaternary, binary and decimal cases, and in 56 strict real middle-third cases. These are finite censuses; nothing is claimed beyond the listed parameters.
+A finite graph calculation classifies 56 intersections of the middle-thirds Cantor set with affine images for integer multipliers 1 through 8 and shifts 0, ±1/2, ±1/3 or ±1/4. The classification concerns exact membership.
 
 **Finite certificate** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-401-425.md#gf-411) · proof: [phase46/w1-a-alternative-sonnet.md](../../../notes/phase46/w1-a-alternative-sonnet.md), [phase46/w3-escalation-sol.md](../../../notes/phase46/w3-escalation-sol.md), [phase46/r4-review-aalt-sol.md](../../../notes/phase46/r4-review-aalt-sol.md), [phase46/r8-review-w3-sonnet.md](../../../notes/phase46/r8-review-w3-sonnet.md)
 
@@ -292,7 +292,7 @@ On the initialized Pell rows, the largest sum of positive drops after subtractin
 
 ### GF-574 · Multiplicative separation and short repetitions on Pell rows
 
-On late Pell rows, polynomially bounded integer combinations of two residue coordinates stay away from integers, up to a loss from coefficient factors outside a fixed prime set, and distinct digit blocks match on only o(j) places. The onset is ineffective.
+For nonintegral combinations of two Pell row residues with polynomially bounded integer coefficients, a separation estimate allows losses from primes outside a fixed set. At offsets through Cj, blocks from distinct coordinate and offset pairs match for only o(j) digits.
 
 **Paper proof** · [Phase 71](../phases-2.md#phase-71) · [statement, scope and proofs](../id/gf-551-575.md#gf-574) · proof: [phase71/Pell/Separation.md](../../../notes/phase71/Pell/Separation.md), [phase71/Pell/Controls.md](../../../notes/phase71/Pell/Controls.md)
 

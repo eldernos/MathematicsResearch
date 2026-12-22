@@ -4,13 +4,13 @@
 
 [Digest](README.md) · [Subjects](README.md#subjects) · [Phases](phases.md) · [Identifiers](README.md#identifiers) · [Full registry](../results.md)
 
-A short account of every registered result of this repository: 875 results, each with a permanent identifier, a plain-language summary of at most 280 characters, its kind of evidence and links to the full statement, the exact scope, the Lean declarations and the human-readable proof. The pages are generated from the registry and kept small enough to render on GitHub. The [full registry](../results.md) remains the canonical long reference.
+A short account of every registered result of this repository: 876 results, each with a permanent identifier, a plain-language summary of at most 280 characters, its kind of evidence and links to the full statement, the exact scope, the Lean declarations and the human-readable proof. The pages are generated from the registry and kept small enough to render on GitHub. The [full registry](../results.md) remains the canonical long reference.
 
 ## Reading an entry
 
 Each card gives the identifier and title, the summary, the kind of evidence, the phase whose record holds the first proof, and links. The summary is a reading aid written for a first-time reader; it never replaces the statement and its scope, which are authoritative. Identifiers are permanent and are never reused.
 
-**Kinds of evidence.** *Kernel-verified* (158): the stated conclusion is a kernel-checked Lean theorem. *Lean-supported paper proof* (218): a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Paper proof* (479): a human-readable proof in the repository without a Lean counterpart. *Finite certificate* (20): an exact finite computation; it establishes only the finite statement given. *Formalization in progress* (0): a formal proof is in progress; the entry names the intended declaration. *Withdrawn* (0): kept so that the identifier is never reused; it asserts nothing.
+**Kinds of evidence.** *Kernel-verified* (158): the stated conclusion is a kernel-checked Lean theorem. *Lean-supported paper proof* (218): a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Paper proof* (480): a human-readable proof in the repository without a Lean counterpart. *Finite certificate* (20): an exact finite computation; it establishes only the finite statement given. *Formalization in progress* (0): a formal proof is in progress; the entry names the intended declaration. *Withdrawn* (0): kept so that the identifier is never reused; it asserts nothing.
 
 **What the digest does not claim.** A summary adds no mathematics, and a finite certificate establishes only its finite statement. Results marked *Provisional* on their full entry rest on an outside source not yet published after refereeing. Checks recorded in this repository are automated or cross-model reviews; cross-model review is not independent human peer review.
 
@@ -44,7 +44,7 @@ Each card gives the identifier and title, the summary, the kind of evidence, the
 | 22 | [Rational certificates and how much coverage is enough](subjects/certificates.md) | 47 | [1](subjects/certificates.md) |
 | 23 | [Computability and excluded methods](subjects/computability-barriers.md) | 22 | [1](subjects/computability-barriers.md) |
 | 24 | [Beyond the main families](subjects/beyond-families.md) | 42 | [1](subjects/beyond-families.md) |
-| 25 | [Sparse selections and partitions of the logarithm series](subjects/logarithm-selections.md) | 64 | [1](subjects/logarithm-selections.md) |
+| 25 | [Sparse selections and partitions of the logarithm series](subjects/logarithm-selections.md) | 65 | [1](subjects/logarithm-selections.md) |
 
 ## Phases
 
@@ -62,7 +62,7 @@ The full entry of an identifier is on the page of its block of 25 identifiers, w
 
 <a id="ls"></a>
 
-**LS · Localized logarithms and polylogarithms** (63): [01–25](id/ls-01-25.md) · [26–50](id/ls-26-50.md) · [51–75](id/ls-51-75.md)
+**LS · Localized logarithms and polylogarithms** (64): [01–25](id/ls-01-25.md) · [26–50](id/ls-26-50.md) · [51–75](id/ls-51-75.md)
 
 <a id="mw"></a>
 

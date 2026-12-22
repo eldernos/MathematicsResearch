@@ -73,7 +73,7 @@ from the random conclusion alone.
 | --- | --- | --- |
 | E0 and E1.0 | Identities, allocations, costs and defects | Paper proof with cited external inputs, finite controls |
 | E1-TA | Five coordinates jointly, even with different proper nonempty sets | Paper proof from D on both histories |
-| E1-R | Two more coordinates jointly | New paper proof awaiting review for random and Harmonic86, conditional for EqualRate86 |
+| E1-R | Two more coordinates jointly | [Rechecked paper proof](../../../reviews/phase86/E-harmonic-recheck.md) for random and Harmonic86, conditional for EqualRate86 |
 | E2-A/T and E2-T′ | Exact exceptional rows and sharp 2, 6, 14 counts for triangular exposure | Paper proof |
 | E2-M | Endpoint pushforward times independent Haar in integer coordinates | Paper proof for T/A and subject to the linear premise for R |
 | B1–B4 | Prefix with carries, comparison, transfer obstruction and uniform-onset implication | Paper proof with cited external exponent bounds and per-set qualifications in §6 |

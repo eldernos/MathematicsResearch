@@ -44,7 +44,7 @@ review_status = "preprint"
 published_ref = ""
 doi = ""
 checked = 2026-12-22
-notes = "The title and author appear in the alphaXiv December 2026 submissions index. The archived upload copy in papers/public-2612/prime-decimal matches the recorded SHA-256. The individual page was inaccessible during this check."
+notes = "The title and author appear in the alphaXiv December 2026 submissions index. The archived upload copy in papers/public-2612/prime-decimal matches the recorded SHA-256. The record page was retrieved on 22 December 2026 and its PDF matches the archived SHA-256."
 
 [[source]]
 key = "matomaki-radziwill-2020"

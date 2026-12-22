@@ -92,7 +92,7 @@ Using Adegoke’s formula and rows from Broadhurst’s preprint, two formulas fo
 
 ### GF-276 · Classical per-correct-digit denominator costs (BC-23, BC-26, e-Padé, BBP, BC-42/44), Stoneham degree 130 / 4·178481^r and 15-order slack cut for α(2,3)α(2,5), 1/α(2,3) moments, cubic residue gate and cap-M dimension comparison
 
-For odd b≥3, every rational polynomial of exact degree 130 in the Stoneham number built from powers of 2 in base b is normal. Denominator costs per correct digit are computed for several classical constants, whose normality stays open.
+For odd b ≥ 3, every rational polynomial of exact degree 130 evaluated at the Stoneham number α(b,2) is normal in base b. A separate result computes denominator costs per certified digit for several classical constants.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-276-300.md#gf-276) · proof: [phase42/w1-joint-crossapp-sol.md](../../../notes/phase42/w1-joint-crossapp-sol.md), [phase42/r3-review-dghw-sonnet.md](../../../notes/phase42/r3-review-dghw-sonnet.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BC-12 π²](../../constants/bc-12.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BC-16 e](../../constants/bc-16.md), [BC-17 1/e](../../constants/bc-17.md), [BC-18 e²](../../constants/bc-18.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BC-23 L(1, χ\_4) = π/4](../../constants/bc-23.md), [BC-26 L(1, χ\_{12}) = ln(2 + √3)/√3](../../constants/bc-26.md), [BC-42 Reciprocal Fibonacci constant ψ](../../constants/bc-42.md), [BC-44 Cahen's constant](../../constants/bc-44.md), [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -204,7 +204,7 @@ Take a fixed number of primes p from 2X/5 to 9X/20 with order of 2 above the cub
 
 ### CC-25 · Cancellation for most complements away from equal frequencies
 
-Split the two-stride prefix of 2ⁿ ln 2 modulo one into a fixed number of prime parts and a remainder. For most prime choices, unequal small frequencies on the two give power-saving cancellation on short windows; equal frequencies restore the original phase and stay open.
+For most fixed-size selections in the specified prime band, unequal small frequencies on the selected part of the two-stride ln 2 prefix and its remainder give power-saving cancellation on windows of at least a fixed power of the scale. Equal frequencies remain open.
 
 **Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/cc-01-25.md#cc-25) · proof: [phase14/reviews/primary-characters.md § what follows for the complementary factors](../../../notes/phase14/reviews/primary-characters.md#what-follows-for-the-complementary-factors), [phase14/primary-components.md § the uncontrolled fourier direction](../../../notes/phase14/primary-components.md#the-uncontrolled-fourier-direction)
 
@@ -380,7 +380,7 @@ For the usual binary Taylor prefixes of ln 2, the sum of log p over primes p bet
 
 ### GF-47 · Fixed-distance collision & bounded-perturbation barriers for E(2) and E_+(2), all-p-adic BBP band law & O(log N)-reset barrier for ln 2, e band law, and √2 signed-digit equivalence
 
-For the binary Lambert sums with denominators 2ⁿ−1 or 2ⁿ+1, bounded coefficient perturbations preserve the fixed-shift correlation asymptotics while allowing either rational or normal values.
+For each binary Lambert sum with denominators 2ⁿ−1 or 2ⁿ+1, bounded changes to its binary series coefficients can preserve fixed-shift correlation asymptotics yet give a rational value or a binary normal one. These statistics alone cannot decide the original digits.
 
 **Paper proof** · [Phase 25](../phases.md#phase-25) · [statement, scope and proofs](../id/gf-26-50.md#gf-47) · proof: [phase25/classical-constants-frontier.md](../../../notes/phase25/classical-constants-frontier.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -404,7 +404,7 @@ For ln 2, fixed unrounded multipole expansions attain arbitrarily small upper bo
 
 ### GF-64 · Translate-robust Rukhadze–Hata and P_1 Jacobi bounds (μ_2 ≤ 4.764573), Toeplitz 5-regime diagnostic and positivity traps, and unconditional L^2 log L / short-window (a > 1/3) GF-52 disjunctivity
 
-In three families of Lambert sums in base 2 to the power k, every binary word occurs in every sufficiently late window starting at N of length at least N to a fixed power a above 1/3. This is disjunctivity, not normality.
+For B=2ᵏ with k≥1, sum 1/(Bⁿ−1) over positive n or just odd n, or sum 1/(Bⁿ+1) over positive n. For each fixed binary word and fixed a above 1/3, that word occurs in every sufficiently late window starting at N of length at least Nᵃ in each sum.
 
 **Paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-64) · proof: [phase27/determinants-and-external-analytic.md](../../../notes/phase27/determinants-and-external-analytic.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -420,7 +420,7 @@ For ln 2, written integral constructions bound the dyadic approximation exponent
 
 ### GF-88 · Taylor innovation and single-term correction laws for the logarithm of two
 
-For n at least 8, Taylor truncations of ln 2 about log₂ n terms short of the shift have scaled error between 1/8 and 4/15. Binary normality of ln 2 is equivalent to that of the resulting neutral or nonneutral pattern; frequency bounds remain open.
+For ln 2 at binary shift n≥8, keeping n−⌊log₂ n⌋+2 Taylor terms gives scaled error between 1/8 and 4/15. Binary normality of the resulting neutral versus nonneutral pattern is equivalent to binary normality of ln 2, which remains open.
 
 **Paper proof** · [Phase 30](../phases.md#phase-30) · [statement, scope and proofs](../id/gf-76-100.md#gf-88) · proof: [phase30/log-two-innovations.md](../../../notes/phase30/log-two-innovations.md)
 
@@ -484,7 +484,7 @@ Written proofs locate exactly where the power of 3 in the reduced denominators o
 
 ### GF-120 · Growing-window reset bounds and paired rational laws for ln 2
 
-Along Taylor approximations to ln 2, all-neutral windows of length proportional to n, with ratio λ, have upper density at most 1−λ/2.377684, or zero. A different rational phase bit has collision probability 5/16, but no fixed-width digit gap follows.
+On the offset-two Taylor orbit of ln 2, starts n of wholly neutral windows of length ⌈λn⌉ have upper density at most max(0,1−λ/2.377684). A separate rational phase bit at logarithmic lag has upper adjacent collision probability 5/16.
 
 **Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-120) · proof: [phase33/log-two.md](../../../notes/phase33/log-two.md)
 
@@ -604,7 +604,7 @@ For Euler’s constant, the harmonic extrapolation (m+1)H(2ᵐ) − mH(2·2ᵐ) 
 
 ### GF-194 · Fourth ln 2 clock, prime p=79 for e, transverse BBP projection and 2-adic plastic-number Apéry shell tree
 
-The four expressions for ln 2 give a smaller entropy ceiling for binary controls with no disagreements across the four truncation schemes. The bound concerns agreement between controls and leaves the digit entropy of ln 2 open.
+For binary controls agreeing across four truncation schemes for ln 2, the entropy ceiling falls to 0.0847075 nats for clock values from 1.01 inclusive to 8/7 exclusive. The digit entropy of ln 2 remains open.
 
 **Paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-194) · proof: [phase37/w1-log2-classical-sol.md](../../../notes/phase37/w1-log2-classical-sol.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BC-17 1/e](../../constants/bc-17.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
 
@@ -628,7 +628,7 @@ One partition of the Taylor series for ln 2 into finite groups with dyadic sums 
 
 ### GF-207 · Complete classification of rational first-order hexadecimal representations of π, sparse-template exclusion and ray entropy budget
 
-All rational eight-slot first-order hexadecimal series for π form one affine line. Exactly two fixed coefficient vectors minimize the native odd-denominator logarithm, which grows as 6N + o(N) through N rows.
+All first-order base-16 series for π with eight fixed rational coefficients form one affine line. Exactly two coefficient vectors give the smallest growth rate for the log of the odd part of the reduced denominator, 6N + o(N) after N rows.
 
 **Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-207) · proof: [phase38/w1-search-log-pi-sol.md](../../../notes/phase38/w1-search-log-pi-sol.md), [phase39/audits/s0-audit-gf197-207-sol.md](../../../notes/phase39/audits/s0-audit-gf197-207-sol.md) · benchmark: [BC-08 π](../../constants/bc-08.md)
 
@@ -660,7 +660,7 @@ A five-term dyadic logarithm identity for ln 2 cancels the first power moment. I
 
 ### GF-220 · Ray transducer affine-cycle law, sparse CRT release locality and linear-height obstruction, and protected-prime valuation localization
 
-In a signed dyadic regrouping of the Taylor series for ln 2 along odd rays, the integer states on each ray follow an exact eventually periodic cycle, which determines the signs and zero rates of that ray’s releases.
+In a signed regrouping of ln 2 into dyadic sums, each sequence of indices d, 2d, 4d and so on, with odd d ≥ 3, has an eventually periodic sequence of integer states. Its cycle determines the signs and frequency of zero block sums along that sequence.
 
 **Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-220) · proof: [phase39/w1-partitions-states-sol.md](../../../notes/phase39/w1-partitions-states-sol.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md)
 
@@ -676,7 +676,7 @@ One partition of the Taylor series for ln 2 into finite groups with dyadic sums 
 
 ### GF-225 · Order-two π² top-band-eliminating fibre, mixed-order BBP joint uniformity, γ/Padé shells, Cahen fixed-support obstruction and algebraic Newton orbits
 
-Within a specified line of base-4096 series for π², exactly one representative eliminates the entire top band of primes from its partial-sum denominators. The construction uses Broadhurst’s dilogarithm-ladder preprint.
+In a family of base-4096 series for π² built using Broadhurst’s dilogarithm-ladder preprint, exactly one member removes every prime above 12N and at most 24N from the reduced denominator after N rows.
 
 **Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-225) · proof: [phase39/w1-classical-general-sol.md](../../../notes/phase39/w1-classical-general-sol.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
 
@@ -692,7 +692,7 @@ A four-term dyadic logarithm identity for ln 2 with separate truncation cutoffs 
 
 ### GF-249 · Twelve-node dyadic product identity for ln 2: exact band cancellation, positive short band and the normalized values 1/10 and 3/5 (finite kernel statements)
 
-An explicit identity with twelve logarithm terms equals log 2, cancels its leading term and cancels a whole band of primes p with 12n below p and p at most 24n. These are exact finite statements that imply no digit law.
+An exact twelve-term logarithm identity for ln 2 cancels the first Taylor moment. At the specified cutoffs, Lean verifies that all primes p with 12n below p and p at most 24n cancel from the reduced denominator.
 
 **Kernel-verified** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-226-250.md#gf-249) · proof: [phase41/w2-lean-sol.md](../../../notes/phase41/w2-lean-sol.md), [phase41/w1-log-frontiers-rays-astra.md](../../../notes/phase41/w1-log-frontiers-rays-astra.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -708,7 +708,7 @@ For a fixed twelve-term identity for ln 2, positive real schedules attain a mini
 
 ### GF-251 · Prime-band cancellation for BC-24 and BC-25: log reduced denominator X/3 + o(X) away from the primes 2, 3, 7 and positive dyadic dissections
 
-For π/(3√3) and a companion quadratic-field logarithm constant, the native rational approximants of order X have log denominator X/3+o(X) once the primes 2, 3 and 7 are excluded. No normality or discrepancy statement follows.
+For π/(3√3) and the natural logarithm of one plus √2 divided by √2, the order-X approximants have log denominator X/3 + o(X) after removing factors of 2, 3 and 7. The result concerns these specific approximating series.
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-251) · proof: [phase41/w3-cross-track-exploitation-astra.md](../../../notes/phase41/w3-cross-track-exploitation-astra.md), [phase41/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase41/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BC-25 L(1, χ\_8) = ln(1 + √2)/√2](../../constants/bc-25.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -732,7 +732,7 @@ Lean verifies products underlying two ln 2 identities and checks that both propo
 
 ### GF-265 · Twenty-four-node ln 2 identity beating CC-01's combined rate (ρ = 1/14, δ = 4/7), 15-metric Pareto frontier, sharp D = 191 floor and parity-sensitive binary depth laws
 
-A 24-term identity for ln 2 achieves combined denominator rate 1/14+(4/7)·ln 2, below the earlier benchmark 1/2, and one fixed search space needs a budget of exactly 192. The binary digits and normality of ln 2 remain open.
+A 24-term identity for ln 2 gives a combined shifted log-denominator rate of 1/14 + (4/7)·ln 2 nats per precision bit. In a fixed search space the minimum denominator-clearing budget for the specified prime-band cancellation is 192.
 
 **Paper proof** · [Phase 42](../phases.md#phase-42) · [statement, scope and proofs](../id/gf-251-275.md#gf-265) · proof: [phase42/w1-rep-search-sol.md](../../../notes/phase42/w1-rep-search-sol.md), [phase42/r2-review-ac-gemini.md](../../../notes/phase42/r2-review-ac-gemini.md), [phase42/w3-cross-track-exploitation-astra.md](../../../notes/phase42/w3-cross-track-exploitation-astra.md), [phase42/r7-review-w3-util-gemini.md](../../../notes/phase42/r7-review-w3-util-gemini.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -780,7 +780,7 @@ For base-b digits, the digit sum of the first N places equals b−1 times the su
 
 ### GF-301 · Exact Taylor wraps and integer carries for the binary logarithm
 
-For the binary Taylor series of ln 2, a positive wrap occurs exactly when the true doubled phase lies below the scaled tail. At every positive shift where this happens, the next binary digit is zero.
+Scale the Taylor head and tail for ln 2 by 2ⁿ and take the head’s fractional part. Their sum wraps across 1 exactly when the fractional part of 2ⁿ·ln 2 is below the scaled tail, and at each such shift n ≥ 1 the next binary digit is zero.
 
 **Kernel-verified** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-301) · proof: [phase44/w1-arithmetic-balance-sol.md](../../../notes/phase44/w1-arithmetic-balance-sol.md), [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -820,7 +820,7 @@ Concatenating pairs of complementary binary digits balances zeros and ones. All 
 
 ### GF-308 · A bounded-offset prime-seed obstruction for unweighted packets
 
-Exact unweighted reset packets for the binary logarithm series with a fixed cap on layer offsets and normalized spread below three exclude all sufficiently large prime seeds.
+Group the binary Taylor terms of the natural logarithm of two by their odd parts. With a fixed cap on layer offsets and aligned index ratio below 3, unweighted packets that clear factors of 3 from every layer exclude all sufficiently large prime seeds.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-308) · proof: [phase44/w1-finite-family-sol.md](../../../notes/phase44/w1-finite-family-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean), [phase45/s0-audit-phase44-sol.md](../../../notes/phase45/s0-audit-phase44-sol.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -852,7 +852,7 @@ Along the protected prime-index approximations to ln 2 and L(1, χ₋₃), guard
 
 ### GF-319 · Actual logarithm transition windows from an odd-denominator Taylor recurrence
 
-On the tested prefix of the binary expansion of log two, a finite odd-denominator Taylor calculation certifies 1,044 of the 1,049 transitions enclosed by a longer Taylor prefix.
+An odd-denominator Taylor calculation identifies binary digit changes of the natural logarithm of two at infinitely many shifts with bounded successive ratios. A finite replay certifies 1,044 of the 1,049 changes found by a longer Taylor prefix.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-319) · proof: [phase44/w1-classical-intrinsic-sol.md](../../../notes/phase44/w1-classical-intrinsic-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -868,7 +868,7 @@ Reduced odd-denominator Padé approximations to the exponential constant e and t
 
 ### GF-321 · Hybrid full and smooth growing logarithm heads
 
-For the admissible binary and ternary logarithm heads, adjoining any subset of eligible smooth seeds through (log N) to the power A preserves discrepancy of order at most (log N) to the power −δ for fixed A above 1 and positive δ below 1/4.
+For binary or ternary ln two, take all native rays up to a small multiple of (log N) times the square of log log N over log log log N. Adding any native seeds up to (log N)ᴬ with prime factors at most a small multiple of log N preserves vanishing discrepancy for fixed A above 1.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-321) · proof: [phase44/w1-classical-intrinsic-sol.md](../../../notes/phase44/w1-classical-intrinsic-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -884,7 +884,7 @@ A positive dyadic partition of the binary ln 2 series can close all packets with
 
 ### GF-324 · Variable overlap needed for near-logarithmic deadlines
 
-If successive minima of L+1 consecutive active records grow by at most a factor R at each step, the last minimum is at most R to the power L times the first.
+Partition the Taylor terms of ln 2 into finite groups whose sums have denominators supported on a fixed prime set containing 2. If every group meeting the first N terms closes by O(N log N), at least a constant times log log N groups are still open at each large cutoff.
 
 **Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-324) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -900,7 +900,7 @@ A finite 17-atom packet in the binary logarithm series has native depth 2059 but
 
 ### GF-327 · Selective unsplit localization and the BC-26 radix distinction
 
-For the logarithm of two plus the square root of three, divided by that root, a Taylor row with rate 3/4 cannot use finitely many same-index integer-base lanes with positive rational slopes and rational-function weights. Its rate-1/3 row fits.
+Divide the natural logarithm of (two plus √3) by √3. Its Taylor row of ratio 3/4 cannot be written using finitely many same-index integer-base series with positive rational slopes and rational-function weights, while the row of ratio 1/3 can.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-326-350.md#gf-327) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/s0-audit-phase43-sol.md](../../../notes/phase44/s0-audit-phase43-sol.md), [phase43/w1-partitions-sol.md](../../../notes/phase43/w1-partitions-sol.md), [phase44/w1-finite-family-sol.md](../../../notes/phase44/w1-finite-family-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md) · benchmark: [BC-11 ln 10](../../constants/bc-11.md), [BC-25 L(1, χ\_8) = ln(1 + √2)/√2](../../constants/bc-25.md), [BC-26 L(1, χ\_{12}) = ln(2 + √3)/√3](../../constants/bc-26.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -916,7 +916,7 @@ Mark each binary Taylor head phase of ln 2 above 1−1/(n+1). Each maximal marke
 
 ### GF-349 · Exact digit sums for radix forcings
 
-With zero initial head, the first N radix-b digits sum to the first N forcing terms plus b−1 times the sum of head phases less their floor carries. Add b times the last carry minus b times the last head phase.
+Let R be the sum through N of head phases minus their respective floor carries. With zero initial head, the first N base-b digits sum to the total forcing plus (b−1)R plus b times the final carry minus b times the final head phase.
 
 **Kernel-verified** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-326-350.md#gf-349) · proof: [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/w1-abc-alternative-sonnet.md](../../../notes/phase45/w1-abc-alternative-sonnet.md), [phase45/r5-review-abc-w2-sol.md](../../../notes/phase45/r5-review-abc-w2-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
@@ -948,7 +948,7 @@ For a truncated absolutely summable signed series, if the scaled tail has magnit
 
 ### GF-354 · Weighted finite-ray reset classification
 
-Positive conserving packets cover the entire native ray of each binary prime seed q ≥ 5 with spread below three, and each sufficiently large ternary prime seed with spread below five.
+In binary, positive weighted packets of logarithm rays can absorb the entire ray seeded at each prime q ≥ 5 with aligned index ratio below three. In ternary the ratio is below five for all sufficiently large prime seeds.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-354) · proof: [phase45/w1-c-collective-carry-sol.md](../../../notes/phase45/w1-c-collective-carry-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md)
 
@@ -972,7 +972,7 @@ The isolated ternary ray of ln 2 on powers of five is normal in base 3. Its rati
 
 ### GF-362 · Protected approximation windows and rational mean transfer
 
-Approximate a real at increasing binary depths with bounded successive ratios, with error times two to the depth tending to zero. Its upper binary discrepancy is below 1 exactly when the approximations’ doubling orbits have positive lower mean distance to integers.
+Take rational approximants at increasing binary depths of bounded successive ratio and error times two to the depth tending to zero. Upper discrepancy is below 1 exactly when the approximants’ mean orbit distances to integers over those prefixes have positive lower limit.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-362) · proof: [phase45/w1-de-order-classical-sol.md](../../../notes/phase45/w1-de-order-classical-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md)
 
@@ -1028,7 +1028,7 @@ For each even k, take the fractional part of the sum of 2 to the power k−j div
 
 ### GF-454 · Recurrence window barrier and rational-translate gauge invariance for base-four digit zero in ln 2
 
-On a window starting at n ≥ 24 of length n − 4⌈log₂(2n+3)⌉, every real can mimic the binary Taylor recurrence, denominator grid and tail bounds for ln 2 with a freely chosen initial head. Reals with no zero digit in base four also pass this local test.
+For each real y and n ≥ 24, one can choose an initial rational head so that y mimics the binary Taylor recurrence, denominator grid and tail bounds for ln 2 from n through n + L, where L = n − 4⌈log₂(2n+3)⌉. Even reals avoiding zero in base four pass.
 
 **Paper proof** · [Phase 48](../phases-2.md#phase-48) · [statement, scope and proofs](../id/gf-451-475.md#gf-454) · proof: [phase48/w1-d-log2-location-sonnet.md](../../../notes/phase48/w1-d-log2-location-sonnet.md), [phase48/r-d-review-log2-astra.md](../../../notes/phase48/r-d-review-log2-astra.md)
 
@@ -1060,7 +1060,7 @@ In base 4, if the upper finite-state dimension of ln 2 minus the Stoneham number
 
 ### GF-477 · Kernel-verified base-4 L-digit carry-overlap equivalence, overlapping prime-block lattice rigidity, and density-1 prime-twist collision theorem for ln 2
 
-Write ln 2 as a sum of two reals and read their aligned two-digit base-4 blocks as integers. Zero recurs infinitely often in ln 2 exactly when the block sums modulo 16 fall below 4 at infinitely many starts.
+Write ln 2 as a sum of two reals and read their two-digit base-4 blocks at each common start as integers. Zero recurs infinitely often in the base-4 expansion of ln 2 exactly when the block sums modulo 16 fall below 4 at infinitely many starts.
 
 **Lean-supported paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-477) · proof: [phase52/w1-l1-log2-taylor-sol.md](../../../notes/phase52/w1-l1-log2-taylor-sol.md), [phase52/w1-l2-log2-carry2-opus.md](../../../notes/phase52/w1-l2-log2-carry2-opus.md), [phase52/w2-ex-log-same-shifts-astra.md](../../../notes/phase52/w2-ex-log-same-shifts-astra.md), [phase52/r1-q1l1de-review-opus.md](../../../notes/phase52/r1-q1l1de-review-opus.md), [phase52/r1-tl2w2-review-astra.md](../../../notes/phase52/r1-tl2w2-review-astra.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -1100,7 +1100,7 @@ For i ≡ 2 modulo 4, clear denominators in the sum of 2ⁱ⁻ᵏ/k over 1 ≤ k
 
 ### GF-509 · Circle constant π: coprime-denominator rational arctangent head F(P, t) rejecting every nonzero BA-260 shift, single fixed series ≤ √n shift-class bound, single-slot BBP prime band 3n < p ≤ 4n with overlapping-lag criterion, and exact D₁₉₂(π; 16)
 
-For any positive integer P, rational approximations to π from below can be made arbitrarily accurate using arctangent sums in which every reduced denominator is coprime to P.
+For any positive integer P, finite sums of rational terms from arctangent series approximate π arbitrarily closely from below, with every term’s reduced denominator coprime to P.
 
 **Paper proof** · [Phase 57](../phases-2.md#phase-57) · [statement, scope and proofs](../id/gf-501-525.md#gf-509) · proof: [phase57/w1-d2-pi-cofactors-astra.md](../../../notes/phase57/w1-d2-pi-cofactors-astra.md), [phase57/w2-ex-log-pi-astra.md](../../../notes/phase57/w2-ex-log-pi-astra.md), [phase57/r1-d2-pi-review-grok.md](../../../notes/phase57/r1-d2-pi-review-grok.md), [phase57/r2-ex-logpi-review-grok.md](../../../notes/phase57/r2-ex-logpi-review-grok.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

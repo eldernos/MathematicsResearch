@@ -140,6 +140,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-61](#ls-61) | Five jointly normal coordinates from selections for ln 2, π² and ζ(3) | Written proof | II |
 | [LS-62](#ls-62) | Sharp numbers of proper unions needed to recover the three totals | Written proof | II |
 | [LS-63](#ls-63) | A prefix obstruction to transferring cancellation from nearly complete unions | Written proof | II |
+| [LS-64](#ls-64) | Seven jointly normal coordinates with harmonic weights | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -3402,7 +3403,7 @@ At odd m assign both m and m+1 to one label across the series with terms 1/(nˢ�
 - **Asserts:** every prefix, limit law, almost every number
 - **Phase:** Phase 86
 - **Computation:** [checker.py](../notes/phase86/Mixed/checker.py)
-- **Used by:** [LS-61](#ls-61)
+- **Used by:** [LS-61](#ls-61) · [LS-64](#ls-64)
 - **Related:** [LS-47](#ls-47) · [LS-50](#ls-50)
 
 <a id="ls-56"></a>
@@ -3508,7 +3509,7 @@ Use the paired dyadic packets of orders 1, 2 and 3. The five coordinates are the
 - **External inputs:** The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6.
 - **Computation:** [checker.py](../notes/phase86/Endpoints/checker.py)
 - **Uses:** [LS-55](#ls-55)
-- **Used by:** [LS-62](#ls-62) · [LS-63](#ls-63)
+- **Used by:** [LS-62](#ls-62) · [LS-63](#ls-63) · [LS-64](#ls-64)
 
 <a id="ls-62"></a>
 
@@ -3542,6 +3543,23 @@ For the allocations of ln 2, π² and ζ(3) in section 6, fix a nonzero integer 
 - **External inputs:** The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6.
 - **Computation:** [checker.py](../notes/phase86/Endpoints/checker.py)
 - **Uses:** [LS-61](#ls-61)
+
+<a id="ls-64"></a>
+
+### LS-64 · Seven jointly normal coordinates with harmonic weights
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For seven independently chosen nonempty proper label sets, the selected logarithm, the polynomial and additive allocations of π² and ζ(3), and the two rational harmonic allocations are jointly absolutely normal. This holds simultaneously almost surely on the cube-root law and separately for Harmonic86. More generally every integer character nonconstant on the five-factor domain has vanishing Weyl averages in every integer base.
+
+**Scope.** Paper proof for linear use of the two harmonic inputs. Polynomial tests of these inputs remain open. The original EqualRate86 algorithm lacks the required prefix estimate for harmonic tests. No digit law for the complete sums follows.
+
+- **Proof:** [Harmonic.md](../notes/phase86/Endpoints/Harmonic.md) · [README.md](../notes/phase86/Endpoints/README.md)
+- **Asserts:** limit law, almost every number
+- **Phase:** Phase 86
+- **External inputs:** The evaluations at one half are derived in section 2, with the reflection formula from DLMF 25.12.6.
+- **Computation:** [checker.py](../notes/phase86/Endpoints/checker.py)
+- **Uses:** [LS-55](#ls-55) · [LS-61](#ls-61)
 
 <a id="gf-126"></a>
 

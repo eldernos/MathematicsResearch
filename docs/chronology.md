@@ -92,7 +92,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 83](#phase-83) |  | 11 | 3 |
 | [Phase 84](#phase-84) |  | 7 | 1 |
 | [Phase 85](#phase-85) |  | 7 | 5 |
-| [Phase 86](#phase-86) |  | 15 | 10 |
+| [Phase 86](#phase-86) |  | 16 | 10 |
 
 <a id="checkpoint-1"></a>
 
@@ -1113,6 +1113,6 @@ Simultaneous visits for binary shifts of ln 2, a computable normal partition in 
 
 [notes/phase86](../notes/phase86) · [reviews/phase86](../reviews/phase86)
 
-**Results:** [CC-76](results.md#cc-76) · [CC-77](results.md#cc-77) · [LS-51](results.md#ls-51) · [LS-52](results.md#ls-52) · [LS-53](results.md#ls-53) · [LS-54](results.md#ls-54) · [LS-55](results.md#ls-55) · [LS-56](results.md#ls-56) · [LS-57](results.md#ls-57) · [LS-58](results.md#ls-58) · [LS-59](results.md#ls-59) · [LS-60](results.md#ls-60) · [LS-61](results.md#ls-61) · [LS-62](results.md#ls-62) · [LS-63](results.md#ls-63)
+**Results:** [CC-76](results.md#cc-76) · [CC-77](results.md#cc-77) · [LS-51](results.md#ls-51) · [LS-52](results.md#ls-52) · [LS-53](results.md#ls-53) · [LS-54](results.md#ls-54) · [LS-55](results.md#ls-55) · [LS-56](results.md#ls-56) · [LS-57](results.md#ls-57) · [LS-58](results.md#ls-58) · [LS-59](results.md#ls-59) · [LS-60](results.md#ls-60) · [LS-61](results.md#ls-61) · [LS-62](results.md#ls-62) · [LS-63](results.md#ls-63) · [LS-64](results.md#ls-64)
 
 **Lean modules first added:** [Phase86DetBin](../NormalityChecker/Phase86DetBin.lean) · [Phase86DetControls](../NormalityChecker/Phase86DetControls.lean) · [Phase86DetEnergy](../NormalityChecker/Phase86DetEnergy.lean) · [Phase86DetFourier](../NormalityChecker/Phase86DetFourier.lean) · [Phase86DetGrid](../NormalityChecker/Phase86DetGrid.lean) · [Phase86DetMean](../NormalityChecker/Phase86DetMean.lean) · [Phase86DetMesh](../NormalityChecker/Phase86DetMesh.lean) · [Phase86DetNormal](../NormalityChecker/Phase86DetNormal.lean) · [Phase86DetTree](../NormalityChecker/Phase86DetTree.lean) · [Phase86EqualRate](../NormalityChecker/Phase86EqualRate.lean)

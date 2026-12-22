@@ -36,7 +36,7 @@ A base-b integer series has discrepancy tending to 1 if its cumulative absolute 
 
 ### GF-48 · Window discrepancy gap for multiplicative Lambert series, unconditional near-full GF-22 windows, additivity counterexamples, and conditional Dirichlet GRH a > 1/2 extensions
 
-Nonprincipal character Lambert sums formed by nonzero additive integer projections contain each word in every sufficiently late construction-base window of length between N exp(−c√(log N)) and N, for a suitable positive constant c.
+For a nonprincipal character Lambert sum with a nonzero additive integer projection, fix a word in the construction base. For some positive c it occurs in every sufficiently late window starting at N with length between N exp(−c√(log N)) and N.
 
 **Lean-supported paper proof** · [Phase 25](../phases.md#phase-25) · [statement, scope and proofs](../id/gf-26-50.md#gf-48) · proof: [phase25/grh-lambert-windows.md](../../../notes/phase25/grh-lambert-windows.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -84,7 +84,7 @@ For cubic characters modulo 7, 9 and 13, the real-part Lambert series fails simp
 
 ### GF-56 · Primary-source verification of external Dirichlet GRH Lean proofs, unconditional moving-window upgrades (7/12 all, 1/6 almost-all), universal Shiu halving and zero-block barrier, and conditional GRH windows
 
-For nonprincipal character Lambert sums with nonzero additive integer projections, each word occurs in all late windows from N to power a through N when 7/12 is below a ≤ 1. Shorter all-window bounds assume an unrefereed Dirichlet GRH source.
+For nonzero additive integer projections of nonprincipal character Lambert sums, each fixed word occurs in all sufficiently late windows after N of length Nᵃ to N for fixed a above 7/12 and at most 1. The extension to fixed a above 1/2 assumes an unrefereed Dirichlet GRH claim.
 
 **Lean-supported paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-51-75.md#gf-56) · proof: [phase26/external-grh-and-lambert-windows.md](../../../notes/phase26/external-grh-and-lambert-windows.md) · benchmark: [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -92,6 +92,6 @@ For nonprincipal character Lambert sums with nonzero additive integer projection
 
 ### GF-212 · Cubic-character regrouping limitation, cap-two two-window Ω(log T) lower bound, reciprocal first-half reduction and 150-column C₁(3)³ gap
 
-An exact finite certificate excludes rational denominators through 6.388 × 10⁸³ for the series whose coefficient at m sums 3 to the minus v₃(xyz) over positive triples of cubes adding to m, times 4 to the minus m.
+An exact finite calculation excludes rational denominators up to 6.388 × 10⁸³ for a base-four series. The coefficient of 4⁻ᵐ sums a weight over ordered positive triples with x³+y³+z³ = m, each weight the reciprocal of the largest power of three dividing xyz.
 
 **Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-212) · proof: [phase38/w1-cyclotomic-pointprocess-sol.md](../../../notes/phase38/w1-cyclotomic-pointprocess-sol.md), [phase38/reviews/r1-lambert-cyclotomic-sonnet.md](../../../notes/phase38/reviews/r1-lambert-cyclotomic-sonnet.md) · benchmark: [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)

@@ -23,7 +23,7 @@ BC-09, BC-12 and BC-22 are unchanged.
   ζ(3) = (8/7)∑*H*ₙ²/(*n*2ⁿ), where *H*ₙ = ∑_{i=1}ⁿ 1/*i*. These give a
   different additive allocation (R). [A separate extension](Harmonic.md)
   treats both additional coordinates on the random law and on a **different
-  selector**. This new paper argument awaits review. For EqualRate86 the
+  selector**. The [harmonic recheck](../../../reviews/phase86/E-harmonic-recheck.md) covers both histories. For EqualRate86 the
   two harmonic coordinates remain conditional.
 - **Exceptional characters.** For each construction §5 classifies formal
   constant rows. One additive complementary pair recovers γ. One triangular
@@ -667,7 +667,7 @@ including estimates that distinguish the initialized head.
 | E0 and E1.0 | Paper proof with External input for Basel and transcendence, Finite certificate for enclosures and algebra |
 | E1-TA and E2-M for T/A | Paper proof from reviewed D for both histories |
 | E2-A/T and E2-T′ | Paper proof for formal rows, finite checks on small families |
-| E1-R, E2-M for R and per-set finiteness | Separate [paper proof](Harmonic.md) awaiting review for random and modified selector, Conditional for EqualRate86 beyond *L* |
+| E1-R, E2-M for R and per-set finiteness | Separate [paper proof](Harmonic.md) for random and modified selector, Conditional for EqualRate86 beyond *L* |
 | B1–B4 | Paper proof with External input for B1(iii), per-set premise as above |
 | Digit laws for unchanged totals | Open |
 

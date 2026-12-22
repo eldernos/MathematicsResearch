@@ -28,7 +28,7 @@ Using Krisman’s unrefereed preprint for ln 2 and Yu’s for π, the gap betwee
 
 ### GF-530 · Kernel-verified discrepancy-gap sharpness in bases 2 and 16 (Phase61DiscrepancySharpness), closed end-to-end Lean 4 compositions for π (4.36.0) and log 2 (4.34.1), and two-sided finite-prime Ridout sharpness across every power-of-two base 2^k (BA-282)
 
-Lean compositions use Yu’s unrefereed preprint for π and Krisman’s for ln 2. In each integer base b ≥ 2, the gap between 1 and the discrepancy of the first N shifts, multiplied by N/(log N)², tends to infinity for each constant.
+Assuming Yu’s unrefereed bound for π and Krisman’s for ln 2, Lean verifies that for each constant in every integer base b ≥ 2, N(1 − D)/(log N)² tends to infinity, where D is the discrepancy of the first N shifts.
 
 **Lean-supported paper proof** · [Phase 61](../phases-2.md#phase-61) · [statement, scope and proofs](../id/gf-526-550.md#gf-530) · proof: [phase61/w1-p1-sharpness-twosided-astra.md](../../../notes/phase61/w1-p1-sharpness-twosided-astra.md), [phase61/r1-p1-sharpness-review-neon.md](../../../notes/phase61/r1-p1-sharpness-review-neon.md), [phase61/w1-f1-lean-compositions-sol.md](../../../notes/phase61/w1-f1-lean-compositions-sol.md), [phase61/r1-f1-lean-comp-review-neon.md](../../../notes/phase61/r1-f1-lean-comp-review-neon.md), [phase61/w1-f2-lean-sharpness-sol.md](../../../notes/phase61/w1-f2-lean-sharpness-sol.md), [phase61/r1-f2-lean-sharpness-review-neon.md](../../../notes/phase61/r1-f2-lean-sharpness-review-neon.md), [phase61/w1-l-lit-novelty-neon.md](../../../notes/phase61/w1-l-lit-novelty-neon.md), [phase61/r1-l-lit-novelty-review-sol.md](../../../notes/phase61/r1-l-lit-novelty-review-sol.md), [phase61/r1-l-recheck-sol.md](../../../notes/phase61/r1-l-recheck-sol.md), [phase61/r3-paper-positive-review-neon.md](../../../notes/phase61/r3-paper-positive-review-neon.md), [phase61/r3-paper-sharpness-meta-review-neon.md](../../../notes/phase61/r3-paper-sharpness-meta-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -116,7 +116,7 @@ Among the first N binary shifts of ln 2, at least a constant times log N put the
 
 ### CC-77 · Proportional windows for a simultaneous binary test of ln 2
 
-Using Krisman’s unrefereed approximation theorem, every sufficiently late interval from p to (1+ε)p contains arbitrarily many shifts of ln 2 passing both fixed distance tests, for each fixed ε above zero. This gives no positive density.
+Using Krisman’s unrefereed estimate, for fixed positive ε the number of shifts n between p and (1+ε)p passing the simultaneous distance tests for 2ⁿ ln 2 and its triple tends to infinity with p. The count through N grows faster than log N, leaving positive density open.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/cc-76-100.md#cc-77) · proof: [phase86/Logarithm/Literal.md](../../../notes/phase86/Logarithm/Literal.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
@@ -132,7 +132,7 @@ For every real number, its upper limit of binary discrepancy is below one exactl
 
 ### GF-348 · Squared-logarithmic unwrapped mass for the binary logarithm
 
-For binary ln 2, Marcovecchio’s published irrationality bound gives a lower bound on the number of shifts through N unwrapped by both native tails, growing as (ln N)² with asymptotic coefficient about 0.5663.
+For binary ln 2, the lower limit of the count of shifts avoiding both native Taylor wraps, divided by (ln N)², is at least a constant of approximately 0.5928. Using only Marcovecchio’s published irrationality bound gives approximately 0.5663.
 
 **Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-326-350.md#gf-348) · proof: [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 

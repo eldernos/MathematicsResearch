@@ -52,7 +52,7 @@ In base b ≥ 2 there are real numbers whose addition preserves asymptotic discr
 
 ### GF-17 · Partition carry-window obstructions, iterated derivatives in K_b, and the weight-2 width-density wall
 
-For the partition generating function evaluated at 1/b, reciprocals of truncated Euler products can follow the genuine digits for only order √m extra places beyond the denominator scale, where m is the last retained exponent. Their periods grow at least linearly in m.
+Truncate Euler’s pentagonal series at exponent m and take its reciprocal. Its base-b digits agree with the partition generating function at 1/b for at most O(√m) places beyond the denominator scale, while its period grows at least linearly in m.
 
 **Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-17) · proof: [phase21/partitions-and-higher-modular.md](../../../notes/phase21/partitions-and-higher-modular.md) · benchmark: [BC-31 Euler's fourth power E\_2⁴](../../constants/bc-31.md), [BC-32 Partition constant P\_2](../../constants/bc-32.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-35 Cubed theta value Θ\_3(1/2)³](../../constants/bc-35.md), [BC-36 Eisenstein value E\_4(1/2)](../../constants/bc-36.md), [BC-43 Divisor-sum Lambert value Σ σ(n) 2^{−n}](../../constants/bc-43.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -124,7 +124,7 @@ Finite rational sums of series with growing integer-valued quadratic exponents a
 
 ### GF-289 · Universal mixed-degree multi-clock algebraic digit-frequency theorem: every higher-degree polynomial-exponent series has computable exact word frequencies, and every algebraic degree D ≥ 2 is realized by two clocks
 
-At 1/b, series with eventually increasing integer-valued polynomial exponents of degree at least two and rational quasipolynomial coefficients have computable base-b word frequencies. Differences of two such series realize digit frequencies of every algebraic degree ≥2.
+Finite sums of series at 1/b with eventually increasing integer-valued polynomial exponents of degree ≥ 2 and rational quasipolynomial coefficients have computable base-b word frequencies. Differences of two such series realize digit frequencies of every algebraic degree ≥ 2.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-289) · proof: [phase43/w1-automata-discrepancy-gemini.md](../../../notes/phase43/w1-automata-discrepancy-gemini.md), [phase43/r4-review-ef-sol.md](../../../notes/phase43/r4-review-ef-sol.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md) · benchmark: [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -132,7 +132,7 @@ At 1/b, series with eventually increasing integer-valued polynomial exponents of
 
 ### GF-290 · Undilated theta and Euler operators: minimal binary order-2 denominator 164365 for φ(−1/2)/d, an infinite order-2 family, order-3 exclusion through 10^6 and the universal Euler zero-row obstruction
 
-For the theta quotient φ(−1/2)/d, the least denominator d with binary normality order at least 2 is 164365. A finite computation shows no d up to one million gives order 3, and larger d are left open.
+For the theta quotient φ(−1/2)/d, the least positive integer d giving uniform limiting binary pair frequencies is 164365. A finite search with a reduction of denominators excludes uniform limiting triple frequencies for d up to one million.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-290) · proof: [phase43/w1-automata-discrepancy-gemini.md](../../../notes/phase43/w1-automata-discrepancy-gemini.md), [phase43/w3-cross-track-exploitation-sol.md](../../../notes/phase43/w3-cross-track-exploitation-sol.md), [phase43/r4-review-ef-sol.md](../../../notes/phase43/r4-review-ef-sol.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md), [phase43/r8-review-w3-exploitation-gemini.md](../../../notes/phase43/r8-review-w3-exploitation-gemini.md) · benchmark: [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -156,7 +156,7 @@ Finite exact half-period replays for the undilated theta quotients at denominato
 
 ### GF-382 · Theta order-one exclusion for a family of stable cores
 
-Divide the theta value φ(−1/2) by 5m for a positive divisor m of 2³⁵−1, with any extra power of two in the denominator. In binary the single digits have equal limiting frequencies and the two-digit words have unequal limiting frequencies.
+Divide the theta value φ(−1/2) by 5m for a positive divisor m of 2³⁵−1, allowing any extra power of two in the denominator. The binary single digits have equal limiting frequencies, while the four overlapping pairs have a nonuniform limiting law.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-382) · proof: [phase45/w1-hj-phases-chains-sol.md](../../../notes/phase45/w1-hj-phases-chains-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md)
 

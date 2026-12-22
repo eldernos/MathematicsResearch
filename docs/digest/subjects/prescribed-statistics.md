@@ -68,7 +68,7 @@ Fix an integer base b ≥ 2. There is a real W whose shifted prefix denominators
 
 ### GF-11 · Higher-degree polynomial normality on power schedules below the schedule degree
 
-In base b fix an odd prime p coprime to b, with t the order of b modulo p and weight positions t times i to power d by a fixed positive integer power of the reciprocal p-part of i. For d ≥ 2 every rational polynomial of degree 1 to d−1 in the sum is normal in base b.
+Fix an odd prime p coprime to base b and let t be the order of b modulo p. For integers d ≥ 2 and s ≥ 1, placing coefficients p⁻ˢᵛ at positions t·iᵈ, where v is the exponent of p in i, gives a sum whose nonconstant rational polynomials of degree below d are normal in base b.
 
 **Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-11) · proof: [phase20/cubic-power-schedule.md](../../../notes/phase20/cubic-power-schedule.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -172,7 +172,7 @@ On the schedule t·kᵈ with d ≥ 3 and t the base’s order modulo an odd prim
 
 ### OP-15 · Every polynomial on rapidly varying power schedules
 
-On multiples of the radix order modulo an odd off-base prime p, if floor(ck) over kth position tends to 0 for fixed c in (0,1) and radix powers freeze p-adically on deeply p-divisible indices, nonconstant rational polynomials of a valuation series of positive order are normal.
+Let n(k) increase through multiples of the order of b modulo an odd prime p ∤ b. If n(⌊ck⌋)/n(k) → 0 for every c strictly between 0 and 1 and bⁿ⁽ᵏ⁾ → 1 p-adically as vₚ(k) grows, all nonconstant rational polynomials of the positive-order valuation series are base-b normal.
 
 **Paper proof** · [Phase 19](../phases.md#phase-19) · [statement, scope and proofs](../id/op-01-25.md#op-15) · proof: [phase19/nonlinear.md](../../../notes/phase19/nonlinear.md)
 
@@ -196,7 +196,7 @@ In every dimension d ≥ 2, computable positive rational-coefficient series on a
 
 ### GF-14 · Effective nonlinear discrepancy rates, multivariate distinct-order normality, and the d = r boundary
 
-For an odd prime p coprime to b, place terms at t times i to power d, with t the order of b modulo p, and use distinct positive powers of the reciprocal p-part of i as weights for the sums. Every rational polynomial of total degree 1 to d−1 in them is normal in base b.
+Let t be the order of base b modulo an odd prime p coprime to b, and v the exponent of p in i. For base-b sums with coefficients p⁻ˢᵛ at positions t·iᵈ for distinct positive integers s, any rational polynomial of total degree 1 to d−1 in them is normal in base b.
 
 **Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-14) · proof: [phase21/nonlinear-boundary.md](../../../notes/phase21/nonlinear-boundary.md), [phase21/multivariate-and-dense-allprime.md](../../../notes/phase21/multivariate-and-dense-allprime.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -220,7 +220,7 @@ Scale the square of a valuation-weighted series on a quadratic schedule by a fix
 
 ### GF-25 · Uniform short-orbit cancellation for all d ≥ r + 1 and non-Liouville all-prime polynomial normality with exact irrationality exponents
 
-For a base b and odd prime p coprime to it, let t be the order of b modulo p and weight terms at t times i to power d by a fixed positive integer power of the reciprocal p-part of i. Rational polynomials of degree 1 to d−1 in the sum have discrepancy O((log log N)⁻ᵈ⁄⁽ᵈ⁻¹⁾).
+Let t be the order of base b modulo an odd prime p coprime to b, and v the exponent of p in i. With coefficients p⁻ˢᵛ at positions t·iᵈ for fixed positive integer s, rational polynomials of degree 1 to d−1 in the base-b sum have discrepancy O((log log N)⁻ᵈ⁄⁽ᵈ⁻¹⁾).
 
 **Paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-25) · proof: [phase22/short-orbits-and-irrationality.md](../../../notes/phase22/short-orbits-and-irrationality.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 

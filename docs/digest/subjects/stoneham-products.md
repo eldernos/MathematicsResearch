@@ -44,7 +44,7 @@ For the binary Stoneham product with parameters 3 and 5, its upper limiting bina
 
 ### GF-260 · Stoneham polynomial images: three infinite families of degrees 3·2731^r, 4·43691^r and 4·262657^r, the mixed-product cluster set [0, D⁺] with D⁻ = 0 and a third-order residue obstruction
 
-For the Stoneham number built from powers of 2 in an odd base, polynomial normality is extended to three infinite families of degrees, such as 3·2731ʳ. Certain products have discrepancy limit values filling an interval from 0.
+In each odd base b ≥ 3, rational polynomials of exact degrees 3·2731ʳ, 4·43691ʳ and 4·262657ʳ for integers r ≥ 0 give base-b normal values when evaluated at the Stoneham number α(b,2).
 
 **Paper proof** · [Phase 41](../phases.md#phase-41) · [statement, scope and proofs](../id/gf-251-275.md#gf-260) · proof: [phase41/w1-stoneham-classical-sol.md](../../../notes/phase41/w1-stoneham-classical-sol.md), [phase41/reviews/r3b-mopq-sonnet.md](../../../notes/phase41/reviews/r3b-mopq-sonnet.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -196,7 +196,7 @@ For the binary Stoneham product with parameters 3 and 5, the logarithmically wei
 
 ### ST-29 · Removing full rectangles from the mixed-product discrepancy bound
 
-For the binary Stoneham product with parameters 3 and 5, upper limiting binary discrepancy is at most 0.37047223953703. Shifted prefixes containing a full rectangle of index pairs still retain a growing power of 3 in the denominator and are excluded from the failure count.
+For the product of the binary Stoneham numbers with parameters 3 and 5, Lean bounds upper binary discrepancy by 0.37048 and a paper proof gives 0.37047223953703. When the retained index pairs form a full rectangle, the denominator retains a growing power of 3.
 
 **Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-29) · proof: [phase14/nonrectangular-coverage.md](../../../notes/phase14/nonrectangular-coverage.md), [phase14/reviews/refined-cancellation.md](../../../notes/phase14/reviews/refined-cancellation.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -268,7 +268,7 @@ In the binary Stoneham reciprocal 1/α(2,3), all 6t residues in the packet at t 
 
 ### GF-241 · Parameter-two Stoneham polynomial normality at degree 129 and mixed-prime product bound D⁺(α(2, 3) α(2, 5); 2) ≤ 4/11 + 285/10^32
 
-Let X be the sum over j≥1 of 1/(2ʲ times b to the power 2ʲ), with b≥3 odd; every rational polynomial in X of exact degree 129 is normal in base b. A product of two related binary constants gets upper discrepancy at most 4/11+285/10³².
+Let X be the sum over j ≥ 1 of 1/(2ʲ times b to the power 2ʲ), with odd b ≥ 3. Every rational polynomial of exact degree 129 evaluated at X is normal in base b.
 
 **Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-241) · proof: [phase40/w1-cyclotomic-classical-sol.md](../../../notes/phase40/w1-cyclotomic-classical-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -276,7 +276,7 @@ Let X be the sum over j≥1 of 1/(2ʲ times b to the power 2ʲ), with b≥3 odd;
 
 ### GF-339 · Distinct reciprocal packet residues can have Weyl means tending to one
 
-In an abstract reciprocal-packet model, all 6t residues can be distinct while the corresponding complex exponential average tends to one. Distinct residues alone give no cancellation bound.
+Modulo two raised to three times t, plus one, the first 6t powers of two are distinct, yet their complex exponential average tends to one as t grows. Distinct residues alone cannot ensure cancellation for the reciprocal Stoneham orbit.
 
 **Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-339) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md) · benchmark: [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -316,7 +316,7 @@ For binary Stoneham α(2,3), any fixed nonempty set of offsets in a digit window
 
 ### GF-396 · Full-clearance Stoneham zero windows with discrepancy lower bounds
 
-If the radix contains every prime in a Stoneham-type series’ denominators and a clearing inequality holds, long zero windows bound lower discrepancy above zero. Summing 2⁻ᵏ times six to the power −2ᵏ gives base-six discrepancy tending to one.
+For a Stoneham-type series in a base that contains every denominator prime, if the clearing rate is below the growth rate of the next exponent, arbitrarily long zero blocks have a uniform positive lower frequency bound. This makes the lower limiting discrepancy positive.
 
 **Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-396) · proof: [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md)
 
@@ -340,7 +340,7 @@ For α(2,3) in bases 20 and 40 and α(3,5) in base 6, rational partial sums give
 
 ### GF-415 · Joint Stoneham word laws on synchronous cleared windows
 
-For α(b,c), take bases Bᵢ given by q times distinct increasing positive powers of b, with q coprime to b and bq coprime to c. Common cleared windows at equal levels have positive lower density exactly when the largest Bᵢ is below b raised to c times the smallest exponent.
+For Stoneham’s α(b,c), take bases q times distinct positive powers of b, with q ≥ 2 coprime to b and bq coprime to c. If p is the smallest exponent, common same-level cleared windows have positive lower density exactly when the largest base is below b raised to the power cp.
 
 **Paper proof** · [Phase 46](../phases-2.md#phase-46) · [statement, scope and proofs](../id/gf-401-425.md#gf-415) · proof: [phase46/w1-bc-stoneham-transfer-sol.md](../../../notes/phase46/w1-bc-stoneham-transfer-sol.md), [phase46/w3-escalation-sol.md](../../../notes/phase46/w3-escalation-sol.md), [phase46/r1-review-abcdew1-sonnet.md](../../../notes/phase46/r1-review-abcdew1-sonnet.md), [phase46/r8-review-w3-sonnet.md](../../../notes/phase46/r8-review-w3-sonnet.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
@@ -436,7 +436,7 @@ For the sum of 1/(m·2ᵐ) over positive powers m of 3, positive lower base-3 ou
 
 ### GF-611 · Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3)
 
-For the sum of 1/(m·2ᵐ) over positive powers m of 3, low-weight sections are exponentially rare on the last-update grid. Positive lower ternary outer-pair defect density would follow if the true seed eventually avoided low weight in two successive sections, which is open.
+For the Stoneham number α(2,3), positive lower ternary outer-pair defect density would follow if every sufficiently late pair of consecutive sections included one with balanced ternary weight above one sixty-fourth of its length. This remains open for the actual sequence.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/gf-601-625.md#gf-611) · proof: [phase83/Joint](../../../notes/phase83/Joint/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)
 

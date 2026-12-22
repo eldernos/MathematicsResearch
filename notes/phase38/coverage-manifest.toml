@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 860
-count_representation_synthesis = 214
-count_transfer_tool = 187
+total = 876
+count_representation_synthesis = 220
+count_transfer_tool = 190
 count_cancellation_rationalization = 72
-count_limitation = 118
-count_target_constant = 264
+count_limitation = 123
+count_target_constant = 266
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4317,3 +4317,83 @@ reason = "Deciding normality on a symbolic field of logarithm subsums."
 id = "LS-50"
 category = "representation_synthesis"
 reason = "One labelling for countably many logarithm series and the paired series for π."
+
+[[entry]]
+id = "CC-76"
+category = "target_constant"
+reason = "Simultaneous binary visits for ln 2 at fixed and shrinking margins."
+
+[[entry]]
+id = "CC-77"
+category = "target_constant"
+reason = "Proportional windows for a simultaneous binary test of ln 2."
+
+[[entry]]
+id = "LS-51"
+category = "representation_synthesis"
+reason = "A computable partition with absolute normality for all bounded nonconstant integer rows."
+
+[[entry]]
+id = "LS-52"
+category = "representation_synthesis"
+reason = "Early visible class sums by finite reassignment and a genuine finite optimization."
+
+[[entry]]
+id = "LS-53"
+category = "representation_synthesis"
+reason = "Sparse polynomial-time selectors for logarithm and arctangent subsums."
+
+[[entry]]
+id = "LS-54"
+category = "transfer_tool"
+reason = "A priori separation and digit precision for polynomial expressions in class sums."
+
+[[entry]]
+id = "LS-55"
+category = "representation_synthesis"
+reason = "A shared partition for different inverse powers with the same geometric decay."
+
+[[entry]]
+id = "LS-56"
+category = "transfer_tool"
+reason = "Finite comparison bounds for inverse powers on a moving window."
+
+[[entry]]
+id = "LS-57"
+category = "limitation"
+reason = "A sharp width threshold for rational replacements of the two ln 2 heads."
+
+[[entry]]
+id = "LS-58"
+category = "limitation"
+reason = "How many bits can one common displacement prescribe across both denominator histories?."
+
+[[entry]]
+id = "LS-59"
+category = "limitation"
+reason = "Exclusion and reset costs for shifted logarithm histories."
+
+[[entry]]
+id = "LS-60"
+category = "transfer_tool"
+reason = "Separation under finite edits, recomputed histories and wider schedules."
+
+[[entry]]
+id = "LS-61"
+category = "representation_synthesis"
+reason = "Five jointly normal coordinates from selections for ln 2, π² and ζ(3)."
+
+[[entry]]
+id = "LS-62"
+category = "limitation"
+reason = "Sharp numbers of proper unions needed to recover the three totals."
+
+[[entry]]
+id = "LS-63"
+category = "limitation"
+reason = "A prefix obstruction to transferring cancellation from nearly complete unions."
+
+[[entry]]
+id = "LS-64"
+category = "representation_synthesis"
+reason = "Seven jointly normal coordinates with harmonic weights."

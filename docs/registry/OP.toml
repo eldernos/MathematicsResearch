@@ -201,7 +201,7 @@ computation = ["scripts/phase19_nonlinear.py"]
 [[result]]
 id = "OP-15"
 title = "Every polynomial on rapidly varying power schedules"
-blurb = "On multiples of the radix order modulo an odd off-base prime p, if floor(ck) over kth position tends to 0 for fixed c in (0,1) and radix powers freeze p-adically on deeply p-divisible indices, nonconstant rational polynomials of a valuation series of positive order are normal."
+blurb = "Let n(k) increase through multiples of the order of b modulo an odd prime p ∤ b. If n(⌊ck⌋)/n(k) → 0 for every c strictly between 0 and 1 and bⁿ⁽ᵏ⁾ → 1 p-adically as vₚ(k) grows, all nonconstant rational polynomials of the positive-order valuation series are base-b normal."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
