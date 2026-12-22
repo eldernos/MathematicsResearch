@@ -493,10 +493,11 @@ def main() -> int:
     emit(f"discrepancies={len(problems)}")
     for p in problems:
         emit(f"discrepancy={p}")
-    emit("status=" + ("PASS" if not problems and merged.returncode == 0 and merge_tree == tree else "REVIEW"))
+    passed = not problems and merged.returncode == 0 and merge_tree == tree
+    emit("status=" + ("PASS" if passed else "REVIEW"))
 
     sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
-    return 0
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":

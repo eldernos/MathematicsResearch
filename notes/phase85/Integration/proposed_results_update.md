@@ -25,8 +25,8 @@ Additional facts the ledger can use:
 
 ## 2. Corrections and cautions for the ledger
 
-1. §1 gives the tree of the dispatch commit. Add the base commit `dcde1c9b` and its tree `81dae210ece594f944c87769b5c52e0122e94411` so a later reader can tell the results-ledger commit from the dispatch commit.
-2. Benchmark metadata dates and genuine evidence reviews differ. Use: "*All four benchmark files carry `status_as_of` 21 December 2026 (Phase 84). No evidence label has changed since 17 December 2026 (Phase 77). Phase 85 changes none unless a registered result or named published theorem establishes it.*" Do not describe the Phase 84 date as the date of an evidence review.
+1. The live ledger now records the baseline SHA and tree. This proposal describes the earlier snapshot only.
+2. The Phase 84 metadata snapshot is dated 21 December 2026. Status and evidence fields retained their Phase 77 values throughout the checked history. Dating an underlying evidence review requires a separate record.
 3. Non-label benchmark edits since `origin/main` (`BC-01` and `BC-08` prose, the `BC-08` irrationality-exponent figure, `EOP-01` barrier IDs) are real changes. When the phase refreshes dates, report these separately from new links and from label changes, as the dispatch requires. Check the `BC-08` figure against the primary source before the phase repeats it.
 4. The count of "Benchmark status changes in the phase" for Phase 85 is 0 now; keep a separate column or note for registry links added, which was +60 across Phases 78–84.
 
@@ -52,16 +52,16 @@ Row-specific cautions drawn from the dispatch, to check against each return:
 - **C and D.** One law, one permutation, one index schedule. D's verdict is conditional on C's pinned theorem. Record the verdict for each fixed-label triple, each shared proper union and each nonconstant pattern separately. Marginal normality does not give joint normality.
 - **E.** State the input model of any decision claim: a countable effectively presented field, a computable partition producing uncountably many noncomputable unions, and a decision procedure on arbitrary computable reals are different statements.
 - **F.** An equivalence with the missing Fourier coefficient or an already registered criterion is not a frequency bound. Original ln 2 stays unchanged unless a numerical inequality on its digits is stated and proved.
-- **G.** Report separately from research. The research ledger needs only the branch-level fact that release material is excluded from the research range.
+- **G.** Record only sanitized engineering status. Private delivery and submission records remain separate.
 
 ## 4. Checks H will repeat at each checkpoint
 
-1. Run `baseline_audit.py` with `BASE` moved to the checkpoint and the expected counts changed deliberately. Any discrepancy line must be explained in the ledger, not suppressed.
+1. Preserve the original fixture. Use a separate comparison for each later checkpoint and record discrepancies.
 2. Compare each package row with the package's committed README at the stated head SHA: claim text, quantifiers, label, objection.
 3. Confirm each accepted result has a registry record, phase membership, a summary row in `docs/results.md` (generated), a benchmark link if it names a benchmark, and a proof link that resolves.
 4. Compare the four benchmark rosters and every evidence label with `origin/main` and with the previous checkpoint; list label changes apart from link additions and prose edits.
-5. Check the running-review ledger against `origin/main..HEAD`; list pending post-snapshot commits and do not link a receipt that does not exist.
-6. Check that no file under `notes/phase85/ReleaseEng/`, manuscript sources, credentials or recipient data appears in the research range.
+5. Check all reachable commits by first-parent paths. Only commits confined to `review/` are exempt. Include `reviews/` reports and receipts. List pending post-snapshot commits.
+6. Review the publisher, synthetic tests and sanitized engineering notes under `notes/phase85/ReleaseEng/`. Exclude private manuscripts, credentials, raw responses and recipient data.
 7. Preserve correction history. Move an obsolete proposal out of the headline summary but keep it in §4 with its date.
 
 ## 5. Hand-written records that a registered Phase 85 result will make stale

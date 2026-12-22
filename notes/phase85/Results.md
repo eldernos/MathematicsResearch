@@ -38,7 +38,7 @@ The [baseline audit](Integration/README.md) reproduced the Phase 84 receipt coun
 | E · Field/ | Decidable normality on a symbolic computable field | LS-33, LS-39 §6, BA-330 | none | Open | — | — | — | Presentation and decision procedure |
 | F · Recombination/ | One new inequality for unchanged ln 2 | LS-41, GF-322, GF-545 and BA-334 | Coprime substitutes on both sides at each sufficiently large selected scale separately | Paper proof and Finite certificate | `37e8db6d` → `3ff3a7f2` | [Review](../../reviews/phase85/F-review.md) R1–R5 addressed. No original-digit bound | — | Paused. A quantitative count from initialized updates remains open |
 | G · ReleaseEng/ | Publisher repair and controlled release of the corrected sequel | Phase 84 recheck: REVISE on four findings | Linux-only live path, 77 offline tests in both modes and ten synthetic dry runs reported by builder | Finite certificate | `2f1bc09e` → `d2c6f6e2` | Engineering and artifact reviews pending | — | Verify repairs and final build. Decisions received privately, no upload |
-| H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | Baseline audit reports zero discrepancies | Finite certificate | `0d2aca3c` → `1f691a5b` | Independent review pending | — | Repeat comparisons at the final verification commit |
+| H · Integration/ | Verified inventory and merge readiness | Phase 84 MergeReadiness | Baseline audit reports zero discrepancies | Finite certificate | `0d2aca3c` → `1f691a5b` | [Baseline accepted](../../reviews/phase85/H-review.md) at `5e9d892c`. Forced discrepancy now exits 1 in both modes | — | Compare the final verification commit separately |
 
 ## 4. Correction history
 

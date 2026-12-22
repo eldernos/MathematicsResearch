@@ -11,9 +11,9 @@ Cells marked **pending** are gates that have not been run. Cells with a value we
 | Candidate branch | `research/phase-85-efficient-partitions` (local; not on `origin`) | pending |
 | `origin/main` | `7823139193cb44a1836ba78dd343b43c3e3334b5` | re-read at close |
 | Merge base | `7823139193cb44a1836ba78dd343b43c3e3334b5` (fast-forward ancestry) | pending |
-| Range `origin/main..HEAD` | 285 commits; reverse range 0 | pending |
+| Range at baseline | `7823139193cb44a1836ba78dd343b43c3e3334b5..dcde1c9b03b48c7392775475128fd01a527c7ad1` has 285 commits and zero in reverse | recompute against current main |
 | Competing changes on `origin/main` | none | re-check at close |
-| `git merge-tree --write-tree origin/main HEAD` | exit 0, tree `81dae210ece594f944c87769b5c52e0122e94411` equal to the base tree | pending |
+| `git merge-tree --write-tree 78231391 dcde1c9b` | exit 0, tree `81dae210ece594f944c87769b5c52e0122e94411` equal to the baseline tree | pending |
 | Phase 84 ancestry | receipt `3bec1c92`, lock C `9465e689`, snapshot S `e9b3fd23` (trees `f19dcd1d`, `bc1cb29a` match the receipt) | — |
 | Dispatch commit | `3d467564d4fb0f0c97474da0f6aac20b8861fbaa`, tree `9bc3fb37f42dc7d8dd09a9cdca339ccb58b43a5f` | — |
 | Phase 85 snapshot S and lock C | not yet frozen | pending |
@@ -32,7 +32,7 @@ Cells marked **pending** are gates that have not been run. Cells with a value we
 | `OB-01`…`OB-28` | 28 | 28 | pending | 0 label changes, 0 link changes |
 
 - New IDs relative to `origin/main` at base: 56 (Phases 78–84: 6, 6, 9, 8, 9, 11, 7). Phase 85 additions: none registered yet; list each ID, its `phases.toml` membership and its `docs/results.md` summary row at close.
-- Benchmark `status_as_of` is 21 December 2026 (Phase 84) in all four files; no evidence label has changed since Phase 77. Report at close: label changes (count), registry links added, non-label edits, and the new date with the reason. Non-label edits already present at base: `BC-01` and `BC-08` prose, the `BC-08` irrationality-exponent figure, `EOP-01` barrier IDs.
+- The Phase 84 metadata snapshot is dated 21 December 2026. Status and evidence fields retained their Phase 77 values throughout the checked history. Dating an underlying evidence review requires a separate record. Report link changes and other edits separately. See the [BC-08 source](https://arxiv.org/abs/1912.06345).
 - Phase 85 modules: record each new module, its unit, the root import and the `Audit.lean` entry; confirm generated files were regenerated, not edited.
 
 ## 3. Independent review coverage
