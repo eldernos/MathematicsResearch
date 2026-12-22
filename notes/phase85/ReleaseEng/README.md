@@ -1,6 +1,6 @@
 # Phase 85 G2 · Offline publisher repair
 
-**Builder evidence only. Live release remains closed pending independent review and the other release gates.** Cross-model review is not independent human peer review.
+**Engineering review passed for Linux at `8e74d7a2`.** The [independent recheck](../../../reviews/phase85/G2-recheck-3.md) closed all five findings within the documented scope. Artifact acceptance and publication are separate decisions. Cross-model review is not independent human peer review.
 
 The [publisher](../../../scripts/alphaxiv_publish.py) and [regressions](../../../scripts/test_alphaxiv_publish.py) start from dispatch `dcde1c9b03b48c7392775475128fd01a527c7ad1` (tree `81dae210ece594f944c87769b5c52e0122e94411`). The [first review](../../../reviews/phase84/G4-eng-review.md) identified five issues. The [recheck](../../../reviews/phase84/G4-eng-recheck-1.md) left four open or partial and accepted the ledger and lock for local use. This note covers [G2](../../../docs/phase85-release.md#g2--repair-and-challenge-the-publisher) only.
 
@@ -44,8 +44,9 @@ The new mocked regression covers bare and prefixed values, a policy document, a 
 The [second review](../../../reviews/phase85/G2-recheck-1.md) confirmed the byte-alignment repair but found that a JSON writer could escape characters before Base64 encoding. The revised check includes the raw key, standard JSON quoting, optional escaped slashes and the common HTML-safe encodings of angle brackets, ampersands and apostrophes with either hexadecimal case. It checks these forms in plain text, hexadecimal and both Base64 alphabets. The policy remains finite and does not cover arbitrary serializations.
 
 The new regression round-trips JSON policies through the parser, varies the prefix length and requires refusal before the mocked transport. On Hail both modes passed 79 tests and matched both streams for all ten synthetic choices. The new publisher SHA-256 is `b521c71ecddc975f1237db756ee1d0b074662303bd0fb14f160f1be38ebc29f1` and the tests SHA-256 is `57a6bb071e5a999e66ade906e792902134ed7fae59668b65746ee9d7d6434992`. These are offline checks only.
+
 ## Policy normalization
 
 [Recheck 2](../../../reviews/phase85/G2-recheck-2.md) identified additional escapes in the default Gson and System.Text.Json writers. The repair preserves the original comparisons and also reads a JSON-unescaped view of each field and of decoded Base64 runs at all four character alignments. This covers arbitrary choices of standard printable ASCII JSON escapes in a single policy document. The finite policy does not promise detection of arbitrary nested transformations.
 
-On Hail, 80 tests passed in each mode and both streams matched for all ten synthetic workflow choices. The publisher SHA-256 is `5293a83b21ee2483abf3ec670894fdc63bc9d8473d16c5d29a26f4713c72b052` and the tests SHA-256 is `039c6d266773b12817dbe8a2a71ffcb7f606f0112db0963602263ff456aad19e`. Live use remains gated on independent review.
+On Hail, 80 tests passed in each mode and both streams matched for all ten synthetic workflow choices. The publisher SHA-256 is `5293a83b21ee2483abf3ec670894fdc63bc9d8473d16c5d29a26f4713c72b052` and the tests SHA-256 is `039c6d266773b12817dbe8a2a71ffcb7f606f0112db0963602263ff456aad19e`. The independent reviewer also checked all ten historical workflow papers in dry-run mode.
