@@ -2,7 +2,7 @@
 
 Reviewed 200 summaries at `043f1d06d681a393a67b6020563a7d1e86d9e00e` against the registered statements and scope. Proposed 56 replacements and retained 144 summaries. Cross-model review is not independent human peer review.
 
-The [GF registry](../../../docs/registry/GF.toml) supplies the summary, statement, evidence level and scope for each result. All 200 summaries, statements and scope fields matched their corresponding [generated ID pages](../../../docs/digest/id/gf-201-225.md) across the eight batches. The review followed G2 in the [phase dispatch](../../../docs/phase86-dispatch.md) and used the referenced proof notes where the claim or its qualification needed clarification. The [replacement file](../../../fixes/GF-b-reader.json) contains the proposed text by ID.
+The [GF registry](../../../docs/registry/GF.toml) supplies the summary, statement, evidence level and scope for each result. All 200 summaries, statements and scope fields matched their corresponding [generated ID pages](../../../docs/digest/id/gf-201-225.md) across the eight batches. The review followed G2 in the [phase dispatch](../../../docs/phase86-dispatch.md) and used the referenced proof notes where the claim or its qualification needed clarification. The editorial patch `GF-b-reader.json` (see [integration](README.md)) contains the proposed text by ID.
 
 | Inclusive batch | Read | Benchmark-linked | Retained | Replace |
 | --- | ---: | ---: | ---: | ---: |

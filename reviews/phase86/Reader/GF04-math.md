@@ -8,7 +8,7 @@ Pin: `5e1a73305135da63baa3c482d9ce3e201b3d8d7e`. Scope: the specialist half of G
 
 ## Changes
 
-Replacement text is in [fixes/GF04-math.json](../../../fixes/GF04-math.json), keyed by identifier.
+Replacement text is in editorial patch `GF04-math.json` (see [integration](README.md)), keyed by identifier.
 
 | ID | Issue in the current blurb |
 | --- | --- |

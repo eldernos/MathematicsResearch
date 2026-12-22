@@ -6,20 +6,17 @@
 
 See the [previous handoff](../phase85/Results.md) and [verification receipt](../../reviews/phase85/Verification.md). Finite checks establish only their stated finite facts. Cross-model review is not independent human peer review.
 
-## Questions and interfaces
+## What changed
 
-| Lane | Starting evidence | What must be checked |
-| --- | --- | --- |
-| A · Lean | LS-44, LS-48 | Compute the actual labels, then prove the retained-prefix bound. Record any unsolved premise with its Lean type. |
-| B · Selection | LS-44, LS-47, LS-50 | Separate a finite reassignment (Seed), an early optimizer with a recomputed history (Early), and a wider asymptotic schedule (Wide). |
-| C · Separation | LS-49 | Seek a degree recursion independent of a search for the value being bounded. Start with LS-44 at zero background. |
-| D · Mixed sources | LS-47 | Order equal-radix contributions by surviving inverse powers. Check the exact earlier terms and the first cancellation. |
-| E · Endpoints | LS-38, LS-41 | Verify totals and exceptional rows independently. Use D only for jointly distributed pieces on a compatible law. |
-| F · Original ln 2 | LS-46, GF-545, BA-337 | Compare protected digits and restored blocks. Test the actual initialized count separately. |
-| G · Reader | 860 registered results | Review a sample before migration. Compare each summary to its statement, scope and proof. |
-| H · Diagnostics | [Linux publisher review](../../reviews/phase85/G2-recheck-3.md) | Test sanitized stage receipts and interruption solely with synthetic inputs. |
-| I · Publication | Prior candidate decisions | Manual-only inventory, proof review and private preparation. No uploads or authenticated actions. |
-| J · Integration | [Dispatch](../../docs/phase86-dispatch.md) | Reconcile proofs and evidence, verify on Hail and prepare a merge assessment. |
+[All 16 results](../../docs/digest/phases-2.md#phase-86) · [Linear and mixed proofs](../../docs/digest/id/ls-51-75.md) · [Genuine binary shifts](../../docs/digest/id/cc-76-100.md) · [Reader checks](../../reviews/phase86/Reader/README.md) · [External inputs](../../reviews/phase86/ExternalInputs.md)
+
+**Constructed values.** Pair adjacent terms so a single label controls both. For equal exponential rates the first surviving inverse power sets the time window. The [five-coordinate result](Endpoints/README.md) applies to the original equal-rate selection. With a [separate harmonic selection](Endpoints/Harmonic.md), any seven nonempty proper label sets give seven jointly absolutely normal numbers. They can even be the same set. This gives one random theorem and a separate deterministic theorem. Neither identifies two computed streams.
+
+**Why the distinction matters.** For the polynomial allocation one needs at least 2, 6 and 14 different proper unions to expose the formal ln 2, π² and ζ(3) coefficients. For the additive allocation a complementary pair already recovers every total. No independence of those totals is assumed. A bound shared with the negative defect cannot prove cancellation through their common prefix ([BA-339](../../docs/barriers.md#ba-339)).
+
+**What fails for ln 2.** A single shift common to both partial sums can still prescribe any binary word shorter than (1−ε) times the cutoff divided by ln 2, even with the two denominator histories and native low digits preserved ([BA-338](../../docs/barriers.md#ba-338)). It varies across scales. Stop that relaxation. Try instead to sum waiting times on consecutive genuine returns. For each fixed positive power A the [uniform wait](Logarithm/Moving.md) gives at least order log N divided by log log N visits within a margin N to the power −A of the limiting threshold, with the corresponding tripled test. The proof gives no visit exactly at the limit.
+
+**Size and scope.** The inventory reaches 876 results and 339 barriers, up 16 and two from the dispatch. The 413 modules contain 5,867 indexed theorems and lemmas. The fixed benchmark lists and their statuses are unchanged. Only evidence links were added at BC-08, BC-09, BC-10, BC-12 and BC-22. The [directions](../../docs/research-directions.md) give the next tests.
 
 ## Reviewed evidence and open questions
 
@@ -28,22 +25,12 @@ See the [previous handoff](../phase85/Results.md) and [verification receipt](../
 | [Bin](Deterministic/README.md) | `4398667f` | [Review](../../reviews/phase86/A-review.md) accepted the nine modules. [normal_patterns](../../NormalityChecker/Phase86DetNormal.lean) proves the full linear conclusion. |
 | [Seed and Early](Selection/Early/README.md) | `639600a8`, `f32815b5` | [Paper proof](../../reviews/phase86/B1-review.md) and [finite certificate](../../reviews/phase86/B1-computation.md). The earlier birth bound fails for the first two positive labels. |
 | [Wide](Selection/Wide/README.md) | `c3223011`, `02472f79` | [Proof](../../reviews/phase86/B2-review.md) and [cost review](../../reviews/phase86/B2-cost.md). The linear-width conclusion has a restricted family. |
-| [Separation](Separation/README.md) | `f32815b5` | [Independent recheck](../../reviews/phase86/C-recheck-1.md) upheld the total-degree count and factorial estimate. The [transfers](Separation/Transfers.md) need their own check. |
-| [Equal-rate series](Mixed/README.md) | `d96f2222`, `e18137d9` | [Analytic review](../../reviews/phase86/D-review.md) and [selector review](../../reviews/phase86/D-selector.md). Zero background, with separate algorithms. The [allocation draft](Endpoints/README.md) needs the [complementary-row repairs](../../reviews/phase86/E-review.md). |
+| [Separation](Separation/README.md) | `f32815b5` | [Independent recheck](../../reviews/phase86/C-recheck-1.md) upheld the total-degree count and factorial estimate. The [transfers](Separation/Transfers.md) passed a [separate review](../../reviews/phase86/BC-review.md). The bound is primitive recursive and can be immense. |
+| [Equal-rate series](Mixed/README.md) | `d96f2222`, `e18137d9` | [Analytic review](../../reviews/phase86/D-review.md) and [selector review](../../reviews/phase86/D-selector.md). Zero background, with separate algorithms. [Finite Lean comparisons](../../NormalityChecker/Phase86EqualRate.lean) support only the algebra. |
 | [Initialized heads](Logarithm/README.md) | `87efe445`, `9410781d`, `4bfe7351` | [Literal visits](../../reviews/phase86/F-literal.md), [uniform wait](../../reviews/phase86/F-moving.md), [replacement history](../../reviews/phase86/F-history.md) and [blind reconstruction](../../reviews/phase86/F-independent.md). Substitute heads do not prove a positive frequency for the original. |
+| [Allocations](Endpoints/README.md) | `3b15ab2b`, `b5365088`, `2bb7227b` | [Complementary rows](../../reviews/phase86/E-recheck-1.md) and [harmonic recheck](../../reviews/phase86/E-harmonic-recheck.md). For EqualRate86 the harmonic prefix estimate is missing. Polynomial dependence on the harmonic coordinates remains open. |
 
-## First submissions at their original pins
-
-The following are submitted claims. The separate finite checks do not settle them.
-
-| Work | Source at integration | Evidence to check |
-| --- | --- | --- |
-| [Early and Seed](Selection/Early/README.md) | `639600a8` | Early gives a strict score choice at slot 15. Its next winner changes from 102 to 021 when the earlier permutation is forced to 012. Seed changes three positions only. Compare their histories before transferring LS-44. |
-| [Wide](Selection/Wide/README.md) | `c3223011` | The proposed count is of order *X* log log log *X* / log *X*. The stronger order *X* / log *X* for WideFast has a smaller test family. Review the mesh and costs separately. |
-| [Separation](Separation/README.md) | `97fb279d` | A proposed degree recursion gives a uniform precision bound for LS-44 without searching at the target value. Its coefficient-field estimate is under independent review. |
-| [Equal-rate sources](Mixed/README.md) | `d96f2222` | The proposed rule keeps both adjacent terms in one packet. Check duplicate sources and the first surviving inverse power before applying the mixed estimate. The [Lean comparison](../../NormalityChecker/Phase86EqualRate.lean) addresses finite steps only. |
-| [Reader](Reader/Site/Replay.md) | `3e13a618` | The site prototype was tested on temporary data. Final coverage must use the actual registry. |
-| [Recovery diagnostics](ReleaseEngineering/README.md) | `bb2e15c8` | The synthetic replay passed 86 tests per mode with networking disabled. The engineering review is outstanding. |
+**Algorithms.** Seed edits individual labels after the original run. Early optimizes at slot 15 and recomputes every subsequent choice. Forcing the identity there changes the next winning permutation from 102 to 021. These are finite facts, including the 128-bit examples. Wide gives a per-class count bounded by a constant times X log log log X / log X. WideFast reaches order X / log X on fewer tests. Neither establishes the all-thin target. The costs are polynomial in the numerical index, with no claim of practical access to late digits.
 
 ## Baseline
 
@@ -57,6 +44,8 @@ The [machine-readable comparison](Integration/baseline.json) reads the committed
 The fixed rosters contain 50 constants, 27 families, 15 external problems and 28 occurrence targets. The dispatch links the real Phase 85 receipt. The eight inherited portal warnings concern GF-483, GF-526, GF-529, GF-543, GF-549 and GF-557 through GF-559.
 
 ## Change history
+
+- **Integrated candidate.** At `0d52a373` all 876 results, the two barriers and the seven-coordinate extension are registered. At `5c457a8c` the final clarity edits and the first engineering repairs are incorporated. All nine finite transcripts matched in both isolated modes on the unchanged checker sources. The [recovery decision tree](ReleaseEngineering/README.md) is based on synthetic faults only. See [publication status](../../reviews/phase86/Publication.md) and [merge assessment](../../reviews/phase86/MergeReadiness.md). The Phase 86 receipt follows the lock and belongs to the next chronology refresh.
 
 - **Second integration.** The full Hail build at `19603735` passed with 413 modules, 5,867 public theorems and lemmas and 259 newly audited declarations. The original LS-44 nonlinear formalization remains open. The indexed labels in the early example are actual outputs of Early. The toy tree in Bin checks a separate abstract step. The [publisher review](../../reviews/phase86/H-review.md) requested persistence repairs, integrated in `94946ea9` and awaiting recheck. The first [reader sample](../../reviews/phase86/G-pilot.md) was revised before backfill.
 

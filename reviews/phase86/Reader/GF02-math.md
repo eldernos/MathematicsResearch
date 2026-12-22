@@ -2,7 +2,7 @@
 
 Reviewed at `5e1a73305135da63baa3c482d9ce3e201b3d8d7e` under [dispatch G2](../../../docs/phase86-dispatch.md#g--a-results-library-people-can-read). The checkout matched that SHA and was clean at intake. This is a specialist comparison of each current blurb with its registry title, statement, scope, status and inputs. Cross-model review is not independent human peer review. The review does not reprove the cited theorems.
 
-**Verdict.** 113 summaries pass. Seven need corrections in [`fixes/GF02-math.json`](../../../fixes/GF02-math.json). The dry-run import `python -X utf8 -B scripts/reader_schema.py import fixes/GF02-math.json --replace` planned 7 replacements and wrote nothing. A blurb may select one consequence when the decisive hypotheses of that consequence survive.
+**Verdict.** 113 summaries pass. Seven need corrections in editorial patch `GF02-math.json` (see [integration](README.md)). The dry-run import `python -X utf8 -B scripts/reader_schema.py import fixes/GF02-math.json --replace` planned 7 replacements and wrote nothing. A blurb may select one consequence when the decisive hypotheses of that consequence survive.
 
 ## Corrections
 

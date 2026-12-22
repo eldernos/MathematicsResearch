@@ -2,7 +2,7 @@
 
 Reviewed the 120 summaries at `5e1a73305135da63baa3c482d9ce3e201b3d8d7e` against each registry statement and scope, under [dispatch G2](../../../docs/phase86-dispatch.md#g--a-results-library-people-can-read). The checkout matched the full SHA and was clean at intake. This is a specialist comparison of the blurbs with the recorded claims. It does not reprove the inputs. Cross-model review is not independent human peer review.
 
-**Verdict.** 114 summaries pass. Six need replacements, recorded in [`fixes/GF01-math.json`](../../../fixes/GF01-math.json). The replacements restore a lost construction distinction, two Ostrowski indices, an interval endpoint, and three unrefereed-source qualifications. After those edits, every assigned identifier has a summary that keeps the selected conclusion, its decisive hypotheses, and any provisional dependence used by that conclusion.
+**Verdict.** 114 summaries pass. Six need replacements, recorded in editorial patch `GF01-math.json` (see [integration](README.md)). The replacements restore a lost construction distinction, two Ostrowski indices, an interval endpoint, and three unrefereed-source qualifications. After those edits, every assigned identifier has a summary that keeps the selected conclusion, its decisive hypotheses, and any provisional dependence used by that conclusion.
 
 A blurb may select one consequence of a multi-part record. Selection is accepted when the surviving claim keeps its own hypotheses. Finite computations in this range are cited only as checks inside paper or Lean-supported records; none of GF-01–GF-120 has status `computation`.
 

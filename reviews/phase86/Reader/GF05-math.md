@@ -1,6 +1,6 @@
 # Phase 86 mathematical reader review · GF-481–GF-615
 
-Reviewed all 135 blurbs at `5e1a73305135da63baa3c482d9ce3e201b3d8d7e` under dispatch G2. I compared each blurb with its registered statement and scope and consulted linked proofs where the object or hypothesis needed clarification. A pass means the selected claim fits its stated quantifiers, hypotheses and evidence. [Registry](../../../docs/registry/GF.toml) · [Dispatch](../../../docs/phase86-dispatch.md#g--a-results-library-people-can-read) · [Replacements](../../../fixes/GF05-math.json)
+Reviewed all 135 blurbs at `5e1a73305135da63baa3c482d9ce3e201b3d8d7e` under dispatch G2. I compared each blurb with its registered statement and scope and consulted linked proofs where the object or hypothesis needed clarification. A pass means the selected claim fits its stated quantifiers, hypotheses and evidence. [Registry](../../../docs/registry/GF.toml) · [Dispatch](../../../docs/phase86-dispatch.md#g--a-results-library-people-can-read) · editorial patch `GF05-math.json` (see [integration](README.md))
 
 86 pass and 49 have proposed corrections. Cross-model review is not independent human peer review. Provisional inputs were compared at their pinned status.
 

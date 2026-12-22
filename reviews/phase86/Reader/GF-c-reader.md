@@ -43,4 +43,4 @@ I checked the denominator and starting index in [the factorial note](../../../no
 
 ## Validation
 
-`python -B scripts/reader_schema.py import fixes/GF-c-reader.json --replace` accepted all 21 [replacements](../../../fixes/GF-c-reader.json) in dry-run mode against GF.toml alone. The longest replacement has 279 Unicode characters. The registry is unchanged.
+`python -B scripts/reader_schema.py import fixes/GF-c-reader.json --replace` accepted all 21 editorial patch `GF-c-reader.json` (see [integration](README.md)) in dry-run mode against GF.toml alone. The longest replacement has 279 Unicode characters. The registry is unchanged.
