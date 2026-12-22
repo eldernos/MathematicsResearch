@@ -14,7 +14,7 @@
 | C4 | Any prescribed finite family of distinct integer ratios; countable family on one law (zero background with *K*<sub>*r*</sub> = o(*r*); compact background by a diagonal schedule). | **Proved** | Paper proof | [4.4](#44-finite-and-countable-families) |
 | C5 | Rational and polynomial images of each series separately, on the same event. | Paper proof **by transfer of LS-42 §§4–6**: only the displayed inequalities of §5 change. The descent is not re-derived here. | Paper proof | [5](#5-nonlinear-and-rational-images-per-series) |
 | C6 | Joint distributions of the three series for one labelling. | **Not proved here.** Marginal normality does not give it (§5.3). D owns it. C supplies the pinned premise of §3. | Open in C, Paper proof in D | [5.3](#53-joint-distributions), [6](#6-comparison-with-d-and-the-interface) |
-| C7 | Computable common partition, zero background. (a) Exhaustive LS-39 search on the combined list. (b) The potential selector of A/D §6 on the **same** list. | (a) Paper proof, cost exp(Θ(*m* log log *m*)). (b) Paper proof under A's potential argument, cost *m*<sup>7+o(1)</sup> by the author's count, **bit-cost review pending**. A's own list does **not** cover *q* = 2, 5 and D's list does. A, D and C selectors choose different partitions. | Paper proof + Finite certificate | [7](#7-computable-common-construction) |
+| C7 | Computable common partition, zero background. (a) Exhaustive LS-39 search on the marginal list. (b) A potential selector on the C-marginal list (three copies of A's one-source family, [§7.4](#74-b-the-potential-selector-on-the-c-marginal-list), written in full). | (a) Paper proof, cost exp(Θ(*m* log log *m*)). (b) Paper proof under A's potential argument (A's method accepted with minor revisions), cost *m*<sup>7+*o*(1)</sup> by the recount of §7.4.8. The [independent complexity review](../../../reviews/phase85/C-complexity.md) of the previous text accepted this exponent for a completed ordinary C-marginal selector and failed the written transfer. **Fresh review of the rewritten §7.4 pending.** A's list does **not** cover *q* = 2, 5. D §6's list covers every fixed C-marginal test (*K* ≥ 5), and C's list scores no mixed or periodic test. The three selectors use different lists, clocks, windows and scores. **Whether their label functions differ is unproved.** | Paper proof + Finite certificate | [7](#7-computable-common-construction) |
 | C8 | Normality of unchanged ln 3, ln 2, π; algebraic independence of the endpoints; thinness (the all-thin problem, [BA-335](../../../docs/barriers.md#ba-335)); uniform rates over bases or patterns. | **Open / not claimed.** | | [8](#8-limits-and-first-open-steps) |
 
 ## 1. The common law
@@ -244,13 +244,15 @@ D's note was read **after** §§1–4 were derived. The two constructions agree 
 | Martingale stride | *p* = ⌈(3*K*+2)/α⌉, exponent α²/(16(5+α)²) | same stride, "*c*<sub>*q,b*</sub> > 0" | identical |
 | Block rule | complete block inside (*l*,*B*] | first *M* complete blocks (periodic extension) | C covers *M* = 1. **D's periodic extension (several blocks, *K* = o(*r*) and *q*<sup>2*MK*</sup> ≤ √*N*) is not covered by Lemma 3.1** |
 | Faster-source tail | Lemma 2.1(6) | (1) of D §2 | identical |
-| Computable selector | exhaustive (LS-39) and potential (A-type) on one list | potential only (§6) | §7 |
+| Computable selector | exhaustive (LS-39) and a potential selector on the C-marginal list (§7.4), a different algorithm from D's | potential only, on D's own mixed and periodic list (§6), with its own windows and scores | §7.2 |
 
 **Pinned interface for D** (*Paper proof*, §3): for each *q* ∈ {2,3,5}, integer *b* ≥ 2 and 0 < δ ≤ *D*<sub>\*</sub>, **(H<sub>C,ℝ</sub>)** lim<sub>*r*→∞</sub> sup<sub>δ≤|ξ|≤*D*<sub>\*</sub></sub> *N*<sup>−1</sup>Σ<sub>*n*∈R<sub>*r*</sub>(*q*,*b*)</sub> |*M*<sub>*n*</sub>(ξ)| = 0, with the rate *O*(*K*<sub>*r*</sub><sup>−1/8</sup>) + O(*r*/√*N*) and the explicit constants of Lemma 3.1. **(H<sub>C,ℤ</sub>)** is the case ξ ∈ ℤ∖{0}. Premises that remain **open for D**: the multiple-block form for the periodic extension and the definition of *M*<sub>*n*</sub> for a block chosen by a rule that depends on the label history (Lemma 3.1 needs a deterministic rule).
 
 ## 7. Computable common construction
 
 Zero background, shared law and cube-root schedule *K*<sub>*r*</sub> = max(3, ⌊*r*<sup>1/3</sup>⌋) (hence the A and D §6 schedule), unless said otherwise.
+
+*Revision.* This section replaces the text read by the [independent complexity review](../../../reviews/phase85/C-complexity.md) (reviewed commit `7e1bd0b8`). That review accepted the exponent *m*<sup>7+*o*(1)</sup> for a *completed* ordinary C-marginal selector, found the written §7.4 ("run A's greedy selector with the combined list") incomplete, and found two sentences of §7.2 unsupported. §7.4 now writes the C-marginal selector in full, with every cut, weight, endpoint, precision rule and cost. §7.2 compares it with A and with the current D §6 and separates *selectors* from *outputs*. The fresh review of this revision is pending. Sections 1–5 are unchanged.
 
 ### 7.1 Interface: any labelling of the common shape
 
@@ -263,35 +265,246 @@ Zero background, shared law and cube-root schedule *K*<sub>*r*</sub> = max(3, �
 
 and the second sum is **o**(*N*) uniformly in the pattern, the centre and the prefix, for every history. So a selector controls Weyl means exactly when it controls the **centered** sums Σ(*Z*<sub>*n*</sub> − *A*<sub>*n*</sub>), which is what LS-39 §3 and A §3 do. Lemma 3.1, not the selector, supplies the restoration for all three sources.
 
-### 7.2 Which selectors cover which tests
+### 7.2 Three selectors, their lists, and what is claimed
 
-- **A's list** contains tests for the single source ln 2 (*q* = 3), with templates in (ℓ, *x*<sub>1</sub>,…,*x*<sub>*d*</sub>), *F* = ℚ(ln 2). It does **not** contain *q* = 2 or 5.
-- **D §6's list** takes *d* inputs each assigned a radix, the **minimum assigned radix** as clock, and endpoint symbols (0,*q*) for logarithms and (1,5) for Machin. Taking all *d* inputs on one radix gives exactly the marginal tests of C (*q* = 2, 3, and 5 as the Machin pair), with height *K*. **D §6's list therefore covers every marginal test**, eventually for each fixed test.
-- The three potentials Φ = Σ|*M*<sub>*j,t*</sub>|² differ, so the greedy minimizers differ. Nothing makes A's partition D's partition. The only common input is the schedule, which is identical up to the first nontrivial stage *r* = 216 (all permutations are the identity before, for all three).
+Three different *selection rules* share the schedule, the shells and the block shape of §1. A selector is an algorithm; its **output** is the label function it computes. The table compares the algorithms as written at the reviewed commit (A: [Efficient](../Efficient/README.md) §§1–4; D: [Mixed](../Mixed/README.md) §6; C: §7.4 below).
 
-**Compatibility rule.** To obtain one partition serving C and D, run **one** selector on the **union** list. The marginal list of C is contained in D's list. A's selector extended to D's list is, in effect, D §6.
+| Item | A (Efficient) | C-marginal (§7.4) | D (Mixed §6) |
+| --- | --- | --- | --- |
+| Series | ln 2 only, weights 2/(*m*3<sup>*m*</sup>) | ln 3, ln 2, π (*q* = 2, 3, 5), **one source per test** | inputs of any radix in [2,*K*], mixed rows, periodic totals |
+| Clock | *q* = 3, *s* = *r*, α = log<sub>3</sub> *b* > ½ | source *q*, *s*<sub>*q*</sub> = ⌊log<sub>*q*</sub> *N*⌋, α ≥ log<sub>5</sub> 2 | minimum assigned radix, *s* = max{*i* : *q*<sup>*i*</sup> ≤ *N*} |
+| Window | *l* = *B*−2*K*, *u* = *B*+*K* | same | ordinary the same; periodic *L* = *MK* in *l* = *B*−2*L*, *u* = *B*+*L* |
+| Hidden blocks per start | ≤ 8 | ≤ 8 | ≤ 8 ordinary; 27 in D's own example (*r* = 216, *M* = *K* = 6) |
+| Scan, starts per test | *n* < 6*N*, ≤ 4*N*+1 | *n* < 7*N*, < 5*N* | 0 ≤ *n* ≤ 3*NK* |
+| Changed starts per block, test | 8*K* | 9*K* | 4*K*<sup>3</sup> |
+| Potential step, final bound | 1024*T*′*K*², 5120*T*′*NK* | 1296*T*′*K*², 6480*T*′*NK* | 256*T*′*K*<sup>6</sup>, 16*K*<sup>3</sup>√(*NT*′) per grid sum |
+| Grid | 32*r*+1 lengths | 32*r*+1 | *r*+1 |
+| Precision | *D* ≥ 4096*r*; cutoff 3<sup>*t*</sup> ≥ *Dr*3<sup>3*N*</sup>(1+*G*) | same *D*; cutoff *q*<sup>*t*</sup> ≥ *T*<sub>*q*</sub>*Dr q*<sup>3*N*</sup>(1+*G*) | same *D*; *K*<sup>3*N*</sup>2<sup>−*h*</sup>, *B*<sub>lip</sub>, box 16*K* |
+| Endpoints | ℓ = ln 2 | ln 3, ln 2, π (Machin pair whole) | codes (0,*h*), (1,5), (2,*h*,*p*′,*a*′) |
+| Cost status | *N*<sup>7+*o*(1)</sup>, accepted ([A review](../../../reviews/phase85/A-complexity.md)) | *N*<sup>7+*o*(1)</sup> by §7.4.8, **fresh review pending** | polynomial by its own count; the [D review](../../../reviews/phase85/D-complexity.md) counted the earlier Mixed text, not blob `36dafec7` |
 
-### 7.3 (a) Exhaustive search on the combined list
+**Relation of A to C.** The *q* = 3 third of the C-marginal list is A's list, test for test: the same cuts (*s*<sub>3</sub> = *r*), weights, templates, box radius *R*<sub>3</sub> = *K*, grid, *D* and cutoff. A's selector is therefore the potential selector of §7.4 restricted to that third. The C-marginal selector adds the *q* = 2 and *q* = 5 thirds to the potential, with the box radii and clocks of §7.4.3–7.4.4. A's restoration (Efficient §§5–6, the ternary mesh) is replaced by Lemma 3.1 for each source. The [A method review](../../../reviews/phase85/A-review.md): at `7e1bd0b8` it accepts the A method with minor revisions. That verdict covers the ternary algorithm and not the other two thirds.
 
-**Proposition 7.2** (*Paper proof*; extends [LS-39 §§1–3](../../phase84/Computable/README.md)). Take *K*<sub>*r*</sub> = max(3, ⌊*r*/6⌋) and *w* = ⌊*K*/3⌋ (so *q*<sup>2*K*</sup> ≤ √*N* for *q* ≤ 5; the LS-39 value ⌊*r*/4⌋ violates this at *q* = 5), identity permutations for *r* < 18, and at each stage the LS-39 search over **all** (*w*!)<sup>*Q*</sup> tuples of current blocks, for the finite test list *T*<sub>*r*</sub> of LS-39 (bases ≤ *r*, |*h*| ≤ *r*, dimension ≤ *r*, heights ≤ *r*) with every input assigned to one of the three clocks (3<sup>*d*</sup> assignments). Freeze the first tuple of least maximal prefix score. Then for every frozen past the chosen tuple has all centered sums ≤ 2*N*/*r* for all tests and prefixes, from stage 18 (in fact the failure probability of §4.1 under the uniform law is < 1 and the minimizer has score ≤ that of any non-failing tuple).
+**Coverage.**
 
-*Proof.* On the finite product of current permutations the sums are martingales along each residue class modulo *p* (Lemma 2.1(7), with the *worst* α = log<sub>5</sub> 2 since a fixed stride 8*K* gives nesting only for α > ½). The union bound (4.2) over *P*<sub>*r*</sub> = 4(5*N*+1)*T*<sub>*r*</sub><sup>𝒞</sup> events with ε = 1/*r* needs ln *P*<sub>*r*</sub> < *N*/(2600*Kr*²), using α<sub>min</sub>²/(16(5+α<sub>min</sub>)²) > 1/2600. The checker verifies this for 18 ≤ *r* ≤ 700 (with ln *P*<sub>*r*</sub> bounded by the largest term, *d* = *r*, of the geometric-like sum over dimensions), and ln *P*<sub>*r*</sub> = O(*r*² log *r*) = *o*(*N*/(*Kr*²)) beyond. Proposition 7.1 restores the means. ∎
+- A's list contains no test for *q* = 2 or *q* = 5.
+- The C-marginal list contains every fixed test of one source (*q*, *b*, *h*, template, bounded pattern), eventually in *r*.
+- D §6's ordinary list, with all inputs on one radix *q* ∈ {2,3,5}, contains the corresponding marginal test once *K* ≥ 5, which holds from *r* = 125 and so at every nontrivial stage. The Machin pair is the signed-pair convention at 5. **D §6 covers every fixed C-marginal test, eventually for each fixed height, base, frequency and template.** This is the zero-background coverage that §7.2 of the previous text claimed, and it is kept.
+- The C-marginal list contains no mixed row and no periodic test. It does not assign a minimum-radix clock to a mixed assignment, and it has no window *L* = *MK*. **C §7.4 does not score periodic windows.** Scoring it leaves D's mixed and periodic tests uncontrolled (Mixed §7 records the same interface: marginal scores do not supply the mixed-lift hypothesis).
 
-*Cost.* As LS-39: Θ(*N* log *w*) bits in the exponent, exp(Θ(*m* log log *m*)) bit time at the odd index *m*. This **is** the exhaustive strategy the dispatch asks to test against.
+**Withdrawn.** The sentence "A's selector extended to D's list is, in effect, D §6" is false against the actual Mixed note. D §6 uses windows of width *MK*, a grid of *r*+1 lengths, the precision *K*<sup>3*N*</sup>2<sup>−*h*</sup>, completions (*w*!)<sup>*O*(*K*)</sup> and 4*K*<sup>3</sup> changed starts, and its own scores. At *r* = 216, *M* = *K* = 6 a periodic window has width 36, and the retained interval contains 27 block starts. A's eight-block bound is not available there.
 
-*Verdict.* There is a total algorithm giving **one** labelling that serves every fixed test of the list for all three clocks, and in particular Theorem 4.1's conclusions for every pattern whose restriction is in the list, for all patterns (post-selected) eventually. It uses *K* = *r*/6 and not the cube-root schedule. It does not use A.
+**Selectors versus outputs.** The three potentials are different functions of different lists, and the three selectors use different clocks, windows, grids, precision rules and scores. Different rules do not exhibit an index at which the labels differ, and **identity of the three label functions is neither proved nor refuted.** What is known: through *r* = 215 every permutation is the identity, so all three selectors give label 0 on every odd *m* < 3<sup>216</sup>. At *r* = 216 block 1 is the identity for the C-marginal selector, because every retained start has *l*<sub>*n*</sub> ≥ *N* and so *s*<sub>*n*</sub> ≥ 1, and every first-step forecast vanishes (§7.4.3(4), §7.4.5). Any difference of labels starts at block 2 or later. Nothing here computes a genuine label at *r* = 216. The miniature of §7.5 is an artificial finite comparison of three toy lists. It is not a computation of A, C or D.
 
-### 7.4 (b) The potential selector on the same list
+**One partition serving C and D.** Run one selector on a list that contains both families. D §6 is such a selector (its list contains the C-marginal tests, above), and it has its own complexity review pending. The C-marginal selector of §7.4 is **not** that selector, and its count *N*<sup>7+*o*(1)</sup> is not a count for D §6.
 
-**Proposition 7.3** (*Paper proof*, under A's potential argument [A §§2–3](../Efficient/README.md#3-selection-and-all-prefixes), which has an accepted bit-cost review but **no separate method verdict** at this commit). Run A's greedy selector with the combined list *T*′ = (32*r*+1)*T*<sub>*r*</sub><sup>𝒞</sup>, *T*<sub>*r*</sub><sup>𝒞</sup> = 2*r*(*r*−1)*m*<sub>*r*</sub>*r*Σ<sub>*d*=1</sub><sup>*K*</sup> 3<sup>*d*</sup>(2*K*+1)<sup>*dw*</sup>. What survives the change of schedule:
+### 7.3 (a) Exhaustive search on the marginal list
 
-- *Hidden blocks.* ≤ 8, independent of α. A's forecast uses ≤ (*w*!)<sup>8</sup> completions.
-- *Affected starts per block and test.* A's 8*K* comes from α > ½. Here α ≥ log<sub>5</sub> 2: *l*<sub>*n*</sub> < *m*<sub>*j*</sub> ≤ *u*<sub>*n*</sub> confines *x* to an interval of length 3*K*+2, so ≤ (3*K*+2)/α<sub>min</sub> + 1 ≤ 9*K* starts for *K* ≥ 3 (checked exactly in the miniatures, max 8.00*K*). So |ΔM| ≤ 36*K*, and the potential bound becomes E[Φ<sub>*j*</sub> | F<sub>*j*−1</sub>] ≤ Φ<sub>*j*−1</sub> + 1296*T*′*K*², Φ<sub>*q*</sub> ≤ 6480*NT*′*K*, centered error ≤ √(6480*T*′*K*/*N*) + grid + precision.
-- *Budget.* 6480*T*′*Kr*² < *N* holds for 216 ≤ *r* ≤ 2000 (worst *r* = 216, ratio 10<sup>−64.1</sup>, with *m*<sub>*r*</sub> = *r*+1); beyond that it follows from ln *T*′ = O(*r*<sup>2/3</sup> log *r*) = *o*(*r*).
-- *Martingale identity.* The conditional cross terms vanish exactly. The checker confirms E[Φ<sub>*j*</sub>|F<sub>*j*−1</sub>] = Φ<sub>*j*−1</sub> + E|ΔM|² at all 63 internal nodes of the toy trees below.
-- *Not transferred.* A's *restoration* (its §5, LS-39 §4 constants for *q* = 3) is replaced by Lemma 3.1 for each source.
+**Proposition 7.2** (*Paper proof*; extends [LS-39 §§1–3](../../phase84/Computable/README.md)). Take *K*<sub>*r*</sub> = max(3, ⌊*r*/6⌋) and *w* = ⌊*K*/3⌋ (so *q*<sup>2*K*</sup> ≤ √*N* for *q* ≤ 5; the LS-39 value ⌊*r*/4⌋ violates this at *q* = 5), identity permutations for *r* < 18, and at each stage the LS-39 search over **all** (*w*!)<sup>*Q*</sup> tuples of current blocks, for the finite test list of LS-39 (bases ≤ *r*, |*h*| ≤ *r*, dimension ≤ *r*, heights ≤ *r*) with **all inputs of a test on one source**, that is, three copies of the list. A mixed assignment of inputs to clocks would need a clock rule and a mixed mean bound that C does not supply (§7.2). The checker's majorant below carries the larger factor 3<sup>*d*</sup> and so bounds three copies *a fortiori*. Freeze the first tuple of least maximal prefix score. Then for every frozen past the chosen tuple has all centered sums ≤ 2*N*/*r* for all tests and prefixes, from stage 18 (in fact the failure probability of §4.1 under the uniform law is < 1 and the minimizer has score ≤ that of any non-failing tuple).
 
-*Fresh cost count for this law* (author's count, to be reviewed by a fresh reviewer; A's review does not cover it). Every factor of the [A review table](../../../reviews/phase85/A-complexity.md#2-every-bit-cost-and-workspace-factor) carries over: *T*<sub>*r*</sub><sup>𝒞</sup> = *N*<sup>*o*(1)</sup> (its logarithm is *K*(*w* ln(2*K*+1) + ln 3) + O(log *r*) = *o*(*r*)), the grid 32*r*+1, trials *w*!, completions (*w*!)<sup>8</sup>, steps *Q* ≤ 5*N*/*K*, starts per test ≤ 2*N*/α<sub>min</sub> + 1 < 5*N* (not 4*N*) over *n* < 7*N* (not 6*N*), phase evaluations *N*<sup>2+*o*(1)</sup>. The cuts cost: compute *s* = ⌊log<sub>*q*</sub> 3<sup>*r*</sup>⌋ by exact powers, and *B*<sub>*n*</sub> by the largest even *B* with *q*<sup>*s*+*B*</sup> ≤ *b*<sup>*n*</sup>, maintaining *b*<sup>*n*</sup> incrementally (O(*N*)-bit integers, O(*N*<sup>2</sup>) bit operations per (*q*,*b*), negligible). An observation is a sum over three sources of slot terms with unreduced denominators of *O*(*N*<sup>2</sup>) bits, cost *N*<sup>5+*o*(1)</sup> as before, since only a sum of three such products is formed. The stage costs *N*<sup>7+*o*(1)</sup>, the cold label *m*<sup>7+*o*(1)</sup> including all earlier shells (geometric sum), workspace *m*<sup>2+*o*(1)</sup>. **This is polynomial in the numerical index *m*, exponential in its binary length, and not claimed for the binary length.** The bit-cost claim is held pending a fresh review.
+*Proof.* On the finite product of current permutations the sums are martingales along each residue class modulo *p* (Lemma 2.1(7), with the *worst* α = log<sub>5</sub> 2 since a fixed stride 8*K* gives nesting only for α > ½). The union bound (4.2) over *P*<sub>*r*</sub> = 4(5*N*+1)*T*<sub>*r*</sub><sup>exh</sup> events, *T*<sub>*r*</sub><sup>exh</sup> the size of that list, with ε = 1/*r* needs ln *P*<sub>*r*</sub> < *N*/(2600*Kr*²), using α<sub>min</sub>²/(16(5+α<sub>min</sub>)²) > 1/2600. The checker verifies this for 18 ≤ *r* ≤ 700 (with ln *P*<sub>*r*</sub> bounded by the largest term, *d* = *r*, of the geometric-like sum over dimensions, and the factor 3<sup>*r*</sup> kept), and ln *P*<sub>*r*</sub> = *O*(*r*² log *r*) = *o*(*N*/(*Kr*²)) beyond. Proposition 7.1 restores the means. ∎
+
+*Cost.* As LS-39: Θ(*N* log *w*) bits in the exponent, exp(Θ(*m* log log *m*)) bit time at the odd index *m*. This **is** the exhaustive strategy the dispatch asks to test against, and the slower fallback of §7.4.
+
+*Verdict.* There is a total algorithm giving **one** labelling that serves every fixed marginal test of the list for all three clocks, and in particular Theorem 4.1's conclusions for every pattern whose restriction is in the list, for all patterns (post-selected) eventually. It uses *K* = *r*/6 and not the cube-root schedule. It does not use A.
+
+### 7.4 (b) The potential selector on the C-marginal list
+
+This subsection is the algorithm. Every decision is an exact integer or rational comparison, and the angle is rounded to a multiple of 1/*D* by an exact floor. "Source *q*" means *q* ∈ {2,3,5}.
+
+**Proposition 7.3** (*Paper proof*, resting on [A §§2–3](../Efficient/README.md#3-selection-and-all-prefixes), whose method is accepted with minor revisions by [A-review](../../../reviews/phase85/A-review.md) and whose bit cost is accepted by [A-complexity](../../../reviews/phase85/A-complexity.md); the transfer to this list is what §7.4.1–7.4.8 supply, and its **fresh complexity review is pending**). The algorithm of §7.4.6 is total and deterministic. For every shell *r* ≥ 216 and every frozen past, every grid sum of every test has modulus at most √(6480*T*′*KN*), and every prefix of every test has centered sum at most *Ne*<sub>*r*</sub> with *e*<sub>*r*</sub> < 2/*r*. For *r* < 216 every centered term vanishes. Its stage costs *N*<sup>7+*o*(1)</sup> bit operations and *O*(*N*²*P*<sub>*r*</sub>) bits of workspace. A query *λ*(*m*) costs *m*<sup>7+*o*(1)</sup> bit operations from a cold start and *m*<sup>2+*o*(1)</sup> workspace. The cost is polynomial in the numerical index, exponential in its binary length, and not claimed for the binary length.
+
+#### 7.4.1 Shell data
+
+For *r* ≥ 1 put *N* = 3<sup>*r*</sup>, *K* = max(3, ⌊*r*<sup>1/3</sup>⌋) by integer cubes, *w* = ⌊*K*/3⌋, *Q* = ⌊*N*/*w*⌋, *s*<sub>*r*</sub> = *N* − *Qw*, *E* = 3*N* − 2*s*<sub>*r*</sub> = *N* + 2*Qw*, and *D* = the least power of two at least 4096*r*. Block *j* (1 ≤ *j* ≤ *Q*) has first slot *m*<sub>*j*</sub> = *N* + 2*w*(*j*−1) and slots *m*<sub>*j*</sub>, *m*<sub>*j*</sub>+2, …, *m*<sub>*j*</sub>+2(*w*−1). Slot 1 has label 0. The remainder slot *E*+2*k* has label *k* (0 ≤ *k* < *s*<sub>*r*</sub>) and is never read. If *w* = 1 (exactly 1 ≤ *r* < 216) the shell is *N* zeros. At *r* = 216: *K* = 6, *w* = 2, *D* = 2<sup>20</sup>, *Q* = ⌊3<sup>216</sup>/2⌋.
+
+*Weights and endpoints.* For odd *m*, *a*<sub>*q,m*</sub> is the weight of §1 (both Machin factors at the same index for *q* = 5, with the sign (−1)<sup>(*m*−1)/2</sup>). Put *c*<sub>2</sub> = *c*<sub>3</sub> = 2, *c*<sub>5</sub> = 16, *T*<sub>*q*</sub> = *c*<sub>*q*</sub>/(*q*−1), so (*T*<sub>2</sub>, *T*<sub>3</sub>, *T*<sub>5</sub>) = (2, 1, 4), and *R*<sub>*q*</sub> = *T*<sub>*q*</sub>*K*. The endpoints are ℓ<sub>2</sub> = ln 3, ℓ<sub>3</sub> = ln 2, ℓ<sub>5</sub> = π. By (1.1), Σ<sub>*m*>*t*</sub>|*a*<sub>*q,m*</sub>| ≤ *T*<sub>*q*</sub>*q*<sup>−*t*</sup>/(*t*+1), and in particular Σ<sub>*m*</sub>|*a*<sub>*q,m*</sub>| ≤ *T*<sub>*q*</sub> and |ℓ<sub>*q*</sub>| ≤ *T*<sub>*q*</sub>.
+
+#### 7.4.2 The test list
+
+A **test** is a tuple (*q*, *b*, *h*, *d*, *e*, *V*) with the following ranges.
+
+- the source *q* ∈ {2,3,5};
+- the base 2 ≤ *b* ≤ *r*, and the frequency *h* with 1 ≤ |*h*| ≤ *r* (both signs);
+- the dimension 1 ≤ *d* ≤ *K*, and the template index 1 ≤ *e* ≤ *r*;
+- the restriction *V* = (*v*<sub>0</sub>, …, *v*<sub>*w*−1</sub>) with every *v*<sub>*i*</sub> ∈ [−*K*,*K*]<sup>*d*</sup> ∩ ℤ<sup>*d*</sup>, including constant restrictions. Labels in earlier shells are also < *w*, by monotonicity of *w*.
+
+The centre is *y*′ = 0. The template *e* = 1 is the projection *f* = *x*<sub>1</sub>. For *e* ≥ 2 take the (*e*−1)-th finite binary string in order of length, then lexicographically with 0 < 1, starting with the empty string, and parse it **exactly as in [Efficient §1](../Efficient/README.md#1-the-finite-family)**: a natural *k* is 1<sup>*k*</sup>0, a signed *c* is the natural 2*c* if *c* ≥ 0 and −2*c*−1 otherwise, a polynomial is a term count followed by a signed coefficient and *d*+1 natural exponents in (*z*, *x*<sub>1</sub>, …, *x*<sub>*d*</sub>) for each term, then two polynomials *P*, *Q* and a natural *j* are read in order, and any failure replaces the template by zero. With *a* = 2<sup>−*j*</sup> put *f*(*z*,*x*) = *P*(*z*,*x*)·*g*<sub>*a*</sub>(*Q*(*z*,*x*)), where *g*<sub>*a*</sub>(*t*) = 1/*t* for |*t*| ≥ *a*, and *g*<sub>*a*</sub>(*t*) = (3*v* − 3*v*<sup>3</sup> + *v*<sup>5</sup>)/*a* with *v* = *t*/*a* for |*t*| < *a*. The two branches agree through second order at |*t*| = *a*. The variable *z* stands for the endpoint ℓ<sub>*q*</sub> of the test's source. The algorithm never tests an identity over a field. The strings have length at most ⌊log<sub>2</sub> *r*⌋, so term counts, degrees, coefficients and *j* are at most *r*, and 1/*a* ≤ *r*.
+
+*Count.* With *S*<sub>1</sub> = Σ<sub>*d*=1</sub><sup>*K*</sup> (2*K*+1)<sup>*dw*</sup> and one centre,
+
+~~~math
+T_r=3\cdot 2r\,(r-1)\cdot r\cdot S_1=6r^2(r-1)S_1 .
+~~~
+
+A purely marginal list is three copies of the one-source family: the factor is 3, not the factor 3<sup>*d*</sup> of the previous text, which assigned each of *d* inputs to a clock without a clock rule for mixed assignments. At *r* = 216 the two sums are 3*S*<sub>1</sub> = 70310292601770 and Σ 3<sup>*d*</sup>(2*K*+1)<sup>*dw*</sup> = 17017869872577756, a ratio 242.04. Tests are streamed by a mixed-radix counter in the order *q*, *b*, *h*, *d*, *e*, *V*.
+
+#### 7.4.3 Cuts, retained starts and block counters
+
+For a pair (*q*, *b*) scan the integers *n* = 0, 1, 2, … while *b*<sup>*n*</sup> < *q*<sup>3*N*</sup>, keeping those with *q*<sup>*N*</sup> ≤ *b*<sup>*n*</sup> (this is *N* ≤ *x* < 3*N* for *x* = *n* log<sub>*q*</sub> *b*). Since *b*<sup>*n*</sup> ≥ 2<sup>*n*</sup> and *q* ≤ 5, the scan ends before *n* = 3*N* log<sub>2</sub> 5 < 7*N*. Put *s*<sub>*q*</sub> = max{*i* ≥ 0 : *q*<sup>*i*</sup> ≤ *N*} (so *s*<sub>3</sub> = *r*) and let *B*<sub>*n*</sub> be the largest even *B* ≥ 0 with *q*<sup>*s*<sub>*q*</sub>+*B*</sup> ≤ *b*<sup>*n*</sup>. Put *l*<sub>*n*</sub> = *B*<sub>*n*</sub> − 2*K* and *u*<sub>*n*</sub> = *B*<sub>*n*</sub> + *K*. The start *n* is **retained** iff *l*<sub>*n*</sub> ≥ *N* and *u*<sub>*n*</sub> < *E*. Order the retained starts increasingly, let *L* be their number, and put
+
+~~~math
+s_n=\Bigl\lfloor\frac{l_n-N}{2w}\Bigr\rfloor+1,\qquad
+t_n=\Bigl\lfloor\frac{u_n-N}{2w}\Bigr\rfloor+1,
+~~~
+
+the numbers of blocks starting at or below *l*<sub>*n*</sub> and *u*<sub>*n*</sub>. Then 1 ≤ *s*<sub>*n*</sub> ≤ *t*<sub>*n*</sub> ≤ *Q* because *N* ≤ *l*<sub>*n*</sub> < *u*<sub>*n*</sub> < *E*. The table of (*s*<sub>*n*</sub>, *t*<sub>*n*</sub>) is computed once per (*q*, *b*) by exact integer powers, and stored in *O*(*N* log *N*) bits. Every integer comparison is exact. The following bounds are independent of α = log<sub>*q*</sub> *b* ≥ α<sub>min</sub> = log<sub>5</sub> 2:
+
+1. **Starts.** *L* ≤ 2*N*/α<sub>min</sub> + 1 < 5*N* for *N* ≥ 3.
+2. **Hidden blocks.** Block starts are 2*w* apart and (*l*<sub>*n*</sub>, *u*<sub>*n*</sub>] has length 3*K*, so *t*<sub>*n*</sub> − *s*<sub>*n*</sub> ≤ ⌈3*K*/(2*w*)⌉ ≤ 8, using *w* ≥ *K*/5.
+3. **Affected starts.** A block with first slot *m*<sub>*j*</sub> changes the forecast of a start only if *l*<sub>*n*</sub> < *m*<sub>*j*</sub> ≤ *u*<sub>*n*</sub>. Then *m*<sub>*j*</sub> − *K* ≤ *B*<sub>*n*</sub> < *m*<sub>*j*</sub> + 2*K*, which confines *x* to an interval of length 3*K*+2. So at most (3*K*+2)/α<sub>min</sub> + 1 ≤ 9*K* starts of one test are affected by one block, for *K* ≥ 3. The step 8*K* of A belongs to α > ½ and fails here for *K* = 3, 4, 5.
+4. **First block.** Block 1 starts at *N* ≤ *l*<sub>*n*</sub>, so *s*<sub>*n*</sub> ≥ 1 on every retained start.
+
+*Checked against the checker.* [checker.py](checker.py) enumerates these cuts by exact integer powers on 144 (*q*, *b*, *r*, *K*, *w*) cases with 67,023 retained starts, and verifies items 2–3 there (hidden blocks ≤ 8, affected starts ≤ 9*K*, worst ratio 8.00), the identity ⌈3*K*/(2*w*)⌉ ≤ 8 for 3 ≤ *K* ≤ 5000, the schedule through *r* = 3000 (first *w* = 2 at *r* = 216), and log<sub>5</sub> 2 < ½. Items 1 and 4 are the displayed inequalities and are not separately enumerated.
+
+#### 7.4.4 The phase surrogate and its precision
+
+Fix a test, a retained start *n*, and a labelling κ of the slots of the current shell below *u*<sub>*n*</sub> (a **completion**; the labels of earlier shells are read from the stored history). Define the exact rational coordinates
+
+~~~math
+x_k=\sum_{m\le u_n}a_{q,m}\,(v_{\kappa(m)})_k,\qquad 1\le k\le d,
+~~~
+
+the sum running over odd *m*, with κ(1) = 0. All *x*<sub>*k*</sub> and *z* lie in [−*R*<sub>*q*</sub>, *R*<sub>*q*</sub>], since the entries are at most *K*, Σ|*a*<sub>*q,m*</sub>| ≤ *T*<sub>*q*</sub> and |ℓ<sub>*q*</sub>| ≤ *T*<sub>*q*</sub> ≤ *R*<sub>*q*</sub>. The box radius is **source-dependent**: *R*<sub>2</sub> = 2*K*, *R*<sub>3</sub> = *K*, *R*<sub>5</sub> = 4*K*.
+
+*Derivative bounds.* For a polynomial, add |*c*|*R*<sub>*q*</sub><sup>*k*</sup>(1, *k*, *k*(*k*−1)) for each term of total degree *k*, giving a triple (value, sum of absolute first partials, sum of absolute second partials). If *Q* has triple *U*, the regularized inverse has triple (7/*a*, 17*U*<sub>1</sub>/*a*², 38*U*<sub>1</sub>²/*a*³ + 17*U*<sub>2</sub>/*a*²), valid on both branches of *g*<sub>*a*</sub>. Triples multiply by (*U*<sub>0</sub>*V*<sub>0</sub>, *U*<sub>1</sub>*V*<sub>0</sub> + *U*<sub>0</sub>*V*<sub>1</sub>, *U*<sub>2</sub>*V*<sub>0</sub> + 2*U*<sub>1</sub>*V*<sub>1</sub> + *U*<sub>0</sub>*V*<sub>2</sub>), and the projection has triple (*R*<sub>*q*</sub>, 1, 0). Let *G* be the middle entry for *f*. It is a rational with denominator a power of two and *P*<sub>*r*</sub> bits.
+
+*Endpoint cutoff.* Let *t*<sub>*q*</sub> be the least integer *t* ≥ 0 with
+
+~~~math
+T_q\,D\,r\,q^{3N}(1+G)\le q^{t},
+~~~
+
+and put *z*<sub>*q*</sub> = Σ *a*<sub>*q,m*</sub> over odd *m* ≤ *t*<sub>*q*</sub>, a rational.
+
+Retention gives *b*<sup>*n*</sup> < *q*<sup>3*N*</sup>, and (1.1) gives |ℓ<sub>*q*</sub> − *z*<sub>*q*</sub>| ≤ *T*<sub>*q*</sub>*q*<sup>−*t*<sub>*q*</sub></sup>. Hence |*h*|*b*<sup>*n*</sup>|*f*(ℓ<sub>*q*</sub>, *x*) − *f*(*z*<sub>*q*</sub>, *x*)| ≤ *rq*<sup>3*N*</sup>*GT*<sub>*q*</sub>*q*<sup>−*t*<sub>*q*</sub></sup> < 1/*D* along the box segment. Here *t*<sub>*q*</sub> = 3*N* + *O*(log(*T*<sub>*q*</sub>*Dr*(1+*G*))) = 3*N* + *P*<sub>*r*</sub>. For the projection (*G* = 1) at *r* = 216, where *D* = 2<sup>20</sup>, the cutoffs are *t*<sub>2</sub> = 3*N*+30, *t*<sub>3</sub> = 3*N*+19 and *t*<sub>5</sub> = 3*N*+14. A linear test (*e* = 1) does not contain *z*, so its slot sum through *u*<sub>*n*</sub> is already an exact rational and the only approximation is the angle. The earlier ternary cutoff 3<sup>*t*</sup> ≥ *Dr*3<sup>3*N*</sup>(1+*G*) is **not** valid on the other two sources, since *b*<sup>*n*</sup> < *q*<sup>3*N*</sup> can be as large as 5<sup>3*N*</sup>. The 5<sup>3*N*</sup> bound would also be a valid, slightly larger, replacement.
+
+*Rational turn and angle.*
+
+1. The turn is τ = *h b*<sup>*n*</sup> *f*(*z*<sub>*q*</sub>, *x*), evaluated exactly in ℚ, with the outer branch 1/*Q* at |*Q*| = *a*. Reduce *y* = τ − ⌊τ⌋ ∈ [0,1), also for negative τ. The turn error against the true endpoint is below 1/*D*.
+2. Let π̃ = 16 Σ<sub>*i*<*J*</sub> (−1)<sup>*i*</sup>5<sup>−(2*i*+1)</sup>/(2*i*+1) − 4 Σ<sub>*i*<*J*</sub> (−1)<sup>*i*</sup>239<sup>−(2*i*+1)</sup>/(2*i*+1) with *J* the least positive integer for which 16/((2*J*+1)5<sup>2*J*+1</sup>) + 4/((2*J*+1)239<sup>2*J*+1</sup>) ≤ 1/(2*D*) (so *J* = 5 at *r* = 216). This π̃ evaluates the *angle* of the exponential. It is independent of the endpoint ℓ<sub>5</sub> = π of the series.
+3. Put ϑ = ⌊2*D* π̃ *y*⌋/*D* ∈ [0,7), take the least *k* ≥ 7 with 7<sup>*k*+1</sup>/(*k*+1)! ≤ 1/*D* (*k* = 28 at *r* = 216), evaluate Σ<sub>ν≤*k*</sub> (*i*ϑ)<sup>ν</sup>/ν! exactly, and floor its real and imaginary parts separately to multiples of 1/*D*. The result is the surrogate Ẑ<sub>*n*</sub>(κ).
+
+Then |Ẑ<sub>*n*</sub>| ≤ 2 and |Ẑ<sub>*n*</sub> − *e*(τ<sub>true</sub>)| ≤ (8+1+1+1+2)/*D* = 13/*D*, with the five terms from the turn, the angle approximation, the angle floor, the Taylor remainder and the component floors, exactly as in Efficient §2. No transcendental comparison is needed and there is no accuracy search near a pole or a grid boundary.
+
+#### 7.4.5 Forecasts and the potential
+
+A **node** is the tuple of permutations chosen for blocks 1, …, *j*. For a retained start *n* of a test the forecast of *Y*<sub>*n*</sub> = *Z*<sub>*n*</sub> − *A*<sub>*n*</sub> at a node of length *j* is
+
+| Disclosure | Forecast |
+| --- | --- |
+| *j* ≤ *s*<sub>*n*</sub> | 0 |
+| *s*<sub>*n*</sub> < *j* < *t*<sub>*n*</sub> | mean of Ẑ<sub>*n*</sub> over the uniform completions of blocks *j*+1, …, *t*<sub>*n*</sub>, minus *A*<sub>*n*</sub> |
+| *j* ≥ *t*<sub>*n*</sub> | Ẑ<sub>*n*</sub> − *A*<sub>*n*</sub> |
+
+where *A*<sub>*n*</sub> is the mean of Ẑ<sub>*n*</sub> over the uniform completions of blocks *s*<sub>*n*</sub>+1, …, *t*<sub>*n*</sub>, with blocks 1, …, *s*<sub>*n*</sub> as in the node and every later choice of the node **undone**. A lower straddler (first slot ≤ *l*<sub>*n*</sub>) stays fixed in full. An upper straddler is permuted in full and read through *u*<sub>*n*</sub>. Blocks starting above *u*<sub>*n*</sub> are not read, and no retained start reads the remainder. Every mean is an exact rational with denominator dividing *D*(*w*!)<sup>8</sup>. Each forecast needs at most two joint averages of at most (*w*!)<sup>8</sup> surrogate evaluations.
+
+For a test with *L* retained starts use the distinct prefix lengths ⌊*kL*/(32*r*)⌋, 0 ≤ *k* ≤ 32*r*, which include 0 and *L*. A **pair** π is a test with one of its prefix lengths *L*<sub>π</sub>. Let *T*′ be the number of pairs, so *T*′ ≤ (32*r*+1)*T*<sub>*r*</sub>. Write *F*<sub>*j,n*</sub> for the forecast of *Y*<sub>*n*</sub> at a node of length *j* (the table above) and put
+
+~~~math
+M_{j,\pi}=\sum_{n\le L_\pi}F_{j,n},\qquad \Phi_j=\sum_\pi|M_{j,\pi}|^2,
+~~~
+
+computed exactly: the real and imaginary parts of each *M*<sub>*j*,π</sub> are integers over *D*(*w*!)<sup>8</sup>, and Φ<sub>*j*</sub> is an integer over *D*²(*w*!)<sup>16</sup>. Every start with *s*<sub>*n*</sub> < *j* contributes to *M*<sub>*j*,π</sub>, but only the starts with *s*<sub>*n*</sub> < *j* ≤ *t*<sub>*n*</sub> change from step *j*−1 to *j*.
+
+#### 7.4.6 Selection
+
+~~~text
+label(m):                                      # reject unless m is positive and odd
+    history = [0]                              # slot 1
+    for r = 1 through floor_log_3(m):          # integer powers, shells in order
+        compute N, K, w, Q, s_r, E, D          # 7.4.1
+        if w == 1: append N zeros to history and continue
+        node = ()
+        for j = 1 through Q:
+            best = infinity
+            for p in permutations of 0..w-1 in lexicographic order:
+                score = Phi_j(node followed by p; read-only history)   # 7.4.5
+                if score < best: best = score; winner = p              # strict: first minimum wins
+            extend node by winner
+        append the flattened node, then 0..s_r-1, to history
+    return history[(m-1)/2]                    # zero-based
+~~~
+
+`Phi_j` loops over the sources *q* = 2, 3, 5, the bases, the frequencies, the dimensions, the templates and the restrictions, then over the prefix lengths, and accumulates *M*<sub>*j*,π</sub> by scanning the first *L*<sub>π</sub> retained starts. Trials never modify their parent. History is read from the stored tape, and the recursion *λ*(·) is never called while scoring. The algorithm does not look at the queried slot except to stop after shell *R* = ⌊log<sub>3</sub> *m*⌋, so repeated queries agree.
+
+#### 7.4.7 The potential bound and the budget
+
+*Martingale identity.* The mean of the child forecasts over the *w*! children equals the parent forecast, by grouping equal-size sets of completions. The conditional cross terms of |*M*<sub>*j*,π</sub>|² therefore have mean zero, with no independence between tests required, and
+
+~~~math
+\mathbb E[\Phi_j\mid\mathcal F_{j-1}]=\Phi_{j-1}+\sum_\pi\mathbb E\bigl[|\Delta M_{j,\pi}|^2\mid\mathcal F_{j-1}\bigr].
+~~~
+
+By §7.4.3(3) a change at step *j* involves at most 9*K* starts per test, each changing by at most 4 (the difference of two means of surrogates of modulus ≤ 2). Hence |Δ*M*<sub>*j*,π</sub>| ≤ 36*K* and
+
+~~~math
+\mathbb E[\Phi_j\mid\mathcal F_{j-1}]\le\Phi_{j-1}+1296\,T'K^2 .
+~~~
+
+The least score is at most this average. With Φ<sub>0</sub> = 0 and *Q* ≤ *N*/*w* ≤ 5*N*/*K* (as *w* ≥ *K*/5) the selected leaf has Φ<sub>*Q*</sub> ≤ 6480*NT*′*K*, and each grid sum equals its final forecast, so it is at most √Φ<sub>*Q*</sub>.
+
+*Budget.* For every *r* ≥ 216, with *m*<sub>*r*</sub> = 1,
+
+~~~math
+6480\,T'K r^2<N .\tag{7.1}
+~~~
+
+*Proof.* Since Σ<sub>*d*≤*K*</sub>(2*K*+1)<sup>*dw*</sup> ≤ *K*(2*K*+1)<sup>*Kw*</sup>, we have 6480*T*′*Kr*² ≤ 1283040 *r*<sup>6</sup>*K*²(2*K*+1)<sup>*Kw*</sup>. For *r* ≥ 216, *K* ≤ *r*<sup>1/3</sup> and *Kw* ≤ *r*<sup>2/3</sup>/3, so the logarithm of the right side is at most *g*(*r*) = ln 1283040 + (20/3) ln *r* + (*r*<sup>2/3</sup>/3) ln(2*r*<sup>1/3</sup>+1). Then *g*(216) = 80.7 < 216 ln 3 = 237.3, and with *y* = *r*<sup>1/3</sup>, *g*′(*r*) = (20/3)/*r* + (2/9)ln(2*y*+1)/*y* + (2/9)/(2*y*+1), which decreases in *r* and equals 0.143 < ln 3 at *r* = 216. So *g*(*r*) < *r* ln 3 for every *r* ≥ 216. ∎
+
+*Exact values at r = 216* (*K* = 6, *w* = 2, *m*<sub>*r*</sub> = 1; exact integer arithmetic from the displayed formulas, recomputed outside the checker):
+
+~~~math
+T_r=1410570715000117881600,\quad T'=9751275352795814915500800,
+~~~
+
+~~~math
+6480\,T'Kr^2=17688669951198415102322895028224000,
+~~~
+
+and *N* = 3<sup>216</sup>, so log<sub>10</sub>(lhs/*N*) = −68.81. With *m*<sub>*r*</sub> = *r*+1 the value is −66.47. The same inequality holds for every 216 ≤ *r* ≤ 2000 with *m*<sub>*r*</sub> = 1 and with *m*<sub>*r*</sub> = *r*+1, worst at *r* = 216 in both cases.
+
+*Checked against the checker.* The checker's budget line is for the **combined** list (3<sup>*d*</sup> assignments, *m*<sub>*r*</sub> = *r*+1, 32*r*+1 prefixes, 9*K* affected starts): 6480*T*′*Kr*² < *N* for 216 ≤ *r* ≤ 2000, worst *r* = 216, log<sub>10</sub> ratio −64.1. Termwise 3 ≤ 3<sup>*d*</sup>, so the combined *T*′ is at least the marginal *T*′ (by the factor 242.04 in the sum at *r* = 216), and the checker's line implies (7.1) for 216 ≤ *r* ≤ 2000. The checker does not certify the marginal inequality for *r* > 2000. That range rests on the displayed *g*(*r*) argument.
+
+*Every prefix.* For every retained prefix the preceding grid point is within ⌈*L*/(32*r*)⌉ starts, each increment of modulus at most 4, and replacing Ẑ by the true phase costs at most 26/*D* per increment. With *L* < 5*N* the true centered sum divided by *N* has modulus at most
+
+~~~math
+e_r=\sqrt{6480\,T'K/N}+\frac4N\Bigl\lceil\frac{5N}{32r}\Bigr\rceil+\frac{130}{D}.
+~~~
+
+By (7.1) the first term is < 1/*r*, the second is at most 5/(8*r*) + 4/*N*, and 130/*D* ≤ 130/(4096*r*). Since *N* ≥ 64*r*, *e*<sub>*r*</sub> < 2/*r*. For 32 ≤ *r* < 216 every permutation is unique, every *A*<sub>*n*</sub> equals Ẑ<sub>*n*</sub>, and all centered terms vanish.
+
+*Consequence on the computed partition.* Every fixed marginal test (source, base, frequency, bounded pattern restricted to the labels < *w*) is eventually in the list. By Proposition 7.1 and Lemma 3.1 the Weyl sum of its shell is *o*(*N*) uniformly in the pattern and the prefix on **this** partition. The passage from shell sums to normality of Σ *c*<sub>λ(*m*)</sub>*a*<sub>*q,m*</sub> uses only the deterministic steps of the proof of Theorem 4.1 (rejected starts, tails, summation over shells), as for Proposition 7.2. No onset uniform over post-selected patterns follows. This partition is the one produced by the selector of §7.4.6 and not any other.
+
+#### 7.4.8 Bit cost
+
+Schoolbook multiplication and long division are the arithmetic model. *P*<sub>*r*</sub> denotes a fixed polynomial in *r* whose degree may increase between lines, so *P*<sub>*r*</sub> = *N*<sup>*o*(1)</sup>, and a factor *P*<sub>*r*</sub><sup>2</sup> is absorbed into *P*<sub>*r*</sub>. No queried quantity is an input to the test list.
+
+| Work | Bound |
+| --- | --- |
+| Schedule, *D*, shell data | Integer powers and cubes, *P*<sub>*r*</sub> work |
+| Tests | *T*<sub>*r*</sub> = 6*r*²(*r*−1)*S*<sub>1</sub>, ln *T*<sub>*r*</sub> ≤ ln(6*r*³) + ln *K* + *Kw* ln(2*K*+1) = *O*(*r*<sup>2/3</sup> log *r*) = *o*(log *N*). Mixed-radix counters, *P*<sub>*r*</sub> bits and work per increment |
+| Cuts, per (*q*, *b*) | Integers *b*<sup>*n*</sup> with *n* < 7*N* have at most 7*N* log<sub>2</sub> *r* bits, hence *O*(*N* log *r*) (the scan stops at the first *b*<sup>*n*</sup> ≥ *q*<sup>3*N*</sup>, so *O*(*N*) bits suffice). Incremental multiplication by *b*, and a pointer for *B*<sub>*n*</sub> multiplying by *q*: *O*(*N*²*P*<sub>*r*</sub>) bit operations, once per pair and not per visit |
+| Starts per test | < 5*N* retained, scan *n* < 7*N* |
+| Grid, steps, trials | 32*r*+1 lengths; *Q* ≤ 5*N*/*K* steps; *w*! trials, generated by lexicographic successor with *P*<sub>*r*</sub> work |
+| Completions | ≤ 2(*w*!)<sup>8</sup> surrogate evaluations per retained visit; log(*w*!) = *O*(*r*<sup>1/3</sup> log *r*) = *o*(log *N*) |
+| Visits | ≤ 2*Q*·*w*!·*T*′·5*N*·(*w*!)<sup>8</sup> ≤ 50*N*²*T*′(*w*!)<sup>9</sup>/*K* = *N*<sup>2+*o*(1)</sup> |
+| Cutoffs | *t*<sub>*q*</sub> = 3*N* + *P*<sub>*r*</sub>, found by multiplying by *q* until the test passes. *D*, *J*, *k* have *O*(1 + log *D*) = *O*(log *r*) size |
+| Slot denominators | The product of slot denominators through *u*<sub>*n*</sub> < 3*N* has *O*(*N*² log(*K*+239)) bits, including both Machin factors. Through the cutoff *t*<sub>*q*</sub> = *O*(*N*) it has *O*(*N*²*P*<sub>*r*</sub>) bits. Unreduced common denominators are used, never pairwise products of unrelated ones |
+| Linear observation | Exact rational slot sum, then the angle. Coefficients ≤ *K* and |*h*| ≤ *r* add *P*<sub>*r*</sub> bits |
+| Nonlinear observation | *d* ≤ *K* coordinates, a polynomial of degree and term count ≤ *r*, one endpoint sum for the source of the test, the reciprocal or splice polynomial, multiplication by *hb*<sup>*n*</sup>: *O*(*N*²*P*<sub>*r*</sub>) bits |
+| One observation | *O*(*NP*<sub>*r*</sub>) integer operations on integers of *O*(*N*²*P*<sub>*r*</sub>) bits, each *O*(*N*⁴*P*<sub>*r*</sub>) bit operations, so *N*<sup>5+*o*(1)</sup> |
+| Scores | Denominators divide *D*²(*w*!)<sup>16</sup>. Numerators have *O*(log *N* + log *D* + log(*w*!) + log(*T*′+1)) bits since |*M*| ≤ 20*N* |
+| Stage | *N*<sup>2+*o*(1)</sup> · *N*<sup>5+*o*(1)</sup> = *N*<sup>7+*o*(1)</sup> bit operations |
+| Stage workspace | *O*(*N*²*P*<sub>*r*</sub>) bits, streaming tests, prefixes and completions. No table of all nodes or tests |
+| Earlier labels | *O*(*N* log(*r*+1)) bits |
+| Cold query | Shells 1 through *R* = ⌊log<sub>3</sub> *m*⌋ with *N* ≤ *m*. For each ε > 0 the stage costs are at most (3<sup>*r*</sup>)<sup>7+ε</sup> from some *r* on, so the geometric sum gives *m*<sup>7+*o*(1)</sup> time and *m*<sup>2+*o*(1)</sup> workspace |
+
+At *r* = 216 the visit bound is about 10<sup>234.7</sup> = *N*<sup>2.28</sup>, so the *o*(1) is not small at the first nontrivial stage. **No practical runtime, digit extraction or Lean verification is claimed.** The exhaustive search of §7.3 is the slower fallback on the same marginal tests.
+
+#### 7.4.9 Scope of the replay
+
+[checker.py](checker.py) does **not** implement this selector. It certifies finite controls only: the schedule, the cut geometry above, the weights, the budget line for the combined list, and the artificial miniatures of §7.5. It does not evaluate a genuine shell at *r* = 216, does not implement the cutoff rule, the surrogate, the forecast table or the potential on the real list, and does not prove the asymptotic bit bound. The next test is to implement §7.4 on an artificial shell with three clocks, *w* = 2 and a nontrivial remainder, comparing every local forecast with exhaustive completion, and to freeze the syntactic tally of the marginal list in a checker whose only claim is the finite count.
 
 ### 7.5 Toy test against the exhaustive strategy
 
@@ -303,7 +516,7 @@ and the second sum is **o**(*N*) uniformly in the pattern, the centre and the pr
 | C (*q* = 2,3,5) | 111001, 5.700 | 011010 | 5.700 / 8.441 |
 | CD | 111001, 5.700 | 001100 | 5.700 / 7.532 |
 
-*Reading.* (i) The exhaustive winners differ between the lists, and the greedy winners differ between C and CD. So A's selection does not control the other sources or D's mixed rows (8.441 against the best 5.700 on CD) and the partitions of A, C and D are in general different. (ii) The greedy selection is not the exhaustive minimizer (C and CD). It is not asked to be: it is bounded by the potential inequality and the budget of §7.4, not by optimality. (iii) The martingale identity E[Φ<sub>*j*</sub>|F<sub>*j*−1</sub>] = Φ<sub>*j*−1</sub> + E|ΔM|² holds at all 63 internal nodes with |ΔM| ≤ 4 × the 42 affected starts. (iv) Three exact ties occurred and were broken lexicographically as in the selector. The toy supports the combinatorics only. It establishes no asymptotic fact.
+*Reading.* (i) The exhaustive winners differ between the lists A and C, and the greedy winner differs between C and CD, but the **greedy winners for the lists A and C coincide** (both 011010). On this miniature, adding the sources *q* = 2, 5 to the list does not move the greedy winner, and adding two mixed rows does. The A-list winner has score 8.441 on CD against the best 5.700, so a winner of a smaller list need not control a larger one. This is a statement about what the lists control. It exhibits no index at which the labels of two selectors differ: the toy A list is not Package A's algorithm (the toy uses common-law cuts, floating point and a maximum prefix score instead of the quadratic potential and the ternary precision rule), the toy C list is not §7.4, and the toy CD list is not D §6. (ii) The greedy selection is not the exhaustive minimizer (C and CD). It is not asked to be: it is bounded by the potential inequality and the budget of §7.4.7, not by optimality. (iii) The martingale identity E[Φ<sub>*j*</sub>|F<sub>*j*−1</sub>] = Φ<sub>*j*−1</sub> + E|Δ*M*|² holds at all 63 internal nodes with |Δ*M*| ≤ 4 × the 42 affected starts. (iv) Three exact ties occurred and were broken lexicographically as in the selector. The toy supports the combinatorics only. It establishes no asymptotic fact and does not compute λ<sub>A</sub>, λ<sub>C</sub> or λ<sub>D</sub> at a genuine stage.
 
 ## 8. Limits and first open steps
 
@@ -312,8 +525,8 @@ and the second sum is **o**(*N*) uniformly in the pattern, the centre and the pr
 - *Uniformities.* As in [Phase 81 §5](../../phase81/Partitions/README.md#5-b4b-the-reduction-theorem), uniformity over all nonconstant patterns, over unbounded height or frequency, or over all bases fails. The late-disagreement witness is the mechanism.
 - *Compact backgrounds.* Fixed in advance of the law. A set rebuilt after the selection is outside the quantifiers.
 - *Rates.* No effective onset uniform over post-selected patterns, and no rate uniform in the base.
-- *Evidence level.* Lemma 3.1, Theorem 4.1 and Corollaries 4.2–4.3 are paper proofs with cross-model review only. Proposition 7.2 is a paper proof extending LS-39. Proposition 7.3 additionally rests on A's potential argument, which has not had a separate method review.
-- *First open step.* An independent reviewer should recompute the sum-against-integral step of Lemma 3.1(d) (reset accounting, the two end gaps, the variation bound) with the constants of §3, because it is the one place where this note's constants replace LS-42's. The second step is a Lean statement of Lemma 2.1(1), (7), (8) (integer power comparisons, no analysis) as a first formalization target. The third is the multiple-block form of Lemma 3.1 that D's periodic extension needs when *K* = o(*r*).
+- *Evidence level.* Lemma 3.1, Theorem 4.1 and Corollaries 4.2–4.3 are paper proofs with cross-model review only. Proposition 7.2 is a paper proof extending LS-39. Proposition 7.3 additionally rests on A's potential argument, whose method [A-review](../../../reviews/phase85/A-review.md) accepts with minor revisions, and on the recount of §7.4.8, which a fresh complexity review has not yet checked. Cross-model review is not independent human peer review.
+- *First open step.* An independent reviewer should recompute the sum-against-integral step of Lemma 3.1(d) (reset accounting, the two end gaps, the variation bound) with the constants of §3, because it is the one place where this note's constants replace LS-42's. The second step is a Lean statement of Lemma 2.1(1), (7), (8) (integer power comparisons, no analysis) as a first formalization target. The third is the multiple-block form of Lemma 3.1 that D's periodic extension needs when *K* = o(*r*). The fourth is a fresh complexity review of §7.4 as rewritten, and a dedicated one of D §6 (blob `36dafec7`), which C §7.4 does not inherit.
 
 ## 9. Replay
 
@@ -325,7 +538,7 @@ python3 -I -B -O checker.py > opt; echo $?     # 0
 cmp plain expected_output.txt && cmp opt expected_output.txt
 ```
 
-`expected_output.txt` is LF (20 lines, 3152 bytes, pinned by `.gitattributes`). Both modes perform 591,604 checks. The checker certifies finite statements only: no normality, no almost sure event and no limit.
+`expected_output.txt` is LF (20 lines, 3152 bytes, pinned by `.gitattributes`). Both modes perform 591,604 checks. The checker certifies finite statements only: no normality, no almost sure event and no limit. It does not implement the selector of §7.4 (§7.4.9). Its budget line is for the combined 3<sup>*d*</sup> list, which majorizes the marginal list of §7.4.2, and the exact marginal values quoted in §7.4.7 were recomputed from the displayed formulas outside it. The checker and expected-output blobs are unchanged by this revision.
 
 **Hail receipt.** The LF blob of `checker.py` was streamed as base64 over `ssh -o BatchMode=yes hail` into a private directory made by `mktemp -d /tmp/p85-Cgen.XXXXXXXX` (removed by an exit trap, checked absent afterwards), never WSL. Linux 7.0.0-43-generic, Python 3.14.4. Both modes exited 0 with empty standard error and identical output, which also equals a local Windows run after carriage returns are removed. 
 
