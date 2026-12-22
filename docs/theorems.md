@@ -2,13 +2,13 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5792 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5796 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 871 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 875 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
@@ -3531,6 +3531,17 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase85Potential.square_sum`](../NormalityChecker/Phase85Potential.lean#L14) | Sum over uniform children of one node, before dividing by the number of children. |
 | [`Phase85Potential.potential_sum`](../NormalityChecker/Phase85Potential.lean#L30) | No independence between tests is required. |
 | [`Phase85Potential.greedy_step`](../NormalityChecker/Phase85Potential.lean#L40) | A minimizing child increases the quadratic potential by at most the number of tests times the squared bound on each forecast change. |
+
+### Phase86EqualRate
+
+[`NormalityChecker/Phase86EqualRate.lean`](../NormalityChecker/Phase86EqualRate.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86EqualRate.unit_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L15) | Lipschitz estimate on the unit interval, including order zero. |
+| [`Phase86EqualRate.inverse_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L30) | At a slot between the shell edge and the observation, replace the normalized inverse power by its value at the observation. |
+| [`Phase86EqualRate.freeze_prefactor`](../NormalityChecker/Phase86EqualRate.lean#L46) | Equal-rate freezing for a rational prefactor with a certified Laurent error. |
+| [`Phase86EqualRate.opposite_pair`](../NormalityChecker/Phase86EqualRate.lean#L66) | An opposing pair drops exactly one Laurent order, with explicit residual. |
 
 ### Polylog
 
