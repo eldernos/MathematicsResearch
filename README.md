@@ -19,7 +19,7 @@ The [kernel-verified equivalence](NormalityChecker/AdditionSpectrum.lean#L1486) 
 The project began with an attempt to understand the binary digits of ln 2 through the arithmetic of its rational approximations. It grew into a study of when arithmetic structure forces or prevents normality, pursued through the four objectives below: prove normality, prove nonnormality, describe digit distributions exactly, and prove that given methods cannot succeed. Each claim carries an evidence label, and [verification](docs/verification.md) explains how each kind is checked.
 
 <!-- BEGIN STATUS -->
-**Status.** 919 registered results ([by subject](docs/groups.md), [index](docs/results.md)) · 6,075 Lean theorems and lemmas ([directory](docs/theorems.md)) · 9 preprints in the archived alphaXiv ledger ([papers](#research-papers)) · research through Phase 88 ([chronology](docs/chronology.md)) · benchmark statuses as of 21 December 2026 (Phase 84) ([benchmarks](docs/benchmarks/progress.md)).
+**Status.** 919 registered results ([by subject](docs/groups.md), [index](docs/results.md)) · 6,194 Lean theorems and lemmas ([directory](docs/theorems.md)) · 9 preprints in the archived alphaXiv ledger ([papers](#research-papers)) · research through Phase 88 ([chronology](docs/chronology.md)) · benchmark statuses as of 21 December 2026 (Phase 84) ([benchmarks](docs/benchmarks/progress.md)).
 
 [![Lean verification](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml/badge.svg)](https://github.com/eldernos/MathematicsResearch/actions/workflows/lean.yml)
 <!-- END STATUS -->

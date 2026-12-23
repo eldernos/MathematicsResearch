@@ -274,6 +274,11 @@ roots = [
   "NormalityChecker.Phase88JointNormal",
   "NormalityChecker.Phase88JointResidual",
   "NormalityChecker.Phase88JointWords",
+  "NormalityChecker.Phase89JointBin",
+  "NormalityChecker.Phase89JointNormal",
+  "NormalityChecker.Phase89JointPolynomial",
+  "NormalityChecker.Phase89JointResidual",
+  "NormalityChecker.Phase89JointWords",
 ]
 
 [[lean_lib]]
@@ -403,6 +408,13 @@ roots = [
   "NormalityChecker.Phase88DiscrepancyControls",
   "NormalityChecker.Phase88DiscrepancyExtraction",
   "NormalityChecker.Phase88DiscrepancyRate",
+  "NormalityChecker.Phase89Certificate",
+  "NormalityChecker.Phase89CertificateControls",
+  "NormalityChecker.Phase89Persistence",
+  "NormalityChecker.Phase89PersistenceBinary",
+  "NormalityChecker.Phase89SparseControls",
+  "NormalityChecker.Phase89SparseDistance",
+  "NormalityChecker.Phase89SparseParity",
   "NormalityChecker.Phase88DiscrepancyTransfer",
   "NormalityChecker.Phase60Bridges",
   "NormalityChecker.Phase61DiscrepancySharpness",

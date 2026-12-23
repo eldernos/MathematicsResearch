@@ -61,3 +61,8 @@ import NormalityChecker.Phase88JointBin
 import NormalityChecker.Phase88JointNormal
 import NormalityChecker.Phase88JointResidual
 import NormalityChecker.Phase88JointWords
+import NormalityChecker.Phase89JointBin
+import NormalityChecker.Phase89JointNormal
+import NormalityChecker.Phase89JointPolynomial
+import NormalityChecker.Phase89JointResidual
+import NormalityChecker.Phase89JointWords

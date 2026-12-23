@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 6075 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 6194 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1098 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1152 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2282 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2347 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3940,6 +3940,95 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase88Joint.triple_box`](../NormalityChecker/Phase88JointWords.lean#L82) [LS-75](results.md#ls-75) | **Joint boxes for X, X² and X³**, with volume as limiting frequency in every base. |
 | [`Phase88Joint.triple_words`](../NormalityChecker/Phase88JointWords.lean#L100) [LS-75](results.md#ls-75) | **Joint digit words for X, X² and X³.** Words of lengths `k`, `l`, `m` in the three expansions begin at a common position with limiting frequency `b⁻⁽ᵏ⁺ˡ⁺ᵐ⁾`. |
 | [`Phase88Joint.selector_words`](../NormalityChecker/Phase88JointWords.lean#L111) [LS-75](results.md#ls-75) | The triple word law with the constant written out as its series. |
+
+### Phase89JointBin
+
+[`NormalityChecker/Phase89JointBin.lean`](../NormalityChecker/Phase89JointBin.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Joint.zero_score`](../NormalityChecker/Phase89JointBin.lean#L38) |  |
+| [`Phase89Joint.jointStable`](../NormalityChecker/Phase89JointBin.lean#L58) |  |
+| [`Phase89Joint.jointObs_fixed`](../NormalityChecker/Phase89JointBin.lean#L72) |  |
+| [`Phase89Joint.jointDelta_abs`](../NormalityChecker/Phase89JointBin.lean#L85) |  |
+| [`Phase89Joint.jointDelta_inactive`](../NormalityChecker/Phase89JointBin.lean#L92) |  |
+| [`Phase89Joint.jointTotal_step`](../NormalityChecker/Phase89JointBin.lean#L120) |  |
+| [`Phase89Joint.jointSelected_energy`](../NormalityChecker/Phase89JointBin.lean#L138) |  |
+| [`Phase89Joint.jointGrid_bound`](../NormalityChecker/Phase89JointBin.lean#L156) |  |
+| [`Phase89Joint.jointGrid_total`](../NormalityChecker/Phase89JointBin.lean#L170) |  |
+| [`Phase89Joint.jointActual_eq`](../NormalityChecker/Phase89JointBin.lean#L207) |  |
+| [`Phase89Joint.jointApprox_error`](../NormalityChecker/Phase89JointBin.lean#L215) |  |
+| [`Phase89Joint.jointReconstruct_eq`](../NormalityChecker/Phase89JointBin.lean#L224) |  |
+| [`Phase89Joint.jointSynthesis`](../NormalityChecker/Phase89JointBin.lean#L232) |  |
+
+### Phase89JointNormal
+
+[`NormalityChecker/Phase89JointNormal.lean`](../NormalityChecker/Phase89JointNormal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Joint.all_retained`](../NormalityChecker/Phase89JointNormal.lean#L21) |  |
+| [`Phase89Joint.every_prefix`](../NormalityChecker/Phase89JointNormal.lean#L55) |  |
+| [`Phase89Joint.separated_fourier`](../NormalityChecker/Phase89JointNormal.lean#L101) |  |
+| [`Phase89Joint.slope_mul`](../NormalityChecker/Phase89JointNormal.lean#L139) |  |
+| [`Phase89Joint.poly_mul`](../NormalityChecker/Phase89JointNormal.lean#L143) |  |
+| [`Phase89Joint.fourier_of_slope_ne`](../NormalityChecker/Phase89JointNormal.lean#L149) | Amplification shifts the start index by a fixed k. |
+| [`Phase89Joint.normal_of_slope_ne`](../NormalityChecker/Phase89JointNormal.lean#L170) |  |
+| [`Phase89Joint.slope_split`](../NormalityChecker/Phase89JointNormal.lean#L185) |  |
+| [`Phase89Joint.slope_ne`](../NormalityChecker/Phase89JointNormal.lean#L191) | Induction uses only the same X at all degrees. |
+| [`Phase89Joint.powers_fourier`](../NormalityChecker/Phase89JointNormal.lean#L214) |  |
+| [`Phase89Joint.powers_normal`](../NormalityChecker/Phase89JointNormal.lean#L219) |  |
+| [`Phase89Joint.zero_mode`](../NormalityChecker/Phase89JointNormal.lean#L223) |  |
+
+### Phase89JointPolynomial
+
+[`NormalityChecker/Phase89JointPolynomial.lean`](../NormalityChecker/Phase89JointPolynomial.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Joint.rational_row`](../NormalityChecker/Phase89JointPolynomial.lean#L15) |  |
+| [`Phase89Joint.polynomial_normal`](../NormalityChecker/Phase89JointPolynomial.lean#L39) |  |
+| [`Phase89Joint.polynomial_normal_iff`](../NormalityChecker/Phase89JointPolynomial.lean#L53) |  |
+| [`Phase89Joint.X_transcendental`](../NormalityChecker/Phase89JointPolynomial.lean#L61) |  |
+| [`Phase89Joint.polynomial_uniform`](../NormalityChecker/Phase89JointPolynomial.lean#L75) | Independence modulo constants is tested on the input polynomials. |
+| [`Phase89Joint.polynomial_words`](../NormalityChecker/Phase89JointPolynomial.lean#L83) |  |
+
+### Phase89JointResidual
+
+[`NormalityChecker/Phase89JointResidual.lean`](../NormalityChecker/Phase89JointResidual.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Joint.X_series`](../NormalityChecker/Phase89JointResidual.lean#L21) |  |
+| [`Phase89Joint.approximate_error`](../NormalityChecker/Phase89JointResidual.lean#L31) |  |
+| [`Phase89Joint.first_term`](../NormalityChecker/Phase89JointResidual.lean#L38) |  |
+| [`Phase89Joint.X_lower`](../NormalityChecker/Phase89JointResidual.lean#L42) |  |
+| [`Phase89Joint.X_pos`](../NormalityChecker/Phase89JointResidual.lean#L50) |  |
+| [`Phase89Joint.history`](../NormalityChecker/Phase89JointResidual.lean#L54) |  |
+| [`Phase89Joint.replaced_lower`](../NormalityChecker/Phase89JointResidual.lean#L66) |  |
+| [`Phase89Joint.replaced_tail`](../NormalityChecker/Phase89JointResidual.lean#L85) |  |
+| [`Phase89Joint.scaled_square`](../NormalityChecker/Phase89JointResidual.lean#L128) |  |
+| [`Phase89Joint.scaled_tail`](../NormalityChecker/Phase89JointResidual.lean#L134) |  |
+| [`Phase89Joint.power_error`](../NormalityChecker/Phase89JointResidual.lean#L178) |  |
+| [`Phase89Joint.poly_error`](../NormalityChecker/Phase89JointResidual.lean#L197) |  |
+| [`Phase89Joint.loss_small`](../NormalityChecker/Phase89JointResidual.lean#L212) |  |
+| [`Phase89Joint.chosen_error`](../NormalityChecker/Phase89JointResidual.lean#L222) |  |
+| [`Phase89Joint.resample_error`](../NormalityChecker/Phase89JointResidual.lean#L234) |  |
+| [`Phase89Joint.residual_bound`](../NormalityChecker/Phase89JointResidual.lean#L257) |  |
+
+### Phase89JointWords
+
+[`NormalityChecker/Phase89JointWords.lean`](../NormalityChecker/Phase89JointWords.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Joint.powers_uniform`](../NormalityChecker/Phase89JointWords.lean#L16) |  |
+| [`Phase89Joint.powers_box`](../NormalityChecker/Phase89JointWords.lean#L21) |  |
+| [`Phase89Joint.powers_words`](../NormalityChecker/Phase89JointWords.lean#L31) |  |
+| [`Phase89Joint.fourth_uniform`](../NormalityChecker/Phase89JointWords.lean#L38) |  |
+| [`Phase89Joint.fourth_words`](../NormalityChecker/Phase89JointWords.lean#L46) |  |
+| [`Phase89Joint.powers_inside`](../NormalityChecker/Phase89JointWords.lean#L58) | With maximum word length L, count only starts fully inside N digits. |
+| [`Phase89Joint.diagonal_control`](../NormalityChecker/Phase89JointWords.lean#L86) | A diagonal pair has normal marginals and fails the paired word law. |
 
 ### Polylog
 
@@ -8931,6 +9020,120 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase88Discrepancy.radix_deficit_of_gapExcess`](../NormalityChecker/Phase88DiscrepancyTransfer.lean#L16) | A finite form retaining the spacing overhead, the budget, and the separate cost of a long arc. |
 | [`Phase88Discrepancy.radix_deficit_of_budget`](../NormalityChecker/Phase88DiscrepancyTransfer.lean#L45) | For a parameter `d` with allowance `C/d`, each of the spacing cost and the budget has a separate numerical condition. |
 | [`Phase88Discrepancy.eventually_radix_deficit_of_budget`](../NormalityChecker/Phase88DiscrepancyTransfer.lean#L75) | Quantified asymptotic transfer for any proposed rate `R`. |
+
+### Phase89Certificate
+
+[`NormalityChecker/Phase89Certificate.lean`](../NormalityChecker/Phase89Certificate.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Persistence.wordState_eq`](../NormalityChecker/Phase89Certificate.lean#L20) |  |
+| [`Phase89Persistence.nextState_eq`](../NormalityChecker/Phase89Certificate.lean#L39) |  |
+| [`Phase89Persistence.runState_eq`](../NormalityChecker/Phase89Certificate.lean#L47) |  |
+| [`Phase89Persistence.scanWindow_sound`](../NormalityChecker/Phase89Certificate.lean#L57) |  |
+| [`Phase89Persistence.SlopeCertificate.check_sound`](../NormalityChecker/Phase89Certificate.lean#L84) | An accepted finite record controls every later integer cutoff. |
+| [`Phase89Persistence.SlopeCertificate.check_sound_digits`](../NormalityChecker/Phase89Certificate.lean#L97) | The same record at a cutoff inside an integer, with the cost of one partial word. |
+| [`Phase89Persistence.certificate6_check`](../NormalityChecker/Phase89Certificate.lean#L111) |  |
+| [`Phase89Persistence.certificate43_check`](../NormalityChecker/Phase89Certificate.lean#L112) |  |
+| [`Phase89Persistence.certificate171_check`](../NormalityChecker/Phase89Certificate.lean#L113) |  |
+| [`Phase89Persistence.excess_slope_from_171`](../NormalityChecker/Phase89Certificate.lean#L117) | Checking the integer cutoffs through 342 bounds the excess at every larger cutoff. |
+| [`Phase89Persistence.ones_exceed_zeros`](../NormalityChecker/Phase89Certificate.lean#L131) | After the first 42 positive integers, ones outnumber zeros at **every** digit cutoff. |
+
+### Phase89CertificateControls
+
+[`NormalityChecker/Phase89CertificateControls.lean`](../NormalityChecker/Phase89CertificateControls.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Persistence.windowCount_eq_length`](../NormalityChecker/Phase89CertificateControls.lean#L13) |  |
+| [`Phase89Persistence.windowCount_eq_zero`](../NormalityChecker/Phase89CertificateControls.lean#L18) |  |
+| [`Phase89Persistence.opposite_futures`](../NormalityChecker/Phase89CertificateControls.lean#L24) | Every finite prefix has continuations attaining both ends of `frequency_envelope`. |
+| [`Phase89Persistence.zero_continuation_excluded`](../NormalityChecker/Phase89CertificateControls.lean#L47) | The certified digits may be followed by arbitrarily many zeros. |
+| [`Phase89Persistence.dyadic_drift`](../NormalityChecker/Phase89CertificateControls.lean#L66) | The frequency is exactly one half at every dyadic endpoint and two thirds in between. |
+| [`Phase89Persistence.endpoint_check_insufficient`](../NormalityChecker/Phase89CertificateControls.lean#L97) | The same gap occurs for the integer word: slope `7/8` holds at every endpoint `2^k`, `k ≥ 3`, and fails at cutoff 11. |
+| [`Phase89Persistence.uncertified_onset`](../NormalityChecker/Phase89CertificateControls.lean#L114) | An exact halving inequality after an uncertified onset says nothing about later values when the checked window ends before that onset. |
+| [`Phase89Persistence.upper_increment_control`](../NormalityChecker/Phase89CertificateControls.lean#L126) | The increment in `B(2n)=2B(n)+1` matters for upper bounds. |
+| [`Phase89Persistence.corrupted_certificates_rejected`](../NormalityChecker/Phase89CertificateControls.lean#L142) | Rounding `21/43` up to one half, changing the state by one, a zero denominator, and an empty start are all rejected. |
+
+### Phase89Persistence
+
+[`NormalityChecker/Phase89Persistence.lean`](../NormalityChecker/Phase89Persistence.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Persistence.windowCount_succ`](../NormalityChecker/Phase89Persistence.lean#L31) |  |
+| [`Phase89Persistence.windowCount_add`](../NormalityChecker/Phase89Persistence.lean#L37) |  |
+| [`Phase89Persistence.windowCount_le`](../NormalityChecker/Phase89Persistence.lean#L43) |  |
+| [`Phase89Persistence.weighted_update`](../NormalityChecker/Phase89Persistence.lean#L47) | The exact change in a cumulative frequency when a block of length `M` is appended. |
+| [`Phase89Persistence.frequency_envelope`](../NormalityChecker/Phase89Persistence.lean#L61) | The two extreme values permitted by a prefix, before using any generating rule. |
+| [`Phase89Persistence.abs_windowFreq_succ_sub_le`](../NormalityChecker/Phase89Persistence.lean#L76) | Adding one position moves the frequency by at most the reciprocal of the new length. |
+| [`Phase89Persistence.exists_shell`](../NormalityChecker/Phase89Persistence.lean#L94) | Every length beyond `N₀` lies in a closed dyadic shell. |
+| [`Phase89Persistence.scale_envelope`](../NormalityChecker/Phase89Persistence.lean#L102) | A transfer valid at every integer from `N₀` propagates a bound on the whole window `[N₀, 2N₀]` to every later dyadic shell. |
+| [`Phase89Persistence.all_prefix_persistence`](../NormalityChecker/Phase89Persistence.lean#L170) | **All-prefix persistence.** Summable deterioration at doublings, a one-step increase of at most `1/(n+1)`, and a checked window control every later length. |
+| [`Phase89Persistence.contraction_persistence`](../NormalityChecker/Phase89Persistence.lean#L189) | **Contraction.** The initial observation is multiplied by `ρ` in each shell. |
+| [`Phase89Persistence.log_square_tail`](../NormalityChecker/Phase89Persistence.lean#L211) | A closed bound for the geometric sum of `C/(log n)^2`, with natural logarithms. |
+| [`Phase89Persistence.log_square_persistence`](../NormalityChecker/Phase89Persistence.lean#L249) | The initial inequality `B + losses < 1` certifies a permanent margin below one. |
+| [`Phase89Persistence.retained_mass`](../NormalityChecker/Phase89Persistence.lean#L266) | For a monotone count, a dyadic lower bound alone costs at most a factor two. |
+
+### Phase89PersistenceBinary
+
+[`NormalityChecker/Phase89PersistenceBinary.lean`](../NormalityChecker/Phase89PersistenceBinary.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Persistence.excess_append`](../NormalityChecker/Phase89PersistenceBinary.lean#L27) |  |
+| [`Phase89Persistence.abs_excess_le`](../NormalityChecker/Phase89PersistenceBinary.lean#L31) |  |
+| [`Phase89Persistence.binaryConcat_succ`](../NormalityChecker/Phase89PersistenceBinary.lean#L36) |  |
+| [`Phase89Persistence.concatExcess_succ`](../NormalityChecker/Phase89PersistenceBinary.lean#L39) |  |
+| [`Phase89Persistence.word_excess_even`](../NormalityChecker/Phase89PersistenceBinary.lean#L43) |  |
+| [`Phase89Persistence.word_excess_odd`](../NormalityChecker/Phase89PersistenceBinary.lean#L51) |  |
+| [`Phase89Persistence.concatExcess_one`](../NormalityChecker/Phase89PersistenceBinary.lean#L59) |  |
+| [`Phase89Persistence.concatExcess_two_mul`](../NormalityChecker/Phase89PersistenceBinary.lean#L63) | Exact transition at even cutoffs. |
+| [`Phase89Persistence.concatExcess_two_mul_add_one`](../NormalityChecker/Phase89PersistenceBinary.lean#L80) | Exact transition at odd cutoffs. |
+| [`Phase89Persistence.concatExcess_lower_persists`](../NormalityChecker/Phase89PersistenceBinary.lean#L87) | A lower slope checked on `[N₀, 2N₀]` holds at every later integer cutoff. |
+| [`Phase89Persistence.concatExcess_bounds`](../NormalityChecker/Phase89PersistenceBinary.lean#L119) | The excess is nonnegative and strictly below the number of integers used. |
+| [`Phase89Persistence.concatExcess_two_pow`](../NormalityChecker/Phase89PersistenceBinary.lean#L137) | The upper bound is attained at powers of two. |
+| [`Phase89Persistence.binaryWord_length_half`](../NormalityChecker/Phase89PersistenceBinary.lean#L146) |  |
+| [`Phase89Persistence.binaryWord_length_le`](../NormalityChecker/Phase89PersistenceBinary.lean#L155) | The word length is the usual bit length: `n < 2^t` bounds it above by `t`. |
+| [`Phase89Persistence.lt_binaryWord_length`](../NormalityChecker/Phase89PersistenceBinary.lean#L167) | Conversely, `2^s ≤ n` gives at least `s + 1` digits. |
+| [`Phase89Persistence.binaryConcat_prefix`](../NormalityChecker/Phase89PersistenceBinary.lean#L174) |  |
+| [`Phase89Persistence.exists_partial_word`](../NormalityChecker/Phase89PersistenceBinary.lean#L180) | Every digit cutoff after `N₀` complete integers lies in some integer `k ≥ N₀`. |
+| [`Phase89Persistence.partial_excess_bounds`](../NormalityChecker/Phase89PersistenceBinary.lean#L205) | At every digit cutoff the excess differs from the last integer cutoff by at most one word. |
+| [`Phase89Persistence.binaryConcat_length_lower`](../NormalityChecker/Phase89PersistenceBinary.lean#L212) |  |
+| [`Phase89Persistence.binary_digit_balance`](../NormalityChecker/Phase89PersistenceBinary.lean#L225) | **Digit balance at every later digit cutoff**, including cutoffs inside an integer. |
+
+### Phase89SparseControls
+
+[`NormalityChecker/Phase89SparseControls.lean`](../NormalityChecker/Phase89SparseControls.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Sparse.unit_step_control`](../NormalityChecker/Phase89SparseControls.lean#L11) | The smallest dyadic step has a central mismatch and no nonzero lattice neighbors inside its open window. |
+| [`Phase89Sparse.signed_and_endpoint_control`](../NormalityChecker/Phase89SparseControls.lean#L22) | At a negative lattice displacement the grid digits agree. |
+| [`Phase89Sparse.dyadic_mismatch_control`](../NormalityChecker/Phase89SparseControls.lean#L38) | For `1/8`, the windows at shifts 1 and 4 read `0100` and `0000`. |
+| [`Phase89Sparse.defect_removed_control`](../NormalityChecker/Phase89SparseControls.lean#L53) | Keeping every grid point at spacing 3 gives the periodic binary word `001001…` for `1/7`. |
+
+### Phase89SparseDistance
+
+[`NormalityChecker/Phase89SparseDistance.lean`](../NormalityChecker/Phase89SparseDistance.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Sparse.binary_window_error`](../NormalityChecker/Phase89SparseDistance.lean#L64) | In two binary windows whose sole mismatch is at digit `ell`, the fractional-part difference has magnitude `2⁻ᵉˡˡ` up to the full tail error. |
+| [`Phase89Sparse.propagate_near`](../NormalityChecker/Phase89SparseDistance.lean#L112) | Propagate a single integer approximation through a binary shift and subtract the integer part of the shifted multiple. |
+| [`Phase89Sparse.distance_of_binary_window`](../NormalityChecker/Phase89SparseDistance.lean#L167) | The one-mismatch pattern gives a strict distance from every integer after multiplication by `D`, including across the modular seam. |
+| [`Phase89Sparse.not_near_of_binary_window`](../NormalityChecker/Phase89SparseDistance.lean#L197) | A single exceptional approximation cannot produce two suffixes with this one-mismatch pattern. |
+| [`Phase89Sparse.not_near_of_sparse_window`](../NormalityChecker/Phase89SparseDistance.lean#L229) | Apply the mismatch argument inside a shell whose one-based binary positions follow the sparse grid. |
+
+### Phase89SparseParity
+
+[`NormalityChecker/Phase89SparseParity.lean`](../NormalityChecker/Phase89SparseParity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase89Sparse.valuation_add_of_abs_lt`](../NormalityChecker/Phase89SparseParity.lean#L23) | A nonzero signed displacement shorter than a dyadic step retains its valuation when added to any multiple of that step. |
+| [`Phase89Sparse.center_valuations`](../NormalityChecker/Phase89SparseParity.lean#L51) | The centers at indices `(4n+1)2^k` and `(4n+2)2^k` have valuations `k` and `k+1`. |
+| [`Phase89Sparse.gridBit_eq_iff`](../NormalityChecker/Phase89SparseParity.lean#L78) | At equal displacements strictly between the neighboring centers, the two grid words agree except at displacement zero, where the digits differ. |
 
 ### PositivePowerRadix
 
