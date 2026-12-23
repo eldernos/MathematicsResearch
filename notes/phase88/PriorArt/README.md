@@ -17,9 +17,8 @@ here. Cross-model review is not independent human peer review.
    rate is dated 23 December (UTC).
 2. **So does the mechanism that produces it.** One exchange of basis vectors
    replaces a product of earlier weights by a bound on successive ratios.
-   Darling's §3 states this step and his abstract names it. Frequency calls the
-   same step its "key quantitative change" and does not cite him. That needs
-   correction.
+   Darling's §3 states this step and his abstract names it. At the Phase 87 receipt Frequency called the
+   same step its "key quantitative change" and did not cite him. The two research notes have now been corrected.
 3. **The logarithm theorem is not a corollary of his statements.** His theorems
    concern π and the lemniscate period. Logarithms need moving multiplicative
    centres, and the event counted in Phase 87 is stronger than a digit change.
@@ -28,7 +27,7 @@ here. Cross-model review is not independent human peer review.
    Krisman proved on 4 December that the number of digit changes of such a
    logarithm exceeds every multiple of log *N*, in every integer base.
 
-**Recommendation for Counts: revise before release, and keep the theorem.** The
+**Attribution correction.** The
 overlap concerns attribution and the description of novelty. It does not
 refute the logarithm argument. Details are [below](#editorial-recommendation-for-counts).
 
@@ -219,7 +218,7 @@ Phase 87 return count is a discrepancy theorem. The citation is not an endorseme
 or a review. Any Phase 88 discrepancy bound should cite the π paper for the rate
 that enters it.
 
-## Proposed attribution
+## Attribution and scope
 
 > The rate (log *N*)<sup>5/4</sup>/(log log *N*)<sup>3/4</sup> was obtained earlier by
 > Darling for digit changes of π, uniformly in all integer bases [D1, Theorem D], and
@@ -242,44 +241,9 @@ that enters it.
 - **[LJZ]** Liu, Jiang and Zhang, arXiv 2610.10192v3, 5 November 2026.
 - **[Y]** Y.-K. Yu, *The base-b irrationality exponent of π is one*, Hexagon 2612.00356v3, 3 December 2026.
 
-### Minimal change to the research notes
-
-In the *Dependencies and priority* paragraph of Frequency, replace the sentence that
-begins "The key quantitative change to Liu–Jiang–Zhang (6)" and the one after it with:
-
-> Comparing bases that differ in one direction makes the logarithm of the weight ratio
-> polynomial in the dimension. Darling used this exchange earlier for π
-> ([2612.03143v1, §3, Lemma 2](https://hexagonmath.org/pdf/2612.03143v1#page=3)) and
-> obtained the same rate for digit changes in all integer bases (Theorem D). We give a
-> separate proof for moving logarithm centres.
-
-In RationalLogs, credit Krisman's Lemma 3.1 under *Changing the centres* and his
-Corollary 1.4 under *A digit consequence*. This note proposes the edits and does not
-make them.
-
-## Editorial recommendation for Counts
-
-**Revise before release.** If a version is already public, revise that same record.
-
-- **Add** the attribution above to the introduction, and repeat the citation of
-  Darling's Lemma 2 where the exchange is proved.
-- **Remove or qualify** any statement that the exponents, the one-direction exchange,
-  the ratio condition or superlogarithmic digit changes of logarithms are new.
-- **Lead with** the logarithm target, the return level above 1/3, the common integer
-  multiplier and the shrinking targets. These are the parts for which we found no
-  precedent.
-- **Keep** the full proof. No conclusion for logarithms assumes Darling's theorem.
-- **State the evidence accurately.** Phase 87 gives a paper proof in base 2. Darling
-  reports Lean proofs, and his π theorem is uniform over all bases.
-- **Phrase novelty as a search result:** "we are not aware of an earlier quantitative
-  count for logarithms", with the search date.
-- **Do not wait** for a better exponent. The attribution correction stands alone.
-
 ## Limits of this comparison
 
-- The Counts manuscript was not supplied for this study. The recommendation rests on
-  the two Phase 87 notes and must be checked against the actual text. None of the five
-  records in the [public index](../../../docs/data/public-preprints.toml) has that title.
+- This public comparison evaluates the two mathematical notes as they stood at the Phase 87 receipt.
 - The Hexagon PDFs and TeX sources of both Darling papers were read. The Zenodo PDFs
   of those papers have different sizes from the Hexagon files and were not compared
   with them.

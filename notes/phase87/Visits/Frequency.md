@@ -33,9 +33,15 @@ These are preprint methods. In particular the moving centres, twisted
 integer rows, common-base divisibility and analytic collisions are
 theirs. We prove the needed versions below, using classical algebraic
 geometry and complex analysis. No unrefereed theorem is assumed in
-(1). The key quantitative change to Liu–Jiang–Zhang (6) is to compare
-bases differing in **one** direction only. It makes the logarithm of
-the weight ratio polynomial in the dimension. We also keep the
+(1). Darling had already obtained the same exponents for digit changes
+of π, uniformly in every integer base
+([16 December 2026, Theorem D and §3, Lemma 2](https://hexagonmath.org/pdf/2612.03143v1#page=3)),
+and for binary digit changes of the lemniscate period
+([20 December 2026, Theorem 1](https://hexagonmath.org/pdf/2612.05088v1#page=1)).
+His basis exchange permits geometric separation in place of products
+of earlier weights. We give the argument for moving logarithm centres
+and count a stronger interval event. We claim no priority for the
+exchange or the exponents. We also keep the
 dimension, fixed denominator factor and exception count quantitative.
 No priority claim or new Lean verification. Cross-model review is
 not independent human peer review.
@@ -233,6 +239,10 @@ the completed rings. The [isolated-zero Bézout bound](https://homepages.math.ui
 with multiplicities gives at most $(aT)^k$ upstairs. This proves (5).
 
 ### Why one exchange suffices
+
+Compare [Darling, §3, Lemma 2](https://hexagonmath.org/pdf/2612.03143v1#page=3).
+Here the two frames share their positive directions and the zeroth
+direction follows the logarithm flow.
 
 If $Y$ varies on $Z$, its differential on $Z$ is generically nonzero.
 The positive coordinate directions therefore span the normal quotient.

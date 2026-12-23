@@ -40,6 +40,10 @@ positive density follows.
 
 ## Changing the centres
 
+Compare the twisted rows in [Krisman, Lemma 3.1](https://hexagonmath.org/pdf/2612.00426v1#page=7)
+and the column clearing in [Liu–Jiang–Zhang, Lemma 7, (19)](https://arxiv.org/pdf/2610.10192v3#page=12).
+We clear the extra powers from the rational centres by rows.
+
 Keep every parameter of [Frequency §§3–4](Frequency.md), including
 the integer shift indices, the powers of two $q_i=D2^{v_i}$,
 the rounding weights $w_i=\lceil v_i\log 2\rceil$ and all local orders.
@@ -120,6 +124,13 @@ also apply at the same starts when $N=3^j$. They are not used for
 any other logarithm.
 
 ## A digit consequence
+
+[Krisman, Corollary 1.4](https://hexagonmath.org/pdf/2612.00426v1#page=2)
+already gives qualitative superlogarithmic digit growth for these
+logarithms. The rate has a precedent in Darling's
+[π theorem](https://hexagonmath.org/pdf/2612.03143v1#page=1).
+The deduction below records a quantitative binary interval count
+and its consequence for each transition direction.
 
 At a fixed-level hit the first two binary digits of the fractional
 part are 01 or 10, since the part lies strictly between $1/4$ and
