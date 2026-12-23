@@ -40,6 +40,13 @@ $\nu=8$, $C_8=175/48$. For every sufficiently large integer $N$ one gets
 * at least order $\log N/\log\log N$ with $y_n\ge\theta-N^{-A}$ for each fixed $A>0$,
 * at least one with $y_n\ge\theta-2^{-N^\delta}$ for each fixed $0<\delta<1/3$.
 
+**Inclusive common corollary.** Each sufficient exponent in the five
+[published rows](Sources.md#published-bounds) is strictly smaller than
+eight. Use its own exponent instead of eight for that row. Then
+$1/3<1/\log_2\nu$ and the same argument covers $\delta=1/3$.
+This uses slack in the arithmetic inputs, without asserting a general
+endpoint theorem at $1/\log_2\nu$.
+
 Constants and onsets can depend on $x,\nu$ and the fixed parameter in each
 line. The [individual cutoffs](Sources.md) are stronger. These conclusions
 also apply to $e$ and any real quadratic irrational with every fixed

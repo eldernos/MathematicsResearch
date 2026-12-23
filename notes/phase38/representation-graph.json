@@ -11516,9 +11516,7 @@
         "LS-73"
       ],
       "expansion_ids": [],
-      "benchmarks": [
-        "BF-06"
-      ],
+      "benchmarks": [],
       "target_property": "Harmonic cancellation along the original equal-rate selector.",
       "blocked_mechanism": "Approximate the new harmonic test at the same starts by a single old test or the bounded combinations in section 4.",
       "statement": "The resampled correlation tends to zero uniformly over the stated comparison family.",
@@ -11538,8 +11536,7 @@
       ],
       "expansion_ids": [],
       "benchmarks": [
-        "BC-09",
-        "BF-06"
+        "BC-09"
       ],
       "target_property": "Effective separation by the first occupied odd slot.",
       "blocked_mechanism": "Use only the leading weight and a bound on opposing coefficients, ignoring the selection rule.",

@@ -12,7 +12,7 @@ were retained. Cross-model review is not independent human peer review.
 
 Each row uses a journal result as **External input**. The last column is
 the open upper endpoint for $\delta$ in the tolerance $2^{-N^\delta}$
-using the displayed sufficient $\nu$. All five rows permit $\nu=8$.
+using the displayed sufficient $\nu$. All five rows permit $\nu=8$. Each displayed row also permits a working exponent below eight, so its open range includes $\delta=1/3$.
 No numerical or algorithmic denominator onset is taken from any of these
 five statements. The controls below have computable onsets.
 

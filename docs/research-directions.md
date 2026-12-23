@@ -1,16 +1,15 @@
-# Research directions after Phase 86
+# Research directions after Phase 87
 
-*Research questions and proposed tests · 22 December 2026*
+[Latest evidence](../notes/phase87/Results.md) · [Results digest](digest/README.md) · [Dispatch](phase87-dispatch.md)
 
-**[Phase 87 dispatch](phase87-dispatch.md)** · Proposed work on binary waiting times, reciprocal-prime sums, effective bounds, reconstruction and nonlinear formalization. The adjacent-slot periodicity test reopens the natural-order irrationality question only. The earlier prime-pool strategy stays paused.
+1. **Can the actual returns have positive density?** For binary shifts of ln 2 and ln 3, the [logarithmic packing estimate](../notes/phase87/Visits/Frequency.md) bounds the time spent in exceptionally long runs. First try to reduce the cost of the separated approximation cover uniformly in its accuracy. A positive power of the cutoff requires logarithmic cumulative gap growth in the hit index. Positive lower density needs bounded upper mean of the actual gaps. Stop if the argument uses only a finite irrationality measure. Kempner's example rules that out.
+2. **Is the natural reciprocal-prime sum irrational?** Try a lower bound for the [least denominators of the two-class intervals](../notes/phase87/Natural/Arcs.md) on unbounded classes. Test the genuine incoming grid. A free incoming phase can cancel the entire future. More finite exclusions alone cannot decide irrationality. The [sparse family](../notes/phase87/Reciprocal/Perfect.md) supplies separate examples, even when the unchanged sum is left unknown.
+3. **Can the original selection algorithms support more tests?** For the original equal-rate stream, first try a centered prefix estimate for the first harmonic coordinate. The short test comparisons are [obstructed](../notes/phase87/Nonlinear/Harmonic.md). In Lean try adding one mixed quadratic to a common score while retaining the [square proof](../notes/phase87/Nonlinear/Square.md). The existing square theorem is for a separate selector.
+4. **How much precision is actually needed?** Start from the [ternary interval bound](../notes/phase87/Separation/Linear.md) with fixed labels. Test denominators coprime to three against the power lower bound needed for a finite irrationality measure. A small gap for a late-born varying label cannot settle this.
 
-**[Phase 86 findings](../notes/phase86/Results.md)** · [Results digest](digest/README.md) · [Dispatch](phase86-dispatch.md)
+Keep the permutation-pool Fourier route, relaxed logarithm heads, initialized Pell, ternary Stoneham, the 4/11 plateau and π/e branch searches paused under their previous stop rules.
 
-1. **Count genuine visits for ln 2.** The [binary return argument](../notes/phase86/Logarithm/Literal.md) gives at least logarithmically many simultaneous hits. First try to bound the sum of waiting times over consecutive returns using the initialized numerators. Even the unrefereed estimate on proportional windows leaves a positive frequency open. Stop relaxing the initial value. The [common shift](../notes/phase86/Logarithm/README.md) can encode an arbitrary short word despite preserving two denominator histories.
-2. **Transfer to the complete sums.** In the [allocation proof](../notes/phase86/Endpoints/README.md), a bound shared with the negative defect cannot help through the common prefix. Test a signed estimate for the actual head beyond that prefix. The seven-coordinate conclusion with [harmonic weights](../notes/phase86/Endpoints/Harmonic.md) concerns constructed values. On the original equal-rate algorithm first prove centering for a single new harmonic test.
-3. **Quantify computation.** [Bin](../notes/phase86/Deterministic/README.md) settles the linear deterministic Lean question. First formalize one nonlinear Taylor remainder for a retained prefix of the efficient selector. For [separation](../notes/phase86/Separation/README.md) compute the degree-one losses before attempting smaller uniform bounds. A polynomial cost in the term index still permits impractical onsets. [WideFast](../notes/phase86/Selection/Wide/README.md) restricts the test family.
-
-Keep the all-thin target open. Leave initialized Pell, ternary Stoneham, natural prime order, prime pools, the 4/11 plateau and the π/e branch search paused under their existing stop rules. No benchmark status has changed.
+## Earlier proposals and context
 
 **[Phase 85 dispatch](phase85-dispatch.md)** · [Efficient deterministic selection and computable fields](phase85-potentials.md) · [A common partition for ln 2, ln 3 and π](phase85-common-series.md) · [Separate preprint release instructions](phase85-release.md)
 

@@ -1771,7 +1771,7 @@ proof = ["notes/phase87/Transfer/README.md", "notes/phase87/Transfer/Sources.md"
 inputs = ["Published bounds of Marcovecchio, Wu–Wang, Zeilberger–Zudilin, Zudilin and Rhin–Viola. Exact locators and access limits in Sources.md."]
 input_sources = []
 computation = []
-depends_on = ["CC-78"]
+related = ["CC-78"]
 
 [[result]]
 id = "CC-82"

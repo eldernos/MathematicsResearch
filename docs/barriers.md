@@ -2218,7 +2218,6 @@ The 343 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 - **Lean scope:** No formalization of the obstruction claimed.
 - **Results:** [LS-73](results.md#ls-73)
-- **Benchmarks:** BF-06
 - **Sources:** [Harmonic.md](../notes/phase87/Nonlinear/Harmonic.md)
 
 <a id="ba-343"></a>
@@ -2237,7 +2236,7 @@ The 343 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 - **Lean scope:** No formalization of the obstruction claimed.
 - **Results:** [LS-66](results.md#ls-66)
-- **Benchmarks:** [BC-09](constants/bc-09.md) · BF-06
+- **Benchmarks:** [BC-09](constants/bc-09.md)
 - **Sources:** [Dominance.md](../notes/phase87/Separation/Dominance.md)
 
 <a id="information-limitation"></a>

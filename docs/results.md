@@ -10776,7 +10776,6 @@ For a real x with eventual all-denominator error above Q^(−ν), ν > 2, missin
 - **External inputs:** Marcovecchio (2009), Theorem 1.1 (1), only for the improved exponent.
 - **Computation:** [checker.py](../notes/phase87/Visits/checker.py)
 - **Improves:** [CC-76](#cc-76)
-- **Used by:** [CC-81](#cc-81)
 
 <a id="cc-79"></a>
 
@@ -10826,7 +10825,7 @@ For each of ln 2, ln 3, π, π² and ζ(3) separately, fixed levels have at leas
 - **Asserts:** eventually
 - **Phase:** Phase 87
 - **External inputs:** Published bounds of Marcovecchio, Wu–Wang, Zeilberger–Zudilin, Zudilin and Rhin–Viola. Exact locators and access limits in Sources.md.
-- **Uses:** [CC-78](#cc-78)
+- **Related:** [CC-78](#cc-78)
 
 <a id="cc-82"></a>
 

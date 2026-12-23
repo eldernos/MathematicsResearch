@@ -446,7 +446,7 @@ Harmonic weights extend the five values built from ln 2, π² and ζ(3) to seven
 
 For two specific computable partitions of the odd series for ln 2, the first unequal label coefficients and their height give an explicit separation from zero. The estimate can require very high precision.
 
-**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-65) · proof: [phase87/Separation](../../../notes/phase87/Separation/README.md), [phase87/Separation/Linear.md](../../../notes/phase87/Separation/Linear.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-65) · proof: [phase87/Separation](../../../notes/phase87/Separation/README.md), [phase87/Separation/Linear.md](../../../notes/phase87/Separation/Linear.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-66"></a>
 
@@ -454,7 +454,7 @@ For two specific computable partitions of the odd series for ln 2, the first une
 
 In a linear combination of class sums from the odd ln 2 series, a leading nonzero coefficient fixes the sign if all later opposing coefficients have at most eight times its size. At height nine this test can fail.
 
-**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-66) · proof: [phase87/Separation/Dominance.md](../../../notes/phase87/Separation/Dominance.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-66) · proof: [phase87/Separation/Dominance.md](../../../notes/phase87/Separation/Dominance.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-67"></a>
 
@@ -494,7 +494,7 @@ Lean bounds the total error of replacing nonlinear phases by linear approximatio
 
 One computable partition of the odd series for ln 2 gives a class sum whose square is normal in every integer base. Lean verifies the algorithm and conclusion without assuming cancellation.
 
-**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-71) · proof: [phase87/Nonlinear/Square.md](../../../notes/phase87/Nonlinear/Square.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-71) · proof: [phase87/Nonlinear/Square.md](../../../notes/phase87/Nonlinear/Square.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-72"></a>
 
@@ -502,7 +502,7 @@ One computable partition of the odd series for ln 2 gives a class sum whose squa
 
 Harmonic weights allow nine jointly normal constructed values and arbitrarily large finite tuples in every integer base. A single deterministic selection works under the stated order restriction, and the random law allows more orders.
 
-**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-72) · proof: [phase87/Nonlinear/Harmonic.md](../../../notes/phase87/Nonlinear/Harmonic.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-72) · proof: [phase87/Nonlinear/Harmonic.md](../../../notes/phase87/Nonlinear/Harmonic.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
 
 <a id="ls-73"></a>
 
