@@ -1,0 +1,8 @@
+insertion: exhaustive ranks through 500 at four delays
+large thresholds: M=10^12; quadratic half holes; exponential 4096
+cycles: bases 2, 3, 10 at orders 1 through 4; order k+1 fails
+fragments: fair-cycle and denominator-16 mechanical controls
+automata: sharp witness lengths for 2 through 16 states
+sqrt2: 12 decimal digits 414213562373; adjacent prefixes rejected
+splice: 60 tail digits with zero counts 6 and 53; word orders 1 to 4
+all finite controls passed
