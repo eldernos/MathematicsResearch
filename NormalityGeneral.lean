@@ -106,6 +106,10 @@ import NormalityChecker.Phase80PrimeOrder
 import NormalityChecker.Phase81AnalyticDeform
 import NormalityChecker.Phase81JointTails
 import NormalityChecker.Phase81RatesTransfer
+import NormalityChecker.Phase87ReciprocalFinite
+import NormalityChecker.Phase87ReciprocalMass
+import NormalityChecker.Phase87ReciprocalPools
+import NormalityChecker.Phase87ReciprocalPrimes
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

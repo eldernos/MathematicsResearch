@@ -77,7 +77,17 @@ run_cmd do
     `NormalityChecker.Phase86DetMesh,
     `NormalityChecker.Phase86DetNormal,
     `NormalityChecker.Phase86DetTree,
-    `NormalityChecker.Phase86EqualRate]
+    `NormalityChecker.Phase86EqualRate,
+    `NormalityChecker.Phase87Nonlinear,
+    `NormalityChecker.Phase87NonlinearBlocks,
+    `NormalityChecker.Phase87NonlinearExamples,
+    `NormalityChecker.Phase87Reconstruction,
+    `NormalityChecker.Phase87SquareBin,
+    `NormalityChecker.Phase87SquareMean,
+    `NormalityChecker.Phase87SquareMesh,
+    `NormalityChecker.Phase87SquareNormal,
+    `NormalityChecker.Phase87SquareResidual,
+    `NormalityChecker.Phase87SquareTail]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

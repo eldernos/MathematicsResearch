@@ -45,3 +45,13 @@ import NormalityChecker.Phase86DetMesh
 import NormalityChecker.Phase86DetNormal
 import NormalityChecker.Phase86DetTree
 import NormalityChecker.Phase86EqualRate
+import NormalityChecker.Phase87Nonlinear
+import NormalityChecker.Phase87NonlinearBlocks
+import NormalityChecker.Phase87NonlinearExamples
+import NormalityChecker.Phase87Reconstruction
+import NormalityChecker.Phase87SquareBin
+import NormalityChecker.Phase87SquareMean
+import NormalityChecker.Phase87SquareMesh
+import NormalityChecker.Phase87SquareNormal
+import NormalityChecker.Phase87SquareResidual
+import NormalityChecker.Phase87SquareTail

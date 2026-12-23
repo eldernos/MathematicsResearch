@@ -258,6 +258,16 @@ roots = [
   "NormalityChecker.Phase86DetFourier",
   "NormalityChecker.Phase86DetNormal",
   "NormalityChecker.Phase86DetControls",
+  "NormalityChecker.Phase87Nonlinear",
+  "NormalityChecker.Phase87NonlinearBlocks",
+  "NormalityChecker.Phase87NonlinearExamples",
+  "NormalityChecker.Phase87Reconstruction",
+  "NormalityChecker.Phase87SquareBin",
+  "NormalityChecker.Phase87SquareMean",
+  "NormalityChecker.Phase87SquareMesh",
+  "NormalityChecker.Phase87SquareNormal",
+  "NormalityChecker.Phase87SquareResidual",
+  "NormalityChecker.Phase87SquareTail",
 ]
 
 [[lean_lib]]
@@ -319,6 +329,7 @@ roots = [
   "NormalityChecker.TypicalShadow",
   "NormalityChecker.WeightedLambertIdentities",
   "NormalityChecker.WindowShadow",
+  "NormalityChecker.Phase87Visits",
 ]
 
 [[lean_lib]]
@@ -425,6 +436,10 @@ roots = [
   "NormalityChecker.Phase79TailsTransfer",
   "NormalityChecker.Phase80LambertObservables",
   "NormalityChecker.Phase80PrimeOrder",
+  "NormalityChecker.Phase87ReciprocalFinite",
+  "NormalityChecker.Phase87ReciprocalMass",
+  "NormalityChecker.Phase87ReciprocalPools",
+  "NormalityChecker.Phase87ReciprocalPrimes",
   "NormalityChecker.Phase81AnalyticDeform",
   "NormalityChecker.Phase81JointTails",
   "NormalityChecker.Phase81RatesTransfer",

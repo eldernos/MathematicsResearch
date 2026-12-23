@@ -30,6 +30,7 @@ import NormalityChecker.LogarithmPrimaryCharacters
 import NormalityChecker.LogarithmTransitionBounds
 import NormalityChecker.Phase71Averages
 import NormalityChecker.Phase72Mixture
+import NormalityChecker.Phase87Visits
 import NormalityChecker.Polylog
 import NormalityChecker.PolylogGrowth
 import NormalityChecker.ShadowCancellations
