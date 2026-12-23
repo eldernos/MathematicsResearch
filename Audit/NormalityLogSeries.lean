@@ -87,7 +87,13 @@ run_cmd do
     `NormalityChecker.Phase87SquareMesh,
     `NormalityChecker.Phase87SquareNormal,
     `NormalityChecker.Phase87SquareResidual,
-    `NormalityChecker.Phase87SquareTail]
+    `NormalityChecker.Phase87SquareTail,
+    `NormalityChecker.Phase88Boxes,
+    `NormalityChecker.Phase88BoxesWords,
+    `NormalityChecker.Phase88JointBin,
+    `NormalityChecker.Phase88JointNormal,
+    `NormalityChecker.Phase88JointResidual,
+    `NormalityChecker.Phase88JointWords]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

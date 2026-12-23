@@ -55,3 +55,9 @@ import NormalityChecker.Phase87SquareMesh
 import NormalityChecker.Phase87SquareNormal
 import NormalityChecker.Phase87SquareResidual
 import NormalityChecker.Phase87SquareTail
+import NormalityChecker.Phase88Boxes
+import NormalityChecker.Phase88BoxesWords
+import NormalityChecker.Phase88JointBin
+import NormalityChecker.Phase88JointNormal
+import NormalityChecker.Phase88JointResidual
+import NormalityChecker.Phase88JointWords
