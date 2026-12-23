@@ -1,0 +1,9 @@
+closed signed rational intervals 1452
+guard m=9 height=1 cap=74 rational=0 choice=(1, 0, 2)
+guard m=9 height=1 cap=74 rational=None choice=(0, 1, 2)
+guard m=15 height=729 cap=96 rational=0 choice=(0, 1, 2, 3)
+guard m=15 height=729 cap=96 rational=-1/11 choice=(0, 1, 2, 3)
+excess height rejected and two-slot-only boxes overlap
+five production meshes checked without forming slot-sized powers
+actual slot 9 greedy=(0, 1, 2) guarded=(1, 0, 2) labels=[0, 0, 0, 0, 1, 0, 2, 1, 0, 2, 1, 2, 0, 0]
+original W0 prime grid q=13 empty, old candidate 70/101 excluded at cut 7
