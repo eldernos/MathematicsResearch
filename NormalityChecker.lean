@@ -312,3 +312,14 @@ public import NormalityChecker.Phase87SquareNormal
 public import NormalityChecker.Phase87SquareResidual
 public import NormalityChecker.Phase87SquareTail
 public import NormalityChecker.Phase87Visits
+public import NormalityChecker.Phase88Boxes
+public import NormalityChecker.Phase88BoxesWords
+public import NormalityChecker.Phase88Discrepancy
+public import NormalityChecker.Phase88DiscrepancyControls
+public import NormalityChecker.Phase88DiscrepancyExtraction
+public import NormalityChecker.Phase88DiscrepancyRate
+public import NormalityChecker.Phase88DiscrepancyTransfer
+public import NormalityChecker.Phase88JointBin
+public import NormalityChecker.Phase88JointNormal
+public import NormalityChecker.Phase88JointResidual
+public import NormalityChecker.Phase88JointWords

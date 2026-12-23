@@ -3170,7 +3170,18 @@ run_cmd do
     `NormalityChecker.Phase87SquareNormal,
     `NormalityChecker.Phase87SquareResidual,
     `NormalityChecker.Phase87SquareTail,
-    `NormalityChecker.Phase87Visits]
+    `NormalityChecker.Phase87Visits,
+    `NormalityChecker.Phase88Boxes,
+    `NormalityChecker.Phase88BoxesWords,
+    `NormalityChecker.Phase88Discrepancy,
+    `NormalityChecker.Phase88DiscrepancyControls,
+    `NormalityChecker.Phase88DiscrepancyExtraction,
+    `NormalityChecker.Phase88DiscrepancyRate,
+    `NormalityChecker.Phase88DiscrepancyTransfer,
+    `NormalityChecker.Phase88JointBin,
+    `NormalityChecker.Phase88JointNormal,
+    `NormalityChecker.Phase88JointResidual,
+    `NormalityChecker.Phase88JointWords]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
@@ -3182,7 +3193,7 @@ run_cmd do
         throwError "Unexpected dependency for {n}: {axs}"
     added := added + names.size
     logInfo m!"Checked {names.size} declarations in {m}."
-  logInfo m!"Phases 73–87: {added} declarations including generated names."
+  logInfo m!"Phases 73–88: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]

@@ -107,6 +107,12 @@ modules = [
   "Phase87SquareNormal",
   "Phase87SquareResidual",
   "Phase87SquareTail",
+  "Phase88Boxes",
+  "Phase88BoxesWords",
+  "Phase88JointBin",
+  "Phase88JointNormal",
+  "Phase88JointResidual",
+  "Phase88JointWords",
 ]
 
 [[unit]]
@@ -162,7 +168,12 @@ modules = [
   "Phase35AffineCertificate", "Phase35Resonance", "Phase54ArithmeticCertificates", "Phase55ClassicalRecurrence",
   "Phase56ClassicalRecurrence", "Phase56Quadratic2320", "Phase57QuadraticFamily", "Phase57TernaryCarry",
   "Phase58AllRadixQuadratic", "Phase58SaturationEndpoint", "Phase59AbcRadicals", "Phase59NonMonicQuadratic",
-  "Phase60AllRadixDiscrepancy", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase62MultiBaseDiscrepancy",
+  "Phase60AllRadixDiscrepancy",
+  "Phase88Discrepancy",
+  "Phase88DiscrepancyControls",
+  "Phase88DiscrepancyExtraction",
+  "Phase88DiscrepancyRate",
+  "Phase88DiscrepancyTransfer", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase62MultiBaseDiscrepancy",
   "Phase62MultiBaseLimsup", "Phase63DoublingWindowDiscrepancy", "Phase63QuadraticOvershoot", "Phase64DecimalEuler",
   "Phase64MonicQuadraticAndWindows", "Phase64ParityThreshold", "Phase65DecimalEulerEffective", "Phase65EulerVariableLags",
   "Phase65HigherDegreeCarry", "Phase65JointDigits", "Phase65SharpParity", "Phase70Cosine",
