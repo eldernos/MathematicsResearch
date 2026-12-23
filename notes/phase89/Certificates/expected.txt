@@ -1,0 +1,9 @@
+pi base=10 start=0 starts=24 word=14 verified
+e base=10 start=0 starts=24 word=18 verified
+ln2 base=2 start=0 starts=64 word=01 verified
+ln3 base=2 start=3 starts=64 word=00 verified
+atan_half base=2 start=0 starts=64 word=01 verified
+sqrt2 base=10 start=0 starts=24 word=14 verified
+phi base=2 start=0 starts=64 word=11 verified
+half-open carries, repeated endpoints and opposite tails verified
+corrupt digit, enclosure, precision, onset and cutoff claims rejected
