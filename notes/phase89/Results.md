@@ -56,7 +56,15 @@ Both models pass the indicated numerical windows. They do not satisfy the defini
 
 [Integration and replay](Integration/README.md) · [Literature](../../reviews/phase89/Literature.md) · [Public editions](../../reviews/phase89/Publication.md) · [Review order](../../reviews/phase89/MergeReadiness.md)
 
+## Questions to test next
+
+1. Can a signed estimate force a positive ordinary density of changes for ln 2? Test the same estimate on the periodic backgrounds. Stop at any step invariant under those substitutions.
+2. What is the lower end of the scaled binary Champernowne interval? Use the continuous profile to bound extrema over dyadic rectangles, with summable tail estimates. Stop if candidate separations vanish within the tail errors.
+3. For each fixed denominator cap, can the genuine prime history be shown to fail arbitrarily late? First test an estimate on adjacent true residues. Stop if discarding the final pair preserves the argument.
+
 ## Change history
+
+- **Integration at 35aaa734.** Strict generation accepted 942 summaries with no unapproved change to the 919 earlier records. The first checks exposed an out-of-order pair of quantifiers, now canonical. All 14 finite checkers, including the independent signed grid calculation, matched their fixtures on Linux. The [last review](../../reviews/phase89/AB-final.md) accepts the sparse and delayed-transition repairs. The [external-input audit](../../reviews/phase89/ExternalInputs.md) records the outstanding published-clause comparison. No prior release was changed.
 
 - **Correction at 00a9c73e.** Both the [first review](../../reviews/phase89/Profile.md) and [second review](../../reviews/phase89/Sharp.md) found the proposed pointwise sign of B false. The [corrected proof](Persistence/Profile.md) telescopes a bound on the combined cost. GF-564 had already given the profile and completed-width values. The binary sign and sharp limsup require the extra argument. The finite seed matters for arbitrary earlier histories followed by the same succession rule. It does not improve the established error term for the original expansion.
 - **Arithmetic and formal checks.** [Signed slots](Natural/README.md) and [mixed qualities](History/README.md) passed the [independent reconstruction](../../reviews/phase89/DI1.md). The [new guarded selector](Guarded/README.md) passed [review](../../reviews/phase89/I2.md). The [formal audit](../../reviews/phase89/GI3.md) confirms the power tuple and the distinct binary recurrence. The combined build at 93ec81ed verified all twelve modules. Earlier [partial audit](../../reviews/phase89/I3.md) and [initialization review](../../reviews/phase89/CG.md) are retained at their own pins.

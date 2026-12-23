@@ -65,6 +65,25 @@ digits. See the [endpoint review](../../../reviews/phase89/B-challenge.md). Alon
 
 This separates a uniform numerical restriction from an identifying recurrence. It makes no assertion that binary normality extends to independent bases. The approximation implication permits every one of these incompatible outcomes.
 
+## Earlier oscillation results
+
+The unrestricted oscillation property has classical precedents, including
+[Olsen (2004)](https://doi.org/10.1017/S0305004104007601) on limiting
+word statistics. [Yu, Theorem 1.6](https://arxiv.org/pdf/2612.11441v1#page=4)
+also states the coexistence of all stationary laws and simultaneous
+finite-prime approximation restrictions. His qualitative bound with
+empty numerator support and denominator support at two would already
+exclude the relevant large shifts at each fixed d. Indeed write
+$q=D2^v$ and use $s_{\{2\}}(q)\ge2^v$. After multiplying the
+approximation lower bound by q, the loss is at most
+$D^{1+\epsilon}2^{v\epsilon}$ in the denominator. For
+$\epsilon=1/(4d)$ and the present cutoff this is strictly less than
+$2^{v/d}$. For fixed d a nearest numerator is nonzero at late
+shifts. This comparison is conditional on that preprint. Our argument
+uses no such premise. The explicit simultaneous dependence on d, the
+computable constructions with common prefixes and the sparse rates are
+the distinctions here. We claim no priority for oscillation by itself.
+
 ## Checks
 
 [Finite comparison](background.py) · [Expected transcript](background_expected.txt). Exhaustion on small grids checks arbitrary backgrounds, the flipped centre, both extremal tails, and the failure when the period condition is removed. The cycle and epoch checks concern finite instances only.

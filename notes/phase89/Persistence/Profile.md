@@ -16,8 +16,13 @@ discrepancies with one leading profile and gives the exact limsup. A finite grid
 
 [Becher and Graus](https://arxiv.org/abs/2407.13114) give an elementary discrepancy argument and discuss Schiffer's earlier order theorem. The order $1/\log N$ itself is old. Our calculation keeps signed errors for partial widths, including the digits borrowed from the next integer. For the earlier order theorem see also [Schiffer, Theorem 1](https://doi.org/10.4064/aa-47-2-175-186).
 We make no global priority claim. The [literature review](../../../reviews/phase89/Literature.md)
-predates this sign proof. The 1975 paper by Shiokawa and Uchiyama was
-not available for a full comparison. See [the coarser all-base argument](Champernowne.md) and [review of its seed comparison](../../../reviews/phase89/CG.md).
+predates this sign proof. The original survey could not access the 1975 paper by Shiokawa and Uchiyama.
+A later [volume scan](https://real-j.mtak.hu/7423/) resolves the comparison.
+Their Theorem 1 on p. 10 uses all fixed-width words including leading
+zeros and the count of zeros minus ones. That is a different expansion
+and a single test endpoint. GF-564 already gives the uniform profile
+approximation and the extreme limit set, with a star-discrepancy
+remark. The new assertion concerns the sign at partial widths. See [the coarser all-base argument](Champernowne.md) and [review of its seed comparison](../../../reviews/phase89/CG.md).
 
 ## Definitions and bounds for the profile
 
@@ -54,7 +59,7 @@ The combined cost in the first two series of (1) is therefore at
 least $g(z)$. The positive K series is at most $g(z)$ since
 $K(y,z)\le z(1-z)$. We have proved $F\le0$.
 
-To bound T above, pair consecutive summands and use $\|z\|+\|2z\|/2\le1/2$. Equality in the upper bound holds at $z=1/3$. Thus
+To bound T above, pair consecutive summands and use $\|z\|+\|2z\|/2\le1/2$. Summing the geometric majorant gives $T(z)\le(1/2)/(1-1/4)=2/3$. Equality holds at $z=1/3$. Thus
 $-(1+t)T(z)\le F(t,z)\le0$, with zero at both endpoints. Moreover $F(0,z)=-T(z)$ and $F(1,z)=-2T(z)$.
 
 ## Finite formula with a supplied initial histogram

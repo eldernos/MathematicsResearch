@@ -2,6 +2,10 @@
 
 Review date: 23 December 2026. Reviewed texts: [Champernowne.md](../../notes/phase89/Persistence/Champernowne.md) and [Backgrounds.md](../../notes/phase89/Sparse/Backgrounds.md). This is an AI literature review, not independent human peer review. No article is reproduced.
 
+## Subsequent disposition
+
+The original verdict below describes the reviewed pin. The [later proof](../../notes/phase89/Persistence/Profile.md) and [recheck](CH-final.md) settle the binary maximum. The 1975 primary scan and the earlier GF-564 partial profile are compared in that proof. See also [Yu and Olsen](../../notes/phase89/Sparse/Backgrounds.md#earlier-oscillation-results) for a closer oscillation comparison.
+
 ## Verdict
 
 | Item | Assessment |
