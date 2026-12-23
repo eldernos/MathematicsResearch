@@ -1,0 +1,18 @@
+B(1/2,3/4)=1/8
+literal ordinary: widths <= 9, 33789 cut/depth pairs, 3054815 endpoint comparisons, max error 957/128
+literal zero-seed: widths <= 6, 1725 cut/depth pairs, 32031 endpoint comparisons, max error 153/32
+rejected: missing lookahead
+rejected: zero-padded width carry
+rejected: stale internal successor
+carry words: width 111,110 vs 110,100; internal 111 vs 110
+signed grid extrema at N=2, units 1/8: (12, 10) interval; (2, 10) star
+rejected: same-total seed disagrees with independently counted next cutoff
+residual range: -2617327/65536 to 2621471/65536; W=2619399/32768
+width 32, N0=133143986177: margin below 1/46 = 60884818929181/301037487592046592
+width 64, N0=1162144876643701751809: margin below 1/94 = 138369027296287566554149/5369444027818375479457480704
+width 64 coarse margin: 301609469246800585/11704459114768710500352
+width 64 seed-free margin: 156395837056554083/6068978800250442481664
+rejected: first excessive mesh-sized W
+rejected: strict margin equality
+rejected: one width early
+same rule with zero history, and same certificate with zero tail: both exceed 1/94
