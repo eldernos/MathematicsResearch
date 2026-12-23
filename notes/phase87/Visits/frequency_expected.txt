@@ -1,0 +1,4 @@
+Depth 3 and 4, two Taylor enclosures, five sparse pairs, 30 linked head pairs OK
+Integral orders 1 through 13, 60 cross-order subtractions OK
+144 scaled entries by two routes, absolute determinant 8 OK
+36 grids of run lengths, including the denominator loss and endpoint rounding OK
