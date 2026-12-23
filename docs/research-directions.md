@@ -2,6 +2,8 @@
 
 *Research questions and proposed tests · 22 December 2026*
 
+**[Phase 87 dispatch](phase87-dispatch.md)** · Proposed work on binary waiting times, reciprocal-prime sums, effective bounds, reconstruction and nonlinear formalization. The adjacent-slot periodicity test reopens the natural-order irrationality question only. The earlier prime-pool strategy stays paused.
+
 **[Phase 86 findings](../notes/phase86/Results.md)** · [Results digest](digest/README.md) · [Dispatch](phase86-dispatch.md)
 
 1. **Count genuine visits for ln 2.** The [binary return argument](../notes/phase86/Logarithm/Literal.md) gives at least logarithmically many simultaneous hits. First try to bound the sum of waiting times over consecutive returns using the initialized numerators. Even the unrefereed estimate on proportional windows leaves a positive frequency open. Stop relaxing the initial value. The [common shift](../notes/phase86/Logarithm/README.md) can encode an arbitrary short word despite preserving two denominator histories.

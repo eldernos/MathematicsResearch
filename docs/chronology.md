@@ -1111,7 +1111,7 @@ Polynomial-time labels for logarithm subsums, simultaneous absolute normality un
 
 Simultaneous visits for binary shifts of ln 2, a computable normal partition in Lean, explicit separation, sparse labels, equal-rate series and a short guide to each registered result.
 
-[notes/phase86](../notes/phase86) · [reviews/phase86](../reviews/phase86)
+[notes/phase86](../notes/phase86) · [reviews/phase86](../reviews/phase86) · [receipt Verification.md](../reviews/phase86/Verification.md)
 
 **Results:** [CC-76](results.md#cc-76) · [CC-77](results.md#cc-77) · [LS-51](results.md#ls-51) · [LS-52](results.md#ls-52) · [LS-53](results.md#ls-53) · [LS-54](results.md#ls-54) · [LS-55](results.md#ls-55) · [LS-56](results.md#ls-56) · [LS-57](results.md#ls-57) · [LS-58](results.md#ls-58) · [LS-59](results.md#ls-59) · [LS-60](results.md#ls-60) · [LS-61](results.md#ls-61) · [LS-62](results.md#ls-62) · [LS-63](results.md#ls-63) · [LS-64](results.md#ls-64)
 
