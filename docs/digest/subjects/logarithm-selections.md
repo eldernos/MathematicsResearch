@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-78 registered results: Kernel-verified 19, Lean-supported paper proof 14, Paper proof 45. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+82 registered results: Kernel-verified 21, Lean-supported paper proof 14, Paper proof 47. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -543,6 +543,38 @@ A modified rule for partitioning the odd series for ln 2 gives each nonconstant 
 When a denominator is a large power of three times a sufficiently small factor, the original first class has an effective separation from fractions. Arbitrary denominators remain open.
 
 **Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-77) · proof: [phase88/Measures/Fixed.md](../../../notes/phase88/Measures/Fixed.md)
+
+<a id="ls-78"></a>
+
+### LS-78 · One terminating selector for all finite lists of powers
+
+One computable sum has jointly uniform powers through every fixed degree in every integer base. Simultaneous words may have unequal lengths, and the same selection works for all degrees.
+
+**Kernel-verified** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/ls-76-100.md#ls-78) · proof: [phase89/Joint](../../../notes/phase89/Joint/README.md), [phase89/Joint/Replay.md](../../../notes/phase89/Joint/Replay.md)
+
+<a id="ls-79"></a>
+
+### LS-79 · Rational polynomial images of the all-degree selector
+
+A rational polynomial evaluated at this selected sum is normal in every integer base exactly when it is nonconstant. Lean also proves transcendence of the selected sum.
+
+**Kernel-verified** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/ls-76-100.md#ls-79) · proof: [phase89/Joint](../../../notes/phase89/Joint/README.md), [phase89/Joint/Replay.md](../../../notes/phase89/Joint/Replay.md)
+
+<a id="ls-80"></a>
+
+### LS-80 · A guarded sum with effective exponent two for rational functions
+
+One computed sum has jointly normal powers and every nonconstant rational function of it has irrationality exponent two. Each function and error tolerance have a computable denominator threshold.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/ls-76-100.md#ls-80) · proof: [phase89/Guarded](../../../notes/phase89/Guarded/README.md), [phase89/Guarded/Replay.md](../../../notes/phase89/Guarded/Replay.md)
+
+<a id="ls-81"></a>
+
+### LS-81 · At most one rational candidate for the original first class
+
+At each height a short computed prefix of the original first class leaves at most one reduced fraction that could obstruct the desired escape. Ruling it out at all heights remains open.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/ls-76-100.md#ls-81) · proof: [phase89/Guarded/Fixed.md](../../../notes/phase89/Guarded/Fixed.md)
 
 <a id="gf-232"></a>
 

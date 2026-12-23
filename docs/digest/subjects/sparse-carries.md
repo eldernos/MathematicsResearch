@@ -6,7 +6,7 @@
 
 Sparse integer coefficients can force maximal discrepancy even when the coefficients grow. The proof quantifies how far carries can disturb the digits.
 
-14 registered results: Kernel-verified 2, Lean-supported paper proof 5, Paper proof 7. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+15 registered results: Kernel-verified 3, Lean-supported paper proof 5, Paper proof 7. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-01"></a>
 
@@ -119,3 +119,11 @@ For irrational x, if 11x has 19 consecutive decimal digits alternating between o
 Take all numbers formed with ternary fractional digits 1 and 2 only. Doubling them modulo 1 gives exactly the same set as doubling those formed with 0 and 1 only, and both images equal the middle-thirds Cantor set modulo 1.
 
 **Lean-supported paper proof** · [Phase 60](../phases-2.md#phase-60) · [statement, scope and proofs](../id/gf-526-550.md#gf-529) · proof: [phase60/w1-w-wildcard-neon.md](../../../notes/phase60/w1-w-wildcard-neon.md), [phase60/r1-w-review-sol.md](../../../notes/phase60/r1-w-review-sol.md), [phase60/r1-w-recheck-sol.md](../../../notes/phase60/r1-w-recheck-sol.md), [phase60/r1-w-final-sol.md](../../../notes/phase60/r1-w-final-sol.md), [phase60/w3-lean-bridges-sol.md](../../../notes/phase60/w3-lean-bridges-sol.md), [phase60/r3-lean-bridges-review-neon.md](../../../notes/phase60/r3-lean-bridges-review-neon.md)
+
+<a id="gf-631"></a>
+
+### GF-631 · Local parity cancellation and separation of two binary suffixes
+
+Two nearby words that differ only at their central digit obstruct a single exceptionally accurate starting approximation. Lean checks the comparison and its distance contradiction.
+
+**Kernel-verified** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-631) · proof: [phase89/Sparse/Lean.md](../../../notes/phase89/Sparse/Lean.md)

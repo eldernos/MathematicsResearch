@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-22 registered results: Lean-supported paper proof 7, Paper proof 15. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+24 registered results: Lean-supported paper proof 7, Paper proof 17. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -183,3 +183,19 @@ Even for programs guaranteed to output every digit in a fixed base, no algorithm
 If the first two Fourier averages of the ternary shift orbit each have upper limit in magnitude below 1/4, every ternary digit has positive lower frequency. Equality fails to suffice because 1/10 avoids the middle digit.
 
 **Lean-supported paper proof** · [Phase 50](../phases-2.md#phase-50) · [statement, scope and proofs](../id/gf-451-475.md#gf-462) · proof: [phase50/w1-a1-log2-numerator-sol.md](../../../notes/phase50/w1-a1-log2-numerator-sol.md), [phase50/r-a1-log2-numerator-review-sonnet.md](../../../notes/phase50/r-a1-log2-numerator-review-sonnet.md), [phase50/w1-e-discovery-transfer-neon.md](../../../notes/phase50/w1-e-discovery-transfer-neon.md), [phase50/r-e-fourier-review-astra.md](../../../notes/phase50/r-e-fourier-review-astra.md), [phase50/w2-lean-classical-bounds-sol.md](../../../notes/phase50/w2-lean-classical-bounds-sol.md), [phase50/r2-lean-review-opus.md](../../../notes/phase50/r2-lean-review-opus.md)
+
+<a id="gf-630"></a>
+
+### GF-630 · Delayed changes of digit statistics and finite-state horizons
+
+The same long prefix can precede a gradual loss of balance, rapidly growing gaps or repeated changes of regime. For finite automata the number of states bounds how late two rules first disagree.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-630) · proof: [phase89/Transitions](../../../notes/phase89/Transitions/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md)
+
+<a id="gf-641"></a>
+
+### GF-641 · Rigidity of Taylor coefficients and freedom of evaluated digits
+
+At an ordinary point an equation and a finite list of initial derivatives can fix the full Taylor series. Varying those data can still encode a long digit history and allow a permanently different tail.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-641) · proof: [phase89/Analytic](../../../notes/phase89/Analytic/README.md), [phase89/Analytic/Literature.md](../../../notes/phase89/Analytic/Literature.md)

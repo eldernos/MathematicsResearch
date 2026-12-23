@@ -1,0 +1,5 @@
+# Editions and mathematical scope
+
+The [release ledger](../../papers/alphaxiv-records.toml) and [five later records](../../docs/data/public-preprints.toml) describe separate sets of public preprints. Signed-out review identified 14 records. The Stoneham polynomial paper is at platform v2 and the others at v1. The earlier platform identifiers remain the duplicate-check keys. A paper's printed license and a platform badge are different evidence. The non-exclusive platform label differs from the printed CC BY notice on the earlier radix-gap, rational-subsums and multiplier papers. No later note revises those public PDF bytes. No submission or new release is recorded by this phase.
+
+See [the comparison](Literature.md), the Phase 65 profile credited in the [revised argument](../../notes/phase89/Persistence/Profile.md) and [the final check](CH-final.md). The generic discrepancy order and the completed-width constant are earlier results. The sign at partial widths resolves the binary maximum. The original mathematical scope of the reciprocal-prime, normality and rational-image articles is separate. Cross-model review is not independent human peer review.

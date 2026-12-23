@@ -11835,3 +11835,242 @@ inputs = []
 input_sources = []
 computation = ["notes/phase88/Natural/avoidance.py"]
 related = ["GF-628", "GF-619"]
+
+[[result]]
+id = "GF-630"
+title = "Delayed changes of digit statistics and finite-state horizons"
+blurb = "The same long prefix can precede a gradual loss of balance, rapidly growing gaps or repeated changes of regime. For finite automata the number of states bounds how late two rules first disagree."
+topic = "classical"
+group = "computability-barriers"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "The maps n+floor(n²/M²) and n+floor(2^(n−M)) both preserve the first M−1 digits and give zero asymptotic occupied density. Two inequivalent leading-zero-invariant index machines with m and n states admit a distinguishing input of length at most m+n−2."
+scope = "The quadratic rule reaches one half holes at 2M². The alternating construction has prescribed computable lower and upper frequencies. An exact √2 prefix splice illustrates the loss of the original arithmetic rule."
+proof = ["notes/phase89/Transitions/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Transitions/check.py"]
+
+[[result]]
+id = "GF-631"
+title = "Local parity cancellation and separation of two binary suffixes"
+blurb = "Two nearby words that differ only at their central digit obstruct a single exceptionally accurate starting approximation. Lean checks the comparison and its distance contradiction."
+topic = "classical"
+group = "sparse-carries"
+quantifiers = ["finite-range"]
+status = "lean"
+statement = "Under the integer grid, arm-length, shift and precision hypotheses of not_near_of_sparse_window, the two shifted products differ by more than 1/16 from each integer, contradicting propagation of the given small distance."
+scope = "Kernel-verified local implication. Selecting the shell and inverting the quality dependence are paper steps. The multiplier is the same for the two propagated tests."
+lean = ["NormalityChecker.Phase89Sparse.not_near_of_sparse_window", "NormalityChecker.Phase89Sparse.center_valuations", "NormalityChecker.Phase89Sparse.valuation_add_of_abs_lt", "NormalityChecker.Phase89Sparse.defect_removed_control"]
+proof = ["notes/phase89/Sparse/Lean.md"]
+inputs = []
+input_sources = []
+computation = []
+
+[[result]]
+id = "GF-632"
+title = "One sparse binary orbit at every approximation quality"
+blurb = "One computable irrational meets the numerical exclusion at all qualities and still has change density zero with discrepancy tending to one. The exceptional logarithmic lengths attain the predicted order."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "limit-law"]
+status = "lean+paper"
+statement = "For every integer d≥2, D≥1 and v≥1024d(1+log₂D), distance of D·2^v x to the integers at most 2^(−v/d) implies log v ≤ 2^40 d² log²(2d). Ones, changes and interior visits have order G=(log N)^(3/2)/log log N. The scaled discrepancy gap has order G log N."
+scope = "One fixed x works for all d and D. At each fixed D the exceptional sum of 1/v has order d²log²d. The proof covers fixed powers of two as radices, without a simultaneous independent-base conclusion."
+lean = ["NormalityChecker.Phase89Sparse.not_near_of_sparse_window"]
+proof = ["notes/phase89/Sparse/README.md", "notes/phase89/Sparse/Replay.md", "notes/phase89/Sparse/Lean.md"]
+inputs = ["Paper proof of shell selection, growth, inversion and saturation. Lean supplies the local comparison."]
+input_sources = []
+computation = ["notes/phase89/Sparse/checker.py"]
+depends_on = ["GF-631"]
+related = ["GF-530", "GF-626"]
+
+[[result]]
+id = "GF-633"
+title = "Normal and collapsing continuations with a common numerical onset"
+blurb = "A computable binary normal number has arbitrarily long prefixes that can also begin a sparse irrational. The two obey exactly the same approximation restriction, including its starting point."
+topic = "classical"
+group = "prescribed-statistics"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "One computable base-two normal expansion has, for each M, a computable irrational companion sharing M digits but with zero change density and discrepancy tending to one. All satisfy the bound of GF-632 with constant 2^27 and its unchanged onset."
+scope = "A period dividing the grid spacing preserves the mismatched central digit. This does not preserve a given analytic equation or guarantee the same bound for an arbitrary prescribed string."
+proof = ["notes/phase89/Sparse/Backgrounds.md", "notes/phase89/Sparse/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Sparse/background.py"]
+depends_on = ["GF-632"]
+
+[[result]]
+id = "GF-634"
+title = "A single computable orbit with every stationary binary law"
+blurb = "One binary expansion obeys the uniform approximation restriction while every stationary word distribution occurs as a subsequential limit. Its discrepancy has every value between zero and one as a limit point."
+topic = "classical"
+group = "prescribed-statistics"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For one computable irrational under the GF-633 exclusion, the empirical symbolic limit set is all invariant probabilities on the one-sided binary shift. The extreme discrepancy limit set is [0,1], with the GF-632 sparse orders along selected endpoints."
+scope = "Uses repeated periodic backgrounds and a mask of zero density. Symbolic and circle laws are distinguished. The proof bounds endpoint lookahead despite the next epoch having different digits."
+proof = ["notes/phase89/Sparse/Backgrounds.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Sparse/background.py"]
+depends_on = ["GF-633"]
+
+[[result]]
+id = "GF-635"
+title = "Sharp continuation bounds for overlapping words"
+blurb = "The suffix of a measured prefix determines the exact smallest and largest counts a later block can contribute. A finite word graph accounts for overlapping copies."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "With a fixed k-word and known suffix state, min-plus and max-plus path recurrences give the exact extrema after any given number of additional digit steps. The same weighted identity controls prefix dilution."
+scope = "Counts with a supplied lookahead and counts internal to a string have different boundaries. The graph gives extrema over free continuations only."
+proof = ["notes/phase89/Persistence/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Persistence/check.py"]
+
+[[result]]
+id = "GF-636"
+title = "Propagation from finite ranges to every future cutoff"
+blurb = "A checked range and a summable bound on later deterioration can give a permanent margin. A contraction with vanishing error also controls the cutoffs between successive doublings."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix", "limit-law"]
+status = "lean"
+statement = "The formal all-prefix theorem gives E(m) ≤ B+T+1/N₀ for m≥N₀ under the initial range, doubling-error tail and one-step bounds in its statement. The separate contraction theorem gives convergence under the indicated hypotheses."
+scope = "These are implications. Balance on powers of two alone does not prove convergence at intermediate lengths. Retained mass can still preserve a weaker margin. The arithmetic premises must be proved separately."
+lean = ["NormalityChecker.Phase89Persistence.all_prefix_persistence", "NormalityChecker.Phase89Persistence.contraction_persistence", "NormalityChecker.Phase89Persistence.weighted_update", "NormalityChecker.Phase89Persistence.log_square_persistence", "NormalityChecker.Phase89Persistence.retained_mass", "NormalityChecker.Phase89Persistence.dyadic_drift"]
+proof = ["notes/phase89/Certificates/Lean.md", "notes/phase89/Persistence/README.md"]
+inputs = []
+input_sources = []
+computation = []
+
+[[result]]
+id = "GF-637"
+title = "Certified excess of ones in concatenated binary integers"
+blurb = "After the binary expansion of 42, every prefix in the concatenation of positive binary integers has more ones than zeros, including cutoffs inside an integer. Lean verifies the recurrence and its initialization."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "lean"
+statement = "For B(m) the excess of ones over zeros among binary integers from 1 to m−1, checking m from 171 to 342 proves 85m/171 ≤ B(m) ≤ m−1 for every m≥171. A second window gives the strict digit-prefix result after 42."
+scope = "This binary analogue of Champernowne uses ordinary expansions without padding. The all-cutoff digit balance bound also yields simple normality as a paper deduction. The decimal benchmark is a separate instance."
+lean = ["NormalityChecker.Phase89Persistence.excess_slope_from_171", "NormalityChecker.Phase89Persistence.ones_exceed_zeros", "NormalityChecker.Phase89Persistence.binary_digit_balance", "NormalityChecker.Phase89Persistence.corrupted_certificates_rejected"]
+proof = ["notes/phase89/Certificates/Lean.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["GF-636"]
+
+[[result]]
+id = "GF-638"
+title = "Arbitrary-window discrepancy in consecutive integer concatenations"
+blurb = "Counting residues within the integers gives an explicit contraction for Champernowne concatenation in its defining base. It covers starts inside a number and words crossing a carry."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "For base b≥2 the successive-integer generator satisfies D(2n)≤(D(n)+h_b(n))/2 at every n≥T₁, with the explicit h_b of equation (2) tending to zero. The interval bound applies to every subrange of starts."
+scope = "This recovers a known order. The first histogram improves one specified envelope, while a coarse cap below one also follows from the rule alone."
+proof = ["notes/phase89/Persistence/Champernowne.md", "notes/phase89/Persistence/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Persistence/check.py"]
+related = ["GF-564", "GF-636"]
+
+[[result]]
+id = "GF-639"
+title = "Exact upper limit for binary Champernowne discrepancy"
+blurb = "For binary Champernowne, multiplying either star or extreme interval discrepancy by the base-two logarithm of the sample size gives upper limit two thirds. The leading term is smaller inside each width."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For the concatenation of positive integers written in binary, both scaled discrepancies have limsup 2/3. The binary specialization of the GF-564 signed profile is nonpositive at every endpoint, with strict improvement at fixed interior width fractions."
+scope = "The earlier profile and completed-width constant were known in the project. This determines the maximum over partial widths. It concerns the binary analogue, not the base-two expansion of the decimal Champernowne number."
+proof = ["notes/phase89/Persistence/Profile.md", "notes/phase89/Persistence/Champernowne.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Persistence/profile.py", "notes/phase89/Persistence/independent.py"]
+related = ["GF-564", "GF-638"]
+
+[[result]]
+id = "GF-640"
+title = "An arbitrary past followed by a certified arithmetic tail"
+blurb = "An initial word histogram plus exact succession of later binary integers can certify discrepancy below 1/94 at every subsequent cutoff. Without a condition on the earlier digits the same tail can start far above that threshold."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "At N₀=63·2^64+1, grid depth 16 and residual oscillation at most 2^40, consecutive binary integers beginning at 2^64 after the cut imply D_N<1/94 for all N≥N₀. The true binary concatenation passes. The analogous check at width 32 gives D_N<1/46."
+scope = "The finite histogram needs fifteen lookahead digits. The proof compresses the calculation using complete widths. A seed-free proof suffices for the original generator from its start. Altering the earlier digits can break the guarantee."
+proof = ["notes/phase89/Persistence/Profile.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Persistence/profile.py", "notes/phase89/Persistence/independent.py"]
+depends_on = ["GF-639"]
+
+[[result]]
+id = "GF-641"
+title = "Rigidity of Taylor coefficients and freedom of evaluated digits"
+blurb = "At an ordinary point an equation and a finite list of initial derivatives can fix the full Taylor series. Varying those data can still encode a long digit history and allow a permanently different tail."
+topic = "classical"
+group = "computability-barriers"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "For an order-r homogeneous linear differential equation at an ordinary point, the first r Taylor coefficients determine the analytic solution. The fixed-operator examples with variable data realize arbitrary specified finite prefixes followed by zeros."
+scope = "Initial height and the evaluation point are part of the resource budget. The analytic membership examples and carry tests do not imply normality of a fixed endpoint."
+proof = ["notes/phase89/Analytic/README.md", "notes/phase89/Analytic/Literature.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Analytic/checker.py"]
+related = ["GF-630"]
+
+[[result]]
+id = "GF-642"
+title = "Synchronized binary and ternary zero blocks near the separation threshold"
+blurb = "Every open prefix interval admits a computable irrational with simultaneous long zero blocks in bases two and three. Their lengths can approach the starting indices from below."
+topic = "classical"
+group = "several-bases"
+quantifiers = ["eventually", "infinitely-often"]
+status = "paper"
+statement = "At m and n=floor(m log₃2), one computable irrational realizes simultaneous zero blocks of lengths floor(αm) and floor(αn) for a sequence α tending to one from below. Exceeding both starting indices by a fixed positive fraction is eventually impossible for any irrational."
+scope = "One common number and infinitely many matched scales. This does not imply low upper change densities or simultaneous all-quality sparsity. The analogous dependent-base grids can coincide."
+proof = ["notes/phase89/CrossBase/README.md"]
+inputs = ["The p-adic Subspace Theorem in the form cited in the proof. The existence proof does not give an effective bound for the first admissible scale."]
+input_sources = []
+computation = ["notes/phase89/CrossBase/check.py"]
+
+[[result]]
+id = "GF-643"
+title = "An initialized prime-slot test for reciprocal-prime rationality"
+blurb = "Under a fixed denominator restriction, two adjacent passing tests must give the same rational even when the decimal length of the prime changes. The missing step is to force later failures on the actual ordered sum."
+topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For each d coprime to ten the natural continuing decimal sum is rational with off-base denominator dividing d exactly when the signed residue test passes at every sufficiently late slot. Dropping the final two residues leaves opposite outcomes possible."
+scope = "The initialization uses the actual order and numerator. This criterion does not settle irrationality. The classical prime decimal and reordered series are separate objects."
+proof = ["notes/phase89/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Natural/check.py"]
+related = ["GF-628", "GF-629"]
+
+[[result]]
+id = "GF-644"
+title = "Auditable finite histories in two radices"
+blurb = "Exact interval calculations certify finite binary and decimal word counts. The checks reject modified digits and bounds that leave the final overlapping starts undecided."
+topic = "classical"
+group = "certificates"
+quantifiers = ["finite-range"]
+status = "computation"
+statement = "Finite certificates for π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio check selected binary or decimal windows with explicit start, precision, word value and lookahead. They also bracket the finite extreme discrepancy."
+scope = "The finite computations use two arithmetic descriptions per input. They do not assert limiting frequencies or supply a future recurrence."
+proof = ["notes/phase89/Certificates/README.md", "notes/phase89/Applications/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Certificates/checker.py", "notes/phase89/Applications/checker.py"]

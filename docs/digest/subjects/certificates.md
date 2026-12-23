@@ -6,7 +6,7 @@
 
 Two incomplete views of the same expansion can force an exact word frequency even when each view alone allows that word to disappear.
 
-47 registered results: Kernel-verified 19, Lean-supported paper proof 7, Paper proof 11, Finite certificate 10. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+48 registered results: Kernel-verified 19, Lean-supported paper proof 7, Paper proof 11, Finite certificate 11. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-87"></a>
 
@@ -383,3 +383,11 @@ Changing one digit affects at most L starts of length-L words. Among normal stre
 Eight finite searches were completed and replayed using exact arithmetic. One checked 109 cases to exclude the branch labelled (31, −9) in the analysis of dyadic approximations to e.
 
 **Paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-493) · proof: [phase54/search-runs.md](../../../notes/phase54/search-runs.md), [phase54/w1-hail-engine-sol.md](../../../notes/phase54/w1-hail-engine-sol.md), [phase54/w2-hail-engine-sol.md](../../../notes/phase54/w2-hail-engine-sol.md), [phase54/r1-hail-review-sonnet.md](../../../notes/phase54/r1-hail-review-sonnet.md), [phase54/r2-hail-review-neon.md](../../../notes/phase54/r2-hail-review-neon.md), [papers/candidate-q-additive-bases-v2/paper.tex](../../../papers/candidate-q-additive-bases-v2/paper.tex), [papers/candidate-p-quadratic-binary-digits-v2/paper.tex](../../../papers/candidate-p-quadratic-binary-digits-v2/paper.tex)
+
+<a id="gf-644"></a>
+
+### GF-644 · Auditable finite histories in two radices
+
+Exact interval calculations certify finite binary and decimal word counts. The checks reject modified digits and bounds that leave the final overlapping starts undecided.
+
+**Finite certificate** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-644) · proof: [phase89/Certificates](../../../notes/phase89/Certificates/README.md), [phase89/Applications](../../../notes/phase89/Applications/README.md)

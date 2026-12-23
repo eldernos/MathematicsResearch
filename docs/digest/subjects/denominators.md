@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-148 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 99. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+149 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 100. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1191,3 +1191,11 @@ For Wallis-exponential series summing to π/(2e), normalized coefficients have a
 For Wallis-exponential sums approaching π/(2e), a least-residue bound detects linear 3-adic divisibility on four branches. Finite lifts find only small qualifying indices at the tested slopes, with the all-depth estimate for divergence of denominator times error still open.
 
 **Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/gf-601-625.md#gf-609) · proof: [phase82/Analytic](../../../notes/phase82/Analytic/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md)
+
+<a id="gf-643"></a>
+
+### GF-643 · An initialized prime-slot test for reciprocal-prime rationality
+
+Under a fixed denominator restriction, two adjacent passing tests must give the same rational even when the decimal length of the prime changes. The missing step is to force later failures on the actual ordered sum.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-643) · proof: [phase89/Natural](../../../notes/phase89/Natural/README.md)

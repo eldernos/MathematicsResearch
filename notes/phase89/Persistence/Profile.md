@@ -43,13 +43,13 @@ the first draft, would be incorrect. The following argument uses
 the [independent sign estimate](../../../reviews/phase89/Sharp.md).
 There is also a [doubling-orbit proof](../../../reviews/phase89/Profile.md).
 
-Put $g(y)=2y(1-y)$. Below $1/2$ the cost $\|y\|-B(t,y)$ is at
+Put $g(y)=2y(1-y)$. At or below $1/2$ the cost $\|y\|-B(t,y)$ is at
 least y. Above $1/2$ the maximum of B in t occurs at $t=2y-1$,
 where it is $(2y-1)(1-y)$. Thus the cost there is at least
 $2(1-y)^2$. Subtracting $g(y)-g(\{2y\})/2$ from the respective
 lower bounds leaves $y(1-2y)$ on the first half and zero on the
 second. Multiply these inequalities along $y=\{2^dz\}$ by
-$2^{-d}$ and sum. The g terms telescope with vanishing last term.
+$2^{-d}$ and sum. The g terms through $d=m-1$ sum to $g(z)-2^{-m}g(\{2^m z\})$, with vanishing last term.
 The combined cost in the first two series of (1) is therefore at
 least $g(z)$. The positive K series is at most $g(z)$ since
 $K(y,z)\le z(1-z)$. We have proved $F\le0$.
@@ -94,7 +94,7 @@ Suppose the oscillation of the certified residual is bounded by W. By (2), the r
 
 All terms are nonincreasing in r. In particular at $u=64,k=16$ the single sufficient test $W\le2^{40}$ implies $D_N<1/94$ thereafter. The [exact check](profile.py) calculates W using the width-15 string with fifteen lookahead digits, then the complete-width identity transports it unchanged to width 64. This calculation uses no literal enumeration of the width-64 digits. Indeed $W\le T_{15}+(2/3)2^{15}$ already suffices for the actual generator. The [finite replay](profile_expected.txt) also gives the comparison at width 32.
 
-The same theorem applies if those first $T_{64}$ digits came from another source and only the subsequent integer succession is known. For this class a small W matters. With the initial string replaced by zeros, at least $N_0-1$ points start with two zeros, so $D_{N_0}\ge3/4-1/N_0$, and even the next doubling retains at least $N_0-1$ such starts. Yet the post-cut rule and initial integer of that rule are identical. For the true Champernowne number one can instead rely entirely on succession from width one. For the ordinary number GF-564, Theorem A, even gives the
+The same theorem applies if those first $T_{64}$ digits came from another source and only the subsequent integer succession is known. For this class a small W matters. With the initial string replaced by zeros, at least $N_0-1$ points start with two zeros, so $D_{N_0}\ge3/4-1/N_0$, and even the next doubling retains at least $N_0-1$ such starts, giving $D_{2N_0}\ge1/4-1/(2N_0)$. Yet the post-cut rule and initial integer of that rule are identical. For the true Champernowne number one can instead rely entirely on succession from width one. For the ordinary number GF-564, Theorem A, even gives the
 mesh-free bound $2/(3(r-2))+(2r^2+6r)/((r-2)2^{r-1})$ for
 $r\ge3$ after applying the sign result. The certificate is useful
 when only future succession and a finite initial statistic are

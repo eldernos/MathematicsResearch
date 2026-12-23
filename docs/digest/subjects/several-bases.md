@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-25 registered results: Kernel-verified 1, Lean-supported paper proof 9, Paper proof 15. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+26 registered results: Kernel-verified 1, Lean-supported paper proof 9, Paper proof 16. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -207,3 +207,11 @@ Fix a base, a dimension d and a resolution. For a point whose coordinates and 1 
 For x = 1 + Σ b raised to −nₖ with integer b ≥ 2 and nₖ₊₁/nₖ tending to infinity, the exponent for approximating x⁴ by rationals that are not fourth powers lies between 3 and 11/3. A proposed gap lemma is false and equality with 3 remains open.
 
 **Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/gf-601-625.md#gf-613) · proof: [phase83/Arithmetic](../../../notes/phase83/Arithmetic/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md)
+
+<a id="gf-642"></a>
+
+### GF-642 · Synchronized binary and ternary zero blocks near the separation threshold
+
+Every open prefix interval admits a computable irrational with simultaneous long zero blocks in bases two and three. Their lengths can approach the starting indices from below.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-642) · proof: [phase89/CrossBase](../../../notes/phase89/CrossBase/README.md)

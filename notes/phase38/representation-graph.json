@@ -11604,6 +11604,82 @@
       "bypass_conditions": "Bound the actual ordered quotient relative to the forbidden intervals.",
       "evidence_level": "Paper proof",
       "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-347",
+      "kind": "barrier",
+      "label": "Every quality can coexist with collapse",
+      "atlas_id": "BA-347",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-632"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Improve the rate of binary visits by combining the numerical exclusions.",
+      "blocked_mechanism": "Use the separated-tuple exclusions at every quality with no other information.",
+      "statement": "One computable irrational meets those estimates but has density zero of changes.",
+      "witness_or_bound": "The sum of 1/v over exceptions has order d² log² d for fixed multiplier.",
+      "bypass_conditions": "Preserve an arithmetic constraint on joint numerators that this orbit violates.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-348",
+      "kind": "barrier",
+      "label": "The same onset and balanced finite tests permit incompatible tails",
+      "atlas_id": "BA-348",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-633"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Certify future binary balance from measured words and approximation restrictions.",
+      "blocked_mechanism": "Combine any fixed finite menu on a long prefix with uniform numerical onset and constants.",
+      "statement": "A normal and a collapsing example agree through the entire observation and obey the same exclusion.",
+      "witness_or_bound": "Repeating backgrounds preserve the local comparison for every multiplier.",
+      "bypass_conditions": "Use independently verified succession or another invariant restricting the later terms.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-349",
+      "kind": "barrier",
+      "label": "Dyadic balance leaves intermediate prefixes free to drift",
+      "atlas_id": "BA-349",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-636"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Conclude convergence at all prefix lengths.",
+      "blocked_mechanism": "Check only that empirical frequencies at powers of two converge.",
+      "statement": "The intermediate counts can have different subsequential limits even with exact dyadic balance.",
+      "witness_or_bound": "A block consisting of a run of each digit restores balance at each doubling.",
+      "bypass_conditions": "Obtain estimates on every doubling with control of odd lengths or control partial blocks directly.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-350",
+      "kind": "barrier",
+      "label": "Discarding two prime residues destroys the slot test",
+      "atlas_id": "BA-350",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-643"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Show that no fixed off-base denominator passes forever.",
+      "blocked_mechanism": "Preserve the earlier residues and base power while leaving the last two prime residues unspecified.",
+      "statement": "Admissible synthetic lifts can pass or fail at the same late slot.",
+      "witness_or_bound": "The surviving and failing lifts retain the same partial residue data.",
+      "bypass_conditions": "Use the true final residues with the actual ordered history.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
     }
   ],
   "edges": [

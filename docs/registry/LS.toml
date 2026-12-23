@@ -1449,3 +1449,70 @@ inputs = []
 input_sources = []
 computation = []
 depends_on = ["LS-65"]
+
+[[result]]
+id = "LS-78"
+title = "One terminating selector for all finite lists of powers"
+blurb = "One computable sum has jointly uniform powers through every fixed degree in every integer base. Simultaneous words may have unequal lengths, and the same selection works for all degrees."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean"
+statement = "For X from Phase89Joint.jointLabels, every integer base b≥2 and every finite D, the tuple (X,…,X^D) has the half-open box volume law and simultaneous word frequency b to the negative sum of the lengths."
+scope = "Kernel-verified, including the fourth power and the conversion to starts wholly inside the prefix. This selector has no claimed identity with the cubic or guarded programs."
+lean = ["NormalityChecker.Phase89Joint.powers_words", "NormalityChecker.Phase89Joint.powers_uniform", "NormalityChecker.Phase89Joint.powers_inside", "NormalityChecker.Phase89Joint.powers_fourier", "NormalityChecker.Phase89Joint.fourth_words"]
+proof = ["notes/phase89/Joint/README.md", "notes/phase89/Joint/Replay.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["LS-75"]
+
+[[result]]
+id = "LS-79"
+title = "Rational polynomial images of the all-degree selector"
+blurb = "A rational polynomial evaluated at this selected sum is normal in every integer base exactly when it is nonconstant. Lean also proves transcendence of the selected sum."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean"
+statement = "For X in LS-78 and any rational polynomial P, P(X) is normal in base b≥2 exactly when P is nonconstant. A finite vector of polynomials gives joint word frequencies when each nonzero integer combination is nonconstant."
+scope = "The single selector is independent of the polynomial list. No rate of convergence or efficient runtime is asserted."
+lean = ["NormalityChecker.Phase89Joint.polynomial_normal_iff", "NormalityChecker.Phase89Joint.X_transcendental", "NormalityChecker.Phase89Joint.polynomial_uniform", "NormalityChecker.Phase89Joint.polynomial_words"]
+proof = ["notes/phase89/Joint/README.md", "notes/phase89/Joint/Replay.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["LS-78"]
+
+[[result]]
+id = "LS-80"
+title = "A guarded sum with effective exponent two for rational functions"
+blurb = "One computed sum has jointly normal powers and every nonconstant rational function of it has irrationality exponent two. Each function and error tolerance have a computable denominator threshold."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually", "limit-law"]
+status = "paper"
+statement = "One odd-logarithm partition gives a class-zero sum X for which each nonconstant rational function over the rationals is defined and has exponent two with effective onset. Every finite tuple of distinct positive powers is jointly normal in every integer base."
+scope = "The rule tests derivative and pole margins with finite fallback choices. The normality proof follows the modified history. It is a different construction from LS-78 and the earlier linear guards."
+proof = ["notes/phase89/Guarded/README.md", "notes/phase89/Guarded/Replay.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Guarded/guarded.py"]
+related = ["LS-76", "LS-78"]
+
+[[result]]
+id = "LS-81"
+title = "At most one rational candidate for the original first class"
+blurb = "At each height a short computed prefix of the original first class leaves at most one reduced fraction that could obstruct the desired escape. Ruling it out at all heights remains open."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For LS-44 class zero, O(log(2H)) actual odd labels isolate at most one reduced fraction of denominator ≤ H within the stated enlarged enclosure. Potential failures among denominators in a dyadic band number o(H)."
+scope = "This is a counting conclusion and an effective finite-candidate reduction. It leaves the ordinary finite-exponent question open, including the coprime-denominator case."
+proof = ["notes/phase89/Guarded/Fixed.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Guarded/guarded.py"]
+depends_on = ["LS-44"]
+related = ["LS-77"]

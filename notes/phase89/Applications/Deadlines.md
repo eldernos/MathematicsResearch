@@ -2,7 +2,7 @@
 
 **Paper proof.** The [seven finite histories](README.md) give an initial discrepancy deficit. Here is a fully numerical continuation bound for all seven. It has weaker growth than the eventual arithmetic bounds for the logarithms and angles. In return there is no unknown first scale. None of the constants below is optimized.
 
-Use fractional positions starting at one and put $s\ge40$. For every row the digits in $[s+1,Q(s)]$ include a change.
+Use fractional positions starting at one and take an integer $s\ge40$. For every row the digits in $[s+1,Q(s)]$ include a change.
 
 | Number | Sufficient last digit Q(s) | Input |
 | --- | --- | --- |
@@ -62,6 +62,18 @@ For monomials $x^i y^j$ the kernel integral sums $1/((h+i)(h+j))$ over $h\ge1$. 
 Apply the same integer test to $Ap^2+Cq^2$. It gives $|\pi^2-(p/q)^2|>2^{-12n-2}$. It suffices to consider $|\pi-p/q|<1$, when $|\pi+p/q|<9$. The deadline follows.
 
 For the principal angle take $n=800(s+3)$ in [the Gaussian integral, §4](../../phase88/Radices/Angles.md). Its form has $|A|\le1680^n$ and $ (3/32)^n/40\le U<(799/800)^n/2<1/(2q)$. The same integer test gives separation greater than $2^{-15n-6}$. No approximation hypothesis from an unrefereed source is needed.
+
+For clarity, the small-power comparisons used above are
+$(3/5)^2<1/2$, $(799/800)^{800}<e^{-1}<1/2$ and $(4/5)^4<1/2$.
+In each case the displayed lower bound for U is smaller than
+the integer-test threshold, so either outcome gives at least that
+lower bound on the product of the coefficient and the error.
+For e, GF-469 gives $|e-p/q|>1/(2q^2)$ at the indicated dyadic
+denominators. For either quadratic root x let $x'$ denote its
+conjugate. Then $q^2|x-p/q||x'-p/q|$ is a nonzero integer.
+If the first distance is less than one, the other is bounded by
+$1+|x-x'|<4$. This gives the two quadratic deadlines for every
+written dyadic approximant.
 
 ## Every cutoff after the certified history
 

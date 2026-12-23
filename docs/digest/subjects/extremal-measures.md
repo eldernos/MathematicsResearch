@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-33 registered results: Kernel-verified 2, Lean-supported paper proof 10, Paper proof 18, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+39 registered results: Kernel-verified 4, Lean-supported paper proof 10, Paper proof 22, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -271,3 +271,51 @@ For the natural sum of reciprocal primes in consecutive digit classes, unbounded
 Even keeping all new prime residues and many final digits leaves room for either outcome in a relaxed fraction test. The actual numerator remains essential.
 
 **Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/gf-626-650.md#gf-629) · proof: [phase88/Natural/Avoidance.md](../../../notes/phase88/Natural/Avoidance.md)
+
+<a id="gf-635"></a>
+
+### GF-635 · Sharp continuation bounds for overlapping words
+
+The suffix of a measured prefix determines the exact smallest and largest counts a later block can contribute. A finite word graph accounts for overlapping copies.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-635) · proof: [phase89/Persistence](../../../notes/phase89/Persistence/README.md)
+
+<a id="gf-636"></a>
+
+### GF-636 · Propagation from finite ranges to every future cutoff
+
+A checked range and a summable bound on later deterioration can give a permanent margin. A contraction with vanishing error also controls the cutoffs between successive doublings.
+
+**Kernel-verified** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-636) · proof: [phase89/Certificates/Lean.md](../../../notes/phase89/Certificates/Lean.md), [phase89/Persistence](../../../notes/phase89/Persistence/README.md)
+
+<a id="gf-637"></a>
+
+### GF-637 · Certified excess of ones in concatenated binary integers
+
+After the binary expansion of 42, every prefix in the concatenation of positive binary integers has more ones than zeros, including cutoffs inside an integer. Lean verifies the recurrence and its initialization.
+
+**Kernel-verified** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-637) · proof: [phase89/Certificates/Lean.md](../../../notes/phase89/Certificates/Lean.md)
+
+<a id="gf-638"></a>
+
+### GF-638 · Arbitrary-window discrepancy in consecutive integer concatenations
+
+Counting residues within the integers gives an explicit contraction for Champernowne concatenation in its defining base. It covers starts inside a number and words crossing a carry.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-638) · proof: [phase89/Persistence/Champernowne.md](../../../notes/phase89/Persistence/Champernowne.md), [phase89/Persistence](../../../notes/phase89/Persistence/README.md) · benchmark: [BC-47 Champernowne's constant](../../constants/bc-47.md)
+
+<a id="gf-639"></a>
+
+### GF-639 · Exact upper limit for binary Champernowne discrepancy
+
+For binary Champernowne, multiplying either star or extreme interval discrepancy by the base-two logarithm of the sample size gives upper limit two thirds. The leading term is smaller inside each width.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-639) · proof: [phase89/Persistence/Profile.md](../../../notes/phase89/Persistence/Profile.md), [phase89/Persistence/Champernowne.md](../../../notes/phase89/Persistence/Champernowne.md)
+
+<a id="gf-640"></a>
+
+### GF-640 · An arbitrary past followed by a certified arithmetic tail
+
+An initial word histogram plus exact succession of later binary integers can certify discrepancy below 1/94 at every subsequent cutoff. Without a condition on the earlier digits the same tail can start far above that threshold.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-640) · proof: [phase89/Persistence/Profile.md](../../../notes/phase89/Persistence/Profile.md)

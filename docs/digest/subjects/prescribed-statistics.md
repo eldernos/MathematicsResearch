@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-33 registered results: Kernel-verified 4, Lean-supported paper proof 5, Paper proof 24. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+35 registered results: Kernel-verified 4, Lean-supported paper proof 5, Paper proof 26. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -271,3 +271,19 @@ Fix a base, an odd prime outside it and a degree ceiling. An explicit series int
 For a stationary law on b symbols, the least length-L word probability times bᴸ decreases to the largest uniform Bernoulli weight the law contains. Every nonincreasing sequence of such floors between zero and one is realized at the least possible entropy rate.
 
 **Paper proof** · [Phase 35](../phases.md#phase-35) · [statement, scope and proofs](../id/gf-151-175.md#gf-162) · proof: [phase35/resonance-and-information.md § the sharp normalized word floor](../../../notes/phase35/resonance-and-information.md#the-sharp-normalized-word-floor)
+
+<a id="gf-633"></a>
+
+### GF-633 · Normal and collapsing continuations with a common numerical onset
+
+A computable binary normal number has arbitrarily long prefixes that can also begin a sparse irrational. The two obey exactly the same approximation restriction, including its starting point.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-633) · proof: [phase89/Sparse/Backgrounds.md](../../../notes/phase89/Sparse/Backgrounds.md), [phase89/Sparse](../../../notes/phase89/Sparse/README.md)
+
+<a id="gf-634"></a>
+
+### GF-634 · A single computable orbit with every stationary binary law
+
+One binary expansion obeys the uniform approximation restriction while every stationary word distribution occurs as a subsequential limit. Its discrepancy has every value between zero and one as a limit point.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-634) · proof: [phase89/Sparse/Backgrounds.md](../../../notes/phase89/Sparse/Backgrounds.md)

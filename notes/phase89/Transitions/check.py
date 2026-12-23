@@ -241,6 +241,14 @@ def splice_examples():
 
 
 if __name__ == "__main__":
+    for m in range(1, 24):
+        def position(n):
+            return n + (0 if n < m else 2**(n-m))
+        for gap in range(2, 131):
+            earliest = next(n for n in range(1, m+10)
+                            if position(n+1) - position(n) >= gap)
+            predicted = max(1, m-1) if gap == 2 else m+(gap-2).bit_length()
+            require(earliest == predicted, "first spacing")
     inserted_examples()
     cycle_and_stage_examples()
     machine_examples()

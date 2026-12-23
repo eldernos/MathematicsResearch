@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 88"
+status_as_of = "Phase 89"
 category_count = 5
-record_count = 346
+record_count = 350
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -5571,3 +5571,67 @@ bypass_conditions = "Bound the actual ordered quotient relative to the forbidden
 evidence_level = "Paper proof"
 lean_scope = "No formalization of the obstruction claimed."
 sources = ["notes/phase88/Natural/Avoidance.md"]
+
+[[barrier]]
+id = "BA-347"
+name = "Every quality can coexist with collapse"
+category = "information_limitation"
+registry_ids = ["GF-632"]
+expansion_ids = []
+benchmarks = []
+target_property = "Improve the rate of binary visits by combining the numerical exclusions."
+blocked_mechanism = "Use the separated-tuple exclusions at every quality with no other information."
+statement = "One computable irrational meets those estimates but has density zero of changes."
+witness_or_bound = "The sum of 1/v over exceptions has order d² log² d for fixed multiplier."
+bypass_conditions = "Preserve an arithmetic constraint on joint numerators that this orbit violates."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase89/Sparse/README.md", "notes/phase89/Sparse/Replay.md", "notes/phase89/Sparse/Lean.md"]
+
+[[barrier]]
+id = "BA-348"
+name = "The same onset and balanced finite tests permit incompatible tails"
+category = "information_limitation"
+registry_ids = ["GF-633"]
+expansion_ids = []
+benchmarks = []
+target_property = "Certify future binary balance from measured words and approximation restrictions."
+blocked_mechanism = "Combine any fixed finite menu on a long prefix with uniform numerical onset and constants."
+statement = "A normal and a collapsing example agree through the entire observation and obey the same exclusion."
+witness_or_bound = "Repeating backgrounds preserve the local comparison for every multiplier."
+bypass_conditions = "Use independently verified succession or another invariant restricting the later terms."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase89/Sparse/Backgrounds.md", "notes/phase89/Sparse/README.md"]
+
+[[barrier]]
+id = "BA-349"
+name = "Dyadic balance leaves intermediate prefixes free to drift"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-636"]
+expansion_ids = []
+benchmarks = []
+target_property = "Conclude convergence at all prefix lengths."
+blocked_mechanism = "Check only that empirical frequencies at powers of two converge."
+statement = "The intermediate counts can have different subsequential limits even with exact dyadic balance."
+witness_or_bound = "A block consisting of a run of each digit restores balance at each doubling."
+bypass_conditions = "Obtain estimates on every doubling with control of odd lengths or control partial blocks directly."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase89/Certificates/Lean.md", "notes/phase89/Persistence/README.md"]
+
+[[barrier]]
+id = "BA-350"
+name = "Discarding two prime residues destroys the slot test"
+category = "information_limitation"
+registry_ids = ["GF-643"]
+expansion_ids = []
+benchmarks = []
+target_property = "Show that no fixed off-base denominator passes forever."
+blocked_mechanism = "Preserve the earlier residues and base power while leaving the last two prime residues unspecified."
+statement = "Admissible synthetic lifts can pass or fail at the same late slot."
+witness_or_bound = "The surviving and failing lifts retain the same partial residue data."
+bypass_conditions = "Use the true final residues with the actual ordered history."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase89/Natural/README.md"]

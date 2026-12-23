@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 919
-count_representation_synthesis = 232
-count_transfer_tool = 203
+total = 942
+count_representation_synthesis = 237
+count_transfer_tool = 209
 count_cancellation_rationalization = 72
-count_limitation = 129
-count_target_constant = 278
+count_limitation = 134
+count_target_constant = 285
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4612,3 +4612,118 @@ reason = "An effective exponent of two for every finite row of a guarded partiti
 id = "LS-77"
 category = "transfer_tool"
 reason = "A restricted denominator bound for the original first class."
+
+[[entry]]
+id = "CC-94"
+category = "target_constant"
+reason = "An initialized discrepancy envelope for seven constants."
+
+[[entry]]
+id = "CC-95"
+category = "target_constant"
+reason = "Explicit future change windows for seven binary expansions."
+
+[[entry]]
+id = "CC-96"
+category = "limitation"
+reason = "A matched history of e with opposite transition densities."
+
+[[entry]]
+id = "CC-97"
+category = "target_constant"
+reason = "Mixed-quality exclusion for initialized logarithm and angle approximations."
+
+[[entry]]
+id = "GF-630"
+category = "limitation"
+reason = "Delayed changes of digit statistics and finite-state horizons."
+
+[[entry]]
+id = "GF-631"
+category = "transfer_tool"
+reason = "Local parity cancellation and separation of two binary suffixes."
+
+[[entry]]
+id = "GF-632"
+category = "limitation"
+reason = "One sparse binary orbit at every approximation quality."
+
+[[entry]]
+id = "GF-633"
+category = "limitation"
+reason = "Normal and collapsing continuations with a common numerical onset."
+
+[[entry]]
+id = "GF-634"
+category = "representation_synthesis"
+reason = "A single computable orbit with every stationary binary law."
+
+[[entry]]
+id = "GF-635"
+category = "transfer_tool"
+reason = "Sharp continuation bounds for overlapping words."
+
+[[entry]]
+id = "GF-636"
+category = "transfer_tool"
+reason = "Propagation from finite ranges to every future cutoff."
+
+[[entry]]
+id = "GF-637"
+category = "target_constant"
+reason = "Certified excess of ones in concatenated binary integers."
+
+[[entry]]
+id = "GF-638"
+category = "target_constant"
+reason = "Arbitrary-window discrepancy in consecutive integer concatenations."
+
+[[entry]]
+id = "GF-639"
+category = "target_constant"
+reason = "Exact upper limit for binary Champernowne discrepancy."
+
+[[entry]]
+id = "GF-640"
+category = "transfer_tool"
+reason = "An arbitrary past followed by a certified arithmetic tail."
+
+[[entry]]
+id = "GF-641"
+category = "limitation"
+reason = "Rigidity of Taylor coefficients and freedom of evaluated digits."
+
+[[entry]]
+id = "GF-642"
+category = "representation_synthesis"
+reason = "Synchronized binary and ternary zero blocks near the separation threshold."
+
+[[entry]]
+id = "GF-643"
+category = "transfer_tool"
+reason = "An initialized prime-slot test for reciprocal-prime rationality."
+
+[[entry]]
+id = "GF-644"
+category = "target_constant"
+reason = "Auditable finite histories in two radices."
+
+[[entry]]
+id = "LS-78"
+category = "representation_synthesis"
+reason = "One terminating selector for all finite lists of powers."
+
+[[entry]]
+id = "LS-79"
+category = "representation_synthesis"
+reason = "Rational polynomial images of the all-degree selector."
+
+[[entry]]
+id = "LS-80"
+category = "representation_synthesis"
+reason = "A guarded sum with effective exponent two for rational functions."
+
+[[entry]]
+id = "LS-81"
+category = "transfer_tool"
+reason = "At most one rational candidate for the original first class."

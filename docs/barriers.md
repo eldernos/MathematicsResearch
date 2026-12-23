@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 346 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 88; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 350 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 89; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 119 |
-| [Limitations of the available information](#information-limitation) | 141 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 120 |
+| [Limitations of the available information](#information-limitation) | 144 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2257,6 +2257,24 @@ The 346 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-625](results.md#gf-625)
 - **Benchmarks:** BF-23
 - **Sources:** [README.md](../notes/phase88/Interpolation/README.md) · [Spacing.md](../notes/phase88/Interpolation/Spacing.md)
+
+<a id="ba-349"></a>
+
+### BA-349 · Dyadic balance leaves intermediate prefixes free to drift
+
+**Evidence:** Paper proof · **Target:** Conclude convergence at all prefix lengths.
+
+**Blocked mechanism.** Check only that empirical frequencies at powers of two converge.
+
+**Statement.** The intermediate counts can have different subsequential limits even with exact dyadic balance.
+
+**Witness or bound.** A block consisting of a run of each digit restores balance at each doubling.
+
+**To bypass.** Obtain estimates on every doubling with control of odd lengths or control partial blocks directly.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-636](results.md#gf-636)
+- **Sources:** [Lean.md](../notes/phase89/Certificates/Lean.md) · [README.md](../notes/phase89/Persistence/README.md)
 
 <a id="information-limitation"></a>
 
@@ -4898,6 +4916,60 @@ The 346 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** No formalization of the obstruction claimed.
 - **Results:** [GF-629](results.md#gf-629)
 - **Sources:** [Avoidance.md](../notes/phase88/Natural/Avoidance.md)
+
+<a id="ba-347"></a>
+
+### BA-347 · Every quality can coexist with collapse
+
+**Evidence:** Paper proof · **Target:** Improve the rate of binary visits by combining the numerical exclusions.
+
+**Blocked mechanism.** Use the separated-tuple exclusions at every quality with no other information.
+
+**Statement.** One computable irrational meets those estimates but has density zero of changes.
+
+**Witness or bound.** The sum of 1/v over exceptions has order d² log² d for fixed multiplier.
+
+**To bypass.** Preserve an arithmetic constraint on joint numerators that this orbit violates.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-632](results.md#gf-632)
+- **Sources:** [README.md](../notes/phase89/Sparse/README.md) · [Replay.md](../notes/phase89/Sparse/Replay.md) · [Lean.md](../notes/phase89/Sparse/Lean.md)
+
+<a id="ba-348"></a>
+
+### BA-348 · The same onset and balanced finite tests permit incompatible tails
+
+**Evidence:** Paper proof · **Target:** Certify future binary balance from measured words and approximation restrictions.
+
+**Blocked mechanism.** Combine any fixed finite menu on a long prefix with uniform numerical onset and constants.
+
+**Statement.** A normal and a collapsing example agree through the entire observation and obey the same exclusion.
+
+**Witness or bound.** Repeating backgrounds preserve the local comparison for every multiplier.
+
+**To bypass.** Use independently verified succession or another invariant restricting the later terms.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-633](results.md#gf-633)
+- **Sources:** [Backgrounds.md](../notes/phase89/Sparse/Backgrounds.md) · [README.md](../notes/phase89/Sparse/README.md)
+
+<a id="ba-350"></a>
+
+### BA-350 · Discarding two prime residues destroys the slot test
+
+**Evidence:** Paper proof · **Target:** Show that no fixed off-base denominator passes forever.
+
+**Blocked mechanism.** Preserve the earlier residues and base power while leaving the last two prime residues unspecified.
+
+**Statement.** Admissible synthetic lifts can pass or fail at the same late slot.
+
+**Witness or bound.** The surviving and failing lifts retain the same partial residue data.
+
+**To bypass.** Use the true final residues with the actual ordered history.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-643](results.md#gf-643)
+- **Sources:** [README.md](../notes/phase89/Natural/README.md)
 
 <a id="actual-restriction"></a>
 

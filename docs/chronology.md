@@ -95,6 +95,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 86](#phase-86) |  | 16 | 10 |
 | [Phase 87](#phase-87) |  | 27 | 15 |
 | [Phase 88](#phase-88) |  | 16 | 11 |
+| [Phase 89](#phase-89) |  | 23 | 12 |
 
 <a id="checkpoint-1"></a>
 
@@ -1142,3 +1143,15 @@ Uniform digit changes and discrepancy for logarithms and angles, joint cubic wor
 **Results:** [CC-87](results.md#cc-87) · [CC-88](results.md#cc-88) · [CC-89](results.md#cc-89) · [CC-90](results.md#cc-90) · [CC-91](results.md#cc-91) · [CC-92](results.md#cc-92) · [CC-93](results.md#cc-93) · [GF-625](results.md#gf-625) · [GF-626](results.md#gf-626) · [GF-627](results.md#gf-627) · [GF-628](results.md#gf-628) · [GF-629](results.md#gf-629) · [LS-74](results.md#ls-74) · [LS-75](results.md#ls-75) · [LS-76](results.md#ls-76) · [LS-77](results.md#ls-77)
 
 **Lean modules first added:** [Phase88Boxes](../NormalityChecker/Phase88Boxes.lean) · [Phase88BoxesWords](../NormalityChecker/Phase88BoxesWords.lean) · [Phase88Discrepancy](../NormalityChecker/Phase88Discrepancy.lean) · [Phase88DiscrepancyControls](../NormalityChecker/Phase88DiscrepancyControls.lean) · [Phase88DiscrepancyExtraction](../NormalityChecker/Phase88DiscrepancyExtraction.lean) · [Phase88DiscrepancyRate](../NormalityChecker/Phase88DiscrepancyRate.lean) · [Phase88DiscrepancyTransfer](../NormalityChecker/Phase88DiscrepancyTransfer.lean) · [Phase88JointBin](../NormalityChecker/Phase88JointBin.lean) · [Phase88JointNormal](../NormalityChecker/Phase88JointNormal.lean) · [Phase88JointResidual](../NormalityChecker/Phase88JointResidual.lean) · [Phase88JointWords](../NormalityChecker/Phase88JointWords.lean)
+
+<a id="phase-89"></a>
+
+## Phase 89
+
+All-qualities sparse and normal histories, calibrated arithmetic persistence, the sharp binary Champernowne limsup and joint powers in Lean.
+
+[notes/phase89](../notes/phase89) · [reviews/phase89](../reviews/phase89)
+
+**Results:** [CC-94](results.md#cc-94) · [CC-95](results.md#cc-95) · [CC-96](results.md#cc-96) · [CC-97](results.md#cc-97) · [GF-630](results.md#gf-630) · [GF-631](results.md#gf-631) · [GF-632](results.md#gf-632) · [GF-633](results.md#gf-633) · [GF-634](results.md#gf-634) · [GF-635](results.md#gf-635) · [GF-636](results.md#gf-636) · [GF-637](results.md#gf-637) · [GF-638](results.md#gf-638) · [GF-639](results.md#gf-639) · [GF-640](results.md#gf-640) · [GF-641](results.md#gf-641) · [GF-642](results.md#gf-642) · [GF-643](results.md#gf-643) · [GF-644](results.md#gf-644) · [LS-78](results.md#ls-78) · [LS-79](results.md#ls-79) · [LS-80](results.md#ls-80) · [LS-81](results.md#ls-81)
+
+**Lean modules first added:** [Phase89Certificate](../NormalityChecker/Phase89Certificate.lean) · [Phase89CertificateControls](../NormalityChecker/Phase89CertificateControls.lean) · [Phase89JointBin](../NormalityChecker/Phase89JointBin.lean) · [Phase89JointNormal](../NormalityChecker/Phase89JointNormal.lean) · [Phase89JointPolynomial](../NormalityChecker/Phase89JointPolynomial.lean) · [Phase89JointResidual](../NormalityChecker/Phase89JointResidual.lean) · [Phase89JointWords](../NormalityChecker/Phase89JointWords.lean) · [Phase89Persistence](../NormalityChecker/Phase89Persistence.lean) · [Phase89PersistenceBinary](../NormalityChecker/Phase89PersistenceBinary.lean) · [Phase89SparseControls](../NormalityChecker/Phase89SparseControls.lean) · [Phase89SparseDistance](../NormalityChecker/Phase89SparseDistance.lean) · [Phase89SparseParity](../NormalityChecker/Phase89SparseParity.lean)

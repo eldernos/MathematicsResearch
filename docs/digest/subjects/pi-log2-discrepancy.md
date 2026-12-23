@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-40 registered results: Kernel-verified 8, Lean-supported paper proof 8, Paper proof 22, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+45 registered results: Kernel-verified 8, Lean-supported paper proof 9, Paper proof 26, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -248,6 +248,38 @@ Assuming Darling’s unrefereed approximation theorem, separated visits give a d
 
 **Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-93) · proof: [phase88/Radices/Angles.md](../../../notes/phase88/Radices/Angles.md), [phase88/PriorArt](../../../notes/phase88/PriorArt/README.md) · benchmark: [BC-08 π](../../constants/bc-08.md)
 
+<a id="cc-94"></a>
+
+### CC-94 · An initialized discrepancy envelope for seven constants
+
+The first forty binary shifts give a permanent contribution to the discrepancy estimate for π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio. The contribution alone shrinks as a fraction of the later sample.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/cc-76-100.md#cc-94) · proof: [phase89/Applications](../../../notes/phase89/Applications/README.md), [phase89/Certificates](../../../notes/phase89/Certificates/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BC-16 e](../../constants/bc-16.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-95"></a>
+
+### CC-95 · Explicit future change windows for seven binary expansions
+
+Every certified initial deficit can be augmented by separated later changes. The arithmetic gives numerical deadlines for all seven constants while leaving open whether a positive fraction of digits change.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/cc-76-100.md#cc-95) · proof: [phase89/Applications/Deadlines.md](../../../notes/phase89/Applications/Deadlines.md), [phase89/Applications](../../../notes/phase89/Applications/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BC-16 e](../../constants/bc-16.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-96"></a>
+
+### CC-96 · A matched history of e with opposite transition densities
+
+The first 64 binary digits of e allow two continuations meeting the tested change windows. One changes almost everywhere in the limit and the other has change density zero.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/cc-76-100.md#cc-96) · proof: [phase89/Applications](../../../notes/phase89/Applications/README.md), [phase89/Sparse/Backgrounds.md](../../../notes/phase89/Sparse/Backgrounds.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+
+<a id="cc-97"></a>
+
+### CC-97 · Mixed-quality exclusion for initialized logarithm and angle approximations
+
+One determinant handles a mixture of stronger and weaker accuracies for ln 2 and π. A smaller allowance for Taylor denominators still leaves the same order of digit-change guarantees.
+
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/cc-76-100.md#cc-97) · proof: [phase89/History](../../../notes/phase89/History/README.md), [phase89/History/Replay.md](../../../notes/phase89/History/Replay.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
 <a id="gf-322"></a>
 
 ### GF-322 · Strict binary upper discrepancy is equivalent to positive lower transition density
@@ -327,3 +359,11 @@ For irrational x in an even base, along unbounded prefixes with discrepancy D te
 In even base b, round bⁱx to integers aᵢ and form the increments aᵢ₊₁−baᵢ. Lower limiting discrepancy is below 1 exactly when, on unbounded prefixes, these differ from every integer of magnitude below (b−1)/2 on a fixed positive fraction of starts, still open for ln 2 and π.
 
 **Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-563) · proof: [phase65/w1-lp-ln2-pi-neon.md](../../../notes/phase65/w1-lp-ln2-pi-neon.md), [phase65/r1-lp-ln2-pi-review-sol.md](../../../notes/phase65/r1-lp-ln2-pi-review-sol.md), [phase65/r1-lp-recheck-sol.md](../../../notes/phase65/r1-lp-recheck-sol.md), [phase65/w2-ex-wlp-astra.md](../../../notes/phase65/w2-ex-wlp-astra.md), [phase65/r2-ex-wlp-review-neon.md](../../../notes/phase65/r2-ex-wlp-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="gf-632"></a>
+
+### GF-632 · One sparse binary orbit at every approximation quality
+
+One computable irrational meets the numerical exclusion at all qualities and still has change density zero with discrepancy tending to one. The exceptional logarithmic lengths attain the predicted order.
+
+**Lean-supported paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-632) · proof: [phase89/Sparse](../../../notes/phase89/Sparse/README.md), [phase89/Sparse/Replay.md](../../../notes/phase89/Sparse/Replay.md), [phase89/Sparse/Lean.md](../../../notes/phase89/Sparse/Lean.md)

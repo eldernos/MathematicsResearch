@@ -2273,3 +2273,15 @@ folders = ["notes/phase88", "reviews/phase88"]
 receipts = ["reviews/phase88/Verification.md"]
 lean_modules = ["Phase88Boxes", "Phase88BoxesWords", "Phase88Discrepancy", "Phase88DiscrepancyControls", "Phase88DiscrepancyExtraction", "Phase88DiscrepancyRate", "Phase88DiscrepancyTransfer", "Phase88JointBin", "Phase88JointNormal", "Phase88JointResidual", "Phase88JointWords"]
 results = ["CC-87", "CC-88", "CC-89", "CC-90", "CC-91", "CC-92", "CC-93", "GF-625", "GF-626", "GF-627", "GF-628", "GF-629", "LS-74", "LS-75", "LS-76", "LS-77"]
+
+[[phase]]
+key = "phase-89"
+kind = "phase"
+number = 89
+title = "Phase 89"
+headline = "All-qualities sparse and normal histories, calibrated arithmetic persistence, the sharp binary Champernowne limsup and joint powers in Lean."
+review = "review/phases/89.html"
+folders = ["notes/phase89", "reviews/phase89"]
+receipts = []
+lean_modules = ["Phase89Certificate", "Phase89CertificateControls", "Phase89JointBin", "Phase89JointNormal", "Phase89JointPolynomial", "Phase89JointResidual", "Phase89JointWords", "Phase89Persistence", "Phase89PersistenceBinary", "Phase89SparseControls", "Phase89SparseDistance", "Phase89SparseParity"]
+results = ["CC-94", "CC-95", "CC-96", "CC-97", "GF-630", "GF-631", "GF-632", "GF-633", "GF-634", "GF-635", "GF-636", "GF-637", "GF-638", "GF-639", "GF-640", "GF-641", "GF-642", "GF-643", "GF-644", "LS-78", "LS-79", "LS-80", "LS-81"]

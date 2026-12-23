@@ -1969,3 +1969,67 @@ inputs = ["Mick Darling, Hexagon 2612.03143v1, Theorem C, unrefereed."]
 input_sources = ["darling-2026-pi"]
 computation = ["notes/phase88/Radices/angles.py"]
 related = ["CC-91"]
+
+[[result]]
+id = "CC-94"
+title = "An initialized discrepancy envelope for seven constants"
+blurb = "The first forty binary shifts give a permanent contribution to the discrepancy estimate for π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio. The contribution alone shrinks as a fraction of the later sample."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "For x among π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio and every N≥40, N(1−D_N) ≥ A₄₀(x)=40(1−U₄₀(x)), with U₄₀ the certified upper extreme discrepancy from the 64 fractional bits. In particular for e, A₄₀=4406147/131072."
+scope = "The proof uses signed interval additivity and a rigorous endpoint enclosure. A statistic of the first 40 shifts does not by itself supply a positive lower transition density or limiting law."
+proof = ["notes/phase89/Applications/README.md", "notes/phase89/Certificates/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Applications/checker.py", "notes/phase89/Certificates/checker.py"]
+
+[[result]]
+id = "CC-95"
+title = "Explicit future change windows for seven binary expansions"
+blurb = "Every certified initial deficit can be augmented by separated later changes. The arithmetic gives numerical deadlines for all seven constants while leaving open whether a positive fraction of digits change."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix", "eventually"]
+status = "paper"
+statement = "For s≥40 a change occurs within fractional digits s+1 through Q(s). Sufficient Q are 20s+65 for ln 2, 13600s+40805 for ln 3, 96s+246 for π, 12000s+36006 for arctan(1/2), 2s+1 for e, and 2s+2 for √2 and the golden ratio. The spaced windows add a term of order at least (log N)² eventually to the lower bound on N(1−D_N)."
+scope = "The formula with the computed initial term holds for every N≥40, even before the first whole future window. The slope and intercept are sufficient and not optimized. Stronger rates in CC-91 have no numerical onset here."
+proof = ["notes/phase89/Applications/Deadlines.md", "notes/phase89/Applications/README.md"]
+inputs = ["Rosser and Schoenfeld, Theorem 12 (3.35), and the Basel sum. The Beukers integral and the Phase 88 angle argument are detailed in the proof."]
+input_sources = []
+computation = ["notes/phase89/Applications/deadlines.py"]
+depends_on = ["CC-94", "CC-87", "GF-469"]
+
+[[result]]
+id = "CC-96"
+title = "A matched history of e with opposite transition densities"
+blurb = "The first 64 binary digits of e allow two continuations meeting the tested change windows. One changes almost everywhere in the limit and the other has change density zero."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "Keeping the 64-bit fractional prefix of e, there are continuations meeting both specified numerical waiting rules with limiting transition densities one and zero, respectively. In the latter case the discrepancy tends to one."
+scope = "These are substituted tails. Even the all-quality exclusion can coexist with the window tests and collapse, by the separate periodic-background comparison."
+proof = ["notes/phase89/Applications/README.md", "notes/phase89/Sparse/Backgrounds.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/Applications/checker.py"]
+related = ["GF-464", "GF-469", "GF-633"]
+
+[[result]]
+id = "CC-97"
+title = "Mixed-quality exclusion for initialized logarithm and angle approximations"
+blurb = "One determinant handles a mixture of stronger and weaker accuracies for ln 2 and π. A smaller allowance for Taylor denominators still leaves the same order of digit-change guarantees."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Under the displayed Phase 88 size, multiplier and spacing conditions at sufficiently large d, a single tuple with equal halves of approximation exponents 1+19/(20d) and 1+21/(20d) is excluded for ln 2 and π. The Taylor denominator allowance at fixed volume ratio is O((1+log F)/v₀)."
+scope = "Uses the same numerator history within the joint estimate. Absolute values discard signs. The remaining numerical implications accept a sparse orbit. No improved leading power or permanent density follows."
+proof = ["notes/phase89/History/README.md", "notes/phase89/History/Replay.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase89/History/check.py"]
+depends_on = ["CC-89"]
+related = ["GF-625", "CC-90"]
