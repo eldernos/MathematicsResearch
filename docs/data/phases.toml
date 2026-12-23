@@ -2270,6 +2270,6 @@ title = "Phase 88"
 headline = "Uniform digit changes and discrepancy for logarithms and angles, joint cubic word frequencies in Lean and an effective exponent of two for a new partition."
 review = "review/phases/88.html"
 folders = ["notes/phase88", "reviews/phase88"]
-receipts = []
+receipts = ["reviews/phase88/Verification.md"]
 lean_modules = ["Phase88Boxes", "Phase88BoxesWords", "Phase88Discrepancy", "Phase88DiscrepancyControls", "Phase88DiscrepancyExtraction", "Phase88DiscrepancyRate", "Phase88DiscrepancyTransfer", "Phase88JointBin", "Phase88JointNormal", "Phase88JointResidual", "Phase88JointWords"]
 results = ["CC-87", "CC-88", "CC-89", "CC-90", "CC-91", "CC-92", "CC-93", "GF-625", "GF-626", "GF-627", "GF-628", "GF-629", "LS-74", "LS-75", "LS-76", "LS-77"]

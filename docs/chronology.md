@@ -1137,7 +1137,7 @@ Superlogarithmic binary returns of rational logarithms, sparse transcendental pr
 
 Uniform digit changes and discrepancy for logarithms and angles, joint cubic word frequencies in Lean and an effective exponent of two for a new partition.
 
-[notes/phase88](../notes/phase88) · [reviews/phase88](../reviews/phase88)
+[notes/phase88](../notes/phase88) · [reviews/phase88](../reviews/phase88) · [receipt Verification.md](../reviews/phase88/Verification.md)
 
 **Results:** [CC-87](results.md#cc-87) · [CC-88](results.md#cc-88) · [CC-89](results.md#cc-89) · [CC-90](results.md#cc-90) · [CC-91](results.md#cc-91) · [CC-92](results.md#cc-92) · [CC-93](results.md#cc-93) · [GF-625](results.md#gf-625) · [GF-626](results.md#gf-626) · [GF-627](results.md#gf-627) · [GF-628](results.md#gf-628) · [GF-629](results.md#gf-629) · [LS-74](results.md#ls-74) · [LS-75](results.md#ls-75) · [LS-76](results.md#ls-76) · [LS-77](results.md#ls-77)
 

@@ -1,5 +1,7 @@
 # Research directions after Phase 88
 
+**[Phase 89 dispatch](phase89-dispatch.md)** · Proposed tests of late statistical changes, the all-qualities sparse orbit, signed history, independent bases and certificates that turn finite initialization into future bounds. Includes continuing work on reciprocal primes, guarded selectors and joint powers.
+
 [Latest evidence](../notes/phase88/Results.md) · [Results digest](digest/README.md) · [Dispatch](phase88-dispatch.md)
 
 1. **Can the actual gaps give a power of N?** The [opposite-basis estimate](../notes/phase88/Interpolation/Spread.md) improves spacing but retains a dimension cost. Compare successive qualities on the same initialized runs and try bounding their total logarithmic length strictly below the single-quality estimate. Stop if the argument also applies to the [filler construction](../notes/phase88/Interpolation/Packing.md). Positive density would require a bounded upper mean of the actual gaps.
