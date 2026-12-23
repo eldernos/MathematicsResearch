@@ -1,0 +1,10 @@
+slots 1, 3..7, 75..79 and first inactive label at 89 OK
+16 unions, affine and repeated coordinates, signed and zero slopes OK
+outward intervals in units of 10^-9
+h=-2
+24 permutations, 4 fibres, |mean|^2 [73246823,73246824] < E|conditional|^2 [549906743,549906744]
+square |mean|^2 [191573544,191573545], frozen [191642484,191642485]
+h=1
+24 permutations, 4 fibres, |mean|^2 [49551662,49551663] < E|conditional|^2 [211245423,211245424]
+square |mean|^2 [38443877,38443878], frozen [38423231,38423232]
+PASS (finite instances only)

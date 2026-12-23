@@ -1,0 +1,78 @@
+== A. B1 sources: hypotheses for the constructed exponents ==
+A.1 exact identity U(D) = 2*sum 1/(5^f 3^(5^f)) on 4 exponent lists; 5^f odd > 1
+A.2 Korobov Thm 1 with p=5, q=3 (coprime), lambda_v = f(v+1), mu_v = 5^lambda_v >= p^lambda_v
+A.3 Bailey-Crandall Thm 4.8 (i) increments nondecreasing from n_0 = 0; (ii) gamma = 2/3:
+    (5^d - 1)^3 >= 5^(2d) checked for 1 <= d <= 200; paper proof for all d >= 1
+A.4 least e with 5^e > 2^65536 is 28225; L(5^e) tabulated exactly
+== B. B1 construction and all-prefix counts ==
+B  log*                   f = 1, 2, 3, 4, 7, 28225  [stops at i=7 (e_i > 200000)]
+B  log* o log*            f = 1, 2, 7  [stops at i=4 (e_i > 200000)]
+B  log* o log* o log*     f = 1, 7  [stops at i=3 (e_i > 200000)]
+B  floor log2 log2        f = 1, 2, 4, 7, 14, 28, 56, ...  [stops at i=19 (e_i > 200000)]
+B  delayed log*           f = 43, 28225  [stops at i=3 (e_i > 200000)]
+B  linear X               f = 1, 2, 3, 4, 5, 6, 7, ...  [i <= 40]
+B  bounded min(log*,4)    f = 1, 2, 3, 4  [stops at i=5 (e_i > 200000)]
+B  bounded 2              f = 1, 2  [stops at i=3 (e_i > 200000)]
+B.1 all-prefix bound d_D(X) <= beta(X): exact at every jump generated below the cap;
+    brute force X <= 200000; a stop is search exhaustion at e <= 200000, not a proof
+    conventions: L(0) = 0 in the compositions; floor log2 log2 X clipped at 0 (0 for X < 4)
+== C. B1 negative controls: bounded budget -> finite D -> rational ==
+C  D=[5]              preperiod   5  period   4  absent from the period, length 2: 00
+C  D=[5, 25]          preperiod  25  period  20  absent from the period, length 3: 000
+C  D=[3, 5, 7]        preperiod   7  period  12  absent from the period, length 3: 000
+C  D=[5, 25, 125, 625] preperiod 625  period 500  absent from the period, length 6: 000000
+C.1 a word absent from the periodic part has limiting frequency 0, though it may occur in the
+    preperiod (00 begins the expansion for D=[5]); so U(D), -U(D) mod 1 are not normal (sign -1 too)
+== D. B2(i): terminating rapid-decay set C_gamma at precision 3^(-4N), N = 3^r ==
+D  r= 1  3*ln2 <= H_r <= 4*ln2
+D  r= 2  5*ln2 <= H_r <= 6*ln2
+D  r= 5  31*ln2 <= H_r <= 32*ln2
+D  r=10  485*ln2 <= H_r <= 486*ln2
+D  r=20  118097*ln2 <= H_r <= 118098*ln2
+D  r=40  6973568801*ln2 <= H_r <= 6973568802*ln2
+D  r=60  411782264189297*ln2 <= H_r <= 411782264189298*ln2
+D.1 A1 envelope: sqrt(3^s/(H_s+s+1)) >= s/4 for 1 <= s <= 400 (paper: all s >= 10)
+    so the proposed schedule is K_r = max(3, floor(r/4)), and K_r <= r/4 for r >= 12
+D.2 K_r(H_r+ln N+1)/N <= 0.00579 at r=12 and <= 0.000000003976 at r=40
+D.3 shell sums: sum_{t<=s} 3^t p_t <= (3/2)3^s ln(y)/y + (ln3/6)3^ceil(s/2), y = s/8-1, 40 <= s <= 300
+    certified as upper bracket of the sum <= lower bracket of the envelope at all 261 values of s
+D.4 deterministic normalized bounds for X in [3^s, 3^(s+1)), s in [40,300]; Lemma 3.4 uses them
+    a.s. only once s-1 >= s_0(omega), adding the finite initial cost C_0(omega) to the upper one:
+    2*envelope / (X lnlnX/lnX) <= 16.813 ;  (mu_{s-1}/2) / (X lnlnX/lnX) >= 0.1533
+== E. B2(ii): the actual LS-22 grouped image Psi ==
+E.1 group-start count K(X) of the actual Psi: exact formula checked for all X <= 400001
+E  r=  1  0.693147 <= H_r/N <= 0.924197   (X - X' = 3)
+E  r=  9  0.335005 <= H_r/N <= 0.335041   (X - X' = 11)
+E  r= 10  0.296502 <= H_r/N <= 0.296515   (X - X' = 12)
+E  r= 20  0.277259 <= H_r/N <= 0.277260   (X - X' = 22)
+E  r= 21  0.277258 <= H_r/N <= 0.277259   (X - X' = 23)
+E  r= 50  0.277258 <= H_r/N <= 0.277259   (X - X' = 52)
+E  r=100  0.277258 <= H_r/N <= 0.277259   (X - X' = 102)
+E  r=160  0.277258 <= H_r/N <= 0.277259   (X - X' = 162)
+E.2 X' = X - c_X with c_X = r + 2 for 1 <= r <= 160; 3 H_r/N > 4/5 for all 1 <= r <= 160, so
+    K_r(H_r+ln N+1)/N > 4/5 whenever K_r >= 3, and sqrt(3^r/(H_r+r+1)) < sqrt(15/4) < 3
+    for 9 <= r <= 160: 0.277258 <= H_r/N <= 0.335041
+    for 21 <= r <= 160: 0.277258 <= H_r/N <= 0.277259 (both endpoints tested at every r)
+    regression r=20: lower bracket 0.277259197965 > 0.277259, upper bracket 0.277259198364 < 0.277260
+E.3 (X/2 - L^2)/L <= K(X) <= (X+1)/(2(L-1)) + floor(log2 X) + L + 2 at six X (L = 5)
+E.4 schedules for Psi, u = L(4*3^r), K = max(3, floor(u/psi(u))), q = phi(K)/K: four samples
+    each of the leading entropy term 2 ln2 K/(L-1) (upper brackets):
+    S1 psi = sqrt u,     phi = ln     : 0.3697 (L=16, K=4), 0.1401 (L=100, K=10), 0.0139 (L=10000, K=100), 0.0014 (L=1000000, K=1000)
+    S2 psi = ln u,       phi = ln     : 0.4621 (L=16, K=5), 0.2941 (L=100, K=21), 0.1505 (L=10000, K=1085), 0.1004 (L=1000000, K=72382)
+    S3 psi = (ln u)^1/4, phi = sqrt ln: 1.1091 (L=16, K=12), 0.9523 (L=100, K=68), 0.7959 (L=10000, K=5740), 0.7191 (L=1000000, K=518690)
+    paper: costs Theta(X ln L/sqrt L), Theta(X (ln L)^2/L), Theta(X (ln L)^(3/4)/L); floors
+    omega(X ln L/L) when q = ln K/K and omega(X/L) for every law of A's family (Prop. 3.6)
+== F. B3 controls ==
+F.1 U(D_i0) + Phi(s) = U(all) - Phi(1-s) on a truncated 5-class partition (16 patterns)
+F.2 (7/8)a_m separation for all 32640 pairs of unions of the first 8 LS-22 groups
+F.3 carry-over rule through 400001: 41640 groups, thin at every observed element; the last group
+    [399993, 399995, 399997, 399999, 400001] is closed (complete)
+    41638 late groups (k >= 1, closed, k+1 >= L(last)), all of size L(last); neighbouring late
+    pairs give count > L(X) (fullness gives every pair on paper); 3 groups straddle a range boundary
+F.4 removing 5 (X <= 20001): LS-22 rule changes only groups 2,3 (range 3); carry-over changes all
+    2500 same-index groups compared (final partial group excluded), each ending strictly later
+F.5 enclosure cutoff c_n: exit inequality rechecked for 20 <= n <= 2000 (separation and dimension
+    are paper proofs); upper box dimension >= ln2/(2 ln3) > 0.3154
+
+checks: 734  failures: 0
+ALL CHECKS PASSED

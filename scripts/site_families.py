@@ -9,6 +9,7 @@ from collections import defaultdict
 
 from catalogue_math import inline_math
 import portal
+import site_reader
 import site_catalogue as cat
 import site_frame
 import site_glossary
@@ -258,12 +259,12 @@ def group_pages(results, base) -> dict:
                     history = []
                 parts.append(f'<section class="lead"><h2 id="{r["id"].lower()}"><a href="../../results/{r["id"].lower()}/index.html">'
                              f'{esc(r["id"])}</a> · {esc(cat.plain(r["title"]))}{" ★" if r.get("principal") else ""}</h2>'
-                             f'<p class="small">{meta}</p>{cat.prose(r["statement"], depth=2, known_ids=known)}</section>')
+                             f'<p class="small">{meta}</p>{site_reader.summary(r)}{cat.prose(r["statement"], depth=2, known_ids=known)}</section>')
                 continue
             mark = (" ★" if r.get("principal") else "") + (" †" if portal.provisional_sources(r, sources) else "")
             history.append(f'<li class="d{min(depth, 4)}">{"improves " if depth else ""}'
                            f'<a href="../../results/{r["id"].lower()}/index.html">{esc(r["id"])}</a> '
-                           f'{esc(cat.plain(r["title"]))}{mark} <span class="small">{meta}</span></li>')
+                           f'{esc(cat.plain(r["title"]))}{mark} <span class="small">{meta}</span>{site_reader.summary(r)}</li>')
         if history:
             parts.append(("<h2>Further results and their history</h2>" if quoted else "")
                          + '<ul class="lineage">' + "".join(history) + "</ul>")

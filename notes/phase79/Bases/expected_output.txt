@@ -1,0 +1,125 @@
+== S1 greedy beta-expansions: zero run versus k_min characterisation ==
+sweep x=sqrt2: below-approximants 54, above-approximants (reflected, A=3) 80, outside window 349
+sweep x=cbrt2: below-approximants 21, above-approximants (reflected, A=3) 62, outside window 216
+exact power base phi: m in window 1..40 (40 values): L=m-1 at r=beta^-m, L=m just below, m-1 just above
+exact power base sqrt2: m in window 2..40 (39 values): L=m-1 at r=beta^-m, L=m just below, m-1 just above
+exact power base cbrt2: m in window 5..40 (36 values): L=m-1 at r=beta^-m, L=m just below, m-1 just above
+exact power base 3/2: m in window 1..40 (40 values): L=m-1 at r=beta^-m, L=m just below, m-1 just above
+exact power base 7/5: m in window 2..40 (39 values): L=m-1 at r=beta^-m, L=m just below, m-1 just above
+exact power base 2: m in window 1..40 (40 values): L=m-1 at r=beta^-m, L=m just below, m-1 just above
+exact-power cases verified: 234
+decimal(12 digits) evaluation of the log formula at r=b^-m, b in {3,5,7}, m=1..60: wrong in 47 of 180 cases; exact comparison wrong in 0
+beta = x: greedy expansion is 10.000... (r = 0, no first nonzero digit), formula undefined, excluded
+necessity of x<beta^2: beta=cbrt2, x=beta+1/2 has integer digits 100; formula gives L= 2 but actual zero run is 7
+necessity of the cap r<beta^2-beta in Lemma 1(3): beta=sqrt2, r=3/5 lies in [beta^-2,beta^-1) but x=beta+r>beta^2: integer digits 100, actual zero run 12 (not m-1=1)
+necessity of x-beta<1: beta=9/5, x=29/10 has integer digits 11 (not 10)
+window x=sqrt2, A=3: lower edge 2^(1/4)=1.1892.. (1.189 fails, 1.190 passes); upper edge A-sqrt(A-x)=1.7407.. (1.74 passes, 1.7408 fails)
+== S2 reflection t -> A - t: naive height comparison ==
+sharp constant K(d,A)=max_j sum_{i>=j} C(i,j)A^(i-j) <= ((A+1)^(d+1)-1)/A, attained by P=1+t+...+t^d (d<=4, A in 3..5)
+exhaustive box check, H(Q)<=K H(P) and H(P)<=K H(Q), degree preserved, content preserved: 13976 polynomials, violations 0
+rational example: alpha=7/5 (5t-7, H=7), A=3: 3-alpha=8/5 (5t-8, H=8); K(1,3)= 4
+  alpha=phi: P=[-1, -1, 1], Q=P(3-t)=[5, -5, 1], Q(3-alpha)=0 exactly, H 1 -> 5
+  alpha=cbrt2: P=[-2, 0, 0, 1], Q=P(3-t)=[25, -27, 9, -1], Q(3-alpha)=0 exactly, H 2 -> 27
+  alpha=sqrt2: P=[-2, 0, 1], Q=P(3-t)=[7, -6, 1], Q(3-alpha)=0 exactly, H 2 -> 7
+  reflected exact powers, beta=3-phi above x=3-phi-phi^-m, working base phi: L=m-1 for m=3..30 (x>1 needs m>=3); 28 cases
+== S3 controls: rational, quadratic, cubic, e, Liouville ==
+rational x=3/2 (lower base beta=(3q-1)/(2q), r=1/(2q), H=(3q-1)/2; upper base A-beta with A=3, same r and b):
+  q=3: L=6, H(lower)=4, H(upper)=5, H(reflected upper)=4, score=1.2451, -log r/log H=1.2925
+  q=5: L=6, H(lower)=7, H(upper)=8, H(reflected upper)=7, score=1.0375, -log r/log H=1.1833
+  q=9: L=7, H(lower)=13, H(upper)=14, H(reflected upper)=13, score=1.0036, -log r/log H=1.1269
+  q=17: L=9, H(lower)=25, H(upper)=26, H(reflected upper)=25, score=1.0783, -log r/log H=1.0955
+  q=33: L=10, H(lower)=49, H(upper)=50, H(reflected upper)=49, score=1.0158, -log r/log H=1.0765
+  q=65: L=12, H(lower)=97, H(upper)=98, H(reflected upper)=97, score=1.0501, -log r/log H=1.0640
+  q=129: L=13, H(lower)=193, H(upper)=194, H(reflected upper)=193, score=0.9952, -log r/log H=1.0552
+  q=257: L=15, H(lower)=385, H(upper)=386, H(reflected upper)=385, score=1.0184, -log r/log H=1.0485
+  q=1025: L=18, H(lower)=1537, H(upper)=1538, H(reflected upper)=1537, score=0.9939, -log r/log H=1.0393
+  q=4097: L=22, H(lower)=6145, H(upper)=6146, H(reflected upper)=6145, score=1.0224, -log r/log H=1.0330
+  q=1048577: L=35, H(lower)=1572865, H(upper)=1572866, H(reflected upper)=1572865, score=0.9946, -log r/log H=1.0202
+  score fluctuates within log(b)/log(H) of -log r/log H, which decreases to 1 (rational x: S_d(x)=1, proof in README); finite measurement only
+quadratic x=sqrt2, d=1, Pell convergents (p^2-2q^2=-1 below, +1 above, A=3):
+  below p/q=1/1: outside window
+  below p/q=41/29: window ok, L=22, H=41, score=2.0514
+  below p/q=1393/985: window ok, L=42, H=1393, score=2.0107
+  below p/q=47321/33461: window ok, L=63, H=47321, score=2.0283
+  below p/q=1607521/1136689: window ok, L=83, H=1607521, score=2.0130
+  above p/q=99/70: window ok, L=20, H=99, score=2.0066
+  above p/q=3363/2378: window ok, L=35, H=3363, score=1.9873
+  above p/q=114243/80782: window ok, L=51, H=114243, score=2.0191
+  above p/q=3880899/2744210: window ok, L=66, H=3880899, score=2.0058
+  scores fluctuate around 2 (mu(sqrt2)=2: Dirichlet and Roth/Liouville, external input); finite table only
+cubic x=cbrt2, d=1: exact convergents of the continued fraction (Q(cbrt2) arithmetic):
+  p/q=4/3 (above): L=5, H=4, H(reflected)=5, score=1.8424
+  p/q=5/4 (below): L=20, H=5, H(reflected)=5, score=2.7729
+  p/q=29/23 (above): L=12, H=29, H(reflected)=40, score=1.9721
+  p/q=34/27 (below): L=31, H=34, H(reflected)=34, score=2.0265
+  p/q=63/50 (above): L=17, H=63, H(reflected)=87, score=2.2727
+  p/q=286/227 (below): L=50, H=286, H(reflected)=286, score=2.0425
+  p/q=349/277 (above): L=21, H=349, H(reflected)=482, score=1.9867
+  p/q=635/504 (below): L=63, H=635, H(reflected)=635, score=2.2555
+  p/q=6064/4813 (below): L=85, H=6064, H(reflected)=6064, score=2.2548
+  p/q=96389/76504 (below): L=107, H=96389, H(reflected)=96389, score=2.1542
+  cf of cbrt2 begins [1, 3, 1, 5, 1, 1, 4, 1] ; w_1^*(cbrt2)=1 by Roth (external)
+  finite search, all primitive real quadratics with 10<=H<=30 (certified lower bounds -log|x-alpha|/log H):
+    (8,5,-19) H=19 exponent>=3.383
+    (27,-11,-29) H=29 exponent>=3.359
+    (13,-14,-3) H=14 exponent>=3.354
+  external: w_2^*(cbrt2)=2 (Davenport-Schmidt 1967 for >=, Liouville for <=), i.e. S_2=3 asymptotically; this finite search does not certify it
+transcendental x=e, d=1 (Euler continued fraction [2;1,2,1,1,4,...]; A=4):
+  k=0 p/q=2/1 (below): L=0, H(alpha)=2, score=0.0000
+  k=2 p/q=8/3 (below): L=3, H(alpha)=8, score=1.4150
+  k=3 p/q=11/4 (above): L=15, H(alpha)=11, score=1.3959
+  k=4 p/q=19/7 (below): L=5, H(alpha)=19, score=1.6956
+  k=5 p/q=87/32 (above): L=30, H(alpha)=87, score=1.6649
+  k=10 p/q=2721/1001 (below): L=16, H(alpha)=2721, score=2.0231
+  k=15 p/q=566827/208524 (above): L=101, H(alpha)=566827, score=1.8923
+  k=20 p/q=410105312/150869313 (below): L=38, H(alpha)=410105312, score=1.9161
+  k=25 p/q=28875761731/10622799089 (above): L=197, H(alpha)=28875761731, score=2.0300
+  k=30 p/q=23624177026682/8690849042711 (below): L=60, H(alpha)=23624177026682, score=1.9485
+  cf of e checked against Euler's pattern for 60 terms by interval arithmetic; mu(e)=2 (Euler; Cohn 2006) is external
+Liouville x=1+sum_{k>=1}10^-k!, d=1, base beta_n = n-th truncation:
+  n=1: H=11, L=48, score=1.9079, -log r/log H >= 1.9204 (certified), heuristic limit n+1=2
+  n=2: H=111, L=132, score=2.9250, -log r/log H >= 2.9335 (certified), heuristic limit n+1=3
+  n=3: H=1110001, L=529, score=3.9661, -log r/log H >= 3.9700 (certified), heuristic limit n+1=4
+  n=4: H=1110001000000000000000001, L=2647, score=4.9894, -log r/log H >= 4.9905 (certified), heuristic limit n+1=5
+  mu=infinity (Liouville 1844/1851, external); table shows growth only
+finite-run control: sqrt2 (degree 2), x_C rational (60 digits), x_B = sqrt2 + 1e-60*Lambda (Liouville perturbation, transcendental):
+  identical zero runs for all 15 Pell bases below sqrt2 with q <= 10^12: [12, 22, 32, 42, 52, 63] ...
+  x_A: S_d=2 (all d>=1); x_C: S_d=1 (all d); x_B: S_2=infinity via translates r_n+sqrt2 (below); none of this is visible in the finite runs
+  translate alpha_1 = 10^-60*lambda_1+sqrt2: L=411, H has 123 digits, score=0.5058, heuristic (60+(n+1)!)/(2(60+n!))=0.5082
+  translate alpha_2 = 10^-60*lambda_2+sqrt2: L=438, H has 125 digits, score=0.5304, heuristic (60+(n+1)!)/(2(60+n!))=0.5323
+  translate alpha_3 = 10^-60*lambda_3+sqrt2: L=558, H has 133 digits, score=0.6348, heuristic (60+(n+1)!)/(2(60+n!))=0.6364
+== S4 restricted families ==
+units t^2-a t+-1 with a root in [1/10,10], |a|<=300 scanned: 37 pairs; max |a| = 10 (proof: |a| <= M+1/delta = 20)
+  nearest unit of degree<=2 to x=sqrt2: distance >= 0.203 (a constant, no sequence approaches x)
+  nearest unit of degree<=2 to x=3/2: distance >= 0.118 (a constant, no sequence approaches x)
+  nearest unit of degree<=2 to x=e: distance >= 0.100 (a constant, no sequence approaches x)
+Q(sqrt2) units +-(1+sqrt2)^k: consecutive ratio 1+sqrt2=2.414..., so every compact subset of (0,inf) contains finitely many
+minimal polynomial of p/q+sqrt2 is q^2 t^2-2pq t+(p^2-2q^2): primitive, disc 8q^4 (irreducible) for 5889 reduced fractions
+counting translates alpha=p/q+sqrt2 in [1,3] with H(alpha)<=T (exponent gamma=1 expected, Borel-Cantelli bound in README):
+  T=100: count=32, count/T=0.3200
+  T=1000: count=307, count/T=0.3070
+  T=10000: count=3051, count/T=0.3051
+  T=100000: count=30557, count/T=0.3056
+translate family alpha=p/q+sqrt2 near x=e (A=4), y=e-sqrt2, p/q the continued-fraction convergents of y:
+  k=1 p/q=4/3 (above): L=15, H(alpha)~10^1, score=1.0625
+  k=2 p/q=13/10 (below): L=5, H(alpha)~10^2, score=0.8978
+  k=3 p/q=30/23 (above): L=32, H(alpha)~10^3, score=1.0976
+  k=4 p/q=193/148 (below): L=11, H(alpha)~10^4, score=1.0043
+  k=27 p/q=553833438751595/424696661328842 (above): L=273, H(alpha)~10^29, score=0.9917
+  k=28 p/q=762008518768112/584331770494819 (below): L=69, H(alpha)~10^29, score=1.0006
+  k=29 p/q=2077850476287819/1593360202318480 (above): L=287, H(alpha)~10^30, score=1.0037
+  matched error: height of the translate vs height of the first rational convergent of e with error <= the translate's error:
+    translate H~10^4 vs rational H~10^3 at error <= 10^-4: log-height ratio 1.534
+    translate H~10^5 vs rational H~10^3 at error <= 10^-6: log-height ratio 1.676
+    translate H~10^8 vs rational H~10^4 at error <= 10^-8: log-height ratio 1.885
+target x=1/3+sqrt2 (quadratic): every alpha=p/q+sqrt2 with p/q!=1/3 has r=|1/3-p/q|>=1/(3q), H~(17/9)q^2: exponent -> 1/2, while d=1 convergents give 2
+  q=1001: exponent log(3q)/log H = 0.5540
+  q=1000001: exponent log(3q)/log H = 0.5276
+  q=1000000001: exponent log(3q)/log H = 0.5185
+== S5 integer-base separation in a non-integer base ==
+fract(phi*fract(3/2)) - fract(phi*3/2) = 2 - phi != 0: the identity shift(n+i) = fract(b^i shift(n)) of Phase78Multipliers.lean:44-50 needs b in Z
+beta=phi, x=phi (irrational), Q=1: for every n in 2..79, (beta+1)|beta^n x - L_(n+1)| = phi^(1-n) < 1, so NO cut n>=2 separates; common_cut's conclusion is false for beta=phi (checked 78 values; all n by phi^(n+1)+(-1/phi)^(n+1)=L_(n+1))
+beta=3/2, Q=2, D=5: y=17/30 gives |2*y-1|<1/5 and |1*(3/2)*y-1|<1/5, but (3/2)*1*1-2*1 = -1/2, nonzero and not in Z; the integer-base step 'det in Z and |det|<1 => det=0' fails (6 such tuples with 0<=a,a'<=12)
+replacement threshold 1/((u+v)Q) for beta=u/v=3/2, Q=2: 34 compatible consecutive pairs found, every one has u q' a - v q a' = 0 (Lemma R)
+a finite zero run, plateau, or absence of separation cannot certify algebraic degree, transcendence, or beta-normality
+ALL CHECKS PASSED

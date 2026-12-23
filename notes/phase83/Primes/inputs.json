@@ -1,0 +1,44 @@
+{
+  "sieve_limit": 16384,
+  "pi_machin_pairs": 14,
+  "trig_taylor_pairs": 10,
+  "dyadic_bits": 96,
+  "crt_single_pair_classes": [5, 6, 7, 8],
+  "dirichlet_pigeonhole_cases": [
+    {"k": 6, "r": 2},
+    {"k": 7, "r": 2},
+    {"k": 8, "r": 3},
+    {"k": 10, "r": 3},
+    {"k": 12, "r": 4}
+  ],
+  "crt_full_pool_witnesses": [
+    {"k": 6, "u": 5, "residues": [32, 9, 24], "min_psi_num": 995, "min_psi_den": 1000, "max_psi1_num": 350, "max_psi1_den": 1000},
+    {"k": 7, "u": 4, "residues": [30, 29, 39, 36], "min_psi_num": 948, "min_psi_den": 1000, "max_psi1_num": 175, "max_psi1_den": 1000},
+    {"k": 8, "u": 14, "residues": [133, 57, 121, 201], "min_psi_num": 980, "min_psi_den": 1000, "max_psi1_num": 310, "max_psi1_den": 1000}
+  ],
+  "coset_parseval_pools": [
+    {"k": 5, "u": 2},
+    {"k": 6, "u": 5},
+    {"k": 7, "u": 4},
+    {"k": 7, "u": 6},
+    {"k": 8, "u": 8},
+    {"k": 8, "u": 14}
+  ],
+  "coupled_factorization_shifts": [
+    {"t": 9, "d": 2, "h": 1},
+    {"t": 17, "d": 2, "h": 1},
+    {"t": 19, "d": 2, "h": 1},
+    {"t": 24, "d": 2, "h": 1},
+    {"t": 31, "d": 3, "h": 1},
+    {"t": 38, "d": 2, "h": 3}
+  ],
+  "escape_classes": [5, 6, 7, 8],
+  "shift_average_classes": [5, 6],
+  "rational_shift_denominators": [
+    {"num": 1, "den": 3},
+    {"num": 2, "den": 5},
+    {"num": 3, "den": 7}
+  ],
+  "fejer_renyi_widths": [2, 3, 4],
+  "level1_counterexample_modulus": 11
+}

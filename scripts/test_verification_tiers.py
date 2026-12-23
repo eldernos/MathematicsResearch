@@ -334,9 +334,9 @@ def literal := "import Invisible"
                 "Audit.lean:10:0: info: theorem_name: [propext,\n Classical.choice,\n Quot.sound]\n")
         with self.assertRaisesRegex(ValueError, "incomplete Phase"):
             runner.validate_axiom_output(full, mode="axioms-full")
-        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(30))
-        full += "Phases 73–77: 30 declarations including generated names.\n"
-        for invalid in (full.replace("Test15.", "Test14."), full.replace("77: 30", "77: 31")):
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(64))
+        full += "Phases 73–86: 64 declarations including generated names.\n"
+        for invalid in (full.replace("Test15.", "Test14."), full.replace("86: 64", "86: 65")):
             with self.assertRaisesRegex(ValueError, "incomplete Phase"):
                 runner.validate_axiom_output(invalid, mode="axioms-full")
         runner.validate_axiom_output(full, mode="axioms-full")
@@ -362,7 +362,8 @@ def literal := "import Invisible"
 
     def test_per_check_timeouts_are_failures_with_partial_output(self):
         repo, _, full = self.plan("full")
-        for check_id, seconds in ((planner.AUDIT, 3600), ("python:unittest", 900)):
+        single_python = next(k for k, entry in full.entries.items() if entry.check.kind == "python")
+        for check_id, seconds in ((planner.AUDIT, 3600), ("python:unittest", 1800), (single_python, 900)):
             with (self.subTest(check=check_id), patch.object(runner, "_USE_PROCESS_GROUPS", False),
                   patch.object(runner.subprocess, "run") as run):
                 check = full.entries[check_id].check

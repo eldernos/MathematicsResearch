@@ -1,0 +1,99 @@
+# Phase 83 · Blind independent challenge A
+
+**ACCEPT the A1 theorem as written and the relative A2 theorem below (Paper proof).** With probability one under the single law below, the field generated over ℚ by the prescribed prefix paths has continuum transcendence degree and Hausdorff and packing dimensions zero. Its irrational elements are precisely its transcendental elements and precisely its absolutely normal elements. A finite tuple in this field is jointly normal in one integer base iff it is jointly normal in every integer base iff its entries together with 1 are ℚ-linearly independent.
+
+Reviewed base `eca1a074bcfb61366b5fab529272bad5f64ad726`, tree `074404c384b5f84be40290abbc08c6943f22f9a9`, verified before editing with `git rev-parse HEAD 'HEAD^{tree}'`. This is a blind AI reconstruction of [dispatch A](../../docs/phase83-dispatch.md) and the [common experiment and A1–A3](../../docs/phase83-fields.md). No Phase 83 builder draft was sought or used. **Cross-model review is not independent human peer review.** No field theorem here is kernel-verified. No benchmark changes.
+
+| Claim | Verdict | Decisive check |
+| --- | --- | --- |
+| A1 path rank, scalar and joint equivalences | ACCEPT | An unused prefix gives the zero column. Every nonconstant rational function on these coordinates passes LS-31. |
+| A1 exclusion of ℓ and optional exclusion of computable irrationals | ACCEPT | The intersection with the fixed ground field is exactly ℚ. |
+| A2 full field outside the ground field | ACCEPT | A rational restriction is either constant in the ground field or transcendental over it and absolutely normal. |
+| A2 joint law | ACCEPT | Test every nonzero integer row landing in the ground field in the requested base. |
+| Extending the A1 equivalences to arbitrary A2 fields | OBSTRUCTED | Even two individually absolutely normal entries outside the ground field can be jointly normal in base 2 and fail in base 3. |
+| Both fields, Hausdorff and packing dimension zero | ACCEPT | Countably many compact images of upper box dimension zero suffice. |
+| Box dimension zero for interval traces | OBSTRUCTED | Both box dimensions are 1 on every nondegenerate bounded interval. |
+| A3 priority for abstract existence | REVISE | The measure version of Mycielski already suffices. Priority for the prescribed series construction remains open. |
+
+## One experiment and two inputs
+
+Fix a countable real field $F$ containing $\ell=\ln 2$, a nonempty compact upper-box-zero $C$, and $C_0=C\cup\{0\}$. Use one [LS-29 law, §§1–2](../../notes/phase81/Partitions/README.md). With $N=3^r$ and $H_r$ the log net size of $C_0$ at radius $3^{-4N}$, take nondecreasing positive integers $K_r\to\infty$ with $K_r\le r/4$ eventually and $K_r(H_r+\log N+1)=o(N)$. In the odd slots of $[N,3N)$ independently permute labels $0,\ldots,w_r-1$ in each full block of width $w_r=\max(1,\lfloor K_r/3\rfloor)$. Label remainder slots from zero in order and label 1 by zero. Write $W_i$ for the sum of $a_m=2/(m3^m)$ over slots with label $i$. These positive sums total $\ell$.
+
+For any bounded integer columns $v_i\in\mathbb Z^d$, set $X=\sum_i v_iW_i$, $p=\ell v_0$, $V=\mathrm{span}_{\mathbb R}\{v_i-v_0\}$ and $A=p+V$. Then $X\in A$. Rational and real difference ranks agree by minors.
+
+* [LS-30, Theorem 5.1 and §6.2](../../notes/phase82/Independence/README.md) gives $\mathrm{trdeg}_F F(X)=\dim V$ and precisely the polynomial relations vanishing on $A$. Here $F(\ell)=F$, and the widths increase weakly to infinity with $w_r^2=o(N)$.
+* [LS-31, §§5–6.1](../../notes/phase82/Nonlinear/README.md) gives absolute normality of $y+f(X)$ for every $y\in C_0$ when $f=R/S$ over $F$, $S|_A\not\equiv0$ and $f|_A$ is nonconstant. The cutoff agreeing with the quotient near the point makes the test defined on every completion. The derivative gap and denominator threshold can be arbitrarily small positive rationals.
+
+Intersect these two simultaneous events for the **same** widths, $F$ and $C$ as in the [Phase 82 combined review, §§1–3, 5](../phase82/ABC-combined-review.md). LS-30 uses buffered orientations. LS-31 can use its own degree descent. Neither argument needs the field corollary, the slower schedule or coefficients from $F(C)$. The finite restriction count for bound $H$ is at most $(2H+1)^{dw_r}$ through shell $r$. Both proofs estimate deterministic restrictions before taking their union. LS-31 also uses finite background nets. Arity, bounds, labels, integer tests, polynomials over $F$ and rational cutoffs range over countable lists. Once the outcome is fixed, substitute the actual patterns, even adaptively. Intersecting one event per path would be invalid. An adaptive field containing $W_0$ would defeat the test $x-W_0$ and an adaptive translation $-W_0$ could give zero.
+
+## The path field
+
+Index the labels by finite binary strings in breadth-first order, including the empty string. For an infinite path take the sum of the classes indexed by all its prefixes. Let $P$ be the set of these sums. Agreement to depth $n$ bounds the change by $\sum_{i\ge2^{n+1}-1}W_i\to0$. Distinct paths select distinct odd subsets since every class occurs. At the first differing odd slot the later tail is less than $a_m/8$ by the ratio bound $a_{m+2}/a_m<1/9$. Thus the map embeds compact Cantor space.
+
+For $d\ge1$ distinct paths choose $n$ beyond every first split and with $2^n>d$. Their depth-$n$ prefixes give columns $e_1,\ldots,e_d$ and any unused string of that length gives 0. Subtracting two columns is allowed since $(v_i-v_0)-(v_j-v_0)=v_i-v_j$. The root column itself is all ones. Even if a shallower level is exhausted the deeper witnesses work. Thus $A=\mathbb R^d$. LS-30 gives independence over $F$ of every such tuple, so $P$ is a transcendence basis of $K_0=\mathbb Q(P)$ over ℚ of size continuum.
+
+Every field expression uses finitely many paths. Gather their distinct union, substitute repeated variables and combine valid divisions to get $R/S$ over ℚ. A nonzero formal denominator then cannot vanish at the tuple. Constants alone need no paths. If $R=cS$ formally, a nonzero coefficient of $S$ identifies $c$ as a rational coefficient ratio. Otherwise the value is transcendental even over $F$. Indeed evaluation embeds $F(T)$ for the distinct variables, and a nonconstant fraction cannot satisfy a nonzero univariate polynomial over $F$. Factoring the polynomial over an algebraic closure would force $R-\alpha S=0$ for one root, again a constant ratio. LS-31 with $y=0$ gives absolute normality independently of this algebraic conclusion. Rationals, including zero, have finite fractional orbits in each integer base. This proves the scalar equivalence and $K_0\cap F=\mathbb Q$.
+
+**Hostile expressions.** At distinct paths $u,v$, $(u^2-v^2)/(u-v)=u+v$ passes and $(u-v)/(u-v)=1$ fails normality. At $u=v$ both displayed quotients are undefined. Their simplified extensions give $2u$ and 1 only if evaluated as new representatives. A repeated generator also gives $u-u=0$. Neither formal cancellation nor cross multiplication assigns a value to division by zero. Distinct paths can approach each other, so $1/(u-v)$ has no global bound. Countably many pole cutoffs suffice and give no uniform rate across these tests. More directly, at any finite horizon distinct paths can make $u-v$ so small that all its phases at frequency 1 are arbitrarily close to 1 in a fixed base.
+
+In particular $\ell\notin K_0$ since $\ell\in F$ is irrational (indeed transcendental by Hermite–Lindemann, **External input**, [Eberl, AFP outline, 26 October 2026, §7, corollary on complex logarithms](https://isa-afp.org/browser_info/current/AFP/Hermite_Lindemann/outline.pdf), with $e^\ell=2\ne1$). A single complementary pair would already put $\ell$ in the field. Infinite limits are no field operation. Also $\sqrt2\notin K_0$ by the scalar theorem, regardless of $F$.
+
+Choose $F$ generated by $\ell$ and all computable reals before drawing. Countably many programs and finite field expressions suffice. Then $K_0$ contains no computable irrational. This even rules out computable labeling for this strengthened choice. A computable labeling and the all-zero path would make its path sum computable by truncation with the explicit odd tail. This does not settle effectivity for smaller prescribed fields.
+
+## The full pattern field
+
+Let $K_1$ be generated over $F$ by all bounded integer pattern sums. For any finite list of elements collect all their input patterns in one $X$. Select a basis of differences as columns of $U$ of rank $k$. Inverting a nonsingular row minor after projecting to its rows gives a rational $B$ with $BU=I_k$. Then
+
+~~~math
+t=B(X-p),\qquad X=p+Ut,\qquad F(X)=F(t).
+~~~
+
+By LS-30 the $k$ entries of $t$ are algebraically independent over $F$. For $k=0$ all inputs are already in $F$. Substitute $p+UT$ in each fraction with valid denominator. The restricted denominator is a nonzero polynomial, equivalently it is nonzero at $t$. A constant restriction lies in $F$ by coefficient comparison. Every other restriction is transcendental over $F$ by the same factorization argument and absolutely normal after every translation in $C_0$ by LS-31. Transcendence here concerns the **untranslated** value. A denominator such as $x_1+x_2-\ell$ on an exhaustive pair fails before any digit test. The field has transcendence degree continuum over $F$ since it contains $P$ and lies in ℝ.
+
+The first invalid inference in transplanting A1 is that an irrational value has nonconstant restriction. Constants now run through $F$, even for ambiently nonconstant polynomials. If $\sqrt2\in F$ it is exempt, and otherwise it cannot belong to $K_1$ since it is algebraic over $F$. A real closure in ℝ necessarily contains $\sqrt2$. LS-31 on rational functions alone gives no extension to algebraic branches. Neither named constant gets a digit conclusion.
+
+## Joint tests and counterexamples
+
+For $z\in\mathbb R^s$, $s\ge1$, joint normality in integer base $b\ge2$ means uniform distribution of $b^nz$ modulo one. By [Kuipers and Niederreiter, Uniform Distribution of Sequences, Wiley 1974, Ch. 1 §6, p. 48, Theorems 6.2–6.3, (6.2)](https://math.rice.edu/~michael/teaching/426_Spr14/Kuipers_Nied_UD.pdf#page=64) (**External input**), this is equivalent to scalar base-$b$ normality of every $h\cdot z$, $0\ne h\in\mathbb Z^s$. Indeed all nonzero multiples of each row are also tested. Starting at zero and taking fractional parts of negative entries cause no change. The empty tuple is vacuous on the one-point torus.
+
+* In $K_0$, a nonzero integer row lands in ℚ precisely when its combined fraction on the common distinct paths is a formal constant in ℚ. Such a row exists iff $1,z_1,\ldots,z_s$ are dependent over ℚ, by clearing denominators in the relation. If $h\cdot z=a/q$, $q>0$, the character for $qh$ is identically 1 in every base. Otherwise all rows pass in every base. Both $(u,u)$ and $(u,u+1/3)$ fail despite normal marginals. Conversely $(u,u^2)$ passes despite polynomial dependence.
+* In $K_1$, let $L=\{h\in\mathbb Z^s:h\cdot z\in F\}$. These are exactly the rows with constant restriction in the common affine coordinates. Joint normality in base $b$ holds iff **each** $h\in L\setminus\{0\}$ gives a base-$b$ normal scalar. For every base replace that test by absolute normality. Rows outside $L$ pass automatically. Testing just a basis of $L$ for marginal normality would lose combinations.
+* For nonempty complementary classes of labels the pair is $(u,\ell-u)$. On its line the sum is $\ell$ and the product is $u(\ell-u)$, nonconstant. A row $(a,b')$ gives $(a-b')u+b'\ell$, so precisely the diagonal rows remain. The pair is independent together with 1 over ℚ, yet joint normality in a given base is equivalent to normality of $\ell$ there. This is an unresolved test, **not** a demonstrated failure of normality.
+* For an actual counterexample choose $F$ containing all computable reals. [Becher and Slaman, On the Normality of Numbers in Different Bases, arXiv:1311.0333v1, Theorem 2 and §4.2](https://arxiv.org/pdf/1311.0333v1) (**External input**) gives a computable $\xi$ normal in base 2 and nonnormal in base 3. Take the decidable singleton $\{2\}$ among minimal representatives, which include 2 and 3. For $u\in P$, both $u,u+\xi$ are outside $F$. Only rows $(a,-a)$ land in $F$, giving $-a\xi$. Thus the pair is jointly normal in base 2 and fails in base 3, even with 1 and the entries ℚ-linearly independent. The scalar $\xi$ also refutes irrationality implying absolute normality here, and $\sqrt2$ refutes irrationality implying transcendence.
+
+## Dimension audit
+
+Work in the sup metric. For a fixed integer $H\ge1$ the set $E_H$ of sums with coefficients in $[-H,H]\cap\mathbb Z$ is compact by continuity on the compact sequence space, using the summable uniform majorant $HW_i$. For $m<3N$ at most $w_r=O(r)$ labels occur by monotonicity, including early all-remainder shells. The odd tail from $3N$ is at most $(9/8)a_{3N}=3\cdot3^{-3N}/(4N)$. Thus for $\delta_r=3^{-3N}$ the binary sums have at most $2^{w_r}$ cylinders of diameter at most $\delta_r$. For $E_H$ the count is at most $(2H+1)^{w_r}$ and the diameter at most $2H$ times the tail, hence at most $\delta_r$ eventually. Fix $H$ **before** counting. No finite alphabet serves all patterns at once.
+
+For $\delta_{r+1}\le\delta<\delta_r$ use the next cover. For fixed $d$ the log covering number of $E_H^d$ is at most $dw_{r+1}\log(2H+1)=O_{H,d}(r+1)$ against $\log(1/\delta)\ge3N\log 3$. The same argument with alphabet size 2 covers $P^d$. This proves upper box dimension zero for the products directly.
+
+On either compact product take the closed piece $|S|\ge1/j$ for a polynomial denominator and positive integer $j$. On a bounding cube let $L_R,L_S$ be polynomial Lipschitz constants and $M_R=\sup|R|$. At two points of the piece, subtract fractions to get
+
+~~~math
+|R(x)/S(x)-R(y)/S(y)|
+\le (j L_R+j^2 M_R L_S)\|x-y\|_\infty .
+~~~
+
+This handles opposite denominator signs. A segment between the points may cross a pole. Each compact image still has upper box dimension zero. Take the countable union over arity, polynomial pairs over ℚ or $F$, $j$, and for $K_1$ also $H$, including constants. This covers exactly the respective fields. Each piece has zero Hausdorff measure in every positive dimension by its covers. For packing, at exponent $s>0$ disjoint balls centered on the piece with radii in $(2^{-n-1},2^{-n}]$ number at most $O(2^{ns/2})$ by the box bound at scale $2^{-n-2}$. Their $s$-cost summed over $n\ge m$ tends to zero. Thus each piece has zero packing premeasure, and the countable cover gives zero packing measure. Both dimension conclusions descend to interval traces. For $a<b$ both traces contain the rationals in $[a,b]$, so finite closed-ball covers cover the entire interval by closure. Lower and upper box dimensions are 1. A singleton trace has at most one point.
+
+## Priority and advice for A and G
+
+**Suggested title** · *Absolute normality of irrational elements in a field generated by Taylor subsums of ln 2.* The short proof is to use the unused prefix and the unit columns for full rank, apply LS-30 and LS-31 to finite rational functions, then apply Weyl to their integer combinations. Keep the dimension argument separate. Avoid “a field of absolutely normal numbers”, “all subsums”, any claim of uniform convergence over coefficients, and any suggestion of a computable example.
+
+**Formal corollary not stated, for abstract existence.** The strongest overlap I verified is the measure version of Mycielski. [Todorcevic, Introduction to Ramsey Spaces, Princeton 2010, §6.6, Theorem 6.40 and (6.71), p. 159](https://www.cs.umd.edu/~gasarch/COURSES/752/S26/BOOKS/IntroRamseySpaces.pdf#page=168) states countably many null relations of varying finite arities, for increasing tuples (include every permutation). [Hirschfeldt, Jockusch and Schupp, author manuscript, Theorem 2.13, p. 11](https://www.math.uchicago.edu/~drh/Papers/Papers/metric.pdf#page=11) explicitly gives all ordered distinct tuples in a Cantor copy for countably many measure-one relations on unit cubes. Both give proof sketches. I checked the [1967 journal record](https://doi.org/10.4064/fm-61-2-165-169) but could not retrieve the original article. The [1964 category theorem, Theorem 1](https://matwbn.icm.edu.pl/ksiazki/fm/fm55/fm55112.pdf) alone does not convert null exceptions into meager ones.
+
+Here is the reduction, even allowing the fixed translations. For uniform $x$ modulo one, fixed integers $b\ge2$ and $h\ne0$, and fixed $y$, the phases $\exp(2\pi i h b^n(x+y))$ over a finite prefix are martingale differences in reverse order. Write $h=b^v h_0$ with $b\nmid h_0$. Reveal the base-$b$ digits of $x$ from the tail, adding digit $n+v+1$ at step $n$. Its independent uniform choices average the phase to zero. For either real component the conditional exponential moment at $t$ is at most $\cosh t\le e^{t^2/2}$ by convexity. Thus the probability the modulus of the length-$M$ mean exceeds $\epsilon$ is at most $4e^{-M\epsilon^2/4}$. A $b^{-2M}$ net of $C_0$ costs $\exp(o(M))$ and changes the mean by at most $2\pi |h|b^{-M}$. Summability and countably many tests give a conull Borel set of $x$ working for all translations.
+
+Extend this set periodically to ℝ. Exclude zeros of nonzero polynomials over $F$ and, for each nonconstant rational function over $F$, poles and the inverse image of the exceptional null set. These are null in each cube. The polynomial zero sets are null by induction and Fubini. Some partial of the fraction has nonzero polynomial numerator in characteristic zero. Off its zero set and the poles one can locally use the fraction as a coordinate, with countably many inverse charts locally Lipschitz. This proves the null pullback. Mycielski now gives an unconstrained perfect family passing all finite tests. Thin it to a compact binary subtree with $2^n$ disjoint nested intervals at level $n$ of lengths at most $2^{-n^2}$, possible by perfectness. Interpolation using level $n+1$ gives upper box dimension zero. The arguments above yield even the abstract A1 field with the computability exclusion and translated digit law.
+
+That argument does not locate the generators in any prescribed Taylor partition. Ambient null exceptions could contain the entire subsum set. The specific advantage is the **whole prescribed path family** and the relative law for **all bounded patterns of that same partition**, with no perfect-subset extraction. I checked the [Phase 82 priority comparison](../../notes/phase82/Priority/README.md), public web and arXiv leads on normal fields, lineability, algebrability, simultaneous normality, polynomial and rational images, and Mycielski on 21 December 2026. No exhaustive citation-index or MathSciNet/zbMATH review. Priority remains **Open**. No source files retained.
+
+## Finite controls
+
+**Finite certificate only.** Via `ssh -o BatchMode=yes hail` in a private `mktemp -d` directory, Python 3.14.4 under `python3 -I -B` and `python3 -I -B -O` with explicit failures and byte-identical output by `cmp`. Cleanup succeeded on exit. The temporary check used no builder files.
+
+* All 2,516 subsets of one to four of the 16 depth-four prefixes supplied zero and every unit column. Using all 16 at that level gave only columns summing to 1.
+* Of 360 nonzero rows in $[-9,9]^2$, precisely 18 were constant on $(t,7-t)$ for integer $0\le t\le7$, all diagonal. The 7 is a finite affine test value.
+* For $R=x$, $S=x-y$, grid $\{0,1/12,\ldots,1\}^2$ and $j=1,\ldots,5$, all 17,536 unordered pairs on the respective pieces passed the exact rational bound $j+2j^2$, including opposite signs.
+
+These checks establish no infinite assertion. The next editorial check is to keep the ground-field row test adjacent to any statement about exhaustive pairs.

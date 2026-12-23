@@ -1,0 +1,7 @@
+coefficients: 6 rows, 1..4096, zeros [0, 0, 0, 1024, 1024, 0], scaled prefixes k=1,2,5 OK
+reject changed sign: squarefree-plus g(4)=-2, odd-squarefree-plus g(2)=-1
+offset extraction: 1114 aligned words, k,n=1..4 OK
+reject omitted offset: zero mass 1 vs 1/2
+reject unrestricted phase grid on stride two: residues {1} vs {1,2} mod 3
+zero model error, sample error 1/2 at N=2,100,10000
+CC-68: conditional budget 3/2000 < 159613/100000000; no arithmetic rate

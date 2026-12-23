@@ -129,8 +129,11 @@ class CatalogueTests(unittest.TestCase):
         self.assertIn("<noscript>", self.pages["search/index.html"])
         # The declaration index carries one optional script: it sends old #decl- and #module- links to module pages.
         self.assertEqual(self.markup["declarations/index.html"].scripts, ["redirect.js"])
+        self.assertEqual(self.markup["reader/index.html"].scripts, ["../assets/reader-data.js", "../assets/reader.js"])
         self.assertFalse(any(m.scripts for path, m in self.markup.items()
-                             if path not in ("search/index.html", "declarations/index.html")))
+                             if path not in ("search/index.html", "declarations/index.html", "reader/index.html")))
+        self.assertEqual({r["id"]: r["summary"] for r in self.records if r["type"] == "result"},
+                         {r["id"]: r["blurb"] for r in self.results})
         self.assertNotIn("statement", self.records[0])
         self.assertIn("result:OP-01", self.text["text"])
 

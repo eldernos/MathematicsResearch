@@ -1,0 +1,11 @@
+CRT swap-mask period=12673 shifts=[0, 9, 18] joint-near=51/12673 populated-masks=64 q=1-short-joint-near=0/24
+BA-332 width=8 shifts=0..9 max-terminal-gap=4096/18209 first-far-deeper=(0, 14, 1, 227, 229) terminal-slots=3 grid=11
+orbit CRT width=8 shifts=387 clean-pools=8 energy<=1=10/387 blocks-with-return=1/26 max-low-per-block=10
+BA-332 width=10 shifts=0..11 max-terminal-gap=61440/350239 first-far-deeper=(0, 17, 1, 547, 557) terminal-slots=3 grid=22
+orbit CRT width=10 shifts=1507 clean-pools=16 energy<=1=0/1507 blocks-with-return=0/80 max-low-per-block=0
+orbit h=1 d=1 width=8 shifts=90 clean-pools=8 energy<=1=0/90 blocks-with-return=0/6 max-low-per-block=0
+orbit h=8 d=511 width=8 shifts=270 clean-pools=8 energy<=1=0/270 blocks-with-return=0/18 max-low-per-block=0
+orbit h=3 d=840 width=10 shifts=247 clean-pools=16 energy<=1=0/247 blocks-with-return=0/13 max-low-per-block=0
+full matching width=8 prefix=14 primes=(227, 229, 233, 239) permutations=24 shifts=15
+coupling width=5 mode-lag-shift identities=2400 partial-end-cuts=2096
+PASS (finite certificate)

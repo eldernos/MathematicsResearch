@@ -44,6 +44,8 @@ from urllib.parse import unquote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import check_external_inputs as external  # noqa: E402  (register of preprint sources)
 import lean_units  # noqa: E402  (build units of the Lean library)
+import reader_schema  # noqa: E402  (plain-language `blurb` field of the result registry)
+import reader_digest  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "https://github.com/eldernos/MathematicsResearch"
@@ -412,6 +414,7 @@ def build_results(results, papers, manifest, figures, ckpt, sources=None, groups
     fig_by_slug = {f["slug"]: f for f in figures}
     out = [GENERATED_NOTE.format(src="docs/registry/*.toml"),
            "# Curated result index\n",
+           "[Read short summaries and follow the proof links](digest/README.md)\n",
            "Each result has a permanent identifier. Its entry gives the statement, the exact scope, the Lean "
            "declarations, a human-readable proof, the manuscript and the kind of evidence. Identifiers follow the "
            "mathematics, not the file layout: when a declaration moves, the identifier stays. Earlier, weaker "
@@ -539,6 +542,7 @@ def build_groups(results, groups, sources=None):
         by_group[r.get("group")].append(r)
     out = [GENERATED_NOTE.format(src="docs/data/groups.toml and docs/registry/*.toml"),
            "# Results by subject\n",
+           "[Browse short summaries by subject](digest/README.md#subjects)\n",
            "Every registered result belongs to one of the subject groups below, chosen by what the result is about. "
            "The groups follow the portfolio of the [running review](../review/Review.html). A group is a reading aid "
            "and changes no statement; the [result index](results.md) gives each statement, its scope and its "
@@ -1120,7 +1124,7 @@ def build_status_block(results, entries, phases):
     latest, as_of = facts["latest"], facts["as_of"]
     parts = [f"{facts['results']} registered results ([by subject](docs/groups.md), [index](docs/results.md))",
              f"{facts['declarations']:,} Lean theorems and lemmas ([directory](docs/theorems.md))",
-             f"{facts['preprints']} preprints posted on alphaXiv ([papers](#research-papers))",
+             f"{facts['preprints']} preprints in the archived alphaXiv ledger ([papers](#research-papers))",
              f"research through {latest['title']} ([chronology](docs/chronology.md))"]
     if as_of:
         parts.append(f"benchmark statuses as of {as_of} ([benchmarks](docs/benchmarks/progress.md))")
@@ -2332,6 +2336,7 @@ def derived(refresh_checkpoint: bool):
         "docs/data/checkpoint.json": json.dumps(ckpt, indent=1) + "\n",
     }
     files.update(build_constants(results))
+    files.update(build_digest_pages(results, papers, manifest, sources, groups, phases))
     files.update(build_superseded_notices())
     for folder, p in card_folders(phases).items():
         files[f"{folder}/README.md"] = build_phase_card(folder, p, results)
@@ -2355,8 +2360,21 @@ def derived(refresh_checkpoint: bool):
     return files
 
 
+def build_digest_pages(results, papers, manifest, sources, groups, phases):
+    """Build the short reading routes from the same records as the full index."""
+    return reader_digest.build_digest(
+        results, groups, phases,
+        resolve=lambda name: resolve(name, manifest),
+        provisional=lambda r: provisional_text(r, sources),
+        paper_of=lambda rid: paper_of(rid, papers),
+        benchmarks=reader_digest.benchmark_records(*load_benchmarks()))
+
+
 def cmd_build(_args):
-    for path, text in derived(True).items():
+    files = derived(True)
+    for path in reader_digest.remove_stale(files, ROOT):
+        print(f"removed {path}")
+    for path, text in files.items():
         p = ROOT / path
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -2856,7 +2874,15 @@ def cmd_check(args):
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             errors.append(f"{path} is stale. Run python3 scripts/portal.py build")
     ids = check_registry(errors, warnings)
+    blurb_errors, blurb_warnings, _ = reader_schema.check_root(ROOT, strict=args.require_blurbs)
+    errors.extend(f"blurb: {e}" for e in blurb_errors)
+    warnings.extend(f"blurb: {w}" for w in blurb_warnings)
     registered = load_registry()[0]
+    errors.extend(reader_digest.check_digest(
+        {p: t for p, t in files.items() if p.startswith(reader_digest.DIGEST_DIR + "/")},
+        registered, load_groups(), load_phases(), root=ROOT, strict=args.require_blurbs))
+    errors.extend(f"{path}: stale generated page. Run python3 scripts/portal.py build"
+                  for path in reader_digest.stale_files(files, ROOT))
     check_index_fields(registered, errors)
     check_group_leading(registered, errors)
     check_phases(ids, errors)
@@ -2914,6 +2940,8 @@ def main(argv=None):
     c = sub.add_parser("check")
     c.add_argument("--strict", action="store_true", help="fail on missing manuscript files")
     c.add_argument("--skip-figures", action="store_true")
+    c.add_argument("--require-blurbs", "--strict-blurbs", action="store_true",
+                   help="every result needs a plain-language blurb, whatever docs/data/blurb-coverage.toml says")
     l = sub.add_parser("link")
     l.add_argument("id")
     l.add_argument("--commit")

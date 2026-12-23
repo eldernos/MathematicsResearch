@@ -96,6 +96,16 @@ import NormalityChecker.Phase75Product
 import NormalityChecker.Phase77Original
 import NormalityChecker.Phase77Score
 import NormalityChecker.Phase77Tag
+import NormalityChecker.Phase78Multipliers
+import NormalityChecker.Phase78PrimeBlocks
+import NormalityChecker.Phase79GridRuns
+import NormalityChecker.Phase79LambertTransfer
+import NormalityChecker.Phase79TailsTransfer
+import NormalityChecker.Phase80LambertObservables
+import NormalityChecker.Phase80PrimeOrder
+import NormalityChecker.Phase81AnalyticDeform
+import NormalityChecker.Phase81JointTails
+import NormalityChecker.Phase81RatesTransfer
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

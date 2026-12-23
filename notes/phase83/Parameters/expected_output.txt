@@ -1,0 +1,29 @@
+== 0. self-scan and logarithm brackets
+ln2 in [0.69, 0.70], ln3 in [1.09, 1.10]; ln n bracketed by bit length
+== A. Hermite cutoff g_a (C^2 reciprocal patch on |s| < a)
+g_a(s) = h(s/a)/a, h = 3s - 3s^3 + s^5; |g_a| <= (5/4)/a, |g_a'| <= 3/a^2, |g_a''| <= 7/a^3
+== B. nets of the rapid-decay set C_R = {sum_j sigma_j 3^(-j^2)} and of C_R^k
+k=1 r=10  log N(C^k,3^-4N)/log 3^4N <= 1.322e-3
+k=1 r=20  log N(C^k,3^-4N)/log 3^4N <= 5.438e-6
+k=1 r=40  log N(C^k,3^-4N)/log 3^4N <= 9.210e-11
+k=5 r=10  log N(C^k,3^-4N)/log 3^4N <= 6.608e-3
+k=5 r=20  log N(C^k,3^-4N)/log 3^4N <= 2.719e-5
+k=5 r=40  log N(C^k,3^-4N)/log 3^4N <= 4.605e-10
+== C. one shell-failure exponent per test under (S): parameters cost (k+1)H_r
+r=40  K=10 w=3  half-margin passes for k <= 1215, half-margin lost for k >= 1233
+r=60  K=15 w=5  half-margin passes for k <= 47872751, half-margin lost for k >= 48566560
+r=80  K=20 w=6  half-margin passes for k <= 2120128602652, half-margin lost for k >= 2150855104141
+r=40  K(H_r+log N+1)/N <= 4.016e-9
+r=80  K(H_r+log N+1)/N <= 2.304e-18
+r=400  K(H_r+log N+1)/N <= 5.271e-94
+== D. direct entropy cross-check: P(W_i in Sigma) = 0 under (S); S_0 control
+r=2 w=3  27 label-0 shell sums, min gap / (2*3^-4N) >= 6.223e4
+r=3 w=3  19683 label-0 shell sums, min gap / (2*3^-4N) >= 7.152e12
+r=40  K H_r(S_0)/N >= 2.300e0   log N(S_0,3^-4N)/log 3^4N <= 4.820e-1
+r=80  K H_r(S_0)/N >= 4.599e0   log N(S_0,3^-4N)/log 3^4N <= 3.613e-1
+r=400  K H_r(S_0)/N >= 1.045e1   log N(S_0,3^-4N)/log 3^4N <= 1.314e-1
+r=4000  K H_r(S_0)/N >= 1.657e1   log N(S_0,3^-4N)/log 3^4N <= 1.953e-2
+== E. exact polynomial identities for the descent over F(C)
+== F. windows and net errors
+checks: 128  failures: 0
+ALL CHECKS PASSED

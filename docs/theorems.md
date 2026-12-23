@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 5336 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 5867 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 490 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 946 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2151 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2226 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -3045,6 +3045,637 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase77Repair.computableSets_countable`](../NormalityChecker/Phase77Repair.lean#L535) | Computable subsets of `ℕ` form a countable set. |
 | [`Phase77Repair.odd_sets_uncountable`](../NormalityChecker/Phase77Repair.lean#L547) [LS-19](results.md#ls-19) | Uncountably many free choices: nonempty sets of odd labels. |
 | [`Phase77Repair.computable`](../NormalityChecker/Phase77Repair.lean#L577) [LS-19](results.md#ls-19) | **Computable inputs.** One all-thin partition makes every computable bounded nonconstant integer pattern and every computable nonempty proper union normal… |
+
+### Phase79GridRuns
+
+[`NormalityChecker/Phase79GridRuns.lean`](../NormalityChecker/Phase79GridRuns.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase79GridRuns.digit_zero_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L44) [LS-23](results.md#ls-23) | Lemma 3.3, including a terminating expansion at the grid point. |
+| [`Phase79GridRuns.digit_two_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L56) [LS-23](results.md#ls-23) | Lemma 3.3, borrowing one unit when the signed residual is negative. |
+| [`Phase79GridRuns.digit_ne_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L70) [LS-23](results.md#ls-23) | Neither sign allows a one in the run. |
+| [`Phase79GridRuns.count_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L80) [LS-23](results.md#ls-23) | All occurrences of digit one in the prefix must start before the cut. |
+| [`Phase79GridRuns.freq_one_of_grid`](../NormalityChecker/Phase79GridRuns.lean#L92) [LS-23](results.md#ls-23) | The finite frequency estimate following Lemma 3.3. |
+| [`Phase79GridRuns.scale_bounds`](../NormalityChecker/Phase79GridRuns.lean#L101) [LS-23](results.md#ls-23) | The next block starts beyond this block, and the leading squares precede both cuts. |
+| [`Phase79GridRuns.slot_gap`](../NormalityChecker/Phase79GridRuns.lean#L111) [LS-23](results.md#ls-23) | Every slot up to the block's last possible index leaves more than a quarter of its squared index between its leading place and the first cut. |
+| [`Phase79GridRuns.adjacent_ratio`](../NormalityChecker/Phase79GridRuns.lean#L118) [LS-23](results.md#ls-23) | Only the lower envelope at the current index and the upper envelope at the next index are needed, including when crossing a block boundary. |
+| [`Phase79GridRuns.phase_add_bound`](../NormalityChecker/Phase79GridRuns.lean#L129) [LS-24](results.md#ls-24) | Lemma 4.2, before reducing the perturbation modulo one. |
+| [`Phase79GridRuns.phase_add_turn_bound`](../NormalityChecker/Phase79GridRuns.lean#L135) [LS-24](results.md#ls-24) | Integer frequencies permit removing the nearest integer, even across a carry. |
+| [`Phase79GridRuns.weyl_mean_add_bound`](../NormalityChecker/Phase79GridRuns.lean#L144) [LS-24](results.md#ls-24) | The finite Cesàro estimate of Lemma 4.2 for the two complex Weyl means. |
+| [`Phase79GridRuns.digit_mass_weight`](../NormalityChecker/Phase79GridRuns.lean#L157) [LS-24](results.md#ls-24) | Theorem 4.3, the exact contribution of one unit of mass at place `p`. |
+| [`Phase79GridRuns.digit_mass_weight_le_half`](../NormalityChecker/Phase79GridRuns.lean#L167) [LS-24](results.md#ls-24) | Mass at or before the cutoff costs at most one half per unit. |
+| [`Phase79GridRuns.digit_mass_weight_le_tail`](../NormalityChecker/Phase79GridRuns.lean#L174) [LS-24](results.md#ls-24) | Mass beyond the cutoff is discounted geometrically. |
+| [`Phase79GridRuns.digit_mass_sum_le`](../NormalityChecker/Phase79GridRuns.lean#L181) [LS-24](results.md#ls-24) | Theorem 4.3 for a finite set of places. |
+| [`Phase79GridRuns.turn_sum_le_digit_mass`](../NormalityChecker/Phase79GridRuns.lean#L200) [LS-24](results.md#ls-24) | Theorem 4.3, finite-support version of the circle-distance estimate. |
+
+### Phase80SelectorWindow
+
+[`NormalityChecker/Phase80SelectorWindow.lean`](../NormalityChecker/Phase80SelectorWindow.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase80SelectorWindow.upperCut_sub_three_mul`](../NormalityChecker/Phase80SelectorWindow.lean#L48) [LS-25](results.md#ls-25) | The consecutive-cut identity `u_{n-3K} = l_n`: along a progression of spacing `3K` each upper field is contained in the next lower field. |
+| [`Phase80SelectorWindow.upperCut_sub_three_mul_nat`](../NormalityChecker/Phase80SelectorWindow.lean#L54) | Natural-number form of the consecutive-cut identity. |
+| [`Phase80SelectorWindow.three_mul_le_pow`](../NormalityChecker/Phase80SelectorWindow.lean#L62) | `3 r ≤ 3 ^ r`, the only growth estimate that the shell containments use. |
+| [`Phase80SelectorWindow.lowerCut_ge`](../NormalityChecker/Phase80SelectorWindow.lean#L73) | The lower cut lies above `3 ^ r / 2` at every index `n ≥ 3 ^ r`, for `4 K ≤ r`. |
+| [`Phase80SelectorWindow.upperCut_lt`](../NormalityChecker/Phase80SelectorWindow.lean#L82) | The upper cut lies below `3 ^ (r + 1)` at every index `n < 3 ^ (r + 1)`. |
+| [`Phase80SelectorWindow.cuts_in_shell`](../NormalityChecker/Phase80SelectorWindow.lean#L91) | Both cuts stay inside the shell: `3 ^ r / 2 ≤ l_n` and `u_n < 3 ^ (r + 1)` whenever `3 ^ r ≤ n < 3 ^ (r + 1)` and `K ≤ r / 4`. |
+| [`Phase80SelectorWindow.retained_eq_window`](../NormalityChecker/Phase80SelectorWindow.lean#L107) | The retained set is the set of odd integers in `(l_n, n - r]`. |
+| [`Phase80SelectorWindow.retained_odd`](../NormalityChecker/Phase80SelectorWindow.lean#L113) |  |
+| [`Phase80SelectorWindow.retainedIndex_mem`](../NormalityChecker/Phase80SelectorWindow.lean#L117) |  |
+| [`Phase80SelectorWindow.retainedIndex_injective`](../NormalityChecker/Phase80SelectorWindow.lean#L123) |  |
+| [`Phase80SelectorWindow.exists_retainedIndex`](../NormalityChecker/Phase80SelectorWindow.lean#L128) |  |
+| [`Phase80SelectorWindow.mem_retained_iff`](../NormalityChecker/Phase80SelectorWindow.lean#L137) | Characterisation by offsets: `m = s - j` with `0 ≤ j < 2K` and `j ≡ s + 1 (mod 2)`. |
+| [`Phase80SelectorWindow.retained_eq_image`](../NormalityChecker/Phase80SelectorWindow.lean#L147) | The retained set is the image of `Fin K` under the parametrisation. |
+| [`Phase80SelectorWindow.retainedIndex_bijOn`](../NormalityChecker/Phase80SelectorWindow.lean#L154) [LS-25](results.md#ls-25) | The odd integers in `(s - 2K, s]` are in bijection with `Fin K`. |
+| [`Phase80SelectorWindow.card_retained`](../NormalityChecker/Phase80SelectorWindow.lean#L162) [LS-25](results.md#ls-25) | Exactly `K` odd integers lie in `(s - 2K, s]`. |
+| [`Phase80SelectorWindow.retained_mem_range`](../NormalityChecker/Phase80SelectorWindow.lean#L168) | Shell crossing: every retained index at `n ∈ [3 ^ r, 3 ^ (r + 1))` lies in `[3 ^ (r - 1), 3 ^ (r + 1))`. |
+| [`Phase80SelectorWindow.retained_mem_shell`](../NormalityChecker/Phase80SelectorWindow.lean#L192) | The two shells: every retained index lies in shell `r - 1` or shell `r`. |
+| [`Phase80SelectorWindow.tailSum_bounds`](../NormalityChecker/Phase80SelectorWindow.lean#L242) [LS-25](results.md#ls-25) | Tail bound for `0 ≤ ε ≤ 1`: `0 ≤ ∑_{m > u} ε_m 2/(m 3^m) ≤ 1 / ((u + 1) 3^u)`. |
+| [`Phase80SelectorWindow.scaled_tail_le`](../NormalityChecker/Phase80SelectorWindow.lean#L286) | A2, first inequality: `3^n ∑_{m>u} ε_m 2/(m 3^m) ≤ 3^(n-u)/(u+1)` for `u ≤ n`. |
+| [`Phase80SelectorWindow.scaled_tail_window`](../NormalityChecker/Phase80SelectorWindow.lean#L300) [LS-25](results.md#ls-25) | A2: at `u_n = n - r + K` with `3 ^ r ≤ n` and `4 K ≤ r`, the scaled tail is at most `3 ^ (r - K) / (u_n + 1) ≤ 2 · 3 ^ (-K)`. |
+| [`Phase80SelectorWindow.norm_sq_bernoulliFactor`](../NormalityChecker/Phase80SelectorWindow.lean#L323) | The squared modulus is `1 - 4 p (1 - p) sin²(π z)`. |
+| [`Phase80SelectorWindow.norm_bernoulliFactor_le`](../NormalityChecker/Phase80SelectorWindow.lean#L349) | The exponential bound for `0 ≤ p ≤ 1/2`: `\|1 - p + p e(z)\| ≤ exp(-p sin²(π z))`. |
+| [`Phase80SelectorWindow.norm_prod_bernoulliFactor_le`](../NormalityChecker/Phase80SelectorWindow.lean#L366) [LS-25](results.md#ls-25) | The product over a finite index set: if `p₀ ≤ p m ≤ 1/2` on `S` and `p₀ ≥ 0`, then `\|∏_{m∈S} (1 - p_m + p_m e(z_m))\| ≤ exp(-p₀ ∑_{m∈S} sin²(π z_m))`. |
+| [`Phase80SelectorWindow.norm_phase_net_le`](../NormalityChecker/Phase80SelectorWindow.lean#L380) [LS-25](results.md#ls-25) | The phase Lipschitz bound at a scale `h b^n`: `\|e(h b^n (y - U)) - e(h b^n (y₀ - U))\| ≤ 2π \|h\| b^n \|y - y₀\|`. |
+| [`Phase80SelectorWindow.norm_phase_net_le_of_scale`](../NormalityChecker/Phase80SelectorWindow.lean#L391) [LS-26](results.md#ls-26) | The net comparison of A4: if `b^n ≤ 3^(3N)` and `\|y - y₀\| ≤ 3^(-4N)`, the phases differ by at most `2π\|h\| 3^(-N)`. |
+| [`Phase80SelectorWindow.windowBase_even`](../NormalityChecker/Phase80SelectorWindow.lean#L417) |  |
+| [`Phase80SelectorWindow.windowBase_step`](../NormalityChecker/Phase80SelectorWindow.lean#L422) [LS-26](results.md#ls-26) | The base point advances by at least `4K` over a step `8 K α` with `α > 1/2`. |
+| [`Phase80SelectorWindow.windowBase_step_three`](../NormalityChecker/Phase80SelectorWindow.lean#L434) | Moving-window nesting: `B(x + 8Kα) - B(x) ≥ 3K`. |
+| [`Phase80SelectorWindow.windowBase_cut_nesting`](../NormalityChecker/Phase80SelectorWindow.lean#L442) [LS-26](results.md#ls-26) | Moving-window nesting of the cuts: `B(x + 8Kα) - 2K ≥ B(x) + K`, so the upper cut at `x` is at most the lower cut at `x + 8Kα`. |
+| [`Phase80SelectorWindow.retained_of_even`](../NormalityChecker/Phase80SelectorWindow.lean#L449) [LS-26](results.md#ls-26) | For an even base point the retained odd indices are `B - (2 i + 1)`, `i < K`. |
+| [`Phase80SelectorWindow.card_retained_windowBase`](../NormalityChecker/Phase80SelectorWindow.lean#L461) [LS-26](results.md#ls-26) | The exact odd count of the moving window: `{B - (2 i + 1) : i < K}` has `K` elements and is the set of odd integers in `(B - 2K, B]`. |
+| [`Phase80SelectorWindow.norm_sum_range_le_of_shells`](../NormalityChecker/Phase80SelectorWindow.lean#L500) | A4, passage to all prefixes: if every shell `[3^r, 3^(r+1))` with `r ≥ R₀` has all of its partial sums of norm at most `δ 3^r`, then for every `M ≥ 3^R₀`… |
+| [`Phase80SelectorWindow.eventually_norm_mean_le`](../NormalityChecker/Phase80SelectorWindow.lean#L529) | The `limsup` form: with `ε > 0`, eventually `‖(1/M) ∑_{n<M} f n‖ ≤ (3/2) δ + ε`. |
+| [`Phase80SelectorWindow.tendsto_norm_mean_of_shells`](../NormalityChecker/Phase80SelectorWindow.lean#L557) [LS-25](results.md#ls-25) | If shell sums are eventually at most `δ 3^r` for every `δ > 0`, the Cesàro means tend to zero in norm. |
+
+### Phase81BlockPartitions
+
+[`NormalityChecker/Phase81BlockPartitions.lean`](../NormalityChecker/Phase81BlockPartitions.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81BlockPartitions.normSq_sum_eq_sum_sum`](../NormalityChecker/Phase81BlockPartitions.lean#L54) [LS-29](results.md#ls-29) | The squared modulus of a finite complex sum as a double sum of real inner products. |
+| [`Phase81BlockPartitions.sum_powersetCard_normSq`](../NormalityChecker/Phase81BlockPartitions.lean#L65) [LS-29](results.md#ls-29) | The ordered-pair identity for `s`-subsets of `Fin w`: a point lies in `C(w-1, s-1)` of them and an ordered pair of distinct points in `C(w-2, s-2)`. |
+| [`Phase81BlockPartitions.avg_normSq_powersetCard`](../NormalityChecker/Phase81BlockPartitions.lean#L151) [LS-29](results.md#ls-29) | The normalised form for unit vectors: for a uniform `s`-subset `S` of `Fin w`, `E \|s⁻¹ ∑_{j ∈ S} z j\|² = \|μ\|² + ((w - s) / (s (w - 1))) (1 - \|μ\|²)` with `μ =… |
+| [`Phase81BlockPartitions.exists_frequent_value`](../NormalityChecker/Phase81BlockPartitions.lean#L231) [LS-29](results.md#ls-29) | A coefficient vector with entries in `[-H, H]` has a value that occurs at least `w / (2 H + 1)` times (pigeonhole over the `2 H + 1` possible values). |
+| [`Phase81BlockPartitions.sampling_loss_lt`](../NormalityChecker/Phase81BlockPartitions.lean#L257) [LS-29](results.md#ls-29) | The strict reciprocal loss bound of Proposition 3.3: if `w ≤ (2 H + 1) f`, then `(w - (f + 1)) / ((f + 1) (w - 1)) < (2 H + 1) / w`. |
+| [`Phase81BlockPartitions.shellLabel_lt`](../NormalityChecker/Phase81BlockPartitions.lean#L279) [LS-29](results.md#ls-29) |  |
+| [`Phase81BlockPartitions.shellLabel_inj_of_div_eq`](../NormalityChecker/Phase81BlockPartitions.lean#L287) [LS-29](results.md#ls-29) | Two slots in the same block with the same label coincide. |
+| [`Phase81BlockPartitions.card_shellLabel_block`](../NormalityChecker/Phase81BlockPartitions.lean#L308) [LS-29](results.md#ls-29) | Every full block contains each label exactly once. |
+| [`Phase81BlockPartitions.card_shellLabel_le`](../NormalityChecker/Phase81BlockPartitions.lean#L351) [LS-29](results.md#ls-29) | A label occurs at most `N / w + 1` times among the first `N` slots. |
+| [`Phase81BlockPartitions.exists_block_in_window`](../NormalityChecker/Phase81BlockPartitions.lean#L369) [LS-29](results.md#ls-29) | A window of `K ≥ 3 w` consecutive slots starting at `a` contains a block `[j w, j w + w)` aligned to the grid of multiples of `w`. |
+| [`Phase81BlockPartitions.two_mul_sum_Ico_pow_three`](../NormalityChecker/Phase81BlockPartitions.lean#L382) | The geometric sum `2 ∑_{a ≤ t < b} 3 ^ t + 3 ^ a = 3 ^ b`. |
+| [`Phase81BlockPartitions.sum_div_le_div_sum`](../NormalityChecker/Phase81BlockPartitions.lean#L391) | A sum of floors is at most the floor of the sum. |
+| [`Phase81BlockPartitions.shell_sum_le`](../NormalityChecker/Phase81BlockPartitions.lean#L399) [LS-29](results.md#ls-29) | The count of one class in the first `r` shells: `∑_{t ≤ r} (3 ^ t / w_t + 1)` is at most `r + (3 ^ (j + 1) - 3) / 2 + (3 ^ (r + 1) - 3 ^ (j + 1)) / (2… |
+| [`Phase81BlockPartitions.slot_partition`](../NormalityChecker/Phase81BlockPartitions.lean#L451) [LS-28](results.md#ls-28) | A slot `i` of the full-block region `[0, (N / w) w)` lies in exactly one block `[q w, (q + 1) w)` with `q < N / w`, and a slot outside the region lies in none. |
+| [`Phase81BlockPartitions.complete_block_retained`](../NormalityChecker/Phase81BlockPartitions.lean#L470) [LS-28](results.md#ls-28) | A complete block of width `w` lies inside the retained window of the moving cut `windowBase r x`: if the window starts at slot `a` of the odd shell origin… |
+| [`Phase81BlockPartitions.grid_endpoints`](../NormalityChecker/Phase81BlockPartitions.lean#L495) [LS-28](results.md#ls-28) | Rounding two endpoints `a ≤ b ≤ K` down to the grid `i K / J`, `0 ≤ i ≤ J`: the grid points `i ≤ j` lie below the endpoints and the total rounding loss is at… |
+| [`Phase81BlockPartitions.selected_prefix`](../NormalityChecker/Phase81BlockPartitions.lean#L549) [LS-28](results.md#ls-28) | The number of blocks `q < N / w` whose chosen slot `q w + pick q` lies in the prefix `[0, j)` is between `min (N / w) (j / w)` and `min (N / w) (⌈j / w⌉)`. |
+
+### Phase82ExposureMartingale
+
+[`NormalityChecker/Phase82ExposureMartingale.lean`](../NormalityChecker/Phase82ExposureMartingale.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase82ExposureMartingale.exposure_injective`](../NormalityChecker/Phase82ExposureMartingale.lean#L152) |  |
+| [`Phase82ExposureMartingale.freeSlots_exposure`](../NormalityChecker/Phase82ExposureMartingale.lean#L156) |  |
+| [`Phase82ExposureMartingale.exists_perm_exposure_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L171) | Every injection of the exposed labels extends to a permutation. |
+| [`Phase82ExposureMartingale.card_stab`](../NormalityChecker/Phase82ExposureMartingale.lean#L184) |  |
+| [`Phase82ExposureMartingale.card_fibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L198) | **Fibre count (`LS-29` §3, Lemma 3.1 proof).** Over each injective placement of the exposed labels there are exactly `\|A\|!` permutations. |
+| [`Phase82ExposureMartingale.exists_perm_image_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L223) | Two `s`-subsets of `Fin w` differ by a permutation. |
+| [`Phase82ExposureMartingale.card_imageFibre_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L241) |  |
+| [`Phase82ExposureMartingale.card_imageFibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L263) | **Uniformity of the free slots.** Each `\|A\|`-subset of the slots is the image `σ(A)` of exactly `\|A\|! |
+| [`Phase82ExposureMartingale.card_freeSlots`](../NormalityChecker/Phase82ExposureMartingale.lean#L291) |  |
+| [`Phase82ExposureMartingale.sum_perm_image`](../NormalityChecker/Phase82ExposureMartingale.lean#L310) | **Exact averaging over permutations (`LS-29` §3, Lemma 3.1(i)).** A functional of the image `σ(A)` of the unexposed labels, summed over all permutations, is… |
+| [`Phase82ExposureMartingale.sum_perm_exposure`](../NormalityChecker/Phase82ExposureMartingale.lean#L334) | **Exposure (`LS-29` §3, Lemma 3.1(i)–(ii)).** A functional of the free slots `σ(A)`, summed over all permutations, is `\|A\|!` times the sum over injective… |
+| [`Phase82ExposureMartingale.sum_injections`](../NormalityChecker/Phase82ExposureMartingale.lean#L354) | **Exposure then uniform subset.** Summing a functional of the free slots over the injective placements of the exposed labels gives `(w - \|A\|)!` times the sum… |
+| [`Phase82ExposureMartingale.card_injections_mul`](../NormalityChecker/Phase82ExposureMartingale.lean#L370) | The number of injective placements: `\|A\|! |
+| [`Phase82ExposureMartingale.apply_mem_freeSlots`](../NormalityChecker/Phase82ExposureMartingale.lean#L381) |  |
+| [`Phase82ExposureMartingale.mem_fibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L391) |  |
+| [`Phase82ExposureMartingale.swap_mul_mem_fibre`](../NormalityChecker/Phase82ExposureMartingale.lean#L395) |  |
+| [`Phase82ExposureMartingale.card_fibre_apply`](../NormalityChecker/Phase82ExposureMartingale.lean#L415) | **Conditional uniformity of one hidden label (`LS-29` §3, Lemma 3.1(ii)).** Given the exposed placement `g`, the slot of a hidden label `ℓs ∈ A` is uniform on… |
+| [`Phase82ExposureMartingale.sum_fibre_apply`](../NormalityChecker/Phase82ExposureMartingale.lean#L451) | The sum over a fibre of a function of the slot of one hidden label. |
+| [`Phase82ExposureMartingale.norm_slotPhase`](../NormalityChecker/Phase82ExposureMartingale.lean#L482) |  |
+| [`Phase82ExposureMartingale.norm_exposedFactor`](../NormalityChecker/Phase82ExposureMartingale.lean#L485) |  |
+| [`Phase82ExposureMartingale.phase_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L492) | **`LS-29` Lemma 3.1(iii), pointwise.** On the fibre over `g`, the phase factors as the unit `Ξ_g` times the phase `ζ^d` at the slot of the hidden label `ℓs`,… |
+| [`Phase82ExposureMartingale.sum_fibre_phase`](../NormalityChecker/Phase82ExposureMartingale.lean#L528) | **`LS-29` Lemma 3.1(iii), summed over a fibre.** |
+| [`Phase82ExposureMartingale.avg_normSq_perm`](../NormalityChecker/Phase82ExposureMartingale.lean#L548) | **Second moment of the exposed average over all permutations** (`LS-29` §3, Lemma 3.1(i) with Lemma 3.2): for unit vectors `z` and `A` of size `s ≥ 1`, the… |
+| [`Phase82ExposureMartingale.loss_core`](../NormalityChecker/Phase82ExposureMartingale.lean#L569) | The sampling loss coefficient of `Phase81BlockPartitions.sampling_loss_lt`, absorbed into `(2H+1)/w`: if `s = f + 1 ≤ w` and `w ≤ (2H+1) f`, then for `x ≥ 0`,… |
+| [`Phase82ExposureMartingale.avg_normSq_perm_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L588) | **Strict loss bound for the exposed average** (`LS-29` §3, Proposition 3.3, second step): if `\|A\| = f + 1` and `w ≤ (2H+1) f`, the permutation mean of `\|s⁻¹… |
+| [`Phase82ExposureMartingale.sq_avg_norm_powersetCard_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L604) | **The same bound over the subsets.** The uniform average over the `s`-subsets of `\|s⁻¹ ∑_{j ∈ S} z_j\|` has square at most `\|μ\|² + (2H+1)/w` (Cauchy–Schwarz,… |
+| [`Phase82ExposureMartingale.sum_phase_eq`](../NormalityChecker/Phase82ExposureMartingale.lean#L635) | Summing the phase over all permutations, exposure first (`LS-29` Lemma 3.1 summed). |
+| [`Phase82ExposureMartingale.norm_avg_phase_sq_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L658) | **The conditional modulus (`LS-29` §3, Proposition 3.3), finite form.** Let `σ` be a uniform permutation of the labels `0, …, w-1`, `c` integer coefficients,… |
+| [`Phase82ExposureMartingale.exists_exposure_data`](../NormalityChecker/Phase82ExposureMartingale.lean#L728) | **The choices of `LS-29` §3 (independent of `σ`).** A nonconstant coefficient vector with entries in `[-H, H]` has a most frequent value `a` of multiplicity… |
+| [`Phase82ExposureMartingale.norm_avg_phase_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L754) [LS-31](results.md#ls-31) | **Finite conditional modulus for a bounded nonconstant pattern** (`LS-29` §3, Proposition 3.3, kernel-verified for permutations of `Fin w`). |
+| [`Phase82ExposureMartingale.hasCondSubgaussianMGF_of_bdd_condExp_zero`](../NormalityChecker/Phase82ExposureMartingale.lean#L790) |  |
+| [`Phase82ExposureMartingale.hasSubgaussianMGF_of_abs_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L822) | Hoeffding's lemma for `\|X\| ≤ M` and `E X = 0`, with the parameter normalised to `M ^ 2`. |
+| [`Phase82ExposureMartingale.azuma_real`](../NormalityChecker/Phase82ExposureMartingale.lean#L843) | **Azuma–Hoeffding for bounded martingale differences** (real, one-sided). |
+| [`Phase82ExposureMartingale.azuma_real_abs`](../NormalityChecker/Phase82ExposureMartingale.lean#L854) | Two-sided real Azuma–Hoeffding. |
+| [`Phase82ExposureMartingale.azuma_complex`](../NormalityChecker/Phase82ExposureMartingale.lean#L885) [LS-31](results.md#ls-31) | **Azuma–Hoeffding for complex martingale differences with `‖Y i‖ ≤ M`.** If every `Y i` is `ℱ i`-measurable, `E Y 0 = 0` and `E[Y (i + 1) \| ℱ i] = 0`, then… |
+| [`Phase82ExposureMartingale.integrable_of_norm_le_one`](../NormalityChecker/Phase82ExposureMartingale.lean#L979) |  |
+| [`Phase82ExposureMartingale.centered_norm_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L984) |  |
+| [`Phase82ExposureMartingale.condExp_centered`](../NormalityChecker/Phase82ExposureMartingale.lean#L994) |  |
+| [`Phase82ExposureMartingale.integral_centered`](../NormalityChecker/Phase82ExposureMartingale.lean#L1006) |  |
+| [`Phase82ExposureMartingale.class_azuma`](../NormalityChecker/Phase82ExposureMartingale.lean#L1018) | **One residue class is an Azuma–Hoeffding martingale.** If `Z n` is `𝒢_{u n}`-measurable with `‖Z n‖ ≤ 1`, `l` is nondecreasing and `u n ≤ l (n + S)` (the… |
+| [`Phase82ExposureMartingale.exists_class_prefix_of_norm_le`](../NormalityChecker/Phase82ExposureMartingale.lean#L1056) | **Progression splitting, deterministic part.** If a prefix sum `∑_{n < t} f n` has modulus at least `ε > 0`, then for some last element `m < t` the partial… |
+| [`Phase82ExposureMartingale.shell_failure_bound`](../NormalityChecker/Phase82ExposureMartingale.lean#L1124) | **The shell failure bound** (`LS-29` (5.2)): the union over a finite index type `Λ` (net points and restrictions), over all prefixes `t ≤ L` of the shell, and… |
+| [`Phase82ExposureMartingale.shell_failure_bound_paper`](../NormalityChecker/Phase82ExposureMartingale.lean#L1181) [LS-31](results.md#ls-31) | **The shell failure bound (5.2) of `LS-29` §5, in the paper's parameters.** Take progressions of step `S = 8K` over the `4N + 1` retained observations of a… |
+
+### Phase82Extensions
+
+[`NormalityChecker/Phase82Extensions.lean`](../NormalityChecker/Phase82Extensions.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase82Extensions.odd_tail_le`](../NormalityChecker/Phase82Extensions.lean#L76) [LS-30](results.md#ls-30) | Every selected tail after slot `k` is at most one eighth of its weight. |
+| [`Phase82Extensions.first_mismatch_gap`](../NormalityChecker/Phase82Extensions.lean#L90) [LS-30](results.md#ls-30) | The first differing bit controls the distance, independently of all later bits. |
+| [`Phase82Extensions.binary_subsum_injective`](../NormalityChecker/Phase82Extensions.lean#L110) [LS-30](results.md#ls-30) |  |
+| [`Phase82Extensions.block_separation_le`](../NormalityChecker/Phase82Extensions.lean#L121) [LS-30](results.md#ls-30) | A1. |
+| [`Phase82Extensions.block_separation_boundary`](../NormalityChecker/Phase82Extensions.lean#L132) |  |
+| [`Phase82Extensions.buffered_orientation_unique`](../NormalityChecker/Phase82Extensions.lean#L147) [LS-30](results.md#ls-30) | A3. |
+| [`Phase82Extensions.frozen_taylor`](../NormalityChecker/Phase82Extensions.lean#L196) [LS-31](results.md#ls-31) | B2. |
+| [`Phase82Extensions.projected_label_gap`](../NormalityChecker/Phase82Extensions.lean#L233) [LS-31](results.md#ls-31) | B3. |
+| [`Phase82Extensions.exists_column_mode`](../NormalityChecker/Phase82Extensions.lean#L248) [LS-31](results.md#ls-31) | B3. |
+| [`Phase82Extensions.hermite_boundary`](../NormalityChecker/Phase82Extensions.lean#L297) [LS-31](results.md#ls-31) | B0(5). |
+| [`Phase82Extensions.sampling_loss_sharp_le`](../NormalityChecker/Phase82Extensions.lean#L308) [LS-32](results.md#ls-32) | C1 (2.3). |
+| [`Phase82Extensions.sampling_gamma_bounds`](../NormalityChecker/Phase82Extensions.lean#L326) [LS-32](results.md#ls-32) | C1 (2.2)–(2.3). |
+| [`Phase82Extensions.sampling_loss_single_exception`](../NormalityChecker/Phase82Extensions.lean#L355) [LS-32](results.md#ls-32) | With just one exception the free slots form the entire block. |
+| [`Phase82Extensions.chunk_normSq_pairs`](../NormalityChecker/Phase82Extensions.lean#L360) [LS-32](results.md#ls-32) | C2. |
+| [`Phase82Extensions.chunk_normSq_lag_sum`](../NormalityChecker/Phase82Extensions.lean#L374) [LS-32](results.md#ls-32) | C2. |
+| [`Phase82Extensions.prefix_norm_le_complete_chunks`](../NormalityChecker/Phase82Extensions.lean#L408) [LS-32](results.md#ls-32) | C2 (3.8). |
+
+### Phase82MovingWindow
+
+[`NormalityChecker/Phase82MovingWindow.lean`](../NormalityChecker/Phase82MovingWindow.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase82MovingWindow.round_interval`](../NormalityChecker/Phase82MovingWindow.lean#L62) | Rounding may collapse an interval. |
+| [`Phase82MovingWindow.moving_sum_le`](../NormalityChecker/Phase82MovingWindow.lean#L87) | The total moving loss for a finite set of starts. |
+| [`Phase82MovingWindow.energy_le`](../NormalityChecker/Phase82MovingWindow.lean#L125) |  |
+| [`Phase82MovingWindow.energy_eq_cos`](../NormalityChecker/Phase82MovingWindow.lean#L131) | The trigonometric expansion uses ordered pairs, including the diagonal. |
+| [`Phase82MovingWindow.integral_energy_int`](../NormalityChecker/Phase82MovingWindow.lean#L153) | Orthogonality on any integral number of periods with integer endpoints. |
+| [`Phase82MovingWindow.integral_energy_scale`](../NormalityChecker/Phase82MovingWindow.lean#L181) | Real-frequency substitution with oriented limits, valid for either sign. |
+| [`Phase82MovingWindow.integral_energy_scale_le`](../NormalityChecker/Phase82MovingWindow.lean#L188) | Package B. |
+| [`Phase82MovingWindow.exists_mesh_step`](../NormalityChecker/Phase82MovingWindow.lean#L207) | Dirichlet's approximation with even numerator. |
+| [`Phase82MovingWindow.mesh_remainder`](../NormalityChecker/Phase82MovingWindow.lean#L237) | The fractional representative on a progression equals the actual Phase 80 cut remainder, including when the sample hits a reset exactly. |
+| [`Phase82MovingWindow.stationary_width`](../NormalityChecker/Phase82MovingWindow.lean#L254) | The band `\|A log 3 - 1/v\| ≤ ε` on [1,3] has diameter at most `18 ε`. |
+| [`Phase82MovingWindow.stationary_count`](../NormalityChecker/Phase82MovingWindow.lean#L267) | Any finite collection of stationary samples in a residue mesh. |
+| [`Phase82MovingWindow.energy_lipschitz`](../NormalityChecker/Phase82MovingWindow.lean#L293) | Lipschitz constant for the energy, using absolute frequencies rather than a maximum multiplied by the number of terms. |
+| [`Phase82MovingWindow.meshParameter_lipschitz`](../NormalityChecker/Phase82MovingWindow.lean#L333) | On a single floor branch the parameter has a uniform Lipschitz bound. |
+| [`Phase82MovingWindow.quadrature_le`](../NormalityChecker/Phase82MovingWindow.lean#L386) | Quadrature for consecutive full cells with any increasing variation majorant. |
+| [`Phase82MovingWindow.mesh_sum_le`](../NormalityChecker/Phase82MovingWindow.lean#L429) | One progression, including the last sample. |
+| [`Phase82MovingWindow.nonstationary_integral_le`](../NormalityChecker/Phase82MovingWindow.lean#L492) | On one closed branch of the affine lift, including either endpoint convention, a one-sided lower bound on the logarithmic derivative gives a uniform integral… |
+| [`Phase82MovingWindow.mesh_integral_le`](../NormalityChecker/Phase82MovingWindow.lean#L661) | Continuous fixed-interval estimate, uniform in the slope and intercept. |
+| [`Phase82MovingWindow.fixed_sum_le`](../NormalityChecker/Phase82MovingWindow.lean#L775) | Fixed-interval second moment on arbitrary kept starts, for any set of distinct integral frequencies dilated by one nonzero real. |
+| [`Phase82MovingWindow.moving_lacunary_le`](../NormalityChecker/Phase82MovingWindow.lean#L832) [LS-31](results.md#ls-31) | Moving lacunary sums after linearizing the denominator. |
+| [`Phase82MovingWindow.denominator_error`](../NormalityChecker/Phase82MovingWindow.lean#L883) | Pointwise linearization for the retained slot `m = B(x) - (2i+1)`, with `N = 3^r`. |
+| [`Phase82MovingWindow.denominator_sum_error`](../NormalityChecker/Phase82MovingWindow.lean#L928) [LS-31](results.md#ls-31) | The whole denominator error on any retained subinterval. |
+
+### Phase83AnalyticAlgebraic
+
+[`NormalityChecker/Phase83AnalyticAlgebraic.lean`](../NormalityChecker/Phase83AnalyticAlgebraic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase83AnalyticAlgebraic.partialT_natDegree_lt`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L42) [LS-35](results.md#ls-35) | The T-degree is the outer degree after exchanging the two variables. |
+| [`Phase83AnalyticAlgebraic.partialY_ne_zero`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L65) [LS-35](results.md#ls-35) | In characteristic zero, positive Y-degree gives a nonzero Y-derivative. |
+| [`Phase83AnalyticAlgebraic.partialY_coprime`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L69) [LS-35](results.md#ls-35) | The Y-partial is coprime to the curve polynomial over the fraction field F(T). |
+| [`Phase83AnalyticAlgebraic.partialT_coprime`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L76) [LS-35](results.md#ls-35) | The decrease in T-degree rules out divisibility even when Y-degrees agree. |
+| [`Phase83AnalyticAlgebraic.exists_bezout_of_coprime`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L90) [LS-35](results.md#ls-35) | A Bézout identity over F(T) clears to a nonzero polynomial in T alone. |
+| [`Phase83AnalyticAlgebraic.partialY_eval_ne_zero`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L126) [LS-35](results.md#ls-35) | At a transcendental T-coordinate, every root is simple in Y. |
+| [`Phase83AnalyticAlgebraic.partialT_eval_ne_zero`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L132) [LS-35](results.md#ls-35) | At a transcendental T-coordinate, an active T-partial cannot vanish at a root. |
+| [`Phase83AnalyticAlgebraic.algebraic_branch_derivative`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L162) [LS-35](results.md#ls-35) | Implicit differentiation on a neighborhood gives the quotient of the two partials and excludes a zero derivative at the transcendental coordinate. |
+| [`Phase83AnalyticAlgebraic.derivative_descent`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L187) [LS-34](results.md#ls-34) | B4 in one variable. |
+| [`Phase83AnalyticAlgebraic.iteratedDeriv_cutoff`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L208) [LS-34](results.md#ls-34) | B2. |
+| [`Phase83AnalyticAlgebraic.deriv_cutoff`](../NormalityChecker/Phase83AnalyticAlgebraic.lean#L216) [LS-34](results.md#ls-34) | B2. |
+
+### Phase83FieldReduction
+
+[`NormalityChecker/Phase83FieldReduction.lean`](../NormalityChecker/Phase83FieldReduction.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase83FieldReduction.finite_fraction`](../NormalityChecker/Phase83FieldReduction.lean#L45) [LS-33](results.md#ls-33) | A1(1). |
+| [`Phase83FieldReduction.denominator_ne_zero`](../NormalityChecker/Phase83FieldReduction.lean#L71) [LS-33](results.md#ls-33) | A1(1). |
+| [`Phase83FieldReduction.ground_field_descent`](../NormalityChecker/Phase83FieldReduction.lean#L78) [LS-33](results.md#ls-33) | A1(5), A2. |
+| [`Phase83FieldReduction.transcendental_iff_outside`](../NormalityChecker/Phase83FieldReduction.lean#L103) [LS-33](results.md#ls-33) | A1(2), A2. |
+| [`Phase83FieldReduction.outside_iff_nonconstant`](../NormalityChecker/Phase83FieldReduction.lean#L114) [LS-33](results.md#ls-33) | A1(2). |
+| [`Phase83FieldReduction.image_of_outside`](../NormalityChecker/Phase83FieldReduction.lean#L141) [LS-33](results.md#ls-33) | Conditional A2. |
+| [`Phase83FieldReduction.irrational_iff_transcendental`](../NormalityChecker/Phase83FieldReduction.lean#L150) [LS-33](results.md#ls-33) | A1(2). |
+| [`Phase83FieldReduction.scalar_equivalences`](../NormalityChecker/Phase83FieldReduction.lean#L156) [LS-33](results.md#ls-33) | Conditional A1(2). |
+| [`Phase83FieldReduction.irrational_not_mem`](../NormalityChecker/Phase83FieldReduction.lean#L169) [LS-33](results.md#ls-33) | A1(5). |
+| [`Phase83FieldReduction.log_two_irrational`](../NormalityChecker/Phase83FieldReduction.lean#L245) [LS-33](results.md#ls-33) | A1(5). |
+| [`Phase83FieldReduction.log_two_not_mem`](../NormalityChecker/Phase83FieldReduction.lean#L309) [LS-33](results.md#ls-33) | A1(5). |
+| [`Phase83FieldReduction.independent_iff_irrational_rows`](../NormalityChecker/Phase83FieldReduction.lean#L319) [LS-33](results.md#ls-33) | Clearing denominators on the entire relation includes the coefficient of 1. |
+| [`Phase83FieldReduction.independent_iff_transcendental_rows`](../NormalityChecker/Phase83FieldReduction.lean#L352) [LS-33](results.md#ls-33) | A1(3). |
+| [`Phase83FieldReduction.independent_iff_normal_rows`](../NormalityChecker/Phase83FieldReduction.lean#L362) [LS-33](results.md#ls-33) | Conditional A1(3). |
+| [`Phase83FieldReduction.rows_iff_ground_rows`](../NormalityChecker/Phase83FieldReduction.lean#L374) [LS-33](results.md#ls-33) | Conditional A2. |
+| [`Phase83FieldReduction.product_character`](../NormalityChecker/Phase83FieldReduction.lean#L418) [LS-38](results.md#ls-38) | E, product. |
+| [`Phase83FieldReduction.additive_character`](../NormalityChecker/Phase83FieldReduction.lean#L427) [LS-38](results.md#ls-38) | E, sum. |
+| [`Phase83FieldReduction.quotient_character`](../NormalityChecker/Phase83FieldReduction.lean#L445) [LS-38](results.md#ls-38) | E, quotient. |
+| [`Phase83FieldReduction.quotient_rows_iff_irrational`](../NormalityChecker/Phase83FieldReduction.lean#L468) [LS-38](results.md#ls-38) | E, quotient. |
+
+### Phase83ShellAssembly
+
+[`NormalityChecker/Phase83ShellAssembly.lean`](../NormalityChecker/Phase83ShellAssembly.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase83ShellAssembly.card_Ico_ceil_le`](../NormalityChecker/Phase83ShellAssembly.lean#L77) |  |
+| [`Phase83ShellAssembly.mem_shellStarts`](../NormalityChecker/Phase83ShellAssembly.lean#L86) |  |
+| [`Phase83ShellAssembly.card_shellStarts_le`](../NormalityChecker/Phase83ShellAssembly.lean#L99) | A shell has at most `4 N + 1` starts (`α ≥ 1/2`). |
+| [`Phase83ShellAssembly.card_unsafe_le`](../NormalityChecker/Phase83ShellAssembly.lean#L111) | **Safe-start exclusion count.** At most `(r + 2K + 1)/α + 1` starts of the shell violate `α n ≥ N + r + 2K + 1`. |
+| [`Phase83ShellAssembly.safe_slot_ge`](../NormalityChecker/Phase83ShellAssembly.lean#L133) | The retained slots of a safe start are at least `N`. |
+| [`Phase83ShellAssembly.nat_le_sqrt_three_pow`](../NormalityChecker/Phase83ShellAssembly.lean#L141) |  |
+| [`Phase83ShellAssembly.shell_block_mean_le`](../NormalityChecker/Phase83ShellAssembly.lean#L249) | **Deterministic shell rate.** Let `N = 3^r`, `α ≥ 1/2`, `D ≠ 0` an integer with `\|D\| 9^K ≤ √N`, and suppose that each safe start of the shell `N ≤ α n < 3 N`… |
+| [`Phase83ShellAssembly.shell_total_le`](../NormalityChecker/Phase83ShellAssembly.lean#L377) [LS-34](results.md#ls-34) | **Whole shell, dropped starts charged one.** If the observations `M n` agree with the block means on the safe starts and satisfy `M n ≤ 1` on the others, the… |
+| [`Phase83ShellAssembly.ae_eventually_notMem_of_summable`](../NormalityChecker/Phase83ShellAssembly.lean#L413) | **Borel–Cantelli in real form.** If the bad events `E r` have probabilities bounded by a summable sequence, then almost surely only finitely many of them occur. |
+| [`Phase83ShellAssembly.ae_forall_eventually_notMem`](../NormalityChecker/Phase83ShellAssembly.lean#L429) | **One common event for a countable family of tests.** Over a countable index (bases, nonzero frequencies, rational tolerances, test parameters) the… |
+| [`Phase83ShellAssembly.summable_shellFailureBound`](../NormalityChecker/Phase83ShellAssembly.lean#L460) [LS-34](results.md#ls-34) | **Summability under (S).** For every `ε > 0` and every `H`, the shell failure bounds are summable, hence Borel–Cantelli applies. |
+| [`Phase83ShellAssembly.ae_eventually_shell_centered_small`](../NormalityChecker/Phase83ShellAssembly.lean#L551) [LS-34](results.md#ls-34) | **From the Azuma shell bound to one probability-one event.** For a countable family `i` of tests (a base and a frequency, say), each with its own schedule… |
+| [`Phase83ShellAssembly.shellStarts_eq`](../NormalityChecker/Phase83ShellAssembly.lean#L602) |  |
+| [`Phase83ShellAssembly.shellCut_succ_sub_le`](../NormalityChecker/Phase83ShellAssembly.lean#L608) | The shell `r` has at most `4 · 3^r + 1` starts (`α ≥ 1/2`). |
+| [`Phase83ShellAssembly.tendsto_prefix_avg_of_shell_prefix_small`](../NormalityChecker/Phase83ShellAssembly.lean#L619) | **Shell prefixes to all prefixes.** Suppose that for every `ε > 0` there is `r₀` such that for every shell `r ≥ r₀` and every prefix of that shell, the… |
+| [`Phase83ShellAssembly.ae_tendsto_prefix_avg`](../NormalityChecker/Phase83ShellAssembly.lean#L715) | **Common event for the prefix averages.** If, almost surely and simultaneously for a family `i` of tests, the shell prefix sums are eventually below `ε 3^r`… |
+| [`Phase83ShellAssembly.ae_tendsto_prefix_avg_of_azuma`](../NormalityChecker/Phase83ShellAssembly.lean#L743) [LS-34](results.md#ls-34) | **From concentration to every prefix average, on one probability-one event.** Take the structural hypotheses of `ae_eventually_shell_centered_small`, a… |
+| [`Phase83ShellAssembly.shell_rate_div_tendsto`](../NormalityChecker/Phase83ShellAssembly.lean#L797) | **The shell rate and the exclusion count are `o(N)`.** If `K_r → ∞` and `K_r ≤ r/4` eventually, then `(shellConst α · N / K_r^{1/8} + (r + 2K_r + 1)/α + 1) /… |
+| [`Phase83ShellAssembly.shell_total_eventually_small`](../NormalityChecker/Phase83ShellAssembly.lean#L842) [LS-34](results.md#ls-34) | **Shell totals are eventually `o(N)`.** Along a schedule with `K_r → ∞` and eventually `K_r ≤ r/4`, `1 ≤ K_r ≤ 5 w_r`, and `\|D\| 9^{K_r} ≤ √(3^r)` (compatible… |
+
+### Phase84ConcreteMean
+
+[`NormalityChecker/Phase84ConcreteMean.lean`](../NormalityChecker/Phase84ConcreteMean.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase84ConcreteMean.coordSigma_mono`](../NormalityChecker/Phase84ConcreteMean.lean#L27) |  |
+| [`Phase84ConcreteMean.coordSigma_le`](../NormalityChecker/Phase84ConcreteMean.lean#L33) |  |
+| [`Phase84ConcreteMean.measurable_coord`](../NormalityChecker/Phase84ConcreteMean.lean#L37) |  |
+| [`Phase84ConcreteMean.measurable_coord_comp`](../NormalityChecker/Phase84ConcreteMean.lean#L43) |  |
+| [`Phase84ConcreteMean.indep_coord`](../NormalityChecker/Phase84ConcreteMean.lean#L50) |  |
+| [`Phase84ConcreteMean.condExp_mul_complex`](../NormalityChecker/Phase84ConcreteMean.lean#L56) | Complex pull-out: a strongly `m`-measurable factor leaves the conditional expectation. |
+| [`Phase84ConcreteMean.integrable_of_bdd`](../NormalityChecker/Phase84ConcreteMean.lean#L62) |  |
+| [`Phase84ConcreteMean.condExp_coord_step`](../NormalityChecker/Phase84ConcreteMean.lean#L69) | **One block, exactly.** If `a ∉ S` and `V` is `𝒢_S`-measurable of modulus at most one, then the conditional expectation of `V · φ(ω_a)` given `𝒢_S` is `V · ∫… |
+| [`Phase84ConcreteMean.condExp_coord_prod`](../NormalityChecker/Phase84ConcreteMean.lean#L98) | **A finite product of fresh blocks, exactly.** For `T` disjoint from `S`, a `𝒢_S`-measurable `X0` of modulus at most one and bounded measurable block factors… |
+| [`Phase84ConcreteMean.integral_unif`](../NormalityChecker/Phase84ConcreteMean.lean#L194) |  |
+| [`Phase84ConcreteMean.integral_slotOf`](../NormalityChecker/Phase84ConcreteMean.lean#L203) | **The slot of a fixed label is uniform.** |
+| [`Phase84ConcreteMean.phase_sum`](../NormalityChecker/Phase84ConcreteMean.lean#L314) |  |
+| [`Phase84ConcreteMean.norm_phiB`](../NormalityChecker/Phase84ConcreteMean.lean#L321) |  |
+| [`Phase84ConcreteMean.measurable_phiB`](../NormalityChecker/Phase84ConcreteMean.lean#L324) |  |
+| [`Phase84ConcreteMean.Zt_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L327) |  |
+| [`Phase84ConcreteMean.firstIdx_le_of_mem`](../NormalityChecker/Phase84ConcreteMean.lean#L338) |  |
+| [`Phase84ConcreteMean.norm_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L341) |  |
+| [`Phase84ConcreteMean.measurable_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L343) |  |
+| [`Phase84ConcreteMean.stronglyMeasurable_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L351) | **Measurability.** The truncated observation at the upper cut `u` is `𝒢_u`-measurable. |
+| [`Phase84ConcreteMean.norm_integral_phiB_le`](../NormalityChecker/Phase84ConcreteMean.lean#L360) |  |
+| [`Phase84ConcreteMean.condExp_Zt`](../NormalityChecker/Phase84ConcreteMean.lean#L369) [LS-40](results.md#ls-40) | **The exact conditional expectation.** Almost surely, the conditional expectation of the truncated observation given the history `𝒢_l` is the product of the… |
+| [`Phase84ConcreteMean.norm_condExp_Zt_le_block`](../NormalityChecker/Phase84ConcreteMean.lean#L402) | **Comparison with one fresh block.** If the block `J` is seen by the truncation but is not yet revealed by the history, then almost surely `‖E[Z \| 𝒢_l]‖ ≤ ‖∫… |
+| [`Phase84ConcreteMean.wc_pos`](../NormalityChecker/Phase84ConcreteMean.lean#L442) |  |
+| [`Phase84ConcreteMean.Kc_pos`](../NormalityChecker/Phase84ConcreteMean.lean#L444) |  |
+| [`Phase84ConcreteMean.wc_le_Kc`](../NormalityChecker/Phase84ConcreteMean.lean#L446) |  |
+| [`Phase84ConcreteMean.Kc_le_five_wc`](../NormalityChecker/Phase84ConcreteMean.lean#L448) |  |
+| [`Phase84ConcreteMean.four_Kc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L450) |  |
+| [`Phase84ConcreteMean.three_wc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L452) |  |
+| [`Phase84ConcreteMean.odd_pow3`](../NormalityChecker/Phase84ConcreteMean.lean#L454) |  |
+| [`Phase84ConcreteMean.pow3_succ`](../NormalityChecker/Phase84ConcreteMean.lean#L456) |  |
+| [`Phase84ConcreteMean.safe_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L458) |  |
+| [`Phase84ConcreteMean.jb_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L467) |  |
+| [`Phase84ConcreteMean.aF_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L479) |  |
+| [`Phase84ConcreteMean.Jb_mem`](../NormalityChecker/Phase84ConcreteMean.lean#L488) |  |
+| [`Phase84ConcreteMean.Jb_unrevealed`](../NormalityChecker/Phase84ConcreteMean.lean#L507) |  |
+| [`Phase84ConcreteMean.Jb_slots`](../NormalityChecker/Phase84ConcreteMean.lean#L515) |  |
+| [`Phase84ConcreteMean.integral_phiB_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L526) |  |
+| [`Phase84ConcreteMean.windowBase_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L539) |  |
+| [`Phase84ConcreteMean.slotValue_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L559) |  |
+| [`Phase84ConcreteMean.phase_term_eq`](../NormalityChecker/Phase84ConcreteMean.lean#L579) |  |
+| [`Phase84ConcreteMean.norm_integral_eq_blockMean`](../NormalityChecker/Phase84ConcreteMean.lean#L592) [LS-40](results.md#ls-40) | **The factor of the designated block has modulus `\|M_n(-1)\|`.** At a safe start the modulus of the block average `∫ φ_J` is exactly the block mean `M_n(-1)`… |
+| [`Phase84ConcreteMean.shellCut_one`](../NormalityChecker/Phase84ConcreteMean.lean#L630) |  |
+| [`Phase84ConcreteMean.mem_safeStarts`](../NormalityChecker/Phase84ConcreteMean.lean#L635) |  |
+| [`Phase84ConcreteMean.mem_shellStarts`](../NormalityChecker/Phase84ConcreteMean.lean#L653) |  |
+| [`Phase84ConcreteMean.ae_condExp_bounds`](../NormalityChecker/Phase84ConcreteMean.lean#L660) | Almost surely, for every shell and every start the conditional mean has modulus `≤ 1`, and on every safe start of a shell `r ≥ 12` it is bounded by the block… |
+| [`Phase84ConcreteMean.tendsto_Kc`](../NormalityChecker/Phase84ConcreteMean.lean#L686) |  |
+| [`Phase84ConcreteMean.eventually_hDK`](../NormalityChecker/Phase84ConcreteMean.lean#L690) |  |
+| [`Phase84ConcreteMean.Mfun_shell_small`](../NormalityChecker/Phase84ConcreteMean.lean#L703) | **The deterministic shell total is `o(3^r)`.** This is the shell sum `∑ M_n(-1)` of `Phase83ShellAssembly.shell_total_eventually_small`, instantiated at `b =… |
+| [`Phase84ConcreteMean.hmean_concrete`](../NormalityChecker/Phase84ConcreteMean.lean#L722) [LS-40](results.md#ls-40) | **The conditional-mean hypothesis `hmean` of `ae_tendsto_prefix_avg_of_azuma`, kernel- verified for the concrete block law, base `3`, scale `α = 1`, frequency… |
+| [`Phase84ConcreteMean.entropy_Kc`](../NormalityChecker/Phase84ConcreteMean.lean#L755) |  |
+| [`Phase84ConcreteMean.lc_mono`](../NormalityChecker/Phase84ConcreteMean.lean#L800) |  |
+| [`Phase84ConcreteMean.uc_le_lc`](../NormalityChecker/Phase84ConcreteMean.lean#L806) |  |
+| [`Phase84ConcreteMean.eight_Kc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L811) |  |
+| [`Phase84ConcreteMean.log_three_shell`](../NormalityChecker/Phase84ConcreteMean.lean#L816) |  |
+| [`Phase84ConcreteMean.concrete_prefix_average`](../NormalityChecker/Phase84ConcreteMean.lean#L828) [LS-40](results.md#ls-40) | **The Azuma assembly for the concrete block law.** For the stitched truncated process (base `3`, scale `α = 1`, frequency `-1`, pattern: the indicator of… |
+| [`Phase84ConcreteMean.slotOf_lt`](../NormalityChecker/Phase84ConcreteMean.lean#L877) |  |
+| [`Phase84ConcreteMean.wc_mul_qc_le`](../NormalityChecker/Phase84ConcreteMean.lean#L882) |  |
+| [`Phase84ConcreteMean.slotIdx_bounds`](../NormalityChecker/Phase84ConcreteMean.lean#L884) |  |
+| [`Phase84ConcreteMean.shell_unique`](../NormalityChecker/Phase84ConcreteMean.lean#L891) |  |
+| [`Phase84ConcreteMean.slotIdx_shell`](../NormalityChecker/Phase84ConcreteMean.lean#L900) |  |
+| [`Phase84ConcreteMean.slotIdx_inj`](../NormalityChecker/Phase84ConcreteMean.lean#L907) |  |
+| [`Phase84ConcreteMean.remIdx_shell`](../NormalityChecker/Phase84ConcreteMean.lean#L930) |  |
+| [`Phase84ConcreteMean.remIdx_inj`](../NormalityChecker/Phase84ConcreteMean.lean#L937) |  |
+| [`Phase84ConcreteMean.slotIdx_ne_remIdx`](../NormalityChecker/Phase84ConcreteMean.lean#L944) |  |
+| [`Phase84ConcreteMean.mem_blocksUpTo_of`](../NormalityChecker/Phase84ConcreteMean.lean#L958) |  |
+| [`Phase84ConcreteMean.theta_eq_sum`](../NormalityChecker/Phase84ConcreteMean.lean#L967) |  |
+| [`Phase84ConcreteMean.aval_nonneg`](../NormalityChecker/Phase84ConcreteMean.lean#L1021) |  |
+| [`Phase84ConcreteMean.aval_le_geom`](../NormalityChecker/Phase84ConcreteMean.lean#L1023) |  |
+| [`Phase84ConcreteMean.tauC_nonneg`](../NormalityChecker/Phase84ConcreteMean.lean#L1034) |  |
+| [`Phase84ConcreteMean.tauC_le_aval`](../NormalityChecker/Phase84ConcreteMean.lean#L1039) |  |
+| [`Phase84ConcreteMean.summable_tauC`](../NormalityChecker/Phase84ConcreteMean.lean#L1044) |  |
+| [`Phase84ConcreteMean.Ureal_sub_theta_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1055) | **Tail of the real series.** `0 ≤ U(D_0) - θ_u ≤ 1 / ((u + 1) 3^u)`. |
+| [`Phase84ConcreteMean.Zs_sub_real_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1089) | **Phase error of the truncation (pointwise form).** The truncated observation of the start `s` of shell `r` differs from the phase of the real series by at… |
+| [`Phase84ConcreteMean.two_mul_succ_le_pow3`](../NormalityChecker/Phase84ConcreteMean.lean#L1104) |  |
+| [`Phase84ConcreteMean.uc_facts`](../NormalityChecker/Phase84ConcreteMean.lean#L1111) | Integer arithmetic of the upper cut on a shell `r ≥ 4`: `3^r ≤ 2 (u + 1)`, `s + K ≤ u + r + 1` and `u ≤ s`, where `u = uc r s`. |
+| [`Phase84ConcreteMean.Zs_sub_real_shell_le`](../NormalityChecker/Phase84ConcreteMean.lean#L1121) [LS-40](results.md#ls-40) | **Uniform shell bound for the real series.** For every `r ≥ 4`, every start `s ≥ 3^r` of the shell `r` (safe or not) and every outcome, `‖e(-3^s U) - Z_s‖ ≤… |
+| [`Phase84ConcreteMean.Wtr_sub_real_tendsto`](../NormalityChecker/Phase84ConcreteMean.lean#L1146) | The phase of the real series and the stitched truncated process are asymptotically equal, uniformly in the outcome: `‖e(-3^n U) - Wtr n‖ ≤ 12 π / 3^{K_{⌊log₃… |
+| [`Phase84ConcreteMean.concrete_real_prefix_average`](../NormalityChecker/Phase84ConcreteMean.lean#L1167) [LS-40](results.md#ls-40) | **The real-series transfer, end to end (kernel-verified).** For the concrete product law of uniform block permutations, base `3`, scale `1`, frequency `-1`… |
+
+### Phase85Deterministic
+
+[`NormalityChecker/Phase85Deterministic.lean`](../NormalityChecker/Phase85Deterministic.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Deterministic.greedy_step_of_min`](../NormalityChecker/Phase85Deterministic.lean#L16) [LS-48](results.md#ls-48) | The same estimate holds for every choice among tied minima, e.g. |
+| [`Phase85Deterministic.K_tendsto`](../NormalityChecker/Phase85Deterministic.lean#L31) |  |
+| [`Phase85Deterministic.four_K_le`](../NormalityChecker/Phase85Deterministic.lean#L35) |  |
+| [`Phase85Deterministic.upper_eq`](../NormalityChecker/Phase85Deterministic.lean#L53) |  |
+| [`Phase85Deterministic.upper_lt`](../NormalityChecker/Phase85Deterministic.lean#L61) | From shell 12 the upper cut is below the remainder even at the last start. |
+| [`Phase85Deterministic.discarded_le`](../NormalityChecker/Phase85Deterministic.lean#L76) | Charge all omissions in an arbitrary subset of the shell. |
+| [`Phase85Deterministic.oddTerm_le`](../NormalityChecker/Phase85Deterministic.lean#L110) |  |
+| [`Phase85Deterministic.summable_oddTerm`](../NormalityChecker/Phase85Deterministic.lean#L120) |  |
+| [`Phase85Deterministic.value_tail`](../NormalityChecker/Phase85Deterministic.lean#L130) | Preserve the denominator m when majorizing the tail beyond u. |
+| [`Phase85Deterministic.projection_error`](../NormalityChecker/Phase85Deterministic.lean#L153) | A retained observation has u ≥ N. |
+| [`Phase85Deterministic.restore`](../NormalityChecker/Phase85Deterministic.lean#L184) | Restore the untruncated phases on S. |
+| [`Phase85Deterministic.error_tendsto`](../NormalityChecker/Phase85Deterministic.lean#L218) |  |
+| [`Phase85Deterministic.discarded_small`](../NormalityChecker/Phase85Deterministic.lean#L224) | The omitted starts are negligible uniformly over all prefixes. |
+| [`Phase85Deterministic.transfer`](../NormalityChecker/Phase85Deterministic.lean#L238) | Transfer the true retained projection sums at one frequency to the Fourier mean over all starts. |
+| [`Phase85Deterministic.normal_of_truncated`](../NormalityChecker/Phase85Deterministic.lean#L276) [LS-48](results.md#ls-48) | Conditional pathwise normality for A's cube-root cuts. |
+
+### Phase85Mesh
+
+[`NormalityChecker/Phase85Mesh.lean`](../NormalityChecker/Phase85Mesh.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Mesh.Mesh.pos`](../NormalityChecker/Phase85Mesh.lean#L40) |  |
+| [`Phase85Mesh.Mesh.tick_le`](../NormalityChecker/Phase85Mesh.lean#L47) |  |
+| [`Phase85Mesh.Mesh.tick_gt`](../NormalityChecker/Phase85Mesh.lean#L50) |  |
+| [`Phase85Mesh.Mesh.start_le`](../NormalityChecker/Phase85Mesh.lean#L52) |  |
+| [`Phase85Mesh.Mesh.mem_starts`](../NormalityChecker/Phase85Mesh.lean#L59) |  |
+| [`Phase85Mesh.Mesh.mem_safe`](../NormalityChecker/Phase85Mesh.lean#L65) |  |
+| [`Phase85Mesh.Mesh.mono`](../NormalityChecker/Phase85Mesh.lean#L74) |  |
+| [`Phase85Mesh.Mesh.nest`](../NormalityChecker/Phase85Mesh.lean#L84) |  |
+| [`Phase85Mesh.Mesh.window`](../NormalityChecker/Phase85Mesh.lean#L97) |  |
+| [`Phase85Mesh.Mesh.power_le`](../NormalityChecker/Phase85Mesh.lean#L116) |  |
+| [`Phase85Mesh.Mesh.M_small`](../NormalityChecker/Phase85Mesh.lean#L128) |  |
+| [`Phase85Mesh.Mesh.slot_phase`](../NormalityChecker/Phase85Mesh.lean#L143) |  |
+| [`Phase85Mesh.Mesh.block_eq`](../NormalityChecker/Phase85Mesh.lean#L160) |  |
+
+### Phase85Normality
+
+[`NormalityChecker/Phase85Normality.lean`](../NormalityChecker/Phase85Normality.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Normality.innerK_le`](../NormalityChecker/Phase85Normality.lean#L19) |  |
+| [`Phase85Normality.inner_safe_facts`](../NormalityChecker/Phase85Normality.lean#L33) |  |
+| [`Phase85Normality.inner_jb_facts`](../NormalityChecker/Phase85Normality.lean#L42) |  |
+| [`Phase85Normality.inner_aF_facts`](../NormalityChecker/Phase85Normality.lean#L54) |  |
+| [`Phase85Normality.inner_Jb_mem`](../NormalityChecker/Phase85Normality.lean#L63) |  |
+| [`Phase85Normality.inner_Jb_unrevealed`](../NormalityChecker/Phase85Normality.lean#L82) |  |
+| [`Phase85Normality.inner_Jb_slots`](../NormalityChecker/Phase85Normality.lean#L91) |  |
+| [`Phase85Normality.inner_slotValue_eq`](../NormalityChecker/Phase85Normality.lean#L100) |  |
+| [`Phase85Normality.inner_mem_safeStarts`](../NormalityChecker/Phase85Normality.lean#L120) |  |
+| [`Phase85Normality.freq_norm_phiB`](../NormalityChecker/Phase85Normality.lean#L146) |  |
+| [`Phase85Normality.freq_measurable_phiB`](../NormalityChecker/Phase85Normality.lean#L149) |  |
+| [`Phase85Normality.freq_Zt_eq`](../NormalityChecker/Phase85Normality.lean#L152) |  |
+| [`Phase85Normality.freq_norm_Zt`](../NormalityChecker/Phase85Normality.lean#L162) |  |
+| [`Phase85Normality.freq_stronglyMeasurable_Zt`](../NormalityChecker/Phase85Normality.lean#L165) | **Measurability.** The truncated observation at the upper cut `u` is `𝒢_u`-measurable. |
+| [`Phase85Normality.freq_norm_integral_phiB_le`](../NormalityChecker/Phase85Normality.lean#L174) |  |
+| [`Phase85Normality.freq_condExp_Zt`](../NormalityChecker/Phase85Normality.lean#L183) | **The exact conditional expectation.** Almost surely, the conditional expectation of the truncated observation given the history `𝒢_l` is the product of the… |
+| [`Phase85Normality.freq_norm_condExp_Zt_le_block`](../NormalityChecker/Phase85Normality.lean#L216) | **Comparison with one fresh block.** If the block `J` is seen by the truncation but is not yet revealed by the history, then almost surely `‖E[Z \| 𝒢_l]‖ ≤ ‖∫… |
+| [`Phase85Normality.freq_integral_phiB_eq`](../NormalityChecker/Phase85Normality.lean#L232) |  |
+| [`Phase85Normality.freq_phase_term_eq`](../NormalityChecker/Phase85Normality.lean#L245) |  |
+| [`Phase85Normality.freq_norm_integral_eq_blockMean`](../NormalityChecker/Phase85Normality.lean#L254) |  |
+| [`Phase85Normality.freq_ae_condExp_bounds`](../NormalityChecker/Phase85Normality.lean#L288) |  |
+| [`Phase85Normality.innerK_tendsto`](../NormalityChecker/Phase85Normality.lean#L312) |  |
+| [`Phase85Normality.freq_eventually_hDK`](../NormalityChecker/Phase85Normality.lean#L318) | Four widths of exponent slack absorb the square of any fixed frequency. |
+| [`Phase85Normality.freq_Mfun_shell_small`](../NormalityChecker/Phase85Normality.lean#L337) |  |
+| [`Phase85Normality.freq_hmean_concrete`](../NormalityChecker/Phase85Normality.lean#L354) |  |
+| [`Phase85Normality.freq_concrete_prefix_average`](../NormalityChecker/Phase85Normality.lean#L377) |  |
+| [`Phase85Normality.freq_tail`](../NormalityChecker/Phase85Normality.lean#L412) | Uniform in the outcome. |
+| [`Phase85Normality.freq_tail_tendsto`](../NormalityChecker/Phase85Normality.lean#L441) |  |
+| [`Phase85Normality.mean_of_truncated`](../NormalityChecker/Phase85Normality.lean#L459) | Deterministic transfer for any selected outcome satisfying the truncated limit. |
+| [`Phase85Normality.ae_all_frequencies`](../NormalityChecker/Phase85Normality.lean#L477) | One event for all integer frequencies. |
+| [`Phase85Normality.ae_normal_add`](../NormalityChecker/Phase85Normality.lean#L487) |  |
+| [`Phase85Normality.ae_normal_Ureal`](../NormalityChecker/Phase85Normality.lean#L492) [LS-45](results.md#ls-45) | Full overlapping ternary word frequencies for the Phase 84 infinite series. |
+
+### Phase85Patterns
+
+[`NormalityChecker/Phase85Patterns.lean`](../NormalityChecker/Phase85Patterns.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Patterns.uniqueSlot`](../NormalityChecker/Phase85Patterns.lean#L18) |  |
+| [`Phase85Patterns.label_full`](../NormalityChecker/Phase85Patterns.lean#L34) |  |
+| [`Phase85Patterns.label_rem`](../NormalityChecker/Phase85Patterns.lean#L39) |  |
+| [`Phase85Patterns.label_lt`](../NormalityChecker/Phase85Patterns.lean#L58) |  |
+| [`Phase85Patterns.decompose`](../NormalityChecker/Phase85Patterns.lean#L102) |  |
+| [`Phase85Patterns.pat_norm_phiB`](../NormalityChecker/Phase85Patterns.lean#L153) |  |
+| [`Phase85Patterns.pat_measurable_phiB`](../NormalityChecker/Phase85Patterns.lean#L156) |  |
+| [`Phase85Patterns.pat_Zt_eq`](../NormalityChecker/Phase85Patterns.lean#L159) |  |
+| [`Phase85Patterns.pat_norm_Zt`](../NormalityChecker/Phase85Patterns.lean#L167) |  |
+| [`Phase85Patterns.pat_stronglyMeasurable_Zt`](../NormalityChecker/Phase85Patterns.lean#L170) | **Measurability.** The truncated observation at the upper cut `u` is `𝒢_u`-measurable. |
+| [`Phase85Patterns.pat_norm_integral_phiB_le`](../NormalityChecker/Phase85Patterns.lean#L179) |  |
+| [`Phase85Patterns.pat_condExp_Zt`](../NormalityChecker/Phase85Patterns.lean#L188) | **The exact conditional expectation.** Almost surely, the conditional expectation of the truncated observation given the history `𝒢_l` is the product of the… |
+| [`Phase85Patterns.pat_norm_condExp_Zt_le_block`](../NormalityChecker/Phase85Patterns.lean#L221) | **Comparison with one fresh block.** If the block `J` is seen by the truncation but is not yet revealed by the history, then almost surely `‖E[Z \| 𝒢_l]‖ ≤ ‖∫… |
+| [`Phase85Patterns.angles_phase`](../NormalityChecker/Phase85Patterns.lean#L244) |  |
+| [`Phase85Patterns.angles_slot`](../NormalityChecker/Phase85Patterns.lean#L267) |  |
+| [`Phase85Patterns.sampling`](../NormalityChecker/Phase85Patterns.lean#L283) |  |
+| [`Phase85Patterns.single_le_bound`](../NormalityChecker/Phase85Patterns.lean#L306) |  |
+| [`Phase85Patterns.ae_mean_bound`](../NormalityChecker/Phase85Patterns.lean#L316) |  |
+| [`Phase85Patterns.finite_small`](../NormalityChecker/Phase85Patterns.lean#L339) |  |
+| [`Phase85Patterns.wc_tendsto`](../NormalityChecker/Phase85Patterns.lean#L351) |  |
+| [`Phase85Patterns.bound_small`](../NormalityChecker/Phase85Patterns.lean#L356) |  |
+| [`Phase85Patterns.decoded_bounded`](../NormalityChecker/Phase85Patterns.lean#L380) |  |
+| [`Phase85Patterns.recover`](../NormalityChecker/Phase85Patterns.lean#L393) |  |
+| [`Phase85Patterns.agree`](../NormalityChecker/Phase85Patterns.lean#L400) |  |
+| [`Phase85Patterns.centered_small`](../NormalityChecker/Phase85Patterns.lean#L417) |  |
+| [`Phase85Patterns.net_bound`](../NormalityChecker/Phase85Patterns.lean#L440) |  |
+| [`Phase85Patterns.ae_truncated`](../NormalityChecker/Phase85Patterns.lean#L454) | The countable event for the finite nets suffices even for uncountably many sequences. |
+| [`Phase85Patterns.term_le`](../NormalityChecker/Phase85Patterns.lean#L499) |  |
+| [`Phase85Patterns.summable_term`](../NormalityChecker/Phase85Patterns.lean#L509) |  |
+| [`Phase85Patterns.tail`](../NormalityChecker/Phase85Patterns.lean#L519) |  |
+| [`Phase85Patterns.pat_tail`](../NormalityChecker/Phase85Patterns.lean#L553) | The observation clock costs at most one extra factor of three. |
+| [`Phase85Patterns.pat_tail_tendsto`](../NormalityChecker/Phase85Patterns.lean#L584) |  |
+| [`Phase85Patterns.transfer`](../NormalityChecker/Phase85Patterns.lean#L602) | Deterministic transfer for any selected outcome satisfying the truncated limit. |
+| [`Phase85Patterns.series_mul`](../NormalityChecker/Phase85Patterns.lean#L619) |  |
+| [`Phase85Patterns.bounded_mul`](../NormalityChecker/Phase85Patterns.lean#L625) |  |
+| [`Phase85Patterns.normal_of_truncated`](../NormalityChecker/Phase85Patterns.lean#L633) | The pathwise input required of a deterministic selector. |
+| [`Phase85Patterns.ae_mesh`](../NormalityChecker/Phase85Patterns.lean#L644) | One event for every bound, every pattern chosen after sampling and all characters. |
+| [`Phase85Patterns.ae_patterns`](../NormalityChecker/Phase85Patterns.lean#L653) [LS-45](results.md#ls-45) | Absolute normality simultaneously for all bounded nonconstant integer patterns. |
+| [`Phase85Patterns.ae_proper_unions`](../NormalityChecker/Phase85Patterns.lean#L664) [LS-45](results.md#ls-45) | All nonempty proper unions, including unions chosen after sampling. |
+| [`Phase85Patterns.ae_all_labels`](../NormalityChecker/Phase85Patterns.lean#L677) [LS-45](results.md#ls-45) |  |
+| [`Phase85Patterns.rem_of_not_full`](../NormalityChecker/Phase85Patterns.lean#L684) | Every odd index outside a full block is in the deterministic remainder. |
+| [`Phase85Patterns.label_zero_iff`](../NormalityChecker/Phase85Patterns.lean#L703) |  |
+| [`Phase85Patterns.series_zero`](../NormalityChecker/Phase85Patterns.lean#L744) |  |
+| [`Phase85Patterns.ae_absolute_Ureal`](../NormalityChecker/Phase85Patterns.lean#L750) [LS-45](results.md#ls-45) |  |
+
+### Phase85Potential
+
+[`NormalityChecker/Phase85Potential.lean`](../NormalityChecker/Phase85Potential.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase85Potential.square_sum`](../NormalityChecker/Phase85Potential.lean#L14) | Sum over uniform children of one node, before dividing by the number of children. |
+| [`Phase85Potential.potential_sum`](../NormalityChecker/Phase85Potential.lean#L30) | No independence between tests is required. |
+| [`Phase85Potential.greedy_step`](../NormalityChecker/Phase85Potential.lean#L40) | A minimizing child increases the quadratic potential by at most the number of tests times the squared bound on each forecast change. |
+
+### Phase86DetBin
+
+[`NormalityChecker/Phase86DetBin.lean`](../NormalityChecker/Phase86DetBin.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.wpos`](../NormalityChecker/Phase86DetBin.lean#L12) |  |
+| [`Phase86Det.wmono`](../NormalityChecker/Phase86DetBin.lean#L14) |  |
+| [`Phase86Det.wlim`](../NormalityChecker/Phase86DetBin.lean#L22) |  |
+| [`Phase86Det.view_place`](../NormalityChecker/Phase86DetBin.lean#L50) |  |
+| [`Phase86Det.view_lt`](../NormalityChecker/Phase86DetBin.lean#L60) |  |
+| [`Phase86Det.clock_eq`](../NormalityChecker/Phase86DetBin.lean#L72) |  |
+| [`Phase86Det.starts_iff`](../NormalityChecker/Phase86DetBin.lean#L88) |  |
+| [`Phase86Det.geometry`](../NormalityChecker/Phase86DetBin.lean#L96) |  |
+| [`Phase86Det.state_lt`](../NormalityChecker/Phase86DetBin.lean#L160) |  |
+| [`Phase86Det.stable`](../NormalityChecker/Phase86DetBin.lean#L166) |  |
+
+### Phase86DetControls
+
+[`NormalityChecker/Phase86DetControls.lean`](../NormalityChecker/Phase86DetControls.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.constant_control`](../NormalityChecker/Phase86DetControls.lean#L13) [LS-51](results.md#ls-51) | All-constant integer rows contribute exactly zero to every bin score. |
+| [`Phase86Det.constant_projection`](../NormalityChecker/Phase86DetControls.lean#L25) |  |
+| [`Phase86Det.normal_union`](../NormalityChecker/Phase86DetControls.lean#L28) [LS-51](results.md#ls-51) |  |
+| [`Phase86Det.tiny_tree`](../NormalityChecker/Phase86DetControls.lean#L43) |  |
+| [`Phase86Det.clock_controls`](../NormalityChecker/Phase86DetControls.lean#L58) |  |
+
+### Phase86DetEnergy
+
+[`NormalityChecker/Phase86DetEnergy.lean`](../NormalityChecker/Phase86DetEnergy.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.view_update`](../NormalityChecker/Phase86DetEnergy.lean#L15) |  |
+| [`Phase86Det.obs_fixed`](../NormalityChecker/Phase86DetEnergy.lean#L29) |  |
+| [`Phase86Det.delta_abs`](../NormalityChecker/Phase86DetEnergy.lean#L39) |  |
+| [`Phase86Det.incidence`](../NormalityChecker/Phase86DetEnergy.lean#L51) |  |
+| [`Phase86Det.delta_inactive`](../NormalityChecker/Phase86DetEnergy.lean#L84) |  |
+| [`Phase86Det.total_step`](../NormalityChecker/Phase86DetEnergy.lean#L112) |  |
+| [`Phase86Det.selected_energy`](../NormalityChecker/Phase86DetEnergy.lean#L130) |  |
+
+### Phase86DetFourier
+
+[`NormalityChecker/Phase86DetFourier.lean`](../NormalityChecker/Phase86DetFourier.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.kpos`](../NormalityChecker/Phase86DetFourier.lean#L14) |  |
+| [`Phase86Det.bin_lt`](../NormalityChecker/Phase86DetFourier.lean#L16) |  |
+| [`Phase86Det.bin_error`](../NormalityChecker/Phase86DetFourier.lean#L23) |  |
+| [`Phase86Det.approx_error`](../NormalityChecker/Phase86DetFourier.lean#L47) |  |
+| [`Phase86Det.reconstruct_eq`](../NormalityChecker/Phase86DetFourier.lean#L56) |  |
+| [`Phase86Det.residual`](../NormalityChecker/Phase86DetFourier.lean#L66) |  |
+| [`Phase86Det.synthesis`](../NormalityChecker/Phase86DetFourier.lean#L90) |  |
+
+### Phase86DetGrid
+
+[`NormalityChecker/Phase86DetGrid.lean`](../NormalityChecker/Phase86DetGrid.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.large`](../NormalityChecker/Phase86DetGrid.lean#L12) |  |
+| [`Phase86Det.budget`](../NormalityChecker/Phase86DetGrid.lean#L17) |  |
+| [`Phase86Det.grid_bound`](../NormalityChecker/Phase86DetGrid.lean#L36) |  |
+| [`Phase86Det.grid_total`](../NormalityChecker/Phase86DetGrid.lean#L50) |  |
+| [`Phase86Det.grid_index`](../NormalityChecker/Phase86DetGrid.lean#L75) |  |
+| [`Phase86Det.grid_tail`](../NormalityChecker/Phase86DetGrid.lean#L84) |  |
+
+### Phase86DetMean
+
+[`NormalityChecker/Phase86DetMean.lean`](../NormalityChecker/Phase86DetMean.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.cavg_bound`](../NormalityChecker/Phase86DetMean.lean#L17) |  |
+| [`Phase86Det.actual_eq`](../NormalityChecker/Phase86DetMean.lean#L27) |  |
+| [`Phase86Det.change_block`](../NormalityChecker/Phase86DetMean.lean#L35) |  |
+| [`Phase86Det.block_phase`](../NormalityChecker/Phase86DetMean.lean#L81) |  |
+| [`Phase86Det.factor`](../NormalityChecker/Phase86DetMean.lean#L99) |  |
+| [`Phase86Det.mean_bound`](../NormalityChecker/Phase86DetMean.lean#L121) |  |
+
+### Phase86DetMesh
+
+[`NormalityChecker/Phase86DetMesh.lean`](../NormalityChecker/Phase86DetMesh.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.safe_geom`](../NormalityChecker/Phase86DetMesh.lean#L23) |  |
+| [`Phase86Det.freq_cube`](../NormalityChecker/Phase86DetMesh.lean#L35) |  |
+| [`Phase86Det.mesh_small`](../NormalityChecker/Phase86DetMesh.lean#L52) |  |
+| [`Phase86Det.slot_match`](../NormalityChecker/Phase86DetMesh.lean#L67) |  |
+| [`Phase86Det.mesh_block`](../NormalityChecker/Phase86DetMesh.lean#L92) |  |
+| [`Phase86Det.single_mass`](../NormalityChecker/Phase86DetMesh.lean#L109) |  |
+| [`Phase86Det.finite_mass`](../NormalityChecker/Phase86DetMesh.lean#L117) |  |
+| [`Phase86Det.majorant_small`](../NormalityChecker/Phase86DetMesh.lean#L129) |  |
+
+### Phase86DetNormal
+
+[`NormalityChecker/Phase86DetNormal.lean`](../NormalityChecker/Phase86DetNormal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.small_stride`](../NormalityChecker/Phase86DetNormal.lean#L17) |  |
+| [`Phase86Det.all_prefixes`](../NormalityChecker/Phase86DetNormal.lean#L32) |  |
+| [`Phase86Det.trunc_eq`](../NormalityChecker/Phase86DetNormal.lean#L66) |  |
+| [`Phase86Det.prefix_small`](../NormalityChecker/Phase86DetNormal.lean#L85) [LS-51](results.md#ls-51) |  |
+| [`Phase86Det.normal_patterns`](../NormalityChecker/Phase86DetNormal.lean#L118) [LS-51](results.md#ls-51) |  |
+| [`Phase86Det.normal_label`](../NormalityChecker/Phase86DetNormal.lean#L123) |  |
+| [`Phase86Det.normal_zero`](../NormalityChecker/Phase86DetNormal.lean#L131) [LS-51](results.md#ls-51) |  |
+| [`Phase86Det.infinite_label`](../NormalityChecker/Phase86DetNormal.lean#L134) [LS-51](results.md#ls-51) |  |
+
+### Phase86DetTree
+
+[`NormalityChecker/Phase86DetTree.lean`](../NormalityChecker/Phase86DetTree.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86Det.avg_const`](../NormalityChecker/Phase86DetTree.lean#L19) |  |
+| [`Phase86Det.avg_sub`](../NormalityChecker/Phase86DetTree.lean#L24) |  |
+| [`Phase86Det.avg_sum`](../NormalityChecker/Phase86DetTree.lean#L28) |  |
+| [`Phase86Det.avg_mono`](../NormalityChecker/Phase86DetTree.lean#L33) |  |
+| [`Phase86Det.avg_abs`](../NormalityChecker/Phase86DetTree.lean#L36) |  |
+| [`Phase86Det.forecast_abs`](../NormalityChecker/Phase86DetTree.lean#L48) |  |
+| [`Phase86Det.forecast_sum`](../NormalityChecker/Phase86DetTree.lean#L55) |  |
+| [`Phase86Det.forecast_fixed`](../NormalityChecker/Phase86DetTree.lean#L63) |  |
+| [`Phase86Det.centered_const`](../NormalityChecker/Phase86DetTree.lean#L77) |  |
+| [`Phase86Det.centered_abs`](../NormalityChecker/Phase86DetTree.lean#L80) |  |
+| [`Phase86Det.centered_fixed`](../NormalityChecker/Phase86DetTree.lean#L90) |  |
+| [`Phase86Det.forecast_cancel`](../NormalityChecker/Phase86DetTree.lean#L95) |  |
+| [`Phase86Det.pick_spec`](../NormalityChecker/Phase86DetTree.lean#L125) |  |
+| [`Phase86Det.descend_le`](../NormalityChecker/Phase86DetTree.lean#L148) |  |
+
+### Phase86EqualRate
+
+[`NormalityChecker/Phase86EqualRate.lean`](../NormalityChecker/Phase86EqualRate.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase86EqualRate.unit_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L15) [LS-56](results.md#ls-56) | Lipschitz estimate on the unit interval, including order zero. |
+| [`Phase86EqualRate.inverse_power_gap`](../NormalityChecker/Phase86EqualRate.lean#L30) [LS-56](results.md#ls-56) | At a slot between the shell edge and the observation, replace the normalized inverse power by its value at the observation. |
+| [`Phase86EqualRate.freeze_prefactor`](../NormalityChecker/Phase86EqualRate.lean#L46) [LS-56](results.md#ls-56) | Equal-rate freezing for a rational prefactor with a certified Laurent error. |
+| [`Phase86EqualRate.opposite_pair`](../NormalityChecker/Phase86EqualRate.lean#L66) [LS-56](results.md#ls-56) | An opposing pair drops exactly one Laurent order, with explicit residual. |
 
 ### Polylog
 
@@ -7772,6 +8403,144 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase77Tag.poly_wit_ne_zero`](../NormalityChecker/Phase77Tag.lean#L908) |  |
 | [`Phase77Tag.polyRecurs_iff`](../NormalityChecker/Phase77Tag.lean#L921) [GF-586](results.md#gf-586) | **Centered-polygon equivalence for all cuts (every real).** Nonzero closed centered polygons on arbitrarily late cuts exist iff switches recur iff both outer… |
 | [`Phase77Tag.polyRecurs_half_iff`](../NormalityChecker/Phase77Tag.lean#L945) [GF-586](results.md#gf-586) | **Half-scale polygons and the middle digit (every real).** Nonzero closed centered polygons of `x/2` on arbitrarily late cuts exist iff the digit `1` of `x`… |
+
+### Phase78Multipliers
+
+[`NormalityChecker/Phase78Multipliers.lean`](../NormalityChecker/Phase78Multipliers.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase78Multipliers.common_cut`](../NormalityChecker/Phase78Multipliers.lean#L63) [GF-589](results.md#gf-589) | **C1.** For irrational `x`, `Q ≥ 1` and every start `N`, some cut `n ≥ N` separates `q b^n x` from every integer by more than `1/((b+1)Q)` for all `1 ≤ q ≤… |
+| [`Phase78Multipliers.common_cut_strict`](../NormalityChecker/Phase78Multipliers.lean#L186) | **C1, strict form.** Irrationality removes the equality case. |
+| [`Phase78Multipliers.cut_card`](../NormalityChecker/Phase78Multipliers.lean#L220) [GF-589](results.md#gf-589) | **C2, one cut.** Multipliers of diameter `≤ Q` whose length-`k` codes at a separating cut lie in `A` number at most `\|A\|`, when `b^k ≥ (b+1) Q`. |
+| [`Phase78Multipliers.eventual_card`](../NormalityChecker/Phase78Multipliers.lean#L280) [GF-589](results.md#gf-589) | **C2, eventual form.** If every multiplier in `S` (diameter `≤ Q`, `x` irrational) has its length-`k` code in `A` at all late cuts, then `\|S\| ≤ \|A\|`. |
+| [`Phase78Multipliers.wordAt_subword`](../NormalityChecker/Phase78Multipliers.lean#L296) [GF-589](results.md#gf-589) | **Subword bridge (all reals, leading zeros kept).** For `i + L ≤ k`, the length-`L` word at cut `n + i` is the offset-`i` subword of the length-`k` word at… |
+| [`Phase78Multipliers.mem_avoidingCodes`](../NormalityChecker/Phase78Multipliers.lean#L347) |  |
+| [`Phase78Multipliers.avoidingCodes_mono`](../NormalityChecker/Phase78Multipliers.lean#L353) |  |
+| [`Phase78Multipliers.eventually_mem_avoidingCodes`](../NormalityChecker/Phase78Multipliers.lean#L361) | A multiplier that eventually avoids every word of `F` eventually has its length-`k` code in `avoidingCodes b k F`. |
+| [`Phase78Multipliers.eventual_avoid_finset_card`](../NormalityChecker/Phase78Multipliers.lean#L380) | Finite-set form: multipliers of diameter `≤ Q`, each eventually avoiding every word of `F`, number at most `\|avoidingCodes b k F\|` once `b^k ≥ (b+1) Q`. |
+| [`Phase78Multipliers.interval_avoid_card`](../NormalityChecker/Phase78Multipliers.lean#L403) | **C2 for intervals.** For `S ⊆ {H, …, H + M - 1}` consisting of multipliers that eventually avoid every word of `F`, and `b^k ≥ (b+1) M`: `\|S\| ≤ min (M,… |
+| [`Phase78Multipliers.interval_avoid_card_pred`](../NormalityChecker/Phase78Multipliers.lean#L415) | Sharper form for `M ≥ 2`: only `b^k ≥ (b+1) (M - 1)` is needed. |
+| [`Phase78Multipliers.lt_pow_one_add_log`](../NormalityChecker/Phase78Multipliers.lean#L425) | The displayed choice `k = 1 + ⌊log_b ((b+1) M)⌋` satisfies `b^k > (b+1) M`. |
+| [`Phase78Multipliers.interval_avoid_card_log`](../NormalityChecker/Phase78Multipliers.lean#L432) [GF-589](results.md#gf-589) | **C2 with the displayed `k = 1 + ⌊log_b((b+1)M)⌋`.** |
+| [`Phase78Multipliers.eventual_avoid_any_card`](../NormalityChecker/Phase78Multipliers.lean#L440) [GF-589](results.md#gf-589) | **Union bound.** Multipliers eventually avoiding *at least one* word of `F` number at most `min (M, ∑_{p ∈ F} \|avoidingCodes b k {p}\|)`. |
+| [`Phase78Multipliers.card_avoidingCodes_digit`](../NormalityChecker/Phase78Multipliers.lean#L496) | Exact count for a single forbidden digit: `(b-1)^k` codes of length `k` avoid it. |
+| [`Phase78Multipliers.interval_avoid_digit_card`](../NormalityChecker/Phase78Multipliers.lean#L557) | **C3 upper bound.** Multipliers in an interval eventually avoiding one digit `a < b` number at most `min (M, (b-1)^k)` for any admissible `k`. |
+| [`Phase78Multipliers.interval_avoid_digit_card_log`](../NormalityChecker/Phase78Multipliers.lean#L567) [GF-589](results.md#gf-589) | The same with the displayed `k = 1 + ⌊log_b((b+1)M)⌋`. |
+| [`Phase78Multipliers.binary_digit_frequently`](../NormalityChecker/Phase78Multipliers.lean#L593) | In base two, every positive multiple of an irrational has each digit infinitely often. |
+| [`Phase78Multipliers.binary_digit_frequently'`](../NormalityChecker/Phase78Multipliers.lean#L666) | Frequently form of `binary_digit_frequently`. |
+| [`Phase78Multipliers.binary_exceptional_eq_empty`](../NormalityChecker/Phase78Multipliers.lean#L672) | **C3, binary case.** The set of positive multipliers that eventually avoid a binary digit is empty, so every such exceptional set has cardinality `0`. |
+| [`Phase78Multipliers.binary_exceptional_card_eq_zero`](../NormalityChecker/Phase78Multipliers.lean#L682) [GF-589](results.md#gf-589) | Cardinality form of `binary_exceptional_eq_empty`. |
+
+### Phase78PrimeBlocks
+
+[`NormalityChecker/Phase78PrimeBlocks.lean`](../NormalityChecker/Phase78PrimeBlocks.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase78PrimeBlocks.blockVal_dichotomy`](../NormalityChecker/Phase78PrimeBlocks.lean#L99) [GF-590](results.md#gf-590) | **Base-power dichotomy** (Lemma 1.1(2)). |
+| [`Phase78PrimeBlocks.blockVal_le_pow_sub_two`](../NormalityChecker/Phase78PrimeBlocks.lean#L115) [GF-590](results.md#gf-590) | **Exclusion of `(b-1)^k`** (Lemma 1.1(3)): for `k ≥ 2` every block is `≤ b^k - 2`. |
+| [`Phase78PrimeBlocks.card_blockVal_preimage_le_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L204) [GF-590](results.md#gf-590) | **Lemma 2.1.** Within a length class `[b^(k-1), b^k)` every value of `blockVal` is taken at most `b` times (sharp: `b = 2, k = 4` gives `{13, 14}`). |
+| [`Phase78PrimeBlocks.blockVal_two_injOn_prime`](../NormalityChecker/Phase78PrimeBlocks.lean#L266) [GF-590](results.md#gf-590) | **Binary injectivity** (Lemma 2.1(1)): within a length class `[2^(k-1), 2^k)` the map `blockVal 2` is injective on primes. |
+| [`Phase78PrimeBlocks.prefix_word_count_sub_internal_le`](../NormalityChecker/Phase78PrimeBlocks.lean#L381) [GF-590](results.md#gf-590) | **Lemma 2.3** (finite form). |
+| [`Phase78PrimeBlocks.finite_shifted_carry_lt_inv_base`](../NormalityChecker/Phase78PrimeBlocks.lean#L455) [GF-591](results.md#gf-591) | **Lemma 3.1** (finite carry bound). |
+| [`Phase78PrimeBlocks.discarded_tail_partial_sum_eq`](../NormalityChecker/Phase78PrimeBlocks.lean#L605) [GF-591](results.md#gf-591) | **Proposition 5.1** (finite partial sums). |
+| [`Phase78PrimeBlocks.uncovered_zero_run_card_ge`](../NormalityChecker/Phase78PrimeBlocks.lean#L627) [GF-591](results.md#gf-591) | **Uncovered zero-run bound** (D-5, finite). |
+
+### Phase79LambertTransfer
+
+[`NormalityChecker/Phase79LambertTransfer.lean`](../NormalityChecker/Phase79LambertTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase79LambertTransfer.alignedLaw_of_all_cells`](../NormalityChecker/Phase79LambertTransfer.lean#L35) [CC-71](results.md#cc-71) | An all-cells aligned limit implies the weaker cellwise `AlignedLaw` premise. |
+| [`Phase79LambertTransfer.complete_blocks`](../NormalityChecker/Phase79LambertTransfer.lean#L65) [CC-71](results.md#cc-71) | Exact complete-block identity: holds for every `M`, including offsets near the right edge of a block that read ahead into the following block (`k - 1 + n ≤ k… |
+| [`Phase79LambertTransfer.remainder_bound`](../NormalityChecker/Phase79LambertTransfer.lean#L82) [CC-71](results.md#cc-71) | Dropping a final incomplete block of `R` starts costs at most `R / (A + R)`. |
+| [`Phase79LambertTransfer.wordFreq_shift_one_bound`](../NormalityChecker/Phase79LambertTransfer.lean#L109) [CC-71](results.md#cc-71) | Exchanging start `0` for start `M` (one-based `1..M` vs zero-based `0..M-1` frequency conventions) changes a length-`M` average by at most `1 / M`. |
+| [`Phase79LambertTransfer.overlapping`](../NormalityChecker/Phase79LambertTransfer.lean#L154) [CC-71](results.md#cc-71) | Overlapping binary word-frequency limit from the explicit cellwise `AlignedLaw` premise; no invariance or probability normalization of `p` is required. |
+| [`Phase79LambertTransfer.overlapping_of_offsetMass`](../NormalityChecker/Phase79LambertTransfer.lean#L188) [CC-71](results.md#cc-71) | Overlapping binary word-frequency limit from separate arithmetic (`AlignedLaw`) and per-offset-marginal (`OffsetMass`) arguments. |
+
+### Phase79TailsTransfer
+
+[`NormalityChecker/Phase79TailsTransfer.lean`](../NormalityChecker/Phase79TailsTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase79TailsTransfer.boundary_telescope`](../NormalityChecker/Phase79TailsTransfer.lean#L31) [GF-593](results.md#gf-593) | The restricted sum of increments costs one bound per transition and two endpoints. |
+| [`Phase79TailsTransfer.runStarts_image`](../NormalityChecker/Phase79TailsTransfer.lean#L66) [GF-593](results.md#gf-593) | Translation by `m` reaches exactly the centers whose right margin fits in the prefix. |
+| [`Phase79TailsTransfer.trimmedCenters_card`](../NormalityChecker/Phase79TailsTransfer.lean#L85) [GF-593](results.md#gf-593) | The bounds in (3.1), together with the at most `m` extra centers at the right edge. |
+| [`Phase79TailsTransfer.fract_coupling`](../NormalityChecker/Phase79TailsTransfer.lean#L122) [GF-593](results.md#gf-593) | Subtraction and addition stay in the same representatives in `[0,1)`, even if `u = 0` or `v = 1`. |
+| [`Phase79TailsTransfer.prefix_coupling`](../NormalityChecker/Phase79TailsTransfer.lean#L146) [GF-593](results.md#gf-593) | Equations (3.5a) and (3.5b) for any selected subset of a prefix. |
+| [`Phase79TailsTransfer.shortBlock_full`](../NormalityChecker/Phase79TailsTransfer.lean#L181) [GF-593](results.md#gf-593) | At full length this is exactly the term used in `discarded_tail_partial_sum_eq`. |
+| [`Phase79TailsTransfer.shortBlock_eq`](../NormalityChecker/Phase79TailsTransfer.lean#L188) [GF-593](results.md#gf-593) | For odd primes dropping low bits agrees with the floor in (4.1). |
+| [`Phase79TailsTransfer.shortened_partial_sum_eq`](../NormalityChecker/Phase79TailsTransfer.lean#L228) [GF-593](results.md#gf-593) | Finite decomposition (4.3) for arbitrary retained lengths, including zero. |
+| [`Phase79TailsTransfer.shortBlock_loss`](../NormalityChecker/Phase79TailsTransfer.lean#L236) [GF-593](results.md#gf-593) | The exact lost value in (4.4), including the case where no bit was retained. |
+| [`Phase79TailsTransfer.shortened_difference`](../NormalityChecker/Phase79TailsTransfer.lean#L256) [GF-593](results.md#gf-593) | Finite (4.4). |
+| [`Phase79TailsTransfer.shortBlock_five`](../NormalityChecker/Phase79TailsTransfer.lean#L268) [GF-593](results.md#gf-593) | At 5 the full numerator is 6 at place 10. |
+| [`Phase79TailsTransfer.shortened_difference_ge`](../NormalityChecker/Phase79TailsTransfer.lean#L274) [GF-593](results.md#gf-593) | The witness at 5 forces a strictly larger remainder on every prefix containing it. |
+
+### Phase80LambertObservables
+
+[`NormalityChecker/Phase80LambertObservables.lean`](../NormalityChecker/Phase80LambertObservables.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase80LambertObservables.strided_complete_blocks`](../NormalityChecker/Phase80LambertObservables.lean#L117) [CC-72](results.md#cc-72) | Exact strided complete-super-block identity (generalizes `complete_blocks`). |
+| [`Phase80LambertObservables.strided_overlapping_of_offsetMass`](../NormalityChecker/Phase80LambertObservables.lean#L149) [CC-72](results.md#cc-72) | Strided aligned-to-progression transfer from cellwise super-block `AlignedLaw` and per-offset marginal `a₀` (generalizes `overlapping_of_offsetMass`). |
+| [`Phase80LambertObservables.not_simplyNormal_two_pow_of_prog_pair`](../NormalityChecker/Phase80LambertObservables.lean#L195) [CC-72](results.md#cc-72) | Non-simple-normality in base `2^ℓ` (`ℓ ≥ 2`) from `progWordFreq 2 ℓ 0 x 0 → p₀ ≠ 1/4`. |
+| [`Phase80LambertObservables.empirical_wordTV_ge_one_sub`](../NormalityChecker/Phase80LambertObservables.lean#L258) [CC-72](results.md#cc-72) | Universal empirical word-TV support lower bound (Theorem 3.1). |
+| [`Phase80LambertObservables.finite_cc71_tv_transfer`](../NormalityChecker/Phase80LambertObservables.lean#L391) [CC-72](results.md#cc-72) | Exact finite-sample `CC-71` total-variation contraction: the first `N` binary word law is within the aligned base-`2^k` law's total variation, plus `(N mod k)… |
+
+### Phase80PrimeOrder
+
+[`NormalityChecker/Phase80PrimeOrder.lean`](../NormalityChecker/Phase80PrimeOrder.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime`](../NormalityChecker/Phase80PrimeOrder.lean#L64) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | The reduced denominator contains each prime away from the base once. |
+| [`Phase80PrimeOrder.finite_continuing_tail_bounds`](../NormalityChecker/Phase80PrimeOrder.lean#L171) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | The first term alone exceeds the lower bound. |
+| [`Phase80PrimeOrder.reciprocal_arc_span_lt`](../NormalityChecker/Phase80PrimeOrder.lean#L188) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | Span of two ordered candidates in one lifted reciprocal arc. |
+| [`Phase80PrimeOrder.pow_mul_factorial_le_pow_mul_descFactorial`](../NormalityChecker/Phase80PrimeOrder.lean#L218) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | Factorwise comparison of falling factorials, including zero draws. |
+| [`Phase80PrimeOrder.multinomial_entropy_loss_le_pow`](../NormalityChecker/Phase80PrimeOrder.lean#L229) [GF-595](results.md#gf-595) [GF-600](results.md#gf-600) | The multinomial loss for prescribed bucket sizes, allowing zero sizes and an empty index set. |
+| [`Phase80PrimeOrder.monotone_intervals_uncovered_card_eq`](../NormalityChecker/Phase80PrimeOrder.lean#L268) [GF-596](results.md#gf-596) | Exact gap count in `[1,N]` for a nonempty family of active intervals. |
+
+### Phase81AnalyticDeform
+
+[`NormalityChecker/Phase81AnalyticDeform.lean`](../NormalityChecker/Phase81AnalyticDeform.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81AnalyticDeform.oddDoubleFactorial_pos`](../NormalityChecker/Phase81AnalyticDeform.lean#L48) [GF-604](results.md#gf-604) |  |
+| [`Phase81AnalyticDeform.wallis_pos`](../NormalityChecker/Phase81AnalyticDeform.lean#L51) [GF-604](results.md#gf-604) |  |
+| [`Phase81AnalyticDeform.fall_pos`](../NormalityChecker/Phase81AnalyticDeform.lean#L54) [GF-604](results.md#gf-604) |  |
+| [`Phase81AnalyticDeform.centeredCoeff_fall`](../NormalityChecker/Phase81AnalyticDeform.lean#L121) [GF-604](results.md#gf-604) | Exact normalized coefficient of a centered power. |
+| [`Phase81AnalyticDeform.centeredCoeff_diagonal`](../NormalityChecker/Phase81AnalyticDeform.lean#L126) [GF-604](results.md#gf-604) | At the first admissible index the falling factorial equals `j!`. |
+| [`Phase81AnalyticDeform.triangularCoeff_fall`](../NormalityChecker/Phase81AnalyticDeform.lean#L164) [GF-604](results.md#gf-604) | For a multiplier supported in degrees `0,…,K`, the entire convolution is a finite linear combination of its Taylor coefficients at 2. |
+| [`Phase81AnalyticDeform.triangularCoeff_derivatives`](../NormalityChecker/Phase81AnalyticDeform.lean#L182) [GF-604](results.md#gf-604) | In ordinary derivative coordinates the diagonal factor is `(2j - 1)!! |
+| [`Phase81AnalyticDeform.triangularCoeff_zero`](../NormalityChecker/Phase81AnalyticDeform.lean#L193) [GF-604](results.md#gf-604) | Order zero for a constant multiplier. |
+| [`Phase81AnalyticDeform.triangularCoeff_one`](../NormalityChecker/Phase81AnalyticDeform.lean#L199) [GF-604](results.md#gf-604) | Order one for an affine multiplier. |
+
+### Phase81JointTails
+
+[`NormalityChecker/Phase81JointTails.lean`](../NormalityChecker/Phase81JointTails.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81JointTails.finite_projection_of_scaled_constant`](../NormalityChecker/Phase81JointTails.lean#L26) [GF-601](results.md#gf-601) | A projection whose nonzero natural multiple is constant has finite image. |
+| [`Phase81JointTails.ternary_loss_telescope`](../NormalityChecker/Phase81JointTails.lean#L39) [GF-602](results.md#gf-602) | Exact telescope for the tripling loss, with arbitrary endpoint values. |
+| [`Phase81JointTails.ternary_outer_mode_one`](../NormalityChecker/Phase81JointTails.lean#L141) [GF-602](results.md#gf-602) | The positive real mode-one loss is bounded by the outer pair defects and the endpoint cost. |
+| [`Phase81JointTails.ternary_middle_mode_one`](../NormalityChecker/Phase81JointTails.lean#L157) [GF-602](results.md#gf-602) | The negative real mode-one loss is bounded by the middle pair defects and the endpoint cost. |
+
+### Phase81RatesTransfer
+
+[`NormalityChecker/Phase81RatesTransfer.lean`](../NormalityChecker/Phase81RatesTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase81RatesTransfer.pushed_cc71_tv_transfer`](../NormalityChecker/Phase81RatesTransfer.lean#L117) [CC-73](results.md#cc-73) | Finite half-ℓ¹ transfer from aligned binary blocks to all starts, with the score inside the word sum and a single charge for the final incomplete block. |
+| [`Phase81RatesTransfer.strided_pushed_tv_transfer`](../NormalityChecker/Phase81RatesTransfer.lean#L135) [CC-73](results.md#cc-73) | Finite half-ℓ¹ transfer along `d * t + a` for `t < T`. |
+| [`Phase81RatesTransfer.missing_offsets_score_tv_le`](../NormalityChecker/Phase81RatesTransfer.lean#L160) [CC-73](results.md#cc-73) | Finite score-TV bound for a probability table when only the nonempty offset set `S` is retained. |
+| [`Phase81RatesTransfer.disjoint_shells_uncovered_card_ge`](../NormalityChecker/Phase81RatesTransfer.lean#L215) [CC-73](results.md#cc-73) | Finite lower bound for uncovered sites in `[1, N]` from disjoint sets of interior gap indices. |
 
 ### PositivePowerRadix
 

@@ -1,0 +1,7 @@
+closed arc exclusions=36
+true subintervals=130305 trits checked=825
+true 3..512 K3=202 K9=307 hits=239 errors=0 small=509 mean*10^6=[-218098,-218097]
+even 24..96 K3=28 K9=44 hits=0 errors=72 small=4 mean*10^6=[4933475,4933476]
+odd 24..96 K3=28 K9=44 hits=73 errors=72 small=3 mean*10^6=[-4950260,-4950259]
+J 24..96 K3=28 K9=44 hits=0 errors=72 small=0 mean*10^6=[4664332,4664333]
+lift 24..96 K3=28 K9=44 hits=8 errors=72 small=0 mean*10^6=[3927403,3927404]

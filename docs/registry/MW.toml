@@ -10,6 +10,7 @@
 [[result]]
 id = "MW-01"
 title = "Classification of full-support rational polynomial weights"
+blurb = "Sum P(m)/(mˢbᵐ) over positive integers m with prime factors in a fixed finite set, with P a nonzero rational polynomial and s ≥ 0 an integer. The sum is base-b normal exactly when P vanishes to order less than s at zero and some listed prime does not divide b."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -48,6 +49,7 @@ related = ["LS-03", "MW-02", "MW-07"]
 [[result]]
 id = "MW-02"
 title = "Masks retaining late powers of an off-base prime"
+blurb = "For a masked sum of P(m)/(mˢbᵐ) on finite prime support, assume the rational polynomial P vanishes at zero to order less than s. If retained powers of a prime p coprime to b have eventually bounded exponent gaps h, upper discrepancy is at most 1−1/(pʰ−1)."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -87,6 +89,7 @@ related = ["MW-01", "MW-03"]
 [[result]]
 id = "MW-03"
 title = "Masks on a single prime-power axis"
+blurb = "Sum P(m)/(mᵗbᵐ) over selected powers m of a prime coprime to the base, where t ≥ 1 is an integer and P is a rational polynomial with P(0) nonzero. The sum is base-b normal exactly when infinitely many powers are retained."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -114,6 +117,7 @@ related = ["MW-02", "LS-05"]
 [[result]]
 id = "MW-04"
 title = "Dense polynomial weights on power intervals"
+blurb = "For coprime integers b,c ≥ 2, sum P(n)/(cˢʲbⁿ) over positive n, with j the integer part of the base-c logarithm of n. The sum is normal in base b if P is a nonzero rational polynomial and s is an integer exceeding its degree."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -149,6 +153,7 @@ related = ["LS-05", "MW-05"]
 [[result]]
 id = "MW-05"
 title = "Periodic weights on power intervals: a finite cyclic test"
+blurb = "Give each positive index n coefficient A(n mod d)/pʲ in a base-b series, where j is the floor of log base p of n, A is rational and p is prime coprime to b. Normality holds exactly when an explicit phase sum is nonzero throughout the eventual power cycle modulo d."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -193,6 +198,7 @@ related = ["MW-04", "MW-06"]
 [[result]]
 id = "MW-06"
 title = "Nonzero periodic weights with a vanishing phase"
+blurb = "For the binary order-one series with coefficient A(n mod 4)/3ʲ, where j is the floor of log base 3 of n, weights (−1/2, 1, 3/2, −3) give nonnormality. Weights −1/2 on odd n and 1 on even n make the sum zero at every nonnegative integer order."
 topic = "counterexamples"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -222,6 +228,7 @@ related = ["MW-05"]
 [[result]]
 id = "MW-07"
 title = "Rational weights with discrepancy exactly two thirds"
+blurb = "Two explicit rationally weighted series have binary discrepancy tending to 2/3. In every base b, summing m(m−1)/(2·bᵐ) over any subset of positive integers whose prime factors lie in a fixed finite set gives base-b discrepancy tending to 1."
 topic = "counterexamples"
 group = "localized-logarithms"
 quantifiers = ["eventually"]
@@ -249,6 +256,7 @@ related = ["MW-01"]
 [[result]]
 id = "MW-08"
 title = "Joint uniformity at distinct orders on a common mask"
+blurb = "On one prime-power axis coprime to the base, series of distinct positive integer orders with rational polynomial numerators nonzero at zero have jointly uniform shifts exactly when their common mask retains infinitely many powers."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]
@@ -273,6 +281,7 @@ related = ["MW-02", "MW-03"]
 [[result]]
 id = "MW-09"
 title = "Which rational weights have finitely many denominator primes?"
+blurb = "For coprime integer polynomials A and G with G(0) nonzero, the reduced denominators of A(m)/(mᵘG(m)) along powers m of a prime use finitely many primes exactly when G is constant. Here u is a nonnegative integer and indices where G vanishes are omitted."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = []
@@ -300,6 +309,7 @@ related = ["MW-01", "LS-09"]
 [[result]]
 id = "MW-10"
 title = "A finite cycle test for sparse signed periodic weights"
+blurb = "In a base-b series supported on powers pʲ of a prime coprime to b, give index pʲ coefficient H(pʲ mod d)/pʲ with rational weights H. The sum is base-b normal exactly when an explicit weighted sum is nonzero at each residue of the eventual cycle modulo d."
 topic = "weights"
 group = "localized-logarithms"
 quantifiers = ["limit-law"]

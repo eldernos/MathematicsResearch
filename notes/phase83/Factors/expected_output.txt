@@ -1,0 +1,6 @@
+PASS character matrices and rational proportionality
+PASS relation generators and rational-field ranks through degree 5
+PASS dependent cofactor triple with independent pairs
+PASS rational two-cycle, exact recovery and Fourier identity
+PASS finite uniform control on all 16 dyadic cells and Fourier identity
+PASS alternating-block controls near 1/2 and 0, exact recovery and Fourier identity

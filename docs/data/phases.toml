@@ -2140,3 +2140,112 @@ folders = []
 receipts = []
 lean_modules = []
 results = []
+
+[[phase]]
+key = "phase-78"
+kind = "phase"
+number = 78
+title = "Phase 78"
+headline = "Uniform exceptional-multiplier interval counts (kernel-verified core), reciprocal-prime placement normality vs. base-b ≥ 3 nonnormality (kernel-verified finite core), a joint Pell grid countermodel and two-cut incompatibility, and thin-partition steering vs. growing-gap size-only barriers."
+review = "review/phases/78.html"
+folders = ["notes/phase78", "reviews/phase78"]
+receipts = ["reviews/phase78/Verification.md"]
+lean_modules = ["Phase78Multipliers", "Phase78PrimeBlocks"]
+results = ["GF-588", "GF-589", "GF-590", "GF-591", "LS-21", "LS-22"]
+
+[[phase]]
+key = "phase-79"
+kind = "phase"
+number = 79
+title = "Phase 79"
+headline = "Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) cost vs. o(X) digit-mass uniformity (kernel-verified finite core), symmetric conditional prime-tail transfer (kernel-verified finite core), explicit Lean Lambert transfer interface, algebraic-base zero-run/height study, and formal stop-rule pause of the recurrence route."
+review = "review/phases/79.html"
+folders = ["notes/phase79", "reviews/phase79"]
+receipts = ["reviews/phase79/Verification.md"]
+lean_modules = ["Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer"]
+results = ["GF-592", "GF-593", "GF-594", "LS-23", "LS-24", "CC-71"]
+
+[[phase]]
+key = "phase-80"
+kind = "phase"
+number = 80
+title = "Phase 80"
+headline = "One zero-density selector gives all-base uniform normality on every compact zero-box-dimension set (Lean-supported), paired with selection-cost laws, almost-sure absolute normality for permuted continuing prime reciprocals and conditional full-binary T₂ nonnormality, matched-height radical/golden-mean shift bounds, Wallis–exponential π/e exclusions, and effective Lambert observables with strided CC-69 transfer."
+review = "review/phases/80.html"
+folders = ["notes/phase80", "reviews/phase80"]
+receipts = ["reviews/phase80/Verification.md"]
+lean_modules = ["Phase80LambertObservables", "Phase80PrimeOrder", "Phase80SelectorWindow"]
+results = ["LS-25", "LS-26", "LS-27", "GF-595", "GF-596", "GF-597", "GF-598", "GF-599", "CC-72"]
+
+[[phase]]
+key = "phase-81"
+kind = "phase"
+number = 81
+title = "Phase 81"
+headline = "One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all bases, discharging a uniform-density-zero partition normal on every proper union, bounded pattern and finite joint tuple (Lean-supported); paired with 1 − α prime-prefix dimension collapse, joint digit-tail equivalence and ternary Stoneham mode-1 reduction, exact μ_sq(x²) = 3 and Tribonacci separation, higher-order π/e deformations, and pushed Lambert onsets plus DLZ prime-gap doubling."
+review = "review/phases/81.html"
+folders = ["notes/phase81", "reviews/phase81"]
+receipts = ["reviews/phase81/Verification.md"]
+lean_modules = ["Phase81AnalyticDeform", "Phase81BlockPartitions", "Phase81JointTails", "Phase81RatesTransfer"]
+results = ["LS-28", "LS-29", "GF-600", "GF-601", "GF-602", "GF-603", "GF-604", "CC-73"]
+
+
+[[phase]]
+key = "phase-82"
+kind = "phase"
+number = 82
+title = "Phase 82"
+headline = "Simultaneous transcendence, class-sum algebraic independence, and exact adaptive affine-rank classification on one log-2 partition (LS-30), simultaneous all-base polynomial and rational normality under schedule (S) without A3 (LS-31), and sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) under schedule (S') (LS-32) — backed by 98 new kernel-verified Lean 4 declarations across three modules — paired with O(1/log M) joint-tail multiplier coverage in every fixed dimension, balanced ternary Stoneham weight equivalence, eventual half-prefix prime-pool Fourier contraction, degree-d Pisot-free orbit separation and exact cubic Liouville exponent 3, 3-adic pi/e branch criteria, and primary-source external-preprint and BC-24 notation audits."
+review = "review/phases/82.html"
+folders = ["notes/phase82", "reviews/phase82"]
+receipts = ["reviews/phase82/Verification.md"]
+lean_modules = ["Phase82ExposureMartingale", "Phase82Extensions", "Phase82MovingWindow"]
+results = ["LS-30", "LS-31", "LS-32", "GF-605", "GF-606", "GF-607", "GF-608", "GF-609", "CC-74"]
+
+[[phase]]
+key = "phase-83"
+kind = "phase"
+number = 83
+title = "Phase 83"
+headline = "Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-verified irrationality of ln 2 (LS-33), countable real-analytic images and derivative descent (LS-34), unconditional real-closed and combined (exp, ln)-closed extensions via Sylvester resultants (LS-35), blind reconstructions of F(C) under (S) (LS-36) and nonlinear normality under (S') (LS-37), and one common log-series factor for every prescribed classical constant (LS-38) — backed by 59 new kernel-verified Lean 4 declarations (49 manifest theorems/lemmas) across three modules — paired with power-saving joint multiplier coverage and initialized ternary Stoneham word inversion (GF-610–GF-611), simultaneous odd-CRT multi-slot prime-pool obstructions and coupled shift-averaged bridges (GF-612), exact Pisot orbit-constant criteria, quartic Liouville bounds with Gap-Lemma refutation, and 3-adic Hensel indistinguishability (GF-613), primary-source external-input audits and qualitative pi/e transcendence (CC-75), and the Second Programme Review with Phase 84+ agenda."
+review = "review/phases/83.html"
+folders = ["notes/phase83", "reviews/phase83"]
+receipts = ["reviews/phase83/Verification.md"]
+lean_modules = ["Phase83AnalyticAlgebraic", "Phase83FieldReduction", "Phase83ShellAssembly"]
+results = ["LS-33", "LS-34", "LS-35", "LS-36", "LS-37", "LS-38", "GF-610", "GF-611", "GF-612", "GF-613", "CC-75"]
+
+[[phase]]
+key = "phase-84"
+kind = "phase"
+number = 84
+title = "Phase 84"
+headline = "Computable simultaneous block-permutation partition of the odd log 2 series covering all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli (LS-39); kernel-verified concrete hmean and end-to-end real-series Weyl vanishing concrete_real_prefix_average for base 3, h = -1, label 0 in Phase84ConcreteMean.lean (LS-40); binary carry and every-prefix agreement equivalences plus exact 3-adic valuation v_3(Q) = M + j with explicit no-advance verdict on unchanged ln 2 (LS-41); all-base transfers to log((q+1)/(q-1)) (incl. ln 3) and paired Machin pi series with factorial-window obstruction for e (LS-42); all-thin log* cohort law surviving the LS-19 alternating adversary, modulated progression steering, and universal exposure-lag hmean cost floors beyond BA-320 (LS-43); numerator-free coset and 2-adic logarithm window reductions for initialized ternary Stoneham (GF-614, paused); and full-permanent far-swap reduction with abstract CRT short-orbit barrier for prime pools (GF-615, paused)."
+review = "review/phases/84.html"
+folders = ["notes/phase84", "reviews/phase84"]
+receipts = ["reviews/phase84/Verification.md"]
+lean_modules = ["Phase84ConcreteMean"]
+results = ["LS-39", "LS-40", "LS-41", "LS-42", "LS-43", "GF-614", "GF-615"]
+
+[[phase]]
+key = "phase-85"
+kind = "phase"
+number = 85
+title = "Phase 85"
+headline = "Polynomial-time labels for logarithm subsums, simultaneous absolute normality under the permutation law, joint normality across three series, a deterministic transfer, decidable normality in a symbolic field and a limitation of synchronized partial sums."
+review = "review/phases/85.html"
+folders = ["notes/phase85", "reviews/phase85"]
+receipts = ["reviews/phase85/Verification.md"]
+lean_modules = ["Phase85Deterministic", "Phase85Mesh", "Phase85Normality", "Phase85Patterns", "Phase85Potential"]
+results = ["LS-44", "LS-45", "LS-46", "LS-47", "LS-48", "LS-49", "LS-50"]
+
+[[phase]]
+key = "phase-86"
+kind = "phase"
+number = 86
+title = "Phase 86"
+headline = "Simultaneous visits for binary shifts of ln 2, a computable normal partition in Lean, explicit separation, sparse labels, equal-rate series and a short guide to each registered result."
+review = "review/phases/86.html"
+folders = ["notes/phase86", "reviews/phase86"]
+receipts = []
+lean_modules = ["Phase86DetBin", "Phase86DetControls", "Phase86DetEnergy", "Phase86DetFourier", "Phase86DetGrid", "Phase86DetMean", "Phase86DetMesh", "Phase86DetNormal", "Phase86DetTree", "Phase86EqualRate"]
+results = ["CC-76", "CC-77", "LS-51", "LS-52", "LS-53", "LS-54", "LS-55", "LS-56", "LS-57", "LS-58", "LS-59", "LS-60", "LS-61", "LS-62", "LS-63", "LS-64"]

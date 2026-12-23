@@ -1,0 +1,39 @@
+identities (certified enclosures, 400-bit target, 430 dyadic terms + tail <= 2^-430):
+  L = 2 atanh(1/3): |diff| < 2^-400
+  D = pi^2/12 - L^2/2: |diff| < 2^-400
+  T = 7 zeta(3)/8 - pi^2 L/12 + L^3/6: |diff| < 2^-400
+  pi^2 = 12 D + 6 L^2: |diff| < 2^-400
+  zeta(3) = (8/7)(T + L D + L^3/3): |diff| < 2^-400
+  (pi by Machin, zeta(3) by the Apery series, L by atanh(1/3); pi^2 lies in [9.869604401089358, 9.869604401089359])
+  pi^2 = 12 sum H_n/(n 2^n): |diff| < 2^-400; zeta(3) = (8/7) sum H_n^2/(n 2^n): |diff| < 2^-400
+  exact Cauchy-product coefficients checked for n = 1..80
+algebra: triangular map Phi has polynomial inverse over Q and Jacobian 96/7 (exact)
+  disjoint S,R: P^tri(S+R)-P^tri(S)-P^tri(R) = 12 L(S)L(R); Z^tri cross = (8/7)(L(S)D(R)+L(R)D(S)+L(S)L(R)(L(S)+L(R))); additive allocation exact
+  inclusion-exclusion over proper unions recovers ln2 from 2 atoms, pi^2 from 3, zeta(3) from 4; defects: pi^2 from 2 atoms = 12 l1 l2, zeta(3) from 3 atoms = (16/7) l1 l2 l3
+exceptional characters (generic: L, D, T independent symbols; criterion of README section 5 compared exactly):
+  tri all labels: kernel dim 3, value rank 3
+  tri A=2 atoms, all 2 proper unions: kernel dim 1, value rank 1, visible rows: ln2
+  tri A=3 atoms, all 6 proper unions: kernel dim 5, value rank 2, visible rows: ln2,pi^2
+  tri A=4 atoms, all 14 proper unions: kernel dim 17, value rank 3, visible rows: ln2,pi^2,zeta(3)
+  add all labels: kernel dim 3, value rank 3
+  add A=2 atoms, all 2 proper unions: kernel dim 3, value rank 3, visible rows: ln2,pi^2,zeta(3)
+  add A=3 atoms, all 6 proper unions: kernel dim 12, value rank 3, visible rows: ln2,pi^2,zeta(3)
+  add A=4 atoms, all 14 proper unions: kernel dim 33, value rank 3, visible rows: ln2,pi^2,zeta(3)
+  tri: two complementary pairs (S1,S1^c,S2,S2^c), 4 atoms: kernel dim 2, visible: ln2
+  add: two complementary pairs (S1,S1^c,S2,S2^c), 4 atoms: kernel dim 6, visible: ln2,pi^2,zeta(3)
+  tri: duplicate set (S,S,S^c): kernel dim 4, value rank 1 (extra kernel has value 0)
+  criterion = generic kernel on 208 (family, construction) cases
+  minimal triangular family exposing pi^2: 6 proper unions of 3 atoms: {1} {2} {3} {1,2} {1,3} {2,3}
+  minimal triangular family exposing zeta(3): 14 proper unions of 4 atoms: {1} {2} {3} {4} {1,2} {1,3} {1,4} {2,3} {2,4} {3,4} {1,2,3} {1,2,4} {1,3,4} {2,3,4}
+toy residue-class partition, 3 atoms: alternating sum of 6 triangular P-values vs pi^2: |diff| < 2^-401
+toy residue-class partition, 4 atoms: alternating sum of 14 triangular Z-values vs zeta(3): |diff| < 2^-401
+toy complementary pair (m = 1 mod 4 | m = 3 mod 4, approximate): P^tri(S)=9.183758370730, P^tri(R)=0.237119010063, defect 12 L(S)L(R)=0.448727020296; |P^add(S)+P^add(R)-pi^2| < 2^-400
+prefix boundary toy (complement = packets m >= m0, m = m0 mod 4; finite measurement):
+  m0=61: ln2 b=2: J=66 z=0 cp=65; ln2 b=10: J=19 z=0 cp=19; pi^2(add) b=2: J=64 z=0 cp=63; pi^2(add) b=10: J=19 z=0 cp=18; pi^2(tri) b=2: J=63 z=1 cp=61; pi^2(tri) b=10: J=19 z=0 cp=18; pi^2(harm) b=2: J=60 z=1 cp=58; pi^2(harm) b=10: J=18 z=0 cp=18; zeta3(harm) b=2: J=61 z=4 cp=56; zeta3(harm) b=10: J=18 z=0 cp=18; zeta3(tri) b=2: J=65 z=1 cp=65; zeta3(tri) b=10: J=19 z=0 cp=19; zeta3(add) b=2: J=68 z=0 cp=67; zeta3(add) b=10: J=20 z=0 cp=20
+  m0=125: ln2 b=2: J=131 z=1 cp=129; ln2 b=10: J=39 z=0 cp=39; pi^2(add) b=2: J=129 z=0 cp=128; pi^2(add) b=10: J=38 z=0 cp=38; pi^2(tri) b=2: J=128 z=4 cp=123; pi^2(tri) b=10: J=38 z=0 cp=38; pi^2(harm) b=2: J=125 z=1 cp=123; pi^2(harm) b=10: J=37 z=0 cp=36; zeta3(harm) b=2: J=126 z=1 cp=124; zeta3(harm) b=10: J=37 z=0 cp=37; zeta3(tri) b=2: J=131 z=3 cp=127; zeta3(tri) b=10: J=39 z=0 cp=39; zeta3(add) b=2: J=133 z=0 cp=132; zeta3(add) b=10: J=40 z=0 cp=40
+  m0=251: ln2 b=2: J=258 z=0 cp=257; ln2 b=10: J=77 z=0 cp=77; pi^2(add) b=2: J=256 z=0 cp=255; pi^2(add) b=10: J=77 z=1 cp=75; pi^2(tri) b=2: J=255 z=0 cp=254; pi^2(tri) b=10: J=76 z=0 cp=75; pi^2(harm) b=2: J=252 z=0 cp=251; pi^2(harm) b=10: J=75 z=0 cp=75; zeta3(harm) b=2: J=252 z=0 cp=252; zeta3(harm) b=10: J=76 z=0 cp=75; zeta3(tri) b=2: J=258 z=0 cp=257; zeta3(tri) b=10: J=77 z=0 cp=77; zeta3(add) b=2: J=260 z=0 cp=259; zeta3(add) b=10: J=78 z=0 cp=77
+  Weyl (b=2,h=1,m0=125): J=131, J'=126; phase distance <= 1/4 through J' terms; model bound min(n,J')(1-eps)-max(0,n-J') tested in transfer for 1 <= n <= 393
+constant control (rational triple (1,1/3,0), b=2, 600 terms): exceptional-row averages eta=(1, 0, 0): 1, eta=(0, 1, 0): -1/2, eta=(1, 1, 0): -1/2
+schedule: label 1: r=216 (K,w)=6,2; label 2: r=729 (K,w)=9,3; label 3: r=1728 (K,w)=12,4; label 4: r=3375 (K,w)=15,5; label 5: r=5832 (K,w)=18,6; label 6: r=9261 (K,w)=21,7
+  S={0}: first index outside S is 3^216 or 3^216+2; 3^216 has 343 bits, so J_2 = floor(log2(1/(ln2 - L({0})))) lies in [m+341, m+342]
+checks passed: 64506 (full mode)

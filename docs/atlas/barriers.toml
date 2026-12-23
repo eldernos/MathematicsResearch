@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 77"
+status_as_of = "Phase 86"
 category_count = 5
-record_count = 309
+record_count = 339
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -598,7 +598,7 @@ expansion_ids = ["EA-01", "EA-02", "EA-04", "EA-07", "EA-08", "EA-10", "EA-11", 
 benchmarks = ["BC-01", "BC-03", "BC-04", "BC-08", "BC-09", "BC-16", "BC-22", "BC-49", "BF-22", "BF-23", "BF-24"]
 target_property = "Stoneham-like lacunary radix-primary representations for classical algebraic and transcendental constants"
 blocked_mechanism = "Searching for geometric insertion-ratio representations (λ > 1) with radix-primary / S-unit prefix denominators or globally bounded D-finite generating functions with subexponential coefficients"
-statement = "Every representation with insertion ratio λ and denominator-rate parameter c satisfies the Pareto bound λ ≤ c μ(x) (attained by golden-ratio convergents at λ = 1, c = 1/2, μ = 2); consequently μ(ln 2) ≤ 3.574554 excludes every radix-primary ratio ≥ 4 (every Stoneham-like ratio), μ(e) = 2 excludes every ratio > 2, μ(π) ≤ 7.1032 excludes ≥ 8, and Ridout's theorem excludes every S-unit insertion ratio > 1 for algebraic irrationals (√2, √5, φ). Moreover, Pólya–Carlson / Fatou / Eisenstein force every irrational globally bounded D-finite series to have radius < 1 (exponential coefficient growth, hence exponential carries)."
+statement = "Every representation with insertion ratio λ and denominator-rate parameter c satisfies the Pareto bound λ ≤ c μ(x) (attained by golden-ratio convergents at λ = 1, c = 1/2, μ = 2); consequently μ(ln 2) ≤ 3.574554 excludes every radix-primary ratio ≥ 4 (every Stoneham-like ratio), μ(e) = 2 excludes every ratio > 2, μ(π) < 7.103205334138 excludes ≥ 8, and Ridout's theorem excludes every S-unit insertion ratio > 1 for algebraic irrationals (√2, √5, φ). Moreover, Pólya–Carlson / Fatou / Eisenstein force every irrational globally bounded D-finite series to have radius < 1 (exponential coefficient growth, hence exponential carries)."
 witness_or_bound = "Exact Pareto bound λ ≤ c μ(x); excluded radix-primary ratios: > 1 (algebraic), > 2 (e), ≥ 4 (ln 2), ≥ 6 (π^2, ζ(3)), ≥ 8 (π); Fatou radius 1/4 < 1 for √2 (EA-10/EA-11)."
 bypass_conditions = "None for the excluded ratios — these are intrinsic Diophantine/analytic restrictions on the constants themselves (ratio 3 for ln 2 remains arithmetically consistent with μ(ln 2) ≤ 3.574554, though unconstructed)."
 evidence_level = "Lean-supported paper proof"
@@ -4978,3 +4978,484 @@ bypass_conditions = "Specify the translations before the partition, or restrict 
 evidence_level = "Kernel-verified"
 lean_scope = "NormalityChecker.Phase76Adversary.universal_background_refuted instantiates this argument for the odd logarithm terms."
 sources = ["NormalityChecker/Phase76Adversary.lean", "notes/phase76/Results.md"]
+
+[[barrier]]
+id = "BA-310"
+name = "Joint Pell grid marginals, fixed projections and two-coefficient separation still permit offset-0 avoidance"
+category = "information_limitation"
+registry_ids = ["GF-588"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01"]
+target_property = "Recurring ordinary ternary ones at offset 0 of 2√2 (and hence outer trits of √2)."
+blocked_mechanism = "Deducing offset-0 hits from uniform parity marginals, fixed GF-573 projections, two-coefficient GF-574 separation, o(j) prefixes, exact reduced denominators and Controls §1 congruences without consecutive updates."
+statement = "On the true Pell scales of √2, a single grid sequence J simultaneously satisfies all of those single-row observations and still avoids the middle-third event at offset 0 on every sufficiently late row (and a lifted variant avoids both covering offsets 0 and 1)."
+witness_or_bound = "Sieved small multipliers k = 1 + Mn = P^{o(1)} on the initialized residue with gcd(k(2k − 1), q) = 1 and prescribed lift residue R mod M."
+bypass_conditions = "Retain consecutive row updates (or a common tape across both offsets) together with the initialized numerator and both adjacent denominators, or control a genuine signed average across neighboring rows."
+evidence_level = "Paper proof"
+lean_scope = "The exact Pell reader is kernel-verified in Phase71Pell and Phase72Parity; the sieved surrogate J and two-offset incompatibility are paper proofs with finite checks in notes/phase78/Pell/check.py."
+sources = ["notes/phase78/Pell/README.md", "notes/phase78/Pell/check.py"]
+
+[[barrier]]
+id = "BA-311"
+name = "Birth positions and the three steering size inequalities cannot refute thin normal partitions at density zero"
+category = "information_limitation"
+registry_ids = ["LS-21", "LS-22"]
+expansion_ids = []
+benchmarks = []
+target_property = "Refuting an all-thin partition of the odd logarithm series for all nonempty proper binary unions."
+blocked_mechanism = "Adaptive binary steering or any universal obstruction using only the birth set, fixed countable translations, and the three size bounds a_m ≤ w(m) ≤ (9/8)a_m and later-born total ≤ (65/512)a_m."
+statement = "Thin partitions can have birth density zero (LS-22), and for any zero-density birth set and prescribed countable translation list, independent uniform weights in [a_{m_t}, (65/64)a_{m_t}] satisfy all three inequalities yet almost surely make every nonempty binary subsum plus every listed translation normal in every integer base b ≥ 2."
+witness_or_bound = "Grouped growing-gap thin repair (β(X) = O(X/log* X)) paired with the continuous random-weight model w_t = a_{m_t}(1 + θ_t/64)."
+bypass_conditions = "Use arithmetic structure of the actual class sums beyond those three size inequalities (such as disjointness or the fixed total sum ln 2)."
+evidence_level = "Paper proof"
+lean_scope = "Uses the kernel-verified Phase 76 column facts (T) for the grouped construction; the random-weight barrier is a paper proof."
+sources = ["notes/phase78/Partitions/README.md", "notes/phase78/Partitions/checker.py"]
+
+[[barrier]]
+id = "BA-312"
+name = "Grid rigidity and update-only Pell controls supply no signed upper bound for ternary recurrence"
+category = "information_limitation"
+registry_ids = ["GF-592"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-01"]
+target_property = "Arbitrarily late strict successes T_ℓ < 3 or limiting block mean < 3 + 33/64 for recurring ternary digit 2 of √2."
+blocked_mechanism = "Deducing a signed upper score estimate from exact q-grid membership, consecutive circle updates, or complete residue averaging."
+statement = "Update errors below 1/(12q) on every sufficiently late q-grid edge force eventual equality with the genuine Pell sequence, yet supply no signed upper bound on T_ℓ; conversely, changed-initial-point controls obey the exact consecutive circle update with opposite asymptotic signs (and their q-grid roundings keep edge error < 5/q), while averaging over all u mod q discards the initialized numerator."
+witness_or_bound = "Changed-initial-point sequences with 02/20 blocks keeping T ≥ 3 (even parity) or Y < −1/8 (odd parity), and rounded q-grid versions with edge error < 5/q."
+bypass_conditions = "New arithmetic input coupling the initialized numerator u = 3^(j−3)p mod q jointly to the transition q' = p + q (for instance, growing disjoint pair runs with mean pair sum liminf < 7 + 1/32, or direct cofinal strict successes)."
+evidence_level = "Paper proof"
+lean_scope = "The underlying Pell reader is kernel-verified in Phase72Parity; the rigidity threshold, changed-start controls and signed gap bounds are paper proofs with finite checks in notes/phase79/Pell/check.py."
+sources = ["notes/phase79/Pell/README.md", "notes/phase79/Pell/check.py"]
+
+[[barrier]]
+id = "BA-313"
+name = "Pre-committed compact zero-box-dimension backgrounds refute uniform log* selection and force Ω(log log X) cost"
+category = "transfer_counterexample"
+registry_ids = ["LS-23", "LS-24"]
+expansion_ids = []
+benchmarks = []
+target_property = "Uniform base-3 normality of y − U(D) across all points y of an arbitrary pre-fixed compact set C of upper box dimension zero using one log*-admissible odd-index selector D."
+blocked_mechanism = "Assuming that fixing an uncountable zero-box-dimension background C before choosing D (bypassing post-selection BA-309) or imposing rapid geometric decay 0 < γ_{k+1} ≤ 3^(−2k) γ_k suffices for a log*-admissible selector."
+statement = "Both the universal admissible image C = {U(D)} and a fixed rapid-decay binary subsum set C_γ (with γ_k = 3^(−k²) + δ_{N,m}, γ_k 3^(k²) → 1, upper box dimension 0, and liminf M(X)/X = 0) refute uniform log*-selection; any selector D making y − U(D) simply normal in base 3 for all y ∈ C_γ must satisfy d_D(X) > log₃(log₂(X)/4) − j₀(D) for all X ≥ 16."
+witness_or_bound = "Terminating rapid-decay construction at scales N₁ = 16, N_{j+1} = N_j³, A = 5N², B = N³, locking places A + 1 through B − h to all 0s or all 2s on infinitely many empty scales."
+bypass_conditions = "Restrict the background beyond upper box dimension zero and geometric decay—for example, cumulative digit mass M(X) = o(X) (LS-24), which yields a positive uniform theorem via a single LS-12 selector."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker/Phase79GridRuns.lean kernel-verifies the finite grid-to-digit-run theorem, digit-1 frequency bound, scale/slot arithmetic and adjacent ratio bound; compactness, box dimension, infinite-scale cancellation and the log-log cost bound are paper proofs."
+sources = ["notes/phase79/Selection/README.md", "NormalityChecker/Phase79GridRuns.lean", "notes/phase79/Selection/checker.py"]
+
+[[barrier]]
+id = "BA-314"
+name = "Qualitative Lambert convergence gives no computable sampling onset and integer-base multiplier separation fails at irrational bases"
+category = "proof_mechanism_limitation"
+registry_ids = ["CC-71", "GF-594"]
+expansion_ids = []
+benchmarks = ["BC-37", "BC-38", "BC-39"]
+target_property = "Computable sampling onsets for CC-68 crossings from qualitative aligned laws, and non-integer β-expansion transfer of GF-589's multiplier separation."
+blocked_mechanism = "Inferring a finite sampling rate from qualitative limiting word frequencies plus zero model error, or importing integer-base mod-1 multiplication identities into non-integer greedy β-expansions."
+statement = "Prepending H arbitrary bits preserves every limiting word law while delaying any finite test to N > H (and the formal 1/1000 joint TV target on residue modulus 3⁹⁹ forces M ≥ 0.999·3⁹⁹ ≈ 1.7·10⁴⁷); separately, fract(φ·fract(3/2)) − fract(3φ/2) = 2 − φ ≠ 0 and β = x = φ violates GF-589's common_cut conclusion for every n ≥ 2."
+witness_or_bound = "Prefix delay H on periodic 0101…; empirical residue TV ≥ 1 − M/3⁹⁹; exact Pisot trace convergence (φ + 1)|φⁿ·φ − L_{n+1}| = φ^(1−n) < 1 for all n ≥ 2."
+bypass_conditions = "For Lambert onsets, supply an effective quantitative distribution bound on a coarser statistic/modulus; for non-integer bases, replace integer mod-1 scaling with a Parry-measure shift separation (rational u/v already separates at threshold 1/((u + v)Q))."
+evidence_level = "Paper proof"
+lean_scope = "CC-71's finite aligned-to-overlapping transfer is kernel-verified in Phase79LambertTransfer.lean; the onset delay, 3⁹⁹ TV threshold and non-integer GF-589 counterexamples are paper proofs with finite checks in notes/phase79/Lambert/check.py and notes/phase79/Bases/check_bases.py."
+sources = ["notes/phase79/Lambert/README.md", "notes/phase79/Bases/README.md", "notes/phase79/Bases/check_bases.py"]
+
+[[barrier]]
+id = "BA-315"
+name = "Effectivity obstruction, A-route selection-cost floors, and thin-layout entropy/circularity barriers"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-26", "LS-27"]
+expansion_ids = []
+benchmarks = []
+target_property = "Computable zero-density logarithm selectors over arbitrary compact zero-box-dimension sets, sub-(X/ln X) costs via the Package A shell-net route, or low-entropy thin-partition enclosures."
+blocked_mechanism = "Derandomizing Package A without an effective cover oracle, pushing the independent-shell union-bound method below ω(X/ln X) (or ω(X/L) on thin layouts), or enclosing circular LS-22 unions in upper box dimension zero."
+statement = "Diagonalization y_i = U(D_i) − U_i(D_i) produces a nonempty compact set C of upper box dimension zero admitting no computable odd-index selector for base-3 simple normality (LS-26). On any compact C, Package A's shell-net route has method floor ω(X/ln X) (strengthening to ≫ X ln ln X / ln X under q = ln K / K), and on any thin layout it has floor ω(X/L) (strengthening to ω(X ln L / L)); moreover, thin layouts satisfy a universal net-entropy floor ≫ N / log* N and circular LS-22 unions have enclosure dimension ≥ ln 2 / (2 ln 3) > 0 (LS-27)."
+witness_or_bound = "Computable-selector diagonalization C; exact 3^(−4N)-net entropy bounds for C_γ and Ψ (734 exact checks in notes/phase80/Costs/checker.py); circular-union dimension ≥ ln 2 / (2 ln 3)."
+bypass_conditions = "Supply an effective small rational 3^(−4N)-cover sequence for computable selection, and move beyond independent-shell union bounds to adaptive or arithmetic selection to beat ω(X/ln X) or ω(X/L)."
+evidence_level = "Paper proof"
+lean_scope = "The moving-window cut nesting and net Lipschitz core of LS-25/LS-26 are kernel-verified in Phase80SelectorWindow.lean; the effectivity diagonalization, A-route method floors and thin-layout entropy barriers are paper proofs."
+sources = ["notes/phase80/Selector/README.md", "notes/phase80/Costs/README.md", "notes/phase80/Costs/checker.py"]
+
+[[barrier]]
+id = "BA-316"
+name = "Decoupled moving-offset obstruction for natural prime order and zero-density limit of bounded record-gap clusters and single primorial progressions"
+category = "information_limitation"
+registry_ids = ["GF-595", "GF-596"]
+expansion_ids = []
+benchmarks = []
+target_property = "Proving normality of natural-order continuing reciprocal-prime sum U_b^nat from slot-by-slot offset bounds, or proving positive full-length binary uncovered density δ_2^uncov > 0 from record-gap constructions or single primorial progressions."
+blocked_mechanism = "Transferring permuted-order normality directly to deterministic natural prime order via decoupled slot-by-slot offsets, or converting sparse record prime gaps (K G_max = o(X)) or a single Erdős–Rankin primorial residue class into positive lower density above λ_bin = 1/log 2."
+statement = "In natural prime order U_b^nat, the incoming fractional offset Φ_{j−1} varies deterministically with j, and decoupled slot-by-slot artificial offsets can force leading zeros without violating per-slot bounds (GF-595). For full-length binary shifted prime blocks T_2, Cheer–Goldston and BLZ fall short of λ_bin = 1/log 2 by > 0.297336294, any gap subfamily with K(X) G_max(X) = o(X) (including Maynard/FGKT/FGKMT record gaps) contributes zero lower density, and periodic translates of one primorial residue class with composite run H ≥ log_2 X contribute at most H/P(y) + min(H, G_max)/X → 0 (GF-596)."
+witness_or_bound = "Exact incoming offset formula Φ_{j−1} and decoupled slot-by-slot control (binary orbit defect 4 y_1 − y_2 = 2/3); certified shortfall > 0.297336294 and Iwaniec primorial bound H/P(y) ≪ y² e^(−(1+o(1))y) → 0."
+bypass_conditions = "Control the genuine coupled orbit correlation between Φ_{j−1} and b^(k_j − 1)/p_j mod 1 for U_b^nat; for δ_2^uncov > 0, average over growing unions of sieve residue classes yielding positive lower-density prime gaps > (1/log 2) log p (as conditionally supplied by Ding–Li–Zhang arXiv:2612.11137v2 Theorem 1.4)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Phase80PrimeOrder.lean kernel-verifies the finite reduced-denominator, tail, arc-span, entropy-loss and exact uncovered-site cardinality identities; the decoupled slot-by-slot control and zero-density cluster/progression bounds are paper proofs."
+sources = ["notes/phase80/Primes/README.md", "NormalityChecker/Phase80PrimeOrder.lean", "notes/phase80/Primes/check_prime_order.py"]
+
+[[barrier]]
+id = "BA-317"
+name = "Farey-neighbour impossibility for positive powers, Liouville square-approximation separation, and golden-mean failure of naive GF-589"
+category = "transfer_counterexample"
+registry_ids = ["GF-597", "GF-598"]
+expansion_ids = []
+benchmarks = ["BC-04"]
+target_property = "Proving μ_sq(x²) = ∞ directly from μ(x²) = ∞, realizing positive ℓ-th powers as Farey neighbours, or transferring integer-base GF-589 directly to the golden-mean greedy shift β = φ."
+blocked_mechanism = "Using Farey-neighbour parity or ordinary irrationality exponent μ(x²) to force rational-square approximants, or importing integer-base mod-1 multiplication commutation into the non-integer Parry shift T(x) = {φ x}."
+statement = "For every integer ℓ ≥ 2, distinct positive ℓ-th powers satisfy X^ℓ − Y^ℓ ≥ 1 + ℓ ≥ 3 and are never Farey neighbours (unlike composite 8/1 and 9/1), forcing μ_sq(x²) ≥ 2 for irrational x² while explicit Liouville witnesses realize μ(x²) = ∞ with μ_sq(x²) ≤ 3 (GF-597). At β = φ, T(M_m x) − M_m(T x) ≡ −φ ⌊m x⌋ (mod 1) breaks commutation, refuting naive GF-589 in power form on every x ∈ ℚ(√5) and in orbit form on terminating points and on the 3-cycle (φ − 1)/2 at Q = 5, 21, 22 (GF-598)."
+witness_or_bound = "Explicit Liouville witness with μ(x²) = ∞ and μ_sq(x²) ≤ 3; 3-cycle x = (φ − 1)/2 failing orbit-form GF-589 at Q = 5, 21, 22 (1,742,878 exact checks in notes/phase80/Bases/check_bases80.py)."
+bypass_conditions = "Restrict golden-mean separation to x ∉ ℚ(√5) (giving G1: 1/(3Q²)), non-terminating x (giving G2: 1/(9Q⁴)), or generic x via Rényi–Parry ergodicity (giving G3: 1/(4Q) a.e.)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 1,742,878 exact checks in notes/phase80/Bases/check_bases80.py)"
+sources = ["notes/phase80/Bases/README.md", "notes/phase80/Bases/check_bases80.py"]
+
+[[barrier]]
+id = "BA-318"
+name = "Representation-dependent coefficient asymptotics, super-exponential reduced denominators and infinite monodromy for pi/e"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-599"]
+expansion_ids = []
+benchmarks = ["BC-08", "BC-16"]
+target_property = "Proving irrationality, irrationality measures, E/G-function membership, or digit bounds for π/e from Wallis–exponential Cauchy-product deformations."
+blocked_mechanism = "Inferring representation-independent endpoint arithmetic from coefficient ratios c_n / a_n, controlling partial-sum errors with reduced denominators den(S_n), or applying Siegel E/G-function or Fischler–Rivoal (2016) Definition 4 theorems to the Wallis–exponential family."
+statement = "Along the rational two-parameter deformation 2(B_{t,s} F)(1) = π/e, the leading coefficient ratio c_n / a_n → t + (1 − t) e^(−2) and first correction B'(2) = t + s − e^(−2) depend freely on (t, s) while minimal recurrence order 2 fails invariance. For every A > 1, min(den(c_n), den(S_n)) > Aⁿ outside O_{t,s,A}(1) exceptions per dyadic interval, forcing den(S_n)|π/(2e) − S_n| → ∞ off O(log N) indices. Moreover, infinite monodromy excludes the family from E/G classes and from Fischler–Rivoal (2016) Definition 4 without assuming algebraic independence of π and e."
+witness_or_bound = "Exact rational recurrence and reduced-denominator verification through degree 256 across 7 parameter pairs including non-integer (1/3, −5/7) in notes/phase80/Analytic/check.py."
+bypass_conditions = "Construct finite-monodromy (e.g. G-function or Padé) approximations with sub-exponential reduced denominators beating the convergence radius error."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact rational and outward-rounded finite checks in notes/phase80/Analytic/check.py)"
+sources = ["notes/phase80/Analytic/README.md", "notes/phase80/Analytic/check.py"]
+
+[[barrier]]
+id = "BA-319"
+name = "Universal word-TV and W_1 sample-size floors, coarse-modulus aliasing, c-bit collapse and non-divisor stride obstructions for Lambert crossings"
+category = "information_limitation"
+registry_ids = ["CC-72"]
+expansion_ids = []
+benchmarks = ["BC-37", "BC-38", "BC-39"]
+target_property = "Achieving feasible finite sampling onsets for CC-68 crossings at n = 162 via direct word TV, circle W_1 or coarse 3^s residue moduli, or deducing base-2^ℓ simple nonnormality of CC-69 from overlapping CC-71 when ℓ ∤ k."
+blocked_mechanism = "Estimating 162-bit empirical word TV or direct circle W_1 from fewer than ~10⁴⁷ samples, lowering the 3⁹⁹ residue modulus to any 3ˢ (s ≤ 98), comparing fixed-reference words without Haar variation, or applying overlapping CC-71 directly to base-2^ℓ digits when ℓ does not divide k."
+statement = "Every empirical n-bit word distribution on N starts has TV(μ̂_N, u_n) ≥ 1 − N / 2ⁿ (kernel-verified in empirical_wordTV_ge_one_sub, forcing N ≥ 1.16920 × 10⁴⁸ at n = 162), direct circle W_1 quantization forces N > 2.57431 × 10⁴⁷, explicit coarse-modulus aliasing witnesses exist for every 3ˢ (0 ≤ s ≤ 98), and c-bit collapse pairs defeat fixed-reference bounds. Separately, the periodic sequence (00011110)^∞ proves overlapping CC-71 cannot force base-2^ℓ simple nonnormality when ℓ ∤ k."
+witness_or_bound = "Kernel-verified empirical_wordTV_ge_one_sub; W_1 quantization floor 2.57431 × 10⁴⁷; explicit 3ˢ aliasing witnesses (0 ≤ s ≤ 98) and (00011110)^∞ counterexample in notes/phase80/Lambert/check_observables.py."
+bypass_conditions = "For CC-68 onsets, supply an effective quantitative rate on a coarser observable (such as Observable A/B in CC-72) or a smaller-j crossing; for CC-69 base-2^ℓ simple nonnormality, use the kernel-verified strided super-block transfer Phase80LambertObservables.strided_overlapping_of_offsetMass."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "NormalityChecker/Phase80LambertObservables.lean kernel-verifies empirical_wordTV_ge_one_sub and the strided bypass; the W_1 floor, 3^s aliasing witnesses, c-bit collapse pairs and (00011110)^∞ counterexample are paper proofs with finite checks."
+sources = ["notes/phase80/Lambert/README.md", "NormalityChecker/Phase80LambertObservables.lean", "notes/phase80/Lambert/check_observables.py"]
+
+[[barrier]]
+id = "BA-320"
+name = "B-law Ω(X/ln X) method floor, diagonal ln 2 obstruction to pattern-uniform convergence, and wider-block cancellation failure outside W_n"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-28", "LS-29"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Proving the all-thin log* X partition target 𝒯 via the B-law uniform block permutations, achieving pattern-uniform Weyl convergence without a fixed disagreement pair, or importing A §3 cancellation automatically to blocks extending beyond W_n."
+blocked_mechanism = "Shrinking per-class counts below Ω(X/ln X) under schedule (S) (K_r ≤ r/4), omitting the fixed disagreement pair (u, v) or boundedness/base/frequency quantifiers from uniform Weyl convergence, or placing the selected block J_n outside W_n toward u_n."
+statement = "Under schedule (S) with K_r ≤ r/4, every class of the B-law partition satisfies d_{D_0}(X) ≥ Ω(X / ln X) (and ω(X / L) on any thin-layout image Ψ), preventing the B-law with this union bound from resolving the all-thin log* X target 𝒯. Moreover, for every outcome and every horizon some nonempty proper binary union has Weyl mean ≥ 1 − 2π ε at y = 0 while its complement tracks ln 2 (refuting convergence uniform over patterns without a fixed disagreement witness, unbounded H/h, or varying base; tails [L, ∞) require min_{i ≥ L} min D_i ≥ m_*), and choosing a wider block reaching beyond W_n toward u_n in base 3 forces |M_n^(k)| → 1 on a positive proportion of starts."
+witness_or_bound = "B-law lower count d_{D_0}(X) ≥ q_{r−1} ≫ X / ln X; diagonal complement tracking of ln 2 and jump-label witness (label 2 at 9, label 1 at 25, first safe L = 9); wider-block base-3 counterexample with 3^(n−m)/m ≤ 9 · 3^(−w/2) (114 exact checks in notes/phase81/Partitions/checker.py)."
+bypass_conditions = "Move beyond uniform full-block permutations with schedule K_r ≤ r/4 to attack the all-thin target 𝒯 (or extend A §5's conditional second-moment bound to partitions on Ψ); fix the stratum (b, h, H, u, v) for uniform convergence; confine J_n inside W_n to inherit LS-28 §3."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Phase81BlockPartitions.lean kernel-verifies the finite shell-sum, block-in-window, and sampling-without-replacement core; the B-law method floor, diagonal ln 2 control, and wider-block counterexample are paper proofs with finite checks in notes/phase81/Partitions/checker.py."
+sources = ["notes/phase81/Partitions/README.md", "NormalityChecker/Phase81BlockPartitions.lean", "notes/phase81/Partitions/checker.py"]
+
+[[barrier]]
+id = "BA-321"
+name = "Exact 1 − α prime-prefix dimension collapse, high-dimension nonnormal witnesses, and full-sequence midpoint skew (2/3 ≠ 1/2) of classwise Haar offsets"
+category = "information_limitation"
+registry_ids = ["GF-600"]
+expansion_ids = []
+benchmarks = []
+target_property = "Proving dim_FS(U_b; g) > 1 − α or normality from prefix-pool cylinder bounds alone, or deducing full-sequence offset equidistribution for natural prime order U_b^nat from classwise Haar offset marginals."
+blocked_mechanism = "Converting the exact all-cut cylinder exponent 1 − α (and exact measure/support dimension 1 − α) directly into normality, or using classwise Weyl equidistribution of Φ_{j−1}^haar as a surrogate for full-sequence natural-order offset cancellation."
+statement = "Permuting k-digit primes inside ⌊αk⌋-prefix pools collapses all four measure dimensions and support dimensions to exactly 1 − α (and varying s_k = k − ⌊log_b k⌋ collapses the exponent to 0 via uniform geometric interval width ≤ k), while explicit uniform allowed-L-block and biased binary Bernoulli(p) witnesses realize arbitrarily high Hausdorff/finite-state dimension yet fail simple normality in every integer radix g ≥ 2. Furthermore, classwise Haar offsets Φ_{j−1}^haar fail full-sequence Weyl equidistribution along intra-class prefix cuts x_k(t) = b^(k−1)(1 + (b − 1)t) with limiting proportion b t / (1 + (b − 1)t) > t below t (2/3 ≠ 1/2 at binary midpoints), while forcing lim_{k→∞} Im ℳ_{2,k}(1, 0; Φ^haar) ≥ 3/16 > 0."
+witness_or_bound = "Exact dimension collapse 1 − α; allowed-L-block zero frequency (g^(L−1) − 1)/(g^L − 1) < 1/g; binary midpoint skew 3330/5051 ≈ 2/3 vs class-end 3330/6542 ≈ 1/2 at k = 16 and Im ℳ_{2,k} ≥ 3/16 (verified in notes/phase81/Primes/check_prime_prefix_pools.py)."
+bypass_conditions = "For 0 < α < 1, prove uniform decay of conditional post-pool Fourier coefficients across a bounded/slowly growing frequency range 0 < |h| ≤ H_k on the Brun–Titchmarsh positive proportion of large pools; for α = 1, establish cancellation of the all-shift tail-free coupled Weyl average across complete and partial classes."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Reuses Phase80PrimeOrder.lean for finite denominator/tail/entropy bounds; the exact 1 − α collapse, nonnormal high-dimension witnesses, and classwise Haar midpoint skew are paper proofs with zero-float exact checks in notes/phase81/Primes/check_prime_prefix_pools.py."
+sources = ["notes/phase81/Primes/README.md", "notes/phase81/Primes/check_prime_prefix_pools.py"]
+
+[[barrier]]
+id = "BA-322"
+name = "d-summand sharpness for joint digit tails and shifted-start cancellation collapse on ternary Stoneham sections"
+category = "transfer_counterexample"
+registry_ids = ["GF-601", "GF-602"]
+expansion_ids = ["EA-01"]
+benchmarks = ["BC-49"]
+target_property = "Covering 𝕋ᵈ with fewer than d independent copies of the joint tail set K under integer dilations, or proving positive ternary pair-defect lower density for α_{2,3} (EOP-01) from single-section or shift-averaged estimates."
+blocked_mechanism = "Replacing the d-fold sumset S_d by S_{d−1} for algebraically independent tuples, or averaging/shifting the starting residue within a dyadic cycle on the ternary sections of α_{2,3}."
+statement = "An explicit sparse algebraically independent d-tuple has countably infinite disconnected accumulation set K ⊂ 𝕋ᵈ for which d summands in S_d are strictly necessary for density-one ε-dense dilations (S_{d−1} fails). Separately, on the ternary sections of the binary Stoneham number α_{2,3} (EOP-01), shifting the starting point within the same dyadic cycle can destroy mode-1 cancellation across a half-length prefix, showing that shift-invariant or multiplier-averaged estimates cannot settle the true initialized ternary orbit of α_{2,3}."
+witness_or_bound = "Sparse algebraically independent axis-aligned d-tuple requiring d summands; shifted-start half-length cancellation failure on ternary Stoneham sections (verified in notes/phase81/Joint/check.py)."
+bypass_conditions = "Retain all d summands for general ℚ-independent tuples in GF-601; for EOP-01, prove a uniform gap from the mode-1 endpoint in at least one section of every bounded run of complete genuine sections of α_{2,3}."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Phase81JointTails.lean kernel-verifies finite_projection_of_scaled_constant, ternary_loss_telescope, ternary_outer_mode_one, and ternary_middle_mode_one; the d-summand sharpness example and shifted-start cancellation control are paper proofs with finite checks in notes/phase81/Joint/check.py."
+sources = ["notes/phase81/Joint/README.md", "NormalityChecker/Phase81JointTails.lean", "notes/phase81/Joint/check.py"]
+
+[[barrier]]
+id = "BA-323"
+name = "Tribonacci 4-cycle linear-threshold refutation, threshold-only run-transfer counterexample, and Waldschmidt log log q finite-μ obstruction for e^π and 2^(√2)"
+category = "information_limitation"
+registry_ids = ["GF-603"]
+expansion_ids = []
+benchmarks = ["BC-14", "BC-15", "BC-19", "BC-20"]
+target_property = "Proving linear 1/((1 + β)Q) orbit separation in the Tribonacci β-shift, deducing an absolute finite-N digit-transition onset from a threshold-only irrationality exponent without small-q control, or obtaining a finite irrationality exponent μ (and GF-501 bound) for e^π or 2^(√2) from Waldschmidt's linear-forms bound."
+blocked_mechanism = "Extending the linear 1/((1 + β)Q) separation threshold to all non-terminating Tribonacci orbits, applying |x − p/q| > q^(−μ) for q ≥ 2^(n_0) to bound the first transition after n_0 when a constant run began earlier, and feeding B ≥ max log A_i into Waldschmidt (2004) Conjecture 4.15 / Waldschmidt (2000) Ch. 9."
+statement = "In the Tribonacci β-shift (β³ = β² + β + 1), the periodic 4-cycle containing 1/2 satisfies S(c, 4) = 0.087378… < 0.088050… = 1/(4(1 + β)), refuting the linear threshold at Q = 4. For binary digit transitions, x = 1/2 + 2^(−10000)√2 satisfies |x − p/q| > q^(−4) for every reduced p/q with q ≥ 2¹⁰ yet has 9,989 consecutive zeros after position 10 and zero transitions in [10, 9998], showing threshold-only bounds give only relative transition spacing from an already-located transition (while absolute onsets require a uniform max(q, 2^(n_0))^(−μ) bound, unverified in unread Bruiltet 2002). For BC-14 (e^π) and BC-15 (2^(√2)), setting the free multiplicative height bound B ≍ log q in Waldschmidt's linear-forms theorem gives an effective exp(−C log q log log q) measure (and Ω(log N / log log N) binary transitions), where the log B = log log q factor blocks finite μ and GF-501."
+witness_or_bound = "Tribonacci 4-cycle at Q = 4 (0.087378 < 0.088050); binary counterexample x = 1/2 + 2^(−10000)√2 (9,989 zeros past n_0 = 10); Waldschmidt free height B ≍ log q yielding q^(−C log log q) (14,090 exact checks in notes/phase81/Bases/check_bases81.py)."
+bypass_conditions = "Use the degree-5 orbit bound 1/(18Q⁵) (T2) or a.e. 1/(4Q) (T3) for Tribonacci; verify Bruiltet (2002) primary text for uniform small-q bounds on Γ(1/4), Γ(1/3); prove a genuinely new finite irrationality measure removing log B = log log q for e^π and 2^(√2)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 14,090 exact zero-assert checks in notes/phase81/Bases/check_bases81.py; External input for Bruiltet 2002 and Waldschmidt / Cijsouw measures)"
+sources = ["notes/phase81/Bases/README.md", "notes/phase81/Bases/check_bases81.py"]
+
+[[barrier]]
+id = "BA-324"
+name = "Raw cell-TV (≥ 0.050679) and calibrated W_1 obstructions below 10¹², delayed-orbit onset barrier, Ringer v1 non-effective resonant scope, and ½δ₀ + ½λ refutation of D⁻(T₂; 2) = 1"
+category = "proof_mechanism_limitation"
+registry_ids = ["CC-73"]
+expansion_ids = []
+benchmarks = ["BC-37", "BC-38", "BC-39"]
+target_property = "Certifying the 10-bit Lambert crossing of E(2¹⁰⁰⁰) + 3⁻⁷ below N = 10¹² via raw cell-TV or calibrated CC-72 W_1 bounds, extracting an unconditional onset from Ringer v1, or deducing D⁻(T₂; 2) = 1 or simple binary nonnormality of T₂ from positive uncovered density."
+blocked_mechanism = "Pulling the offset-average pushforward score outside the ℓ¹ norm (finite_cc71_tv_transfer), invoking the optimized CC-72 W_1 upper bound under 1/(4√N) calibration, substituting X = 10¹² into Ringer v1 Theorem 3.6 / E.1 / Proposition 3.4, or upgrading liminf f_N(T₂; 0^L) ≥ 2 c_DLZ > 0 to D⁻ = 1 or 1-bit bias."
+statement = "Even after lowering (j, n) to (7, 10), for every x ∈ ℝ and every 1000 ≤ N ≤ 10¹², raw super-block cell-TV satisfies ≥ 0.050679 > 0.01 (and phased joint cell-TV ≥ 0.034285 at D = 1025, ≥ 0.192688 at D = 2000, ≥ 0.950790 at D = 10000 for both unshifted and shifted joint targets), while the optimized CC-72 W_1 upper bound requires W_1 ≤ 1.0076 × 10⁻⁸ (N ≥ 6.16 × 10¹⁴ under 1/(4√N) calibration). The delayed orbit x_H = 2^(−H)/3 at H = 10¹² has 1-bit TV = 1/2, W_1 ≥ 1/4, d_BL ≥ 3/16 despite zero model error, and Ringer 2612.01141v1 Theorem F.19 fails for E(2¹⁰⁰⁰) while Theorem 3.6 gives no effective resonant rate (Theorem E.1 gives J = 0 blocks and Proposition 3.4 gives w/L_0 > √2 at X = 10¹²). For T₂, ½δ₀ + ½λ_𝕋 has mass ½ + 2^(−L−1) on every zero cylinder yet extreme discrepancy ½ < 1, refuting D⁻(T₂; 2) = 1 from positive uncovered density alone, while DLZ's proof-supplied constant satisfies 2 c_DLZ ≤ 0.139327 ≪ 1/2 (leaving simple nonnormality open)."
+witness_or_bound = "Raw cell-TV ≥ 0.050679; W_1 threshold ≤ 1.0076 × 10⁻⁸; delayed orbit x_H = 2^(−10¹²)/3; Ringer v1 Prop. 3.4 ratio w/L_0 > √2 at X = 10¹²; circle measure ½δ₀ + ½λ_𝕋 and period-12 fair-bit witness (000010111011)^∞ (exact zero-float checks in notes/phase81/Rates/check_rates.py)."
+bypass_conditions = "Keep score inside ℓ¹ (Phase81RatesTransfer.pushed_cc71_tv_transfer) and supply an effective arithmetic pushed-score equidistribution rate EffPush for E(2¹⁰⁰⁰) + 3⁻⁷; for T₂ simple nonnormality, prove uncovered density > 1/2 or an independent 1-bit bias mechanism, and await peer review of DLZ arXiv:2612.11137v2."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Phase81RatesTransfer.lean kernel-verifies pushed_cc71_tv_transfer, strided_pushed_tv_transfer, missing_offsets_score_tv_le, and disjoint_shells_uncovered_card_ge; the raw cell-TV, W_1, delayed-orbit, Ringer v1, and ½δ₀ + ½λ_𝕋 obstructions are paper proofs with exact zero-float checks in notes/phase81/Rates/check_rates.py."
+sources = ["notes/phase81/Rates/README.md", "NormalityChecker/Phase81RatesTransfer.lean", "notes/phase81/Rates/check_rates.py"]
+
+
+[[barrier]]
+id = "BA-325"
+name = "Non-effectivity of almost-sure algebraic-independence partitions, adaptive post-sampled field obstruction, and P(R) frozen-intercept failure"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-30", "LS-31"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Producing a computable partition with simultaneous algebraic independence / nonlinear normality over a prescribed countable field F, extending transcendence to fields selected after sampling, or replacing exact intercept P(L_n) by frozen P(R) in nonlinear normality proofs."
+blocked_mechanism = "Derandomizing LS-30/LS-31 without exact zero-testing in F (e.g. open algebraic independence of π and e), choosing F adaptively after drawing ω, or linearizing P(X_{u_n}) around R = X_{N−1} instead of keeping exact intercept P(L_n)."
+statement = "For the LS-29 block-permutation partition of ln 2: (1) LS-30 and LS-31 give explicit probability bounds as almost-sure existential results — while LS-39 subsequently derandomizes the construction computably over fixed effectively presented fields such as ℚ(ln 2) (and prescribed uniformly computable sequences) using total C² regularizations without zero-testing, the field of all computable reals remains blocked by BA-330 and arbitrary unenumerated fields still lack uniform evaluation; (2) choosing the coefficient field after sampling trivially breaks LS-30 and LS-31 (e.g. F = ℚ(W_0) makes x − W_0 vanish at W_0); (3) replacing exact intercept P(L_n) by frozen P(R) discards shell-r increments before l_n, so even for P(t) = t² on the regular single-label-0 indicator (R ≥ a_1 = 2/3) at x ≈ 2N we have b^n(L_n² − R²) > 3^x · (4/3) a_{N+2w−2} → ∞, destroying phase control; and (4) LS-29's least-label selection rule fails for vector labels with real projections because a column v_i ≠ c can satisfy g · (v_i − c) = 0, giving ξ = 0 and |M_n(0)| = 1."
+witness_or_bound = "F = ℚ(W_0) post-sampled witness; P(t) = t² lost-intercept phase blowup |h 3^n(L² − R²)| > 1 (notes/phase82/Nonlinear/checker.py); 9 orthogonal-projection failure configurations (reviews/phase82/B-independent.md §4.2)."
+bypass_conditions = "Keep F prescribed before sampling; keep exact intercept P(L_n) with frozen slope ∇P(R) (Phase82Extensions.frozen_taylor) and the η/4 projected-label witness rule (Phase82Extensions.projected_label_gap); computable derandomization over fixed effectively presented fields such as ℚ(ln 2) is bypassed by LS-39 via total regularizations without zero-testing, while the field of all computable reals remains intrinsically excluded (BA-330)."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Phase82Extensions.lean kernel-verifies frozen_taylor and projected_label_gap; the non-effectivity discussion, post-sampled field counterexample, and P(R) blowup are paper proofs with exact checks in notes/phase82/Independence/checker.py and notes/phase82/Nonlinear/checker.py."
+sources = ["notes/phase82/Independence/README.md", "notes/phase82/Nonlinear/README.md", "NormalityChecker/Phase82Extensions.lean"]
+
+[[barrier]]
+id = "BA-326"
+name = "Slower-width (S') endpoint floor ω(X/(L ln L)) at θ = 1, (S)-vs-(S') incompatibility on Ψ, and C_γ non-improvement under (S')"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-32"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Achieving class count O(X / (L ln L)) on the LS-22 grouped image Ψ, preserving o(X/L) gains on Ψ simultaneously with schedule (S), or improving Θ(X / ln X) on C_γ via schedule (S')."
+blocked_mechanism = "Setting θ = 1 in schedule (S') for Ψ, requiring a single width sequence to satisfy both (S) and K_r ≍ L (ln L)^θ on Ψ, or applying K_r = o(r) of (S') on C_γ."
+statement = "Under the LS-29 block-permutation law: (1) on Ψ, Ψ^co, and Ψ ∪ Ψ^co, schedule (S') requires K_r(H_r + ln N)/(N ln K_r) → 0 with H_r ≍ 2 ln 2 · N/L, which saturates at θ = 1 (K_r = o(L ln L)), imposing a method floor ω(X / (L ln L)) on every class (and still leaving the all-thin log* X regime unreachable); (2) any joint schedule satisfying both (S) (K_r H_r = o(N)) and (S') must have K_r = o(L) on Ψ, forfeiting the o(X/L) gain (while at K_r ≍ L(ln L)^θ, Package B's Azuma exponent fails by (ln L)^θ); and (3) on C_γ, schedule (S') forces K_r = o(r) and per-class cost ω(X / ln X), strictly worse than LS-29's Θ(X / ln X) at K_r = ⌊r/4⌋."
+witness_or_bound = "Endpoint θ = 1 saturation and drift controls in notes/phase82/Costs/checker.py (§D.3); Azuma exponent mismatch factor (ln L)^θ in reviews/phase82/ABC-combined-review.md §1."
+bypass_conditions = "For nonlinear normality at o(X/L) cost on Ψ, replace Azuma by the F_{N−1}-conditioned exponential-moment proof of reviews/phase82/ABC-combined-review.md §4 (currently held out pending builder write-up and blind reconstruction); beating ω(X / (L ln L)) or reaching log* X requires a new mechanism beyond block permutations."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with 445 exact checks in notes/phase82/Costs/checker.py and independent audit in reviews/phase82/C-review.md, C-recheck-1.md, and ABC-combined-review.md)"
+sources = ["notes/phase82/Costs/README.md", "notes/phase82/Costs/checker.py"]
+
+[[barrier]]
+id = "BA-327"
+name = "Zero-prefix obstruction to uniform joint-tail horizons, sparse-axis d-summand necessity, and fixed-depth shifted-start clipped-prefix failure for ternary Stoneham"
+category = "information_limitation"
+registry_ids = ["GF-605", "GF-606"]
+expansion_ids = []
+benchmarks = ["BC-05", "BC-49"]
+target_property = "Obtaining a uniform finite observation horizon over all ℚ-independent tuples X ∈ ℝᵈ, covering 𝕋ᵈ with fewer than d limit-set summands or one sample across all projections, or proving uniform positive clipped-prefix outer-pair savings for α(2, 3) from fixed-depth free antecedents."
+blocked_mechanism = "Discarding Diophantine constants Δ(q) in finite-horizon coverage, reducing d summands in D2, or varying A_{k−t} mod Q_{k−t} at any fixed depth t ≥ 1 on clipped Stoneham sections."
+statement = "For joint tails and ternary Stoneham α(2, 3): (1) rescaling any independent tuple X to b^(−s) X preserves ℚ-independence and the limit set yet keeps all shifts through T with multiplier ≤ B_0 within 2 B_0 b^(T−s) of zero, blocking any uniform finite-horizon coverage over all ℚ-independent tuples without Diophantine input; (2) on the sparse-axis set K = {0} ∪ {b^(−ℓ) e_j}, fewer than d summands miss a coordinate at distance 1/2 and one sample cannot separate both axes; and (3) for α(2, 3) (EOP-01), varying A_{k−t} in its class 1 mod 8 across any fixed depth t ≥ 1 produces attainable residues forcing 00 prefixes of relative length j/L_k → 1/(2 · 3ᵗ) and total cosine loss < 1 (level-9 depths 12,415 / 4,135 / 1,375 out of 24,838 for t = 0, 1, 2), ruling out uniform clipped-prefix savings from fixed-depth free antecedents (while the actual initialized seed stays uncontrolled)."
+witness_or_bound = "Rescaled tuple b^(−s)(∛2, ∛4); sparse-axis K; attainable residue R_k mod (8 Q_k / Q_{k−t}) (exact checks in notes/phase82/Joint/check.py)."
+bypass_conditions = "Supply explicit Diophantine lower bounds Δ(q) for finite-horizon coverage (as in GF-605 for (∛2, ∛4)); for EOP-01, control the actual initialized Stoneham seed A_k across consecutive complete sections (e.g. excluding W_k ≤ L_k/64 and W_{k+1} ≤ L_{k+1}/64 simultaneously)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof audited in reviews/phase82/D-review.md with exact zero-assert checks in notes/phase82/Joint/check.py)"
+sources = ["notes/phase82/Joint/README.md", "notes/phase82/Joint/check.py"]
+
+[[barrier]]
+id = "BA-328"
+name = "K(1/2) escape witness, decoupled pool-boundary-uniform Control A2 (dim_FS = 1/2), and finite-lag near-cancellation for half-prefix permuted prime reciprocals"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-607"]
+expansion_ids = []
+benchmarks = []
+target_property = "Proving dim_FS(U_2; 2) > 1/2 or base-2 normality of half-prefix permuted prime reciprocals via T_2-invariance of K_{1/2}, decoupled pool-boundary equidistribution alone, or finite-lag primorial metric separation."
+blocked_mechanism = "Treating K_{1/2} as T_2-invariant, inferring dim_FS > 1/2 or normality from bounded-frequency pool-boundary marginals plus intra-pool randomness without the coupled transition (1.1), or turning exact primorial denominators into asymptotic metric separation."
+statement = "For the half-prefix permuted reciprocal-prime sum U_2(σ) at α = 1/2: (1) at α_4(2, 3, 5, 7) = 4103/3360, every completion in I ∩ K_{1/2} maps under T_2 into (1/4, 91/96) ⊂ [0, 1) \\ K_{1/2}, ruling out invariant-set arguments on K_{1/2}; (2) modifying o(N) bit indices (such as all O(N/log N) slot starts) leaves all limiting frequencies, D±, and dim_FS unchanged, and the decoupled pool-boundary-uniform model Control A2 achieves exact bounded-frequency boundary vanishing across 1 ≤ |h| < D_{k,u}* yet locks s_k − 2 top bits to 0 on every intra-pool draw q ≥ 2 (k ≥ 4), giving dim_FS = Dim_FS = 1/2 almost surely; and (3) exact primorial denominators certify arithmetic non-deletion only, not metric lower bounds (witnessed by near-cancellation 1/1000 < ‖Δ_{41}^(1)‖_𝕋 < 11/10000 at j = 42)."
+witness_or_bound = "α_4 = 4103/3360 escape witness; Control A2 deterministic offset Φ_{j−1}^half; j = 42 near-cancellation witness (exact checks in notes/phase82/Primes/check_prime_entropy_correlations.py)."
+bypass_conditions = "Use the actual coupled transition Φ_j = {2^{k_j} Φ_{j−1} + 2^{k_j−1}/p_j} across intra-pool draws to prove uniform dyadic equidistribution (Theorem 2.3(2)) or a coupled fixed-bandwidth mode bound (Theorem 2.3(1), H_0 = 8)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof audited in reviews/phase82/E-review.md and E-recheck-1.md with exact zero-assert/zero-float checks in notes/phase82/Primes/check_prime_entropy_correlations.py)"
+sources = ["notes/phase82/Primes/README.md", "notes/phase82/Primes/check_prime_entropy_correlations.py"]
+
+[[barrier]]
+id = "BA-329"
+name = "Height-parameter log log q obstruction for e^π and 2^√2, Bruiltet threshold gap for Γ(1/4) and Γ(1/3), and one-point additive 1/1458 / two-point barrier for pushed Lambert onsets"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-608", "GF-609", "CC-74"]
+expansion_ids = []
+benchmarks = ["BC-08", "BC-14", "BC-15", "BC-16", "BC-19", "BC-20", "BC-37", "BC-38", "BC-39"]
+target_property = "Extracting finite irrationality measures μ or linear binary transition density for e^π, 2^√2, Γ(1/4), Γ(1/3), certifying π/(2e) irrationality via low-degree Padé / 3-adic spacing alone, or deducing an unconditional N_0 < 10^12 EffPush onset for E(2^1000) + 3^(−7) from GF-36 sparsity or Ringer v1."
+blocked_mechanism = "Applying Waldschmidt (1978) fixed-coefficient measures with B ≳ log q, applying Bruiltet (2002) Corollary below height 10^75 / 10^79, using 3-adic spacing without all-depth r_k lower bounds, or deducing pushed 10-bit TV ≤ 0.01 from GF-36 1-bit density or Ringer v1 Proposition E.2."
+statement = "Across the Phase 82 classical-constant audits: (1) in Waldschmidt (1978) for e^π (BC-14) and 2^√2 (BC-15), the height condition B ≳ log q forces an extra log B = log log q factor, yielding only exp(−C log q log log q) and Ω(log N / log log N) binary switches (blocking finite μ and GF-501), while Bruiltet (2002) for Γ(1/4) (BC-19) and Γ(1/3) (BC-20) restricts the Corollary exponent 10^143 / 10^151 to ln H ≥ 10^75 / 10^79 (forcing uniform onsets ≈ 10^401 / 10^409, and finite μ alone still gives only Ω(log N) switches); (2) for Wallis–exponential deformations of π/(2e) (BC-08, BC-16), 3-adic hit spacing alone permits sparse ternary counterexamples achieving linear-depth hits, and direct/split [m/m] Padé approximants through m = 24 all have scaled errors > 1 (> 3.25 × 10^818 and > 2.51 × 10^41 at m = 24); and (3) for E(2^1000) + 3^(−7), an additive perturbation x_0^adv of 1-bit density 1/1458 < (1/2) · (29/20000) locked on phase 139 mod 2187 achieves TV(p_10^adv, p_10) ≥ 0.01121151 > 0.01 (blocking uniform density-only inference from GF-36 alone), while Ringer v1's Lemma as:twists uses ineffective Siegel–Walfisz and Proposition E.2 at W = 729 forces log X ≥ 3^600000 > 10^286272."
+witness_or_bound = "Waldschmidt 1978 C_18 = 2^60, C_22 ≈ 4.0734 × 10^19; Bruiltet 2002 h_0 = 10^75, 10^79; sparse ternary hit sequences and m = 24 Padé scaled errors; phase-139 additive perturbation x_0^adv (density 1/1458) and L ≥ 3^600 (exact checks in Bases/check_bases82.py, Analytic/check.py, Sources/check_sources.py)."
+bypass_conditions = "Prove a genuinely finite irrationality measure for e^π or 2^√2 and threshold-free Corollary-grade bounds for Γ(1/4), Γ(1/3); prove an all-depth lower bound r_k > ⌊(k+ε−1)/c⌋ (c < 1/2) on all four 3-adic branches of π/(2e); supply an effective zero-Siegel-zero two-point/pair-collision estimate (or direct arithmetic pushed-score proof) for E(2^1000) + 3^(−7)."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proofs audited in reviews/phase82/F1-review.md, F1-recheck-1.md, F2-review.md, F3-review.md, F3-recheck-1.md with exact checks in check_bases82.py, Analytic/check.py, and check_sources.py)"
+sources = ["notes/phase82/Bases/README.md", "notes/phase82/Analytic/README.md", "notes/phase82/Sources/README.md"]
+
+[[barrier]]
+id = "BA-330"
+name = "Partition-field scope barriers: ln 2 inside K_1 equivalences, computable-field non-effectivity, sqrt(2) in every real-closed field, post-selected exp(cz) = 2 collapse, S_0 entropy failure, and (2z, z) quotient obstruction"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-33", "LS-34", "LS-35", "LS-36", "LS-37", "LS-38"]
+expansion_ids = []
+benchmarks = ["BC-01", "BC-09"]
+target_property = "Extending full K_0 normality equivalences to K_1 or real-closed fields without ground-field exceptions, constructing a computable partition in the event over all computable reals, closing under uncountable/post-selected analytic parameters, weakening (S) relative to C to upper box dimension zero alone, or strengthening factor pairs to rational multiples."
+blocked_mechanism = "Dropping the outside-F guard in K_1, R, or R^(exp,log), expecting a computable partition for F = all computable reals, post-selecting real parameters c = (ln 2)/z in exp(cz), replacing schedule (S) for C by dim_B(C) = 0 alone, or dropping the nonconstant-row guard in joint tuples."
+statement = "Across the Phase 83 partition-field extensions: (1) in K_1 (LS-33), extending A1(c)'s full joint equivalence holds iff every ℚ-independent tuple in F is jointly normal, which includes normality of ln 2 (BC-09), and taking F to contain all computable reals forces K_0 to contain no computable irrational and excludes every computable partition from the event; (2) every real-closed subfield of ℝ contains ℝ_alg ∋ √2 (BC-01), so real-closure normality (LS-35) applies only outside F and never touches √2; (3) post-selecting c = (ln 2)/z gives exp(cz) = 2 ∈ ℚ, destroying any common event for uncountable/adaptive analytic closures (LS-34, LS-35 C8(d)), and flat C^∞ germs or unshifted input translations f(z + y) lie outside the fixed analytic dictionary; (4) S_0 = {all values of W_0} is compact of upper box dimension zero yet violates schedule (S) for its own nets and contains W_0 surely, proving (S) relative to C is strictly required in LS-36; and (5) in LS-38, (2z, z) fails the integer row (1, −2) in every base, while additive (z, a − z) transfers and never decides the orbit law of a."
+witness_or_bound = "Complementary pair summing to ln 2; √2 ∈ ℝ_alg ⊆ R; exp(((ln 2)/z) z) = 2; compact zero-box-dimension S_0 violating (S); row (1, −2) on (2z, z) (verified in Fields/checker.py, RealClosure/checker.py, Parameters/checker.py, Factors/checker.py)."
+bypass_conditions = "Keep the ground field F and countable analytic dictionary fixed before sampling, state normality strictly on elements outside F, keep schedule (S) relative to C, and separate computable derandomization over fixed countable F = ℚ(ln 2) from all-computable-reals independence."
+evidence_level = "Lean-supported paper proof"
+lean_scope = "Phase83FieldReduction.lean kernel-verifies log_two_irrational, log_two_not_mem, rows_iff_ground_rows, and quotient_rows_iff_irrational; the S_0 entropy counterexample, C8(d) post-selection collapse, and real-closure/analytic scope limits are paper proofs with exact Hail-replayed checks."
+sources = ["notes/phase83/Fields/README.md", "notes/phase83/AnalyticImages/README.md", "notes/phase83/RealClosure/README.md", "notes/phase83/Parameters/README.md", "notes/phase83/Factors/README.md", "NormalityChecker/Phase83FieldReduction.lean"]
+
+[[barrier]]
+id = "BA-331"
+name = "Sparse-axis resolution-exponent collapse for joint coverage and free-seed vs. initialized-seed Stoneham barrier"
+category = "information_limitation"
+registry_ids = ["GF-610", "GF-611"]
+expansion_ids = []
+benchmarks = ["BC-49"]
+target_property = "Obtaining a resolution-independent power-saving exponent in joint multiplier coverage as ε → 0, or proving positive ternary outer-defect lower density for the actual initialized Stoneham constant α(2, 3) (EOP-01) from free-antecedent rarity alone."
+blocked_mechanism = "Removing the resolution dependence τ(ε) from GF-610's power-saving exponent, or inferring exclusion of the single initialized Stoneham seed v_* from O(3^(−L_k/8)) free-grid rarity or relaxed-cap list intersections."
+statement = "In Phase 83 F1: (1) on the sparse-axis limit set K = {0} ∪ {b^(−j) e_i}, multipliers avoiding ℓ consecutive digits b − 1 force p_{[0,M)} ≥ M^(−log_b(2b)/R) with R = ⌊b^ℓ / 2⌋ at resolution ε = 1/(2 b^ℓ), proving that no power-saving exponent can stay bounded away from zero uniformly as ε → 0; and (2) for ternary α(2, 3) (BC-49, EOP-01), although low-weight antecedents on the last-update grid have exceptional fraction O(3^(−L_k/8)), the initialized seed v_* is one deterministic integer rather than a random grid point (and relaxing caps to observed weights 22 and 71 leaves v_* = 24 and all 64 candidates inside L_k ∩ L_{k+1}), so free-antecedent rarity alone cannot settle EOP-01."
+witness_or_bound = "Sparse-axis bound M^(−log_b(2b)/R); true seed v_* = 24 surviving relaxed caps 22 and 71 alongside all 64 candidates (exact Hail-replayed checks in notes/phase83/Joint/check.py)."
+bypass_conditions = "Allow explicit resolution dependence in GF-610's power saving; for EOP-01, prove the direct two-level modular exclusion v_* ∉ L_k ∩ L_{k+1} at caps ⌊L_i/64⌋ for all large k."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof and exact finite checks in notes/phase83/Joint/check.py, audited in reviews/phase83/F1-review.md)"
+sources = ["notes/phase83/Joint/README.md", "notes/phase83/Joint/check.py"]
+
+[[barrier]]
+id = "BA-332"
+name = "Simultaneous odd-CRT multi-slot obstruction through terminal width r_A(k), single-pair majorant persistence, and 11-torsion fixed-bandwidth separation for prime pools"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-612"]
+expansion_ids = []
+benchmarks = []
+target_property = "Proving uniform coprime-frequency contraction (UDG_A) for half-prefix prime pools via single-pair or terminal-slot conditional-modulus averaging, or deducing simple normality or dim_FS > 0 from fixed-bandwidth Weyl decay."
+blocked_mechanism = "Averaging single-pair or conditioned terminal-r-slot moduli across arbitrary coprime frequencies ξ, applying single-pair majorants on shift windows of length ≤ ⌊9κ/8⌋, or upgrading fixed-bandwidth Weyl vanishing to simple normality."
+statement = "In Phase 83 F2 for the half-prefix permuted reciprocal-prime sum U_2(σ): (1) explicit odd integers ξ_k^(1) and ξ_k^(r) coprime to 2 D_k simultaneously align all pools of class k, forcing single-pair majorants ≥ 1 − (π²/2) 4^(−(k−1)) and terminal-r-slot conditional moduli > 1 − 2 π² (r − 1)² / ⌊2^((k−1)/(r−1))⌋² (and the same full-pool bound when 2 ≤ m_{k,u} ≤ r), blocking any proof of (UDG_A) obtained solely by averaging terminal-r-slot conditional moduli through r_A(k) = 1 + ⌊(k − 1)/((A/2 + 2) log_2 k)⌋ (including every r = o(k / log k)); (2) under simultaneous CRT alignment, the single-pair majorant product stays ≥ 1 − 16 π² 2^(−κ/4) across 0 ≤ A ≤ ⌊9κ/8⌋ for all κ ≥ 8 with 2^κ − 1 ∉ ℙ; and (3) the irrational 11-torsion concatenation x_alt satisfies W_N(h; x_alt) → 0 for all 1 ≤ |h| ≤ 10 while having D(x_alt; 2) = 1/11, digit-1 frequency 5/11 ≠ 1/2, and dim_FS = Dim_FS = 0, separating fixed-bandwidth Weyl conclusions from simple normality, disjunctivity, and positive finite-state dimension."
+witness_or_bound = "Odd CRT witnesses at k = 3 (29 mod 70), pool (6, 5) (|Ψ| ∈ [0.995433, 0.995434]), pool (8, 14) (|Ψ| ∈ [0.980622, 0.980623]); 11-torsion witness x_alt (6-section exact checks in notes/phase83/Primes/check_prime_crt_dyadic_progression.py)."
+bypass_conditions = "Use full-permanent anti-concentration on eventually large pools m_{k,u} ≫ k or multi-block dyadic-orbit revisit bounds improving A_κ(q; ℓ) to O_h(k^(−3)) along macroscopic intra-class shifts."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact Hail-replayed checks in notes/phase83/Primes/check_prime_crt_dyadic_progression.py, audited in reviews/phase83/F2-review.md and F2-recheck-1.md)"
+sources = ["notes/phase83/Primes/README.md", "notes/phase83/Primes/check_prime_crt_dyadic_progression.py"]
+
+[[barrier]]
+id = "BA-333"
+name = "Scale-by-scale quartic Gap-Lemma refutation, Farey proxy-denominator obstruction, 3-adic Hensel lift indistinguishability for pi/(2e), and qualitative-only pi/e transcendence"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-613", "CC-75"]
+expansion_ids = []
+benchmarks = ["BC-08", "BC-14", "BC-15", "BC-16"]
+target_property = "Proving μ_4(x⁴) = 3 from scale-by-scale conditions or denominator-only gap bounds, inferring all-depth 3-adic r_k growth for π/(2e) from finite Hensel lifts or Padé transfers, or extracting an irrationality measure or digit rate for π/e from qualitative transcendence."
+blocked_mechanism = "Assuming no reduced non-fourth-power p/q in [b^(3n/2), b^(2n)) violates |U⁴/b^(4n) − p/q| < q^(−3) under (E), (I)–(IV), bounding gap errors from denominator b^(4n) alone, extrapolating finite 3-adic lifts to all depths, or inferring numerical exponents from AlgebraicIndependent ℚ ![exp 1, π]."
+statement = "In Phase 83 F3 and F4: (1) the scale-by-scale quartic Gap Lemma is refuted at b = 2, n = 3, s = 60, v = 186, U = 11 by the unique reduced non-fourth-power violator 168/47 ∈ [2^(9/2), 64) satisfying |168/47 − 14641/4096| = 1/(47·4096) < 47^(−3) despite (E) and (I)–(IV) holding; (2) Farey neighbours at q_0 = b^(3n/2) + 1 along even n attain exponents tending to 7/3, 3 (from below), and 11/3 for r = 2, 3, 4, obstructing gap proofs that use only the proxy denominator b^(4n) without arithmetic of U⁴; (3) for 3-adic partial-sum branches of π/(2e) (BC-08, BC-16), every finite 3-adic lift admits both an infinitely-hitting continuation a⁺ and an exponentially-growing continuation a⁻ (confirming Hensel circularity), and partial-sum denominators do not transfer to Padé orders m ≤ 24; and (4) qualitative transcendence of π/e deduced from OpenAI family 382 (openai-euler-pi-2026) supplies zero irrationality measure, transition count, or digit-distribution bound."
+witness_or_bound = "Exact violator 168/47 at b = 2, n = 3, U = 11; Farey neighbour q_0 = b^(3n/2) + 1; explicit continuations a⁺ and a⁻ past depth 128 (17,310 exact checks in notes/phase83/Arithmetic/check_f3.py; source checks in notes/phase83/Sources/check_sources.py)."
+bypass_conditions = "Use arithmetic of the actual numerator U⁴ modulo b^(4n) for an eventual quartic gap estimate; prove a genuine 3-adic transcendence or approximation measure for an actual branch root of π/(2e) (or a separate matched-Padé denominator theorem); prove an explicit effective irrationality measure for π/e."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof with exact Hail-replayed checks in notes/phase83/Arithmetic/check_f3.py and notes/phase83/Sources/check_sources.py, audited in reviews/phase83/F3-review.md, F3-recheck-1.md, and F4-review.md)"
+sources = ["notes/phase83/Arithmetic/README.md", "notes/phase83/Sources/README.md", "notes/phase83/Arithmetic/check_f3.py", "notes/phase83/Sources/check_sources.py"]
+
+[[barrier]]
+id = "BA-334"
+name = "Diagonal alternative-numerator obstruction for odd Taylor heads of ln 2 and o(K) fixed-radix window obstruction for the factorial series of e"
+category = "information_limitation"
+registry_ids = ["LS-41", "LS-42"]
+expansion_ids = []
+benchmarks = ["BC-09", "BC-16"]
+target_property = "Proving D⁺(ln 2; 2) < 1 or positive lower binary digit frequency for unchanged ln 2 from off-diagonal complementary-pair cancellation or isolated Taylor-head 3-adic constraints, or directly copying the K-slot block-permutation moving-window proof to e = ∑ 1/k!."
+blocked_mechanism = "Using off-diagonal h ≠ k cancellation of (z, a − z), using only reduced denominator Q, P mod 3^(⌊M/12⌋), and Taylor tail intervals at cutoffs M = 3ʲ without cross-cutoff updates, or placing K comparable permutable factorial terms inside a fixed-radix window of dynamic range R^(c_0 K)."
+statement = "In Phase 84 C1 and C2: (1) on any additive complementary pair (z, a − z) from LS-31, every off-diagonal character h ≠ k vanishes for every fixed a in the ground field — including rational controls a ∈ {1, 1/3} — while the diagonal h = k ≠ 0 tests a directly at every prefix; at odd Taylor cutoffs M = 3ʲ of ln 2 (BC-09), explicit coprime surrogate numerators B ≡ P (mod 3^(⌊M/12⌋)) preserve the exact reduced denominator Q (v_3(Q) = M + j) and lie in the narrow Taylor tail corridor while approaching either rational control a ∈ {1, 1/3}, blocking any proof relying solely on those retained single-cutoff invariants; and (2) for the factorial series e = ∑_{k≥0} 1/k! (BC-16), consecutive term ratios a_k/a_{k+1} = k + 1 imply that any fixed-radix window of dynamic range L = R^(c_0 K) contains at most 1 + ⌊log L / log(k + 1)⌋ = o(K) late terms, ruling out direct copying of the K-slot comparable-weight moving-window mechanism (without excluding other constructions of normal factorial subsums)."
+witness_or_bound = "Exact surrogate numerators at cutoffs M = 9, 27, 81 approaching a ∈ {1, 1/3} (notes/phase84/Logarithm/checker.py); factorial window count bound t ≤ 1 + ⌊log L / log(k + 1)⌋ = o(K) (notes/phase84/Transfer/checker.py)."
+bypass_conditions = "For unchanged ln 2, prove at every sufficiently large cutoff M = 3ʲ that at least η M initialized residues k·2ⁿ P mod Q (0 ≤ n < M) lie in [Q/8, 7Q/8] (k = 1 or k = 3) using genuine cross-cutoff updates; for e, replace the fixed-radix comparable-weight window with a genuinely new arithmetic mechanism."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proofs audited ACCEPT in reviews/phase84/C1-review.md and ACCEPT WITH MINOR REVISIONS in reviews/phase84/C2-review.md, with Hail-replayed exact checkers in notes/phase84/Logarithm/checker.py and notes/phase84/Transfer/checker.py)"
+sources = ["notes/phase84/Logarithm/README.md", "notes/phase84/Logarithm/checker.py", "notes/phase84/Transfer/README.md", "notes/phase84/Transfer/checker.py"]
+
+[[barrier]]
+id = "BA-335"
+name = "Multi-epoch deferred-reuse and modulated progression steering refutations, cohort collapse, and universal exposure-lag hmean cost floors beyond BA-320"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-43"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Proving an all-thin (|I_l ∩ [1, X]| ≤ max(1, log* X)) partition of the odd log 2 series normal on every post-selected proper union via multi-epoch deferred reuse, periodic positive-density puncturing, finite-component cohorts, or any lagged exposure-martingale (hmean) law."
+blocked_mechanism = "Deferring continuations past cutoffs with ρ T_{ρ−1} = o(X_ρ), puncturing positive-density births periodically, partitioning residual blocks into finite connected cohort components, or discharging base-3 hmean across non-stabilizing binary unions below Ω(X/ln X) at lag O(ln X) or ω(√X) under progression-Azuma net union bounds at arbitrary lag."
+statement = "In Phase 84 E for all-thin partitions of the odd log 2 series (BC-09): (1) any all-thin partition deferring range-ρ continuations past X_ρ with ρ T_{ρ−1} = o(X_ρ) forces limsup β(X)/X = 1/2 and |U_6 ∩ [1, J]|/J → 1, refuting simple normality in base 729 (sharp against T_{ρ−1} = o(X_ρ) alone); (2) Modulated Progression Binary Steering (H_{k,M,a,r}) refutes Proposition 3.1's positive-density all-thin partition (which escapes LS-21 for all k ≥ 3, r ≥ 1) in base 3^48 at (6, 8, 4, 1); (3) any block-permutation law with finite connected cohort components K_q suffers deterministic cohort collapse on all 2^ℕ unions S = ⋃_{q ∈ T} K_q; and (4) across the entire class 𝔐(Δ) of measurable partition laws and lag-Δ_r base-3 shell filtrations (non-full, staggered, expander, variable-width, correlated, or staircase-hybrid), E[(1/(2N)) ∑ |E[Z_n^(D) | 𝒢_{r,n}]|] ≥ 1 − π|h|/(2N) − (Δ_r/N) E[d_D(3^(r+1))], forcing max_{l ∈ F} E[d_{I_l}(X)] = Ω(X / ln X) when Δ_r = O(ln X) and deterministic per-class budget γ(X) = ω(√X) under step-Δ_r progression-Azuma net union bounds whenever hmean holds across non-stabilizing binary unions (extending BA-320 while existential all-thin 𝒯 remains Open)."
+witness_or_bound = "Exact carry-forward slack bound; modulated progression density ≥ 1023/1024 > 728/729 at (6, 8, 4, 1); cohort collapse net entropy ≥ (2 ln 2 − o(1)) N/L(4N)²; universal exposure-sparsity bound (562,699 exact checks in notes/phase84/Thin/checker.py)."
+bypass_conditions = "Bypassing BA-335 for existential all-thin 𝒯 requires a non-martingale cancellation mechanism (avoiding base-3 hmean on non-stabilizing unions) operating at zero birth density (respecting BA-311), or a new arithmetic adversary exploiting finite-sum rational periods on all-thin unions."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof using Kernel-verified Phase 76/77/81 finite lemmas, audited in reviews/phase84/E-review.md and rechecked ACCEPT WITH MINOR REVISIONS in E-recheck-1.md, with 562,699 Hail-replayed zero-assert/zero-float checks in notes/phase84/Thin/checker.py)"
+sources = ["notes/phase84/Thin/README.md", "notes/phase84/Thin/checker.py"]
+
+[[barrier]]
+id = "BA-336"
+name = "Abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime-pool revisit bounds"
+category = "information_limitation"
+registry_ids = ["GF-615"]
+expansion_ids = []
+benchmarks = []
+target_property = "Proving the GF-612 O_h(k^(−3)) coupled dyadic revisit bound at the fixed multiplier λ = 1 from block-level escape plus full-period / uniform-dilation CRT rarity alone."
+blocked_mechanism = "Combining M-shift block escape with arbitrarily strong full-period CRT squared-mean decay (or uniform random-dilation rarity) as purely numerical inequalities to bound the short-orbit average at the prescribed seed q = 1."
+statement = "In Phase 84 F (GF-615): for every block length M ≥ 2, observation length ℓ ≥ M, and target rarity η > 0, choosing distinct primes P_i > max(2^ℓ, (ℓ + 1)/η) and setting f_i(0) = 1, f_i(2ᵃ mod P_i) = 1 for 0 ≤ a < ℓ with a ≢ 0 (mod M), and f_i = 0 elsewhere yields an abstract CRT product family satisfying M-shift block escape from every unit in every coordinate and full-period squared mean ≤ η^R (giving arbitrarily small uniform-dilation rarity ≤ ℓ η^R), while its short-orbit mean at the fixed seed q = 1 equals 1 − ⌈ℓ/M⌉/ℓ (staying near 1 for large M). Hence combining block escape and full-period / uniform-dilation rarity cannot by itself yield O_h(k^(−3)) at λ = 1."
+witness_or_bound = "Explicit prime-modulus CRT factor construction f_i with full-period mean ≤ η^R vs. short-orbit mean 1 − ⌈ℓ/M⌉/ℓ at q = 1 (verified alongside BA-332 width-8/10 deeper-swap controls and 2,400 coupled identities in notes/phase84/Primes/check_revisits.py)."
+bypass_conditions = "Exploit arithmetic structure specific to the actual prime-pool far-swap statistic L_q(A) at fixed multiplier λ = 1 (beyond generic block escape and full-period CRT rarity); track paused under the Phase 84 one-phase hard stop rule."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof audited ACCEPT WITH MINOR REVISIONS · PAUSE in reviews/phase84/F-review.md, with exact Hail-replayed checks in notes/phase84/Primes/check_revisits.py)"
+sources = ["notes/phase84/Primes/README.md", "notes/phase84/Primes/check_revisits.py"]
+
+[[barrier]]
+id = "BA-337"
+name = "Two-sided coprime replacements for the synchronized partial sums of ln 2"
+category = "information_limitation"
+registry_ids = ["LS-46"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "A positive lower density of binary shifts away from integer boundaries for ln 2."
+blocked_mechanism = "Use only the initial denominators, protected low digits of each numerator, literal subsequent blocks and overlapping strict tail intervals at each selected scale."
+statement = "For either fixed target 1 or 1/3, both sides admit coprime replacements at each sufficiently large selected scale separately. Once the target is fixed the two feasibility problems decouple."
+witness_or_bound = "LS-46 preserves at least one twelfth of each initial index in low radix digits, rounded down. Target 1 gives zero hits at frequencies 1 and 3."
+bypass_conditions = "Exploit exact numerator initialization across scales and obtain a quantitative count. The determinant of the literal pair follows from its two updates."
+evidence_level = "Paper proof"
+lean_scope = "No formalization claimed."
+sources = ["notes/phase85/Recombination/README.md", "notes/phase85/Recombination/checker.py"]
+
+[[barrier]]
+id = "BA-338"
+name = "Prescribing a binary prefix while retaining two histories of reduced denominators"
+category = "information_limitation"
+registry_ids = ["LS-58"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Positive lower frequency of visits away from integer boundaries in the binary orbit of ln 2."
+blocked_mechanism = "Use a fixed multiple of the cutoff length of exact updates, both denominator histories and all native low digits, allowing one common displacement at each scale."
+statement = "At every sufficiently large cutoff M equal to a power of three, any binary word of length at most (1−ε)M/ln 2 can be prescribed on the displaced endpoint and both final heads. The displacement can vary with the scale and word."
+witness_or_bound = "Universal prescription fails above (1+ε)M/ln 2 for any fixed ε positive. No assertion at equality."
+bypass_conditions = "Use exact initialization at zero or control the displacement across scales and still prove a count on the unshifted orbit."
+evidence_level = "Paper proof"
+lean_scope = "No formalization claimed."
+sources = ["notes/phase86/Logarithm/README.md", "notes/phase86/Logarithm/checker.py"]
+
+[[barrier]]
+id = "BA-339"
+name = "A shared magnitude bound cannot transfer cancellation to a complete allocation"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-63"]
+expansion_ids = []
+benchmarks = ["BC-09", "BC-12", "BC-22"]
+target_property = "Vanishing averaged exponentials for ln 2, π² or ζ(3) by approximation with nearly complete selections."
+blocked_mechanism = "Use a magnitude bound valid both for a selected coordinate and its difference from the total, then apply the direct common-prefix comparison."
+statement = "For every prefix length the resulting upper bound for the original normalized magnitude is at least one. The negative defect stays near phase zero through the very shifts used in the transfer."
+witness_or_bound = "The lower bound on the onset of such a magnitude estimate meets the upper endpoint of the range in which the comparison would help."
+bypass_conditions = "Distinguish the actual head from the negative defect or exploit signed cancellation outside the common prefix."
+evidence_level = "Paper proof"
+lean_scope = "No formalization claimed."
+sources = ["notes/phase86/Endpoints/README.md", "notes/phase86/Endpoints/checker.py"]

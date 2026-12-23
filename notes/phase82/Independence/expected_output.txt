@@ -1,0 +1,87 @@
+ok   checker contains no assert, no float literal and no float() call
+A. Binary uniqueness of subsums of a_m = 2/(m 3^m) over odd m
+ok   A.1 a_(m+2)/a_m = m/(9(m+2)) < 1/9 for odd m < 4001
+ok   A.2 39-term tails after m in {1,3,5,9,27,81,243} lie below a_m/8
+ok   A.3 smallest index: l - a_1 = sum_{m>=3} a_m <= (9/8) a_3 = 1/36 < a_1/8 = 1/12
+ok   A.4 the 512 subsums of {a_1,...,a_17} are distinct
+ok   A.5 at the first mismatch m: 7 a_m/8 <= U(E) - U(E') <= 9 a_m/8 on all 130816 pairs
+ok   A.6 the least normalized gap lies strictly between 7/8 and 1
+    least normalized gap on 130816 pairs: 6157/6885 > 7/8
+ok   A.7 control: a_9 = 11 a_11, a_3 = 15 a_5, a_1 = 27 a_3 (coefficient bound 11 already collides)
+    collisions a_m = (9(m+2)/m) a_(m+2) for m in [1, 3, 9]
+B. Full-block placement of an ordered pair (u, v)
+ok   B.1 P(slot(u) in E, slot(v) not in E) = s(w-s)/(w(w-1)) for every E, u != v, w in [2, 3, 4, 5, 6]
+ok   B.2 s(w-s)/(w(w-1)) <= w/(4(w-1)) <= 1/2
+ok   B.3 w = 2: probabilities 0, 1/2, 0 for s = 0, 1, 2 (bound 1/2 attained)
+ok   B.4 ties: the maximum of s(w-s) is at s = w/2, or at the two middle values for odd w
+    w = 2: max probability 1/2 at s = [1]; w/(4(w-1)) = 1/2
+    w = 3: max probability 1/3 at s = [1, 2]; w/(4(w-1)) = 3/8
+    w = 4: max probability 1/3 at s = [2]; w/(4(w-1)) = 1/3
+    w = 5: max probability 3/10 at s = [2, 3]; w/(4(w-1)) = 5/16
+    w = 6: max probability 3/10 at s = [3]; w/(4(w-1)) = 3/10
+ok   B.5 three independent blocks of widths [2, 3, 4]: P(all pass) = product = 1/18 <= 2^-3
+C. Block law on shells 1..5 with artificial widths
+ok   C.1 every odd m < 3^6 receives exactly one label (index 1 in class 0)
+ok   C.2 labels of shells <= r are below max_{t<=r} w_t (remainders, initial labels, w_1 = 4 > 3)
+ok   C.3 full blocks wholly inside [N, 2N): exactly floor((N+1)/(2 w_r))
+ok   C.4 each of them carries every label below w_r exactly once
+ok   C.5 non-monotone widths 4,2: label 2 (from the oversized shell 1) occurs below 3N = 27 although w_2 = 2; charge max_{t<=r} min(w_t, 3^t)
+D. Unordered pair plus fair bit
+ok   D.1 pi <-> (positions of the other labels, orientation bit) is a bijection; each exposure has bits 0 and 1 once
+E. A2 conditional product structure on real slots
+ok   E.0 81 exposures x 2^4 bits = 1296 = |S_3|^4 permutation tuples
+ok   E.1 a swap in a block allocated to one coordinate leaves the other coordinate unchanged
+ok   E.2 conditional on each of the 81 exposures the tuple law is the exact product of its marginals
+ok   E.3 each coordinate is an injective function of its own bits (binary uniqueness)
+ok   E.4 every value of a coordinate has conditional mass exactly 2^-m with m own blocks
+ok   E.5 width 4, spares [2, 3]: product law holds for each choice; the spare's own sum absorbs the swaps
+ok   E.6 control: spare inside the tuple: product law fails for all 81 exposures; W_0 + W_1 is invariant
+ok   E.7 control: repeated label (W_0, W_0) has dim V = 1 < 2 and the relation x_1 - x_2 = 0
+ok   E.8 control: W_0 takes 81 values and its complement as many, yet W_0 + W_rest is constant
+F. Zero-set induction, finite analogue
+ok   F.1 mass(P = 0) <= mass(P_D = 0) + D/|A_2| for P = x(y-2), xy^2 + xy, (y-1)(y-4)
+G. A3 buffered orientation count
+ok   G.0 r = 3: four full width-3 blocks lie wholly in [27, 54); the next one crosses 54
+ok   G.1 for a fixed restriction every orientation vector lies on base + R z, z = v_u - v_v = [2, -1]
+ok   G.2 completion error eps = (3H/(4N)) 3^-3N and spacing Delta = 7 a_(2N-1)/8 = (21/4)/((2N-1) 3^(2N))
+ok   G.3 all 2^4 orientations distinct; spacing >= 7 a_m/8 at the first differing slot m, hence >= Delta
+ok   G.4 D_z P = 2 x_2 + -1 x_1 has constant sign -1 on B with eta = min |D_z P| > 0 (linear, vertices)
+ok   G.5 2 G eps < eta Delta: two orientations cannot both meet |P| <= G eps
+ok   G.6 the regular zero through T(b*) is met by exactly one of 16 orientations
+ok   G.7 the sufficient condition 3^N > 4GH/(7 eta) already holds from r = 1
+ok   G.8 control: Q = z_2 x_1 - z_1 x_2 - Q(T(b*)) has D_z Q = 0 and vanishes at all 16 orientations
+ok   G.9 control: tied coefficients (z = 0) give one vector for all orientations
+    r   floor(buffered Delta/(eps/H))   floor(unbuffered spacing/(eps/H))
+    2   72942   75
+    3   271931683898...   67
+    4   156163241511...   65
+    5   305792952306...   64
+    6   232145733938...   64
+    7   101941593412...   64
+ok   G.10 the unbuffered ratio stays below 85, the buffered ratio exceeds 3^N/N and triples at least
+H. Costs at LS-29 scale, K_r = max(3, floor(r/4)), w_r = max(1, floor(K_r/3))
+    r = 24: w_r = 2, n_r has 11 decimal digits, largest restriction count < 2^77
+    r = 40: w_r = 3, n_r has 19 decimal digits, largest restriction count < 2^115
+    r = 80: w_r = 6, n_r has 38 decimal digits, largest restriction count < 2^230
+    r = 200: w_r = 16, n_r has 94 decimal digits, largest restriction count < 2^613
+    r = 400: w_r = 33, n_r has 190 decimal digits, largest restriction count < 2^1263
+ok   H.1 (2H+1)^(d w_r) 2^60 < 2^(n_r) for r in [24, 40, 80, 200, 400], d in [1, 2, 5], H in [1, 10, 100]
+ok   H.2 control: w = sqrt(N) at r = 12 gives 3^w > 2^(n_r); the count needs w_r = o(sqrt N)
+I. Ranks of difference spans
+ok   I.1 binary pattern on 6 labels: dim V = 1 iff S nonempty proper, else 0
+ok   I.2 all 4096 pairs (S, T): rank 2 iff distinct, nonempty, proper, not complementary iff >= 3 column types
+ok   I.3 disjoint exhaustive d-tuples (d = 2,3,4): dim V = d - 1, dim span{v_i} = d
+ok   I.4 constant pattern tuple: dim V = 0 and X = l v_0 (rank 0 case)
+ok   I.5 truncated sums satisfy phi(X) = phi(v_0) U exactly for a rational annihilator basis of V
+ok   I.6 dim span{v_i} = dim V + [v_0 not in V] (the l-free value of the formula)
+J. Path patterns on binary strings
+ok   J.1 breadth-first labels are a bijection onto 0..8190
+ok   J.2 every string longer than n has label >= 2^(n+1) - 1 (tails for continuity)
+    d = 1: unique columns e_j and the zero column present; dim V = 1
+    d = 2: unique columns e_j and the zero column present; dim V = 2
+    d = 4: unique columns e_j and the zero column present; dim V = 4
+    d = 6: unique columns e_j and the zero column present; dim V = 6
+ok   J.3 distinct paths: a column unique to each path, a column off all paths, dim V = d
+
+checks: 51  failures: 0
+ALL CHECKS PASSED

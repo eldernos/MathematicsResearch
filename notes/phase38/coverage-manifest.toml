@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 797
-count_representation_synthesis = 188
-count_transfer_tool = 166
+total = 876
+count_representation_synthesis = 220
+count_transfer_tool = 190
 count_cancellation_rationalization = 72
-count_limitation = 102
-count_target_constant = 264
+count_limitation = 123
+count_target_constant = 266
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4001,3 +4001,399 @@ reason = "A thin partition for all prescribed patterns and their stabilizing ext
 id = "LS-20"
 category = "transfer_tool"
 reason = "Exchangeable color orderings and moments over the remaining pool."
+
+[[entry]]
+id = "GF-588"
+category = "limitation"
+reason = "Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test."
+
+[[entry]]
+id = "GF-589"
+category = "transfer_tool"
+reason = "Uniform count of exceptional multipliers in every translated interval."
+
+[[entry]]
+id = "GF-590"
+category = "representation_synthesis"
+reason = "Normality of concatenated reciprocal-prime blocks and exponential-collision converse."
+
+[[entry]]
+id = "GF-591"
+category = "representation_synthesis"
+reason = "Shifted reciprocal-prime blocks: nonnormality in every base at least three."
+
+[[entry]]
+id = "LS-21"
+category = "limitation"
+reason = "Binary steering obstruction for thin logarithm partitions."
+
+[[entry]]
+id = "LS-22"
+category = "representation_synthesis"
+reason = "Growing-gap thin repair and limitation of size-only obstructions."
+
+[[entry]]
+id = "GF-592"
+category = "limitation"
+reason = "Adjacent shifted-Pell gaps, nine-trit finite digit-2 form, and 1/(12q) grid rigidity."
+
+[[entry]]
+id = "GF-593"
+category = "transfer_tool"
+reason = "Symmetric conditional transfer between reciprocal-prime sum and discarded tails, plus shortened binary transfer."
+
+[[entry]]
+id = "GF-594"
+category = "representation_synthesis"
+reason = "Greedy beta-expansion zero-run window, sharp reflection height factor, family obstructions and non-integer failure of GF-589."
+
+[[entry]]
+id = "LS-23"
+category = "limitation"
+reason = "Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with log-log selection cost."
+
+[[entry]]
+id = "LS-24"
+category = "transfer_tool"
+reason = "Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion."
+
+[[entry]]
+id = "CC-71"
+category = "transfer_tool"
+reason = "Explicit cellwise aligned-to-overlapping binary word transfer interface for Lambert series."
+
+[[entry]]
+id = "LS-25"
+category = "representation_synthesis"
+reason = "Uniform base-3 and powers-of-3 normality over any compact zero-box-dimension background via one zero-density selector."
+
+[[entry]]
+id = "LS-26"
+category = "representation_synthesis"
+reason = "All-integer-bases moving-window uniform zero-density selector and effectivity dichotomy for compact zero-box-dimension backgrounds."
+
+[[entry]]
+id = "LS-27"
+category = "limitation"
+reason = "Selection-cost laws for {0}, Q + Z, C_gamma and LS-22 residual image, A-route method floors, and carry-over thin grouping."
+
+[[entry]]
+id = "GF-595"
+category = "representation_synthesis"
+reason = "Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations."
+
+[[entry]]
+id = "GF-596"
+category = "transfer_tool"
+reason = "Full-length binary prime-block gap-excess identity, 1/log 2 threshold audit, and conditional binary nonnormality/transfer via Ding-Li-Zhang."
+
+[[entry]]
+id = "GF-597"
+category = "representation_synthesis"
+reason = "Matched-height radical bases: counting exponent 2, Farey-neighbour impossibility for powers, Liouville separation and reflection disambiguation."
+
+[[entry]]
+id = "GF-598"
+category = "transfer_tool"
+reason = "Golden-mean greedy shift: exact Parry cylinder masses, non-commutation, naive GF-589 refutation and restricted separation analogues."
+
+[[entry]]
+id = "GF-599"
+category = "limitation"
+reason = "Wallis-exponential Cauchy-product deformation for pi/e: sharp coefficient laws, super-exponential reduced denominators and infinite-monodromy exclusion."
+
+[[entry]]
+id = "CC-72"
+category = "transfer_tool"
+reason = "Effective Lambert observable ledgers, universal word-TV and W_1 floors, coarse-modulus aliasing, and strided CC-71 transfer for CC-69."
+
+[[entry]]
+id = "LS-28"
+category = "representation_synthesis"
+reason = "One-slot-per-block moving-window selector giving Theta(X/log X) on C_gamma and conditional second-moment o(X/L) on Psi in all bases."
+
+[[entry]]
+id = "LS-29"
+category = "representation_synthesis"
+reason = "Uniform-density-zero block-permutation partition normal on every proper union, bounded nonconstant pattern, and finite joint tuple in all bases."
+
+[[entry]]
+id = "GF-600"
+category = "representation_synthesis"
+reason = "Prefix-pool prime permutations: exact 1 - alpha cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew."
+
+[[entry]]
+id = "GF-601"
+category = "transfer_tool"
+reason = "Joint base-b digit tails: equivalence of Q-linear independence, infinite torus projections, and density-one d-fold sumset dilations."
+
+[[entry]]
+id = "GF-602"
+category = "transfer_tool"
+reason = "Ternary Stoneham alpha_{2,3} (EOP-01): mode-1 finite pair-defect inequalities, bounded-gap section criterion, and shifted-start control."
+
+[[entry]]
+id = "GF-603"
+category = "transfer_tool"
+reason = "Exact nonsquare Liouville exponent 3, Tribonacci Pisot shift separation T1-T3, golden-mean 1/(7Q^3) upgrade, and four constant dossiers."
+
+[[entry]]
+id = "GF-604"
+category = "limitation"
+reason = "Arbitrary-order Wallis-exponential deformations of pi/e: falling-factorial diagonal, sharp r + 1/2 weight exponent, differential order, and 2/3-adic branches."
+
+[[entry]]
+id = "CC-73"
+category = "transfer_tool"
+reason = "Feasible synthetic Lambert onset below 10^12 via pushed score-TV transfer and primary-source Ding-Li-Zhang prime-gap doubling."
+
+
+[[entry]]
+id = "LS-30"
+category = "representation_synthesis"
+reason = "Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition."
+
+[[entry]]
+id = "LS-31"
+category = "representation_synthesis"
+reason = "Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S)."
+
+[[entry]]
+id = "LS-32"
+category = "representation_synthesis"
+reason = "Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S')."
+
+[[entry]]
+id = "GF-605"
+category = "transfer_tool"
+reason = "Explicit finite-horizon joint torus coverage, cubic power-tuple window theorem, and O(1/log M) exceptional multiplier density in every fixed dimension."
+
+[[entry]]
+id = "GF-606"
+category = "transfer_tool"
+reason = "Balanced ternary weight equivalence, O(3^(-L/96)) free-antecedent rarity, and fixed-depth shifted-start obstruction for ternary Stoneham outer pairs."
+
+[[entry]]
+id = "GF-607"
+category = "representation_synthesis"
+reason = "Eventual half-prefix prime-pool Fourier contraction, K(1/2) escape, decoupled dimension-1/2 control, and conditional base-2 normality of permuted prime reciprocals."
+
+[[entry]]
+id = "GF-608"
+category = "transfer_tool"
+reason = "General degree-d Pisot-free greedy-orbit separation 1/(C Q^(2d-1)), exact cubic Liouville exponent 3, and primary-source dossiers for BC-14, BC-15, BC-19, BC-20."
+
+[[entry]]
+id = "GF-609"
+category = "limitation"
+reason = "Exact 3-adic partial-sum branch hitting criterion and low-degree Pade approximation audit for pi/e and Wallis-exponential deformations."
+
+[[entry]]
+id = "CC-74"
+category = "limitation"
+reason = "Primary-source verification of Ringer v1, Ding-Li-Zhang v2, and OpenAI2026, two-point barrier for pushed Lambert onsets, and prime-subseries notation audit."
+
+[[entry]]
+id = "LS-33"
+category = "representation_synthesis"
+reason = "Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1 with scalar equivalences, joint lattice classification, and exclusion of ln 2."
+
+[[entry]]
+id = "LS-34"
+category = "representation_synthesis"
+reason = "Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition."
+
+[[entry]]
+id = "LS-35"
+category = "representation_synthesis"
+reason = "Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination."
+
+[[entry]]
+id = "LS-36"
+category = "representation_synthesis"
+reason = "Blind reconstruction of uncountable background-generated coefficient field F(C) normality under schedule (S) and S_0 entropy sharpness."
+
+[[entry]]
+id = "LS-37"
+category = "representation_synthesis"
+reason = "Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S')."
+
+[[entry]]
+id = "LS-38"
+category = "transfer_tool"
+reason = "One odd log-series factor for every prescribed classical constant with multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward."
+
+[[entry]]
+id = "GF-610"
+category = "transfer_tool"
+reason = "Power-saving exceptional-multiplier coverage for joint limit sums, sparse-axis resolution obstruction, and unconditional quartic power-tuple horizon."
+
+[[entry]]
+id = "GF-611"
+category = "transfer_tool"
+reason = "Exact balanced-ternary word inversion, O(3^(-L_k/8)) low-weight antecedent rarity, and conditional two-level exclusion criterion for initialized ternary Stoneham alpha(2, 3)."
+
+[[entry]]
+id = "GF-612"
+category = "limitation"
+reason = "Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges."
+
+[[entry]]
+id = "GF-613"
+category = "limitation"
+reason = "Exact Pisot-free orbit-constant criterion, lacunary quartic approximation bounds with Gap-Lemma refutation, and 3-adic tower sparsity and Hensel indistinguishability for pi/(2e)."
+
+[[entry]]
+id = "CC-75"
+category = "limitation"
+reason = "Primary-source audit of external inputs, qualitative transcendence of pi/e from external Lean independence, outward rounding of mu(pi), and certified arithmetic transition bounds for BC-14, BC-15, BC-19, BC-20."
+
+[[entry]]
+id = "LS-39"
+category = "representation_synthesis"
+reason = "Computable simultaneous block-permutation partition of odd log 2 series with all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli."
+
+[[entry]]
+id = "LS-40"
+category = "representation_synthesis"
+reason = "Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing concrete_real_prefix_average in Phase84ConcreteMean.lean for base 3, h = -1, label 0."
+
+[[entry]]
+id = "LS-41"
+category = "limitation"
+reason = "Binary carry and every-prefix agreement identities on complementary odd log 2 pairs, exact 3-adic valuation v_3(Q) = M + j at M = 3^j, and explicit no-advance / alternative-numerator obstruction for unchanged ln 2."
+
+[[entry]]
+id = "LS-42"
+category = "transfer_tool"
+reason = "All-base linear and nonlinear block-permutation transfers to odd geometric logarithm series log((q+1)/(q-1)) (incl. ln 3) and paired Machin pi series, with factorial-window obstruction for e."
+
+[[entry]]
+id = "LS-43"
+category = "limitation"
+reason = "All-thin log* cohort law surviving the LS-19 alternating residual adversary, positive-density (H_{k,r}) escape with modulated progression steering, and universal exposure-lag hmean cost floors beyond BA-320."
+
+[[entry]]
+id = "GF-614"
+category = "transfer_tool"
+reason = "Numerator-free coset criterion, 2-adic logarithm window coordinates, and uniform weight >= 2 for initialized ternary Stoneham alpha(2, 3) (paused under Phase 84 stop rule)."
+
+[[entry]]
+id = "GF-615"
+category = "limitation"
+reason = "Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule)."
+
+[[entry]]
+id = "LS-44"
+category = "representation_synthesis"
+reason = "Polynomial-time labels for a partition of the odd series for ln 2."
+
+[[entry]]
+id = "LS-45"
+category = "representation_synthesis"
+reason = "Simultaneous absolute normality under the permutation law for the odd series for ln 2."
+
+[[entry]]
+id = "LS-46"
+category = "limitation"
+reason = "Two simultaneous rational controls for the binary and ternary series for ln 2."
+
+[[entry]]
+id = "LS-47"
+category = "representation_synthesis"
+reason = "Joint absolute normality for shared labels across ln 3, ln 2 and π."
+
+[[entry]]
+id = "LS-48"
+category = "transfer_tool"
+reason = "Deterministic transfer from retained prefix bounds on the cube-root schedule."
+
+[[entry]]
+id = "LS-49"
+category = "transfer_tool"
+reason = "Deciding normality on a symbolic field of logarithm subsums."
+
+[[entry]]
+id = "LS-50"
+category = "representation_synthesis"
+reason = "One labelling for countably many logarithm series and the paired series for π."
+
+[[entry]]
+id = "CC-76"
+category = "target_constant"
+reason = "Simultaneous binary visits for ln 2 at fixed and shrinking margins."
+
+[[entry]]
+id = "CC-77"
+category = "target_constant"
+reason = "Proportional windows for a simultaneous binary test of ln 2."
+
+[[entry]]
+id = "LS-51"
+category = "representation_synthesis"
+reason = "A computable partition with absolute normality for all bounded nonconstant integer rows."
+
+[[entry]]
+id = "LS-52"
+category = "representation_synthesis"
+reason = "Early visible class sums by finite reassignment and a genuine finite optimization."
+
+[[entry]]
+id = "LS-53"
+category = "representation_synthesis"
+reason = "Sparse polynomial-time selectors for logarithm and arctangent subsums."
+
+[[entry]]
+id = "LS-54"
+category = "transfer_tool"
+reason = "A priori separation and digit precision for polynomial expressions in class sums."
+
+[[entry]]
+id = "LS-55"
+category = "representation_synthesis"
+reason = "A shared partition for different inverse powers with the same geometric decay."
+
+[[entry]]
+id = "LS-56"
+category = "transfer_tool"
+reason = "Finite comparison bounds for inverse powers on a moving window."
+
+[[entry]]
+id = "LS-57"
+category = "limitation"
+reason = "A sharp width threshold for rational replacements of the two ln 2 heads."
+
+[[entry]]
+id = "LS-58"
+category = "limitation"
+reason = "How many bits can one common displacement prescribe across both denominator histories?."
+
+[[entry]]
+id = "LS-59"
+category = "limitation"
+reason = "Exclusion and reset costs for shifted logarithm histories."
+
+[[entry]]
+id = "LS-60"
+category = "transfer_tool"
+reason = "Separation under finite edits, recomputed histories and wider schedules."
+
+[[entry]]
+id = "LS-61"
+category = "representation_synthesis"
+reason = "Five jointly normal coordinates from selections for ln 2, π² and ζ(3)."
+
+[[entry]]
+id = "LS-62"
+category = "limitation"
+reason = "Sharp numbers of proper unions needed to recover the three totals."
+
+[[entry]]
+id = "LS-63"
+category = "limitation"
+reason = "A prefix obstruction to transferring cancellation from nearly complete unions."
+
+[[entry]]
+id = "LS-64"
+category = "representation_synthesis"
+reason = "Seven jointly normal coordinates with harmonic weights."

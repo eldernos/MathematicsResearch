@@ -53,7 +53,31 @@ run_cmd do
     `NormalityChecker.Phase76Union,
     `NormalityChecker.Phase76UnionForms,
     `NormalityChecker.Phase77Exchange,
-    `NormalityChecker.Phase77Repair]
+    `NormalityChecker.Phase77Repair,
+    `NormalityChecker.Phase80SelectorWindow,
+    `NormalityChecker.Phase81BlockPartitions,
+    `NormalityChecker.Phase82ExposureMartingale,
+    `NormalityChecker.Phase82Extensions,
+    `NormalityChecker.Phase82MovingWindow,
+    `NormalityChecker.Phase83AnalyticAlgebraic,
+    `NormalityChecker.Phase83FieldReduction,
+    `NormalityChecker.Phase83ShellAssembly,
+    `NormalityChecker.Phase84ConcreteMean,
+    `NormalityChecker.Phase85Deterministic,
+    `NormalityChecker.Phase85Mesh,
+    `NormalityChecker.Phase85Normality,
+    `NormalityChecker.Phase85Patterns,
+    `NormalityChecker.Phase85Potential,
+    `NormalityChecker.Phase86DetBin,
+    `NormalityChecker.Phase86DetControls,
+    `NormalityChecker.Phase86DetEnergy,
+    `NormalityChecker.Phase86DetFourier,
+    `NormalityChecker.Phase86DetGrid,
+    `NormalityChecker.Phase86DetMean,
+    `NormalityChecker.Phase86DetMesh,
+    `NormalityChecker.Phase86DetNormal,
+    `NormalityChecker.Phase86DetTree,
+    `NormalityChecker.Phase86EqualRate]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

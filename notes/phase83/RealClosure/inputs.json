@@ -1,0 +1,64 @@
+{
+  "shells": {
+    "widths": [[1, 2], [2, 3], [3, 4]],
+    "max_shell": 3,
+    "path_depth": 10
+  },
+  "charts": [
+    {
+      "name": "sqrt_z",
+      "arity": 1,
+      "center": [[69, 100]],
+      "r_in": [1, 100],
+      "r_out": [2, 100],
+      "q1": [4, 5],
+      "q2": [9, 10]
+    },
+    {
+      "name": "cbrt_z",
+      "arity": 1,
+      "center": [[69, 100]],
+      "r_in": [1, 100],
+      "r_out": [2, 100],
+      "q1": [17, 20],
+      "q2": [19, 20]
+    },
+    {
+      "name": "quintic_z",
+      "arity": 1,
+      "center": [[69, 100]],
+      "r_in": [1, 100],
+      "r_out": [2, 100],
+      "q1": [11, 20],
+      "q2": [13, 20]
+    },
+    {
+      "name": "sqrt_z1_plus_z2",
+      "arity": 2,
+      "center": [[69, 100], [69, 100]],
+      "r_in": [1, 100],
+      "r_out": [2, 100],
+      "q1": [11, 10],
+      "q2": [13, 10]
+    },
+    {
+      "name": "quotient_z1_over_z2",
+      "arity": 2,
+      "center": [[69, 100], [69, 100]],
+      "r_in": [1, 100],
+      "r_out": [2, 100],
+      "q1": [9, 10],
+      "q2": [11, 10]
+    }
+  ],
+  "quintic_galois": {
+    "s5_t0": 3,
+    "mod2_prime": 2,
+    "mod7_prime": 7,
+    "reducible_t0": 1
+  },
+  "dimension_scales": {
+    "shells": [4, 8, 16, 32, 64],
+    "coeff_bounds": [1, 10, 100]
+  }
+}

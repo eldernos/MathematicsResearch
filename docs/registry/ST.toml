@@ -4,6 +4,7 @@
 [[result]]
 id = "ST-01"
 title = "Polynomial images of odd-prime-power Stoneham numbers"
+blurb = "Let q be a positive power of an odd prime that does not divide base b and sum 1/(m·bᵐ) over all positive powers m of q. Every nonconstant polynomial with rational coefficients evaluated at this sum is normal in base b."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -39,6 +40,7 @@ figures = ["stoneham-square-lattice"]
 [[result]]
 id = "ST-02"
 title = "Products of Stoneham numbers along one odd-prime axis"
+blurb = "Fix an odd prime p not dividing base b and form Stoneham factors by summing 1/(n·Bⁿ) over positive powers n of pᵉ with e positive and B any positive power of b. Every nonempty finite product of such factors is normal in base b."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -74,6 +76,7 @@ related = ["ST-01", "ST-06"]
 [[result]]
 id = "ST-03"
 title = "Exact denominator profile of the binary Stoneham square"
+blurb = "For the square of the binary Stoneham sum on positive powers of 3, truncate the ordered expansion at binary exponent n and multiply by 2ⁿ. For n ≥ 81, the reduced denominator q is a power of 3, with q ≤ n² and 243q exceeding n²."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["eventually"]
@@ -113,6 +116,7 @@ related = ["ST-01"]
 [[result]]
 id = "ST-04"
 title = "Combinations with a unique leading monomial"
+blurb = "Take a rational linear combination of Stoneham products using powers of a common base b and one odd prime p not dividing b. If exactly one product with nonzero coefficient has the largest factor count, and that count is positive, the result is normal in base b."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -139,6 +143,7 @@ proof = ["notes/stoneham-powers-products.md#related-parameters-and-the-limit-of-
 [[result]]
 id = "ST-05"
 title = "Joint uniform distribution of distinct Stoneham powers"
+blurb = "For q a positive power of an odd prime not dividing b, sum 1/(m·bᵐ) over positive powers m of q. Any finite list of distinct positive integer powers of this Stoneham number has jointly uniform base-b shifts."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -164,6 +169,7 @@ figures = ["stoneham-joint-digits"]
 [[result]]
 id = "ST-06"
 title = "A product on two prime axes: discrepancy below one and irrationality"
+blurb = "The product of the binary Stoneham sums with parameters 3 and 5 is irrational and its binary interval discrepancy has upper limit at most 43 divided by 45."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -189,6 +195,7 @@ related = ["ST-02"]
 [[result]]
 id = "ST-07"
 title = "Transcendence of products of two independent Stoneham numbers"
+blurb = "For multiplicatively independent integers c,d ≥ 2 both coprime to b, the product of the two Stoneham sums in base b, with parameters c and d, is transcendental. Its base-b interval discrepancy has upper limit strictly below 1."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -212,6 +219,7 @@ improves = ["ST-06"]
 [[result]]
 id = "ST-08"
 title = "Normality of single Stoneham components with odd parameter"
+blurb = "Let c ≥ 3 be odd and coprime to base b, and let m be a positive integer. The sum of 1/(n·bⁿ) over n = m·cʲ for j ≥ 0 is normal in base b, as is its multiple by m."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -238,6 +246,7 @@ related = ["ST-01", "ST-09"]
 [[result]]
 id = "ST-09"
 title = "Polynomially spaced insertions preserve binary normality"
+blurb = "The binary Stoneham series on powers of 3 including exponent 0 stays normal in base 2 after adding one term at each binary place mʳ for any positive integer r. The weight of the insertion is the reciprocal of the largest power of 3 at most m."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -265,6 +274,7 @@ related = ["ST-08"]
 [[result]]
 id = "ST-10"
 title = "Superlinear ternary word complexity of the binary Stoneham number"
+blurb = "For the binary Stoneham number with parameter 3, the number of distinct ternary words of length L divided by L tends to infinity. For any fixed positive C, the first 1 + floor(CL) starting positions give distinct words once L is large enough."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -282,6 +292,7 @@ related = ["ST-01"]
 [[result]]
 id = "ST-11"
 title = "Polynomial images for every coprime Stoneham parameter above two"
+blurb = "For coprime integers b ≥ 2 and c greater than 2, sum 1/(m·bᵐ) over positive powers m of c. Every nonconstant rational polynomial evaluated at this Stoneham number is normal in base b."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -314,6 +325,7 @@ related = ["ST-12", "ST-13", "ST-17"]
 [[result]]
 id = "ST-12"
 title = "The parameter-two square and its exact prefix denominators"
+blurb = "The square of the Stoneham sum on positive powers of 2 is normal in every odd construction base. For shifts from 2ᵏ up to 2ᵏ⁺¹ with k ≥ 2, the shifted square prefix denominator drops from 2 raised to 2k−2 to 2 raised to k−1 at the midpoint."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -341,6 +353,7 @@ related = ["ST-03", "ST-11", "ST-13"]
 [[result]]
 id = "ST-13"
 title = "Odd prime-power degrees at Stoneham parameter two"
+blurb = "For any odd base b ≥ 3, a rational polynomial of odd prime-power degree, including degree one, gives a base-b normal value at the Stoneham number with parameter two."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -363,6 +376,7 @@ related = ["ST-05", "ST-11", "ST-12"]
 [[result]]
 id = "ST-14"
 title = "A discrepancy bound of 27/40 for the product on two prime axes"
+blurb = "For the product of the binary Stoneham numbers with parameters 3 and 5, the upper limit of binary interval discrepancy over all prefix lengths is at most 27/40."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -391,6 +405,7 @@ related = ["ST-07", "ST-15"]
 [[result]]
 id = "ST-15"
 title = "Exact tests and persistent denominator loss on two prime axes"
+blurb = "For the binary Stoneham product with parameters 3 and 5, truncate the expansion at binary exponent n and shift by 2ⁿ. For each h ≥ 1 there are arbitrarily late intervals where the reduced denominator loses at least h layers from both largest prime powers at most n."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["every-prefix"]
@@ -419,6 +434,7 @@ related = ["ST-06", "ST-14"]
 [[result]]
 id = "ST-16"
 title = "Tied leading degrees with divisible coefficients"
+blurb = "Fix a nonempty Stoneham product and finitely many products of no greater degree, using powers of base b and one odd prime p not dividing b. The fixed product plus an integer combination of the others is base-b normal if a sufficiently large power of p divides every coefficient."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -444,6 +460,7 @@ related = ["ST-02", "ST-04"]
 [[result]]
 id = "ST-17"
 title = "Alternate radices for polynomial images and excess zeros in radix 48"
+blurb = "The square of the binary Stoneham number with parameter 3 fails simple normality in base 48. Every fixed nonempty all-zero word there has lower limiting frequency at least 3/log₂(48) − 1/2, which exceeds the expected frequency even for one zero."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["limit-law"]
@@ -476,6 +493,7 @@ related = ["ST-03", "ST-10", "ST-11"]
 [[result]]
 id = "ST-18"
 title = "Power-saving discrepancy for odd-prime Stoneham polynomials"
+blurb = "A rational sum of Stoneham products on powers of base b and one odd prime not dividing b has a computable power-saving discrepancy bound in base b when one term alone has highest degree d ≥ 1. The saving exponent is the reciprocal of twice the difference between 2ᵈ⁺¹ and 2."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["every-prefix"]
@@ -507,6 +525,7 @@ improves = ["ST-01", "ST-04"]
 [[result]]
 id = "ST-19"
 title = "Exact prefix denominators of a parameter-two quadratic"
+blurb = "For an integer quadratic in the parameter-two Stoneham number in an odd base, the upper half of each dyadic shell has a constant shifted prefix denominator. These denominators tend to infinity if the associated 2-adic cancellation parameter is algebraic over the rationals."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["every-prefix"]
@@ -538,6 +557,7 @@ improves = ["ST-12"]
 [[result]]
 id = "ST-20"
 title = "A normality criterion and discrepancy bounds for every rational quadratic"
+blurb = "In any odd construction base, a rational quadratic in the parameter-two Stoneham number has interval discrepancy with lower limit zero and upper limit at most one quarter. Its logarithmically weighted interval frequencies converge to interval lengths."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually", "limit-law"]
@@ -571,6 +591,7 @@ related = ["ST-22"]
 [[result]]
 id = "ST-21"
 title = "The exact upper discrepancy in terms of rational cycles"
+blurb = "For a rational quadratic in the parameter-two Stoneham number in an odd base, upper limiting discrepancy is one quarter of the upper limit of the eventual cycle discrepancies of shifted midpoint prefixes. It equals 1/4 exactly if infinitely many cycles are singletons."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -594,6 +615,7 @@ depends_on = ["ST-19", "ST-20"]
 [[result]]
 id = "ST-22"
 title = "Two resonant radix classes for the shifted Stoneham square"
+blurb = "For the parameter-two Stoneham square minus twice its generator at dyadic shell 11, among odd radices with 2-adic valuation of b²−1 equal to 3, the upper-half shifted prefix denominator is 1 exactly in the residue classes 93 and 163 modulo 256."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = []
@@ -618,6 +640,7 @@ related = ["ST-20"]
 [[result]]
 id = "ST-23"
 title = "Normality of all quartics at parameter two"
+blurb = "In any odd base b ≥ 3, every rational quartic evaluated at the parameter-two Stoneham number is normal in base b, with arbitrary lower coefficients."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -640,6 +663,7 @@ related = ["ST-12", "ST-13"]
 [[result]]
 id = "ST-24"
 title = "Parameter-two polynomial normality in degrees three through fifteen"
+blurb = "For the parameter-two Stoneham number in any odd base, all rational polynomial images of degrees 3 through 15 are normal in that base. Its powers with exponents 3 through 15 together with either the first power or the square have jointly uniformly distributed base-b shifts."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -661,6 +685,7 @@ related = ["ST-05", "ST-12", "ST-13"]
 [[result]]
 id = "ST-25"
 title = "A discrepancy bound of 143881/250000 for the two-prime product"
+blurb = "For the product of the binary Stoneham numbers with parameters 3 and 5, the upper limit of binary interval discrepancy is at most 143881/250000. The bound counts positions where both top prime-power denominator tests fail."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["every-prefix", "eventually"]
@@ -688,6 +713,7 @@ related = ["ST-06", "ST-27"]
 [[result]]
 id = "ST-26"
 title = "The ordinary upper density of simultaneous top-power failures"
+blurb = "For the binary Stoneham product on parameters 3 and 5, simultaneous top prime-power test failures have ordinary upper density strictly between 0.575523806608492 and 0.575523806608494. The product’s upper limiting binary discrepancy is at most that density."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -712,6 +738,7 @@ related = ["ST-15", "ST-27"]
 [[result]]
 id = "ST-27"
 title = "Joint denominator losses at arbitrary depths in the two-prime product"
+blurb = "For the binary Stoneham product with parameters 3 and 5, the logarithmically weighted mean of the discrepancies of its ordinary binary prefixes tends to zero. Thus the lower limit of ordinary discrepancy is zero."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["density-one"]
@@ -749,6 +776,7 @@ related = ["ST-14", "ST-25", "ST-26"]
 [[result]]
 id = "ST-28"
 title = "Power-saving discrepancy for coprime Stoneham parameters"
+blurb = "For coprime integers b ≥ 2 and c ≥ 3, a rational polynomial of degree d ≥ 1 in the base-b Stoneham number with parameter c has a computable power-saving bound for base-b discrepancy. The saving exponent is the reciprocal of twice the difference between 2ᵈ⁺¹ and 2."
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["every-prefix"]
@@ -781,6 +809,7 @@ related = ["ST-12", "ST-13", "ST-20"]
 [[result]]
 id = "ST-29"
 title = "Removing full rectangles from the mixed-product discrepancy bound"
+blurb = "For the product of the binary Stoneham numbers with parameters 3 and 5, Lean bounds upper binary discrepancy by 0.37048 and a paper proof gives 0.37047223953703. When the retained index pairs form a full rectangle, the denominator retains a growing power of 3."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -804,6 +833,7 @@ related = ["ST-27"]
 [[result]]
 id = "ST-30"
 title = "Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics"
+blurb = "For the parameter-two Stoneham number α in an odd base b ≥ 3, an integer recurrence computes the reduced shifted prefix denominators of α² − 2α on the upper halves of the dyadic shells. Base-b normality of this quadratic is equivalent to those denominators tending to infinity."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = []
@@ -828,6 +858,7 @@ related = ["ST-12", "ST-19", "ST-20", "ST-22"]
 [[result]]
 id = "ST-31"
 title = "Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families"
+blurb = "In any odd base b ≥ 3, all rational polynomial images of the parameter-two Stoneham number in degrees 3 through 120 are normal in base b. Exact finite certificates and a descent argument also cover seven infinite degree families, including 4 times any nonnegative power of 8191."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -853,6 +884,7 @@ related = ["ST-12", "ST-13", "ST-23"]
 [[result]]
 id = "ST-32"
 title = "Discrepancy within 2.85 × 10⁻¹⁰ of 4/11 and iterated-logarithmic sparsity for α(2, 3) α(2, 5)"
+blurb = "For the binary Stoneham product with parameters 3 and 5, upper limiting binary discrepancy is at most 4/11 + 2.85 × 10⁻¹⁰. For any fixed positive threshold, only O(log-star T) integer m up to T have a cutoff from eᵐ up to eᵐ⁺¹ with discrepancy above that threshold."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -882,6 +914,7 @@ related = ["ST-27"]
 [[result]]
 id = "ST-33"
 title = "Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families"
+blurb = "For the parameter-two Stoneham number in every odd base, rational polynomial images of degree 128 are normal in that base. The same holds for degrees 3 through 120, odd prime-power degrees and sixteen listed infinite degree families."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
@@ -909,6 +942,7 @@ related = ["ST-12", "ST-13", "ST-23", "ST-30"]
 [[result]]
 id = "ST-34"
 title = "Exact plateau-cycle spectra and unconditional sub-quarter bounds for parameter-two quadratics"
+blurb = "For the parameter-two Stoneham number α in base 5, the number (α² − 2α)/9 has upper limiting base-5 interval discrepancy at most 5/72, as obtained from the admissible rational cycles of its shifted prefixes."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
@@ -933,6 +967,7 @@ related = ["ST-19", "ST-20", "ST-21"]
 [[result]]
 id = "ST-35"
 title = "Empirical-mixture cycle discrepancy, zero-slack 4/11 reduction and infinite family of mixed-prime products"
+blurb = "For the binary Stoneham product with parameters 3 and 5, its upper limiting binary discrepancy is at most 4/11 exactly when the positions with integer shifted rational prefixes have ordinary upper density at most 4/11."
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]

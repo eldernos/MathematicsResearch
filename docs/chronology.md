@@ -84,6 +84,15 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 76](#phase-76) |  | 5 | 7 |
 | [Phase 77](#phase-77) |  | 4 | 5 |
 | [After Phase 77 · Consolidation and proof index](#after-phase-77) | 2026-12-16 | 0 | 0 |
+| [Phase 78](#phase-78) |  | 6 | 2 |
+| [Phase 79](#phase-79) |  | 6 | 3 |
+| [Phase 80](#phase-80) |  | 9 | 3 |
+| [Phase 81](#phase-81) |  | 8 | 4 |
+| [Phase 82](#phase-82) |  | 9 | 3 |
+| [Phase 83](#phase-83) |  | 11 | 3 |
+| [Phase 84](#phase-84) |  | 7 | 1 |
+| [Phase 85](#phase-85) |  | 7 | 5 |
+| [Phase 86](#phase-86) |  | 16 | 10 |
 
 <a id="checkpoint-1"></a>
 
@@ -999,3 +1008,111 @@ tag [`research-phase77`](https://github.com/eldernos/MathematicsResearch/tree/re
 The interval after Phase 77 integrated the Lean modules of Phases 73–77, registered the twenty results, and added an offline proof index with bounded proof search, with no benchmark status changed.
 
 2026-12-16 · 26 commits [`480efeef`…`48c36885`](https://github.com/eldernos/MathematicsResearch/compare/480efeef5f0245f7e87590a4a9b4e9111715f04e~1...48c368852ae5cb5ae2f9336eab583d2d94b0880f)
+
+<a id="phase-78"></a>
+
+## Phase 78
+
+Uniform exceptional-multiplier interval counts (kernel-verified core), reciprocal-prime placement normality vs. base-b ≥ 3 nonnormality (kernel-verified finite core), a joint Pell grid countermodel and two-cut incompatibility, and thin-partition steering vs. growing-gap size-only barriers.
+
+[notes/phase78](../notes/phase78) · [reviews/phase78](../reviews/phase78) · [receipt Verification.md](../reviews/phase78/Verification.md)
+
+**Results:** [GF-588](results.md#gf-588) · [GF-589](results.md#gf-589) · [GF-590](results.md#gf-590) · [GF-591](results.md#gf-591) · [LS-21](results.md#ls-21) · [LS-22](results.md#ls-22)
+
+**Lean modules first added:** [Phase78Multipliers](../NormalityChecker/Phase78Multipliers.lean) · [Phase78PrimeBlocks](../NormalityChecker/Phase78PrimeBlocks.lean)
+
+<a id="phase-79"></a>
+
+## Phase 79
+
+Refutation of Q79 via universal and rapid-decay backgrounds with Ω(log log X) cost vs. o(X) digit-mass uniformity (kernel-verified finite core), symmetric conditional prime-tail transfer (kernel-verified finite core), explicit Lean Lambert transfer interface, algebraic-base zero-run/height study, and formal stop-rule pause of the recurrence route.
+
+[notes/phase79](../notes/phase79) · [reviews/phase79](../reviews/phase79) · [receipt Verification.md](../reviews/phase79/Verification.md)
+
+**Results:** [GF-592](results.md#gf-592) · [GF-593](results.md#gf-593) · [GF-594](results.md#gf-594) · [LS-23](results.md#ls-23) · [LS-24](results.md#ls-24) · [CC-71](results.md#cc-71)
+
+**Lean modules first added:** [Phase79GridRuns](../NormalityChecker/Phase79GridRuns.lean) · [Phase79LambertTransfer](../NormalityChecker/Phase79LambertTransfer.lean) · [Phase79TailsTransfer](../NormalityChecker/Phase79TailsTransfer.lean)
+
+<a id="phase-80"></a>
+
+## Phase 80
+
+One zero-density selector gives all-base uniform normality on every compact zero-box-dimension set (Lean-supported), paired with selection-cost laws, almost-sure absolute normality for permuted continuing prime reciprocals and conditional full-binary T₂ nonnormality, matched-height radical/golden-mean shift bounds, Wallis–exponential π/e exclusions, and effective Lambert observables with strided CC-69 transfer.
+
+[notes/phase80](../notes/phase80) · [reviews/phase80](../reviews/phase80) · [receipt Verification.md](../reviews/phase80/Verification.md)
+
+**Results:** [LS-25](results.md#ls-25) · [LS-26](results.md#ls-26) · [LS-27](results.md#ls-27) · [GF-595](results.md#gf-595) · [GF-596](results.md#gf-596) · [GF-597](results.md#gf-597) · [GF-598](results.md#gf-598) · [GF-599](results.md#gf-599) · [CC-72](results.md#cc-72)
+
+**Lean modules first added:** [Phase80LambertObservables](../NormalityChecker/Phase80LambertObservables.lean) · [Phase80PrimeOrder](../NormalityChecker/Phase80PrimeOrder.lean) · [Phase80SelectorWindow](../NormalityChecker/Phase80SelectorWindow.lean)
+
+<a id="phase-81"></a>
+
+## Phase 81
+
+One-slot-per-block selections give Θ(X/log X) on C_γ and o(X/L) on Ψ in all bases, discharging a uniform-density-zero partition normal on every proper union, bounded pattern and finite joint tuple (Lean-supported); paired with 1 − α prime-prefix dimension collapse, joint digit-tail equivalence and ternary Stoneham mode-1 reduction, exact μ_sq(x²) = 3 and Tribonacci separation, higher-order π/e deformations, and pushed Lambert onsets plus DLZ prime-gap doubling.
+
+[notes/phase81](../notes/phase81) · [reviews/phase81](../reviews/phase81) · [receipt Verification.md](../reviews/phase81/Verification.md)
+
+**Results:** [LS-28](results.md#ls-28) · [LS-29](results.md#ls-29) · [GF-600](results.md#gf-600) · [GF-601](results.md#gf-601) · [GF-602](results.md#gf-602) · [GF-603](results.md#gf-603) · [GF-604](results.md#gf-604) · [CC-73](results.md#cc-73)
+
+**Lean modules first added:** [Phase81AnalyticDeform](../NormalityChecker/Phase81AnalyticDeform.lean) · [Phase81BlockPartitions](../NormalityChecker/Phase81BlockPartitions.lean) · [Phase81JointTails](../NormalityChecker/Phase81JointTails.lean) · [Phase81RatesTransfer](../NormalityChecker/Phase81RatesTransfer.lean)
+
+<a id="phase-82"></a>
+
+## Phase 82
+
+Simultaneous transcendence, class-sum algebraic independence, and exact adaptive affine-rank classification on one log-2 partition (LS-30), simultaneous all-base polynomial and rational normality under schedule (S) without A3 (LS-31), and sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) under schedule (S') (LS-32) — backed by 98 new kernel-verified Lean 4 declarations across three modules — paired with O(1/log M) joint-tail multiplier coverage in every fixed dimension, balanced ternary Stoneham weight equivalence, eventual half-prefix prime-pool Fourier contraction, degree-d Pisot-free orbit separation and exact cubic Liouville exponent 3, 3-adic pi/e branch criteria, and primary-source external-preprint and BC-24 notation audits.
+
+[notes/phase82](../notes/phase82) · [reviews/phase82](../reviews/phase82) · [receipt Verification.md](../reviews/phase82/Verification.md)
+
+**Results:** [LS-30](results.md#ls-30) · [LS-31](results.md#ls-31) · [LS-32](results.md#ls-32) · [GF-605](results.md#gf-605) · [GF-606](results.md#gf-606) · [GF-607](results.md#gf-607) · [GF-608](results.md#gf-608) · [GF-609](results.md#gf-609) · [CC-74](results.md#cc-74)
+
+**Lean modules first added:** [Phase82ExposureMartingale](../NormalityChecker/Phase82ExposureMartingale.lean) · [Phase82Extensions](../NormalityChecker/Phase82Extensions.lean) · [Phase82MovingWindow](../NormalityChecker/Phase82MovingWindow.lean)
+
+<a id="phase-83"></a>
+
+## Phase 83
+
+Dimension-zero normal partition fields K_0 and K_1 with unconditional kernel-verified irrationality of ln 2 (LS-33), countable real-analytic images and derivative descent (LS-34), unconditional real-closed and combined (exp, ln)-closed extensions via Sylvester resultants (LS-35), blind reconstructions of F(C) under (S) (LS-36) and nonlinear normality under (S') (LS-37), and one common log-series factor for every prescribed classical constant (LS-38) — backed by 59 new kernel-verified Lean 4 declarations (49 manifest theorems/lemmas) across three modules — paired with power-saving joint multiplier coverage and initialized ternary Stoneham word inversion (GF-610–GF-611), simultaneous odd-CRT multi-slot prime-pool obstructions and coupled shift-averaged bridges (GF-612), exact Pisot orbit-constant criteria, quartic Liouville bounds with Gap-Lemma refutation, and 3-adic Hensel indistinguishability (GF-613), primary-source external-input audits and qualitative pi/e transcendence (CC-75), and the Second Programme Review with Phase 84+ agenda.
+
+[notes/phase83](../notes/phase83) · [reviews/phase83](../reviews/phase83) · [receipt Verification.md](../reviews/phase83/Verification.md)
+
+**Results:** [LS-33](results.md#ls-33) · [LS-34](results.md#ls-34) · [LS-35](results.md#ls-35) · [LS-36](results.md#ls-36) · [LS-37](results.md#ls-37) · [LS-38](results.md#ls-38) · [GF-610](results.md#gf-610) · [GF-611](results.md#gf-611) · [GF-612](results.md#gf-612) · [GF-613](results.md#gf-613) · [CC-75](results.md#cc-75)
+
+**Lean modules first added:** [Phase83AnalyticAlgebraic](../NormalityChecker/Phase83AnalyticAlgebraic.lean) · [Phase83FieldReduction](../NormalityChecker/Phase83FieldReduction.lean) · [Phase83ShellAssembly](../NormalityChecker/Phase83ShellAssembly.lean)
+
+<a id="phase-84"></a>
+
+## Phase 84
+
+Computable simultaneous block-permutation partition of the odd log 2 series covering all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli (LS-39); kernel-verified concrete hmean and end-to-end real-series Weyl vanishing concrete_real_prefix_average for base 3, h = -1, label 0 in Phase84ConcreteMean.lean (LS-40); binary carry and every-prefix agreement equivalences plus exact 3-adic valuation v_3(Q) = M + j with explicit no-advance verdict on unchanged ln 2 (LS-41); all-base transfers to log((q+1)/(q-1)) (incl. ln 3) and paired Machin pi series with factorial-window obstruction for e (LS-42); all-thin log* cohort law surviving the LS-19 alternating adversary, modulated progression steering, and universal exposure-lag hmean cost floors beyond BA-320 (LS-43); numerator-free coset and 2-adic logarithm window reductions for initialized ternary Stoneham (GF-614, paused); and full-permanent far-swap reduction with abstract CRT short-orbit barrier for prime pools (GF-615, paused).
+
+[notes/phase84](../notes/phase84) · [reviews/phase84](../reviews/phase84) · [receipt Verification.md](../reviews/phase84/Verification.md)
+
+**Results:** [LS-39](results.md#ls-39) · [LS-40](results.md#ls-40) · [LS-41](results.md#ls-41) · [LS-42](results.md#ls-42) · [LS-43](results.md#ls-43) · [GF-614](results.md#gf-614) · [GF-615](results.md#gf-615)
+
+**Lean modules first added:** [Phase84ConcreteMean](../NormalityChecker/Phase84ConcreteMean.lean)
+
+<a id="phase-85"></a>
+
+## Phase 85
+
+Polynomial-time labels for logarithm subsums, simultaneous absolute normality under the permutation law, joint normality across three series, a deterministic transfer, decidable normality in a symbolic field and a limitation of synchronized partial sums.
+
+[notes/phase85](../notes/phase85) · [reviews/phase85](../reviews/phase85) · [receipt Verification.md](../reviews/phase85/Verification.md)
+
+**Results:** [LS-44](results.md#ls-44) · [LS-45](results.md#ls-45) · [LS-46](results.md#ls-46) · [LS-47](results.md#ls-47) · [LS-48](results.md#ls-48) · [LS-49](results.md#ls-49) · [LS-50](results.md#ls-50)
+
+**Lean modules first added:** [Phase85Deterministic](../NormalityChecker/Phase85Deterministic.lean) · [Phase85Mesh](../NormalityChecker/Phase85Mesh.lean) · [Phase85Normality](../NormalityChecker/Phase85Normality.lean) · [Phase85Patterns](../NormalityChecker/Phase85Patterns.lean) · [Phase85Potential](../NormalityChecker/Phase85Potential.lean)
+
+<a id="phase-86"></a>
+
+## Phase 86
+
+Simultaneous visits for binary shifts of ln 2, a computable normal partition in Lean, explicit separation, sparse labels, equal-rate series and a short guide to each registered result.
+
+[notes/phase86](../notes/phase86) · [reviews/phase86](../reviews/phase86)
+
+**Results:** [CC-76](results.md#cc-76) · [CC-77](results.md#cc-77) · [LS-51](results.md#ls-51) · [LS-52](results.md#ls-52) · [LS-53](results.md#ls-53) · [LS-54](results.md#ls-54) · [LS-55](results.md#ls-55) · [LS-56](results.md#ls-56) · [LS-57](results.md#ls-57) · [LS-58](results.md#ls-58) · [LS-59](results.md#ls-59) · [LS-60](results.md#ls-60) · [LS-61](results.md#ls-61) · [LS-62](results.md#ls-62) · [LS-63](results.md#ls-63) · [LS-64](results.md#ls-64)
+
+**Lean modules first added:** [Phase86DetBin](../NormalityChecker/Phase86DetBin.lean) · [Phase86DetControls](../NormalityChecker/Phase86DetControls.lean) · [Phase86DetEnergy](../NormalityChecker/Phase86DetEnergy.lean) · [Phase86DetFourier](../NormalityChecker/Phase86DetFourier.lean) · [Phase86DetGrid](../NormalityChecker/Phase86DetGrid.lean) · [Phase86DetMean](../NormalityChecker/Phase86DetMean.lean) · [Phase86DetMesh](../NormalityChecker/Phase86DetMesh.lean) · [Phase86DetNormal](../NormalityChecker/Phase86DetNormal.lean) · [Phase86DetTree](../NormalityChecker/Phase86DetTree.lean) · [Phase86EqualRate](../NormalityChecker/Phase86EqualRate.lean)

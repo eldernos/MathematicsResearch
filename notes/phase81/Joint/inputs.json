@@ -1,0 +1,9 @@
+{
+  "axis_base": 2,
+  "axis_depth": 6,
+  "dimensions": [2, 3],
+  "torsion_order": 6,
+  "stoneham_last_level": 8,
+  "mode": 1,
+  "scale": 1000000000000
+}

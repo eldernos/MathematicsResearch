@@ -22,7 +22,7 @@ The evidence index at the end of the page is not stored here. `build.py` regener
 
 1. Append one row per new commit to `commits.tsv`, continuing the ordinals. `python3 review/build.py --check` lists any commit reachable from HEAD that has no row. Commits that only touch `review/` are exempt.
 2. Write `phases/NN.html` in the house style:
-   - each result carries its registry ID and its evidence label exactly as registered;
+   - each result carries its registry ID and its evidence label exactly as registered. To show the current summary, use a placeholder such as `{{blurb_LS_51}}`. The builder escapes the registry text for HTML.
    - quantifiers are stated explicitly, and what remains open is said;
    - links are pinned to the snapshot commit.
 3. Revise the sections whose content changed: the portfolio groups (`30-portfolio.html`), the preprints (`35-preprints.html`), the gaps (`40-missed.html`), the plans (`50-organization.html`, `60-roadmap.html`) and the scope (`90-scope.html`). Update the date line in `10-front.html`.

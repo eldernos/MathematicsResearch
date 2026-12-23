@@ -27,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from collections import Counter
 from pathlib import Path
@@ -102,11 +103,19 @@ def generic_rows(category: str, records: list[dict], summary_key: str, skip=("id
 
 def result_rows(sha: str) -> tuple[list[list[str]], Counter]:
     rows, labels = [], Counter()
+    digest_links = {}
+    for path in sorted((ROOT / "docs/digest/id").glob("*.md")):
+        for anchor in re.findall(r'<a id="([a-z]{2}-\d+)"></a>', path.read_text(encoding="utf-8")):
+            rid = anchor.upper()
+            if rid in digest_links:
+                raise ValueError(f"Duplicate digest anchor for {rid}")
+            digest_links[rid] = path.relative_to(ROOT).as_posix() + "#" + anchor
     for path in sorted((ROOT / "docs" / "registry").glob("[A-Z][A-Z].toml")):
         for rec in load_toml(f"docs/registry/{path.name}")["result"]:
             label = STATUS_LABEL.get(rec["status"], rec["status"])
             labels[label] += 1
             out = [f"<strong>{esc(label)} · {esc(rec.get('topic', ''))}</strong>",
+                   f"<p>{esc(rec['blurb'])}</p>",
                    f"<p><b>Statement</b> &nbsp; {esc(rec.get('statement', ''))}</p>",
                    f"<p><b>Scope</b> &nbsp; {esc(rec.get('scope', ''))}</p>"]
             proofs = rec.get("proof", [])
@@ -120,8 +129,14 @@ def result_rows(sha: str) -> tuple[list[list[str]], Counter]:
                 if rec.get(key):
                     out.append(f"<p><b>{title}</b> &nbsp; {render_value(rec[key])}</p>")
             anchor = rec["id"].lower()
-            out.append(f'<a href="{esc(blob(sha, "docs/results.md"))}#{anchor}">Typeset source record ↗</a>')
+            # Use the generated index, including split parts, rather than assuming
+            # a record lies on the first page of its identifier range.
+            href = digest_links[rec["id"]]
+            out.append(f'<a href="{esc(blob(sha, href))}">Short proof route ↗</a> · '
+                       f'<a href="{esc(blob(sha, "docs/results.md"))}#{anchor}">Full index ↗</a>')
             rows.append(["Results", rec["id"], rec["title"], "".join(out)])
+    if set(digest_links) != {row[1] for row in rows}:
+        raise ValueError("Digest and review result IDs differ")
     return rows, labels
 
 
@@ -196,6 +211,9 @@ def placeholders(sha: str, commits: list[dict], labels: Counter, rows: list[list
     full = Counter(c.get("full_normality", "") for c in bench)
     last_phase = max(int(re.match(r"\d+", p.stem).group(0)) for p in phase_files())
     return {
+        **{"blurb_" + rec["id"].replace("-", "_"): esc(rec["blurb"])
+           for path in (ROOT / "docs/registry").glob("[A-Z][A-Z].toml")
+           for rec in load_toml(f"docs/registry/{path.name}")["result"]},
         "snapshot": sha,
         "snapshot_short": sha[:8],
         "last_phase": str(last_phase),
@@ -274,15 +292,34 @@ def missing_commits() -> list[str]:
             if s not in reviewed and not all(p.startswith("review/") for p in paths.get(s, []) or ["x"])]
 
 
-def print_pdf(html_path: Path, pdf_path: Path) -> None:
+def print_pdf(html_path: Path, pdf_path: Path, sha: str) -> None:
     candidates = ["chrome", "google-chrome", "chromium", "msedge",
                   r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                   r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
     exe = next((c for c in candidates if shutil.which(c) or Path(c).exists()), None)
     if not exe:
         sys.exit("no Chrome or Edge found for --pdf")
-    subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", html_path.resolve().as_uri()], check=True)
+    # Keep offline HTML navigation. Chromium would resolve these same links to
+    # file: annotations in the PDF, exposing a local path to other readers.
+    def public_link(match):
+        relative = match[1]
+        target = (HERE / relative.split("#", 1)[0]).resolve()
+        if not target.is_relative_to(HERE) or not target.is_file():
+            raise ValueError(f"Invalid review link: {relative}")
+        return f'href="{REPO_URL}/blob/{sha}/review/{relative}"'
+
+    source = html_path.read_text(encoding="utf-8")
+    printable = re.sub(r'href="(?!https?://|#)([^"]+)"', public_link, source)
+    with tempfile.TemporaryDirectory() as directory:
+        page = Path(directory) / "review.html"
+        target = page.with_suffix(".pdf")
+        page.write_text(printable, encoding="utf-8")
+        subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+                        f"--print-to-pdf={target}", page.as_uri()], check=True)
+        data = target.read_bytes()
+        if not data.startswith(b"%PDF-") or b"file:" in data.lower():
+            raise ValueError("Invalid PDF or local link in printed review")
+        pdf_path.write_bytes(data)
 
 
 def main() -> None:
@@ -310,7 +347,7 @@ def main() -> None:
     out.write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(ROOT)} ({len(page):,} bytes)")
     if args.pdf:
-        print_pdf(out, HERE / "Review.pdf")
+        print_pdf(out, HERE / "Review.pdf", sha)
         print("wrote review/Review.pdf")
 
 

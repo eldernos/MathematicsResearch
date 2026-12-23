@@ -1,0 +1,69 @@
+A. Sampling without replacement: E|s^-1 sum_{j in S} z_j|^2 = |mu|^2 + (w-s)/(s(w-1)) (1-|mu|^2)
+A.1 coefficient counts verified by enumeration for all 45 pairs 1 <= s <= w <= 9
+A.2 the normalized identity is an exact polynomial identity in |mu|^2 for 2 <= w <= 60
+A.3 exact Gaussian-rational instances: 121 (prefix length w, size s) cases of 5 unit vectors
+    (generic, repeated, negative, mu = 0, all equal)
+A.4 controls: wrong normalization rejected; a deterministic subset can have |avg| = 1 with mu = 0
+B. Most-frequent value and distinguished slot, exact over whole permutation spaces
+B.1 5350 cases (5336 exhaustive: all nonconstant c in [-1,1]^w, w<=5, and in [-2,2]^w, w<=5;
+    plus 14 special patterns): mode f >= w/(2H+1); S uniform; |E[Phi|G]| = |avg_S z^d|;
+    E|E[Phi|G]|^2 equals the identity; |E Phi|^2 <= it <= |mu_d|^2 + (2H+1)/w
+B.2 lone exceptional label (s = w) gives |E Phi| = |M(d)| exactly; tie-break by smallest value checked
+B.3 control: worst exposure |E[Phi|G]| = 1 exceeds |mu_d| + sqrt((2H+1)/w) = sqrt(1/2);
+    the averaged second moment is 1/5 <= 1/2
+C. The B law on shells [3^r, 3^(r+1)), 1 <= r <= 8, artificial widths (deterministic claims)
+C.1 regular  widths [1, 1, 2, 2, 3, 3, 4, 5]: partition, blocks, births, counts at all 9841 odd X; max count/bound = 68/71
+    complement identity exact for all 8 label subsets at the truncation 3^6
+C.1 fast     widths [2, 3, 3, 5, 5, 5, 8, 13]: partition, blocks, births, counts at all 9841 odd X; max count/bound = 1
+    complement identity exact for all 32 label subsets at the truncation 3^6
+C.1 jump     widths [1, 1, 1, 1, 1, 10, 10, 10]: partition, blocks, births, counts at all 9841 odd X; max count/bound = 364/369
+    complement identity exact for all 2 label subsets at the truncation 3^6
+D. The moving block at actual scale, certified floors
+D.1 r in {24,28,32,40,48}, K = floor(r/4), w = max(1, floor(K/3)) (r = 28: K = 7, w = 2),
+    bases 2,3,5,9,10,16: 33295 retained sample visits (the sample ranges may overlap);
+    every window holds a full block J_n with l_n < min J_n, max J_n < B_n, u_n < 3N,
+    2 l_n >= N, no remainder slot; nesting B(n+8K)-2K >= B(n)+K checked at the 31231
+    visits with n + 8K still in the shell
+    excluded starts per shell (bound (r+2K+1)/alpha + 1):
+      r=24: b=2:55, b=3:35, b=5:24, b=9:17, b=10:17, b=16:14
+      r=40: b=2:94, b=3:59, b=5:40, b=9:29, b=10:28, b=16:23
+      r=48: b=2:113, b=3:71, b=5:49, b=9:35, b=10:34, b=16:29
+D.2 room lemma: every alignment of K <= 300 consecutive slots holds >= 2 full blocks of w = floor(K/3) (K >= 3)
+E. Costs: the C_gamma schedule K_r = max(3, floor(r/4)), w_r = max(1, floor(K_r/3))
+E.1 deterministic, every outcome, 3^40 <= X < 3^401:
+    sup_i d_i(X) <= 74.157 X/ln X (split form), <= 25.818 X/ln X (direct shell sum)
+    d_0(X) >= 2.221 X/ln X (complete earlier shells)
+    r=12 K=3 w=1: K(H_r + w ln(2H+1) + ln N + 1)/N, H=1: < 1e-2, H=2: < 1e-2, H=1000: < 1e-2
+    r=20 K=5 w=1: K(H_r + w ln(2H+1) + ln N + 1)/N, H=1: < 1e-3, H=2: < 1e-3, H=1000: < 1e-3
+    r=40 K=10 w=3: K(H_r + w ln(2H+1) + ln N + 1)/N, H=1: < 1e-8, H=2: < 1e-8, H=1000: < 1e-8
+    r=60 K=15 w=5: K(H_r + w ln(2H+1) + ln N + 1)/N, H=1: < 1e-12, H=2: < 1e-12, H=1000: < 1e-12
+E.2 at r = 40 and 60 (eps = 1/10, H <= 1000): H_r + w ln(2H+1) + ln(4(4N+1)) + 2 ln r < eps^2 N/(2048 K)
+E.3 births through shell r are at most w_r + 1 <= r/12 + 2 (r <= 2000): density zero, O(log X)
+E.4 entry shells of a differing pair under C_gamma: (0,1): r=24; (0,2): r=36; (3,7): r=96; (0,10): r=132; (12,40): r=492
+E.5 union-bound count and the chain (w-s)/(s(w-1)) <= 1/s < (2H+1)/w verified
+E.6 natural-number split shell sum (Lean target shell_sum_le) for seven width sequences, r <= 80
+F. ln 2 and the diagonal control
+F.1 U(O) = sum_{m odd} 2/(m 3^m) and ln 2 = sum 1/(k 2^k): brackets of width < 1e-150 and < 1e-100 overlap
+F.2 excluded unions: S empty gives 0 (rational), S = N gives ln 2 (the all-ones diagonal, undecided)
+F.3 b=2 M=1000: any class born at m >= 633 has |M^-1 sum_{n<M} e(b^n U(D_L))| >= 1 - 7/1000 > 0.99;
+    its complement gives |b^n (ln 2 - U(E_(N minus L)))| <= 1/1000 for all n < M
+F.3 b=10 M=100: any class born at m >= 211 has |M^-1 sum_{n<M} e(b^n U(D_L))| >= 1 - 7/1000 > 0.99;
+    its complement gives |b^n (ln 2 - U(E_(N minus L)))| <= 1/1000 for all n < M
+F.3 b=16 M=200: any class born at m >= 505 has |M^-1 sum_{n<M} e(b^n U(D_L))| >= 1 - 7/1000 > 0.99;
+    its complement gives |b^n (ln 2 - U(E_(N minus L)))| <= 1/1000 for all n < M
+G. Joint normality: zero-padded vectors
+G.1 2864 zero-padded vectors (k <= 3 labels among 6, entries in [-2,2]) give nonconstant patterns;
+    equal entries on every label give the constant pattern, i.e. h ln 2
+H. Boundary fixtures (reviews/phase81/B-review.md)
+H.1 K_t = max(12, floor(t/4)), C = {0}: w_1 = 4 > 3, q_1 = 0, shell 1 labels (0,1,2) at 3,5,7;
+    births at the first t with min(w_t,3^t) > i (first block, or 3^t + 2i if q_t = 0);
+    upper and lower counts and beta(X) <= w_r hold at all 364 odd X < 3^6, 3 permutation rules
+H.2 K_t = 6 (t <= 3), max(9, floor(t/4)): at r = 3, b = 3 the retained n = 79, 80 have
+    B_n = 76, l_n = 64, u_n = 82 >= 3N = 81; label 2 = w_3 sits at 81 in 2 of 6
+    permutations of shell 4's first block; section 5 starts at r0 = 36
+H.3 K_1 = 3, K_t = max(27, floor(t/4)): label 2 at 9, label 1 at 25; L = 1, m* = 25, b = M = 2,
+    eps = (9/4) a_25: 1 - cos(pi U(E_[1,oo))) >= 2 a_9^2 > 7 eps, so (1) fails for [1,oo);
+    min_{i >= L} min D_i >= 25 first holds at L = 9
+
+checks: 114  failures: 0
+ALL CHECKS PASSED

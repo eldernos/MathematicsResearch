@@ -1,6 +1,7 @@
 [[result]]
 id = "SY-01"
 title = "Denominators of shifted valuation-scheduled prefixes"
+blurb = "On an increasing schedule of multiples of the radix order modulo a coprime prime p, the reduced denominator of a shifted valuation-weighted prefix at order s is p raised to s times the floor of log base p of the number of insertions included."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix"]
@@ -14,6 +15,7 @@ lean = ["NormalityChecker.RetirementDenominator.fullPrefix_den","NormalityChecke
 [[result]]
 id = "SY-02"
 title = "All-prefix normality switch for valuation-scheduled series"
+blurb = "On any increasing schedule of multiples of the radix order modulo a coprime prime p, with kth position at least k², weight insertion k by the reciprocal of p raised to s times the exponent of p in k. Discrepancy tends to one for s=0 and zero for every positive integer s."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix", "eventually", "limit-law"]
@@ -28,6 +30,7 @@ related = ["SY-01", "AC-04"]
 [[result]]
 id = "SY-03"
 title = "Cubic positive expansions prescribing limiting discrepancy"
+blurb = "Every value from 0 to 1 occurs as the limiting extreme discrepancy of a positive rational-coefficient cubic expansion. A balanced retired-state construction realizes the target with all-prefix error bounded by a constant times the inverse cube root of N."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix", "eventually"]
@@ -41,6 +44,7 @@ related = ["DS-01","DS-04"]
 [[result]]
 id = "SY-04"
 title = "Worst change of finite discrepancy under translation"
+blurb = "In every base and at every positive sample length, the largest absolute discrepancy change under adding z equals one minus the discrepancy of z, attained at x=0. Universal limiting-discrepancy preservers are precisely translations whose discrepancy tends to one."
 topic = "discrepancy"
 group = "addition"
 quantifiers = ["every-prefix"]
@@ -55,6 +59,7 @@ computation = ["scripts/test_phase18_summation.py"]
 [[result]]
 id = "SY-05"
 title = "Liouville numbers with prescribed limiting discrepancy"
+blurb = "For every base and every target δ between 0 and 1, positive programmable coefficients construct a Liouville number whose full discrepancy limit is δ. If δ is computable, the constructed Liouville number is computable."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["eventually"]
@@ -67,6 +72,7 @@ related = ["SY-03"]
 [[result]]
 id = "SY-06"
 title = "A positive sum on infinitely many denominator primes"
+blurb = "In base 2, place coefficient 1/m at position 2 raised to m² for each positive power m of an odd prime equal to 3 or congruent to 2 modulo 3. The sum has discrepancy O(1/√log N) and every nonzero finite rational combination of its prime components is binary normal."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix", "limit-law"]
@@ -80,6 +86,7 @@ computation = ["scripts/test_phase18_summation.py"]
 [[result]]
 id = "SY-07"
 title = "Positive rational multiples with prescribed total"
+blurb = "Every positive real is the sum of positive rational multiples of any prescribed sequence of strictly positive reals. Lean proves convergence and positivity; compatibility with independent normal generators is a separate result."
 topic = "counterexamples"
 group = "prescribed-statistics"
 quantifiers = []
@@ -92,6 +99,7 @@ lean = ["NormalityChecker.hasSum_positive_rational_multiples"]
 [[result]]
 id = "SY-08"
 title = "Jointly normal components of logarithms, pi and rational targets"
+blurb = "The binary Taylor series for ln 2 and the hexadecimal Bailey–Borwein–Plouffe series for π split into geometric rays whose finite collections are jointly uniform in the indicated base. Transferring that conclusion to ln 2 or π themselves needs a separate uniform tail estimate."
 topic = "classical"
 group = "denominators"
 quantifiers = ["limit-law"]
@@ -107,6 +115,7 @@ computation = ["scripts/test_phase18_summation.py"]
 [[result]]
 id = "SY-09"
 title = "Taylor rays of a fixed prime sum to the logarithm of two"
+blurb = "For every prime p, grouping the binary Taylor series of ln 2 by the p-free part of each index gives an exact decomposition into geometric rays. This grouping identity includes p=2."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -119,6 +128,7 @@ lean = ["NormalityChecker.hasSum_prime_rays_logTwo"]
 [[result]]
 id = "SY-10"
 title = "Completion delay for positive dyadic Taylor groups"
+blurb = "For positive dyadic Taylor groups of ln 2 containing a prime-index term, the greatest original index M satisfies liminf M/(p log p)≥1/(1+log 2) over odd primes. At cutoff N, at least a constant times N log log N/log N indices remain in unfinished groups."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -131,6 +141,7 @@ inputs = ["Prime number theorem for the logarithm of lcm(1,…,k)."]
 [[result]]
 id = "SY-11"
 title = "Geometric grouping and positive programmed states"
+blurb = "Weighted finite geometric groups sum to their designated final inverse radix power, and bounded-multiplier grouping preserves the infinite sum. Positive rational state corrections realize every specified rational fractional prefix."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = []
@@ -143,6 +154,7 @@ lean = ["NormalityChecker.Phase18Synthetic.geometric_retirement_weight","Normali
 [[result]]
 id = "SY-12"
 title = "A finite circle bound for sparse translations"
+blurb = "Adding a real changes finite-prefix discrepancy by at most twice a tolerance plus the share of shifts farther than that tolerance from an integer. For binary ones at k(k+1), a square-root exception count holds; a logarithmic width then gives the paper rate O(log(2N)/√N)."
 topic = "discrepancy"
 group = "sparse-carries"
 quantifiers = ["every-prefix"]
@@ -156,6 +168,7 @@ related = ["SY-04"]
 [[result]]
 id = "SY-13"
 title = "Prescribing limits of orbit measures with rational insertions"
+blurb = "The subsequential limit sets of circle orbit measures are precisely the nonempty compact connected sets of radix-invariant probability measures. Positive rational insertions on a fixed cubic schedule realize them and prescribe any pair of discrepancies with 0 ≤ lower ≤ upper ≤ 1."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["eventually"]
@@ -168,6 +181,7 @@ improves = ["SY-03"]
 [[result]]
 id = "SY-14"
 title = "A limit on finite functional constructions from lacunary rays"
+blurb = "The exponential and positive-order polylogarithm generating functions lie outside every differential algebra over rational functions generated by finitely many series whose support counts grow at most as a power of the logarithm."
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = []
@@ -179,6 +193,7 @@ proof = ["notes/phase18/functional-obstruction.md"]
 [[result]]
 id = "SY-15"
 title = "Finite positive dyadic groups for the logarithm and factorial series"
+blurb = "All binary Taylor terms of ln 2 can be partitioned into finite groups with dyadic rational sums. Every finite set of distinct terms from the factorial series for e containing an index at least three has a nondyadic sum."
 topic = "classical"
 group = "denominators"
 quantifiers = []
@@ -192,6 +207,7 @@ computation = ["scripts/phase18_classical.py"]
 [[result]]
 id = "SY-16"
 title = "Quantitative convergence on polynomial schedules"
+blurb = "Insert valuation weights at t·kᵈ, with t the order of the base modulo an odd prime coprime to it. For positive s and d exceeding s+1 the discrepancy error has savings s/d and (d−s−1)/d plus a logarithmic neighborhood term, and the binary cubic case p=3, s=1 has rate O(1/∛N)."
 topic = "discrepancy"
 group = "prescribed-statistics"
 quantifiers = ["every-prefix"]
@@ -207,6 +223,7 @@ computation = ["scripts/phase18_principal.py"]
 [[result]]
 id = "SY-17"
 title = "Polynomial and linear images of synthetic series"
+blurb = "For valuation-weighted insertions at positions t·kᵈ, with t the radix order modulo an odd prime coprime to the base, every rational polynomial image of positive degree below d and at most the positive valuation order is normal in the construction base."
 topic = "stoneham"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -220,6 +237,7 @@ computation = ["scripts/phase18_principal.py","scripts/phase18_review_algebra.py
 [[result]]
 id = "SY-18"
 title = "A positive product with a surviving prime at every cutoff"
+blurb = "For two distinct retained primes, a specific rational affine correction on the second axis retains the predicted first-prime pole of the product at every insertion cutoff. The product is normal if the product of the two insertion counts is polynomially smaller than N."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -232,6 +250,7 @@ related = ["SY-17","AC-04"]
 [[result]]
 id = "SY-19"
 title = "A normal Liouville family on factorial schedules"
+blurb = "On schedules t times k factorial, every strictly positive valuation order in the principal family gives a base-b normal Liouville number. Positive partial-sum errors and exact prefix denominators separately yield irrationality and Liouville approximation."
 topic = "certificates"
 group = "prescribed-statistics"
 quantifiers = ["limit-law"]
@@ -245,6 +264,7 @@ related = ["SY-17"]
 [[result]]
 id = "SY-20"
 title = "A certified upper discrepancy for the binary cubic example squared"
+blurb = "The square of the binary cubic valuation-weighted series with prime 3 and order 1 has upper discrepancy below 2.94×10⁻¹⁰. An exact 21-layer calculation and an all-prefix coverage proof gave this bound before normality was proved."
 topic = "coverage"
 group = "prescribed-statistics"
 quantifiers = ["eventually"]
@@ -258,6 +278,7 @@ related = ["SY-16","SY-17"]
 [[result]]
 id = "SY-21"
 title = "Reduced denominator rates for BBP and Bellard prefixes"
+blurb = "For literal signed row sums through M, the logarithm of the reduced shifted denominator divided by the binary shift tends to 3/2 for the hexadecimal Bailey–Borwein–Plouffe series and to 1 for Bellard’s series. The shifts are 4M and 10M respectively."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -271,6 +292,7 @@ computation = ["scripts/phase18_classical.py"]
 [[result]]
 id = "SY-22"
 title = "Chebyshev approximations to shifted pi from fixed arctangent identities"
+blurb = "For any positive tolerance on exponential denominator growth, a fixed finite arctangent identity gives rational approximants to shifted π with O(1/N) error and an upper denominator rate below that tolerance along the specified shifts."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -283,6 +305,7 @@ computation = ["scripts/phase18_classical.py"]
 [[result]]
 id = "SY-23"
 title = "Linear shadowing windows for shifted pi on odd rational grids"
+blurb = "Fix a finite integer arctangent identity for π with least denominator a ≥ 2 and put ρ=a+√(a²+1). At large binary shifts n there are rational models with odd denominator q, limsup log(q)/n at most log 2/log ρ and liminf absolute-error bits per shift at least 1/log ρ."
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
@@ -298,6 +321,7 @@ computation = ["scripts/phase18_classical.py"]
 [[result]]
 id = "SY-24"
 title = "Sharp translation rates for the multiplicative Lambert families"
+blurb = "For the binary multiplicative Lambert family with parameter δ, the worst change at prefix length N under adding a member equals one minus that member’s discrepancy. Under the full support hypotheses its order is log log N divided by the (1−δ)-th power of log N."
 topic = "discrepancy"
 group = "character-lambert"
 quantifiers = ["every-prefix", "eventually"]

@@ -1,0 +1,192 @@
+Phase 85 Package H baseline audit (Wave 1)
+schema=1
+audit_commit=dcde1c9b03b48c7392775475128fd01a527c7ad1
+audit_tree=81dae210ece594f944c87769b5c52e0122e94411
+audit_parent=3d467564d4fb0f0c97474da0f6aac20b8861fbaa
+dispatch_commit=3d467564d4fb0f0c97474da0f6aac20b8861fbaa
+dispatch_tree=9bc3fb37f42dc7d8dd09a9cdca339ccb58b43a5f
+main_commit=7823139193cb44a1836ba78dd343b43c3e3334b5
+base_identity=PASS
+
+[ancestry]
+phase84_receipt=3bec1c922f526f21020ea46b145328014f00f31d ancestor_of_base=True
+phase84_lock_C=9465e689ce3ba629991562862eeb2da7a86baa45 ancestor_of_base=True
+phase84_snapshot_S=e9b3fd23fda810330dd07282118c4b751794adde ancestor_of_base=True
+dispatch=3d467564d4fb0f0c97474da0f6aac20b8861fbaa ancestor_of_base=True
+snapshot_S_ancestor_of_lock_C=True
+lock_C_ancestor_of_receipt=True
+commits_after_snapshot_S=4
+after_S=9465e689ce3ba629991562862eeb2da7a86baa45 changed_paths=4 subject=Phase 84 Wave 4: refresh proof-index lock at Phase 84 snapshot e9b3fd23
+after_S=3bec1c922f526f21020ea46b145328014f00f31d changed_paths=1 subject=Phase 84: add Hail verification receipt
+after_S=3d467564d4fb0f0c97474da0f6aac20b8861fbaa changed_paths=8 subject=Prepare Phase 85 efficient partitions, common-series research and independent release workflow
+after_S=dcde1c9b03b48c7392775475128fd01a527c7ad1 changed_paths=1 subject=Phase 85: open the results ledger at the dispatch baseline
+phase84_receipt_changed_paths=reviews/phase84/Verification.md
+phase84_receipt_diff_receipt_only=True
+phase84_lock_changed_paths=docs/engine/proof/README.md,docs/engine/proof/rules.json,docs/engine/proof/sources.json,scripts/arithmetic_engine/proof_index.py
+dispatch_changed_paths=8 docs/chronology.md,docs/data/phases.toml,docs/phase85-common-series.md,docs/phase85-dispatch.md,docs/phase85-potentials.md,docs/phase85-release.md,docs/research-directions.md,docs/research-roadmap.md
+base_changed_paths=notes/phase85/Results.md
+
+[registry]
+main_results=797
+base_results=853
+new_results=56
+missing_main_ids=0
+duplicated_registry_ids=0
+phase_membership_entries=853 unique=853
+result_index_rows=853 set_match_registry=True
+phase_85_registered_in_phases_toml=False
+family=AC main=11 base=11 delta=0
+family=CC main=70 base=75 delta=5
+family=CR main=7 base=7 delta=0
+family=DS main=11 base=11 delta=0
+family=GF main=587 base=615 delta=28
+family=LS main=20 base=43 delta=23
+family=MW main=10 base=10 delta=0
+family=OP main=22 base=22 delta=0
+family=ST main=35 base=35 delta=0
+family=SY main=24 base=24 delta=0
+phase=78 count=6 ids=GF-588,GF-589,GF-590,GF-591,LS-21,LS-22
+phase=79 count=6 ids=GF-592,GF-593,GF-594,LS-23,LS-24,CC-71
+phase=80 count=9 ids=LS-25,LS-26,LS-27,GF-595,GF-596,GF-597,GF-598,GF-599,CC-72
+phase=81 count=8 ids=LS-28,LS-29,GF-600,GF-601,GF-602,GF-603,GF-604,CC-73
+phase=82 count=9 ids=LS-30,LS-31,LS-32,GF-605,GF-606,GF-607,GF-608,GF-609,CC-74
+phase=83 count=11 ids=LS-33,LS-34,LS-35,LS-36,LS-37,LS-38,GF-610,GF-611,GF-612,GF-613,CC-75
+phase=84 count=7 ids=LS-39,LS-40,LS-41,LS-42,LS-43,GF-614,GF-615
+phase84_record review=review/phases/84.html folders=notes/phase84,reviews/phase84 receipts=reviews/phase84/Verification.md lean_modules=1
+
+[inventory]
+barriers main=309 base=336 unique=336 metadata=336 delta=27
+barrier_metadata_status_as_of=Phase 84
+lean_modules main=379 base=398 unique=398 units=7 delta=19
+manifest_declarations main=5336 base=5685 unique=5685 delta=349
+lean_toolchain=leanprover/lean4:v4.36.0
+module=Phase84ConcreteMean in_units=True unit=NormalityLogSeries source_present=True
+
+[results_md_claims]
+row=registered results quoted_main=797 quoted_p84=853 quoted_now=853 live_main=797 live_base=853 agree=True
+row=barriers quoted_main=309 quoted_p84=336 quoted_now=336 live_main=309 live_base=336 agree=True
+row=lean modules quoted_main=379 quoted_p84=398 quoted_now=398 live_main=379 live_base=398 agree=True
+row=declarations quoted_main=5336 quoted_p84=5685 quoted_now=5685 live_main=5336 live_base=5685 agree=True
+results_md_cites dispatch=True S=True C=True main=True receipt84=True
+results_md_dispatch_tree_cited=True
+results_md_package_rows=8
+results_md_toolchain_claim=4.36.0 live=leanprover/lean4:v4.36.0
+dispatch_states_853_797_56=True
+dispatch_states_seven_chronology_receipts=True
+live_new_ids_equals_56=True
+
+[chronology_and_snapshot]
+phase=78 receipt_link=../reviews/phase78/Verification.md linked=True target_exists=True in_phases_toml=True
+phase=79 receipt_link=../reviews/phase79/Verification.md linked=True target_exists=True in_phases_toml=True
+phase=80 receipt_link=../reviews/phase80/Verification.md linked=True target_exists=True in_phases_toml=True
+phase=81 receipt_link=../reviews/phase81/Verification.md linked=True target_exists=True in_phases_toml=True
+phase=82 receipt_link=../reviews/phase82/Verification.md linked=True target_exists=True in_phases_toml=True
+phase=83 receipt_link=../reviews/phase83/Verification.md linked=True target_exists=True in_phases_toml=True
+phase=84 receipt_link=../reviews/phase84/Verification.md linked=True target_exists=True in_phases_toml=True
+principal_results_phase46_marker=True
+principal_results_unchanged_from_main=True
+principal_results_sha256=90d45a26c69dc4da187ad3622fd0146a570df05fecdff85786be0e392e8239a9
+chronology_last_commit=3d467564d4fb0f0c97474da0f6aac20b8861fbaa
+chronology_mentions_phase85=False
+
+[benchmarks]
+file=docs/benchmarks/classical-constants.toml records=50 main_status_as_of=17 December 2026 (Phase 77) base_status_as_of=21 December 2026 (Phase 84)
+file=docs/benchmarks/classical-constants.toml label_changes=0 links_added=56 links_removed=0 nonlabel_changes=2 ids=BC-01,BC-08
+nonlabel_fields_changed=BC-01:discrepancy_summary,BC-08:discrepancy_summary,external_sources
+registry_link_additions=BC-01:GF-588,GF-592,LS-35
+registry_link_additions=BC-04:GF-598,GF-603,GF-608,GF-613
+registry_link_additions=BC-05:GF-605
+registry_link_additions=BC-06:GF-608,GF-613
+registry_link_additions=BC-08:CC-75,GF-599,GF-604,GF-609,GF-613,LS-38,LS-42
+registry_link_additions=BC-09:LS-29,LS-30,LS-31,LS-32,LS-33,LS-35,LS-38,LS-39,LS-40,LS-41,LS-43
+registry_link_additions=BC-10:LS-42
+registry_link_additions=BC-14:CC-75,GF-603,GF-608
+registry_link_additions=BC-15:CC-75,GF-603,GF-608
+registry_link_additions=BC-16:CC-75,GF-599,GF-604,GF-609,GF-613,LS-42
+registry_link_additions=BC-19:CC-75,GF-603,GF-608
+registry_link_additions=BC-20:CC-75,GF-603,GF-608
+registry_link_additions=BC-24:CC-75
+registry_link_additions=BC-32:CC-75
+registry_link_additions=BC-37:CC-74
+registry_link_additions=BC-38:CC-74
+registry_link_additions=BC-39:CC-74
+registry_link_additions=BC-49:GF-602,GF-606,GF-611,GF-614
+file=docs/benchmarks/arithmetic-families.toml records=27 main_status_as_of=17 December 2026 (Phase 77) base_status_as_of=21 December 2026 (Phase 84)
+file=docs/benchmarks/arithmetic-families.toml label_changes=0 links_added=0 links_removed=0 nonlabel_changes=0 ids=none
+nonlabel_fields_changed=none
+file=docs/benchmarks/open-problems.toml records=15 main_status_as_of=17 December 2026 (Phase 77) base_status_as_of=21 December 2026 (Phase 84)
+file=docs/benchmarks/open-problems.toml label_changes=0 links_added=4 links_removed=0 nonlabel_changes=1 ids=EOP-01
+nonlabel_fields_changed=EOP-01:barrier_ids
+registry_link_additions=EOP-01:GF-602,GF-606,GF-611,GF-614
+file=docs/benchmarks/occurrence-benchmarks.toml records=28 main_status_as_of=17 December 2026 (Phase 77) base_status_as_of=21 December 2026 (Phase 84)
+file=docs/benchmarks/occurrence-benchmarks.toml label_changes=0 links_added=0 links_removed=0 nonlabel_changes=0 ids=none
+nonlabel_fields_changed=none
+benchmark_label_changes_total=0
+benchmark_registry_links_added_total=60
+benchmark_registry_links_removed_total=0
+
+[running_review]
+ledger_rows=1267 unique=1267 last=866152bb7f762c479454774d08da65a05226ebda
+main_to_base_commits=285
+missing_from_ledger_total=13
+review_only_exempt=9
+review_only=92b7100bc8057b151dd29382f054802c2a872818 changed_paths=9 subject=Update running review through Phase 78 (HTML, PDF, commits.tsv)
+review_only=87bae676a022fd9fd457ae646ed7084337e08861 changed_paths=3 subject=Update running review commits.tsv, HTML, and PDF for Phase 78 snapshot S2
+review_only=64d317cf98794dee3607b72d3dda45b22d81cc55 changed_paths=9 subject=Update running review through Phase 79 (HTML, PDF, commits.tsv)
+review_only=efeffc841b7f06c536823ab8a59024ec935915dc changed_paths=8 subject=Phase 80 Wave 4: update running review through Phase 80 (snapshot S)
+review_only=4019659d1f5b69070949cca92b0e102d15bb8e52 changed_paths=8 subject=Phase 82 Wave 4: update running review through Phase 82 (snapshot S)
+review_only=d96ba2f39aa8354d05529cef57077e4227454fd9 changed_paths=14 subject=Phase 83 Wave 4: Second Programme Review (preserve Phase 82 snapshot, add Phase 83 review and Phases 84-89 roadmap)
+review_only=b0f2b45f0f252ef81dde25ff43165e13fb3ee275 changed_paths=10 subject=Phase 84 Wave 4: update running review through Phase 84
+review_only=ee2507df7fed38fed38bdf12e0efd1ff83c76df7 changed_paths=3 subject=Phase 84 Wave 4: refresh running review after LS-43 title fix
+review_only=e9b3fd23fda810330dd07282118c4b751794adde changed_paths=3 subject=Phase 84 Wave 4: refresh running review after axiom-sweep runner update
+required_pending=4
+pending=9465e689ce3ba629991562862eeb2da7a86baa45 changed_paths=4 subject=Phase 84 Wave 4: refresh proof-index lock at Phase 84 snapshot e9b3fd23
+pending=3bec1c922f526f21020ea46b145328014f00f31d changed_paths=1 subject=Phase 84: add Hail verification receipt
+pending=3d467564d4fb0f0c97474da0f6aac20b8861fbaa changed_paths=8 subject=Prepare Phase 85 efficient partitions, common-series research and independent release workflow
+pending=dcde1c9b03b48c7392775475128fd01a527c7ad1 changed_paths=1 subject=Phase 85: open the results ledger at the dispatch baseline
+phase_85_html_present=False
+phase_84_html_present=True
+
+[phase84_receipt_pins]
+snapshot_S=e9b3fd23fda810330dd07282118c4b751794adde in_receipt=True
+lock_C=9465e689ce3ba629991562862eeb2da7a86baa45 in_receipt=True
+lock_C_tree=f19dcd1de77b16194c4389de39151d6e829eb281 in_receipt=True
+snapshot_S_tree=bc1cb29a3d436648b550a44b38c9f212d5658805 in_receipt=True
+dispatch84=0038506b2c787044850f7ccb90923564ae89d94f in_receipt=True
+lock_C_tree_actual=f19dcd1de77b16194c4389de39151d6e829eb281 matches_receipt=True
+snapshot_S_tree_actual=bc1cb29a3d436648b550a44b38c9f212d5658805 matches_receipt=True
+
+[phase85_brief_links]
+file=docs/phase85-dispatch.md relative_links=32
+file=docs/phase85-potentials.md relative_links=10
+file=docs/phase85-common-series.md relative_links=7
+file=docs/phase85-release.md relative_links=10
+file=notes/phase85/Results.md relative_links=0
+relative_links_total=59 markdown_anchors_checked=16 source_line_anchors_checked=4
+unresolved_links=0
+lean_anchor=NormalityChecker/Phase84ConcreteMean.lean#L1167 declaration_at_line=True
+lean_anchor=NormalityChecker/Phase83ShellAssembly.lean#L743 declaration_at_line=True
+lean_anchor=NormalityChecker/Correlations.lean#L113 declaration_at_line=True
+cited_id=GF-592 registered=True
+cited_id=GF-614 registered=True
+cited_id=GF-615 registered=True
+cited_id=LS-39 registered=True
+cited_id=LS-40 registered=True
+cited_id=LS-41 registered=True
+cited_id=LS-42 registered=True
+cited_id=LS-43 registered=True
+cited_barrier=BA-330 present=True
+cited_barrier=BA-335 present=True
+briefs_present=5/5
+
+[merge]
+merge_base=7823139193cb44a1836ba78dd343b43c3e3334b5
+origin_main_to_base_commits=285
+base_to_origin_main_commits=0
+merge_tree_exit=0
+merge_tree=81dae210ece594f944c87769b5c52e0122e94411
+merge_tree_equals_base_tree=True
+head_unchanged=True
+origin_main_unchanged=True
+discrepancies=0
+status=PASS

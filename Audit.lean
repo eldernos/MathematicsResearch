@@ -3121,7 +3121,41 @@ run_cmd do
     `NormalityChecker.Phase77Original,
     `NormalityChecker.Phase77Repair,
     `NormalityChecker.Phase77Score,
-    `NormalityChecker.Phase77Tag]
+    `NormalityChecker.Phase77Tag,
+    `NormalityChecker.Phase78Multipliers,
+    `NormalityChecker.Phase78PrimeBlocks,
+    `NormalityChecker.Phase79GridRuns,
+    `NormalityChecker.Phase79LambertTransfer,
+    `NormalityChecker.Phase79TailsTransfer,
+    `NormalityChecker.Phase80LambertObservables,
+    `NormalityChecker.Phase80PrimeOrder,
+    `NormalityChecker.Phase80SelectorWindow,
+    `NormalityChecker.Phase81AnalyticDeform,
+    `NormalityChecker.Phase81BlockPartitions,
+    `NormalityChecker.Phase81JointTails,
+    `NormalityChecker.Phase81RatesTransfer,
+    `NormalityChecker.Phase82ExposureMartingale,
+    `NormalityChecker.Phase82Extensions,
+    `NormalityChecker.Phase82MovingWindow,
+    `NormalityChecker.Phase83AnalyticAlgebraic,
+    `NormalityChecker.Phase83FieldReduction,
+    `NormalityChecker.Phase83ShellAssembly,
+    `NormalityChecker.Phase84ConcreteMean,
+    `NormalityChecker.Phase85Deterministic,
+    `NormalityChecker.Phase85Mesh,
+    `NormalityChecker.Phase85Normality,
+    `NormalityChecker.Phase85Patterns,
+    `NormalityChecker.Phase85Potential,
+    `NormalityChecker.Phase86EqualRate,
+    `NormalityChecker.Phase86DetTree,
+    `NormalityChecker.Phase86DetBin,
+    `NormalityChecker.Phase86DetEnergy,
+    `NormalityChecker.Phase86DetGrid,
+    `NormalityChecker.Phase86DetMesh,
+    `NormalityChecker.Phase86DetMean,
+    `NormalityChecker.Phase86DetFourier,
+    `NormalityChecker.Phase86DetNormal,
+    `NormalityChecker.Phase86DetControls]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
@@ -3133,7 +3167,7 @@ run_cmd do
         throwError "Unexpected dependency for {n}: {axs}"
     added := added + names.size
     logInfo m!"Checked {names.size} declarations in {m}."
-  logInfo m!"Phases 73–77: {added} declarations including generated names."
+  logInfo m!"Phases 73–86: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]

@@ -1,0 +1,47 @@
+lengths 5 13 35 103 307 921 2761 8280 24838
+weights 3 8 22 71 210 631 1865 5543 16632
+caps floor(L/64) 0 0 0 1 4 14 43 129 388
+centered carries z 1 1 1 0 1 1 1 0
+ordinary carries kappa 0 0 1 1 0 0 0 1
+levels with z != kappa 1 2 4 5 6 7 8
+double-code weight shifts wt(B_i+z_i)-W_i 1 1 -1 0 1 -1 -1 0
+weight step on 19682 integers: -1 x 9841, +1 x 9841
+control: shifted starts (t=0) and depth-t free antecedents
+  k=5 L=307 actual W=210 t=0:zeros=151,W=105 t=1:zeros=48,W=186 t=2:zeros=17,W=201
+  k=6 L=921 actual W=631 t=0:zeros=458,W=306 t=1:zeros=151,W=484 t=2:zeros=49,W=589
+  k=7 L=2761 actual W=1865 t=0:zeros=1378,W=930 t=1:zeros=458,W=1526 t=2:zeros=151,W=1775
+  k=8 L=8280 actual W=5543 t=0:zeros=4137,W=2712 t=1:zeros=1377,W=4594 t=2:zeros=458,W=5201
+  k=9 L=24838 actual W=16632 t=0:zeros=12417,W=8331 t=1:zeros=4137,W=13767 t=2:zeros=1377,W=15637
+control: depth-t perturbation identity on 5 (k,t) pairs x 4 values
+control: Phase 83 F1 lists, independent implementation
+  k=3 i=3 (s,t,w,need)=(4, 8, 0, 8) survivors=0
+  k=3 i=4 (s,t,w,need)=(4, 25, 0, 24) survivors=0
+  k=4 i=4 (s,t,w,need)=(16, 6, 0, 5) survivors=0
+  k=4 i=5 (s,t,w,need)=(16, 19, 0, 15) survivors=0
+  k=5 i=5 (s,t,w,need)=(50, 6, 0, 2) survivors=0
+  k=5 i=6 (s,t,w,need)=(50, 18, 0, 4) survivors=0
+  k=6 i=6 (s,t,w,need)=(152, 6, 2, 2) survivors=0
+  k=6 i=7 (s,t,w,need)=(152, 18, 2, 4) survivors=0
+  relaxed caps (22,71): seed v*=24 kept, joint=64, full-weight hits=15
+  seed rank by two-level max ratio: 29 of 64; lightest v=23 weights=(16, 53) ratio=53/103
+coset criterion: equivalence on full cosets
+  k=2 coset size=8 words<= 6 light=0 min W=8 at e=1; actual e=1 W=8
+  k=3 coset size=512 words<= 3 light=0 min W=12 at e=40; actual e=9 W=22
+coset criterion: certificates at caps floor(L_k/64) on full cosets
+  k=2 cap=0 no light point
+  k=3 cap=0 no light point
+  k=4 cap=1 words=207 no hit; blocks (18, 5, 0, 4) candidates=0 min W=-
+  k=5 cap=4 halves=188499 criterion hits=0 light=0; blocks (52, 5, 0, 1) candidates=1 min W=173
+  k=6 cap=14 blocks (154, 5, 2, 1) candidates=111777 every candidate W>60; every coset point has W>=15
+coset criterion: weight <= 1 excluded at every tested level
+  k=2..8 checked; 2L+1 words each
+lambda = Log(9)/8 (2-adic) mod 2^16 = 47677
+discrete-log identities checked for sections 2..8
+uniform-model exponents (heuristic only)
+  k=4 log3(#sparse words)>=4 log3(coset)>=17 log3(1/expected)>=81
+  k=5 log3(#sparse words)>=20 log3(coset)>=51 log3(1/expected)>=235
+  k=6 log3(#sparse words)>=72 log3(coset)>=153 log3(1/expected)>=694
+  k=7 log3(#sparse words)>=226 log3(coset)>=459 log3(1/expected)>=2074
+  k=8 log3(#sparse words)>=683 log3(coset)>=1379 log3(1/expected)>=6216
+  k=9 log3(#sparse words)>=2060 log3(coset)>=4139 log3(1/expected)>=18637
+all checks passed

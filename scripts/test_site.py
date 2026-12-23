@@ -240,6 +240,7 @@ class PageTests(unittest.TestCase):
 
 
 PAGE_SCRIPTS = {"index.html": ["assets/spectrum.js"], "search/index.html": ["../assets/search.js"],
+                "reader/index.html": ["../assets/reader-data.js", "../assets/reader.js"],
                 "tools/index.html": ["../assets/copy.js"], "glossary/index.html": ["../glossary.js"], "open-problems/index.html": ["../open-problems.js"],
                 "declarations/index.html": ["redirect.js"]}
 PDF_BYTES = b"%PDF-1.7\n% fixture\n"

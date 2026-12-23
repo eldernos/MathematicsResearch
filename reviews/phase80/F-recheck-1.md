@@ -1,0 +1,43 @@
+# Phase 80 · Wave 3 · Independent recheck of Package F
+
+**Verdict — REVISE.** Reviewed commit `32f6b38286284e5810d07a0a2d8bdfb1fb9d63af` against the [Wave 2 review](F-review.md). The [repaired note](../../notes/phase80/Lambert/README.md), [checker](../../notes/phase80/Lambert/check_observables.py) and [fixture](../../notes/phase80/Lambert/expected_output.txt) were read at that commit. The numerical certificates and both major proof repairs pass. The source classification in §4.2 and the generalized collapse claim in §3.5 still require correction. Cross-model review is not independent human peer review.
+
+| Item | Disposition | Evidence |
+|---|---|---|
+| F0, F2-1 | PASS | The residue-support and word-support arguments still give the stated necessary sample floors. The binding enclosure margin is 0.00159613. |
+| F1-A | PASS on the stated CC-68 model | The explicit envelopes bracket the indicator at the true empirical point when evaluated at its truncation. At raw model points their discrepancy is confined to one closed radius-$2\eta$ collar. The full-residue and five-cell totals, and the direction of the sufficient fiber BL comparison, all pass. |
+| F1-B | PASS | The zero-distance limit and optimized threshold are scoped correctly in §2.2. The threshold lies strictly between the printed endpoints and applies at length 162. The fixed-radius uniform bound covers all ten tests. In §2.3, present the same open bracket in place of the single lower endpoint labeled “opt.” |
+| F2-2 | PASS | The checker now gives a one-sided rounded comparison. Section 3.2 states the optimizing range, and §3.3 gives the Lipschitz estimate and actual period $1/d=3/Q$. The zero-cost example beyond the range uses a point-mass background. |
+| F2-3 | REVISE | The coarse witness scope, all six extra predecessor evaluations, word-law labels and both fixed-length collapse examples pass. The new asymptotic claim for the fixed pair construction overstates what its coupling and support bounds give. |
+| F2-4 | PASS | The unrounded sum is $1/100+775/(2\cdot3^{100})<0.010001$. Both distinct quantization floors pass. The whole-law mixture proof handles $R=0$ exactly and bounds the TV cost by $R/N$ for $R>0$. The score kernel contracts half-ℓ¹. |
+| F3 | REVISE | The clipped test, onset formulas and negative controls pass. Theorem 3.6, Lemma 3.7 and the arithmetic versus model distinction for Corollary 3.9 are correctly scoped for this package. The generic excluded-base condition in the Corollary 3.13 row is incorrect. |
+| F4 | PASS | Section 5.3 uses a sufficient cellwise premise, identifies the weaker nonzero-score premise, and makes the existing conditional mixing deduction explicit. The snippet includes `noncomputable section` and its closing `end`, names the private read lemma and predicate equivalence, drops `hp_sum`, and limits the last declaration to the finite bound. This check compared the proposed signatures and prose. It did not compile new Lean declarations. |
+
+## Proof and arithmetic checks
+
+For Observable A, a point within $\eta$ of a member of the word set lies in its closed $\eta$-neighborhood, where the upper ramp is one. Complementation gives the lower ramp, including half-open endpoints. For the empty and full word events one can take constant envelopes. The two model comparisons are at the same raw coordinate. Multiplication by $2^{r+n}$ takes the grid collar to a closed arc of length $4\cdot2^{-m}$ with $m=D-r-n\ge9838$. For every fixed raw point and offset, the shifted residues form a coset of spacing $1/d$. A closed arc of length $L<1$ meets at most $\lfloor dL\rfloor+1$ points. This proves the mass bound $4\cdot2^{-9838}+3^{-99}$ for every background measure. The identification of the averaged model word law with the CC-68 convolution uses the stated doubling-invariant background. In §2.1, $J_r$ denotes the arc around zero defined by the preceding collar equation.
+
+At a fixed fiber the rotated arc spans four cell widths and meets at most five half-open cells. The image of the background under $2^{r+n}$ is again $\mu$ by doubling invariance. Conditioning on right carries and using independent parities bounds each depth-$m$ cell by $(1-q)^m\le(1001/1002)^{9838}$. Each direction of the sandwich charges one model collar, with no duplicate charge for carry or endpoints. Adding $10^{-3}$ and $999/4{,}000{,}000$ to each collar bound gives respectively $0.00124976$ and $0.00152064$ after rounding upward. Both are strictly below the binding margin. Dividing each admissible test by $1+2^{11000}$ gives a standard BL test, so the sufficient input $4.677\cdot10^{-3315}\le10^{-3}/(1+2^{11000})$ has the correct direction. Residue-only indicators still enforce the BA-314 floor.
+
+The six extra witness rows give downward-rounded lower bounds $0.834831,0.832175,0.843538,0.838830,0.843784,0.846440$ for `(97,162), (96,160), (96,162), (95,159), (95,160), (95,162)` in that order. Exact rational substitution using the degree-15 lower Taylor polynomial puts every witness above its own crossing threshold and the corresponding reference upper enclosure below it.
+
+For the delay control, the complementary arc has length $5/6$ and midpoint $7/12$. Distance to the zero set peaks there at $5/12$. Clipping keeps the Lipschitz constant one and gives supremum $1/3$, attained at the checked midpoint. The samples through $N=H$ give zero integral, while the two cycle values give $(1/6+1/3)/2=1/4$. Rescaling by $4/3$ gives the BL lower bound $3/16$. This establishes the control for every $H\ge1$. The twelfth-grid checks and the sampled horizons are finite checks of this argument.
+
+## Required revisions
+
+1. **F3 · §4.2, Corollary 3.13 row.** The row says “iff $B \ne a^k$.” The source writes $a=c^t$ with primitive $c$ and excludes the entire set $\{c^r:r\ge1\}$. For instance, the exclusions for $a=4$ include $B=2$ and $B=8$. State the set of excluded bases explicitly, specializing to all positive powers of 2 for the package. Theorem 3.11 is correctly cited for the excluded-base word laws. For Theorem 3.6(iii), the displayed unphased $\mu(I_w)$ applies to the package's positive one-phase case. In general the source gives reflected phase-conditioned laws and averages those laws for the unrestricted frequency. Corollary 3.9 supplies positive natural binary word frequencies and bias enclosures, with the parity estimate on its model as described. [Ringer v1, printed pp. 15–18 and 20](https://hexagonmath.org/pdf/2612.01141v1)
+2. **F2-3 · §3.5, final paragraph.** The clause “and more generally in the regime” asserts an order-one jump beyond the two certified lengths for the fixed reference $\lambda_0=\mu*\nu_Q$. The coupling bounds the distance from above, and the support event bounds the witness word TV from below. A growing gap requires control on reference word TV. In fact the fixed-reference gap tends to zero as $n\to\infty$ for fixed $c$. The CC-68 background is singular with respect to Haar, since it is an ergodic doubling law distinct from Haar, and its finite translate mixture is still singular. Thus its dyadic word TV tends to one. For every fixed depth $b$ and $n-c\ge b$, the collapse preserves the first $b$ bits exactly, so its depth-$n$ word TV is at least the reference depth-$b$ TV and also tends to one. Restrict the claim with this reference to the two certified cases, or state a separate general example using a uniform reference, for which the witness word TV equals $1-2^{-c}$.
+
+## Independent Hail replay
+
+Hail reported Linux x86_64 and Python 3.14.4 on 20 December 2026 UTC. I streamed `git -c core.autocrlf=false archive 32f6b38286284e5810d07a0a2d8bdfb1fb9d63af notes/phase80/Lambert` via `ssh -o BatchMode=yes hail` and extracted the committed data into a private `/tmp/phase80-f-recheck.*` directory created by `mktemp -d`. The shell used `set -eu` and an `EXIT` trap to remove the scratch directory. The replay used neither WSL nor the shared timing or Phase 79 directories.
+
+```bash
+python3 -I -B check_observables.py > normal.out
+python3 -I -B -O check_observables.py > optimized.out
+cmp expected_output.txt normal.out
+cmp expected_output.txt optimized.out
+cmp normal.out optimized.out
+```
+
+Both runs and all three comparisons exited zero. The fixture and both outputs each had 5,875 bytes and SHA-256 `81022963065f1f2558776d6a7726f2b6d751c38f8202b88590a91be37d878d56`. The checker SHA-256 was `9db89ba2bfdd998fa664a53302dfd078ce21eab6db61c26d04e30da3fb7b1497`. A separate exact-arithmetic check on Hail re-derived the collar and ledger ceilings, the BL input direction, the optimized and uniform circle bounds, all six additional witness rows, the exact length-10 sum and both neighboring-integer quantization comparisons.

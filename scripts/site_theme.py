@@ -34,6 +34,7 @@ AI_STATEMENT = ("The research was carried out with extensive AI assistance: math
                 "directed by the repository owner, who is responsible for its release.")
 
 STYLE = """\
+.result-blurb { overflow-wrap: anywhere; padding-inline-start: 1em; border-inline-start: .2em solid currentColor }
 :root{color-scheme:light dark;--bg:#fcfbf7;--surface:#f1f2ed;--fg:#172330;--muted:#475563;--line:#d4d7d4;--rule:#aeb9c4;--link:#144c85;--visited:#5a3f8f;--accent:#144c85;--warn:#6b3500;--warnbg:#fbf0e0;--mark:#172330;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,"Noto Serif",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#12171c;--surface:#1a2129;--fg:#e3e8ed;--muted:#a3afbb;--line:#2b3540;--rule:#4a5663;--link:#7dc0e8;--visited:#bba7ee;--accent:#7dc0e8;--warn:#f0c48a;--warnbg:#241d12;--mark:#e3e8ed}}
 *{box-sizing:border-box}

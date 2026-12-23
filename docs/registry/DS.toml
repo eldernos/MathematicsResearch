@@ -8,6 +8,7 @@
 [[result]]
 id = "DS-01"
 title = "Exact discrepancy of signed Stoneham expansions"
+blurb = "For signed Stoneham expansions with bounded integer phases and prime p not dividing base b, finite-prefix discrepancy differs from the fraction of positions in zero-phase shells by a quantity tending to zero. Upper discrepancy equals their upper density."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -45,6 +46,7 @@ related = ["DS-04"]
 [[result]]
 id = "DS-02"
 title = "Discrepancy of periodic phases and the values 27/40, 3/4 and 12/13"
+blurb = "For the prime-power shell series with a prime coprime to the base and integer phases repeating from the start, the upper limit of discrepancy is the maximum of finitely many explicit fractions. In base 2 with prime 3, examples give 27/40, 3/4 and 12/13."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -80,6 +82,7 @@ figures = ["translated-discrepancy"]
 [[result]]
 id = "DS-03"
 title = "Rational translation multiplies the discrepancy by that of the rational orbit"
+blurb = "For a bounded integer-phase Stoneham expansion with prime p coprime to the base, multiplying by a nonzero integer and adding rational r scales upper discrepancy by the discrepancy of the eventual radix cycle of r. For r=1/3 in base 2 the factor is 2/3."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -122,6 +125,7 @@ figures = ["translated-discrepancy"]
 [[result]]
 id = "DS-04"
 title = "The attainable discrepancies are the values of suffix-maximal binary words"
+blurb = "For prime p coprime to the base, the upper discrepancies of bounded integer-phase Stoneham expansions are exactly the base-p values of infinite words on digits 0 and p−1 that are lexicographically at least as large as each suffix. Phases 0 and 1 suffice."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -159,6 +163,7 @@ related = ["DS-01", "DS-11"]
 [[result]]
 id = "DS-05"
 title = "Compactness, a gap above zero and periodic approximation in the spectrum"
+blurb = "The symbolic discrepancy spectrum for parameter p is compact, has least positive value (p−1)/p and accumulates at every positive point. For prime p coprime to the base, periodic phases approximate each value to within p⁻ᵏ for each positive integer k."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = []
@@ -188,6 +193,7 @@ depends_on = ["DS-04"]
 [[result]]
 id = "DS-06"
 title = "A signed expansion is normal exactly when its phases are eventually nonzero"
+blurb = "A Stoneham expansion with bounded integer phases and prime parameter coprime to the construction base is normal in that base exactly when all sufficiently late phases are nonzero."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["limit-law"]
@@ -205,6 +211,7 @@ specializes = ["DS-01"]
 [[result]]
 id = "DS-07"
 title = "Irrationality criterion and transcendence of signed expansions"
+blurb = "For a Stoneham expansion with bounded integer phases and prime parameter coprime to the base, Lean proves irrationality exactly when infinitely many phases are nonzero. In that case Ridout’s theorem gives transcendence."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = []
@@ -223,6 +230,7 @@ related = ["DS-01", "DS-04"]
 [[result]]
 id = "DS-08"
 title = "Rational translations give arbitrarily small positive discrepancy"
+blurb = "For a bounded integer-phase Stoneham expansion with positive upper discrepancy and prime parameter coprime to base b, adding t⁻ᵏ makes upper discrepancy tend to zero through positive values for every fixed integer t ≥ 2 coprime to b."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -255,6 +263,7 @@ related = ["DS-03"]
 [[result]]
 id = "DS-09"
 title = "Changing the shell schedule: equal zero patterns with discrepancies 9/13 and 12/13"
+blurb = "For the binary signed Stoneham expansion with prime 3, phases repeating 0,1,3 and 0,0,1 from the start give upper discrepancies 9/13 and 12/13. Both have the same alternating zero pattern after grouping at nonvanishing jumps."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -272,6 +281,7 @@ related = ["DS-01", "DS-02"]
 [[result]]
 id = "DS-10"
 title = "Division by an integer can change the discrepancy factor"
+blurb = "For the binary parameter-3 expansion Y with phases repeating 1,0, put X=9Y+3/8. The upper discrepancy of X is 3/4 while that of X/9 is 1/2, so integer division need not preserve the rational-translation factor."
 topic = "counterexamples"
 group = "signed-resonance"
 quantifiers = ["eventually"]
@@ -289,6 +299,7 @@ related = ["DS-03"]
 [[result]]
 id = "DS-11"
 title = "Hausdorff dimension of the discrepancy spectrum"
+blurb = "For prime p coprime to the base, the discrepancy spectrum of signed Stoneham expansions is closed and nowhere dense, with Hausdorff dimension log 2/log p and zero measure in that dimension. Allowing all rational translates preserves dimension and measure and gives a dense set."
 topic = "discrepancy"
 group = "signed-resonance"
 quantifiers = []

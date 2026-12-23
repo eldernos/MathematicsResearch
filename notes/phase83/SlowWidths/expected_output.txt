@@ -1,0 +1,5 @@
+widths: 8 exact floors, both normalizations, S and endpoint controls
+cuts: 1440 pairs in 4 bases, 24 square permutations, later-cut controls
+frequencies: 132 signed lag tests, linear-width cap failure
+moments: 153 lag pairs, subset identities, second moment 1/2, prefix equality
+tilt: 1/32, denominator 288, exact margin and oversized-tilt controls

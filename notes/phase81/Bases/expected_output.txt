@@ -1,0 +1,113 @@
+=== PART A. x = 1 + sum_k 10^(-k!),  y = x^2,  restricted exponent mu_sq(y) ===
+A1  U_j = 1 (mod 10), x_j = U_j/10^(j!) reduced, s_j = x_j^2 = U_j^2/10^(2 j!) reduced with square denominator, j = 3..7: ok
+A2  upper bound 1 + (log 2 + 2 j! log 10)/log Q'_(j-1) on non-square exponents for q in (Q'_(j-1), Q'_j], rounded up:
+    j=4: 5.3729, j=5: 4.3824, j=6: 4.0067, j=7: 3.8009, j=8: 3.6668, j=9: 3.5715, j=10: 3.5001, j=11: 3.4445, j=12: 3.4001, j=13: 3.3637, j=14: 3.3334
+A2b exact: 9 Q'_j 10^(2 j!) <= 10^((j+1)!) for j = 4..7 (so 4.5*10^(-(j+1)!) <= 1/(2 Q'_j 10^(2 j!)))
+A3  r_j = U_j^2 (m_j + 3) / (10^(2 j!) (m_j - 1)),  m_j = 2 U_j 10^((j+1)! - j!)   [Pade-type rewriting of x_(j+1)^2]
+    columns: j, digits of Q*, exponent lower bound E_j (rounded down), 3(j+1)/(j+3) display, a_(n+1) >= 10^k (k)
+    j=4  digits(Q*)=169  E_j >= 2.1382  3(j+1)/(j+3)=2.1429  k=23
+    j=5  digits(Q*)=961  E_j >= 2.2491  3(j+1)/(j+3)=2.2500  k=239
+    j=6  digits(Q*)=6481  E_j >= 2.3332  3(j+1)/(j+3)=2.3333  k=2159
+    j=7  digits(Q*)=50401  E_j >= 2.3999  3(j+1)/(j+3)=2.4000  k=20159
+A3b E_j >= 3 (j+1)! / ((j+1)! + 2 j! + 1) -> 3 as j -> infinity; the upper bound of A2 -> 3 as well, hence mu_sq(y) = 3
+    3(j+1)/(j+4) for j = 10, 20, 50, 100, 1000: 10: 2.3571, 20: 2.6250, 50: 2.8333, 100: 2.9134, 1000: 2.9910
+A4  continued fraction of the proxy s_7 = U_7^2/10^(10080): 8988 partial quotients (finite measurement)
+    convergents with a_(n+1) >= 10^20 and q_n < 10^8000 (digits of q_n, digits of a_(n+1), square?, exponent log a/log q display):
+      q:   49  a:   24  SQUARE      0.4792
+      q:  169  a:   24  non-square  0.1369
+      q:  241  a:  240  SQUARE      0.9958
+      q:  961  a:  240  non-square  0.2490
+      q: 1249  a:   25  non-square  0.0192
+      q: 1369  a:   24  non-square  0.0168
+      q: 1441  a: 2160  SQUARE      1.4993
+      q: 6481  a: 2160  non-square  0.3332
+    r_4 is the convergent with q_n = Q*_4: proven a_(n+1) >= 10^23, proxy has 24 digits (a_(n+1) ~ 10^((j-3) j!) = 10^24)
+    r_5 is the convergent with q_n = Q*_5: proven a_(n+1) >= 10^239, proxy has 240 digits (a_(n+1) ~ 10^((j-3) j!) = 10^240)
+    r_6 is the convergent with q_n = Q*_6: proven a_(n+1) >= 10^2159, proxy has 2160 digits (a_(n+1) ~ 10^((j-3) j!) = 10^2160)
+    s_4 (square) has next partial quotient with 24 digits; (j-3) j! = 24
+    s_5 (square) has next partial quotient with 240 digits; (j-3) j! = 240
+    s_6 (square) has next partial quotient with 2160 digits; (j-3) j! = 2160
+A5  verdict: mu(y) = infinity (squares s_j), mu_sq(y) = 3 exactly (r_j non-square, E_j -> 3; separation from the s_j gives <= 3); not 2
+A6  no non-square p/q (q >= 2) has |y - p/q| <= q^(-3).  Analytic range q > Q'_6 (j >= 7): exponent e_j = j! - 6 (j-1)! with e_j >= 3, so 10^(e_j) >= 1000 > 374 (j = 7..14; e_j = (j-6)(j-1)! increases): j=7: 720, j=8: 10080, j=9: 120960, j=10: 1451520, j=11: 18144000, j=12: 239500800, j=13: 3353011200, j=14: 49816166400; Q*_j > sqrt(2) 10^((j+1)!) for j = 4..6
+A6b finite range 3 <= q <= 10^3600: 1693 convergents of z = s_7 in that range, 3 of them rational squares (skipped), every other one has |z - p/q| - 5*10^(-8!) > q^(-3) exactly (0 < y - z < 5*10^(-8!)); largest exponent among them (display) 2.9020 at 5/4
+    so no reduced non-square p/q with q >= 2 has exponent >= 3, and the value 3 is not attained
+
+=== PART B. Tribonacci constant beta: x^3 = x^2 + x + 1 ===
+B1  beta in [1.8392, 1.8393] (certified), beta^-1 = beta^2 - beta - 1 = 0.5437, norm(beta) = 1 (a unit), disc(x^3-x^2-x-1) = -44
+B1b x^3-x^2-x-1 = (x - beta)(x^2 + (beta-1)x + beta^-1) exactly; discriminant (beta-1)^2 - 4/beta is negative (display -1.4704): the two other roots beta_2, beta_3 are complex conjugates with beta_2 beta_3 = |beta_2|^2 = 1/beta = 0.5437 < 1 exactly (product of the roots is 1)
+B2  d_beta(1) = 111 (1 = beta^-1 + beta^-2 + beta^-3); orbit of 1: 1, beta-1 = 0.8393, 1/beta = 0.5437, 0; quasi-greedy d*(1) = (110)^inf, value (beta^-1 + beta^-2)/(1 - beta^-3) = 1 exactly
+B3  cylinder automaton on tau = length-factor of the image T^n[w]: transitions 0-0->0, 0-1->1, 1-0->0, 1-1->2, 2-0->0, 2-1->empty
+B3b admissible words of length n = 1..14 (cylinders with non-empty interior): 2, 4, 7, 13, 24, 44, 81, 149, 274, 504, 927, 1705, 3136, 5768; equals the number of binary words without the factor 111 (brute force) and the tribonacci recursion
+B3c cylinders of length n = 1..8 [a_w, a_w + beta^-n tau_w) tile [0,1) exactly (equality in Q(beta))
+B4  h0(x) = 1 + beta^-1 [x < beta-1] + beta^-2 [x < 1/beta] ; C = integral of h0 = 1 + beta^-1 (beta-1) + beta^-3 = 3 - 2/beta - 1/beta^2 = 1.6170 (display)
+B4b Perron-Frobenius h0(x) = (1/beta) [h0(x/beta) + 1[x < beta-1] h0((x+1)/beta)] holds exactly on each of the three pieces [0,1/beta), [1/beta,beta-1), [beta-1,1) (h0 and both branch images are constant on them): T-invariance of h0 dx
+B4c unnormalised cylinder masses m0[w] = integral of h0 over the cylinder, all 3734 admissible words of length n <= 12: m0[w] = H(w1 w2) beta^-n tau(w) exactly for n >= 2, with H(00)=H(01)=1+1/beta+1/beta^2 (= beta), H(10)=1+1/beta, H(11)=1; each level sums to C
+B4d right additivity m0[w] = sum_d m0[wd] and left additivity m0[w] = sum_d m0[dw] (T-invariance) for all admissible w with n <= 9: exact
+    Parry masses (display): mu[0]=0.61842, mu[1]=0.38158, mu[00]=0.33623, mu[01]=0.28219, mu[10]=0.28219, mu[101]=0.12877, mu[011]=0.09939, mu[110]=0.09939
+B4e independent Markov-chain derivation (states = trailing ones, left/right Perron vectors u=(1,1/beta,1/beta^2), v=(1,1/beta+1/beta^2,1/beta)): mu[1] = 0.381580 agrees exactly with the density computation; Parry measure is the measure of maximal entropy log beta
+B4f Lebesgue measure of {d_n = 1}, n = 1..14 (display): 0.4563, 0.4088, 0.3571, 0.3884, 0.3824, 0.3801, 0.3821, 0.3816, 0.3815, 0.3816, 0.3816, 0.3816, 0.3816, 0.3816  -> mu[1] = 0.3816 (not 1/2; Lebesgue measure is not T-invariant)
+B5  T(M_m x) - M_m(T x) = -beta floor(m x) (mod 1) holds exactly for all 216 pairs x = a/b (b <= 8), m <= 6; the two maps agree in exactly 104 of them (all have floor(m x) = 0): multiplication does not commute with the greedy map and no step below uses commutation
+B6  norm form F(A,B) = A^3 - A^2 B - A B^2 - B^3 = (A - beta B)(A^2 + (beta-1) A B + B^2/beta): the second factor is |A - beta_2 B|^2 = |A - beta_3 B|^2 exactly (both conjugates controlled at once); on 0 <= A <= 2 Q^2, 0 <= B <= Q^2 it is <= (4 + 2(beta-1) + 1/beta) Q^4 = 6.222263 Q^4 (display) because all its coefficients are positive
+B6b (1 + beta)(4 + 2(beta-1) + 1/beta) = 17.66679 < 18 exactly (certified); this is the constant in Theorem T2 below
+B6c the four-term identity J = q_n q_(n+1) q_(n+2) a_(n+3) - ... = -(q_n q_(n+1) q_(n+2) E_(n+3) - ...) behind Theorem T1 checked exactly on 100 random instances (finite instances of an algebraic identity)
+
+--- B7 tests: field elements, periodic points, irrational input outside Q(beta) ---
+B7a x in Q(beta): D = least positive integer with D x in Z[beta]; first n0 with ||D beta^n x|| < 1/(4 D^3), and it stays below for every n in [n0, 200] (certified enclosures):
+      x = 1/2                  D = 2  n0 = 14
+      x = beta/3               D = 3  n0 = 17
+      x = (1+2beta+beta^2)/5   D = 5  n0 = 22
+      x = 1/beta^2             D = 1  n0 = 9
+     (rigorous reason: z = D beta^n x in Z[beta] has trace z + z_2 + z_3 in Z, so ||z|| <= |z_2| + |z_3| = 2 |sigma(Dx)| beta^(-n/2) -> 0; so for Q >= D the separation conclusion of Theorem T1 fails for these x, which is why T1 excludes Q(beta))
+B7b periodic points: 215 start points (u + v beta + w beta^2)/D in [0,1), D <= 4, |u|,|v|,|w| <= 4; every orbit is eventually periodic (checked); 14 distinct cycles, lengths [1, 2, 3, 4, 4, 8, 8, 8, 8, 8, 8, 8, 13, 13]
+B7c cycle separation S(c,Q) = max over z in cycle of min_(q <= Q) ||q z||; the zero cycle {0} (terminating expansions) has S = 0 for every Q (excluded case).
+      Q =  1: min over the 13 non-terminating cycles of S(c,Q) >= 0.35220 ; 1/(18 Q^5) = 0.0555555555 ; 1/((1+beta)Q) = 0.35220 (display)
+      Q =  2: min over the 13 non-terminating cycles of S(c,Q) >= 0.22815 ; 1/(18 Q^5) = 0.0017361111 ; 1/((1+beta)Q) = 0.17610 (display)
+      Q =  3: min over the 13 non-terminating cycles of S(c,Q) >= 0.18446 ; 1/(18 Q^5) = 0.0002286236 ; 1/((1+beta)Q) = 0.11740 (display)
+      Q =  4: min over the 13 non-terminating cycles of S(c,Q) >= 0.08737 ; 1/(18 Q^5) = 0.0000542534 ; 1/((1+beta)Q) = 0.08805 (display)
+      Q =  5: min over the 13 non-terminating cycles of S(c,Q) >= 0.05660 ; 1/(18 Q^5) = 0.0000177777 ; 1/((1+beta)Q) = 0.07044 (display)
+      Q =  6: min over the 13 non-terminating cycles of S(c,Q) >= 0.05660 ; 1/(18 Q^5) = 0.0000071444 ; 1/((1+beta)Q) = 0.05870 (display)
+      Q =  8: min over the 13 non-terminating cycles of S(c,Q) >= 0.05660 ; 1/(18 Q^5) = 0.0000016954 ; 1/((1+beta)Q) = 0.04403 (display)
+      Q = 10: min over the 13 non-terminating cycles of S(c,Q) >= 0.05660 ; 1/(18 Q^5) = 5.555E-7 ; 1/((1+beta)Q) = 0.03522 (display)
+      Q = 13: min over the 13 non-terminating cycles of S(c,Q) >= 0.03572 ; 1/(18 Q^5) = 1.496E-7 ; 1/((1+beta)Q) = 0.02709 (display)
+      Q = 21: min over the 13 non-terminating cycles of S(c,Q) >= 0.02124 ; 1/(18 Q^5) = 1.36E-8 ; 1/((1+beta)Q) = 0.01677 (display)
+      Q = 30: min over the 13 non-terminating cycles of S(c,Q) >= 0.01065 ; 1/(18 Q^5) = 2.2E-9 ; 1/((1+beta)Q) = 0.01174 (display)
+B7d' failing cycle at Q = 4: (-1 + 0 b + 1/2 b^2) -> (-1/2 + -1/2 b + 1/2 b^2) -> (1/2 + 0 b + 0 b^2) -> (0 + 1/2 b + 0 b^2) ; S(c,Q) in [0.08737, 0.08738] < 1/((1+beta)Q) = 0.08805 (display); it contains the rational point 1/2
+B7d naive linear threshold 1/((1+beta) Q) FAILS on a cycle in 4 (Q, cycle) pairs; first: Q = 4 on a cycle of length 4. G2-type threshold 1/(18 Q^5) holds on every non-terminating cycle for every Q in [1, 2, 3, 4, 5, 6, 8, 10, 13, 21, 30] (finite instance of Theorem T2)
+B7e terminating points: beta^-k = 0.0^(k-1)1 reaches 0 for k = 1..7 (all digits afterwards 0): S = 0, Theorem T2 excluded; they are irrational (not rational) elements of Z[beta]
+B7f irrational input outside Q(beta): first 1500 certified greedy digits (enclosures at 10^-800, widths stay below 10^-380; no digit is ambiguous; no factor 111 occurs):
+      sqrt2-1  freq(1) = 0.3720  freq(11) = 0.0914  freq(101) = 0.1295   [Parry: mu[1] = 0.3816, mu[11] = 0.0994, mu[101] = 0.1288; equipartition would give 0.5 for the digit 1]
+      e-2      freq(1) = 0.3727  freq(11) = 0.0974  freq(101) = 0.1255   [Parry: mu[1] = 0.3816, mu[11] = 0.0994, mu[101] = 0.1288; equipartition would give 0.5 for the digit 1]
+      pi-3     freq(1) = 0.3960  freq(11) = 0.1007  freq(101) = 0.1462   [Parry: mu[1] = 0.3816, mu[11] = 0.0994, mu[101] = 0.1288; equipartition would give 0.5 for the digit 1]
+     finite digit counts are measurements only; they are not evidence of Parry-normality
+B7g power form on x = sqrt2 - 1 (outside Q(beta)): n in [0,200] with ||q beta^n x|| >= 1/(4 Q^3) for all q <= Q (certified rows): Q=1: 100 values (largest n = 199); Q=2: 184 values (largest n = 200); Q=3: 195 values (largest n = 200); Q=5: 198 values (largest n = 200); Q=8: 200 values (largest n = 200)
+B8  a.e. linear form (Theorem T3): the bad set {t : ||q t|| < 1/(4Q) for some q <= Q} has Lebesgue measure <= 1/2 and Parry measure <= (beta/C)/2, so the good set has Parry measure >= 1 - beta/(2C) = 0.4312 (rounded down, certified)
+B9  Fibonacci remark (golden-mean orbit constant): the same argument gives, for x with infinitely many digits 1, a cut with ||q T^n x|| >= 1/(7 Q^3) for all q <= Q: |A - phi B| < (1+phi) delta Q, N(A - phi B) = A^2 - AB - B^2 nonzero integer, |A - psi B| = A + B/phi <= (2 + 1/phi) Q^2 = phi^2 Q^2, so delta >= 1/(phi^4 Q^3), and phi^4 = 3 phi + 2 < 7 exactly; this replaces 1/(9 Q^4) of Phase 80 (G2) with a cubic power
+
+=== PART C. Digit-transition arithmetic behind the four constant dossiers ===
+C1  lemma instance: for e, every position n <= 1500: if the binary digits n+1..n+L coincide then ||2^n e|| <= 2^-L (checked on 3200 certified bits); longest run starting at any n <= 1500 is 8; binary transitions among the first 1500 positions: 760 (a finite measurement)
+C2a run lemma, base b: a run of L equal digits d after position n puts x within b^(-n-L) of a rational with denominator dividing (b-1) b^n, i.e. ||(b-1) b^n x|| <= (b-1) b^(-L) (exact check: 108 cases b = 2..10, d = 0..b-1, tail 0 or 1, L = 12); only for b = 2 is this ||2^n x|| <= 2^-L.  For b = 10, d = 5: ||10^n x|| = 0.4444... is not <= 10^-L (so the base-b lemma needs the factor b - 1)
+C2b anchored binary transfer (Lemma T1): if t >= n0 is a transition (d_t != d_(t+1)) then m = floor(2^t x) + d_(t+1) is odd, so the reduced denominator is exactly 2^t >= 2^(n0) (checked at all 760 transitions of e below position 1500).  Under |x - p/q| > q^(-mu) for reduced q >= 2^(n0) only, the next transition satisfies t' < mu t, hence t_(k+1) < mu t_k and the number of transitions in (t_0, N] is >= floor(log(N/t_0)/log mu) for N >= t_0 (relative rate; t_0 itself is not controlled)
+C2c counterexample to a threshold-only transfer: x = 1/2 + 2^(-10000) sqrt 2 (n0 = 10, mu = 4) satisfies |x - p/q| > q^(-4) for every reduced p/q with q >= 2^10 (proof in README), yet its binary digits 2..9999 are all 0 (exact check), so the only transitions are at positions 1 and 9999: no transition in [2, 9998] although mu n0 = 40
+C2d unconditional onset (Lemma T2): if |x - p/q| > max(q, 2^(n0))^(-mu) for ALL reduced p/q, then a run of L digits after any n >= n0 has L < (mu - 1) n, so the first transition t_1 >= n0 + 1 satisfies t_1 < mu n0, then t_(k+1) < mu t_k and t_k < mu^k n0
+    Gamma(1/4), mu <= 10^143 (Bruiltet 2002, as quoted: (q e)^(-mu), stated for h(p/q) >= 10^75, i.e. q >= exp(10^75) suffices since p/q > 1; source text not read, whether it is uniform below that height is UNVERIFIED):
+      N_1 (k = 1 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^218.16  [log10 N_k = log10 n0 + 1*143, n0 = 10^75/ln 2]
+      N_2 (k = 2 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^361.16  [log10 N_k = log10 n0 + 2*143, n0 = 10^75/ln 2]
+      N_3 (k = 3 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^504.16  [log10 N_k = log10 n0 + 3*143, n0 = 10^75/ln 2]
+      N_10 (k = 10 transitions by position N_k, UNDER THE UNIFORM BOUND ONLY, rounded up) < 10^1505.16  [log10 N_k = log10 n0 + 10*143, n0 = 10^75/ln 2]
+    Gamma(1/3), mu <= 10^151 for h(p/q) >= 10^79 (same caveat): N_k < 10^230.16 for k = 1; 10^532.16 for k = 3 (log10 n0 = 79.16, rounded up); the factor (q e)^(-mu) = q^(-mu (1 + 1/log q)) changes mu by a factor 1 + 10^(-75) resp. 10^(-79), invisible at this precision
+C2e GF-501 transfer (Phase 55 section 1, External input = Bruiltet exponent; asymptotic liminf, independent of C2b-C2d): liminf N (1 - D_N)/(log N)^2 >= 1/(log b log mu); with mu <= 10^143 resp. 10^151 (rounded down): Gamma(1/4), b = 2: coefficient >= 0.004381; Gamma(1/4), b = 10: coefficient >= 0.001318; Gamma(1/3), b = 2: coefficient >= 0.004149; Gamma(1/3), b = 10: coefficient >= 0.001249
+    e^pi and 2^sqrt2: mu(x) < infinity is not available, so the formula gives no coefficient (not even a positive one)
+    consequence: the Gamma transfer is effective but, under the uniform bound, only from N_1 > 10^200 on: no finite computation, and no bound D_N <= 1 - c for any practical N, follows; a linear transition density (D_infinity < 1) is not obtained
+C3  e^pi = (-1)^(-i) and 2^sqrt2 = exp(sqrt2 log 2): |theta - p/q| ~ |Lambda| with Lambda = beta_1 log alpha_1 - log(p/q): beta_1 = -i (resp. sqrt2) fixed, alpha_2 = p/q with log A_2 >= log q.
+    Waldschmidt (Open Diophantine Problems, section 4.3, after Conjecture 4.15): |Lambda| > exp(-C^n D^(n+2) (log A_1)...(log A_n)(log B + log D)(log D)); for algebraic coefficients one needs B >= max log A_j, where B is a FREE upper bound for the multiplicative heights of the beta_j (log B >= max h(beta_j)).
+    B := max(B_0, log q) is therefore admissible for every q (B >= log A_2), and the bound becomes |theta - p/q| > exp(-C (log q)(log log q)) = q^(-C log log q): an effective measure whose exponent C log log q is unbounded, so it does not give a finite irrationality exponent.  The factor log B = log log q is what blocks GF-501.
+      q = 10^1 : B = log q = 2.30, log B = log log q = 0.83 (display)
+      q = 10^3 : B = log q = 6.91, log B = log log q = 1.93 (display)
+      q = 10^6 : B = log q = 13.82, log B = log log q = 2.63 (display)
+      q = 10^12 : B = log q = 27.63, log B = log log q = 3.32 (display)
+      q = 10^100 : B = log q = 230.26, log B = log log q = 5.44 (display)
+    dyadic q = 2^n: Lambda = (-i) log(-1) - log m + n log 2, beta_3 = n, so B = n (log B = log n = log log q) and log A_m ~ n log 2 <= B up to a constant: the same loss exp(-C n log n)
+    transition consequence (External input shape; C not extracted from a read source, no explicit onset claimed): at a transition t the reduced denominator is 2^t, so 2^(-t-L) >= |theta - p/q| > exp(-C t log t) gives t' <= C' t log t, hence log t_k = O(k log k) and Omega(log N / log log N) transitions among the first N positions; still no GF-501 coefficient and no D^+ < 1
+    finiteness of mu(e^pi), mu(2^sqrt2) is stated open in Waldschmidt (2004) sections 2.3, 4.3 (not located in any later source in this audit); neither benchmark changes status
+
+checks passed: 14090 (exact comparisons; no assertion statements)

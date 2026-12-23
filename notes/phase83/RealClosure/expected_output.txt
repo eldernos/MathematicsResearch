@@ -1,0 +1,62 @@
+=== Section A: Self-check, Q(sqrt(2)), resultants, and Sturm chains ===
+ok   A.1 checker has zero assert statements, float literals, and float() calls
+ok   A.2 inputs.json parsed with integer-only JSON hook
+ok   A.3 BC-01 sqrt(2) lies in ground field layer Q(sqrt(2)) and satisfies Y^2 - 2 = 0
+ok   A.4 exact inversion in Q(sqrt(2))
+ok   A.5 Sturm count on Y^4 - 2Y^2 - 1 finds exactly 2 real roots
+ok   A.6 Sturm count on Y^4 - 4Y^2 + 1 finds all 4 real roots
+=== Section B: Coordinate reduction F(X_1, ..., X_d) = F(X_J) ===
+ok   B.1 exhaustive pair reduces to J = (0) with X_2 = -X_1 + ell
+ok   B.2 rank-2 tuple in d = 4 selects k = 2 independent integer pattern coordinates
+ok   B.3 every coordinate X_r equals sum_{s in J} lambda_{r,s} X_{j_s} + ell * c_r identically
+ok   B.4 rank-0 constant pattern tuple gives X = ell * v_0 in F^d (no nonconstant branch)
+=== Section C: Separable minimal polynomials, S_5 quintic, and hostile repeated/constant controls ===
+ok   C.1 Res_Y(Y^5 + Y - T_1, 5Y^4 + 1) = 3125 T_1^4 + 256 (4 simple branch points => Gal = S_5 over C(T_1))
+ok   C.2 discriminant 3125 T_1^4 + 256 is squarefree in Q[T_1]
+ok   C.3 Y^5 + Y - 3 mod 2 = (Y^2 + Y + 1)(Y^3 + Y^2 + 1), cycle type (2,3) whose cube is a transposition
+ok   C.4 Y^5 + Y - 3 mod 7 is irreducible (5-cycle), certifying Gal_Q(Y^5 + Y - 3) = S_5
+ok   C.5 specialization control: Y^5 + Y - 1 factors over Q as (Y^2 - Y + 1)(Y^3 + Y^2 - 1)
+ok   C.6 hostile repeated-root test: Res_Y((Y^2 - T_1)^2, d_Y) == 0 identically
+ok   C.7 hostile repeated-root test: Res_Y((Y^2 - T_1)^2, d_{T_1}) == 0 identically
+ok   C.8 squarefree/minimal reduction strips multiplicity 2 and restores sign change + Sturm count 1
+ok   C.9 non-primitive constant-branch control: stripping Y-content T_1^2 + 1 leaves Y^2 - 2 in F[Y] (root sqrt(2) in F)
+=== Section D: Resultant nonvanishing of d_Y Phi and d_{T_j} Phi (first-order critical-point elimination) ===
+ok   D.1 Y - (T_1 + T_2): Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.2 T_2 Y - T_1: Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.3 Y^2 - T_1: Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.4 Y^2 - T_1 - T_2: Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.5 Y^3 - T_1: Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.6 Y^5 + Y - T_1: Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.7 Y^2 - (T_1 - T_2)^2 - 1: Res_Y(Phi, d_Y Phi) != 0 and Res_Y(Phi, d_{T_j} Phi) != 0 for all active T_j
+ok   D.8 Q(sqrt(2)) polynomial Y^2 - sqrt(2) T_1 - 1: Res_Y(Phi, d_Y) = -4*sqrt(2)*T_1 - 4 != 0, Res_Y(Phi, d_{T_1}) = 2 != 0
+ok   D.9 Bezout certificate on T_2 Y - T_1 (equal Y-degree case): (-1)*Phi + T_2*(d_{T_2} Phi) = T_1 != 0
+ok   D.10 Y^2 - (T_1 - T_2)^2 - 1: critical resultant 4(T_1 - T_2)^2 vanishes only on F-hyperplane T_1 = T_2
+ok   D.11 leading-coefficient control (T_1 - T_2)Y^2 + Y - T_1: degree drops only on T_1 = T_2 (excluded by LS-30)
+ok   D.12 higher implicit derivative g'' = -6g/(3g^2+1)^3 lies in F(T, g) and satisfies d^2/dx^2(g^3 + g - x) == 0
+=== Section E: Admissible rational charts on LS-29 log-series path sums & Lipschitz/C^2 bounds ===
+ok   E.1 exact tail-bracketed path sums z_1, z_2 both lie strictly inside int(B_in) = (68/100, 70/100)
+ok   E.2 chart sqrt_z: admissible on B_dom x [4/5, 9/10], Sturm=1, delta=8/5, L_maj=5/8
+ok   E.3 chart cbrt_z: admissible on B_dom x [17/20, 19/20], Sturm=1, delta=867/400, L_maj=400/867
+ok   E.4 chart quintic_z: admissible on B_dom x [11/20, 13/20], Sturm=1, delta=46641/32000, L_maj=32000/46641
+ok   E.5 chart sqrt_z1_plus_z2: admissible on B_dom x [11/10, 13/10], Sturm=1, delta=11/5, L_maj=10/11
+ok   E.6 chart quotient_z1_over_z2: admissible on B_dom x [9/10, 11/10], Sturm=1, delta=67/100, L_maj=210/67
+=== Section F: Quintic C^2 smoothstep cutoff chi_c, outside completions, and frozen Taylor ===
+ok   F.1 quintic smoothstep sigma(u) = 1 - 10u^3 + 15u^4 - 6u^5 matches C^2 boundary jets at u = 0 and u = 1
+ok   F.2 sigma'(u) = -30 u^2 (1 - u)^2 <= 0 and 0 <= sigma(u) <= 1 across [0, 1]
+ok   F.3 1D cutoff chi_1d matches exact C^2 values and derivatives at all four splice boundaries
+ok   F.4 global localization psi_c vanishes cleanly at negative outside completion x = -1/2 while chi_c(z_1) = (1, 0, 0)
+ok   F.5 exact frozen-Taylor remainder on B_in satisfies 0 < |g(L+D) - g(L) - grad g(R).D| <= T_c (||L-R|| + ||D||/2)||D||
+ok   F.6 exact 24-permutation exposure second-moment measure equals |mu|^2 + (w-s)/(s(w-1))*(1-|mu|^2) for rational branch slope
+=== Section G: Joint normality Q-linear independence modulo F (positive vs. negative controls) ===
+ok   G.1 (1, z, sqrt(z), z^(1/3)) has Q-rank 4 in F[z^(1/6)] => (z, sqrt(z), z^(1/3)) is jointly normal in all bases
+ok   G.2 (1, z, alpha_5(z)) has Q-rank 3 in F[alpha_5] => algebraically dependent pair (z, alpha_5(z)) IS jointly normal
+ok   G.3 negative control: (z, alpha_5(z), alpha_5(z)^5) satisfies -z + alpha_5 + alpha_5^5 = 0 => joint normality fails
+ok   G.4 diagonal control: (sqrt(z), ell - sqrt(z)) sums to ell in F, reducing joint base-b test to base-b test of ell
+=== Section H: Zero-box dimension covering and scale interpolation vs. dense trace ===
+ok   H.1 scale-interpolation bound: M_r^(3^(r/2)) < 1/tau_{r-1} across r in {4,8,16,32,64}, H in {1,10,100} => dim_B(Sigma_H^k) = 0
+ok   H.2 closure countercheck: Sigma_1 needs <= 3 balls at radius 1/2000 while dense trace R cap [0,1] needs >= 1000 (dim_B = 1)
+=== Section I: Analytic dictionary (exp/log) ground-field & disconnected-domain controls ===
+ok   I.1 exhaustive-pair constant return: (X_1 + X_2)/ell == 1, so exp(c*(X_1 + X_2)/ell) returns exp(c) outside non-exp-closed F
+ok   I.2 disconnected-domain control: x/sqrt(x^2) is globally nonconstant on R\{0} (+1 vs -1) but constant (+1 in F) on (0, inf) ni z_1
+ok   I.3 adaptive-parameter barrier: post-selected c = ell/z forces c*z = ell (exp(c*z) = 2 in Q), destroying any common event
+checks: 52  failures: 0

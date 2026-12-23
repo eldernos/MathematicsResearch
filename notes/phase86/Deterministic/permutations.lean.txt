@@ -1,0 +1,9 @@
+import NormalityChecker.Phase86DetControls
+open NormalityChecker.Phase86Det
+attribute [local instance] order
+#eval (Finset.univ : Finset (P 216)).card
+#eval let p := pick (fun _ : P 216 => 0)
+      List.ofFn (fun t => (p.symm t).val)
+#eval let p := pick (fun a : P 216 => if (a.symm ⟨0, by decide⟩).val = 0 then 1 else 0)
+      let l := view 216 (fun _ => 7) (fun _ => p)
+      [l 1, l (3^216), l (3^216+2), l (3^217-2)]

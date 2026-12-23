@@ -2,34 +2,34 @@
 
 # The 50 benchmark constants
 
-The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classical-constants.toml), statuses as of 17 December 2026 (Phase 77). A status changes only when a registered result or a named published theorem establishes it ([format](benchmarks/SCHEMA.md)). Each page lists the registered results that name the constant, the barriers aimed at it and the open problems about it. The [progress page](benchmarks/progress.md) summarizes the statuses by objective. In the first four status columns, ◆ marks a status whose recorded evidence is a registered result of this project and that was not recorded as known before the program, ◇ one established since then by outside work, and † one whose evidence rests on a source not yet published after refereeing. The marks record where the evidence comes from, not priority.
+The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classical-constants.toml), statuses as of 21 December 2026 (Phase 84). A status changes only when a registered result or a named published theorem establishes it ([format](benchmarks/SCHEMA.md)). Each page lists the registered results that name the constant, the barriers aimed at it and the open problems about it. The [progress page](benchmarks/progress.md) summarizes the statuses by objective. In the first four status columns, ◆ marks a status whose recorded evidence is a registered result of this project and that was not recorded as known before the program, ◇ one established since then by outside work, and † one whose evidence rests on a source not yet published after refereeing. The marks record where the evidence comes from, not priority.
 
 | ID | Constant | Category | Normality | Simple normality | Disjunctivity | Discrepancy | Digit frequencies | Barriers | Results |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 56 |
+| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 59 |
 | [BC-02](constants/bc-02.md) | √3 | algebraic | open | open | open | open | open | barrier proved | 16 |
 | [BC-03](constants/bc-03.md) | √5 | algebraic | open | open | open | open | open | barrier proved | 25 |
-| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 49 |
-| [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 9 |
-| [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 7 |
+| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 53 |
+| [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 10 |
+| [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
-| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 44 |
-| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 104 |
-| [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 9 |
+| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 55 |
+| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 136 |
+| [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 13 |
 | [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 7 |
-| [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 4 |
+| [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 8 |
 | [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 5 |
-| [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 46 |
+| [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 3 |
+| [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 3 |
+| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 52 |
 | [BC-17](constants/bc-17.md) | 1/e | exponential and bessel | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-18](constants/bc-18.md) | e² | exponential and bessel | open | open | open | open | open | no barrier recorded | 4 |
-| [BC-19](constants/bc-19.md) | Γ(1/4) | exponential and bessel | open | open | open | open | open | no barrier recorded | 0 |
-| [BC-20](constants/bc-20.md) | Γ(1/3) | exponential and bessel | open | open | open | open | open | no barrier recorded | 0 |
+| [BC-19](constants/bc-19.md) | Γ(1/4) | exponential and bessel | open | open | open | open | open | no barrier recorded | 3 |
+| [BC-20](constants/bc-20.md) | Γ(1/3) | exponential and bessel | open | open | open | open | open | no barrier recorded | 3 |
 | [BC-21](constants/bc-21.md) | Continued-fraction constant [0; 1, 2, 3, …] | exponential and bessel | open | open | open | open | open | barrier proved | 1 |
-| [BC-22](constants/bc-22.md) | Apéry's constant ζ(3) | zeta and l values | open | open | open | open | open | barrier proved | 10 |
+| [BC-22](constants/bc-22.md) | Apéry's constant ζ(3) | zeta and l values | open | open | open | open | open | barrier proved | 14 |
 | [BC-23](constants/bc-23.md) | L(1, χ_4) = π/4 | zeta and l values | open | open | open | open | open | no barrier recorded | 2 |
-| [BC-24](constants/bc-24.md) | L(1, χ_{−3}) = π/(3√3) | zeta and l values | open | open | open | open | open | no barrier recorded | 13 |
+| [BC-24](constants/bc-24.md) | L(1, χ_{−3}) = π/(3√3) | zeta and l values | open | open | open | open | open | no barrier recorded | 14 |
 | [BC-25](constants/bc-25.md) | L(1, χ_8) = ln(1 + √2)/√2 | zeta and l values | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-26](constants/bc-26.md) | L(1, χ_{12}) = ln(2 + √3)/√3 | zeta and l values | open | open | open | open | open | no barrier recorded | 7 |
 | [BC-27](constants/bc-27.md) | Euler's product E_2 | q series and modular | proved nonnormal ◆ | proved simply normal ◆ | proved non disjunctive ◆ | maximal K b ◆ | exact law | resolved | 5 |
@@ -37,14 +37,14 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-29](constants/bc-29.md) | Euler's square E_2² | q series and modular | proved nonnormal ◆ | open | open | maximal K b ◆ | nontrivial bound | resolved | 14 |
 | [BC-30](constants/bc-30.md) | Euler's cube E_2³ | q series and modular | proved nonnormal ◆ | proved simply normal ◆ | proved disjunctive ◆ | maximal K b ◆ | exact law | resolved | 5 |
 | [BC-31](constants/bc-31.md) | Euler's fourth power E_2⁴ | q series and modular | open | open | open | open | open | barrier proved | 6 |
-| [BC-32](constants/bc-32.md) | Partition constant P_2 | q series and modular | open | open | open | open | open | barrier proved | 7 |
+| [BC-32](constants/bc-32.md) | Partition constant P_2 | q series and modular | open | open | open | open | open | barrier proved | 8 |
 | [BC-33](constants/bc-33.md) | Jacobi theta value Θ_3(1/2) | q series and modular | proved nonnormal | proved not simply normal | proved non disjunctive ◆ | maximal K b ◆ | exact law | resolved | 10 |
 | [BC-34](constants/bc-34.md) | Squared theta value Θ_3(1/2)² | q series and modular | proved nonnormal | proved not simply normal | proved disjunctive ◆ | maximal K b ◆ | exact law | resolved | 6 |
 | [BC-35](constants/bc-35.md) | Cubed theta value Θ_3(1/2)³ | q series and modular | open | open | open | open | open | barrier proved | 5 |
 | [BC-36](constants/bc-36.md) | Eisenstein value E_4(1/2) | q series and modular | open | open | open | open | open | barrier proved | 2 |
-| [BC-37](constants/bc-37.md) | Erdős–Borwein constant E | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◇† | proved disjunctive ◆ | strict upper bound ◇† | exact law | barrier proved | 40 |
-| [BC-38](constants/bc-38.md) | Odd Erdős–Borwein constant E_odd | lambert and divisor | proved nonnormal ◆† | proved not simply normal ◆† | proved disjunctive ◆ | strict upper bound ◆ | exact law | barrier proved | 15 |
-| [BC-39](constants/bc-39.md) | Plus Erdős–Borwein constant E_+ | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◆† | proved disjunctive ◆ | strict upper bound ◆ | exact law | barrier proved | 23 |
+| [BC-37](constants/bc-37.md) | Erdős–Borwein constant E | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◇† | proved disjunctive ◆ | strict upper bound ◇† | exact law | barrier proved | 41 |
+| [BC-38](constants/bc-38.md) | Odd Erdős–Borwein constant E_odd | lambert and divisor | proved nonnormal ◆† | proved not simply normal ◆† | proved disjunctive ◆ | strict upper bound ◆ | exact law | barrier proved | 16 |
+| [BC-39](constants/bc-39.md) | Plus Erdős–Borwein constant E_+ | lambert and divisor | proved nonnormal ◇† | proved not simply normal ◆† | proved disjunctive ◆ | strict upper bound ◆ | exact law | barrier proved | 24 |
 | [BC-40](constants/bc-40.md) | Multiplicative Lambert series L_{χ_4}(2) | lambert and divisor | proved nonnormal | proved not simply normal | proved disjunctive ◆ | maximal K b ◆ | exact law | resolved | 10 |
 | [BC-41](constants/bc-41.md) | Multiplicative Lambert series L_{χ_{−3}}(2) | lambert and divisor | proved nonnormal ◆ | proved not simply normal ◆ | proved disjunctive ◆ | maximal K b ◆ | exact law | resolved | 6 |
 | [BC-42](constants/bc-42.md) | Reciprocal Fibonacci constant ψ | lambert and divisor | open | open | open | open | open | barrier proved | 7 |
@@ -54,5 +54,5 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-46](constants/bc-46.md) | Liouville's constant | continued fraction and mahler | proved nonnormal | proved not simply normal | proved non disjunctive ◆ | maximal K b ◆ | exact law | resolved | 4 |
 | [BC-47](constants/bc-47.md) | Champernowne's constant | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 1 |
 | [BC-48](constants/bc-48.md) | Copeland–Erdős constant | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 1 |
-| [BC-49](constants/bc-49.md) | Binary Stoneham constant α(2, 3) | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 20 |
+| [BC-49](constants/bc-49.md) | Binary Stoneham constant α(2, 3) | synthetic classical | proved normal | proved simply normal | proved disjunctive | zero normal | exact law | resolved | 24 |
 | [BC-50](constants/bc-50.md) | Stoneham product α(2, 3) α(2, 5) | synthetic classical | open | open | proved disjunctive ◆ | strict upper bound ◆ | nontrivial bound | barrier proved | 12 |

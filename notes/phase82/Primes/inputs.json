@@ -1,0 +1,60 @@
+{
+  "package": "Phase 82 Package E (Prime-order entropy and deterministic correlations)",
+  "construction_radix": 2,
+  "target_alpha": [1, 2],
+  "sieve_limit": 300000,
+  "machin_pairs": 14,
+  "log2_terms": 16,
+  "trig_pairs": 5,
+  "dyadic_bits": 64,
+  "check1_pool_abundance": {
+    "min_k": 2,
+    "max_k": 18,
+    "erdos_binomial_explicit_min_k": 13
+  },
+  "check2_conditional_fourier": {
+    "incoming_offsets": [
+      [0, 1],
+      [1, 5],
+      [3, 7],
+      [11, 24]
+    ],
+    "frequencies": [1, 2, 3, 4, 8],
+    "exact_pool_classes": [5, 6, 7, 8],
+    "max_exact_pool_m": 5,
+    "featured_large_pools_k_u_freqs": [
+      [9, 9, [1, 2]],
+      [10, 18, [1]]
+    ],
+    "periodicity_pool_k_u": [7, 4],
+    "kusmin_landau_cases": [
+      [12, 32, 3, 4, 3],
+      [13, 32, 4, 5, 4],
+      [14, 64, 5, 6, 5]
+    ],
+    "fejer_majorant_M_and_grid": [8, 160]
+  },
+  "check3_entropy_obstructions_and_bridge": {
+    "non_invariance_branch_p1_2": [2, 3],
+    "non_invariance_branch_p1_3": [3, 2],
+    "intra_pool_expansion_classes": [2, 3, 4, 5],
+    "half_cancel_classes": [4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "pool_boundary_modulus": 15,
+    "haar_pool_midpoint_classes": [6, 8, 10, 12, 16],
+    "aligned_vs_sliding_cases": [
+      [2, 10],
+      [3, 9],
+      [4, 8]
+    ],
+    "fejer_bridge_bandwidths": [4, 8, 16],
+    "fejer_bridge_grid": 60
+  },
+  "check4_coupled_weyl_comparison": {
+    "kernel_comparison_k": 10,
+    "kernel_comparison_shifts": [0, 1, 2, 5, 8],
+    "natural_mixed_classes": [6, 8, 10],
+    "natural_mixed_shifts_for_k10": [0, 1, 2, 5, 9],
+    "all_shift_weyl_J": 32,
+    "lag1_truncation_max_J": 60
+  }
+}

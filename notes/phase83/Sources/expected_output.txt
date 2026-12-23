@@ -1,0 +1,10 @@
+Three-way separation: prime [0.17408707, 0.17408708], BC-24 [0.60459978, 0.60459979], BC-32 [3.46274661, 3.46274662]
+BC-14: W1978 C18 <= 2^60; analytic q >= 583; finite q=3..582; first binary switch < 10^18
+BC-15: W1978 4.073e19 < C22 < 4.074e19; M=16 clamp; first binary switch < 2*10^20
+BC-19: Bruiltet h>=10^75, mu<=10^143, B' scale=10^326; first switch after threshold <10^401 (base 2), <10^727 (base 10)
+BC-20: Bruiltet h>=10^79, mu<=10^151, B' scale=10^330; first switch after threshold <10^409 (base 2), <10^739 (base 10)
+Roster: 11 exact prefixes; pi/e enclosed independently; published pi and ln 2 rounding and source substitutions checked
+CC-74: strict support inequalities, binary excess constant and Ringer E.2 scale checked
+Register: 39 source rows, status counts and every generated reverse link match the base TOML
+CC-73, CC-74, BA-324, the benchmark roster and source page preserve the three identities and onset scope
+F4 exact replay passed

@@ -1,0 +1,74 @@
+diff --git a/scripts/portal.py b/scripts/portal.py
+index 8d85eb0..d623174 100644
+--- a/scripts/portal.py
++++ b/scripts/portal.py
+@@ -44,6 +44,7 @@ from urllib.parse import unquote
+ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+ import check_external_inputs as external  # noqa: E402  (register of preprint sources)
+ import lean_units  # noqa: E402  (build units of the Lean library)
++import reader_digest  # noqa: E402  (docs/digest/, the reader digest)
+
+ ROOT = pathlib.Path(__file__).resolve().parent.parent
+ REPO = "https://github.com/eldernos/MathematicsResearch"
+@@ -2332,6 +2333,7 @@ def derived(refresh_checkpoint: bool):
+         "docs/data/checkpoint.json": json.dumps(ckpt, indent=1) + "\n",
+     }
+     files.update(build_constants(results))
++    files.update(build_digest_pages(results, papers, manifest, sources, groups, phases))
+     files.update(build_superseded_notices())
+     for folder, p in card_folders(phases).items():
+         files[f"{folder}/README.md"] = build_phase_card(folder, p, results)
+@@ -2355,8 +2357,22 @@ def derived(refresh_checkpoint: bool):
+     return files
+
+
++def build_digest_pages(results, papers, manifest, sources, groups, phases):
++    """docs/digest/: the reader digest (scripts/reader_digest.py), from each record's `blurb`."""
++    c_data, f_data = load_benchmarks()
++    return reader_digest.build_digest(
++        results, groups, phases,
++        resolve=lambda name: resolve(name, manifest),
++        provisional=lambda r: provisional_text(r, sources),
++        paper_of=lambda rid: paper_of(rid, papers),
++        benchmarks=reader_digest.benchmark_records(c_data, f_data))
++
++
+ def cmd_build(_args):
+-    for path, text in derived(True).items():
++    files = derived(True)
++    for path in reader_digest.remove_stale(files, ROOT):
++        print(f"removed {path}")
++    for path, text in files.items():
+         p = ROOT / path
+         if not p.exists() or p.read_text(encoding="utf-8") != text:
+             p.parent.mkdir(parents=True, exist_ok=True)
+@@ -2520,6 +2536,9 @@ def check_registry(errors, warnings):
+         for s in r.get("figures", []):
+             if s not in figures:
+                 errors.append(f"{where}: unknown figure {s}")
++        if "blurb" in r:
++            for problem in reader_digest.validate_blurb(r["blurb"], r.get("title")):
++                errors.append(f"{where}: blurb {problem}")
+         for text_field in ("statement", "scope"):
+             bad = re.findall(r"\\(?:operatorname|substack|text|mathrm\{[^}]*\}\s*\\|begin|newcommand|def)\b",
+                              r.get(text_field, ""))
+@@ -2857,6 +2876,11 @@ def cmd_check(args):
+             errors.append(f"{path} is stale. Run python3 scripts/portal.py build")
+     ids = check_registry(errors, warnings)
+     registered = load_registry()[0]
++    errors.extend(reader_digest.check_digest(
++        {p: t for p, t in files.items() if p.startswith(reader_digest.DIGEST_DIR + "/")},
++        registered, load_groups(), load_phases(), root=ROOT, strict=args.strict_blurbs))
++    errors.extend(f"{path}: stale generated page. Run python3 scripts/portal.py build"
++                  for path in reader_digest.stale_files(files, ROOT))
+     check_index_fields(registered, errors)
+     check_group_leading(registered, errors)
+     check_phases(ids, errors)
+@@ -2914,6 +2938,7 @@ def main(argv=None):
+     c = sub.add_parser("check")
+     c.add_argument("--strict", action="store_true", help="fail on missing manuscript files")
+     c.add_argument("--skip-figures", action="store_true")
++    c.add_argument("--strict-blurbs", action="store_true", help="fail when a result has no blurb")
+     l = sub.add_parser("link")
+     l.add_argument("id")
+     l.add_argument("--commit")
