@@ -22,14 +22,20 @@ here. Cross-model review is not independent human peer review.
 3. **The logarithm theorem is not a corollary of his statements.** His theorems
    concern π and the lemniscate period. Logarithms need moving multiplicative
    centres, and the event counted in Phase 87 is stronger than a digit change.
-   We found no earlier quantitative count for a logarithm of a rational number.
+   We found no earlier instance of this quantitative superlogarithmic
+   lower bound for the specified interior event for rational logarithms.
+   [Phase 86](../../phase86/Logarithm/Literal.md) already gives a
+   logarithmic count for ln 2 and a conditional superlogarithmic one.
+   [Bugeaud and Kim, Theorem 2.2](https://irma.math.unistra.fr/~bugeaud/travaux/compllogdef.pdf#page=7)
+   count distinct factors for a family of logarithms. That statistic
+   differs from occurrences in a prefix. See the [source comparison](../../../reviews/phase88/G-priority.md).
 4. **The qualitative digit consequence for logarithms is also earlier.**
    Krisman proved on 4 December that the number of digit changes of such a
    logarithm exceeds every multiple of log *N*, in every integer base.
 
 **Attribution correction.** The
 overlap concerns attribution and the description of novelty. It does not
-refute the logarithm argument. Details are [below](#editorial-recommendation-for-counts).
+refute the logarithm argument. Details are [below](#attribution-and-scope).
 
 ## Sources and dates
 

@@ -2,7 +2,7 @@
 
 **Kernel-verified.** The terminating [selector](../../../NormalityChecker/Phase88JointBin.lean) `jointLabels` gives a function λ on positive odd indices. Let $S$ be the positive odd indices $m$ with $\lambda(m)=0$. Define
 
-$
+$$
 X=\sum_{m\in S}\frac{2}{m3^m},
 \qquad E(t)=\exp(2\pi i t).
 $$
@@ -28,7 +28,7 @@ theorem cubic_normal (b : ℕ) (hb : 2 ≤ b) (c d e : ℤ) (h : c ≠ 0 ∨ d �
     NormalIn b ((c : ℝ)*X + (d : ℝ)*X^2 + (e : ℝ)*X^3)
 ~~~
 
-**Scope of the conversion.** The three modules here prove the mixed Fourier limits and the one-dimensional word laws, including `linear_normal`, `square_normal` and `cube_normal`. The separate multidimensional Weyl implication takes vanishing averages for all nonzero integer vectors to limiting volume for every half-open box of fractional parts. Applied to the pair or triple, the character is unchanged by taking fractional parts. For simultaneous words with lengths $k_i$ and values $v_i$, use the product of intervals $[v_i/b^{k_i},(v_i+1)/b^{k_i})$, giving frequency $b^{-\sum_i k_i}$. This last deduction is stated here on paper, separately from the three-module audit.
+**Scope of the conversion.** The three modules here prove the mixed Fourier limits and the one-dimensional word laws, including `linear_normal`, `square_normal` and `cube_normal`. The separate multidimensional Weyl implication takes vanishing averages for all nonzero integer vectors to limiting volume for every half-open box of fractional parts. Applied to the pair or triple, the character is unchanged by taking fractional parts. For simultaneous words with lengths $k_i$ and values $v_i$, use the product of intervals $[v_i/b^{k_i},(v_i+1)/b^{k_i})$, giving frequency $b^{-\sum_i k_i}$. The [assembly](Assembly.md) verifies this deduction in Lean. Before shell 216 the label menu is a singleton. Thus all odd slots below $3^{216}$ go into the sum and the omitted tail is at most $9/(4\cdot3^{216}3^{3^{216}})$. See the [type review](../../../reviews/phase88/AE-types.md). An extremely long shared prefix with ln 2 cannot transfer the limiting frequencies.
 
 [LS-44](../../phase85/Efficient/README.md) already gives stronger rational-image conclusions on paper for a different program. [Phase 85 Mixed](../../phase85/Mixed/README.md) uses shared labels across several sources. [Bin](../../phase86/Deterministic/README.md) and [SquareBin](../../phase87/Nonlinear/Square.md) formally handle linear patterns and a square respectively. This proof adapts SquareBin's score, history and prefix argument to a single cubic menu. No equality with any earlier selector is assumed. No claim follows for the full logarithm, any unchanged benchmark or polynomial running time.
 

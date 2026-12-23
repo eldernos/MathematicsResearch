@@ -41,8 +41,8 @@ PDF SHA-256 values for reproduction
 
 | Copy | SHA-256 |
 | --- | --- |
-| ?, Hexagon v1 | `8d6a6f9cd005288da5b3e27ea5eb41446e50399a5952e3277ccfef5095955a34` |
-| ?, Zenodo v1 | `804f85461b193f2da3d69315c986d2aa80d2e66b9e18834221369e9b9591652a` |
+| π, Hexagon v1 | `8d6a6f9cd005288da5b3e27ea5eb41446e50399a5952e3277ccfef5095955a34` |
+| π, Zenodo v1 | `804f85461b193f2da3d69315c986d2aa80d2e66b9e18834221369e9b9591652a` |
 | Lemniscate, Hexagon v1 | `505eeaedf984e1e3d38a9824bf9c74b729d5595acfbd8fc65dd65b263bc0e227` |
 | Lemniscate, Zenodo v1.0.0 | `ed3a88617ee43713ed5c92c30976720bff5ae6ede71571edf5a42779c2eceb9c` |
 | Lemniscate, Zenodo v1.0.1 | `d6e7832f00e16f92ca42f51392e9419f395d5b4f8d88c658f6890871b5fbae35` |

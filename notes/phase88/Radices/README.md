@@ -1,5 +1,7 @@
 # Quantitative exclusion and discrepancy for real rational logarithms
 
+The [common-fibre proof](SharedFibre.md) improves the rate below using a smaller spacing cost.
+
 **Paper proof.** Fix distinct positive integers $a,c$, and integers $A,B,Q$ with $A\ne0$ and $Q>0$. Write $\ell=\log(a/c)$ and $x=(A\ell+B)/Q$. This includes every nonzero rational linear combination of real logarithms of positive rationals plus a rational constant. To see this, clear the coefficient denominators and multiply the resulting integer powers of the rational arguments. All logs without a subscript are natural.
 
 For $b\ge2$, write $z_n=\{b^n x\}$, $\kappa_b=1/(b+1)$, and call $n$ a hit if $\|(b-1)b^n x\|\ge\kappa_b$, where $\|u\|$ is distance to the nearest integer. Let $D_N(x;b)$ be extreme interval discrepancy on the first $N$ points $z_0,\ldots,z_{N-1}$, using half-open intervals in $[0,1)$. Put $F(N)=(\log N)^{5/4}/(\log\log N)^{3/4}$ for large $N$.

@@ -1,6 +1,6 @@
 # Paying for codimension with the full spread of bases
 
-**Paper argument for independent review.** The normal-space comparison
+**Paper proof. See the [independent reconstruction](../../../reviews/phase88/B-spread.md).** The normal-space comparison
 in [Frequency §3](../../phase87/Visits/Frequency.md) holds for every
 transverse pair. [Darling's Lemma 2](https://hexagonmath.org/pdf/2612.03143v1#page=3)
 uses a basis exchange to work with successive ratios. We compare
@@ -142,3 +142,22 @@ $N^{-A}$ this gives order $L^{3/2}/(\log L)^2$. For tolerance
 $2^{-N^\delta}$ it gives order $\sqrt L/\log L$ when
 $0<\delta<\rho<1$. Neither a linear tolerance exponent nor a
 positive frequency follows from this calculation.
+
+## Short terminal windows
+
+Write $T=L^{2/3+\eta}$ for fixed $0<\eta<1/3$. Take
+$P=\lceil N e^{-T}\rceil$, $y=N e^{-2T}$, and the least depth $r$
+with $2^r\ge y$ (increase it by a fixed amount if needed for the
+product error). The [moving-level argument](Packing.md) has
+$r=O(L)$ and $\log D=O(2^r)$ for its common multiplier.
+Choose $d=\lfloor\lambda\sqrt T/\log T\rfloor$. Then
+$U_d(1+\log D)\le\exp(O(\sqrt T))O(y)=o(P)$, and the other
+cutoff of order $d(2^r+r+1)$ is also $o(P)$. The logarithmic
+length is $T-o(1)$, of which the common enlarged cover consumes
+at most $T/2$ for small enough fixed $\lambda$. The short strings
+therefore give $H_r+1\gg Td/(r+1)\gg L^{3\eta/2}/\log L$.
+This diverges, so the same order holds for the hit count alone
+with tolerance $2^{-y}$. The proof needs the smaller first cutoff
+as well as the smaller separation. It applies unchanged with
+[Gaussian centres](../Radices/SharedFibre.md), since fixed affine
+denominators add only constant logarithmic losses.

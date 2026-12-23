@@ -1,5 +1,7 @@
 # From joint Weyl sums to boxes and paired words
 
+The [assembly](Assembly.md) now supplies the Fourier hypotheses for the actual cubic selector.
+
 **Kernel-verified, conditional on the Fourier input.** Let *u* and *v* be any two real sequences. Suppose that for every pair of integers (*h*, *k*) other than (0, 0)
 
 ```math

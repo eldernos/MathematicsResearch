@@ -1,6 +1,6 @@
 # A common fibre for π and a uniform digit bound
 
-**Paper proof for review.** Put $G(N)=(\log N)^{3/2}/\log\log N$.
+**Paper proof. See the [independent reconstruction](../../../reviews/phase88/D-fibre.md).** Put $G(N)=(\log N)^{3/2}/\log\log N$.
 Let $x$ be a fixed nonzero real number for which
 $\exp(\gamma x)$ is Gaussian rational for some fixed nonzero Gaussian
 integer $\gamma$. The cases of interest are
@@ -77,6 +77,15 @@ impossible for $m=1$. Otherwise take nested components of their zero
 sets, through the curve, at the thresholds
 $j\sigma T/(m+2)$ for $0\le j\le m+2$. Two consecutive components
 agree since their dimensions are between one and $m-1$.
+Indeed the auxiliary polynomial is nonzero **on the fibre**, having
+been chosen in its polynomial ring, and belongs to every defining
+system. Thus no component is the full fibre. Start at the last
+system with a component containing the curve, then take a component
+of each preceding system containing the one just chosen. At a repeat,
+all derivatives of the preceding equations of additional cost at most
+$\sigma T/(m+2)$ vanish on the common component by commutation.
+The transverse isolated intersection is taken there at a general
+point, away from the other components, exactly as in (5).
 
 All positive coordinates vary on this component because it contains
 the curve. In the normal quotient at a general smooth point, **no
@@ -91,6 +100,26 @@ by costs still gives a ratio greater than $(R\theta)^k$,
 contradicting (5). This proves (6) for every curve. Its passage to
 the blow-up and the jet map is unchanged. The centres are distinct
 as points, including on the common fibre.
+
+Here are details of the final passage. The resulting (6) sums over
+branches at all centres, even on a repeated fibre. Choose a common
+multiple $M_0$ with $M_0/w_i,M_0/v_i$ integral for all coordinates.
+Embed by monomials of weight at most $M_0$ as in Frequency §3. At
+each distinct point prescribe the ideal of the pure local powers
+of exponents $M_0/v_i$ in the translated logarithmic coordinates
+(truncate the logarithm modulo $t^{M_0/v_0}$). These local ideals have disjoint supports,
+since even two points with identical $Y$ differ in the additive
+coordinates. They define one ideal, of order $M_0h_P$ on each
+branch. On its blow-up the pullback $A$ of the hyperplane class
+and the exceptional divisor $E$ therefore satisfy nefness of
+$A-(1+\sigma)E$ by (6), relative ampleness on contracted curves
+and avoidance of the centres at infinity. As $b'A-E$ is ample for
+large $b'$, $A-E$ is ample. The projection and vanishing argument
+of [Frequency §3](../../phase87/Visits/Frequency.md) now gives
+all classes modulo the $n$th ideal power for large $n$. This
+suffices for all jets of weight strictly below $nM_0$, because
+every monomial in that power has at least that weight. No map
+separating the points by $Y$ alone occurs in this argument.
 
 ## Arithmetic of the minor
 
@@ -170,6 +199,11 @@ and $d=\lfloor\lambda\sqrt{\log N}/\log\log N\rfloor$ with
 sufficiently small fixed $\lambda$. The cutoff is below $P$ uniformly
 and the total cost of disjoint long quiet runs is at most a quarter of
 $\log N$ for large $N$. Short runs each cost at most $2/d$.
+Indeed the enlarged intervals cost at most $m\log(40R)$ here,
+regardless of where the first and last exceptional tuples occur.
+Writing $L=\log N$, this is at most $C\lambda^2 L$ with an absolute
+constant for all sufficiently large $N$. The fixed affine cutoff
+is absorbed since $\log_b(|Qu|(b-1))\le1+\log_2|Qu|$.
 Thus before $N-1$ there are $\gg G(N)$ hits of
 $\|(b-1)b^nz\|\ge1/(b+1)$ in every base, with common constants.
 Each forces a digit change by the repeated-pair calculation there.

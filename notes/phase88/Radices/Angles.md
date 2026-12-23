@@ -1,5 +1,7 @@
 # Radix discrepancy for π and arctan(1/2)
 
+These are comparison routes. The [independent common-fibre proof](SharedFibre.md) gives a stronger asymptotic result for both numbers without the two preliminary inputs.
+
 Let \(D_N(x;b)\) be the extreme discrepancy over half-open intervals of the orbit points \(\{b^n x\}\), \(0\le n<N\). All logarithms are natural unless marked otherwise. Write \(F(N)=(\log N)^{5/4}/(\log\log N)^{3/4}\) for large \(N\).
 
 | Number and scope | Lag-one event | Prefix count | Gap from maximal discrepancy | Evidence and uniformity |

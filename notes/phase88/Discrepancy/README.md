@@ -1,5 +1,7 @@
 # A quantitative gap from maximal radix discrepancy
 
+See the [Lean implication](Lean.md) and the [stronger arithmetic application](../Radices/SharedFibre.md). The earlier budget below is sufficient for the original target.
+
 **Paper proof.** Let $D_N(x;b)$ be the supremum, over half-open intervals in
 $[0,1)$, of the absolute difference between the interval length and the fraction
 of the $N$ points $\{b^n x\}$, $0\le n<N$, lying in it. Set $L=\log N$,
@@ -81,14 +83,14 @@ observation time. The same proof bounds each finite interval in a
 hypothetical infinite quiet tail, contradicting unbounded log length.
 [CC-79, §5, (13)–(14)](../../phase87/Visits/Frequency.md#5-packing-disjoint-waits-and-deriving-1)
 
-For $x=\log s$, CC-86 changes the centers and charges the extra integer and analytic factors in
+For $x=\log s$, CC-80 changes the centers and charges the extra integer and analytic factors in
 CC-79's determinant. Its exception theorem still holds for the fixed
 multiplier $D=131070$ of depth three, at all sufficiently large $d$ depending
 on $s$. The packing above uses only this theorem and the unchanged binary
 quiet-run identity. It therefore gives (1), including the crossing gap,
-with $C=17$ for each $s$ and $E(d)\ll_s d^4(\log d)^3$. CC-86's stated
+with $C=17$ for each $s$ and $E(d)\ll_s d^4(\log d)^3$. CC-80's stated
 count by itself would not establish this excess estimate.
-[CC-86](../../phase87/Visits/RationalLogs.md#changing-the-centres)
+[CC-80](../../phase87/Visits/RationalLogs.md#changing-the-centres)
 
 **Choosing $d$.** For any $E$, choose an admissible integer $d=d(N)$ with
 $E(d)\le T/2$ and $C/d\le T/4$. Then (2) gives $M\ge T/(4(K/P+C/d))$.
@@ -192,7 +194,7 @@ version, an upper bound on $n_1$. No numerical onset is certified here.
 ## 3. Separate extraction using only a relative-gap tail bound
 
 The CC-79 tail bound is $\#\{j\le J:g_j>e n_j\}\ll_s e^{-5}\log^3(2/e)$, uniformly in $J$ and
-$0<e\le1$. For CC-86 it follows by the same conversion from (1), taking
+$0<e\le1$. For CC-80 it follows by the same conversion from (1), taking
 $17/d\le\log(1+e)/2$ and charging each such gap at least half
 $\log(1+e)$. Consider this tail bound and a uniform bound $\ell_j\le L_0$
 as the inputs to a separate selection proof. Both hold at the pin. A tail
@@ -228,7 +230,7 @@ exceptional gap.
 
 ## 4. Uniform arithmetic input for rational logarithms
 
-The following specialization reuses CC-79 §§3–4 and CC-86's rational
+The following specialization reuses CC-79 §§3–4 and CC-80's rational
 centers. For $\xi=\log s$, $s>0$ rational and $s\ne1$, put
 
 ~~~math
@@ -251,7 +253,7 @@ radix $b$. The following changes justify that uniformity.
   supplies its first weight bound and the estimate
   $(1+\log D+\log K_0)/w_*=O(t_0^{10})$, with $K_0$ the number of centers.
   The rank and simplex counts use those weights after the tuple is fixed.
-- In the integer determinant of CC-79 §4, keep the row scaling of CC-86
+- In the integer determinant of CC-79 §4, keep the row scaling of CC-80
   for $s=a_s/b_s$, namely the factors $b_s^{j h_*}$ with
   $h_*=\lfloor H/w_0\rfloor$. Then $a_s^{jh}b_s^{j(h_*-h)}$ is integral.
   Every nonzero multilinear term has distinct labels, and at least
@@ -265,12 +267,12 @@ radix $b$. The following changes justify that uniformity.
   factors of $b$ shared with $D$ or $a_s b_s$. No cancellation or coprimality is
   needed. Undoing the scaling cancels the row exponents and incurs the
   same column loss $H(1+\log D/w_*)$ per column. The extra rational-center
-  cost in (11) is at most $K_0\log b_s/w_0$ as in CC-86.
+  cost in (11) is at most $K_0\log b_s/w_0$ as in CC-80.
 - In CC-79's analytic upper bound the signed errors obey
   $|j(p_i/q_i-\xi)|\le K_0 e^{\nu-\nu w_i}$, by the rounding estimate.
   The exact identity is $e^{j\xi+\log(1+t)}=s^j(1+t)$. With radius
   $4(1+|\xi|)K_0$ the geometric decay of the coefficient expansion and
-  both collision counts hold with the bounds of CC-86. The center costs
+  both collision counts hold with the bounds of CC-80. The center costs
   are $o(t_0^2)$ for fixed $s$, uniformly in $D,b$ by the previous weight
   bounds. For any particular tuple the degree limit is taken with all
   weights and centers fixed. This limit needs no estimate uniform in the
