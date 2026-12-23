@@ -1,6 +1,6 @@
 # Arithmetic tests on seven actual constants
 
-The certified binary prefixes give a discrepancy envelope at every later cutoff for all seven constants. For *e*, √2 and φ, an explicit run cap also adds a growing contribution from after the certified prefix. The new envelope has finite-cutoff content. Its discrepancy deficit still tends to zero as a lower bound, and the tests leave positive lower transition density open for all seven constants.
+The certified binary prefixes give a discrepancy envelope at every later cutoff for all seven constants. The original three growing suffix bounds below are complemented by [explicit deadlines for all seven](Deadlines.md) and the [independent review](../../../reviews/phase89/EFH.md). The new envelope has finite-cutoff content. Its discrepancy deficit still tends to zero as a lower bound, and the tests leave positive lower transition density open for all seven constants.
 
 Sources and comparisons are pinned to `44e76ecf6e7057de095171fda54229e70e298da3` (tree `045d59237d26884a4271377d211244062034fa08`). The catalogue was unavailable to the coordinator, so catalogue coverage is unknown. The tables use repository results at that pin and the cited published comparisons. There is no priority claim. Cross-model review is not independent human peer review.
 

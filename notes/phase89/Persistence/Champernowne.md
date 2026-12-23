@@ -1,5 +1,7 @@
 # Initialized discrepancy bounds for Champernowne concatenation
 
+The [signed calculation](Profile.md) sharpens the binary application. The [initialization review](../../../reviews/phase89/CG.md) shows that the coarse 1/9 cap below follows without the histogram. Complete widths have no incomplete cycles, so the term Q for those widths can be set to zero in (1). The positive contribution from a better initial bound in (3) decays like 1/M. For a history that is arbitrary before the given succession rule starts, the seed supplies essential additional information. For the original number the seed is itself computed from the rule. See also [Schiffer](https://doi.org/10.4064/aa-47-2-175-186).
+
 **Paper proof.** Fix an integer $b\ge2$. The generating rule concatenates the ordinary base-$b$ expansions of the positive integers in increasing order with no zero padding, starting at 1. Let $x_b$ have this fractional expansion. It is the canonical expansion since there are infinitely many zeros. Let $T_0=0$ and let $T_r=\sum_{i=1}^r i(b-1)b^{i-1}$, the number of digits through the end of all width-$r$ integers. Write $r(n)$ for the unique width with $T_{r(n)-1}\le n<T_{r(n)}$. The arithmetic identity used below is succession of consecutive integers in each width, including their *actual* residues and the next width at a carry. All bounds apply to the same expansion and use no normality assumption.
 
 ## Centered counts in arbitrary start ranges
