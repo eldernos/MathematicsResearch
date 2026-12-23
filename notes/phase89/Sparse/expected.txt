@@ -1,0 +1,11 @@
+shell jumps down/same/up: 5/122/125
+independently enumerated isolated ones at six seam shells: 18
+geometry pairs including B=1 and off-lattice offsets: 1458
+propagation pairs and both residual-tail endpoints: 44
+prefixes (length, ones, changes, nonzero windows): [(131071, 0, 0, 16), (131072, 1, 1, 17), (131073, 1, 2, 18), (262144, 2, 3, 36), (262145, 2, 4, 38), (270000, 2, 4, 38)]
+finite discrepancy gap: 5/12, lower bound: 31/256
+saturation fixture (m, d, h, D, starts): (20, 64, 8, 3, 524288)
+balanced order-two prefix and forced zero window: 4096/65
+finite shifted-grid endpoint checks: 162
+strict Phase 88 and rescaled leading constants: passed
+all-lattice exception (v, D, d): (131072, 4294967295, 2)
