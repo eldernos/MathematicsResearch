@@ -1,0 +1,4 @@
+carry: half-open ties, both signs, and equality failure
+initialization: ln 2 and pi, two enclosures each, four signed shifted starts
+jets: spread and coloop controls, repeated fibre, exact 1/2 denominator, mixed margin
+shell: one-bit defect versus parity-free control, propagation and endpoint floors
