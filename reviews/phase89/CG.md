@@ -85,7 +85,7 @@ The histogram comes from the closed count for complete widths and uses the same 
 
 Each tail agrees with the first N₀+7 digits, so it has the same histogram and the same valid e₀.
 
-1. **Zeros forever.** At least N₀−7 of the first 2N₀ orbit points are zero, so D_{2N₀} ≥ (N₀−7)/(2N₀) ≈ 0.5. Recurrence (2) would allow only about 0.057. This confirms the note. The same lower-bound test already exceeds (3) after about 0.0525·N₀ further starts.
+1. **Zeros forever.** At least N₀−7 of the first 2N₀ orbit points are zero, so D_{2N₀} ≥ (N₀−7)/(2N₀) ≈ 0.5. Recurrence (2) would allow only about 0.080. This confirms the note. The same lower-bound test already exceeds (3) after about 0.0525·N₀ further starts.
 2. **Increasing integers with gaps.** After width 64, concatenate in order only the multiples of 2^{⌊r/2⌋} in each width r ≥ 65. The first is 2⁶⁴, so the lookahead agrees. Every block is an ordinary integer expansion and the blocks increase. The trailing ⌊r/2⌋ digits of each block are zero and later widths eventually dominate the prefix, so every fixed zero word has lower frequency at least 1/2. Hence limsup D_N ≥ 1/2. The proof fails where it should: these integers do not run through residue cycles. Correct width, order and carry format are therefore not enough. Consecutive succession is the essential field.
 3. **Late collapse.** Follow the true expansion through T_{64+J}, then append zeros. For any fixed J this passes every check confined to that range. Verifying (2) at finitely many scales cannot replace its proof.
 
