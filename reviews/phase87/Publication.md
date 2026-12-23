@@ -1,6 +1,6 @@
 # Phase 87 · Public record reconciliation
 
-**Five existing records confirmed.** On 23 December 2026 UTC, public version pages and both canonical and explicit v1 PDF links matched the respective copies byte for byte. The table uses platform dates. The third column is the platform setting. Each PDF prints CC BY 4.0.
+**Five existing records confirmed.** On 23 December 2026 UTC, public version pages and both canonical and explicit v1 PDF links matched the respective copies byte for byte. The table uses platform dates. The third column is the platform setting. Four PDFs print CC BY 4.0. The reciprocal-prime PDF has no printed license line. Its CC BY 4.0 entry describes the platform setting only.
 
 | Paper as titled in the PDF | Date | Platform setting | Public v1 PDF SHA-256 |
 | --- | --- | --- | --- |

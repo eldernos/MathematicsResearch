@@ -66,7 +66,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_registry_does_not_overwrite_roster_classifications(self):
         # The roster says normality of pi, ln 2, e and sqrt 2 is open in every base: no row here may claim an exact
-        # limiting frequency for them, and the binary rows rest on irrationality or a logarithmic count only.
+        # limiting frequency for them, and even a superlogarithmic count need not imply positive frequency.
         for c in ("π", "ln 2", "e", "√2"):
             for e in DATA["occurrence"]:
                 if e["constant"] == c:
@@ -92,7 +92,16 @@ class RegistryTests(unittest.TestCase):
                     self.assertEqual(e["evidence"], "Open")
 
     def test_evidence_of_selected_rows(self):
-        self.assertEqual(find(DATA, "ln 2", 2, "every digit")["evidence"], "Kernel-verified")
+        log2 = find(DATA, "ln 2", 2, "every digit")
+        self.assertEqual(log2["evidence"], "Paper proof")
+        # Preserve both the earlier kernel result and the stronger paper count.
+        for rid in ("CC-05", "CC-79", "CC-80"):
+            self.assertIn(rid, log2["registry_ids"])
+            self.assertIn(rid, log2["strongest_lower_count"])
+        self.assertIn("Kernel-verified", log2["gap_bounds"])
+        self.assertIn("5/4", log2["strongest_lower_count"])
+        self.assertIn("3/4", log2["strongest_lower_count"])
+        self.assertIn("little-o", log2["gap_bounds"])
         self.assertEqual(find(DATA, "α₂,₃", 20)["evidence"], "Paper proof")
         self.assertEqual(find(DATA, "α₂,₃", 40)["registry_ids"], ["GF-365", "GF-414", "GF-415", "GF-418"])
         self.assertEqual(find(DATA, "α₃,₅", 6)["registry_ids"], ["GF-365", "GF-414", "GF-418"])
