@@ -323,3 +323,15 @@ public import NormalityChecker.Phase88JointBin
 public import NormalityChecker.Phase88JointNormal
 public import NormalityChecker.Phase88JointResidual
 public import NormalityChecker.Phase88JointWords
+public import NormalityChecker.Phase89Certificate
+public import NormalityChecker.Phase89CertificateControls
+public import NormalityChecker.Phase89JointBin
+public import NormalityChecker.Phase89JointNormal
+public import NormalityChecker.Phase89JointPolynomial
+public import NormalityChecker.Phase89JointResidual
+public import NormalityChecker.Phase89JointWords
+public import NormalityChecker.Phase89Persistence
+public import NormalityChecker.Phase89PersistenceBinary
+public import NormalityChecker.Phase89SparseControls
+public import NormalityChecker.Phase89SparseDistance
+public import NormalityChecker.Phase89SparseParity
