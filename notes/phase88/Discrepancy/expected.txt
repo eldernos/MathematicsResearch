@@ -1,0 +1,4 @@
+clock partitions (greedy and grid, exact ratios): 32256
+radix-window configurations (both signs, exact fractions): 2380
+controls: cutoff crossing, clustered hits, single spike, parity, dyadic wrap, wrong arcs, quiet equality
+PASS finite checks
