@@ -1,0 +1,3 @@
+witness floor: equality, successor, shortened run and step-four cases
+depth rounding: equality, first failing precision and five level bounds
+binary orbit: two separated witnesses, no third, occupied product above 8 of 9
