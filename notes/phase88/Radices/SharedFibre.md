@@ -87,6 +87,18 @@ $\sigma T/(m+2)$ vanish on the common component by commutation.
 The transverse isolated intersection is taken there at a general
 point, away from the other components, exactly as in (5).
 
+For the local degree bound in (5), homogenizing the $k$ generic
+linear combinations after the power substitution may give excess
+components elsewhere. By Fulton, *Intersection Theory*, second
+edition, §8.4 and Corollary 13.1, the sum of the isolated intersection
+multiplicities is bounded by the product of the hypersurface degrees.
+Indeed projective space has globally generated tangent bundle by the
+Euler sequence, so the other distinguished components contribute
+nonnegative degrees. At the isolated affine point the $k$ equations
+form a regular sequence in a regular local ring of dimension $k$,
+so the multiplicity is the local length. This is sufficient in both
+versions of the transverse comparison.
+
 All positive coordinates vary on this component because it contains
 the curve. In the normal quotient at a general smooth point, **no
 coordinate direction is a coloop**. Otherwise the corresponding

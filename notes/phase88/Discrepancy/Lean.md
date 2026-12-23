@@ -90,3 +90,13 @@ replays exited successfully. The audit printed 11 theorem
 types and checked 17 axiom sets, each containing only `propext`,
 `Classical.choice` and `Quot.sound`. The SHA-256 of the audit output was
 `d8c2560fd2a83d0775fdf0b04a57c54cb225c2e55cd4fea0cce700f89fb684ca`.
+
+## Reviewed sources
+
+The [type audit](../../../reviews/phase88/AE-types.md) records the Lean blobs. In the single-spike control the numerical bound comes from the long-arc term. These are the SHA-256 hashes of the repository sources with LF line endings.
+
+- Phase88Discrepancy.lean · 38e362f47d718a96fb11e5354cc9229a72e58741122f9962fda3fb224239cadc
+- Phase88DiscrepancyControls.lean · 070d2fcbce4c538ef6e9d4238025725685ba09a569ec8f4a4302763c74d1e50f
+- Phase88DiscrepancyExtraction.lean · 92a506fb4fca3132a65fda0a552cfbbae63376d7ddfa2b2b629745e8d0911d01
+- Phase88DiscrepancyRate.lean · fed7d36e158042eccded3fb8e78ad45652f5694f10ec9bd4e33c013c01a13545
+- Phase88DiscrepancyTransfer.lean · 3c606ad1cc3fe1c57dae386f6e3325ece6c8a4c37ec96ef1a86f633ca7e9f815

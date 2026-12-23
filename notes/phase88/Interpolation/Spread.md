@@ -143,6 +143,16 @@ $2^{-N^\delta}$ it gives order $\sqrt L/\log L$ when
 $0<\delta<\rho<1$. Neither a linear tolerance exponent nor a
 positive frequency follows from this calculation.
 
+The binary levels have a useful classical description. Write
+$P_{r+1}(z)=\prod_{i=0}^r(1-z^{2^i})$. Its coefficient at $z^j$,
+$0\le j<2^{r+1}$, is minus one to the power of the binary digit sum
+of $j$. By the finite product formula,
+$c_r=1/2-P_{r+1}(1/2)/(4(1-2^{-2^{r+1}}))$. Expanding the geometric
+denominator shows this is the periodic repetition of the first
+$2^{r+1}$ binary Thue–Morse digits. For example $c_3=106/257$.
+The levels converge to the Thue–Morse constant. The arithmetic
+count concerns visits near these levels, not their construction.
+
 ## Short terminal windows
 
 Write $T=L^{2/3+\eta}$ for fixed $0<\eta<1/3$. Take
