@@ -1,0 +1,11 @@
+midpoint, one-sided runs, odd gap, boundary cycle and 20 height identities pass
+depth 0 length with leading left 2 runs 1 1
+depth 1 length with leading left 3 runs 1 1 1
+depth 2 length with leading left 5 runs 1 1 1 1
+depth 3 length with leading left 9 runs 1 1 1 1 1
+depth 4 length with leading left 17 runs 1 1 1 1 1 1
+depth 5 length with leading left 33 runs 1 1 1 1 1 1 1
+nonempty prefixes by depth 1434 1476 1477 1478 1478 total 7343
+nu 6 C 95/24 32 terminal and rounded bounds pass
+nu 357455391/100000000 C 301831991464888643/56283278354962881 32 terminal and rounded bounds pass
+nu 8 C 175/48 32 terminal and rounded bounds pass
