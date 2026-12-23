@@ -97,6 +97,16 @@ modules = [
   "Phase86DetFourier",
   "Phase86DetNormal",
   "Phase86DetControls",
+  "Phase87Nonlinear",
+  "Phase87NonlinearBlocks",
+  "Phase87NonlinearExamples",
+  "Phase87Reconstruction",
+  "Phase87SquareBin",
+  "Phase87SquareMean",
+  "Phase87SquareMesh",
+  "Phase87SquareNormal",
+  "Phase87SquareResidual",
+  "Phase87SquareTail",
 ]
 
 [[unit]]
@@ -128,6 +138,7 @@ modules = [
   "PolylogGrowth", "ShadowCancellations", "ShadowDenominator", "ShadowGrowth",
   "StrideDenominatorRate", "StridedLogarithm", "StrideResidueReturns", "TransitionWindows",
   "TypicalShadow", "WeightedLambertIdentities", "WindowShadow",
+  "Phase87Visits",
 ]
 
 [[unit]]
@@ -160,7 +171,11 @@ modules = [
   "Phase73Graph", "Phase73Recurrence", "Phase73Results", "Phase73Sharp",
   "Phase73Transfer", "Phase74Allocation", "Phase74Blind", "Phase74Grid",
   "Phase74Pair", "Phase75Product", "Phase77Original", "Phase77Score",
-  "Phase77Tag", "Phase78Multipliers", "Phase78PrimeBlocks", "Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer", "Phase80LambertObservables", "Phase80PrimeOrder", "Phase81AnalyticDeform", "Phase81JointTails", "Phase81RatesTransfer", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
+  "Phase77Tag", "Phase78Multipliers", "Phase78PrimeBlocks", "Phase79GridRuns", "Phase79LambertTransfer", "Phase79TailsTransfer", "Phase80LambertObservables", "Phase80PrimeOrder",
+  "Phase87ReciprocalFinite",
+  "Phase87ReciprocalMass",
+  "Phase87ReciprocalPools",
+  "Phase87ReciprocalPrimes", "Phase81AnalyticDeform", "Phase81JointTails", "Phase81RatesTransfer", "PositivePowerRadix", "PositiveSummation", "PowerSumPeeling",
   "PrimePowerGrid", "ProtectedPole", "RadixWidthLaw", "ReciprocalPeriodicity",
   "RepresentationSynthesis", "RetirementDenominator", "SignedBorrowClosure", "SignedLambertAsymmetry",
   "TaylorInnovationTails", "ToeplitzDeterminants",
