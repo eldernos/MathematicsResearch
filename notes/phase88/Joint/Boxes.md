@@ -85,7 +85,7 @@ No registry entry, build-unit assignment, generated file or benchmark status cha
 
 ## Replay on Hail
 
-Base `fa73d60f7b49455953a164a74c8ae4d362bd58f6`. The two Lean files are pinned at `68c88a68d07e315adf13715f0b6eeaebbacc8107`, tree `f29d823a92eaa2c189712b69c8539f6dd5f7ba2c`. The replay used a clean archive of that commit in a private directory with a private copy of the built Phase 87 dependencies. The Lean sources of those dependencies agree with the base. Lean is version 4.36.0. The project-wide `lake build`, `Audit.lean` and `scripts/verify.sh` were not run in this package and remain for integration.
+Base `fa73d60f7b49455953a164a74c8ae4d362bd58f6`. The two Lean files are pinned at `68c88a68d07e315adf13715f0b6eeaebbacc8107`, tree `f29d823a92eaa2c189712b69c8539f6dd5f7ba2c`. The replay used a clean `git -c core.autocrlf=false archive` of that commit, so the two hashes printed below are the committed blobs. A first replay compiled copies whose line endings had been converted to CRLF, with the same outcome apart from those hashes, and this one replaces it. It ran in a private directory with a private copy of the built Phase 87 dependencies. The Lean sources of those dependencies agree with the base. Lean is version 4.36.0. The project-wide `lake build`, `Audit.lean` and `scripts/verify.sh` were not run in this package and remain for integration.
 
 Save the audit as `../audit.lean` and run the following from the checkout root with the dependencies in `.lake`.
 
@@ -185,12 +185,12 @@ example (b : ℕ) (hb : 2 ≤ b) :
     (H _ _ (Phase87Square.square_normal b hb) (Phase87Square.square_normal b hb))
 ```
 
-The replay exited 0. Compilation and the audit used fatal warnings, the 39 declarations of the two modules (including private and generated ones) depend only on the three standard axioms, and both kernel replays passed. The complete output has SHA-256 `f52f9d6145c4b15d20420a0cd0a6c2addf5180d1cdb71b00ea6cdcc9502ab3dc`.
+The replay exited 0. Compilation and the audit used fatal warnings, the 39 declarations of the two modules (including private and generated ones) depend only on the three standard axioms, and both kernel replays passed. The complete output has SHA-256 `7a7118e118ac2d38c60c0115cd96cb830c129d84eead678d777b736dd46b4302`.
 
 ```text
-f04d2fe93a6478d6c9e2cf4c3c7742b8044e05cc
+3e8e41b1494f4991f61505fb3a3de6ec8a2ff252
 Phase88Boxes compiled
-11f11cd409a20646a3f389723340093e5aef9c7b
+bf870cbd8b6ed75de57da845a50d8e4668b2f45d
 Phase88BoxesWords compiled
 Checked 24 declarations in NormalityChecker.Phase88Boxes.
 Checked 15 declarations in NormalityChecker.Phase88BoxesWords.
