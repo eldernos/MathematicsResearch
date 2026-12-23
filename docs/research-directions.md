@@ -1,5 +1,7 @@
 # Research directions after Phase 87
 
+**[Phase 88 dispatch](phase88-dispatch.md)** · Proposed quantitative discrepancy bound, comparison with Darling’s work, tighter return counts, reciprocal-prime irrationality, joint nonlinear normality and effective approximation. The proposed bounds await review.
+
 [Latest evidence](../notes/phase87/Results.md) · [Results digest](digest/README.md) · [Dispatch](phase87-dispatch.md)
 
 1. **Can the actual returns have positive density?** For binary shifts of ln 2 and ln 3, the [logarithmic packing estimate](../notes/phase87/Visits/Frequency.md) bounds the time spent in exceptionally long runs. First try to reduce the cost of the separated approximation cover uniformly in its accuracy. A positive power of the cutoff requires logarithmic cumulative gap growth in the hit index. Positive lower density needs bounded upper mean of the actual gaps. Stop if the argument uses only a finite irrationality measure. Kempner's example rules that out.

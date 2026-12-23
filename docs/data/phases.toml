@@ -2258,6 +2258,6 @@ title = "Phase 87"
 headline = "Superlogarithmic binary returns of rational logarithms, sparse transcendental prime orders, a deterministic normal square in Lean and sharp reconstruction costs."
 review = "review/phases/87.html"
 folders = ["notes/phase87", "reviews/phase87"]
-receipts = []
+receipts = ["reviews/phase87/Verification.md"]
 lean_modules = ["Phase87Nonlinear", "Phase87NonlinearBlocks", "Phase87NonlinearExamples", "Phase87ReciprocalFinite", "Phase87ReciprocalMass", "Phase87ReciprocalPools", "Phase87ReciprocalPrimes", "Phase87Reconstruction", "Phase87SquareBin", "Phase87SquareMean", "Phase87SquareMesh", "Phase87SquareNormal", "Phase87SquareResidual", "Phase87SquareTail", "Phase87Visits"]
 results = ["CC-78", "CC-79", "CC-80", "CC-81", "CC-82", "CC-83", "CC-84", "CC-85", "CC-86", "GF-616", "GF-617", "GF-618", "GF-619", "GF-620", "GF-621", "GF-622", "GF-623", "GF-624", "LS-65", "LS-66", "LS-67", "LS-68", "LS-69", "LS-70", "LS-71", "LS-72", "LS-73"]

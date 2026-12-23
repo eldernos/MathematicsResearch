@@ -1124,7 +1124,7 @@ Simultaneous visits for binary shifts of ln 2, a computable normal partition in 
 
 Superlogarithmic binary returns of rational logarithms, sparse transcendental prime orders, a deterministic normal square in Lean and sharp reconstruction costs.
 
-[notes/phase87](../notes/phase87) · [reviews/phase87](../reviews/phase87)
+[notes/phase87](../notes/phase87) · [reviews/phase87](../reviews/phase87) · [receipt Verification.md](../reviews/phase87/Verification.md)
 
 **Results:** [CC-78](results.md#cc-78) · [CC-79](results.md#cc-79) · [CC-80](results.md#cc-80) · [CC-81](results.md#cc-81) · [CC-82](results.md#cc-82) · [CC-83](results.md#cc-83) · [CC-84](results.md#cc-84) · [CC-85](results.md#cc-85) · [CC-86](results.md#cc-86) · [GF-616](results.md#gf-616) · [GF-617](results.md#gf-617) · [GF-618](results.md#gf-618) · [GF-619](results.md#gf-619) · [GF-620](results.md#gf-620) · [GF-621](results.md#gf-621) · [GF-622](results.md#gf-622) · [GF-623](results.md#gf-623) · [GF-624](results.md#gf-624) · [LS-65](results.md#ls-65) · [LS-66](results.md#ls-66) · [LS-67](results.md#ls-67) · [LS-68](results.md#ls-68) · [LS-69](results.md#ls-69) · [LS-70](results.md#ls-70) · [LS-71](results.md#ls-71) · [LS-72](results.md#ls-72) · [LS-73](results.md#ls-73)
 
