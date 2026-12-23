@@ -1,0 +1,6 @@
+integer minors: bases 2 3 6 8 10; composite power and clearing controls
+affine transformation: negative scale and translation; parameter margin signs
+quiet runs and digits: exact boundary; converse and prescribed-trit controls
+clipped packing: all exceptional shifts, right boundary and quiet overhang
+discrepancy: both interval signs; clusters, overlap and constant-orbit controls
+common cofactor: exact lcm cost, shared padding and distinct starts
