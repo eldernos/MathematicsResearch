@@ -1733,8 +1733,8 @@ group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "moving-window"]
 status = "paper"
 statement = "For all sufficiently large integers N, at least order (log N)^(5/4)/(log log N)^(3/4) indices from ⌈√N⌉ to N−1 have ‖2ⁿ ln 2‖ ≥ 106/257 (fractional part between 106/257 and 151/257) and hence ‖3·2ⁿ ln 2‖ ≥ 61/257. The gaps between successive hits divided by the earlier hit time tend to zero."
-scope = "Paper proof by weighted interpolation, separated approximants and a logarithmic packing bound. The argument proves the required lemmas independently of unrefereed conclusions. No positive density, normality or specified ternary digit follows."
-proof = ["notes/phase87/Visits/Frequency.md"]
+scope = "Paper proof by weighted interpolation, separated approximants and a logarithmic packing bound. The argument proves the required lemmas independently of unrefereed conclusions. No positive density, normality or specified ternary digit follows. Darling’s earlier single exchange and matching exponents for other events, and Krisman’s logarithm work, are compared in the attribution note."
+proof = ["notes/phase87/Visits/Frequency.md", "notes/phase88/PriorArt/README.md", "reviews/phase88/G-priority.md"]
 inputs = ["Classical isolated intersection bounds, the ampleness criterion and Serre vanishing. The newer methods and provenance are compared in the proof."]
 input_sources = []
 computation = ["notes/phase87/Visits/frequency.py"]
@@ -1750,8 +1750,8 @@ group = "pi-log2-discrepancy"
 quantifiers = ["eventually", "moving-window"]
 status = "paper"
 statement = "Let x be the natural logarithm of a positive rational other than one, including ln 2, ln 3 and ln 10. Before N there are at least order (log N)^(1/4)/(log log N)^(3/4) binary hits at θ−2^(−N^δ) for fixed 0 < δ < 1. For fixed A > 0 the level θ−N^(−A) has at least order (log N)^(5/4)/(log log N)^(7/4) hits. Each of 01 and 10, and each binary digit, occurs at least order (log N)^(5/4)/(log log N)^(3/4) times."
-scope = "The uniform depth result applies separately to each logarithm. The same starts work for the two ln 2 heads at the specified powers of three. No endpoint at δ = 1 is asserted."
-proof = ["notes/phase87/Visits/RationalLogs.md", "notes/phase87/Visits/Frequency.md"]
+scope = "The uniform depth result applies separately to each logarithm. The same starts work for the two ln 2 heads at the specified powers of three. No endpoint at δ = 1 is asserted. Darling’s earlier single exchange and matching exponents for other events, and Krisman’s logarithm work, are compared in the attribution note."
+proof = ["notes/phase87/Visits/RationalLogs.md", "notes/phase87/Visits/Frequency.md", "notes/phase88/PriorArt/README.md", "reviews/phase88/G-priority.md"]
 inputs = []
 input_sources = []
 computation = []
@@ -1854,3 +1854,118 @@ inputs = ["Shallit on bounded partial quotients as in GF-28, needed only for the
 input_sources = []
 computation = []
 related = ["GF-28"]
+
+[[result]]
+id = "CC-87"
+title = "Spaced displacement hits bound extreme interval discrepancy"
+blurb = "Each visit away from an integer forces some earlier positions outside any very short arc. Spacing the visits keeps these costs separate, even for intervals crossing zero."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix", "eventually"]
+status = "lean"
+statement = "For J hits of ‖(b−1)bⁿx‖ ≥ c with disjoint preceding windows of length K in the prefix, N(1−D_N) ≥ min(Nc/(2b^K), J⌊K/2⌋). For fixed b, c, C positive with integer b ≥ 2, the all-prefix excess budget at C/d in the linked theorem implies an eventual bound d(log N)²/(96 C log b)."
+scope = "Kernel-verified implication for both signs. The eventual form needs a strictly increasing positive hit sequence, 1 ≤ d(N) ≤ N^(1/4) eventually and E(d)+C/d ≤ (log N)/4 eventually. No arithmetic premise for a named number is discharged here."
+lean = ["NormalityChecker.Phase88Discrepancy.radix_deficit_of_spaced_hits", "NormalityChecker.Phase88Discrepancy.exists_spaced_of_gapExcess", "NormalityChecker.Phase88Discrepancy.eventually_radix_deficit_log_squared"]
+proof = ["notes/phase88/Discrepancy/README.md", "notes/phase88/Discrepancy/Lean.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Discrepancy/checker.py"]
+
+[[result]]
+id = "CC-88"
+title = "A discrepancy bound from the earlier binary count for ln 2"
+blurb = "Among the first N binary shifts of ln 2, many visits to the interval from 106/257 to 151/257 can be chosen about half a binary logarithm apart. This spacing strengthens the discrepancy bound."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "lean+paper"
+statement = "For any fixed nonzero rational logarithm x and all large N, N(1−D_N(x,2)) is at least a positive constant times (log N)^(9/4)/(log log N)^(3/4)."
+scope = "The interval is [106/257,151/257]. The analytic input is the all-prefix excess estimate in CC-79 and its rational extension. The transfer is formal. This weaker rate isolates the gain from spacing alone."
+lean = ["NormalityChecker.Phase88Discrepancy.eventually_radix_deficit_log_squared"]
+proof = ["notes/phase88/Discrepancy/README.md", "notes/phase88/Discrepancy/Lean.md"]
+inputs = ["The all-prefix gap bound from CC-79 and CC-80 is a paper input to the verified implication."]
+input_sources = []
+computation = []
+depends_on = ["CC-87", "CC-79", "CC-80"]
+
+[[result]]
+id = "CC-89"
+title = "Full basis spread for logarithmic interpolation"
+blurb = "Comparing two opposite greedy bases pays once for every missing dimension. This reduces the spacing needed between exceptionally accurate approximations from exponential to polynomial in the quality parameter."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For a nonzero logarithm of a positive rational and integer d large, the exceptional exponents above the multiplier cutoff admit a cover by O(d² log d) intervals of log length O(log d). The log of the cutoff coefficient is O(d log d)."
+scope = "The normal quotient has no indispensable frame vector. Darling previously used a single basis exchange. This comparison uses all rank cuts. No bound on the location of the last exception follows."
+proof = ["notes/phase88/Interpolation/Spread.md", "notes/phase88/Interpolation/README.md"]
+inputs = ["Classical intersection multiplicity, ampleness and vanishing as in the interpolation proof."]
+input_sources = []
+computation = ["notes/phase88/Interpolation/spread_check.py"]
+related = ["CC-79", "CC-80"]
+
+[[result]]
+id = "CC-90"
+title = "Digit changes in every radix for logarithms, π and arctan(1/2)"
+blurb = "In every integer base, the first N fractional digits of π, ln 2 or arctan(1/2) eventually change at least a constant times the three-halves power of log N divided by log log N times. The constants for each number work across all bases."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Fix nonzero real x with exp(γx) Gaussian rational for a nonzero Gaussian integer γ. For z=ux+v with fixed rational u≠0 and v, at least order G=(log N)^(3/2)/log log N indices 0 ≤ n < N−1 satisfy ‖(b−1)bⁿz‖ ≥ 1/(b+1), uniformly for integer b ≥ 2. Each forces a change."
+scope = "Includes π, ln 2, ln 3, ln 10 and arctan(1/2). The common-fibre argument is independent of provisional approximation inputs. No named digit in a larger alphabet or simultaneous hitting time is guaranteed."
+proof = ["notes/phase88/Radices/SharedFibre.md", "notes/phase88/Interpolation/Spread.md", "notes/phase88/Interpolation/README.md", "notes/phase88/Radices/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Radices/checker.py"]
+depends_on = ["CC-89"]
+
+[[result]]
+id = "CC-91"
+title = "A larger gap from maximal discrepancy for π and rational logarithms"
+blurb = "For the binary digits of π and ln 2, the gap below maximal interval discrepancy, multiplied by N, grows at least as fast as the five-halves power of log N divided by log log N. This leaves normality open."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "With z and G as in CC-90, N(1−D_N(z,b)) ≫ G log N / log b for every sufficiently large N and every integer 2 ≤ b ≤ N/G. In particular this holds for π, ln 2 and arctan(1/2)."
+scope = "The all-base change count and the discrepancy bound have different ranges. The constants depend on the fixed arithmetic data. The small-base and forward-pair estimates are paper arguments. The lower bound allows discrepancy tending to one."
+proof = ["notes/phase88/Radices/SharedFibre.md", "notes/phase88/Interpolation/Spread.md", "notes/phase88/Interpolation/README.md", "notes/phase88/Discrepancy/README.md", "notes/phase88/Discrepancy/Lean.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["CC-87", "CC-90"]
+improves = ["CC-88"]
+
+[[result]]
+id = "CC-92"
+title = "More binary returns to a fixed interior interval and to shrinking targets"
+blurb = "The binary orbit of ln 2 visits the interval from 106/257 to 151/257 at least on the scale the three-halves power of log N divided by log log N times by N. Even much tighter targets receive a growing number of visits."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "moving-window"]
+status = "paper"
+statement = "For z in CC-90 and L=log N, at least order L^(3/2)/log L starts in [ceil(√N),N) satisfy ‖2ⁿz‖ ≥ 106/257 and ‖3·2ⁿz‖ ≥ 61/257. For T=L^(2/3+η), 0<η<1/3, at least order L^(3η/2)/log L starts in [ceil(N exp(−T)),N) clear the limiting level θ minus 2^(−N exp(−2T))."
+scope = "The upper endpoint is 151/257. The depth-r bound for 2^r ≤ N^ρ loses a factor r+1 for fixed 0<ρ<1. A fixed linear accuracy exponent does not follow. For rational logarithms the count of relative gaps above ε is O(ε^(−3) log²(2/ε)) for 0<ε≤1."
+proof = ["notes/phase88/Radices/SharedFibre.md", "notes/phase88/Interpolation/Spread.md", "notes/phase88/Interpolation/README.md", "notes/phase88/Interpolation/Packing.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Interpolation/packing.py"]
+depends_on = ["CC-89"]
+improves = ["CC-79", "CC-80"]
+
+[[result]]
+id = "CC-93"
+title = "A conditional comparison via Darling’s exclusion for π"
+blurb = "Assuming Darling’s unrefereed approximation theorem, separated visits give a discrepancy estimate for π in every fixed base. A separate argument here gives a stronger bound without this assumption."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Conditional on Darling’s Theorem C, for fixed integer b ≥ 2, N(1−D_N(π,b)) ≫ (log N)^(9/4)/(log log N)^(3/4) eventually."
+scope = "Conditional comparison only. Uses rounded log weights and a growing cofactor allowance. The fixed Fourier deficit alone does not imply this."
+proof = ["notes/phase88/Radices/Angles.md", "notes/phase88/PriorArt/README.md"]
+inputs = ["Mick Darling, Hexagon 2612.03143v1, Theorem C, unrefereed."]
+input_sources = ["darling-2026-pi"]
+computation = ["notes/phase88/Radices/angles.py"]
+related = ["CC-91"]

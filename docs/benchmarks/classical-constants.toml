@@ -210,7 +210,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The first N binary digits contain at least a constant times log N transitions, from the finite irrationality exponent μ(π) < 7.103205334138, far below positive density."
-registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320", "GF-403", "GF-406", "GF-465", "GF-469", "GF-470", "GF-476", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-599", "GF-604", "GF-609", "GF-613", "LS-38", "CC-75", "LS-42", "LS-47", "LS-50", "LS-53", "LS-60", "CC-81", "CC-85"]
+registry_ids = ["CC-04", "CC-08", "CC-12", "SY-21", "SY-22", "SY-23", "CC-50", "GF-18", "GF-50", "GF-60", "GF-174", "GF-184", "GF-194", "GF-207", "GF-261", "GF-269", "GF-276", "GF-306", "GF-320", "GF-403", "GF-406", "GF-465", "GF-469", "GF-470", "GF-476", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-599", "GF-604", "GF-609", "GF-613", "LS-38", "CC-75", "LS-42", "LS-47", "LS-50", "LS-53", "LS-60", "CC-81", "CC-85", "CC-90", "CC-91", "CC-92", "CC-93"]
 external_sources = [
   "Lambert 1761: π is irrational",
   "Lindemann 1882: π is transcendental",
@@ -237,7 +237,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base; the binary bound D⁺(ln 2) ≤ 0.9999 is open. Decoupled prime-centered Rukhadze–Hata forms (GF-72) certify uniform translate-robust μ_2 ≤ 3.527898 across every den(x) ∣ L_M (≥ (0.549810 − o(1)) log_2 N forced resets) and bare dyadic μ_2^{bare} ≤ 3.377684 (≥ (0.569465 − o(1)) log_2 N binary transitions) — improving GF-64's 4.764573 / 0.443981, GF-50's 6.178813 / 0.3806, and CC-05's 0.1966 log_2 N (earlier bounds that were weaker than published irrationality-measure consequences for bare ln 2: Alladi–Robinson 1980, Rukhadze 1987, and Marcovecchio 2009), while remaining single-block O(log N) bounds. The separate Phase 87 paper argument gives at least order (log N)^(5/4)/(log log N)^(3/4) binary transitions in each direction (CC-80). This does not imply positive density or an upper discrepancy limit below one."
-registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194", "GF-199", "GF-201", "GF-203", "GF-204", "GF-206", "GF-232", "GF-233", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-300", "GF-301", "GF-302", "GF-303", "GF-304", "GF-305", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-326", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17", "LS-29", "LS-30", "LS-31", "LS-32", "LS-33", "LS-35", "LS-38", "LS-39", "LS-40", "LS-41", "LS-43", "LS-44", "LS-45", "LS-46", "LS-47", "LS-49", "LS-50", "CC-76", "CC-77", "LS-51", "LS-52", "LS-53", "LS-54", "LS-55", "LS-57", "LS-58", "LS-59", "LS-60", "LS-61", "LS-62", "LS-63", "LS-64", "CC-78", "CC-79", "CC-80", "CC-81", "CC-85", "CC-86", "LS-65", "LS-66", "LS-69", "LS-71", "LS-72"]
+registry_ids = ["CC-01", "CC-02", "CC-04", "CC-05", "CC-42", "CC-43", "CC-50", "OP-11", "OP-13", "GF-09", "GF-18", "GF-28", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "GF-138", "GF-171", "GF-172", "GF-182", "GF-194", "GF-199", "GF-201", "GF-203", "GF-204", "GF-206", "GF-232", "GF-233", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-300", "GF-301", "GF-302", "GF-303", "GF-304", "GF-305", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-326", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17", "LS-29", "LS-30", "LS-31", "LS-32", "LS-33", "LS-35", "LS-38", "LS-39", "LS-40", "LS-41", "LS-43", "LS-44", "LS-45", "LS-46", "LS-47", "LS-49", "LS-50", "CC-76", "CC-77", "LS-51", "LS-52", "LS-53", "LS-54", "LS-55", "LS-57", "LS-58", "LS-59", "LS-60", "LS-61", "LS-62", "LS-63", "LS-64", "CC-78", "CC-79", "CC-80", "CC-81", "CC-85", "CC-86", "LS-65", "LS-66", "LS-69", "LS-71", "LS-72", "CC-88", "CC-90", "CC-91", "CC-92", "LS-75", "LS-76"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
@@ -261,7 +261,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The separate Phase 87 paper argument gives at least order (log N)^(5/4)/(log log N)^(3/4) binary transitions in each direction (CC-80). This does not imply positive density or an upper discrepancy limit below one."
-registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276", "GF-306", "GF-320", "GF-288", "GF-471", "GF-259", "LS-42", "LS-47", "LS-50", "LS-53", "CC-80", "CC-81", "CC-85"]
+registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276", "GF-306", "GF-320", "GF-288", "GF-471", "GF-259", "LS-42", "LS-47", "LS-50", "LS-53", "CC-80", "CC-81", "CC-85", "CC-88", "CC-90", "CC-91", "CC-92"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
@@ -285,7 +285,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. The separate Phase 87 paper argument gives at least order (log N)^(5/4)/(log log N)^(3/4) binary transitions in each direction (CC-80). This does not imply positive density or an upper discrepancy limit below one."
-registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276", "GF-320", "GF-327", "GF-471", "CC-80"]
+registry_ids = ["GF-245", "GF-269", "GF-270", "GF-276", "GF-320", "GF-327", "GF-471", "CC-80", "CC-88", "CC-90", "CC-91", "CC-92"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]
@@ -335,7 +335,7 @@ digit_frequency_status = "open"
 barrier_status = "no_barrier_recorded"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base."
-registry_ids = ["GF-259", "GF-264", "GF-269", "GF-276", "GF-320"]
+registry_ids = ["GF-259", "GF-264", "GF-269", "GF-276", "GF-320", "CC-90", "CC-91", "CC-92"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; a nonzero logarithm of an algebraic number other than 1 is transcendental",
 ]

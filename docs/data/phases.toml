@@ -2261,3 +2261,15 @@ folders = ["notes/phase87", "reviews/phase87"]
 receipts = ["reviews/phase87/Verification.md"]
 lean_modules = ["Phase87Nonlinear", "Phase87NonlinearBlocks", "Phase87NonlinearExamples", "Phase87ReciprocalFinite", "Phase87ReciprocalMass", "Phase87ReciprocalPools", "Phase87ReciprocalPrimes", "Phase87Reconstruction", "Phase87SquareBin", "Phase87SquareMean", "Phase87SquareMesh", "Phase87SquareNormal", "Phase87SquareResidual", "Phase87SquareTail", "Phase87Visits"]
 results = ["CC-78", "CC-79", "CC-80", "CC-81", "CC-82", "CC-83", "CC-84", "CC-85", "CC-86", "GF-616", "GF-617", "GF-618", "GF-619", "GF-620", "GF-621", "GF-622", "GF-623", "GF-624", "LS-65", "LS-66", "LS-67", "LS-68", "LS-69", "LS-70", "LS-71", "LS-72", "LS-73"]
+
+[[phase]]
+key = "phase-88"
+kind = "phase"
+number = 88
+title = "Phase 88"
+headline = "Uniform digit changes and discrepancy for logarithms and angles, joint cubic word frequencies in Lean and an effective exponent of two for a new partition."
+review = "review/phases/88.html"
+folders = ["notes/phase88", "reviews/phase88"]
+receipts = []
+lean_modules = ["Phase88Boxes", "Phase88BoxesWords", "Phase88Discrepancy", "Phase88DiscrepancyControls", "Phase88DiscrepancyExtraction", "Phase88DiscrepancyRate", "Phase88DiscrepancyTransfer", "Phase88JointBin", "Phase88JointNormal", "Phase88JointResidual", "Phase88JointWords"]
+results = ["CC-87", "CC-88", "CC-89", "CC-90", "CC-91", "CC-92", "CC-93", "GF-625", "GF-626", "GF-627", "GF-628", "GF-629", "LS-74", "LS-75", "LS-76", "LS-77"]

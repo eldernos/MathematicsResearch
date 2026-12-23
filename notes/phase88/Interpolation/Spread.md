@@ -147,8 +147,7 @@ positive frequency follows from this calculation.
 
 Write $T=L^{2/3+\eta}$ for fixed $0<\eta<1/3$. Take
 $P=\lceil N e^{-T}\rceil$, $y=N e^{-2T}$, and the least depth $r$
-with $2^r\ge y$ (increase it by a fixed amount if needed for the
-product error). The [moving-level argument](Packing.md) has
+with $2^r\ge y$ so the product error is below $2^{-2\cdot2^r}\le2^{-y}$. The [moving-level argument](Packing.md) has
 $r=O(L)$ and $\log D=O(2^r)$ for its common multiplier.
 Choose $d=\lfloor\lambda\sqrt T/\log T\rfloor$. Then
 $U_d(1+\log D)\le\exp(O(\sqrt T))O(y)=o(P)$, and the other

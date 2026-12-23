@@ -1,12 +1,14 @@
 # Exceptional run packing and shrinking binary targets
 
+This calculation isolates the earlier one-exchange budget. The [full comparison](Spread.md) supersedes that spacing for the final results. The [cost review](../../../reviews/phase88/B-cost.md) distinguishes the two tests.
+
 **Paper proof from the Phase 87 exception theorem.** Fix $x=\log(a/b)$ for distinct positive integers $a,b$. Logs without a subscript are natural. For $L=\log N$, take any $T=T(N)\to\infty$ with $T=o(L)$ and set $P=\lceil Ne^{-T}\rceil$. There are at least
 
 ~~~math
  c_x\frac{T^{5/4}}{(\log N)(\log T)^{3/4}}-1
 ~~~
 
-starts $P\le n<N$ with both $\|2^n x\|\ge\theta-2^{-Ne^{-2T}}$ and $\|3\cdot2^n x\|\ge3\theta-1-3\cdot2^{-Ne^{-2T}}$, where $\theta$ is the limit of the finite levels $c_r$ in [Moving](../../phase86/Logarithm/Moving.md). The count diverges, for example, for $T=L^{4/5+\epsilon}$ with $0<\epsilon<1/5$. This also gives visits at the corresponding per-start thresholds. At one fixed approximation quality the leading packing cost is sharp even in a compatible binary orbit. An improvement for logarithms remains open.
+starts $P\le n<N$ with both $\|2^n x\|\ge\theta-2^{-Ne^{-2T}}$ and $\|3\cdot2^n x\|\ge3\theta-1-3\cdot2^{-Ne^{-2T}}$, where $\theta$ is the limit of the finite levels $c_r$ in [Moving](../../phase86/Logarithm/Moving.md). The count diverges, for example, for $T=L^{4/5+\epsilon}$ with $0<\epsilon<1/5$. This also gives visits at the corresponding per-start thresholds. At one fixed approximation quality the leading packing cost is sharp even in a compatible binary orbit. An occupancy saving beyond the improved spacing for logarithms remains open.
 
 ## 1. The finite packing inequality
 

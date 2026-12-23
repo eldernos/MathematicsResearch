@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-74 registered results: Kernel-verified 17, Lean-supported paper proof 14, Paper proof 43. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+78 registered results: Kernel-verified 19, Lean-supported paper proof 14, Paper proof 45. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -511,6 +511,38 @@ Harmonic weights allow nine jointly normal constructed values and arbitrarily la
 For the original equal-rate selection, individual existing tests cannot closely approximate the new harmonic phases at the same starting positions. The required cancellation of the actual averages remains open.
 
 **Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-73) · proof: [phase87/Nonlinear/Harmonic.md](../../../notes/phase87/Nonlinear/Harmonic.md)
+
+<a id="ls-74"></a>
+
+### LS-74 · Mixed Fourier cancellation through degree three on one computable stream
+
+One terminating rule selects odd terms from the series for ln 2. The resulting number, its square and its cube pass every nonzero integer Fourier test together in every base.
+
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-74) · proof: [phase88/Joint](../../../notes/phase88/Joint/README.md) · benchmark: [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="ls-75"></a>
+
+### LS-75 · Joint digit words of a computed value, square and cube
+
+In base two, the simultaneous digits 0, 1, 1 of the selected sum, its square and its cube occur with frequency one eighth. Every triple of finite words satisfies the corresponding law in every base.
+
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-75) · proof: [phase88/Joint/Assembly.md](../../../notes/phase88/Joint/Assembly.md), [phase88/Joint/Boxes.md](../../../notes/phase88/Joint/Boxes.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="ls-76"></a>
+
+### LS-76 · An effective exponent of two for every finite row of a guarded partition
+
+A modified rule for partitioning the odd series for ln 2 gives each nonconstant rational affine combination of finitely many class sums irrationality exponent two. The rule first changes a choice at slot nine.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-76) · proof: [phase88/Measures](../../../notes/phase88/Measures/README.md), [phase88/Measures/Replay.md](../../../notes/phase88/Measures/Replay.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="ls-77"></a>
+
+### LS-77 · A restricted denominator bound for the original first class
+
+When a denominator is a large power of three times a sufficiently small factor, the original first class has an effective separation from fractions. Arbitrary denominators remain open.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-77) · proof: [phase88/Measures/Fixed.md](../../../notes/phase88/Measures/Fixed.md) · benchmark: [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-232"></a>
 

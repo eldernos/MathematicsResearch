@@ -24,17 +24,17 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 27 | 65 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 28 | 2 | 10 | 14 | 2 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 33 | 2 | 10 | 18 | 3 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
-| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 33 | 7 | 7 | 17 | 2 |
+| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 40 | 8 | 8 | 22 | 2 |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 148 | 18 | 31 | 99 | 0 |
 | [21 · Several bases and simultaneous digits](#several-bases) | 25 | 1 | 9 | 15 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 47 | 19 | 7 | 11 | 10 |
 | [23 · Computability and excluded methods](#computability-barriers) | 22 | 0 | 7 | 15 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 74 | 17 | 14 | 43 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 78 | 19 | 14 | 45 | 0 |
 
 <a id="addition"></a>
 
@@ -590,6 +590,11 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-622](results.md#gf-622) | Six free decimal digits suffice for almost sure transcendence | Lean + written deduction | almost every number |
 | [GF-623](results.md#gf-623) | Computable transcendental reciprocal-prime orders with a Liouville difference | Written proof | every prefix |
 | [GF-624](results.md#gf-624) | A perfect family of sparse prime orders and a field of Liouville losses | Written proof | every prefix |
+| [GF-625](results.md#gf-625) | Dimension cost of a determinant estimate | Written proof | eventually |
+| [GF-626](results.md#gf-626) | Packing can be sharp at one approximation quality | Written proof | eventually |
+| [GF-627](results.md#gf-627) | Least denominators in two successive reciprocal-prime classes | Exact computation | finite range |
+| [GF-628](results.md#gf-628) | Stabilization of the two-class denominator test | Written proof | eventually |
+| [GF-629](results.md#gf-629) | Prime residues still leave both avoidance outcomes possible | Written proof | eventually |
 
 <a id="euler-number"></a>
 
@@ -737,6 +742,13 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 | [CC-84](results.md#cc-84) | Exponential binary tolerance from a quadratic approximation bound | Written proof | eventually |
 | [CC-85](results.md#cc-85) † | Conditional linear exponents for shrinking binary targets | Written proof | eventually |
 | [CC-86](results.md#cc-86) | A sharp fixed-level limitation from the Kempner number | Written proof | eventually |
+| [CC-87](results.md#cc-87) | Spaced displacement hits bound extreme interval discrepancy | Lean | every prefix, eventually |
+| [CC-88](results.md#cc-88) | A discrepancy bound from the earlier binary count for ln 2 | Lean + written deduction | eventually |
+| [CC-89](results.md#cc-89) | Full basis spread for logarithmic interpolation | Written proof | eventually |
+| [CC-90](results.md#cc-90) | Digit changes in every radix for logarithms, π and arctan(1/2) | Written proof | eventually |
+| [CC-91](results.md#cc-91) | A larger gap from maximal discrepancy for π and rational logarithms | Written proof | eventually |
+| [CC-92](results.md#cc-92) | More binary returns to a fixed interior interval and to shrinking targets | Written proof | eventually, moving window |
+| [CC-93](results.md#cc-93) † | A conditional comparison via Darling’s exclusion for π | Written proof | eventually |
 | [GF-322](results.md#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Lean + written deduction | eventually, density one |
 | [GF-348](results.md#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Lean + written deduction | eventually |
 | [GF-402](results.md#gf-402) † | Restricted approximation forces more than squared-log unwrapped shifts | Written proof | eventually |
@@ -1151,6 +1163,10 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-71](results.md#ls-71) | Absolute normality of the square of a deterministic class sum | Lean | limit law |
 | [LS-72](results.md#ls-72) | Joint rational images of harmonic and ordinary selections | Written proof | limit law, almost every number |
 | [LS-73](results.md#ls-73) | A short-description obstruction for the original equal-rate rule | Written proof | eventually |
+| [LS-74](results.md#ls-74) | Mixed Fourier cancellation through degree three on one computable stream | Lean | limit law |
+| [LS-75](results.md#ls-75) | Joint digit words of a computed value, square and cube | Lean | limit law |
+| [LS-76](results.md#ls-76) | An effective exponent of two for every finite row of a guarded partition | Written proof | eventually |
+| [LS-77](results.md#ls-77) | A restricted denominator bound for the original first class | Written proof | eventually |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

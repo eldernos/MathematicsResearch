@@ -101,20 +101,20 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-501", "GF-524", "GF-528", "CC-81", "CC-85"]
+registry_ids = ["GF-501", "GF-524", "GF-528", "CC-81", "CC-85", "CC-90", "CC-92"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from a finite irrationality exponent of π (Zeilberger and Zudilin 2020). Conditional on the exponent-one restricted-denominator preprint of Yu (Hexagon, 2026), which is unrefereed and not rerun here, the Phase 46 S0.3 audit deduces that both binary digit counts are superlogarithmic, that is, at least c·log N for every fixed c once N is large. That deduction is Conditional and is not a status of this row."
+strongest_lower_count = "At least order (log N)^(3/2)/log log N for each binary digit and each transition 01 and 10 by alternation (CC-90, CC-92, paper proofs). Earlier bounds follow. Logarithmic: at least c·log N binary digit transitions among the first N digits, hence at least c′·log N occurrences of each binary digit, because transitions alternate. This follows from a finite irrationality exponent of π (Zeilberger and Zudilin 2020). Conditional on the exponent-one restricted-denominator preprint of Yu (Hexagon, 2026), which is unrefereed and not rerun here, the Phase 46 S0.3 audit deduces that both binary digit counts are superlogarithmic, that is, at least c·log N for every fixed c once N is large. That deduction is Conditional and is not a status of this row."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
-gap_bounds = "Linear waiting time: if the irrationality exponent is at most μ, then for every C > μ and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of π. With the Zeilberger–Zudilin bound μ ≤ 7.1032053341370017275… < 7.103205334138 (note GF-501 corrects the lower truncation 7.103205334137 against p. 13), any C ≥ 7.103205334138 works. Conditional on the Yu preprint the wait is o(N). Whether a single digit has bounded gaps is open."
+gap_bounds = "The wait is little-o of the starting index by the all-prefix excess argument in CC-92. Earlier comparison follows. Linear waiting time: if the irrationality exponent is at most μ, then for every C > μ and all large N each binary digit occurs between positions N + 1 and C·N, because a run of one digit of length H after position N gives a rational with denominator dividing 2^N within 2^(−N−H) of π. With the Zeilberger–Zudilin bound μ ≤ 7.1032053341370017275… < 7.103205334138 (note GF-501 corrects the lower truncation 7.103205334137 against p. 13), any C ≥ 7.103205334138 works. Conditional on the Yu preprint the wait is o(N). Whether a single digit has bounded gaps is open."
 alignment_scope = "individual-digit"
-strength_class = "literature"
-source = "D. Zeilberger and W. Zudilin, The irrationality measure of π is at most 7.103205334137…, Moscow Journal of Combinatorics and Number Theory 9 (2020), 407–419"
-evidence = "External input"
-notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input, not a repository result. Positive lower frequency of a binary digit of π is open, and none of the counts above gives it. Binary digit counts supply no specified aligned pair in base 4. GF-524 kernel-verifies the parameterized all-radix discrepancy bridge N(1 − D_N(x; b))/(log N)^2 → +∞ in Phase60AllRadixDiscrepancy (34 theorems) and pairs it with the independently rebuilt pinned Lean 4.36.0 Yu leaf (External input, unrefereed) for π and uπ + v in every base b ≥ 2; GF-528 proves positive upper density of nonzero rounded BBP heads ⇔ D⁻(π; 2) < 1 while constructing the sparse μ = 2 smooth-bound-satisfying control y_8 with D_N(y_8; 2) → 1 (BA-278)."
+strength_class = "repository"
+source = "CC-90 and CC-92. Earlier baseline from D. Zeilberger and W. Zudilin, The irrationality measure of π is at most 7.103205334137…, Moscow Journal of Combinatorics and Number Theory 9 (2020), 407–419"
+evidence = "Paper proof"
+notes = "Infinite occurrence of each binary digit is elementary: it follows from irrationality alone, because an expansion with finitely many ones or finitely many zeros is rational. The logarithmic count and the linear waiting time are the published input, not a repository result. Positive lower frequency of a binary digit of π is open, and none of the counts above gives it. Binary digit counts supply no specified aligned pair in base 4. GF-524 kernel-verifies the parameterized all-radix discrepancy bridge N(1 − D_N(x; b))/(log N)^2 → +∞ in Phase60AllRadixDiscrepancy (34 theorems) and pairs it with the independently rebuilt pinned Lean 4.36.0 Yu leaf (External input, unrefereed) for π and uπ + v in every base b ≥ 2; GF-528 proves positive upper density of nonzero rounded BBP heads ⇔ D⁻(π; 2) < 1 while constructing the sparse μ = 2 smooth-bound-satisfying control y_8 with D_N(y_8; 2) → 1 (BA-278). The stronger paper count in CC-90 and CC-92 leaves positive lower frequency open."
 
 [[occurrence]]
 id = "OB-06"
@@ -122,7 +122,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-410", "GF-484", "GF-491", "GF-499"]
+registry_ids = ["GF-403", "GF-410", "GF-484", "GF-491", "GF-499", "CC-90"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -135,7 +135,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-09"
 evidence = "Open"
-notes = "No prescribed digit of π is known to occur infinitely often in base 3. GF-491 proves that at least one of π, 4π and 7π has all three base-3 digits recurrent, without isolating π alone."
+notes = "No prescribed digit of π is known to occur infinitely often in base 3. GF-491 proves that at least one of π, 4π and 7π has all three base-3 digits recurrent, without isolating π alone. CC-90 gives a lower count for changes without specifying an individual digit."
 
 [[occurrence]]
 id = "OB-07"
@@ -143,7 +143,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-410", "GF-412", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-560", "GF-563"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-484", "GF-490", "GF-495", "GF-499", "GF-501", "GF-504", "GF-509", "GF-516", "GF-522", "GF-524", "GF-528", "GF-530", "GF-533", "GF-540", "GF-545", "GF-552", "GF-560", "GF-563", "CC-90"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -156,7 +156,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-09"
 evidence = "Open"
-notes = "No prescribed digit of π is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, and binary digit counts supply no specified aligned pair. GF-490 kernel-verifies in Lean 4 (NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul, zero external inputs) that at least one of π and 9π has at least three recurrent base-4 digits, and proves a logarithmic third-digit count for the pair under Zeilberger–Zudilin (External input), without isolating π alone; GF-509 adds a coprime-denominator arctangent head F(P, t) rejecting every nonzero BA-260 shift class at row 1, single-slot BBP primes 3n < p ≤ 4n surviving lag-h differences iff p ∤ (16^h − 1), and exact finite certificate D_192(π; 16) ∈ (65397732, 65397733)·10^(−9); and GF-516 proves that a fixed arctangent enclosure of width 16^(−N) leaves at most two hexadecimal words whose signed quarter-distance lag counts differ by at most 1 (with finite certificates D_128(π; 16) ≤ 75908/100000 at lag 1 and ≤ 74927/100000 on full 128-row signed displacements), GF-522 proves at least log N / log(7.104) − O(1) nonzero rounded hexadecimal BBP heads through N (Zeilberger–Zudilin External input; fixed-anchor O(log^2(2N)) ambiguity), separating π from a sparse BBP-lcm-preserving control attaining log_2 log_2 N + O(1) (BA-269, BA-275). GF-528 proves that a Machin crossing forces confirmed BBP residue 8 on the next row, preserving the full Zeilberger–Zudilin coefficient liminf A_N/log N ≥ 1/log M simultaneously for active BBP, confirmed active, and hex modal-escape counts without Yu (and superlogarithmic / proportional-window divergence with Yu, External input; hex modal-escape positive density ⇔ D⁻(π; 16) < 1), while constructing the transcendental μ = 2 smooth-bound-satisfying sparse control y_8 with all-radix normalized gap divergence yet D_N(y_8; 2) → 1 and D_N(y_8; 16) → 1 (BA-278); OB-07 and D⁻(π; 16) < 1 remain open. GF-530 kernel-verifies bases-2/16 discrepancy sharpness in NormalityChecker.Phase61DiscrepancySharpness, closes the end-to-end Lean 4.36.0 π composition importing Yu 96ae451c, and proves two-sided finite-prime Ridout sharpness across every power-of-two base 2^k on paper (BA-282); GF-533 proves growing-lag signed BBP repetition bounds with unrestricted odd denominators under Yu 2612.11441 Thm 1.1 (unrefereed External input), raw BBP prime-band growth e'_n ≥ exp((3 + o(1))n), and unadjusted Machin tail separation of the two-sided-Ridout BA-278 control from row 24 onward (256 exact hex rows certified). GF-540 proves that 8 min(O(N), V(N)) ≥ N on unbounded prefixes (odd/even rounded BBP quotients on even rows) escapes all 15 hexadecimal modes simultaneously (giving D⁻(π; 16) < 1 and D⁻(π; 2) < 1), certifies 93 odd / 99 even quotients through row 384 plus three guarded ordinary hex-1 certificates, and proves BBP congruences and recursion preserve arbitrary guarded even-row patterns across logarithmic windows of translated phases (BA-290). GF-545 constructs a minimal degree-64 trigonometric minorant on [9/128, 11/128] (mean 1,629,056 > 0, degree 64 proved minimal at length 1/64) whose guarded BBP residue certifies hexadecimal digit 1 at one-based position n and base-4 digit 1 at position 2n (6 guarded even rows through 512 certified: 146, 202, 250, 412, 490, 498; 7 including odd in p63-pi-minorant), proves 8 min(O, V) ≥ N survives both o(N) crossing corrections and unadjusted Machin clearance rejects every nonzero BA-290 translate in the same residue class, while constructing a fixed comparison series preserving every reduced scaled BBP denominator and raw mod-16 numerator with O(√N) odd quotients that eventually avoids guarded hex-1 (BA-294). GF-563 establishes mode-by-mode D⁻ < 1 equivalence with zero-error bound (1.2''), circle-limit D⁻/D⁺ < 1 criteria, Baker Theorem 1.6 replacement for linear slopes, and per-position BBP o(1) perturbation and joint-window vs D⁻ < 1 barriers (BA-305), while GF-560 kernel-verifies the parameterized joint-digit core (NormalityChecker.Phase65JointDigits, BA-306); OB-07 and D⁻(π; 16) < 1 remain open."
+notes = "No prescribed digit of π is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, and binary digit counts supply no specified aligned pair. GF-490 kernel-verifies in Lean 4 (NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul, zero external inputs) that at least one of π and 9π has at least three recurrent base-4 digits, and proves a logarithmic third-digit count for the pair under Zeilberger–Zudilin (External input), without isolating π alone; GF-509 adds a coprime-denominator arctangent head F(P, t) rejecting every nonzero BA-260 shift class at row 1, single-slot BBP primes 3n < p ≤ 4n surviving lag-h differences iff p ∤ (16^h − 1), and exact finite certificate D_192(π; 16) ∈ (65397732, 65397733)·10^(−9); and GF-516 proves that a fixed arctangent enclosure of width 16^(−N) leaves at most two hexadecimal words whose signed quarter-distance lag counts differ by at most 1 (with finite certificates D_128(π; 16) ≤ 75908/100000 at lag 1 and ≤ 74927/100000 on full 128-row signed displacements), GF-522 proves at least log N / log(7.104) − O(1) nonzero rounded hexadecimal BBP heads through N (Zeilberger–Zudilin External input; fixed-anchor O(log^2(2N)) ambiguity), separating π from a sparse BBP-lcm-preserving control attaining log_2 log_2 N + O(1) (BA-269, BA-275). GF-528 proves that a Machin crossing forces confirmed BBP residue 8 on the next row, preserving the full Zeilberger–Zudilin coefficient liminf A_N/log N ≥ 1/log M simultaneously for active BBP, confirmed active, and hex modal-escape counts without Yu (and superlogarithmic / proportional-window divergence with Yu, External input; hex modal-escape positive density ⇔ D⁻(π; 16) < 1), while constructing the transcendental μ = 2 smooth-bound-satisfying sparse control y_8 with all-radix normalized gap divergence yet D_N(y_8; 2) → 1 and D_N(y_8; 16) → 1 (BA-278); OB-07 and D⁻(π; 16) < 1 remain open. GF-530 kernel-verifies bases-2/16 discrepancy sharpness in NormalityChecker.Phase61DiscrepancySharpness, closes the end-to-end Lean 4.36.0 π composition importing Yu 96ae451c, and proves two-sided finite-prime Ridout sharpness across every power-of-two base 2^k on paper (BA-282); GF-533 proves growing-lag signed BBP repetition bounds with unrestricted odd denominators under Yu 2612.11441 Thm 1.1 (unrefereed External input), raw BBP prime-band growth e'_n ≥ exp((3 + o(1))n), and unadjusted Machin tail separation of the two-sided-Ridout BA-278 control from row 24 onward (256 exact hex rows certified). GF-540 proves that 8 min(O(N), V(N)) ≥ N on unbounded prefixes (odd/even rounded BBP quotients on even rows) escapes all 15 hexadecimal modes simultaneously (giving D⁻(π; 16) < 1 and D⁻(π; 2) < 1), certifies 93 odd / 99 even quotients through row 384 plus three guarded ordinary hex-1 certificates, and proves BBP congruences and recursion preserve arbitrary guarded even-row patterns across logarithmic windows of translated phases (BA-290). GF-545 constructs a minimal degree-64 trigonometric minorant on [9/128, 11/128] (mean 1,629,056 > 0, degree 64 proved minimal at length 1/64) whose guarded BBP residue certifies hexadecimal digit 1 at one-based position n and base-4 digit 1 at position 2n (6 guarded even rows through 512 certified: 146, 202, 250, 412, 490, 498; 7 including odd in p63-pi-minorant), proves 8 min(O, V) ≥ N survives both o(N) crossing corrections and unadjusted Machin clearance rejects every nonzero BA-290 translate in the same residue class, while constructing a fixed comparison series preserving every reduced scaled BBP denominator and raw mod-16 numerator with O(√N) odd quotients that eventually avoids guarded hex-1 (BA-294). GF-563 establishes mode-by-mode D⁻ < 1 equivalence with zero-error bound (1.2''), circle-limit D⁻/D⁺ < 1 criteria, Baker Theorem 1.6 replacement for linear slopes, and per-position BBP o(1) perturbation and joint-window vs D⁻ < 1 barriers (BA-305), while GF-560 kernel-verifies the parameterized joint-digit core (NormalityChecker.Phase65JointDigits, BA-306); OB-07 and D⁻(π; 16) < 1 remain open. CC-90 gives a lower count for changes without specifying an individual digit."
 
 [[occurrence]]
 id = "OB-08"
@@ -164,7 +164,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-409", "GF-465", "GF-469", "GF-470", "GF-476"]
+registry_ids = ["GF-403", "GF-409", "GF-465", "GF-469", "GF-470", "GF-476", "CC-90"]
 radix = 10
 target_kind = "every_digit"
 target = "every digit"
@@ -177,7 +177,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-09"
 evidence = "Open"
-notes = "No prescribed digit of π is known to occur infinitely often in base 10."
+notes = "No prescribed digit of π is known to occur infinitely often in base 10. CC-90 gives a lower count for changes without specifying an individual digit."
 
 [[occurrence]]
 id = "OB-09"
@@ -185,7 +185,7 @@ constant = "π"
 bc_ids = ["BC-08"]
 bf_ids = ["BF-24"]
 eop_ids = ["EOP-09"]
-registry_ids = ["GF-403", "GF-404", "GF-406"]
+registry_ids = ["GF-403", "GF-404", "GF-406", "CC-90", "CC-92"]
 radix = 2
 target_kind = "every_word"
 target = "every finite word"
@@ -198,7 +198,7 @@ alignment_scope = "overlapping"
 strength_class = "open"
 source = "No theorem known; see EOP-09"
 evidence = "Open"
-notes = "Disjunctivity of the binary expansion of π is open. The open claim is the universal one over all words."
+notes = "Disjunctivity of the binary expansion of π is open. The open claim is the universal one over all words. CC-90 gives at least order (log N)^(3/2)/log log N transitions of each kind by alternation. The question about all finite words remains open."
 
 [[occurrence]]
 id = "OB-10"
@@ -206,12 +206,12 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["CC-05", "GF-501", "GF-524", "GF-530", "CC-78", "CC-79", "CC-80", "CC-81", "CC-85"]
+registry_ids = ["CC-05", "GF-501", "GF-524", "GF-530", "CC-78", "CC-79", "CC-80", "CC-81", "CC-85", "CC-90", "CC-92"]
 radix = 2
 target_kind = "every_digit"
 target = "every digit"
 known_infinite_occurrence = "Proved"
-strongest_lower_count = "At least order (log N)^(5/4)/(log log N)^(3/4) occurrences of each binary digit and each of the words 01 and 10 among the first N positions for all sufficiently large N (CC-79, CC-80, paper proofs). The earlier kernel lower bound CC-05 is logarithmic."
+strongest_lower_count = "At least order (log N)^(3/2)/log log N for each binary digit and each transition 01 and 10 by alternation (CC-90, CC-92, paper proofs). Earlier bounds follow. At least order (log N)^(5/4)/(log log N)^(3/4) occurrences of each binary digit and each of the words 01 and 10 among the first N positions for all sufficiently large N (CC-79, CC-80, paper proofs). The earlier kernel lower bound CC-05 is logarithmic."
 positive_lower_frequency = "Open"
 exact_limiting_frequency = "Open"
 gap_bounds = "Geometric baseline (CC-05, Kernel-verified). Every sufficiently late window [n, 34n) has a transition, so both digits occur in [n, 34n]. The paper proof CC-79 gives a stronger waiting bound. Successive distance-106/257 hit gaps are little-o of the earlier hit time. Each hit supplies a transition, so all sufficiently late windows of any fixed positive relative length contain both digits. Bounded mean gaps remain open."
@@ -219,7 +219,7 @@ alignment_scope = "individual-digit"
 strength_class = "repository"
 source = "CC-79 and CC-80 for the count and CC-05 for the formal baseline"
 evidence = "Paper proof"
-notes = "Infinite occurrence of both binary digits is elementary from irrationality alone, since an eventually constant binary expansion is rational. The stronger paper count uses separated approximants and a logarithmic packing argument. The older conditional estimates are unnecessary for this conclusion. The new count does not imply a positive frequency or normality."
+notes = "Infinite occurrence of both binary digits is elementary from irrationality alone, since an eventually constant binary expansion is rational. The stronger paper count uses separated approximants and a logarithmic packing argument. The older conditional estimates are unnecessary for this conclusion. The new count does not imply a positive frequency or normality. The stronger paper count in CC-90 and CC-92 leaves positive lower frequency open."
 
 [[occurrence]]
 id = "OB-11"
@@ -227,7 +227,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-410", "GF-470", "GF-471", "GF-491", "GF-499"]
+registry_ids = ["GF-403", "GF-410", "GF-470", "GF-471", "GF-491", "GF-499", "CC-90"]
 radix = 3
 target_kind = "every_digit"
 target = "every digit"
@@ -240,7 +240,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-08"
 evidence = "Open"
-notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 3. GF-491 proves that at least one of ln 2, 4 ln 2 and 7 ln 2 has all three base-3 digits recurrent (with a logarithmic count under Marcovecchio 2009, External input), without isolating ln 2 alone."
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 3. GF-491 proves that at least one of ln 2, 4 ln 2 and 7 ln 2 has all three base-3 digits recurrent (with a logarithmic count under Marcovecchio 2009, External input), without isolating ln 2 alone. CC-90 gives a lower count for changes without specifying an individual digit."
 
 [[occurrence]]
 id = "OB-12"
@@ -248,7 +248,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477", "GF-483", "GF-485", "GF-490", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-529", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-560", "GF-563"]
+registry_ids = ["GF-403", "GF-410", "GF-412", "GF-462", "GF-463", "GF-470", "GF-471", "GF-477", "GF-483", "GF-485", "GF-490", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-529", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-560", "GF-563", "CC-90"]
 radix = 4
 target_kind = "every_digit"
 target = "every digit"
@@ -261,7 +261,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-08"
 evidence = "Open"
-notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer. GF-490 kernel-verifies that at least one of ln 2 and 9 ln 2 has three recurrent base-4 digits, GF-508 establishes single-term dyadic row density δ > 239/2040 and adaptive coprime head F_log with unwrapped numerator recovery, GF-515 proves simultaneous exact-integer removal of odd-part 5 and 7 rays on q < i ≤ 5q/4 with error < (24/35)·2^(−15q/148), exact 3-part q/3 isolation and odd mask reduction M_i to M_i/q, and a two-word packet dichotomy where agreement determines every removal-window match exactly and disagreement forces at least 7q/32 − O(√q log^2(2q)) genuine matches (with conditional D⁻(ln 2; 4) ≤ 5/12 from infinitely many disagreeing windows), and GF-516 records finite certificate D_169(ln 2; 4) ≤ 74645/100000; however, odd parts 15 and 17 never have vanishing contiguous heads, GF-521 removes the {5, 7} ray-removal prerequisite completely, proving the original-head Y_i^0 transfer for every q = 3^a ≥ 9, exact placed 3^h 0 blocks iff q > 12·4^h (shorter 3^(h−3) 00 for all a ≥ 7), exact two-word disagreement iff A_+ = A_− + 1 and 2^(e−w) divides A_+, log-free M ≥ c q^(4/5) ⇒ H ≥ (c/2002) q^(4/5), and 11 consecutive literal packets 3^5…3^15 (with full-packet q = 2,187 having 559 short, 390 eligible, 558 genuine hits), while GF-522 proves at least log N / log(3.57455391) − O(1) active restored Taylor heads and adjacent signed lags ≥ 1/5 (Marcovecchio External input; ratio-34 zero-external-input analogue from CC-05); however, BA-268 has zero short and zero genuine hits throughout W_q on every sufficiently large packet and 3^h continuous entry-phase intervals miss each placed block (BA-250, BA-254, BA-260, BA-263, BA-268, BA-273). GF-524 and GF-525 kernel-verify the parameterized proportional-window W_q lag divergence and 4/17 waiting bound (Phase60AllRadixDiscrepancy) and the 9-shift covering lemma (≥ 2 matching shifts per 1/5-separated row, sharp = 2 at {0, 7}; Phase60Bridges), prove on paper that one {2, 3}-smooth grid settles all 9 genuine and 18 rounded remainder words on late W_q under Krisman while backward Taylor recovery recovers exact raw residues across all of B_q without Krisman, tighten 4/17 clearance to 7/408 and the fixed simultaneous-pair bound to Z/27, and give shifted raw-bias (1 − δ/5) and two-sided conditional-entropy discrepancy gaps; however, fair-Cantor-almost every 4S + Y is base-4 normal, satisfies all smooth-denominator bounds, and has uniform raw marginals and native entropy 3/2 yet H_q(0) = 0 identically (BA-277, alongside GF-529's L-normal 2 b^(−L) vs. fully normal b^(−L) halving BA-281), leaving OB-12 and D⁻(ln 2; 4) < 1 open. GF-531 proves superlogarithmic and proportional-window exact three-matching-shift counts (Stoneham + Krisman External input), tightens the directed single-cell discrepancy sweep constant 4x to 4/3 (D⁻ ≤ 1 − ρδ on B_q), proves odd-part pending-term peeling certifying all 9 comparisons on every row of late B_q with O(q 2^(−q)) error and μ_2(ln 2 − S) = μ_2(ln 2 − 4S) = 1, establishes a complete prefix iff test for D⁻(X; 4) < 1 by retaining the 3-valued clock lift floor(G/12) (closing the X_star = 0^t 1^t blind spot), falsifies all 37 carry/lag discovery rules on held-out packets q = 729, 2187 while separating literal ln 2 from all five controls at the first peeled V via the unadjusted atanh(1/3) residual, and extends the native-avoidance barrier to fair-Cantor totals satisfying Krisman's full denominator-form inequality (BA-283). GF-538 proves superlogarithmic lag-6 disjoint unequal-V pair growth and separated simultaneous rounded-difference exceptions under Krisman (unrefereed External input), proves the column-0 alternative H_q + J_q ≥ ⌈T_q/3⌉ sharpened to J_10 + R_9 + min(N_0, N_3) (with sharp thresholds 8/9/10), establishes the unconditional direct discrepancy transfer 1 − D_N ≥ min(1/5, (C_q − 1)/(2N)), certifies 3,280 disjoint unequal-V pairs, 1,602 column-0 native hits, and six-step witness 202223 (n = 6,398) on the fresh q = 6,561 packet, and constructs fixed (K) controls with D_N → 1, zero native hits, (H + J)/T → 1/3, arbitrarily slow lag-6 growth, and isolated columns 0/3/6 (BA-288). GF-545 proves a unified absolute lattice reconstruction with crossing corrections and minimal degree-16 trigonometric minorant for ln 2, proves a common lag-6 second-moment lower bound across d ∈ {0, ±1} (19,641 min exceptions and 3,589 disjoint supports across 5 consecutive-packet unions), proves full literal Taylor + unadjusted atanh(1/3) rigidity forces x = ln 2 (rejecting a moving-origin freeze preserving signed congruences and (2, 3)-adic valuations (−1034, −2194)), establishes the sharp 3/4 overlap threshold, and constructs fixed sparse square-series countermodels preserving every reduced scaled head denominator with C_q = O(√q) alongside a sparse subsequence forcing simple nonnormality (digit frequency ≥ 4/9 − o(1), D_N ≥ 8/9 − o(1)) without forcing D^+ = 1 and moment non-separation in p63-ln2-moments (BA-294). GF-563 proves mode-by-mode D⁻ < 1 equivalence with zero-error bound (1.2''), Baker Theorem 1.6 replacement, and Taylor o(1) perturbation and joint-window vs D⁻ < 1 barriers (BA-305), while GF-560 kernel-verifies the parameterized joint-digit core (NormalityChecker.Phase65JointDigits, BA-306); OB-12 and D⁻(ln 2; 4) < 1 remain open."
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 4. Base 4 digits are aligned pairs of binary digits, so the binary result does not transfer. GF-490 kernel-verifies that at least one of ln 2 and 9 ln 2 has three recurrent base-4 digits, GF-508 establishes single-term dyadic row density δ > 239/2040 and adaptive coprime head F_log with unwrapped numerator recovery, GF-515 proves simultaneous exact-integer removal of odd-part 5 and 7 rays on q < i ≤ 5q/4 with error < (24/35)·2^(−15q/148), exact 3-part q/3 isolation and odd mask reduction M_i to M_i/q, and a two-word packet dichotomy where agreement determines every removal-window match exactly and disagreement forces at least 7q/32 − O(√q log^2(2q)) genuine matches (with conditional D⁻(ln 2; 4) ≤ 5/12 from infinitely many disagreeing windows), and GF-516 records finite certificate D_169(ln 2; 4) ≤ 74645/100000; however, odd parts 15 and 17 never have vanishing contiguous heads, GF-521 removes the {5, 7} ray-removal prerequisite completely, proving the original-head Y_i^0 transfer for every q = 3^a ≥ 9, exact placed 3^h 0 blocks iff q > 12·4^h (shorter 3^(h−3) 00 for all a ≥ 7), exact two-word disagreement iff A_+ = A_− + 1 and 2^(e−w) divides A_+, log-free M ≥ c q^(4/5) ⇒ H ≥ (c/2002) q^(4/5), and 11 consecutive literal packets 3^5…3^15 (with full-packet q = 2,187 having 559 short, 390 eligible, 558 genuine hits), while GF-522 proves at least log N / log(3.57455391) − O(1) active restored Taylor heads and adjacent signed lags ≥ 1/5 (Marcovecchio External input; ratio-34 zero-external-input analogue from CC-05); however, BA-268 has zero short and zero genuine hits throughout W_q on every sufficiently large packet and 3^h continuous entry-phase intervals miss each placed block (BA-250, BA-254, BA-260, BA-263, BA-268, BA-273). GF-524 and GF-525 kernel-verify the parameterized proportional-window W_q lag divergence and 4/17 waiting bound (Phase60AllRadixDiscrepancy) and the 9-shift covering lemma (≥ 2 matching shifts per 1/5-separated row, sharp = 2 at {0, 7}; Phase60Bridges), prove on paper that one {2, 3}-smooth grid settles all 9 genuine and 18 rounded remainder words on late W_q under Krisman while backward Taylor recovery recovers exact raw residues across all of B_q without Krisman, tighten 4/17 clearance to 7/408 and the fixed simultaneous-pair bound to Z/27, and give shifted raw-bias (1 − δ/5) and two-sided conditional-entropy discrepancy gaps; however, fair-Cantor-almost every 4S + Y is base-4 normal, satisfies all smooth-denominator bounds, and has uniform raw marginals and native entropy 3/2 yet H_q(0) = 0 identically (BA-277, alongside GF-529's L-normal 2 b^(−L) vs. fully normal b^(−L) halving BA-281), leaving OB-12 and D⁻(ln 2; 4) < 1 open. GF-531 proves superlogarithmic and proportional-window exact three-matching-shift counts (Stoneham + Krisman External input), tightens the directed single-cell discrepancy sweep constant 4x to 4/3 (D⁻ ≤ 1 − ρδ on B_q), proves odd-part pending-term peeling certifying all 9 comparisons on every row of late B_q with O(q 2^(−q)) error and μ_2(ln 2 − S) = μ_2(ln 2 − 4S) = 1, establishes a complete prefix iff test for D⁻(X; 4) < 1 by retaining the 3-valued clock lift floor(G/12) (closing the X_star = 0^t 1^t blind spot), falsifies all 37 carry/lag discovery rules on held-out packets q = 729, 2187 while separating literal ln 2 from all five controls at the first peeled V via the unadjusted atanh(1/3) residual, and extends the native-avoidance barrier to fair-Cantor totals satisfying Krisman's full denominator-form inequality (BA-283). GF-538 proves superlogarithmic lag-6 disjoint unequal-V pair growth and separated simultaneous rounded-difference exceptions under Krisman (unrefereed External input), proves the column-0 alternative H_q + J_q ≥ ⌈T_q/3⌉ sharpened to J_10 + R_9 + min(N_0, N_3) (with sharp thresholds 8/9/10), establishes the unconditional direct discrepancy transfer 1 − D_N ≥ min(1/5, (C_q − 1)/(2N)), certifies 3,280 disjoint unequal-V pairs, 1,602 column-0 native hits, and six-step witness 202223 (n = 6,398) on the fresh q = 6,561 packet, and constructs fixed (K) controls with D_N → 1, zero native hits, (H + J)/T → 1/3, arbitrarily slow lag-6 growth, and isolated columns 0/3/6 (BA-288). GF-545 proves a unified absolute lattice reconstruction with crossing corrections and minimal degree-16 trigonometric minorant for ln 2, proves a common lag-6 second-moment lower bound across d ∈ {0, ±1} (19,641 min exceptions and 3,589 disjoint supports across 5 consecutive-packet unions), proves full literal Taylor + unadjusted atanh(1/3) rigidity forces x = ln 2 (rejecting a moving-origin freeze preserving signed congruences and (2, 3)-adic valuations (−1034, −2194)), establishes the sharp 3/4 overlap threshold, and constructs fixed sparse square-series countermodels preserving every reduced scaled head denominator with C_q = O(√q) alongside a sparse subsequence forcing simple nonnormality (digit frequency ≥ 4/9 − o(1), D_N ≥ 8/9 − o(1)) without forcing D^+ = 1 and moment non-separation in p63-ln2-moments (BA-294). GF-563 proves mode-by-mode D⁻ < 1 equivalence with zero-error bound (1.2''), Baker Theorem 1.6 replacement, and Taylor o(1) perturbation and joint-window vs D⁻ < 1 barriers (BA-305), while GF-560 kernel-verifies the parameterized joint-digit core (NormalityChecker.Phase65JointDigits, BA-306); OB-12 and D⁻(ln 2; 4) < 1 remain open. CC-90 gives a lower count for changes without specifying an individual digit."
 
 [[occurrence]]
 id = "OB-13"
@@ -269,7 +269,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-409"]
+registry_ids = ["GF-403", "GF-409", "CC-90"]
 radix = 10
 target_kind = "every_digit"
 target = "every digit"
@@ -282,7 +282,7 @@ alignment_scope = "individual-digit"
 strength_class = "open"
 source = "No theorem known; see EOP-08"
 evidence = "Open"
-notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 10."
+notes = "No prescribed digit of ln 2 is known to occur infinitely often in base 10. CC-90 gives a lower count for changes without specifying an individual digit."
 
 [[occurrence]]
 id = "OB-14"
@@ -290,7 +290,7 @@ constant = "ln 2"
 bc_ids = ["BC-09"]
 bf_ids = ["BF-23"]
 eop_ids = ["EOP-08"]
-registry_ids = ["GF-403", "GF-404", "GF-406", "CC-79", "CC-80"]
+registry_ids = ["GF-403", "GF-404", "GF-406", "CC-79", "CC-80", "CC-90", "CC-92"]
 radix = 2
 target_kind = "every_word"
 target = "every finite word"
@@ -303,7 +303,7 @@ alignment_scope = "overlapping"
 strength_class = "open"
 source = "No theorem known; see EOP-08"
 evidence = "Open"
-notes = "Disjunctivity of the binary expansion of ln 2 is open. The open claim is the universal one over all words. The transitions of CC-05 give infinitely many occurrences of both 01 and 10, which irrationality already gives. CC-80 gives at least order (log N)^(5/4)/(log log N)^(3/4) occurrences each of 01 and 10. It does not settle the target of every finite word."
+notes = "Disjunctivity of the binary expansion of ln 2 is open. The open claim is the universal one over all words. The transitions of CC-05 give infinitely many occurrences of both 01 and 10, which irrationality already gives. CC-80 gives at least order (log N)^(5/4)/(log log N)^(3/4) occurrences each of 01 and 10. It does not settle the target of every finite word. CC-90 gives at least order (log N)^(3/2)/log log N transitions of each kind by alternation. The question about all finite words remains open."
 
 [[occurrence]]
 id = "OB-15"

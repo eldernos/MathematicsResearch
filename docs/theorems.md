@@ -3848,7 +3848,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase88Boxes.jointUniform_of_weyl`](../NormalityChecker/Phase88BoxesWords.lean#L28) | Joint Weyl convergence of the radix orbit gives every box, in the existing finite-dimensional formulation `JointUniform`. |
+| [`Phase88Boxes.jointUniform_of_weyl`](../NormalityChecker/Phase88BoxesWords.lean#L28) [LS-75](results.md#ls-75) | Joint Weyl convergence of the radix orbit gives every box, in the existing finite-dimensional formulation `JointUniform`. |
 | [`Phase88Boxes.pairNormalIn_of_weyl`](../NormalityChecker/Phase88BoxesWords.lean#L35) | **The bridge.** Vanishing means at every nonzero integer pair give all paired words. |
 | [`Phase88Boxes.pairNormalIn_of_factored_weyl`](../NormalityChecker/Phase88BoxesWords.lean#L54) | The same conclusion with the hypothesis in the factored form `exp (2πi bⁿ (h x + k y))` in which the orbit sums are usually written. |
 | [`Phase88Boxes.PairNormalIn.words`](../NormalityChecker/Phase88BoxesWords.lean#L63) | Literal words: `wordAt b k x n` is the integer read from the digits of `x` at positions `n+1, …, n+k`. |
@@ -3889,18 +3889,18 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase88Joint.separated_fourier`](../NormalityChecker/Phase88JointNormal.lean#L105) |  |
 | [`Phase88Joint.linear_fourier`](../NormalityChecker/Phase88JointNormal.lean#L125) | Linear rows are already separated. |
 | [`Phase88Joint.linear_normal`](../NormalityChecker/Phase88JointNormal.lean#L131) |  |
-| [`Phase88Joint.X_irrational`](../NormalityChecker/Phase88JointNormal.lean#L142) |  |
+| [`Phase88Joint.X_irrational`](../NormalityChecker/Phase88JointNormal.lean#L142) [LS-74](results.md#ls-74) |  |
 | [`Phase88Joint.slope_ne`](../NormalityChecker/Phase88JointNormal.lean#L146) |  |
 | [`Phase88Joint.lower_separated`](../NormalityChecker/Phase88JointNormal.lean#L159) | Separation of lower-cut derivatives is uniform over the retained starts and bases, for each fixed quadratic row. |
 | [`Phase88Joint.amplify`](../NormalityChecker/Phase88JointNormal.lean#L198) | A single shift works throughout a separated stratum, including negative slopes. |
 | [`Phase88Joint.fourier_of_slope_ne`](../NormalityChecker/Phase88JointNormal.lean#L213) | Multiplication of all coefficients by a power of the base just skips a fixed prefix. |
-| [`Phase88Joint.joint_fourier`](../NormalityChecker/Phase88JointNormal.lean#L229) | All signed mixed characters of the pair, including both axes. |
+| [`Phase88Joint.joint_fourier`](../NormalityChecker/Phase88JointNormal.lean#L229) [LS-74](results.md#ls-74) | All signed mixed characters of the pair, including both axes. |
 | [`Phase88Joint.zero_pair`](../NormalityChecker/Phase88JointNormal.lean#L235) |  |
 | [`Phase88Joint.square_normal`](../NormalityChecker/Phase88JointNormal.lean#L241) |  |
 | [`Phase88Joint.quadratic_normal`](../NormalityChecker/Phase88JointNormal.lean#L249) | Integer linear combinations of the two coordinates exclude quadratic relations with rational constant term. |
-| [`Phase88Joint.quadratic_irrational`](../NormalityChecker/Phase88JointNormal.lean#L260) |  |
+| [`Phase88Joint.quadratic_irrational`](../NormalityChecker/Phase88JointNormal.lean#L260) [LS-74](results.md#ls-74) |  |
 | [`Phase88Joint.cubic_slope_ne`](../NormalityChecker/Phase88JointNormal.lean#L267) | Irrationality of X alone would not rule out this quadratic root. |
-| [`Phase88Joint.triple_fourier`](../NormalityChecker/Phase88JointNormal.lean#L279) |  |
+| [`Phase88Joint.triple_fourier`](../NormalityChecker/Phase88JointNormal.lean#L279) [LS-74](results.md#ls-74) |  |
 | [`Phase88Joint.cubic_normal`](../NormalityChecker/Phase88JointNormal.lean#L284) |  |
 | [`Phase88Joint.cube_normal`](../NormalityChecker/Phase88JointNormal.lean#L296) |  |
 
@@ -3935,11 +3935,11 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase88Joint.words_of_jointUniform`](../NormalityChecker/Phase88JointWords.lean#L22) | Joint uniformity in any finite dimension, read on the digits. |
 | [`Phase88Joint.pair_normal`](../NormalityChecker/Phase88JointWords.lean#L48) |  |
 | [`Phase88Joint.pair_box`](../NormalityChecker/Phase88JointWords.lean#L53) | **Joint boxes for X and X².** In every base the fractional parts of `bⁿX` and `bⁿX²` lie together in each half-open box with its area as limiting frequency. |
-| [`Phase88Joint.pair_words`](../NormalityChecker/Phase88JointWords.lean#L66) | **Joint digit words for X and X².** Each word of length `k` in `X` and each word of length `l` in `X²` begin at a common position with limiting frequency… |
+| [`Phase88Joint.pair_words`](../NormalityChecker/Phase88JointWords.lean#L66) [LS-75](results.md#ls-75) | **Joint digit words for X and X².** Each word of length `k` in `X` and each word of length `l` in `X²` begin at a common position with limiting frequency… |
 | [`Phase88Joint.triple_uniform`](../NormalityChecker/Phase88JointWords.lean#L74) |  |
-| [`Phase88Joint.triple_box`](../NormalityChecker/Phase88JointWords.lean#L82) | **Joint boxes for X, X² and X³**, with volume as limiting frequency in every base. |
-| [`Phase88Joint.triple_words`](../NormalityChecker/Phase88JointWords.lean#L100) | **Joint digit words for X, X² and X³.** Words of lengths `k`, `l`, `m` in the three expansions begin at a common position with limiting frequency `b⁻⁽ᵏ⁺ˡ⁺ᵐ⁾`. |
-| [`Phase88Joint.selector_words`](../NormalityChecker/Phase88JointWords.lean#L111) | The triple word law with the constant written out as its series. |
+| [`Phase88Joint.triple_box`](../NormalityChecker/Phase88JointWords.lean#L82) [LS-75](results.md#ls-75) | **Joint boxes for X, X² and X³**, with volume as limiting frequency in every base. |
+| [`Phase88Joint.triple_words`](../NormalityChecker/Phase88JointWords.lean#L100) [LS-75](results.md#ls-75) | **Joint digit words for X, X² and X³.** Words of lengths `k`, `l`, `m` in the three expansions begin at a common position with limiting frequency `b⁻⁽ᵏ⁺ˡ⁺ᵐ⁾`. |
+| [`Phase88Joint.selector_words`](../NormalityChecker/Phase88JointWords.lean#L111) [LS-75](results.md#ls-75) | The triple word law with the constant written out as its series. |
 
 ### Polylog
 
@@ -8891,7 +8891,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase88Discrepancy.arcCount_add_complement`](../NormalityChecker/Phase88Discrepancy.lean#L66) | The two complementary arcs partition the indices, with multiplicity. |
 | [`Phase88Discrepancy.arc_excess_complement`](../NormalityChecker/Phase88Discrepancy.lean#L74) | Complementation reverses signed discrepancy for every positive sample size. |
 | [`Phase88Discrepancy.shortArc_misses_of_spaced_hits`](../NormalityChecker/Phase88Discrepancy.lean#L121) | In each length-`K` block preceding a hit, each disjoint adjacent pair contributes an index outside the short arc. |
-| [`Phase88Discrepancy.radix_deficit_of_spaced_hits`](../NormalityChecker/Phase88Discrepancy.lean#L173) | Finite deficit for extreme discrepancy over all half-open intervals, in both signs. |
+| [`Phase88Discrepancy.radix_deficit_of_spaced_hits`](../NormalityChecker/Phase88Discrepancy.lean#L173) [CC-87](results.md#cc-87) | Finite deficit for extreme discrepancy over all half-open intervals, in both signs. |
 
 ### Phase88DiscrepancyControls
 
@@ -8912,7 +8912,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase88Discrepancy.exists_spaced_of_gapExcess`](../NormalityChecker/Phase88DiscrepancyExtraction.lean#L46) | Greedy extraction from `[P,N)`. |
+| [`Phase88Discrepancy.exists_spaced_of_gapExcess`](../NormalityChecker/Phase88DiscrepancyExtraction.lean#L46) [CC-87](results.md#cc-87) | Greedy extraction from `[P,N)`. |
 
 ### Phase88DiscrepancyRate
 
@@ -8920,7 +8920,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase88Discrepancy.eventually_radix_deficit_log_squared`](../NormalityChecker/Phase88DiscrepancyRate.lean#L20) | At every fixed radix, a parameter `d(N)` with the indicated prefix budget gives a deficit of order at least `d(N) * (log N)^2`. |
+| [`Phase88Discrepancy.eventually_radix_deficit_log_squared`](../NormalityChecker/Phase88DiscrepancyRate.lean#L20) [CC-87](results.md#cc-87) [CC-88](results.md#cc-88) | At every fixed radix, a parameter `d(N)` with the indicated prefix budget gives a deficit of order at least `d(N) * (log N)^2`. |
 
 ### Phase88DiscrepancyTransfer
 

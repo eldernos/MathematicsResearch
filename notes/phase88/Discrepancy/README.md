@@ -68,7 +68,7 @@ deleting disjoint cells of length at most $K$ that cover all hits. For the
 all-prefix hypothesis, two nonempty waits separated by such an occupied
 cell still charge distinct gaps.
 
-**Binary input.** At $c_2=106/257$, CC-79 supplies (1) with $C=17$ and
+**Binary input.** At $c_b=106/257$ for radix $b=2$ (depth three), CC-79 supplies (1) with $C=17$ and
 $E(d)\ll d^4(\log d)^3$. Its uniformity is in
 $J$ as well as in all sufficiently large integers $d$. In detail, the
 arithmetic cutoff $P_d$ there has $\log P_d=O(d^4(\log d)^3)$ at fixed depth

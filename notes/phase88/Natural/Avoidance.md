@@ -53,7 +53,7 @@ For a rational $n/v$, set $E=nTP-vA$. The two strict inequalities are exactly
 \]
 In particular a nonzero residue at a prime gives no bound near the far edge of this range. The following obstruction quantifies what remains when both the complete new-prime congruences and a substantial part of the final class are imposed.
 
-**Proposition.** Suppose $1\le e\le \log_b T$ and $b^{\gamma+e}<cD_k$. Keep the congruence $A'\equiv A\pmod{Pb^e}$ and form $J'_k=(A'/(TP)+\rho_k/b,A'/(TP)+\rho_k)$. Every prescribed real point belongs to at least one such $J'_k$. All these representations have the same reduced denominator $TP$. If $|J_k|<1/(2H)$, this same family has an interval that avoids every fraction with denominator at most $H$ and another that contains an integer.
+**Proposition.** For integers $e,H$ with $H\ge1$, suppose $1\le e\le \log_b T$ and $b^{\gamma+e}<cD_k$. Keep the congruence $A'\equiv A\pmod{Pb^e}$ and form $J'_k=(A'/(TP)+\rho_k/b,A'/(TP)+\rho_k)$. Every prescribed real point belongs to at least one such $J'_k$. All these representations have the same reduced denominator $TP$. If $|J_k|<1/(2H)$, this same family has an interval that avoids every fraction with denominator at most $H$ and another that contains an integer.
 
 **Proof.** The lower edges form an arithmetic progression of step $\delta=b^e/T$ while the width is $c\rho_k=cD_k/(b^\gamma T)>\delta$. For a specified point $x$, the permitted integers $A'$ occupy the open interval
 \[

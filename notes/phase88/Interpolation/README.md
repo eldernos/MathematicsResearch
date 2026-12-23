@@ -1,5 +1,7 @@
 # The separated exception bound and the cost of averaging its determinant rows
 
+This calculation isolates the earlier one-exchange budget. The [full comparison](Spread.md) supersedes that spacing for the final results. The [cost review](../../../reviews/phase88/B-cost.md) distinguishes the two tests.
+
 **Paper proof.** Fix distinct positive integers $a,c$, an integer base $B\ge2$, and $x=\log(a/c)$. For sufficiently large integers $d$, there are explicit $m=O(d^2\log d)$ and $R_d,U_d>1$ with $\log R_d,\log U_d=O_{a,c}(m\log m)$ such that, for every integer $D\ge1$, no $m$ integers in
 
 ~~~math

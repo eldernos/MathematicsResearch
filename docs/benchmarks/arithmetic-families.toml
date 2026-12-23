@@ -110,7 +110,7 @@ discrepancy_status = "classified"
 digit_frequency_status = "partial"
 barrier_status = "resolved"
 evidence = "lean"
-registry_ids = ["LS-01", "LS-02", "LS-03", "LS-04", "LS-05", "LS-06", "LS-07", "LS-08", "LS-09", "LS-10", "GF-306", "GF-321", "GF-587", "LS-11", "LS-12", "LS-13", "LS-14", "LS-15", "LS-16", "LS-17", "LS-18", "LS-19", "LS-20"]
+registry_ids = ["LS-01", "LS-02", "LS-03", "LS-04", "LS-05", "LS-06", "LS-07", "LS-08", "LS-09", "LS-10", "GF-306", "GF-321", "GF-587", "LS-11", "LS-12", "LS-13", "LS-14", "LS-15", "LS-16", "LS-17", "LS-18", "LS-19", "LS-20", "LS-74", "LS-75", "LS-76", "LS-77"]
 external_sources = []
 summary = "X is normal in base b if some prime of P does not divide b, and D_N → 1 otherwise (LS-01). Two-generator supports satisfy D_N ≤ A/log log N (LS-04); distinct orders are jointly uniformly distributed (LS-09); persistent failed regions are null (LS-03)."
 open_frontier = "Estimates uniform in P (the unrestricted series for ln 2 is not covered; see BF-23); finite-depth termination of certificates beyond two-prime supports (LS-06, LS-07). Smooth and Stoneham core laws and hybrid heads concern specified restricted subseries. The whole-family status remains as recorded."
@@ -441,7 +441,7 @@ discrepancy_status = "open"
 digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
-registry_ids = ["CC-01", "CC-02", "CC-06", "CC-42", "CC-43", "CC-50", "OP-11", "GF-09", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "LS-01", "GF-138", "GF-171", "GF-172", "GF-182", "GF-199", "GF-203", "GF-206", "GF-232", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-251", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-276", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-303", "GF-304", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-320", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-327", "CC-05", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17", "CC-78", "CC-79", "CC-80", "CC-81", "CC-85"]
+registry_ids = ["CC-01", "CC-02", "CC-06", "CC-42", "CC-43", "CC-50", "OP-11", "GF-09", "GF-35", "GF-40", "GF-47", "GF-49", "GF-50", "GF-55", "GF-59", "GF-60", "GF-64", "GF-72", "LS-01", "GF-138", "GF-171", "GF-172", "GF-182", "GF-199", "GF-203", "GF-206", "GF-232", "GF-235", "GF-236", "GF-245", "GF-246", "GF-247", "GF-248", "GF-249", "GF-250", "GF-251", "GF-264", "GF-265", "GF-266", "GF-267", "GF-269", "GF-270", "GF-271", "GF-275", "GF-276", "GF-282", "GF-283", "GF-284", "GF-285", "GF-286", "GF-287", "GF-288", "GF-303", "GF-304", "GF-306", "GF-307", "GF-308", "GF-318", "GF-319", "GF-320", "GF-321", "GF-322", "GF-323", "GF-324", "GF-325", "GF-327", "CC-05", "GF-403", "GF-406", "GF-463", "GF-470", "GF-471", "GF-477", "GF-485", "GF-491", "GF-498", "GF-499", "GF-501", "GF-504", "GF-508", "GF-515", "GF-516", "GF-521", "GF-522", "GF-524", "GF-525", "GF-530", "GF-531", "GF-538", "GF-545", "GF-552", "GF-555", "GF-560", "GF-563", "GF-587", "LS-13", "LS-17", "CC-78", "CC-79", "CC-80", "CC-81", "CC-85", "CC-88", "CC-89", "CC-90", "CC-91", "CC-92", "GF-625"]
 external_sources = [
   "Lindemann 1882: Hermite–Lindemann theorem; the logarithm of an algebraic number other than 0 and 1 is transcendental",
 ]

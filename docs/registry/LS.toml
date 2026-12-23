@@ -1383,3 +1383,69 @@ inputs = []
 input_sources = []
 computation = []
 related = ["LS-55", "LS-72"]
+
+[[result]]
+id = "LS-74"
+title = "Mixed Fourier cancellation through degree three on one computable stream"
+blurb = "One terminating rule selects odd terms from the series for ln 2. The resulting number, its square and its cube pass every nonzero integer Fourier test together in every base."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean"
+statement = "For X the label-zero sum of 2/(m3^m) over odd m from jointLabels, every nonzero integer triple gives vanishing radix Fourier averages on (X,X²,X³) in every integer base b≥2."
+scope = "The same selector handles pure and mixed signs. The linear and quadratic results exclude derivative roots in succession. No claim about the whole series or earlier selectors."
+lean = ["NormalityChecker.Phase88Joint.triple_fourier", "NormalityChecker.Phase88Joint.joint_fourier", "NormalityChecker.Phase88Joint.X_irrational", "NormalityChecker.Phase88Joint.quadratic_irrational"]
+proof = ["notes/phase88/Joint/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Joint/checker.py"]
+related = ["LS-71"]
+
+[[result]]
+id = "LS-75"
+title = "Joint digit words of a computed value, square and cube"
+blurb = "In base two, the simultaneous digits 0, 1, 1 of the selected sum, its square and its cube occur with frequency one eighth. Every triple of finite words satisfies the corresponding law in every base."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean"
+statement = "For the single X in LS-74 and every integer b≥2, simultaneous words of lengths k,l,r in X,X²,X³ have limiting frequency b^(−k−l−r). Half-open boxes have limiting frequency equal to volume. Zero lengths give marginals."
+scope = "The binary triple 0, 1, 1 has frequency one eighth. The selector, character estimates, joint boxes and word conversion are all formal. The shared initial digits with ln 2 do not imply any corresponding limiting law for ln 2."
+lean = ["NormalityChecker.Phase88Joint.triple_words", "NormalityChecker.Phase88Joint.pair_words", "NormalityChecker.Phase88Joint.triple_box", "NormalityChecker.Phase88Joint.selector_words", "NormalityChecker.Phase88Boxes.jointUniform_of_weyl"]
+proof = ["notes/phase88/Joint/Assembly.md", "notes/phase88/Joint/Boxes.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["LS-74"]
+
+[[result]]
+id = "LS-76"
+title = "An effective exponent of two for every finite row of a guarded partition"
+blurb = "A modified rule for partitioning the odd series for ln 2 gives each nonconstant rational affine combination of finitely many class sums irrationality exponent two. The rule first changes a choice at slot nine."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "One deterministic partition retains the zero-background LS-44 normality law. For every nonzero finitely supported integer row c and rational ε>0 there is a computable Q(c,ε) above which every p/q has error greater than q^(−2−ε). The irrationality exponent is two."
+scope = "The class sums use 2/(m3^m) at odd m. The modified rule recomputes forecasts on its own history. A fixed label costs n^(7+o(1)) bit time to precision 2^(−n). This does not classify the original output."
+proof = ["notes/phase88/Measures/README.md", "notes/phase88/Measures/Replay.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Measures/checker.py", "notes/phase88/Measures/selector.py"]
+related = ["LS-44", "LS-65"]
+
+[[result]]
+id = "LS-77"
+title = "A restricted denominator bound for the original first class"
+blurb = "When a denominator is a large power of three times a sufficiently small factor, the original first class has an effective separation from fractions. Arbitrary denominators remain open."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For the original LS-44 W₀, q=3^a u, a≥3^1728, r=floor(log₃ a), 1≤u≤r and 3 not dividing u, every p satisfies |W₀−p/q| > q^(−1) 3^(−512a/r−4)."
+scope = "The general height estimate has a much later cutoff. This restricted inequality supplies no finite ordinary irrationality exponent."
+proof = ["notes/phase88/Measures/Fixed.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["LS-65"]

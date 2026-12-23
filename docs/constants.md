@@ -13,12 +13,12 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 10 |
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
-| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 57 |
-| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 147 |
-| [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 16 |
-| [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 8 |
+| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 61 |
+| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 153 |
+| [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 20 |
+| [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 12 |
 | [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 11 |
-| [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 5 |
+| [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 3 |
 | [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 3 |
 | [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 53 |

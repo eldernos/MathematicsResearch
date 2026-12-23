@@ -224,5 +224,8 @@ The [fixed and moving estimates](../Interpolation/Spread.md#quantitative-consequ
 apply also to π and the angle. For the affine image include $|Qu|$
 in the multiplier and pay $\log_2 Q$ extra in the run cutoff, as in
 the quiet argument. This does not assume the same start works for
-different numbers. There is no extension here to $\pi^2$ or
+different numbers. Specifically, at $s=2^r$ let $D_r=2(2^{2s}-1)$.
+The approximation multiplier is $|Qu|D_r$, while the run allowance
+is $s+\log_2(QD_r)$, even when $|Qu|=1$. See the
+[cutoff derivation](../../../reviews/phase88/ABD-resolution.md). There is no extension here to $\pi^2$ or
 $\zeta(3)$ just from ordinary irrationality measures.

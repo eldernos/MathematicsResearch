@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 343 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 87; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 346 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 88; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 118 |
-| [Limitations of the available information](#information-limitation) | 139 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 119 |
+| [Limitations of the available information](#information-limitation) | 141 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2238,6 +2238,25 @@ The 343 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [LS-66](results.md#ls-66)
 - **Benchmarks:** [BC-09](constants/bc-09.md)
 - **Sources:** [Dominance.md](../notes/phase87/Separation/Dominance.md)
+
+<a id="ba-344"></a>
+
+### BA-344 · Averaging determinant rows retains the dimension cost
+
+**Evidence:** Paper proof · **Target:** Reduce the interpolation dimension.
+
+**Blocked mechanism.** Keep the same denominator allowance and use the exact row mean.
+
+**Statement.** The necessary inequalities in test (*) still require a logarithmic factor in the dimension.
+
+**Witness or bound.** The lower order is d² log d in this test.
+
+**To bypass.** Exploit cancellations in the series denominators before averaging.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-625](results.md#gf-625)
+- **Benchmarks:** BF-23
+- **Sources:** [README.md](../notes/phase88/Interpolation/README.md) · [Spacing.md](../notes/phase88/Interpolation/Spacing.md)
 
 <a id="information-limitation"></a>
 
@@ -4843,6 +4862,42 @@ The 343 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** No formalization of the obstruction claimed.
 - **Results:** [GF-619](results.md#gf-619)
 - **Sources:** [Arcs.md](../notes/phase87/Natural/Arcs.md)
+
+<a id="ba-345"></a>
+
+### BA-345 · A single quality permits nearly complete occupancy
+
+**Evidence:** Paper proof · **Target:** Save logarithmic length by charging only initialized runs.
+
+**Blocked mechanism.** Use one separated cover at one quality without relating scales.
+
+**Statement.** Binary filler with inserted zero runs can approach the whole available length.
+
+**Witness or bound.** For k blocks the limiting charge is k log R.
+
+**To bypass.** Compare compatible starts at multiple qualities.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-626](results.md#gf-626)
+- **Sources:** [Packing.md](../notes/phase88/Interpolation/Packing.md)
+
+<a id="ba-346"></a>
+
+### BA-346 · New prime residues and a partial tail do not decide avoidance
+
+**Evidence:** Paper proof · **Target:** Prove irrationality of the natural continuing sum.
+
+**Blocked mechanism.** Allow the quotient to vary after fixing the residues and trailing slots.
+
+**Statement.** Both hitting an integer and avoiding all small denominators are possible.
+
+**Witness or bound.** The interval width exceeds the permitted translation step for all large classes.
+
+**To bypass.** Bound the actual ordered quotient relative to the forbidden intervals.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-629](results.md#gf-629)
+- **Sources:** [Avoidance.md](../notes/phase88/Natural/Avoidance.md)
 
 <a id="actual-restriction"></a>
 

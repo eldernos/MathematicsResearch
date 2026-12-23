@@ -213,3 +213,5 @@ length-4 record reproduced its row hash.
 | Decimal length-4 record | `0a30b2f79fab625bd079a890a0f28c37cce5b78f381239b0540e92ed03640a2e` |
 
 Cross-model review is not independent human peer review.
+
+The decimal reversal compares relaxed minima. See the [independent reconstruction of all 27 pairs](../../../reviews/phase88/C-review.md).

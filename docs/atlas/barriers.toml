@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 87"
+status_as_of = "Phase 88"
 category_count = 5
-record_count = 343
+record_count = 346
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -5523,3 +5523,51 @@ bypass_conditions = "Retain actual labels and their rational prefix or use the c
 evidence_level = "Paper proof"
 lean_scope = "No formalization of the obstruction claimed."
 sources = ["notes/phase87/Separation/Dominance.md"]
+
+[[barrier]]
+id = "BA-344"
+name = "Averaging determinant rows retains the dimension cost"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-625"]
+expansion_ids = []
+benchmarks = ["BF-23"]
+target_property = "Reduce the interpolation dimension."
+blocked_mechanism = "Keep the same denominator allowance and use the exact row mean."
+statement = "The necessary inequalities in test (*) still require a logarithmic factor in the dimension."
+witness_or_bound = "The lower order is d² log d in this test."
+bypass_conditions = "Exploit cancellations in the series denominators before averaging."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase88/Interpolation/README.md", "notes/phase88/Interpolation/Spacing.md"]
+
+[[barrier]]
+id = "BA-345"
+name = "A single quality permits nearly complete occupancy"
+category = "information_limitation"
+registry_ids = ["GF-626"]
+expansion_ids = []
+benchmarks = []
+target_property = "Save logarithmic length by charging only initialized runs."
+blocked_mechanism = "Use one separated cover at one quality without relating scales."
+statement = "Binary filler with inserted zero runs can approach the whole available length."
+witness_or_bound = "For k blocks the limiting charge is k log R."
+bypass_conditions = "Compare compatible starts at multiple qualities."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase88/Interpolation/Packing.md"]
+
+[[barrier]]
+id = "BA-346"
+name = "New prime residues and a partial tail do not decide avoidance"
+category = "information_limitation"
+registry_ids = ["GF-629"]
+expansion_ids = []
+benchmarks = []
+target_property = "Prove irrationality of the natural continuing sum."
+blocked_mechanism = "Allow the quotient to vary after fixing the residues and trailing slots."
+statement = "Both hitting an integer and avoiding all small denominators are possible."
+witness_or_bound = "The interval width exceeds the permitted translation step for all large classes."
+bypass_conditions = "Bound the actual ordered quotient relative to the forbidden intervals."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase88/Natural/Avoidance.md"]

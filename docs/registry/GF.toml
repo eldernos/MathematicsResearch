@@ -11755,3 +11755,83 @@ inputs = ["D. H. J. Polymath, Theorem 4(ii) for late pools. The proof uses finit
 input_sources = []
 computation = []
 related = ["GF-623"]
+
+[[result]]
+id = "GF-625"
+title = "Dimension cost of a determinant estimate"
+blurb = "An exact average over determinant rows still leaves a logarithmic cost in the dimension. Improving the spacing between approximations avoids that particular obstacle."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Along successful sequences for the row-mean test (*) with m,d tending to infinity, m is at least order d² log d. The construction attains this order."
+scope = "This is a limitation of the specified denominator allowance and row estimates. It does not lower-bound arbitrary interpolation methods."
+proof = ["notes/phase88/Interpolation/README.md", "notes/phase88/Interpolation/Spacing.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Interpolation/dimension.py", "notes/phase88/Interpolation/spacing.py"]
+related = ["CC-89"]
+
+[[result]]
+id = "GF-626"
+title = "Packing can be sharp at one approximation quality"
+blurb = "Long runs of zeros inserted into a binary expansion can fill nearly all the allowed logarithmic length. Membership in a cover at a single accuracy cannot by itself save this factor."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "At fixed quality d≥2, fixed ratio R>1 and k=m−1 intervals, a compatible binary orbit at level 1/3 can spend logarithmic length arbitrarily close to k log R in the constructed blocks."
+scope = "The construction varies the orbit. It supplies no saturation result for an unchanged logarithm or for all qualities simultaneously."
+proof = ["notes/phase88/Interpolation/Packing.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Interpolation/packing.py"]
+related = ["CC-92"]
+
+[[result]]
+id = "GF-627"
+title = "Least denominators in two successive reciprocal-prime classes"
+blurb = "A finite computation gives the first four decimal minima with 77, 780, 7704 and 75817 bits. The starting residue can exclude the smallest fraction."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["finite-range"]
+status = "computation"
+statement = "For the 27 enumerated pairs, the checker certifies the least reduced denominator strictly between the endpoints and tests the initialized alternative. The first decimal minimum is 105523016060794945894271."
+scope = "Their decimal bit lengths begin 77, 780, 7704 and 75817. A binary minimum falls from 185 to 143. The reversed order comparison concerns relaxed minima. No unbounded sequence is certified."
+proof = ["notes/phase88/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Natural/checker.py"]
+related = ["GF-619"]
+
+[[result]]
+id = "GF-628"
+title = "Stabilization of the two-class denominator test"
+blurb = "For the natural sum of reciprocal primes in consecutive digit classes, unbounded least denominators would prove irrationality. A permanent finite minimum instead forces an exact carry from one class to the next."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "In each integer base the natural continuing sum is irrational exactly when its relaxed two-class minima are unbounded along a subsequence. Under rationality they stabilize at the reduced denominator and obey the stated carry."
+scope = "The repeated-factor congruences follow from a fixed rational value. Neither side is established for the actual sum."
+proof = ["notes/phase88/Natural/Stabilization.md", "notes/phase88/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["GF-627"]
+
+[[result]]
+id = "GF-629"
+title = "Prime residues still leave both avoidance outcomes possible"
+blurb = "Even keeping all new prime residues and many final digits leaves room for either outcome in a relaxed fraction test. The actual numerator remains essential."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For each fixed base and positive integer cap, all sufficiently late classes admit substitute numerators preserving the denominator, new prime residues and a positive proportion of trailing slots, with one interval containing an integer and another avoiding every denominator through the cap."
+scope = "Only the indicated quotient may vary. These substitutions are not claimed to be actual ordered prime sums."
+proof = ["notes/phase88/Natural/Avoidance.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Natural/avoidance.py"]
+related = ["GF-628", "GF-619"]

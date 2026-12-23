@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-33 registered results: Kernel-verified 7, Lean-supported paper proof 7, Paper proof 17, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+40 registered results: Kernel-verified 8, Lean-supported paper proof 8, Paper proof 22, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -134,7 +134,7 @@ Before every sufficiently late deadline N a binary shift of ln 2 reaches the lim
 
 Among the first N binary shifts of ln 2, the count landing between 106/257 and 151/257 eventually exceeds every fixed multiple of log N. The proof does not give a positive density.
 
-**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-79) · proof: [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-79) · proof: [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md), [phase88/PriorArt](../../../notes/phase88/PriorArt/README.md), [reviews/phase88/G-priority.md](../../../reviews/phase88/G-priority.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-80"></a>
 
@@ -142,7 +142,7 @@ Among the first N binary shifts of ln 2, the count landing between 106/257 and 1
 
 For every nonzero natural logarithm of a positive rational, including ln 2 and ln 3, the number of binary shifts clearing the threshold with tolerance two to the power −Nᵟ grows without bound for each fixed δ strictly between zero and one.
 
-**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-80) · proof: [phase87/Visits/RationalLogs.md](../../../notes/phase87/Visits/RationalLogs.md), [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-80) · proof: [phase87/Visits/RationalLogs.md](../../../notes/phase87/Visits/RationalLogs.md), [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md), [phase88/PriorArt](../../../notes/phase88/PriorArt/README.md), [reviews/phase88/G-priority.md](../../../reviews/phase88/G-priority.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-81"></a>
 
@@ -191,6 +191,62 @@ If the unrefereed denominator bounds of Krisman and Yu hold, ln 2, ln 3 and π s
 An irrational number with binary ones exactly at positions 1, 2, 4, 8 and so on clears any fixed distance target between one third and one half only logarithmically often. Even a quadratic approximation bound need not improve that count.
 
 **Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-86) · proof: [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md), [phase87/Transfer/Boundary.md](../../../notes/phase87/Transfer/Boundary.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-21 Lacunary 0–1 series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-87"></a>
+
+### CC-87 · Spaced displacement hits bound extreme interval discrepancy
+
+Each visit away from an integer forces some earlier positions outside any very short arc. Spacing the visits keeps these costs separate, even for intervals crossing zero.
+
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-87) · proof: [phase88/Discrepancy](../../../notes/phase88/Discrepancy/README.md), [phase88/Discrepancy/Lean.md](../../../notes/phase88/Discrepancy/Lean.md)
+
+<a id="cc-88"></a>
+
+### CC-88 · A discrepancy bound from the earlier binary count for ln 2
+
+Among the first N binary shifts of ln 2, many visits to the interval from 106/257 to 151/257 can be chosen about half a binary logarithm apart. This spacing strengthens the discrepancy bound.
+
+**Lean-supported paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-88) · proof: [phase88/Discrepancy](../../../notes/phase88/Discrepancy/README.md), [phase88/Discrepancy/Lean.md](../../../notes/phase88/Discrepancy/Lean.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-89"></a>
+
+### CC-89 · Full basis spread for logarithmic interpolation
+
+Comparing two opposite greedy bases pays once for every missing dimension. This reduces the spacing needed between exceptionally accurate approximations from exponential to polynomial in the quality parameter.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-89) · proof: [phase88/Interpolation/Spread.md](../../../notes/phase88/Interpolation/Spread.md), [phase88/Interpolation](../../../notes/phase88/Interpolation/README.md) · benchmark: [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-90"></a>
+
+### CC-90 · Digit changes in every radix for logarithms, π and arctan(1/2)
+
+In every integer base, the first N fractional digits of π, ln 2 or arctan(1/2) eventually change at least a constant times the three-halves power of log N divided by log log N times. The constants for each number work across all bases.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-90) · proof: [phase88/Radices/SharedFibre.md](../../../notes/phase88/Radices/SharedFibre.md), [phase88/Interpolation/Spread.md](../../../notes/phase88/Interpolation/Spread.md), [phase88/Interpolation](../../../notes/phase88/Interpolation/README.md), [phase88/Radices](../../../notes/phase88/Radices/README.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-91"></a>
+
+### CC-91 · A larger gap from maximal discrepancy for π and rational logarithms
+
+For the binary digits of π and ln 2, the gap below maximal interval discrepancy, multiplied by N, grows at least as fast as the five-halves power of log N divided by log log N. This leaves normality open.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-91) · proof: [phase88/Radices/SharedFibre.md](../../../notes/phase88/Radices/SharedFibre.md), [phase88/Interpolation/Spread.md](../../../notes/phase88/Interpolation/Spread.md), [phase88/Interpolation](../../../notes/phase88/Interpolation/README.md), [phase88/Discrepancy](../../../notes/phase88/Discrepancy/README.md), [phase88/Discrepancy/Lean.md](../../../notes/phase88/Discrepancy/Lean.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-92"></a>
+
+### CC-92 · More binary returns to a fixed interior interval and to shrinking targets
+
+The binary orbit of ln 2 visits the interval from 106/257 to 151/257 at least on the scale the three-halves power of log N divided by log log N times by N. Even much tighter targets receive a growing number of visits.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-92) · proof: [phase88/Radices/SharedFibre.md](../../../notes/phase88/Radices/SharedFibre.md), [phase88/Interpolation/Spread.md](../../../notes/phase88/Interpolation/Spread.md), [phase88/Interpolation](../../../notes/phase88/Interpolation/README.md), [phase88/Interpolation/Packing.md](../../../notes/phase88/Interpolation/Packing.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BC-13 arctan(1/2)](../../constants/bc-13.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-93"></a>
+
+### CC-93 · A conditional comparison via Darling’s exclusion for π
+
+Assuming Darling’s unrefereed approximation theorem, separated visits give a discrepancy estimate for π in every fixed base. A separate argument here gives a stronger bound without this assumption.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-93) · proof: [phase88/Radices/Angles.md](../../../notes/phase88/Radices/Angles.md), [phase88/PriorArt](../../../notes/phase88/PriorArt/README.md) · benchmark: [BC-08 π](../../constants/bc-08.md)
 
 <a id="gf-322"></a>
 

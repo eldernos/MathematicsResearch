@@ -8,7 +8,7 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 20 | 53 |
+| Preprints not yet published after refereeing | 21 | 54 |
 | Public claims without a paper | 4 | 5 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
@@ -72,6 +72,16 @@ No journal reference found on arXiv.
 Published in Publ. Math. Debrecen 103 (2023), 499–533, DOI 10.5486/PMD.2023.9661 (arXiv journal fields remain blank). Kept as preprint until Theorem 1.1(1.2) is compared on an accessible published copy (Phase 83 F4).
 
 **Results resting on it:** [CC-64](results.md#cc-64) · [CC-66](results.md#cc-66)
+
+<a id="darling-2026-pi"></a>
+
+### Mick Darling, *A Uniform Lower Bound for Digit Changes of π in Every Integer Base*
+
+**Source:** [Hexagon 2612.03143v1](https://hexagonmath.org/pdf/2612.03143v1) · **Last checked:** 2026-12-23
+
+Theorem C supports only the conditional comparison CC-93. Lemma 2 and Theorem D are prior art. The direct argument in CC-90 and CC-91 uses neither as a premise. PDF SHA-256 8d6a6f9cd005288da5b3e27ea5eb41446e50399a5952e3277ccfef5095955a34.
+
+**Results resting on it:** [CC-93](results.md#cc-93)
 
 <a id="ding-li-zhang-2026"></a>
 
@@ -297,9 +307,9 @@ Reference from Crossref (online 2004, hence the registry's year); published numb
 
 ### D. A. Goldston; S. W. Graham; J. Pintz; C. Y. Yıldırım, *Small gaps between products of two primes*
 
-**Source:** [arXiv:math/0609615](https://arxiv.org/abs/math/0609615) · **Last checked:** 2026-12-17 · **Published:** Proc. London Math. Soc. (3) 98 (2009), 741–774 · **DOI:** [10.1112/plms/pdn046](https://doi.org/10.1112/plms/pdn046)
+**Source:** [arXiv:math/0609615](https://arxiv.org/abs/math/0609615) · **Last checked:** 2026-12-23 · **Published:** Proc. London Math. Soc. (3) 98 (2009), 741–774 · **DOI:** [10.1112/plms/pdn046](https://doi.org/10.1112/plms/pdn046)
 
-DOI from arXiv metadata; reference from Crossref.
+Corrigendum to the proof of Theorem 1, DOI 10.1112/plms/pds053. Full corrected argument unavailable for this check. See reviews/phase88/ExternalInputs.md. DOI from arXiv metadata; reference from Crossref.
 
 **Results resting on it:** [GF-196](results.md#gf-196)
 
@@ -327,7 +337,7 @@ DOI from arXiv metadata; reference from Crossref.
 
 ### D. A. Goldston; J. Pintz; C. Y. Yıldırım, *Positive proportion of small gaps between consecutive primes*
 
-**Source:** [arXiv:1103.3986v1](https://arxiv.org/abs/1103.3986v1) · **Last checked:** 2026-12-20 · **Published:** Publ. Math. Debrecen 79 (2011), 433–444 · **DOI:** [10.5486/PMD.2011.5092](https://doi.org/10.5486/PMD.2011.5092)
+**Source:** [arXiv:1103.3986v1](https://arxiv.org/abs/1103.3986v1) · **Last checked:** 2026-12-23 · **Published:** Publ. Math. Debrecen 79 (2011), 433–444 · **DOI:** [10.5486/PMD.2011.5140](https://doi.org/10.5486/PMD.2011.5140)
 
 Theorem 1 verified directly on both arXiv v1 and the published journal text (pp. 433–434) during Phase 78 Package D review.
 

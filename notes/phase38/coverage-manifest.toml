@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 903
-count_representation_synthesis = 229
-count_transfer_tool = 198
+total = 919
+count_representation_synthesis = 232
+count_transfer_tool = 203
 count_cancellation_rationalization = 72
-count_limitation = 126
-count_target_constant = 273
+count_limitation = 129
+count_target_constant = 278
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4532,3 +4532,83 @@ reason = "Joint rational images of harmonic and ordinary selections."
 id = "LS-73"
 category = "limitation"
 reason = "A short-description obstruction for the original equal-rate rule."
+
+[[entry]]
+id = "CC-87"
+category = "transfer_tool"
+reason = "Spaced displacement hits bound extreme interval discrepancy."
+
+[[entry]]
+id = "CC-88"
+category = "target_constant"
+reason = "A discrepancy bound from the earlier binary count for ln 2."
+
+[[entry]]
+id = "CC-89"
+category = "transfer_tool"
+reason = "Full basis spread for logarithmic interpolation."
+
+[[entry]]
+id = "CC-90"
+category = "target_constant"
+reason = "Digit changes in every radix for logarithms, π and arctan(1/2)."
+
+[[entry]]
+id = "CC-91"
+category = "target_constant"
+reason = "A larger gap from maximal discrepancy for π and rational logarithms."
+
+[[entry]]
+id = "CC-92"
+category = "target_constant"
+reason = "More binary returns to a fixed interior interval and to shrinking targets."
+
+[[entry]]
+id = "CC-93"
+category = "target_constant"
+reason = "A conditional comparison via Darling’s exclusion for π."
+
+[[entry]]
+id = "GF-625"
+category = "limitation"
+reason = "Dimension cost of a determinant estimate."
+
+[[entry]]
+id = "GF-626"
+category = "limitation"
+reason = "Packing can be sharp at one approximation quality."
+
+[[entry]]
+id = "GF-627"
+category = "transfer_tool"
+reason = "Least denominators in two successive reciprocal-prime classes."
+
+[[entry]]
+id = "GF-628"
+category = "transfer_tool"
+reason = "Stabilization of the two-class denominator test."
+
+[[entry]]
+id = "GF-629"
+category = "limitation"
+reason = "Prime residues still leave both avoidance outcomes possible."
+
+[[entry]]
+id = "LS-74"
+category = "representation_synthesis"
+reason = "Mixed Fourier cancellation through degree three on one computable stream."
+
+[[entry]]
+id = "LS-75"
+category = "representation_synthesis"
+reason = "Joint digit words of a computed value, square and cube."
+
+[[entry]]
+id = "LS-76"
+category = "representation_synthesis"
+reason = "An effective exponent of two for every finite row of a guarded partition."
+
+[[entry]]
+id = "LS-77"
+category = "transfer_tool"
+reason = "A restricted denominator bound for the original first class."

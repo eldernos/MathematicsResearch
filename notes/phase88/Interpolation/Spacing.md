@@ -1,5 +1,7 @@
 # Codimension-dependent spacing in logarithmic interpolation
 
+This calculation isolates the earlier one-exchange budget. The [full comparison](Spread.md) supersedes that spacing for the final results. The [cost review](../../../reviews/phase88/B-cost.md) distinguishes the two tests.
+
 **Paper proof.** At base commit `e0efcd96f4e8be9f894417cde778efa8a09c8466`, the Phase 87 proof gives a sufficient spacing with $\log R=3m\log m+O(m)$ for a tuple of $m$ exponents. Allocating the derivative budget by codimension gives $\log R=3m\log m-m\log\log m+O(m)$ with the original determinant parameters. Changing the zeroth jet weight as well gives
 
 ~~~math

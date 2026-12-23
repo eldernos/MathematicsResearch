@@ -152,6 +152,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-71](#ls-71) | Absolute normality of the square of a deterministic class sum | Lean | II |
 | [LS-72](#ls-72) | Joint rational images of harmonic and ordinary selections | Written proof | II |
 | [LS-73](#ls-73) | A short-description obstruction for the original equal-rate rule | Written proof | II |
+| [LS-74](#ls-74) | Mixed Fourier cancellation through degree three on one computable stream | Lean | II |
+| [LS-75](#ls-75) | Joint digit words of a computed value, square and cube | Lean | II |
+| [LS-76](#ls-76) | An effective exponent of two for every finite row of a guarded partition | Written proof | II |
+| [LS-77](#ls-77) | A restricted denominator bound for the original first class | Written proof | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -523,6 +527,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-84](#cc-84) | Exponential binary tolerance from a quadratic approximation bound | Written proof |  |
 | [CC-85](#cc-85) | Conditional linear exponents for shrinking binary targets | Written proof |  |
 | [CC-86](#cc-86) | A sharp fixed-level limitation from the Kempner number | Written proof |  |
+| [CC-87](#cc-87) | Spaced displacement hits bound extreme interval discrepancy | Lean |  |
+| [CC-88](#cc-88) | A discrepancy bound from the earlier binary count for ln 2 | Lean + written deduction |  |
+| [CC-89](#cc-89) | Full basis spread for logarithmic interpolation | Written proof |  |
+| [CC-90](#cc-90) | Digit changes in every radix for logarithms, π and arctan(1/2) | Written proof |  |
+| [CC-91](#cc-91) | A larger gap from maximal discrepancy for π and rational logarithms | Written proof |  |
+| [CC-92](#cc-92) | More binary returns to a fixed interior interval and to shrinking targets | Written proof |  |
+| [CC-93](#cc-93) | A conditional comparison via Darling’s exclusion for π | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -859,6 +870,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-622](#gf-622) | Six free decimal digits suffice for almost sure transcendence | Lean + written deduction |  |
 | [GF-623](#gf-623) | Computable transcendental reciprocal-prime orders with a Liouville difference | Written proof |  |
 | [GF-624](#gf-624) | A perfect family of sparse prime orders and a field of Liouville losses | Written proof |  |
+| [GF-625](#gf-625) | Dimension cost of a determinant estimate | Written proof |  |
+| [GF-626](#gf-626) | Packing can be sharp at one approximation quality | Written proof |  |
+| [GF-627](#gf-627) | Least denominators in two successive reciprocal-prime classes | Exact computation |  |
+| [GF-628](#gf-628) | Stabilization of the two-class denominator test | Written proof |  |
+| [GF-629](#gf-629) | Prime residues still leave both avoidance outcomes possible | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | II |
@@ -3605,6 +3621,7 @@ For the zero-background LS-44 selector and separately Early, take a nonzero fini
 - **Proof:** [README.md](../notes/phase87/Separation/README.md) · [Linear.md](../notes/phase87/Separation/Linear.md)
 - **Phase:** Phase 87
 - **Computation:** [checker.py](../notes/phase87/Separation/checker.py)
+- **Used by:** [LS-77](#ls-77)
 - **Related:** [LS-54](#ls-54) · [LS-60](#ls-60)
 
 <a id="ls-66"></a>
@@ -3734,6 +3751,73 @@ For each fixed number M of fresh blocks, the averaged modulus of the resampled c
 - **Asserts:** eventually
 - **Phase:** Phase 87
 - **Related:** [LS-55](#ls-55) · [LS-72](#ls-72)
+
+<a id="ls-74"></a>
+
+### LS-74 · Mixed Fourier cancellation through degree three on one computable stream
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For X the label-zero sum of 2/(m3^m) over odd m from jointLabels, every nonzero integer triple gives vanishing radix Fourier averages on (X,X²,X³) in every integer base b≥2.
+
+**Scope.** The same selector handles pure and mixed signs. The linear and quadratic results exclude derivative roots in succession. No claim about the whole series or earlier selectors.
+
+- **Lean:** [`triple_fourier`](../NormalityChecker/Phase88JointNormal.lean#L279) · [`joint_fourier`](../NormalityChecker/Phase88JointNormal.lean#L229) · [`X_irrational`](../NormalityChecker/Phase88JointNormal.lean#L142) · [`quadratic_irrational`](../NormalityChecker/Phase88JointNormal.lean#L260)
+- **Fully qualified:** `NormalityChecker.Phase88Joint.triple_fourier`, `NormalityChecker.Phase88Joint.joint_fourier`, `NormalityChecker.Phase88Joint.X_irrational`, `NormalityChecker.Phase88Joint.quadratic_irrational`
+- **Proof:** [README.md](../notes/phase88/Joint/README.md)
+- **Asserts:** limit law
+- **Phase:** Phase 88
+- **Computation:** [checker.py](../notes/phase88/Joint/checker.py)
+- **Used by:** [LS-75](#ls-75)
+- **Related:** [LS-71](#ls-71)
+
+<a id="ls-75"></a>
+
+### LS-75 · Joint digit words of a computed value, square and cube
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For the single X in LS-74 and every integer b≥2, simultaneous words of lengths k,l,r in X,X²,X³ have limiting frequency b^(−k−l−r). Half-open boxes have limiting frequency equal to volume. Zero lengths give marginals.
+
+**Scope.** The binary triple 0, 1, 1 has frequency one eighth. The selector, character estimates, joint boxes and word conversion are all formal. The shared initial digits with ln 2 do not imply any corresponding limiting law for ln 2.
+
+- **Lean:** [`triple_words`](../NormalityChecker/Phase88JointWords.lean#L100) · [`pair_words`](../NormalityChecker/Phase88JointWords.lean#L66) · [`triple_box`](../NormalityChecker/Phase88JointWords.lean#L82) · [`selector_words`](../NormalityChecker/Phase88JointWords.lean#L111) · [`jointUniform_of_weyl`](../NormalityChecker/Phase88BoxesWords.lean#L28)
+- **Fully qualified:** `NormalityChecker.Phase88Joint.triple_words`, `NormalityChecker.Phase88Joint.pair_words`, `NormalityChecker.Phase88Joint.triple_box`, `NormalityChecker.Phase88Joint.selector_words`, `NormalityChecker.Phase88Boxes.jointUniform_of_weyl`
+- **Proof:** [Assembly.md](../notes/phase88/Joint/Assembly.md) · [Boxes.md](../notes/phase88/Joint/Boxes.md)
+- **Asserts:** limit law
+- **Phase:** Phase 88
+- **Uses:** [LS-74](#ls-74)
+
+<a id="ls-76"></a>
+
+### LS-76 · An effective exponent of two for every finite row of a guarded partition
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+One deterministic partition retains the zero-background LS-44 normality law. For every nonzero finitely supported integer row c and rational ε>0 there is a computable Q(c,ε) above which every p/q has error greater than q^(−2−ε). The irrationality exponent is two.
+
+**Scope.** The class sums use 2/(m3^m) at odd m. The modified rule recomputes forecasts on its own history. A fixed label costs n^(7+o(1)) bit time to precision 2^(−n). This does not classify the original output.
+
+- **Proof:** [README.md](../notes/phase88/Measures/README.md) · [Replay.md](../notes/phase88/Measures/Replay.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Computation:** [checker.py](../notes/phase88/Measures/checker.py) · [selector.py](../notes/phase88/Measures/selector.py)
+- **Related:** [LS-44](#ls-44) · [LS-65](#ls-65)
+
+<a id="ls-77"></a>
+
+### LS-77 · A restricted denominator bound for the original first class
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For the original LS-44 W₀, q=3^a u, a≥3^1728, r=floor(log₃ a), 1≤u≤r and 3 not dividing u, every p satisfies |W₀−p/q| > q^(−1) 3^(−512a/r−4).
+
+**Scope.** The general height estimate has a much later cutoff. This restricted inequality supplies no finite ordinary irrationality exponent.
+
+- **Proof:** [Fixed.md](../notes/phase88/Measures/Fixed.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Uses:** [LS-65](#ls-65)
 
 <a id="gf-126"></a>
 
@@ -10785,15 +10869,16 @@ For a real x with eventual all-denominator error above Q^(−ν), ν > 2, missin
 
 For all sufficiently large integers N, at least order (log N)^(5/4)/(log log N)^(3/4) indices from ⌈√N⌉ to N−1 have ‖2ⁿ ln 2‖ ≥ 106/257 (fractional part between 106/257 and 151/257) and hence ‖3·2ⁿ ln 2‖ ≥ 61/257. The gaps between successive hits divided by the earlier hit time tend to zero.
 
-**Scope.** Paper proof by weighted interpolation, separated approximants and a logarithmic packing bound. The argument proves the required lemmas independently of unrefereed conclusions. No positive density, normality or specified ternary digit follows.
+**Scope.** Paper proof by weighted interpolation, separated approximants and a logarithmic packing bound. The argument proves the required lemmas independently of unrefereed conclusions. No positive density, normality or specified ternary digit follows. Darling’s earlier single exchange and matching exponents for other events, and Krisman’s logarithm work, are compared in the attribution note.
 
-- **Proof:** [Frequency.md](../notes/phase87/Visits/Frequency.md)
+- **Proof:** [Frequency.md](../notes/phase87/Visits/Frequency.md) · [README.md](../notes/phase88/PriorArt/README.md) · [G-priority.md](../reviews/phase88/G-priority.md)
 - **Asserts:** eventually, moving window
 - **Phase:** Phase 87
 - **External inputs:** Classical isolated intersection bounds, the ampleness criterion and Serre vanishing. The newer methods and provenance are compared in the proof.
 - **Computation:** [frequency.py](../notes/phase87/Visits/frequency.py)
 - **Improves:** [CC-76](#cc-76)
-- **Used by:** [CC-80](#cc-80)
+- **Improved by:** [CC-92](#cc-92)
+- **Used by:** [CC-80](#cc-80) · [CC-88](#cc-88)
 - **Related:** [CC-77](#cc-77)
 
 <a id="cc-80"></a>
@@ -10804,12 +10889,14 @@ For all sufficiently large integers N, at least order (log N)^(5/4)/(log log N)^
 
 Let x be the natural logarithm of a positive rational other than one, including ln 2, ln 3 and ln 10. Before N there are at least order (log N)^(1/4)/(log log N)^(3/4) binary hits at θ−2^(−N^δ) for fixed 0 < δ < 1. For fixed A > 0 the level θ−N^(−A) has at least order (log N)^(5/4)/(log log N)^(7/4) hits. Each of 01 and 10, and each binary digit, occurs at least order (log N)^(5/4)/(log log N)^(3/4) times.
 
-**Scope.** The uniform depth result applies separately to each logarithm. The same starts work for the two ln 2 heads at the specified powers of three. No endpoint at δ = 1 is asserted.
+**Scope.** The uniform depth result applies separately to each logarithm. The same starts work for the two ln 2 heads at the specified powers of three. No endpoint at δ = 1 is asserted. Darling’s earlier single exchange and matching exponents for other events, and Krisman’s logarithm work, are compared in the attribution note.
 
-- **Proof:** [RationalLogs.md](../notes/phase87/Visits/RationalLogs.md) · [Frequency.md](../notes/phase87/Visits/Frequency.md)
+- **Proof:** [RationalLogs.md](../notes/phase87/Visits/RationalLogs.md) · [Frequency.md](../notes/phase87/Visits/Frequency.md) · [README.md](../notes/phase88/PriorArt/README.md) · [G-priority.md](../reviews/phase88/G-priority.md)
 - **Asserts:** eventually, moving window
 - **Phase:** Phase 87
+- **Improved by:** [CC-92](#cc-92)
 - **Uses:** [CC-79](#cc-79)
+- **Used by:** [CC-88](#cc-88)
 
 <a id="cc-81"></a>
 
@@ -10909,6 +10996,129 @@ For the sum of 2^(−2ʲ) over j ≥ 0, any fixed 1/3 < c < 1/2 gives exactly lo
 - **Phase:** Phase 87
 - **External inputs:** Shallit on bounded partial quotients as in GF-28, needed only for the quadratic comparison.
 - **Related:** [GF-28](#gf-28)
+
+<a id="cc-87"></a>
+
+### CC-87 · Spaced displacement hits bound extreme interval discrepancy
+
+**Evidence:** Lean · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For J hits of ‖(b−1)bⁿx‖ ≥ c with disjoint preceding windows of length K in the prefix, N(1−D_N) ≥ min(Nc/(2b^K), J⌊K/2⌋). For fixed b, c, C positive with integer b ≥ 2, the all-prefix excess budget at C/d in the linked theorem implies an eventual bound d(log N)²/(96 C log b).
+
+**Scope.** Kernel-verified implication for both signs. The eventual form needs a strictly increasing positive hit sequence, 1 ≤ d(N) ≤ N^(1/4) eventually and E(d)+C/d ≤ (log N)/4 eventually. No arithmetic premise for a named number is discharged here.
+
+- **Lean:** [`radix_deficit_of_spaced_hits`](../NormalityChecker/Phase88Discrepancy.lean#L173) · [`exists_spaced_of_gapExcess`](../NormalityChecker/Phase88DiscrepancyExtraction.lean#L46) · [`eventually_radix_deficit_log_squared`](../NormalityChecker/Phase88DiscrepancyRate.lean#L20)
+- **Fully qualified:** `NormalityChecker.Phase88Discrepancy.radix_deficit_of_spaced_hits`, `NormalityChecker.Phase88Discrepancy.exists_spaced_of_gapExcess`, `NormalityChecker.Phase88Discrepancy.eventually_radix_deficit_log_squared`
+- **Proof:** [README.md](../notes/phase88/Discrepancy/README.md) · [Lean.md](../notes/phase88/Discrepancy/Lean.md)
+- **Asserts:** every prefix, eventually
+- **Phase:** Phase 88
+- **Computation:** [checker.py](../notes/phase88/Discrepancy/checker.py)
+- **Used by:** [CC-88](#cc-88) · [CC-91](#cc-91)
+
+<a id="cc-88"></a>
+
+### CC-88 · A discrepancy bound from the earlier binary count for ln 2
+
+**Evidence:** Lean + written deduction · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For any fixed nonzero rational logarithm x and all large N, N(1−D_N(x,2)) is at least a positive constant times (log N)^(9/4)/(log log N)^(3/4).
+
+**Scope.** The interval is [106/257,151/257]. The analytic input is the all-prefix excess estimate in CC-79 and its rational extension. The transfer is formal. This weaker rate isolates the gain from spacing alone.
+
+- **Lean:** [`eventually_radix_deficit_log_squared`](../NormalityChecker/Phase88DiscrepancyRate.lean#L20)
+- **Fully qualified:** `NormalityChecker.Phase88Discrepancy.eventually_radix_deficit_log_squared`
+- **Proof:** [README.md](../notes/phase88/Discrepancy/README.md) · [Lean.md](../notes/phase88/Discrepancy/Lean.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **External inputs:** The all-prefix gap bound from CC-79 and CC-80 is a paper input to the verified implication.
+- **Improved by:** [CC-91](#cc-91)
+- **Uses:** [CC-87](#cc-87) · [CC-79](#cc-79) · [CC-80](#cc-80)
+
+<a id="cc-89"></a>
+
+### CC-89 · Full basis spread for logarithmic interpolation
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For a nonzero logarithm of a positive rational and integer d large, the exceptional exponents above the multiplier cutoff admit a cover by O(d² log d) intervals of log length O(log d). The log of the cutoff coefficient is O(d log d).
+
+**Scope.** The normal quotient has no indispensable frame vector. Darling previously used a single basis exchange. This comparison uses all rank cuts. No bound on the location of the last exception follows.
+
+- **Proof:** [Spread.md](../notes/phase88/Interpolation/Spread.md) · [README.md](../notes/phase88/Interpolation/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **External inputs:** Classical intersection multiplicity, ampleness and vanishing as in the interpolation proof.
+- **Computation:** [spread_check.py](../notes/phase88/Interpolation/spread_check.py)
+- **Used by:** [CC-90](#cc-90) · [CC-92](#cc-92)
+- **Related:** [CC-79](#cc-79) · [CC-80](#cc-80)
+
+<a id="cc-90"></a>
+
+### CC-90 · Digit changes in every radix for logarithms, π and arctan(1/2)
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+Fix nonzero real x with exp(γx) Gaussian rational for a nonzero Gaussian integer γ. For z=ux+v with fixed rational u≠0 and v, at least order G=(log N)^(3/2)/log log N indices 0 ≤ n < N−1 satisfy ‖(b−1)bⁿz‖ ≥ 1/(b+1), uniformly for integer b ≥ 2. Each forces a change.
+
+**Scope.** Includes π, ln 2, ln 3, ln 10 and arctan(1/2). The common-fibre argument is independent of provisional approximation inputs. No named digit in a larger alphabet or simultaneous hitting time is guaranteed.
+
+- **Proof:** [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md) · [Spread.md](../notes/phase88/Interpolation/Spread.md) · [README.md](../notes/phase88/Interpolation/README.md) · [README.md](../notes/phase88/Radices/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Computation:** [checker.py](../notes/phase88/Radices/checker.py)
+- **Uses:** [CC-89](#cc-89)
+- **Used by:** [CC-91](#cc-91)
+
+<a id="cc-91"></a>
+
+### CC-91 · A larger gap from maximal discrepancy for π and rational logarithms
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+With z and G as in CC-90, N(1−D_N(z,b)) ≫ G log N / log b for every sufficiently large N and every integer 2 ≤ b ≤ N/G. In particular this holds for π, ln 2 and arctan(1/2).
+
+**Scope.** The all-base change count and the discrepancy bound have different ranges. The constants depend on the fixed arithmetic data. The small-base and forward-pair estimates are paper arguments. The lower bound allows discrepancy tending to one.
+
+- **Proof:** [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md) · [Spread.md](../notes/phase88/Interpolation/Spread.md) · [README.md](../notes/phase88/Interpolation/README.md) · [README.md](../notes/phase88/Discrepancy/README.md) · [Lean.md](../notes/phase88/Discrepancy/Lean.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Improves:** [CC-88](#cc-88)
+- **Uses:** [CC-87](#cc-87) · [CC-90](#cc-90)
+
+<a id="cc-92"></a>
+
+### CC-92 · More binary returns to a fixed interior interval and to shrinking targets
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For z in CC-90 and L=log N, at least order L^(3/2)/log L starts in [ceil(√N),N) satisfy ‖2ⁿz‖ ≥ 106/257 and ‖3·2ⁿz‖ ≥ 61/257. For T=L^(2/3+η), 0<η<1/3, at least order L^(3η/2)/log L starts in [ceil(N exp(−T)),N) clear the limiting level θ minus 2^(−N exp(−2T)).
+
+**Scope.** The upper endpoint is 151/257. The depth-r bound for 2^r ≤ N^ρ loses a factor r+1 for fixed 0<ρ<1. A fixed linear accuracy exponent does not follow. For rational logarithms the count of relative gaps above ε is O(ε^(−3) log²(2/ε)) for 0<ε≤1.
+
+- **Proof:** [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md) · [Spread.md](../notes/phase88/Interpolation/Spread.md) · [README.md](../notes/phase88/Interpolation/README.md) · [Packing.md](../notes/phase88/Interpolation/Packing.md)
+- **Asserts:** eventually, moving window
+- **Phase:** Phase 88
+- **Computation:** [packing.py](../notes/phase88/Interpolation/packing.py)
+- **Improves:** [CC-79](#cc-79) · [CC-80](#cc-80)
+- **Uses:** [CC-89](#cc-89)
+
+<a id="cc-93"></a>
+
+### CC-93 · A conditional comparison via Darling’s exclusion for π
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+Conditional on Darling’s Theorem C, for fixed integer b ≥ 2, N(1−D_N(π,b)) ≫ (log N)^(9/4)/(log log N)^(3/4) eventually.
+
+**Scope.** Conditional comparison only. Uses rounded log weights and a growing cofactor allowance. The fixed Fourier deficit alone does not imply this.
+
+- **Proof:** [Angles.md](../notes/phase88/Radices/Angles.md) · [README.md](../notes/phase88/PriorArt/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **External inputs:** Mick Darling, Hexagon 2612.03143v1, Theorem C, unrefereed.
+- **Provisional:** This result rests on a source not yet published after refereeing: Mick Darling, Hexagon 2612.03143v1 (preprint). The mark is removed when a refereed publication of the source is recorded. [Source register](external-inputs.md)
+- **Computation:** [angles.py](../notes/phase88/Radices/angles.py)
+- **Related:** [CC-91](#cc-91)
 
 <a id="sy-08"></a>
 
@@ -17102,6 +17312,85 @@ With the prefix, tolerance and budget of the paired construction, a computable c
 - **Phase:** Phase 87
 - **External inputs:** D. H. J. Polymath, Theorem 4(ii) for late pools. The proof uses finite interpolation and rational enclosures.
 - **Related:** [GF-623](#gf-623)
+
+<a id="gf-625"></a>
+
+### GF-625 · Dimension cost of a determinant estimate
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+Along successful sequences for the row-mean test (*) with m,d tending to infinity, m is at least order d² log d. The construction attains this order.
+
+**Scope.** This is a limitation of the specified denominator allowance and row estimates. It does not lower-bound arbitrary interpolation methods.
+
+- **Proof:** [README.md](../notes/phase88/Interpolation/README.md) · [Spacing.md](../notes/phase88/Interpolation/Spacing.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Computation:** [dimension.py](../notes/phase88/Interpolation/dimension.py) · [spacing.py](../notes/phase88/Interpolation/spacing.py)
+- **Related:** [CC-89](#cc-89)
+
+<a id="gf-626"></a>
+
+### GF-626 · Packing can be sharp at one approximation quality
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+At fixed quality d≥2, fixed ratio R>1 and k=m−1 intervals, a compatible binary orbit at level 1/3 can spend logarithmic length arbitrarily close to k log R in the constructed blocks.
+
+**Scope.** The construction varies the orbit. It supplies no saturation result for an unchanged logarithm or for all qualities simultaneously.
+
+- **Proof:** [Packing.md](../notes/phase88/Interpolation/Packing.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Computation:** [packing.py](../notes/phase88/Interpolation/packing.py)
+- **Related:** [CC-92](#cc-92)
+
+<a id="gf-627"></a>
+
+### GF-627 · Least denominators in two successive reciprocal-prime classes
+
+**Evidence:** Exact computation · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For the 27 enumerated pairs, the checker certifies the least reduced denominator strictly between the endpoints and tests the initialized alternative. The first decimal minimum is 105523016060794945894271.
+
+**Scope.** Their decimal bit lengths begin 77, 780, 7704 and 75817. A binary minimum falls from 185 to 143. The reversed order comparison concerns relaxed minima. No unbounded sequence is certified.
+
+- **Proof:** [README.md](../notes/phase88/Natural/README.md)
+- **Asserts:** finite range
+- **Phase:** Phase 88
+- **Computation:** [checker.py](../notes/phase88/Natural/checker.py)
+- **Related:** [GF-619](#gf-619)
+
+<a id="gf-628"></a>
+
+### GF-628 · Stabilization of the two-class denominator test
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+In each integer base the natural continuing sum is irrational exactly when its relaxed two-class minima are unbounded along a subsequence. Under rationality they stabilize at the reduced denominator and obey the stated carry.
+
+**Scope.** The repeated-factor congruences follow from a fixed rational value. Neither side is established for the actual sum.
+
+- **Proof:** [Stabilization.md](../notes/phase88/Natural/Stabilization.md) · [README.md](../notes/phase88/Natural/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Related:** [GF-627](#gf-627)
+
+<a id="gf-629"></a>
+
+### GF-629 · Prime residues still leave both avoidance outcomes possible
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For each fixed base and positive integer cap, all sufficiently late classes admit substitute numerators preserving the denominator, new prime residues and a positive proportion of trailing slots, with one interval containing an integer and another avoiding every denominator through the cap.
+
+**Scope.** Only the indicated quotient may vary. These substitutions are not claimed to be actual ordered prime sums.
+
+- **Proof:** [Avoidance.md](../notes/phase88/Natural/Avoidance.md)
+- **Asserts:** eventually
+- **Phase:** Phase 88
+- **Computation:** [avoidance.py](../notes/phase88/Natural/avoidance.py)
+- **Related:** [GF-628](#gf-628) · [GF-619](#gf-619)
 
 ## Counterexamples and impossibility results
 

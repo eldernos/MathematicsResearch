@@ -92,6 +92,12 @@ class RegistryTests(unittest.TestCase):
                     self.assertEqual(e["evidence"], "Open")
 
     def test_evidence_of_selected_rows(self):
+        for name in ("π", "ln 2"):
+            row = find(DATA, name, 2, "every digit")
+            self.assertEqual(row["evidence"], "Paper proof")
+            self.assertIn("3/2", row["strongest_lower_count"])
+            self.assertIn("CC-90", row["registry_ids"])
+            self.assertEqual(row["positive_lower_frequency"], "Open")
         log2 = find(DATA, "ln 2", 2, "every digit")
         self.assertEqual(log2["evidence"], "Paper proof")
         # Preserve both the earlier kernel result and the stronger paper count.
@@ -297,7 +303,7 @@ class RuleTests(unittest.TestCase):
         self.assertRejects(lambda e, d: e.update(registry_ids=[]), "links at least one registered result", j)
         self.assertRejects(lambda e, d: e.update(source="a paper"), "names a linked registered result", j)
         self.assertRejects(lambda e, d: e.update(evidence="Finite certificate"), "never decides a status field", j)
-        k = self.idx("π", 2, "every digit")  # a literature row
+        k = self.idx("e", 2, "every digit")  # a literature row
         self.assertRejects(lambda e, d: e.update(evidence="Paper proof"), "External input", k)
         self.assertRejects(lambda e, d: e.update(source="a textbook"), "four-digit year", k)
 
