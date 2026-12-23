@@ -4,6 +4,10 @@ Head `11b972675c62df8627d24d22b28bee07d26ae250`. Range base `3224ea6d25436cbdf68
 
 The comparison target is `origin/main` at `3e93272f23a0cbbb05ea41b0cbbae4b2e45eadba`. It is the merge of the Phase 86 branch and is not an ancestor of the head. Its tree equals the tree of `3224ea6d` (`fc6d1eb75f5497293e4655fcbed126f41ecf7fcb`), which is the merge base. `origin/main..head` and `3224ea6d..head` both contain 49 commits.
 
+## Coordinator disposition
+
+The execution request specifies the original dispatch as the ancestor of the authorized research push. Its planning text and the requested mathematical verdict are part of that public history. They disclose no additional manuscript text, forms, private branch content or credentials. Temporary build locations in test records have no account identifiers. The original review below concerns an earlier pin. The final scan is recorded in the receipt.
+
 ## Verdict
 
 I found no credential, private-branch object, manuscript source file, archive, PDF, workflow change, release file change or tag in the range. **One disclosure needs an owner decision before the push (F1).** The other items are low or informational. The verdict covers this head only.

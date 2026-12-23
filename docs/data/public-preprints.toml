@@ -1,0 +1,41 @@
+# Public records verified against the corresponding PDFs, outside the tagged release catalogue.
+
+[[record]]
+title = "Reciprocal-prime expansions and the dimension of restricted permutations"
+url = "https://www.alphaxiv.org/abs/2612.reciprocal-prime-restricted-permutations"
+version = "v1"
+date = "2026-12-22"
+platform_license = "CC BY 4.0"
+sha256 = "ebf1dc118afb3f38bec5dbce35d75fc29e48e26ad41045c9d66e9e376f760252"
+
+[[record]]
+title = "Absolutely normal rational functions of logarithm subsums"
+url = "https://www.alphaxiv.org/abs/2612.sequel-log2-rational-subsums"
+version = "v1"
+date = "2026-12-22"
+platform_license = "alphaXiv non-exclusive"
+sha256 = "541631fb9622524f8427284e492facca53c0673fd4b87f32e6ddbc662a2b00fc"
+
+[[record]]
+title = "Computable partitions with jointly normal logarithm and arctangent subsums"
+url = "https://www.alphaxiv.org/abs/2612.joint-normality-logarithm-arctangent-subsums"
+version = "v1"
+date = "2026-12-23"
+platform_license = "CC BY 4.0"
+sha256 = "834aa815445c2ac279cd2ae3147828d42f0544c5ea848b2c15de9728993cdbf7"
+
+[[record]]
+title = "Jointly normal subsums of the first three polylogarithms at one half"
+url = "https://www.alphaxiv.org/abs/2612.joint-normal-polylogarithm-subsumptions"
+version = "v1"
+date = "2026-12-23"
+platform_license = "CC BY 4.0"
+sha256 = "7c8544bf67a94b515a32de31c0c3d5511bc60770834514179acc5446e8239026"
+
+[[record]]
+title = "How large a multiplier forces a recurrent digit block?"
+url = "https://www.alphaxiv.org/abs/2612.multipliers-recurrent-digit-blocks"
+version = "v1"
+date = "2026-12-23"
+platform_license = "alphaXiv non-exclusive"
+sha256 = "fcbc544fe3293e003f08b51dfdac4ed84a35d68f784075c78fac8d71b9a4b176"

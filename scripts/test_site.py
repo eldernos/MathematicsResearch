@@ -509,6 +509,17 @@ class DesignSystemTests(unittest.TestCase):
         for record in ledger + ([] if s.get("incorporated") else [s]):
             self.assertEqual(posted.count(f'href="{record["alphaxiv"]}"'), 1)
 
+    def test_additional_public_records(self):
+        page = self.pages["papers/index.html"]
+        src = research_site.portal.ROOT / "docs/data/public-preprints.toml"
+        records = research_site.tomllib.loads(src.read_text(encoding="utf-8"))["record"]
+        for record in records:
+            url = record["url"]
+            self.assertEqual(page.count(f'href="{url}"'), 1)
+            self.assertEqual(page.count(f'href="{url}{record["version"]}.pdf"'), 1)
+            with self.assertRaises(ValueError):
+                research_site.additional_preprints([url])
+
     def test_review_statement_on_every_page(self):
         for rel, text in self.pages.items():
             self.assertIn("cross-model review is not independent human peer review", " ".join(text.split()), rel)

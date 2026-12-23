@@ -37,6 +37,10 @@ def landing(repo, site, revision):
  · <a href="index.html">Site home</a> · <a href="manifest.json">File checksums</a></p>
 <p>Read summaries, full statements and proof guides locally. The general site search, GitHub sources and
 external publications need a connection. Source revision <a href="{portal.REPO}/commit/{revision}">{revision[:12]}</a>.</p>
+<h2>Recent results</h2>
+<p><a href="results/cc-79/index.html">Binary returns</a> · <a href="results/gf-618/index.html">Natural order</a>
+ · <a href="results/gf-624/index.html">Sparse prime permutations</a> · <a href="results/ls-71/index.html">A normal square</a>
+ · <a href="papers/index.html#public-records">Posted papers</a></p>
 <h2>Evidence by candidate edition</h2>
 <p>Each identifier opens a result or barrier with its evidence links where available.</p>
 <ul>{"".join(entries)}</ul></main></html>

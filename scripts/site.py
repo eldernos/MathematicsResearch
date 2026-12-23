@@ -448,6 +448,25 @@ def index_page(papers, base, results=None, figure=None):
     return site_pages.index_page(papers, base, results, figure, git("rev-parse", "HEAD"))
 
 
+def additional_preprints(known):
+    """Verified public records without a release-manifest mapping."""
+    records = tomllib.loads((portal.ROOT / "docs/data/public-preprints.toml").read_text(encoding="utf-8"))
+    seen = set(known)
+    out = []
+    for r in records["record"]:
+        url = r["url"]
+        if url in seen or not re.fullmatch(r"https://www[.]alphaxiv[.]org/abs/[0-9]{4}[.][a-z0-9-]+", url):
+            raise ValueError("Invalid or duplicate public preprint URL")
+        if not re.fullmatch(r"[0-9a-f]{64}", r["sha256"]) or not re.fullmatch(r"v[1-9][0-9]*", r["version"]):
+            raise ValueError("Invalid preprint version or PDF digest")
+        seen.add(url)
+        pdf = url + r["version"] + ".pdf"
+        date = datetime.date.fromisoformat(r["date"])
+        out.append(f'<li><div class="name">{link(url, r["title"])}</div>'
+                   f'<div class="what">{link(pdf, "Public PDF")} · {esc(r["version"])} · {date} · AI Track</div></li>')
+    return "".join(out)
+
+
 def papers_page(papers, base):
     """The manuscript index: current manuscripts, release records, candidates and how the work was done."""
     current = sorted((p for p in papers if p["current"]), key=portal.paper_key)
@@ -501,6 +520,9 @@ def papers_page(papers, base):
 <h2 id="preprints">Public preprints</h2>
 <p>Posting, release and formal verification are separate. No independent human peer review is recorded.</p>
 <ul class="rows two">{"".join(public)}</ul>
+<h2 id="public-records">Additional public records</h2>
+<p>These records are separate from the tagged archive. See the {repo_link("reviews/phase87/Publication.md", "version and PDF checks")}.</p>
+<ul class="rows two">{additional_preprints([r["alphaxiv"] for r in ledger] + [s["alphaxiv"]])}</ul>
 <h2>Other archived manuscripts</h2>
 <p class="lede">The archive contains {len(current)} current manuscripts including the tagged preprints above.</p>
 <p>Each archived manuscript has its own page with the abstract, a verification map that ties each theorem to its evidence label and Lean declarations, a claim-to-source ledger for priority, a citation, and a PDF whose SHA-256 digest is recorded in the repository. Earlier versions stay unchanged at their release tags.</p>
