@@ -7,7 +7,7 @@ import subprocess
 import tomllib
 
 
-MAIN = "3e93272f23a0cbbb05ea41b0cbbae4b2e45eadba"
+MAIN = "c4cac31130434e490ffc1970884824e136cd8652"
 RECEIPT = "75c0243a559623b3b23e68ced9c41fbc029798be"
 DISPATCH = "44e76ecf6e7057de095171fda54229e70e298da3"
 ROSTERS = {
@@ -78,7 +78,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", help="also compare this descendant of dispatch")
     args = parser.parse_args()
-    if git("rev-parse", DISPATCH+"^") != RECEIPT or git("merge-base", MAIN, RECEIPT) != "3224ea6d25436cbdf68397de40024426ac1456fa":
+    if git("rev-parse", DISPATCH+"^") != RECEIPT or git("merge-base", MAIN, RECEIPT) != "75c0243a559623b3b23e68ced9c41fbc029798be":
         raise ValueError("baseline ancestry mismatch")
     a, b, c = map(inventory, [MAIN, RECEIPT, DISPATCH])
     if [c[0][k] for k in ("results","barriers","modules","declarations")] != [919,346,439,6075]:

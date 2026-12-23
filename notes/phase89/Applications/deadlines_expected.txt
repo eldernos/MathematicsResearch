@@ -1,0 +1,7 @@
+12 rows per integral; strict exponential margins and negative controls
+ln2 first full window K=2 ends 905
+ln3 first full window K=2 ends 612005
+pi first full window K=2 ends 4278
+atan first full window K=2 ends 540006
+e first full window K=2 ends 85
+quadratic first full window K=2 ends 86
