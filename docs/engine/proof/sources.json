@@ -1,37 +1,37 @@
 {
   "counts": {
-    "barrier": 343,
+    "barrier": 346,
     "constant": 50,
-    "declaration": 5991,
+    "declaration": 6075,
     "expansion": 45,
     "family": 27,
-    "note": 1474,
+    "note": 1495,
     "occurrence": 28,
     "problem": 15,
-    "result": 903
+    "result": 919
   },
   "files": {
-    "docs/atlas/barriers.toml": "8d8387f86ac7d89fedbea6a7dd36bd6ed74f810fb67ebf425528fc74383ba652",
+    "docs/atlas/barriers.toml": "781d288726dcd37b38cd3ff3c07bbfa505cf5bb13eeb91479d5ff5ca89a20015",
     "docs/atlas/expansions.toml": "5d004900f379786f5b448c77c704ba392057358ce2dbdb273fd3266cae0f93ff",
-    "docs/benchmarks/arithmetic-families.toml": "a0da436c84824b6e3b656a038a4e474eda053be0038c356ed5cf9faec11c1a17",
-    "docs/benchmarks/classical-constants.toml": "381e2e449c90b9dd82bcce09de351c9ebedbb7495efaca0ef7e48ac1be2f75cd",
-    "docs/benchmarks/occurrence-benchmarks.toml": "d9d8d759a74aa64ba8aba8edf3da9bd4bb894929a86d11318d625ba31509d715",
-    "docs/benchmarks/open-problems.toml": "98832b800f1dcdf2388995f979d3071f90a54eb29d65b08e078e1551bed9d074",
-    "docs/data/declarations.json": "6258c8b293e6cf8cb42b4823576fcd0d9ead3a58e09c1728467cab6f96da84c5",
+    "docs/benchmarks/arithmetic-families.toml": "877c6e3a7bbbb43c721b2cecff2de16e3df7294660afc7135a4c4b91790f9345",
+    "docs/benchmarks/classical-constants.toml": "d4364d9fdbbfbeac07c2c389e1e7c7eb68bf895efc43f87009f4435e88c049be",
+    "docs/benchmarks/occurrence-benchmarks.toml": "e36ffb8f585ba240f7f57727d2f270892e4f826d9d04eff9b7506359b46f3fa7",
+    "docs/benchmarks/open-problems.toml": "70cb7269e836bacc9ab39416d6f9e6edb2994993d97d24d14fb6af14b70a2c95",
+    "docs/data/declarations.json": "0223f90106c93dc2bef54e87201bd8718679611768f576384086f60436373f4e",
     "docs/registry/AC.toml": "5f0469b69e69c357b577f708b7727c2dfdba912a7c96ee26e5ec2a289e58fb30",
-    "docs/registry/CC.toml": "1a8c67be205143f9b2236f2f9cee4ebb19fc046952e1923b92c2181099ec3622",
+    "docs/registry/CC.toml": "704043f5344eeadb0a925167d31aa98b136f1f1f359b83be915d7192a6fe5fb0",
     "docs/registry/CR.toml": "8fb78558e61fa020a81c278cb3dbf647999e895ecbe31cb2c10a0797264dd698",
     "docs/registry/DS.toml": "ccbe67b7c05362be1cb5d9a3c5c2e36d1334bc4b4f6930427fedc4c15dc6cbd7",
-    "docs/registry/GF.toml": "e0d2de35a471861ee6466545e27cddfc729875b0a0c1c868a363b5f52f6dac32",
-    "docs/registry/LS.toml": "a00afe99c66070595781792ffd531d8ee8943f29751892e9da191f3a03aa54a3",
+    "docs/registry/GF.toml": "c7d296c8682e8213d131daf1431d0833342bd8e12f8ae4962c00be5978e65542",
+    "docs/registry/LS.toml": "276e7116f5c65c697a424b0089ba37d3f8ab09221cdf64eee095da55901ba5d8",
     "docs/registry/MW.toml": "2958f9cad7e205a83b05a270a57611789765853cdd5773d18293d12dbf847182",
     "docs/registry/OP.toml": "735df9fe471972a1ba7f02ef55c09fc5ec0f1bb9ad6568c014e1d57bac05b313",
     "docs/registry/ST.toml": "8d8563778eae6543ab5a7bc9692b18547cfab38b41bdc642e0ed8cca3705e18b",
     "docs/registry/SY.toml": "f5ec87209a3c189fcab0c3c2016d649bef65a45ff860829571ded3a4a58bc56e"
   },
-  "linked_hash": "020003875d99dc89ba52952b1bf56a4b2924082f9276d2dae5e01274b0b7f6d7",
-  "notes_hash": "ffe8c2e7599a83dafcd345741f2fdbce374bd3d8ec8765056a93a66abbdce3b3",
-  "pin": "99d1b5e9a8622b2a170c8408bcc9598d609e4157",
+  "linked_hash": "de45e401639400d680144b9706b202ce30415d9efee1467bbe766c2b145629f1",
+  "notes_hash": "401821737210aaee18ce27ce74a57846fc59e9ac0808f6a0f83dc8caa9003838",
+  "pin": "58da7fc8181e1973f5c4449bb94f8d24881f1218",
   "private_extensions": [
     "99f3bd338d90636632517fd3039f21cd1a246473133f062a30a8b3b4a2480c05",
     "df3d7e409cb0e2d68eda44594ce7c1ec8ea238adaeca727cc260f12aea0213d6",
@@ -39,5 +39,5 @@
     "0e4bdbe74bbb4041039fd5aa0a42b2fb829b1451e93edbfb95fcf926ff617e17"
   ],
   "private_manifest": "7e948311aec62227a6cb4d7b9fe06a8b2b2e54644ebd6740c260cdba35e79bc5",
-  "public_manifest": "f6573770a0aec93d21f5db4c30f34fdae6b48ad536edeaefbdf181238ad7913b"
+  "public_manifest": "ebacfc99cd5e2040e2f03c4bad35ae4a139fdc7ab1ac666e483826c17e970691"
 }
