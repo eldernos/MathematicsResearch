@@ -1,0 +1,11 @@
+phase86 c=29 ell=59 D*=8 U=289380 Z=21718127
+phase86 B=16*3^(694980064^24)+2
+unary affine example bits=21 index=3814065
+dominance H=8 boundary; H=9 reversal at 21; a_9=11*a_11; two-slot ratio=2/103
+Early blocks=012 120 102 scaled scores=0,382179704879,362122485119
+LS-44 birth m=3^216+2, bits=343, floor(100*a_m/W1)=98
+Early W1 prefix=12512666/12081707949465, denominator bits=44
+Early beta(W1)=20, floor(10^6/W1)=965558255088
+Early beta(1948617*W1-2)=6, floor(10^6/(1948617*W1-2))=55173213
+Early floor(-10^6/W1)=-965558255089
+floor(10^10/W0): LS-44=14426950408 with p=48, Early=14426973992
