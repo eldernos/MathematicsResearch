@@ -518,7 +518,7 @@ For the original equal-rate selection, individual existing tests cannot closely 
 
 One terminating rule selects odd terms from the series for ln 2. The resulting number, its square and its cube pass every nonzero integer Fourier test together in every base.
 
-**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-74) · proof: [phase88/Joint](../../../notes/phase88/Joint/README.md) · benchmark: [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-74) · proof: [phase88/Joint](../../../notes/phase88/Joint/README.md)
 
 <a id="ls-75"></a>
 
@@ -526,7 +526,7 @@ One terminating rule selects odd terms from the series for ln 2. The resulting n
 
 In base two, the simultaneous digits 0, 1, 1 of the selected sum, its square and its cube occur with frequency one eighth. Every triple of finite words satisfies the corresponding law in every base.
 
-**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-75) · proof: [phase88/Joint/Assembly.md](../../../notes/phase88/Joint/Assembly.md), [phase88/Joint/Boxes.md](../../../notes/phase88/Joint/Boxes.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-75) · proof: [phase88/Joint/Assembly.md](../../../notes/phase88/Joint/Assembly.md), [phase88/Joint/Boxes.md](../../../notes/phase88/Joint/Boxes.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-76"></a>
 
@@ -534,7 +534,7 @@ In base two, the simultaneous digits 0, 1, 1 of the selected sum, its square and
 
 A modified rule for partitioning the odd series for ln 2 gives each nonconstant rational affine combination of finitely many class sums irrationality exponent two. The rule first changes a choice at slot nine.
 
-**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-76) · proof: [phase88/Measures](../../../notes/phase88/Measures/README.md), [phase88/Measures/Replay.md](../../../notes/phase88/Measures/Replay.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-76) · proof: [phase88/Measures](../../../notes/phase88/Measures/README.md), [phase88/Measures/Replay.md](../../../notes/phase88/Measures/Replay.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-77"></a>
 
@@ -542,7 +542,7 @@ A modified rule for partitioning the odd series for ln 2 gives each nonconstant 
 
 When a denominator is a large power of three times a sufficiently small factor, the original first class has an effective separation from fractions. Arbitrary denominators remain open.
 
-**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-77) · proof: [phase88/Measures/Fixed.md](../../../notes/phase88/Measures/Fixed.md) · benchmark: [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-77) · proof: [phase88/Measures/Fixed.md](../../../notes/phase88/Measures/Fixed.md)
 
 <a id="gf-232"></a>
 

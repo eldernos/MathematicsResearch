@@ -17337,7 +17337,7 @@ Along successful sequences for the row-mean test (*) with m,d tending to infinit
 
 At fixed quality d≥2, fixed ratio R>1 and k=m−1 intervals, a compatible binary orbit at level 1/3 can spend logarithmic length arbitrarily close to k log R in the constructed blocks.
 
-**Scope.** The construction varies the orbit. It supplies no saturation result for an unchanged logarithm or for all qualities simultaneously.
+**Scope.** Counting the blocks as large runs requires R > 1+1/d. The construction varies the orbit. It supplies no saturation result for an unchanged logarithm or for all qualities simultaneously.
 
 - **Proof:** [Packing.md](../notes/phase88/Interpolation/Packing.md)
 - **Asserts:** eventually
@@ -17367,7 +17367,7 @@ For the 27 enumerated pairs, the checker certifies the least reduced denominator
 
 **Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
 
-In each integer base the natural continuing sum is irrational exactly when its relaxed two-class minima are unbounded along a subsequence. Under rationality they stabilize at the reduced denominator and obey the stated carry.
+In each integer base the natural continuing sum is irrational exactly when its relaxed two-class minima are unbounded along a subsequence. Under rationality let d be the part of the reduced denominator coprime to the base. They stabilize at d/rad(d), where rad(d) is the product of its distinct prime factors, and obey the stated carry.
 
 **Scope.** The repeated-factor congruences follow from a fixed rational value. Neither side is established for the actual sum.
 

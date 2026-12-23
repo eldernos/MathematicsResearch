@@ -4873,7 +4873,7 @@ The 346 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 **Statement.** Binary filler with inserted zero runs can approach the whole available length.
 
-**Witness or bound.** For k blocks the limiting charge is k log R.
+**Witness or bound.** For fixed d ≥ 2 and R > 1+1/d the limiting large-run charge for k blocks is k log R.
 
 **To bypass.** Compare compatible starts at multiple qualities.
 
