@@ -67,8 +67,8 @@ Q=2^q(b+1)=2^v(2+2/b)\le 3\cdot2^v,\qquad
 |x-P/Q|=2^{-v-1}D_i|z-f|.
 ~~~
 
-No reduction is necessary. The denominator exceeds neither a constant
-times $2^v$ nor depends on a bound for the depth other than through $v$.
+No reduction is necessary. The upper bound $3\cdot2^v$ is independent
+of the depth.
 
 ## Charging the right runs
 
@@ -113,10 +113,16 @@ $\epsilon=2^{-\kappa N}$. This claim does not include $\kappa=1$.
 
 Here is the terminal accounting needed for this coefficient. In a
 terminal run write $w$ for the last sample at $l$. At every depth
-$2y_{l+1}=1-2D_i(w-1/2)$ on the right by the first identity.
-If $l<t$ then $2y_{l+1}<2c_r\le1-D_{i+1}$. Thus $w>f$,
-impossible at depth $r$. At smaller depth the ceiling implies
-$w<f+d_b/b$, so $|w-f|<1/b$. This pays for the entire last spacing
+$2y_{l+1}=1-2D_i(w-1/2)=L_i(F_b(w))$ on the right by the first
+identity. The two affine functions of $w$ have slope $-2D_i$ and
+value $1-D_{i+1}$ at $f$. Let $h=h_b(r-i)$ be the current ceiling.
+If $l<t$, then $L_i(F_b(w))<2c_r=L_i(h)$, hence $F_b(w)<h$
+by the positive slope of $L_i$. At depth $r$ this is impossible
+because $w<h=f$. At smaller depth $h-f<d_b/b$. Using both $w<h$
+and $F_b(w)-f=-b(w-f)$ gives $-d_b/b^2<w-f<d_b/b$.
+The [terminal counterexample](../../../reviews/phase87/D-boundary.md)
+shows why the negative deviation cannot just be discarded.
+Thus $|w-f|<1/b$. This pays for the entire last spacing
 by expansion through the preceding $m-1$ samples. If $l=t$ only
 one more original time unit is needed.
 

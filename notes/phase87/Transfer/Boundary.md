@@ -191,9 +191,10 @@ $2^{-d}(1+O(2^{-2^j}))$ by the geometric tail bound.
 For large $j$ only $d=1$ qualifies, and it always qualifies.
 Thus the fixed-level logarithmic count from iterating (1) has the
 right order over badly approximable inputs. This control does not
-prove sharpness of the moving deadline. Removing the factor $r$
-from (1), or otherwise guaranteeing $2^{-\eta N}$ tolerance for some
-$\eta>0$ in this class, remains open here. No digit frequency,
+prove sharpness of the moving deadline. The separate
+[earlier-denominator proof](ShortDenominator.md) removes the factor
+$r$ and gives $2^{-\eta N}$ tolerance for some $\eta>0$ in this class
+when the starting cutoff is fixed. No digit frequency,
 normality or uniform positive density follows from (1).
 
 ## Exact formal scope and replay

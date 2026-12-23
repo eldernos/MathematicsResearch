@@ -271,7 +271,8 @@ at the first $2^j$ with $Q=2^{2^j}\ge4q$. Then $Q<(4q)^2$ and the
 truncation has odd numerator, so it differs from any $P/q$ by at
 least $1/(qQ)$. Its tail is at most $2/Q^2$, leaving error at least
 $1/(2qQ)>1/(32q^3)$.
-A first open step for the actual logarithms is an unconditional gain
-over this order at $106/257$. The argument supplies neither positive
+The [separate exception argument](../Visits/Frequency.md) improves
+this order at $106/257$ for ln 2 without assuming the provisional
+denominator theorem. The ordinary measure argument supplies neither positive
 density, an exact limiting-level visit, a specified recurrent ternary
 digit, nor normality. Cross-model review is not independent human peer review.
