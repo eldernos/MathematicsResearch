@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-24 registered results: Kernel-verified 5, Lean-supported paper proof 7, Paper proof 10, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+33 registered results: Kernel-verified 7, Lean-supported paper proof 7, Paper proof 17, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -119,6 +119,78 @@ Among the first N binary shifts of ln 2, at least a constant times log N have fr
 Using Krisman’s unrefereed estimate, for each fixed positive ε the number of n from p to (1+ε)p with 2ⁿ ln 2 and 3·2ⁿ ln 2 at least 106/257 and 61/257 from the integers respectively tends to infinity with p. The count through N outgrows log N, leaving positive density open.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/cc-76-100.md#cc-77) · proof: [phase86/Logarithm/Literal.md](../../../notes/phase86/Logarithm/Literal.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="cc-78"></a>
+
+### CC-78 · One initial left run gives a shorter binary waiting time for ln 2
+
+Before every sufficiently late deadline N a binary shift of ln 2 reaches the limiting lower threshold with a tolerance of two to the power −√N. The square-root exponent uses Marcovecchio’s published bound.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-78) · proof: [phase87/Visits](../../../notes/phase87/Visits/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-79"></a>
+
+### CC-79 · A superlogarithmic count of simultaneous binary returns of ln 2
+
+Among the first N binary shifts of ln 2, the count landing between 106/257 and 151/257 eventually exceeds every fixed multiple of log N. The proof does not give a positive density.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-79) · proof: [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-80"></a>
+
+### CC-80 · Binary transitions and shrinking targets for logarithms of positive rationals
+
+For every nonzero natural logarithm of a positive rational, including ln 2 and ln 3, the number of binary shifts clearing the threshold with tolerance two to the power −Nᵟ grows without bound for each fixed δ strictly between zero and one.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-80) · proof: [phase87/Visits/RationalLogs.md](../../../notes/phase87/Visits/RationalLogs.md), [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-81"></a>
+
+### CC-81 · Binary deadlines for ln 2, ln 3, π, π² and ζ(3)
+
+Each of ln 2, ln 3, π, π² and ζ(3) separately has a binary shift before every sufficiently large N that reaches the limiting lower threshold with tolerance two to the power −∛N. The shift can differ for each number.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-81) · proof: [phase87/Transfer](../../../notes/phase87/Transfer/README.md), [phase87/Transfer/Sources.md](../../../notes/phase87/Transfer/Sources.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-12 π²](../../constants/bc-12.md), [BC-16 e](../../constants/bc-16.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-82"></a>
+
+### CC-82 · Finite tent descent and waiting bounds at and above exponent two
+
+Lean checks that a lower bound on rational approximation errors limits the time a binary orbit can miss a specified level. The same denominator cutoff works at every recursion depth.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-82) · proof: [phase87/Transfer/Boundary.md](../../../notes/phase87/Transfer/Boundary.md)
+
+<a id="cc-83"></a>
+
+### CC-83 · A moving lower threshold for the binary orbit of √2
+
+For every N from 2048 on, Lean finds a binary shift of √2 from h = floor(log₂ N) up to but excluding N whose distance clears the limiting lower threshold with tolerance two to the power −N/(12h).
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-83) · proof: [phase87/Transfer/Boundary.md](../../../notes/phase87/Transfer/Boundary.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-84"></a>
+
+### CC-84 · Exponential binary tolerance from a quadratic approximation bound
+
+For every N ≥ 8 some binary shift of √2 before N clears the limiting lower threshold with tolerance two to the power −N/8. Using an earlier sample in the proof removes the logarithmic loss for a fixed starting cutoff.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-84) · proof: [phase87/Transfer/ShortDenominator.md](../../../notes/phase87/Transfer/ShortDenominator.md), [phase87/Transfer/Boundary.md](../../../notes/phase87/Transfer/Boundary.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-85"></a>
+
+### CC-85 · Conditional linear exponents for shrinking binary targets
+
+If the unrefereed denominator bounds of Krisman and Yu hold, ln 2, ln 3 and π separately have a binary visit with tolerance two to the power −κN before every sufficiently large N for each fixed κ strictly between zero and one.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-85) · proof: [phase87/Transfer/ShortDenominator.md](../../../notes/phase87/Transfer/ShortDenominator.md), [phase87/Transfer/Sources.md](../../../notes/phase87/Transfer/Sources.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-86"></a>
+
+### CC-86 · A sharp fixed-level limitation from the Kempner number
+
+An irrational number with binary ones exactly at positions 1, 2, 4, 8 and so on clears any fixed distance target between one third and one half only logarithmically often. Even a quadratic approximation bound need not improve that count.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/cc-76-100.md#cc-86) · proof: [phase87/Visits/Frequency.md](../../../notes/phase87/Visits/Frequency.md), [phase87/Transfer/Boundary.md](../../../notes/phase87/Transfer/Boundary.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-21 Lacunary 0–1 series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-322"></a>
 

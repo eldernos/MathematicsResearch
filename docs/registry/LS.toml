@@ -1235,3 +1235,151 @@ inputs = ["The evaluations at one half are derived in section 2, with the reflec
 input_sources = []
 computation = ["notes/phase86/Endpoints/checker.py"]
 depends_on = ["LS-55", "LS-61"]
+
+[[result]]
+id = "LS-65"
+title = "Explicit separation for integer linear forms in logarithm class sums"
+blurb = "For two specific computable partitions of the odd series for ln 2, the first unequal label coefficients and their height give an explicit separation from zero. The estimate can require very high precision."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "paper"
+statement = "For the zero-background LS-44 selector and separately Early, take a nonzero finite integer row of height H extended by zero, first disagreement J with its initial entry and an arbitrary integral offset. Set r=max(6,3(J+1),H)³. The absolute value of the resulting linear form in ln 2 class sums exceeds 2 to the power −3·3ʳ. A compressed sufficient stage is bounded by the maximum of 27(J+1)³ and 2 to the power O((log(2H))^(2/3))."
+scope = "The direct test gives an explicit O(n/log n) excess precision for ternary digit extraction. There is no finite irrationality measure conclusion for a fixed label."
+proof = ["notes/phase87/Separation/README.md", "notes/phase87/Separation/Linear.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase87/Separation/checker.py"]
+related = ["LS-54", "LS-60"]
+
+[[result]]
+id = "LS-66"
+title = "First-slot dominance through height eight and quotient guards"
+blurb = "In a linear combination of class sums from the odd ln 2 series, a leading nonzero coefficient fixes the sign if all later opposing coefficients have at most eight times its size. At height nine this test can fail."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "paper"
+statement = "For a homogeneous integer combination in the odd ln 2 series with first occupied slot m in LS-44 or Early, an opposing height at most 8 times the leading magnitude gives strict first-term dominance, including equality. Rational cluster enclosures and a nonnegative gap exponent give explicit guard bits for quotients of nonzero forms."
+scope = "The height 9 counterexample allows unrestricted slot assignments. Finite examples include the 44-bit denominator in the Early cancellation test. No efficient worst-case search is proved."
+proof = ["notes/phase87/Separation/Dominance.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase87/Separation/checker.py"]
+related = ["LS-65"]
+
+[[result]]
+id = "LS-67"
+title = "Exact recovery cost and all minimum families for formal polynomial totals"
+blurb = "To recover a degree d polynomial total from proper unions of independent atoms takes exactly two to the power d+1 minus two queries when there are enough atoms. Every minimum family comes from grouping the atoms into d+1 parts."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "paper"
+statement = "For one fixed polynomial over a characteristic-zero field of exact degree d ≥ 1 vanishing at zero, the formal recovery identity is possible exactly with at least d+1 nonempty atoms. The least number of distinct nonempty proper queries is 2^(d+1)−2. Every minimum family consists of all nontrivial unions of a partition into d+1 groups with alternating weights."
+scope = "Formal indeterminates only. Numerical coincidence of the actual totals does not imply this identity."
+proof = ["notes/phase87/Reconstruction/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase87/Reconstruction/checker.py"]
+related = ["LS-62"]
+
+[[result]]
+id = "LS-68"
+title = "Kernel classification of minimum Boolean moment recovery"
+blurb = "Lean proves the minimum number of proper subsets needed to recover all nonempty moments through a given degree. For torsion-free coefficients it also proves that all optimal families come from partitions."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "lean"
+statement = "For a nonempty finite atom set and a nonzero target in an additive commutative group, recovery of the nonempty Boolean moments through natural degree d is possible precisely with at least d+1 atoms and needs at least 2^(d+1)−2 proper subsets. The bound is attained. Over torsion-free groups the equality case is grouped inclusion and exclusion."
+scope = "The kernel covers the Boolean moment problem. Reductions from polynomial menus are paper proofs."
+lean = ["NormalityChecker.Phase87Reconstruction.recovery_equality", "NormalityChecker.Phase87Reconstruction.support_bound", "NormalityChecker.Phase87Reconstruction.recovery_bound", "NormalityChecker.Phase87Reconstruction.recovery_degree_lt", "NormalityChecker.Phase87Reconstruction.support_equality", "NormalityChecker.Phase87Reconstruction.endpoint_equality", "NormalityChecker.Phase87Reconstruction.inclusion_exclusion", "NormalityChecker.Phase87Reconstruction.recovery_exists"]
+proof = ["notes/phase87/Reconstruction/Lean.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["LS-67"]
+
+[[result]]
+id = "LS-69"
+title = "Reconstruction on a fixed-total hyperplane with polynomial menus"
+blurb = "For triangular formulas led by pure powers of ln 2, the first five costs are 2, 6, 14, 30 and 62. Changing the available polynomials can reduce the fourth cost to 6 and the fifth to 2."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = []
+status = "paper"
+statement = "The fixed-total model in sections 3–5 gives an exact minimization over two polynomials and a lifting criterion. With the specified triangular outputs for ln 2, π² and ζ(3) extended by pure logarithm leading powers, the costs through degree five are 2, 6, 14, 30 and 62. Other allowed systems attain costs 6 and 2 in degrees four and five."
+scope = "The triangular assertion uses the irrational logarithm total. Allowing additive summaries changes the problem. No independence of the unchanged totals or frequency law is inferred."
+proof = ["notes/phase87/Reconstruction/README.md"]
+inputs = ["Irrationality of ln 2 for the triangular application."]
+input_sources = []
+computation = ["notes/phase87/Reconstruction/checker.py"]
+depends_on = ["LS-67"]
+improves = ["LS-62"]
+
+[[result]]
+id = "LS-70"
+title = "A scaled nonlinear remainder at the actual retained cuts"
+blurb = "Lean bounds the total error of replacing nonlinear phases by linear approximations on the retained blocks. The normalized error tends to zero uniformly over prefixes, including the square and a mixed quadratic."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["every-prefix", "eventually"]
+status = "lean"
+statement = "For a map with bounded Lipschitz derivative on the stated box, at the retained cube-root cuts the scaled Taylor remainder is bounded by 36 times the frequency magnitude times the derivative Lipschitz constant times the squared box radius times 3^(2K−N+1). The normalized absolute phase error vanishes uniformly over retained subsets. The square and x²+xy+z are included."
+scope = "Kernel-verified approximation and block factorization. Actual cancellation of the frozen phases would still be needed for normality by this transfer."
+lean = ["NormalityChecker.Phase87Nonlinear.prefix_vanish", "NormalityChecker.Phase87Nonlinear.scaled_remainder", "NormalityChecker.Phase87Nonlinear.factor_frozen", "NormalityChecker.Phase87Nonlinear.square_vanish", "NormalityChecker.Phase87Nonlinear.mixed_vanish", "NormalityChecker.Phase87Nonlinear.straddler_control", "NormalityChecker.Phase87Nonlinear.normal_of_frozen"]
+proof = ["notes/phase87/Nonlinear/Arithmetic.md", "notes/phase87/Nonlinear/README.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["LS-51"]
+
+[[result]]
+id = "LS-71"
+title = "Absolute normality of the square of a deterministic class sum"
+blurb = "One computable partition of the odd series for ln 2 gives a class sum whose square is normal in every integer base. Lean verifies the algorithm and conclusion without assuming cancellation."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "lean"
+statement = "For the terminating SquareBin labelling let X sum 2/(m·3ᵐ) over positive odd m with label zero in the series for ln 2. In every integer base b ≥ 2 the square X² is normal."
+scope = "This is a new selector with square scores. Neither agreement with Bin or the polynomial-time selector nor a polynomial cost is claimed. It does not prove that ln 2 is normal."
+lean = ["NormalityChecker.Phase87Square.square_normal", "NormalityChecker.Phase87Square.sqSelected_energy", "NormalityChecker.Phase87Square.sqSynthesis", "NormalityChecker.Phase87Square.tangent_mean", "NormalityChecker.Phase87Square.X_lower", "NormalityChecker.Phase87Square.every_prefix", "NormalityChecker.Phase87Square.square_fourier", "NormalityChecker.Phase87Square.ternary_square"]
+proof = ["notes/phase87/Nonlinear/Square.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["LS-44", "LS-51"]
+
+[[result]]
+id = "LS-72"
+title = "Joint rational images of harmonic and ordinary selections"
+blurb = "Harmonic weights allow nine jointly normal constructed values and arbitrarily large finite tuples in every integer base. A single deterministic selection works under the stated order restriction, and the random law allows more orders."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law", "almost-every"]
+status = "paper"
+statement = "Under the joint restrictions in section 1, rational images on Harmonic86 and separately almost surely on the random law satisfy cancellation for each character nonconstant on the prescribed affine space. The seven constructed coordinates for ln 2, π² and ζ(3) extend to nine and to arbitrarily many by adding powers of a selected harmonic coordinate."
+scope = "The deterministic joint result requires dyadic packet orders at least one. A constant character requires separate analysis. This does not establish the harmonic claim on the original EqualRate86 history."
+proof = ["notes/phase87/Nonlinear/Harmonic.md"]
+inputs = []
+input_sources = []
+computation = []
+improves = ["LS-64"]
+
+[[result]]
+id = "LS-73"
+title = "A short-description obstruction for the original equal-rate rule"
+blurb = "For the original equal-rate selection, individual existing tests cannot closely approximate the new harmonic phases at the same starting positions. The required cancellation of the actual averages remains open."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For each fixed number M of fresh blocks, the averaged modulus of the resampled correlation between a retained harmonic test of order one or two and any one admissible same-start binary comparison is O_M(w^(−M/2)+1/r). The stated extension controls descriptions of length o(K/log K)."
+scope = "An obstruction to the specified comparisons. It does not rule out combinations outside the proved budget or establish harmonic normality on the original stream."
+proof = ["notes/phase87/Nonlinear/Harmonic.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["LS-55", "LS-72"]

@@ -2249,3 +2249,15 @@ folders = ["notes/phase86", "reviews/phase86"]
 receipts = ["reviews/phase86/Verification.md"]
 lean_modules = ["Phase86DetBin", "Phase86DetControls", "Phase86DetEnergy", "Phase86DetFourier", "Phase86DetGrid", "Phase86DetMean", "Phase86DetMesh", "Phase86DetNormal", "Phase86DetTree", "Phase86EqualRate"]
 results = ["CC-76", "CC-77", "LS-51", "LS-52", "LS-53", "LS-54", "LS-55", "LS-56", "LS-57", "LS-58", "LS-59", "LS-60", "LS-61", "LS-62", "LS-63", "LS-64"]
+
+[[phase]]
+key = "phase-87"
+kind = "phase"
+number = 87
+title = "Phase 87"
+headline = "Superlogarithmic binary returns of rational logarithms, sparse transcendental prime orders, a deterministic normal square in Lean and sharp reconstruction costs."
+review = "review/phases/87.html"
+folders = ["notes/phase87", "reviews/phase87"]
+receipts = []
+lean_modules = ["Phase87Nonlinear", "Phase87NonlinearBlocks", "Phase87NonlinearExamples", "Phase87ReciprocalFinite", "Phase87ReciprocalMass", "Phase87ReciprocalPools", "Phase87ReciprocalPrimes", "Phase87Reconstruction", "Phase87SquareBin", "Phase87SquareMean", "Phase87SquareMesh", "Phase87SquareNormal", "Phase87SquareResidual", "Phase87SquareTail", "Phase87Visits"]
+results = ["CC-78", "CC-79", "CC-80", "CC-81", "CC-82", "CC-83", "CC-84", "CC-85", "CC-86", "GF-616", "GF-617", "GF-618", "GF-619", "GF-620", "GF-621", "GF-622", "GF-623", "GF-624", "LS-65", "LS-66", "LS-67", "LS-68", "LS-69", "LS-70", "LS-71", "LS-72", "LS-73"]

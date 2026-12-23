@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-19 registered results: Lean-supported paper proof 9, Paper proof 9, Finite certificate 1. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+28 registered results: Kernel-verified 2, Lean-supported paper proof 10, Paper proof 14, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -159,3 +159,75 @@ For binary primes shuffled within groups sharing their leading half of digits, s
 For half-prefix permutations of binary primes, far swaps reduce a correlation estimate to counting low-loss shifts. An abstract model shows full-period rarity need not control short orbits at fixed seeds, and the actual estimate remains open on the paused route.
 
 **Paper proof** · [Phase 84](../phases-2.md#phase-84) · [statement, scope and proofs](../id/gf-601-625.md#gf-615) · proof: [phase84/Primes](../../../notes/phase84/Primes/README.md), [phase84/Results.md](../../../notes/phase84/Results.md)
+
+<a id="gf-616"></a>
+
+### GF-616 · Travel of the actual incoming phase under eventual periodicity
+
+If the natural reciprocal-prime sum repeats after a cutoff, the accumulated fractional parts must move in order across suitable runs of equal-length primes. The tested increments together travel less than one turn.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-616) · proof: [phase87/Natural](../../../notes/phase87/Natural/README.md)
+
+<a id="gf-617"></a>
+
+### GF-617 · Finite nonwrapping and telescoping travel for reciprocal tails
+
+Under the three tail recurrences and equality of the two shifted fractional parts, Lean proves that the circular increment is a positive ordinary difference below one. This supplies the coarser interval test.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-617) · proof: [phase87/Reciprocal/Lean.md](../../../notes/phase87/Reciprocal/Lean.md), [phase87/Natural](../../../notes/phase87/Natural/README.md)
+
+<a id="gf-618"></a>
+
+### GF-618 · A finite decimal exclusion for the natural reciprocal-prime sum
+
+A certified block of the natural decimal reciprocal-prime sum rules out periods h from 1 through 4096 whenever the initial nonrepeating part has at most 4,566,660 − h digits. Irrationality remains open.
+
+**Finite certificate** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-618) · proof: [phase87/Natural](../../../notes/phase87/Natural/README.md)
+
+<a id="gf-619"></a>
+
+### GF-619 · Coupled cancellation and a two-class irrationality criterion
+
+A freely chosen starting phase can cancel the entire future of a prime class. In natural order the continuing reciprocal sum is irrational exactly when the least denominators in explicit two-class intervals are unbounded.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-619) · proof: [phase87/Natural/Arcs.md](../../../notes/phase87/Natural/Arcs.md)
+
+<a id="gf-620"></a>
+
+### GF-620 · Uniform local dimensions for oscillating prime prefix schedules
+
+When primes with a common leading prefix are randomly permuted, the cumulative fraction of free digit positions determines the lower and upper local dimensions at every support point, even when the fraction oscillates.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-620) · proof: [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-621"></a>
+
+### GF-621 · Exact atomlessness criterion for independent uniform reciprocal pools
+
+Lean proves that a random reciprocal-pool sum has no point masses exactly when infinitely many pools allow a choice. Swapping two adjacent entries changes the value strictly, even when other subset sums coincide.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-621) · proof: [phase87/Reciprocal/Lean.md](../../../notes/phase87/Reciprocal/Lean.md), [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-622"></a>
+
+### GF-622 · Six free decimal digits suffice for almost sure transcendence
+
+Permute primes within aligned groups that leave only the final six decimal digits free. Almost every continuing sum is transcendental, using the published bound on gaps in prime triples.
+
+**Lean-supported paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-622) · proof: [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md), [phase87/Reciprocal/Lean.md](../../../notes/phase87/Reciprocal/Lean.md)
+
+<a id="gf-623"></a>
+
+### GF-623 · Computable transcendental reciprocal-prime orders with a Liouville difference
+
+Two computable orders preserve any requested initial prime list and stay arbitrarily close to the natural decimal sum. Both sums are transcendental, and their positive difference is Liouville even under arbitrarily sparse swap budgets.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-623) · proof: [phase87/Reciprocal/Construction.md](../../../notes/phase87/Reciprocal/Construction.md), [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-624"></a>
+
+### GF-624 · A perfect family of sparse prime orders and a field of Liouville losses
+
+One sparse set of allowed prime swaps supports a perfect family of sums algebraically independent over the field generated by the natural sum. Every irrational element of the field generated over the rationals by the losses is Liouville.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-624) · proof: [phase87/Reciprocal/Perfect.md](../../../notes/phase87/Reciprocal/Perfect.md), [phase87/Reciprocal/Construction.md](../../../notes/phase87/Reciprocal/Construction.md), [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)

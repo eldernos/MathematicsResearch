@@ -3687,12 +3687,12 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase87Nonlinear.in_box`](../NormalityChecker/Phase87Nonlinear.lean#L39) |  |
 | [`Phase87Nonlinear.cut_bounds`](../NormalityChecker/Phase87Nonlinear.lean#L91) |  |
 | [`Phase87Nonlinear.of_second_derivative`](../NormalityChecker/Phase87Nonlinear.lean#L123) |  |
-| [`Phase87Nonlinear.scaled_remainder`](../NormalityChecker/Phase87Nonlinear.lean#L141) | Error in turns, before using the Lipschitz constant of the character. |
+| [`Phase87Nonlinear.scaled_remainder`](../NormalityChecker/Phase87Nonlinear.lean#L141) [LS-70](results.md#ls-70) | Error in turns, before using the Lipschitz constant of the character. |
 | [`Phase87Nonlinear.phase_error`](../NormalityChecker/Phase87Nonlinear.lean#L178) | Both the finite observation and the infinite series admit the same approximation. |
 | [`Phase87Nonlinear.cost_tendsto`](../NormalityChecker/Phase87Nonlinear.lean#L221) |  |
 | [`Phase87Nonlinear.prefix_bound`](../NormalityChecker/Phase87Nonlinear.lean#L227) | Sum of absolute errors, uniform even in the completions and subsets of retained starts. |
-| [`Phase87Nonlinear.prefix_vanish`](../NormalityChecker/Phase87Nonlinear.lean#L248) |  |
-| [`Phase87Nonlinear.normal_of_frozen`](../NormalityChecker/Phase87Nonlinear.lean#L261) | Only cancellation of the uncentered frozen characters is assumed. |
+| [`Phase87Nonlinear.prefix_vanish`](../NormalityChecker/Phase87Nonlinear.lean#L248) [LS-70](results.md#ls-70) |  |
+| [`Phase87Nonlinear.normal_of_frozen`](../NormalityChecker/Phase87Nonlinear.lean#L261) [LS-70](results.md#ls-70) | Only cancellation of the uncentered frozen characters is assumed. |
 
 ### Phase87NonlinearBlocks
 
@@ -3706,12 +3706,12 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase87Nonlinear.slice_hidden`](../NormalityChecker/Phase87NonlinearBlocks.lean#L89) |  |
 | [`Phase87Nonlinear.known_norm`](../NormalityChecker/Phase87NonlinearBlocks.lean#L111) |  |
 | [`Phase87Nonlinear.known_agrees`](../NormalityChecker/Phase87NonlinearBlocks.lean#L114) |  |
-| [`Phase87Nonlinear.factor_frozen`](../NormalityChecker/Phase87NonlinearBlocks.lean#L124) | A lower straddler contributes to the known phase, and only fresh blocks meeting the inclusive window remain. |
+| [`Phase87Nonlinear.factor_frozen`](../NormalityChecker/Phase87NonlinearBlocks.lean#L124) [LS-70](results.md#ls-70) | A lower straddler contributes to the known phase, and only fresh blocks meeting the inclusive window remain. |
 | [`Phase87Nonlinear.fresh_pivot`](../NormalityChecker/Phase87NonlinearBlocks.lean#L154) | The designated block is fresh and is read completely. |
 | [`Phase87Nonlinear.slice_full`](../NormalityChecker/Phase87NonlinearBlocks.lean#L167) |  |
 | [`Phase87Nonlinear.resample`](../NormalityChecker/Phase87NonlinearBlocks.lean#L212) | Resampling one fresh block in the frozen character leaves only its own permutation average in modulus. |
 | [`Phase87Nonlinear.resample_error`](../NormalityChecker/Phase87NonlinearBlocks.lean#L242) | The true finite nonlinear observation, averaged over one fresh block. |
-| [`Phase87Nonlinear.straddler_control`](../NormalityChecker/Phase87NonlinearBlocks.lean#L263) | An actual retained ternary start with both straddlers. |
+| [`Phase87Nonlinear.straddler_control`](../NormalityChecker/Phase87NonlinearBlocks.lean#L263) [LS-70](results.md#ls-70) | An actual retained ternary start with both straddlers. |
 
 ### Phase87NonlinearExamples
 
@@ -3727,8 +3727,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase87Nonlinear.mixed_expansion`](../NormalityChecker/Phase87NonlinearExamples.lean#L99) |  |
 | [`Phase87Nonlinear.oneClass_bound`](../NormalityChecker/Phase87NonlinearExamples.lean#L109) |  |
 | [`Phase87Nonlinear.first_term`](../NormalityChecker/Phase87NonlinearExamples.lean#L115) | A verified positive contribution, common to all completions with this first label. |
-| [`Phase87Nonlinear.square_vanish`](../NormalityChecker/Phase87NonlinearExamples.lean#L128) | The true scalar class sum and the frozen approximation at the actual cuts. |
-| [`Phase87Nonlinear.mixed_vanish`](../NormalityChecker/Phase87NonlinearExamples.lean#L141) |  |
+| [`Phase87Nonlinear.square_vanish`](../NormalityChecker/Phase87NonlinearExamples.lean#L128) [LS-70](results.md#ls-70) | The true scalar class sum and the frozen approximation at the actual cuts. |
+| [`Phase87Nonlinear.mixed_vanish`](../NormalityChecker/Phase87NonlinearExamples.lean#L141) [LS-70](results.md#ls-70) |  |
 | [`Phase87Nonlinear.intercept_control`](../NormalityChecker/Phase87NonlinearExamples.lean#L151) | Replacing the lower value by the shell-start value can already fail with zero increment. |
 
 ### Phase87Reconstruction
@@ -3738,14 +3738,14 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`Phase87Reconstruction.fiber_sum`](../NormalityChecker/Phase87Reconstruction.lean#L72) | Every fiber above a minimum-degree nonzero moment has alternating mass. |
-| [`Phase87Reconstruction.support_bound`](../NormalityChecker/Phase87Reconstruction.lean#L134) | A nonzero signed measure annihilating degrees zero through d has support at least 2^(d+1). |
-| [`Phase87Reconstruction.recovery_bound`](../NormalityChecker/Phase87Reconstruction.lean#L203) | Recovery needs at least 2^(d+1) - 2 distinct proper queries. |
-| [`Phase87Reconstruction.recovery_degree_lt`](../NormalityChecker/Phase87Reconstruction.lean#L213) | Testing the full atom set rules out recovery with too few atoms. |
-| [`Phase87Reconstruction.support_equality`](../NormalityChecker/Phase87Reconstruction.lean#L348) | Every minimum support is an alternating cube. |
-| [`Phase87Reconstruction.endpoint_equality`](../NormalityChecker/Phase87Reconstruction.lean#L374) | Equality with both endpoints forces a complete Boolean cube on a set of pivots. |
-| [`Phase87Reconstruction.recovery_equality`](../NormalityChecker/Phase87Reconstruction.lean#L402) | In a minimum recovery, the queries and both endpoints project bijectively onto a cube. |
-| [`Phase87Reconstruction.inclusion_exclusion`](../NormalityChecker/Phase87Reconstruction.lean#L468) | Conversely, the complete grouped cube with these coefficients attains the bound. |
-| [`Phase87Reconstruction.recovery_exists`](../NormalityChecker/Phase87Reconstruction.lean#L521) | For every sufficiently large atom set there is a minimum recovery. |
+| [`Phase87Reconstruction.support_bound`](../NormalityChecker/Phase87Reconstruction.lean#L134) [LS-68](results.md#ls-68) | A nonzero signed measure annihilating degrees zero through d has support at least 2^(d+1). |
+| [`Phase87Reconstruction.recovery_bound`](../NormalityChecker/Phase87Reconstruction.lean#L203) [LS-68](results.md#ls-68) | Recovery needs at least 2^(d+1) - 2 distinct proper queries. |
+| [`Phase87Reconstruction.recovery_degree_lt`](../NormalityChecker/Phase87Reconstruction.lean#L213) [LS-68](results.md#ls-68) | Testing the full atom set rules out recovery with too few atoms. |
+| [`Phase87Reconstruction.support_equality`](../NormalityChecker/Phase87Reconstruction.lean#L348) [LS-68](results.md#ls-68) | Every minimum support is an alternating cube. |
+| [`Phase87Reconstruction.endpoint_equality`](../NormalityChecker/Phase87Reconstruction.lean#L374) [LS-68](results.md#ls-68) | Equality with both endpoints forces a complete Boolean cube on a set of pivots. |
+| [`Phase87Reconstruction.recovery_equality`](../NormalityChecker/Phase87Reconstruction.lean#L402) [LS-68](results.md#ls-68) | In a minimum recovery, the queries and both endpoints project bijectively onto a cube. |
+| [`Phase87Reconstruction.inclusion_exclusion`](../NormalityChecker/Phase87Reconstruction.lean#L468) [LS-68](results.md#ls-68) | Conversely, the complete grouped cube with these coefficients attains the bound. |
+| [`Phase87Reconstruction.recovery_exists`](../NormalityChecker/Phase87Reconstruction.lean#L521) [LS-68](results.md#ls-68) | For every sufficiently large atom set there is a minimum recovery. |
 
 ### Phase87SquareBin
 
@@ -3758,14 +3758,14 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase87Square.sqDelta_abs`](../NormalityChecker/Phase87SquareBin.lean#L72) |  |
 | [`Phase87Square.sqDelta_inactive`](../NormalityChecker/Phase87SquareBin.lean#L79) |  |
 | [`Phase87Square.sqTotal_step`](../NormalityChecker/Phase87SquareBin.lean#L107) |  |
-| [`Phase87Square.sqSelected_energy`](../NormalityChecker/Phase87SquareBin.lean#L125) |  |
+| [`Phase87Square.sqSelected_energy`](../NormalityChecker/Phase87SquareBin.lean#L125) [LS-71](results.md#ls-71) |  |
 | [`Phase87Square.sqBudget`](../NormalityChecker/Phase87SquareBin.lean#L143) |  |
 | [`Phase87Square.sqGrid_bound`](../NormalityChecker/Phase87SquareBin.lean#L152) |  |
 | [`Phase87Square.sqGrid_total`](../NormalityChecker/Phase87SquareBin.lean#L166) |  |
 | [`Phase87Square.sqActual_eq`](../NormalityChecker/Phase87SquareBin.lean#L180) |  |
 | [`Phase87Square.sqApprox_error`](../NormalityChecker/Phase87SquareBin.lean#L188) |  |
 | [`Phase87Square.sqReconstruct_eq`](../NormalityChecker/Phase87SquareBin.lean#L197) |  |
-| [`Phase87Square.sqSynthesis`](../NormalityChecker/Phase87SquareBin.lean#L205) |  |
+| [`Phase87Square.sqSynthesis`](../NormalityChecker/Phase87SquareBin.lean#L205) [LS-71](results.md#ls-71) |  |
 
 ### Phase87SquareMean
 
@@ -3775,7 +3775,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`Phase87Square.uniform_slot`](../NormalityChecker/Phase87SquareMean.lean#L17) | At a singleton, averaging a permutation gives exactly a uniform slot. |
 | [`Phase87Square.block_zero`](../NormalityChecker/Phase87SquareMean.lean#L37) |  |
-| [`Phase87Square.tangent_mean`](../NormalityChecker/Phase87SquareMean.lean#L55) |  |
+| [`Phase87Square.tangent_mean`](../NormalityChecker/Phase87SquareMean.lean#L55) [LS-71](results.md#ls-71) |  |
 
 ### Phase87SquareMesh
 
@@ -3798,10 +3798,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`Phase87Square.all_retained`](../NormalityChecker/Phase87SquareNormal.lean#L16) |  |
-| [`Phase87Square.every_prefix`](../NormalityChecker/Phase87SquareNormal.lean#L49) |  |
-| [`Phase87Square.square_fourier`](../NormalityChecker/Phase87SquareNormal.lean#L92) |  |
-| [`Phase87Square.square_normal`](../NormalityChecker/Phase87SquareNormal.lean#L112) | One terminating selector, every integer base. |
-| [`Phase87Square.ternary_square`](../NormalityChecker/Phase87SquareNormal.lean#L116) |  |
+| [`Phase87Square.every_prefix`](../NormalityChecker/Phase87SquareNormal.lean#L49) [LS-71](results.md#ls-71) |  |
+| [`Phase87Square.square_fourier`](../NormalityChecker/Phase87SquareNormal.lean#L92) [LS-71](results.md#ls-71) |  |
+| [`Phase87Square.square_normal`](../NormalityChecker/Phase87SquareNormal.lean#L112) [LS-71](results.md#ls-71) | One terminating selector, every integer base. |
+| [`Phase87Square.ternary_square`](../NormalityChecker/Phase87SquareNormal.lean#L116) [LS-71](results.md#ls-71) |  |
 
 ### Phase87SquareResidual
 
@@ -3823,7 +3823,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 | --- | --- |
 | [`Phase87Square.zero_bounded`](../NormalityChecker/Phase87SquareTail.lean#L17) |  |
 | [`Phase87Square.first_term`](../NormalityChecker/Phase87SquareTail.lean#L22) |  |
-| [`Phase87Square.X_lower`](../NormalityChecker/Phase87SquareTail.lean#L26) |  |
+| [`Phase87Square.X_lower`](../NormalityChecker/Phase87SquareTail.lean#L26) [LS-71](results.md#ls-71) |  |
 | [`Phase87Square.separated`](../NormalityChecker/Phase87SquareTail.lean#L34) |  |
 | [`Phase87Square.history`](../NormalityChecker/Phase87SquareTail.lean#L44) |  |
 | [`Phase87Square.cuts`](../NormalityChecker/Phase87SquareTail.lean#L53) |  |
@@ -8703,12 +8703,12 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase87Reciprocal.swap_gain`](../NormalityChecker/Phase87ReciprocalFinite.lean#L21) | The increasing order has strictly larger value, with the exact difference. |
-| [`Phase87Reciprocal.aligned_triple`](../NormalityChecker/Phase87ReciprocalFinite.lean#L52) | A late triple of span strictly less than the width has a consecutive pair in one aligned pool, including the digit-length condition. |
-| [`Phase87Reciprocal.late_prime_pairs`](../NormalityChecker/Phase87ReciprocalFinite.lean#L67) | The external gap input is an explicit hypothesis. |
-| [`Phase87Reciprocal.gap_margins`](../NormalityChecker/Phase87ReciprocalFinite.lean#L82) | Write `a = b^(k-1)` and `B = b^k`. |
-| [`Phase87Reciprocal.nonwrapping`](../NormalityChecker/Phase87ReciprocalFinite.lean#L104) | `u,v` are successive scaled finite heads and `x,y,z` three tails. |
-| [`Phase87Reciprocal.travel`](../NormalityChecker/Phase87ReciprocalFinite.lean#L150) | A contiguous run of nonwrapping increments, with scaled tail bounds only at the endpoints. |
+| [`Phase87Reciprocal.swap_gain`](../NormalityChecker/Phase87ReciprocalFinite.lean#L21) [GF-621](results.md#gf-621) | The increasing order has strictly larger value, with the exact difference. |
+| [`Phase87Reciprocal.aligned_triple`](../NormalityChecker/Phase87ReciprocalFinite.lean#L52) [GF-622](results.md#gf-622) | A late triple of span strictly less than the width has a consecutive pair in one aligned pool, including the digit-length condition. |
+| [`Phase87Reciprocal.late_prime_pairs`](../NormalityChecker/Phase87ReciprocalFinite.lean#L67) [GF-622](results.md#gf-622) | The external gap input is an explicit hypothesis. |
+| [`Phase87Reciprocal.gap_margins`](../NormalityChecker/Phase87ReciprocalFinite.lean#L82) [GF-617](results.md#gf-617) | Write `a = b^(k-1)` and `B = b^k`. |
+| [`Phase87Reciprocal.nonwrapping`](../NormalityChecker/Phase87ReciprocalFinite.lean#L104) [GF-617](results.md#gf-617) | `u,v` are successive scaled finite heads and `x,y,z` three tails. |
+| [`Phase87Reciprocal.travel`](../NormalityChecker/Phase87ReciprocalFinite.lean#L150) [GF-617](results.md#gf-617) | A contiguous run of nonwrapping increments, with scaled tail bounds only at the endpoints. |
 
 ### Phase87ReciprocalMass
 
@@ -8716,13 +8716,13 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase87Reciprocal.level_bound`](../NormalityChecker/Phase87ReciprocalMass.lean#L31) | The central-layer count applies to any strictly increasing cube statistic. |
+| [`Phase87Reciprocal.level_bound`](../NormalityChecker/Phase87ReciprocalMass.lean#L31) [GF-621](results.md#gf-621) | The central-layer count applies to any strictly increasing cube statistic. |
 | [`Phase87Reciprocal.measurable_total`](../NormalityChecker/Phase87ReciprocalMass.lean#L70) |  |
-| [`Phase87Reciprocal.mass_bound`](../NormalityChecker/Phase87ReciprocalMass.lean#L121) | For any selected set of pools admitting value-changing permutations, the point mass times the size of the cube is bounded by its middle layer. |
-| [`Phase87Reciprocal.null_singletons`](../NormalityChecker/Phase87ReciprocalMass.lean#L172) | Infinitely many changeable coordinates force every point mass to vanish. |
+| [`Phase87Reciprocal.mass_bound`](../NormalityChecker/Phase87ReciprocalMass.lean#L121) [GF-621](results.md#gf-621) | For any selected set of pools admitting value-changing permutations, the point mass times the size of the cube is bounded by its middle layer. |
+| [`Phase87Reciprocal.null_singletons`](../NormalityChecker/Phase87ReciprocalMass.lean#L172) [GF-621](results.md#gf-621) | Infinitely many changeable coordinates force every point mass to vanish. |
 | [`Phase87Reciprocal.noAtoms_of_infinite`](../NormalityChecker/Phase87ReciprocalMass.lean#L235) |  |
 | [`Phase87Reciprocal.ae_transcendental`](../NormalityChecker/Phase87ReciprocalMass.lean#L243) |  |
-| [`Phase87Reciprocal.finite_support`](../NormalityChecker/Phase87ReciprocalMass.lean#L256) | If all but finitely many coordinates are constant, the law has finite support and cannot be atomless. |
+| [`Phase87Reciprocal.finite_support`](../NormalityChecker/Phase87ReciprocalMass.lean#L256) [GF-621](results.md#gf-621) | If all but finitely many coordinates are constant, the law has finite support and cannot be atomless. |
 
 ### Phase87ReciprocalPools
 
@@ -8731,8 +8731,8 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`Phase87Reciprocal.Pools.summable`](../NormalityChecker/Phase87ReciprocalPools.lean#L52) |  |
-| [`Phase87Reciprocal.Pools.noAtoms_iff`](../NormalityChecker/Phase87ReciprocalPools.lean#L112) | Exact criterion for independent uniform within-pool permutations. |
-| [`Phase87Reciprocal.Pools.transcendental`](../NormalityChecker/Phase87ReciprocalPools.lean#L129) | With infinitely many nonsingleton pools, almost every sum is transcendental. |
+| [`Phase87Reciprocal.Pools.noAtoms_iff`](../NormalityChecker/Phase87ReciprocalPools.lean#L112) [GF-621](results.md#gf-621) | Exact criterion for independent uniform within-pool permutations. |
+| [`Phase87Reciprocal.Pools.transcendental`](../NormalityChecker/Phase87ReciprocalPools.lean#L129) [GF-621](results.md#gf-621) | With infinitely many nonsingleton pools, almost every sum is transcendental. |
 | [`Phase87Reciprocal.Pools.aligned`](../NormalityChecker/Phase87ReciprocalPools.lean#L135) | The aligned pool with quotient `m` is indexed by `idx m` for all sufficiently late primes. |
 
 ### Phase87ReciprocalPrimes
@@ -8745,9 +8745,9 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase87Reciprocal.label_mono`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L43) | Label order preserves the prime order between pools. |
 | [`Phase87Reciprocal.mem_primesAt`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L56) |  |
 | [`Phase87Reciprocal.slot_injective`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L68) |  |
-| [`Phase87Reciprocal.primePools_range`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L104) |  |
-| [`Phase87Reciprocal.aligned_primes`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L112) | Atomlessness and almost-sure transcendence for every qualifying width. |
-| [`Phase87Reciprocal.decimal_six`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L125) | Six free decimal digits suffice, conditional only on the prime triples. |
+| [`Phase87Reciprocal.primePools_range`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L104) [GF-622](results.md#gf-622) |  |
+| [`Phase87Reciprocal.aligned_primes`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L112) [GF-622](results.md#gf-622) | Atomlessness and almost-sure transcendence for every qualifying width. |
+| [`Phase87Reciprocal.decimal_six`](../NormalityChecker/Phase87ReciprocalPrimes.lean#L125) [GF-622](results.md#gf-622) | Six free decimal digits suffice, conditional only on the prime triples. |
 
 ### Phase87Visits
 
@@ -8755,21 +8755,21 @@ Declaration counts describe the size of the library, not the mathematical signif
 
 | Declaration | Summary |
 | --- | --- |
-| [`Phase87Visits.first_return`](../NormalityChecker/Phase87Visits.lean#L28) |  |
-| [`Phase87Visits.return_step`](../NormalityChecker/Phase87Visits.lean#L52) | The return band is invariant at every second sample. |
-| [`Phase87Visits.Trail.return_trail`](../NormalityChecker/Phase87Visits.lean#L155) | Retain the first left sample after a right run, then every second sample. |
+| [`Phase87Visits.first_return`](../NormalityChecker/Phase87Visits.lean#L28) [CC-82](results.md#cc-82) |  |
+| [`Phase87Visits.return_step`](../NormalityChecker/Phase87Visits.lean#L52) [CC-82](results.md#cc-82) | The return band is invariant at every second sample. |
+| [`Phase87Visits.Trail.return_trail`](../NormalityChecker/Phase87Visits.lean#L155) [CC-82](results.md#cc-82) | Retain the first left sample after a right run, then every second sample. |
 | [`Phase87Visits.quadratic_step`](../NormalityChecker/Phase87Visits.lean#L468) |  |
-| [`Phase87Visits.quadratic_wait`](../NormalityChecker/Phase87Visits.lean#L476) | Uniform in the depth. |
-| [`Phase87Visits.power_wait`](../NormalityChecker/Phase87Visits.lean#L503) | The nonresonant recursion, with the single initial left run charged before the r+1 right runs. |
-| [`Phase87Visits.sixth_wait`](../NormalityChecker/Phase87Visits.lean#L536) |  |
-| [`Phase87Visits.sqrt_two_measure`](../NormalityChecker/Phase87Visits.lean#L543) | The measure for √2, including arbitrary unreduced rational inputs. |
+| [`Phase87Visits.quadratic_wait`](../NormalityChecker/Phase87Visits.lean#L476) [CC-82](results.md#cc-82) | Uniform in the depth. |
+| [`Phase87Visits.power_wait`](../NormalityChecker/Phase87Visits.lean#L503) [CC-82](results.md#cc-82) | The nonresonant recursion, with the single initial left run charged before the r+1 right runs. |
+| [`Phase87Visits.sixth_wait`](../NormalityChecker/Phase87Visits.lean#L536) [CC-82](results.md#cc-82) |  |
+| [`Phase87Visits.sqrt_two_measure`](../NormalityChecker/Phase87Visits.lean#L543) [CC-83](results.md#cc-83) | The measure for √2, including arbitrary unreduced rational inputs. |
 | [`Phase87Visits.sqrt_two_visit`](../NormalityChecker/Phase87Visits.lean#L582) | The finite-level deadline for the actual binary shifts of √2. |
 | [`Phase87Visits.threshold_error`](../NormalityChecker/Phase87Visits.lean#L633) |  |
 | [`Phase87Visits.power_visit`](../NormalityChecker/Phase87Visits.lean#L679) | A moving-level hit under the all-denominator measure, with no additional dynamical premise. |
-| [`Phase87Visits.quadratic_moving`](../NormalityChecker/Phase87Visits.lean#L687) | A bit loss L is allowed as soon as the starting time is at least 11 and 23 + 4L is at most three times that starting time. |
-| [`Phase87Visits.sqrt_two_moving`](../NormalityChecker/Phase87Visits.lean#L721) | A moving start and a moving tolerance for every N ≥ 2048. |
+| [`Phase87Visits.quadratic_moving`](../NormalityChecker/Phase87Visits.lean#L687) [CC-83](results.md#cc-83) | A bit loss L is allowed as soon as the starting time is at least 11 and 23 + 4L is at most three times that starting time. |
+| [`Phase87Visits.sqrt_two_moving`](../NormalityChecker/Phase87Visits.lean#L721) [CC-83](results.md#cc-83) | A moving start and a moving tolerance for every N ≥ 2048. |
 | [`Phase87Visits.finite_product`](../NormalityChecker/Phase87Visits.lean#L731) | Product identity for the recursively defined finite levels. |
-| [`Phase87Visits.threshold_product`](../NormalityChecker/Phase87Visits.lean#L756) | The threshold equals one half minus one quarter of the limit of the partial products in their natural order. |
+| [`Phase87Visits.threshold_product`](../NormalityChecker/Phase87Visits.lean#L756) [CC-82](results.md#cc-82) | The threshold equals one half minus one quarter of the limit of the partial products in their natural order. |
 
 ### PositivePowerRadix
 

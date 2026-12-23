@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 876
-count_representation_synthesis = 220
-count_transfer_tool = 190
+total = 903
+count_representation_synthesis = 229
+count_transfer_tool = 198
 count_cancellation_rationalization = 72
-count_limitation = 123
-count_target_constant = 266
+count_limitation = 126
+count_target_constant = 273
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4397,3 +4397,138 @@ reason = "A prefix obstruction to transferring cancellation from nearly complete
 id = "LS-64"
 category = "representation_synthesis"
 reason = "Seven jointly normal coordinates with harmonic weights."
+
+[[entry]]
+id = "CC-78"
+category = "target_constant"
+reason = "One initial left run gives a shorter binary waiting time for ln 2."
+
+[[entry]]
+id = "CC-79"
+category = "target_constant"
+reason = "A superlogarithmic count of simultaneous binary returns of ln 2."
+
+[[entry]]
+id = "CC-80"
+category = "target_constant"
+reason = "Binary transitions and shrinking targets for logarithms of positive rationals."
+
+[[entry]]
+id = "CC-81"
+category = "target_constant"
+reason = "Binary deadlines for ln 2, ln 3, π, π² and ζ(3)."
+
+[[entry]]
+id = "CC-82"
+category = "transfer_tool"
+reason = "Finite tent descent and waiting bounds at and above exponent two."
+
+[[entry]]
+id = "CC-83"
+category = "target_constant"
+reason = "A moving lower threshold for the binary orbit of √2."
+
+[[entry]]
+id = "CC-84"
+category = "target_constant"
+reason = "Exponential binary tolerance from a quadratic approximation bound."
+
+[[entry]]
+id = "CC-85"
+category = "target_constant"
+reason = "Conditional linear exponents for shrinking binary targets."
+
+[[entry]]
+id = "CC-86"
+category = "limitation"
+reason = "A sharp fixed-level limitation from the Kempner number."
+
+[[entry]]
+id = "GF-616"
+category = "representation_synthesis"
+reason = "Travel of the actual incoming phase under eventual periodicity."
+
+[[entry]]
+id = "GF-617"
+category = "transfer_tool"
+reason = "Finite nonwrapping and telescoping travel for reciprocal tails."
+
+[[entry]]
+id = "GF-618"
+category = "representation_synthesis"
+reason = "A finite decimal exclusion for the natural reciprocal-prime sum."
+
+[[entry]]
+id = "GF-619"
+category = "limitation"
+reason = "Coupled cancellation and a two-class irrationality criterion."
+
+[[entry]]
+id = "GF-620"
+category = "representation_synthesis"
+reason = "Uniform local dimensions for oscillating prime prefix schedules."
+
+[[entry]]
+id = "GF-621"
+category = "representation_synthesis"
+reason = "Exact atomlessness criterion for independent uniform reciprocal pools."
+
+[[entry]]
+id = "GF-622"
+category = "representation_synthesis"
+reason = "Six free decimal digits suffice for almost sure transcendence."
+
+[[entry]]
+id = "GF-623"
+category = "representation_synthesis"
+reason = "Computable transcendental reciprocal-prime orders with a Liouville difference."
+
+[[entry]]
+id = "GF-624"
+category = "representation_synthesis"
+reason = "A perfect family of sparse prime orders and a field of Liouville losses."
+
+[[entry]]
+id = "LS-65"
+category = "transfer_tool"
+reason = "Explicit separation for integer linear forms in logarithm class sums."
+
+[[entry]]
+id = "LS-66"
+category = "transfer_tool"
+reason = "First-slot dominance through height eight and quotient guards."
+
+[[entry]]
+id = "LS-67"
+category = "transfer_tool"
+reason = "Exact recovery cost and all minimum families for formal polynomial totals."
+
+[[entry]]
+id = "LS-68"
+category = "transfer_tool"
+reason = "Kernel classification of minimum Boolean moment recovery."
+
+[[entry]]
+id = "LS-69"
+category = "transfer_tool"
+reason = "Reconstruction on a fixed-total hyperplane with polynomial menus."
+
+[[entry]]
+id = "LS-70"
+category = "transfer_tool"
+reason = "A scaled nonlinear remainder at the actual retained cuts."
+
+[[entry]]
+id = "LS-71"
+category = "representation_synthesis"
+reason = "Absolute normality of the square of a deterministic class sum."
+
+[[entry]]
+id = "LS-72"
+category = "representation_synthesis"
+reason = "Joint rational images of harmonic and ordinary selections."
+
+[[entry]]
+id = "LS-73"
+category = "limitation"
+reason = "A short-description obstruction for the original equal-rate rule."

@@ -11464,6 +11464,90 @@
       "bypass_conditions": "Distinguish the actual head from the negative defect or exploit signed cancellation outside the common prefix.",
       "evidence_level": "Paper proof",
       "lean_scope": "No formalization claimed."
+    },
+    {
+      "id": "BA-340",
+      "kind": "barrier",
+      "label": "Ordinary approximation bounds allow only logarithmically many fixed hits",
+      "atlas_id": "BA-340",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "CC-86"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09",
+        "BF-21"
+      ],
+      "target_property": "More than logarithmic growth of binary visits for ln 2.",
+      "blocked_mechanism": "Apply only an ordinary all-denominator lower bound.",
+      "statement": "Even bounded partial quotients are compatible with only logarithmically many binary hits at any fixed level strictly between one third and one half.",
+      "witness_or_bound": "The binary ones of the Kempner number occur at powers of two.",
+      "bypass_conditions": "Retain arithmetic information about the logarithm, as in CC-79.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-341",
+      "kind": "barrier",
+      "label": "One freely chosen starting phase can cancel the entire prime tail",
+      "atlas_id": "BA-341",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-619"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Irrationality of the natural-order continuing reciprocal-prime sum.",
+      "blocked_mechanism": "Derive a contradiction for every incoming phase from ordered travel and the known subsequent terms.",
+      "statement": "A single phase chosen from the future produces an exact periodic control throughout the class.",
+      "witness_or_bound": "For a whole class choose the initial phase to cancel its normalized continuing tail modulo one.",
+      "bypass_conditions": "Use the actual preceding residue or force unbounded two-class denominators.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-342",
+      "kind": "barrier",
+      "label": "Same-start short tests miss the harmonic phase",
+      "atlas_id": "BA-342",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "LS-73"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BF-06"
+      ],
+      "target_property": "Harmonic cancellation along the original equal-rate selector.",
+      "blocked_mechanism": "Approximate the new harmonic test at the same starts by a single old test or the bounded combinations in section 4.",
+      "statement": "The resampled correlation tends to zero uniformly over the stated comparison family.",
+      "witness_or_bound": "At M fresh blocks the estimate is O_M(w^(−M/2)+1/r).",
+      "bypass_conditions": "Prove a new centered estimate on that history or go beyond the comparison budget.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-343",
+      "kind": "barrier",
+      "label": "First-slot sign detection reaches an integer height ceiling",
+      "atlas_id": "BA-343",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "LS-66"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09",
+        "BF-06"
+      ],
+      "target_property": "Effective separation by the first occupied odd slot.",
+      "blocked_mechanism": "Use only the leading weight and a bound on opposing coefficients, ignoring the selection rule.",
+      "statement": "The universal integer height guarantee stops at eight for a unit leading coefficient.",
+      "witness_or_bound": "At height nine the unrestricted slot controls permit cancellation.",
+      "bypass_conditions": "Retain actual labels and their rational prefix or use the centered estimates.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
     }
   ],
   "edges": [

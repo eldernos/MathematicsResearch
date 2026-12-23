@@ -1707,3 +1707,150 @@ inputs = ["Krisman, Hexagon 2612.00426v1, Theorem 1.2, page 2."]
 input_sources = ["krisman-2026"]
 computation = []
 depends_on = ["CC-76"]
+
+[[result]]
+id = "CC-78"
+title = "One initial left run gives a shorter binary waiting time for ln 2"
+blurb = "Before every sufficiently late deadline N a binary shift of ln 2 reaches the limiting lower threshold with a tolerance of two to the power −√N. The square-root exponent uses Marcovecchio’s published bound."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For a real x with eventual all-denominator error above Q^(−ν), ν > 2, missing level cᵣ throughout [p,t] gives t+1 < ν^(r+1)(p+(3ν+1)(ν−1)/(ν(ν−2))) once 2ᵖ reaches the denominator cutoff. For ln 2 and all sufficiently large N some n < N satisfies ‖2ⁿ ln 2‖ ≥ θ−2^(−N^δ) and ‖3·2ⁿ ln 2‖ ≥ 3θ−1−3·2^(−N^δ) for each fixed 0 < δ < log base 6 of 2. With the published exponent 3.57455391 this includes δ = 1/2."
+scope = "θ is one half minus one quarter of the product of 1−2^(−2ⁱ) over i ≥ 0. Overshoots count. The integral proof of the exponent 6 is elementary. The stronger terminal saving is on paper."
+proof = ["notes/phase87/Visits/README.md"]
+inputs = ["Marcovecchio (2009), Theorem 1.1 (1), only for the improved exponent."]
+input_sources = []
+computation = ["notes/phase87/Visits/checker.py"]
+improves = ["CC-76"]
+
+[[result]]
+id = "CC-79"
+title = "A superlogarithmic count of simultaneous binary returns of ln 2"
+blurb = "Among the first N binary shifts of ln 2, the count landing between 106/257 and 151/257 eventually exceeds every fixed multiple of log N. The proof does not give a positive density."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "moving-window"]
+status = "paper"
+statement = "For all sufficiently large integers N, at least order (log N)^(5/4)/(log log N)^(3/4) indices from ⌈√N⌉ to N−1 have ‖2ⁿ ln 2‖ ≥ 106/257 (fractional part between 106/257 and 151/257) and hence ‖3·2ⁿ ln 2‖ ≥ 61/257. The gaps between successive hits divided by the earlier hit time tend to zero."
+scope = "Paper proof by weighted interpolation, separated approximants and a logarithmic packing bound. The argument proves the required lemmas independently of unrefereed conclusions. No positive density, normality or specified ternary digit follows."
+proof = ["notes/phase87/Visits/Frequency.md"]
+inputs = ["Classical isolated intersection bounds, the ampleness criterion and Serre vanishing. The newer methods and provenance are compared in the proof."]
+input_sources = []
+computation = ["notes/phase87/Visits/frequency.py"]
+improves = ["CC-76"]
+related = ["CC-77"]
+
+[[result]]
+id = "CC-80"
+title = "Binary transitions and shrinking targets for logarithms of positive rationals"
+blurb = "For every nonzero natural logarithm of a positive rational, including ln 2 and ln 3, the number of binary shifts clearing the threshold with tolerance two to the power −Nᵟ grows without bound for each fixed δ strictly between zero and one."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "moving-window"]
+status = "paper"
+statement = "Let x be the natural logarithm of a positive rational other than one, including ln 2, ln 3 and ln 10. Before N there are at least order (log N)^(1/4)/(log log N)^(3/4) binary hits at θ−2^(−N^δ) for fixed 0 < δ < 1. For fixed A > 0 the level θ−N^(−A) has at least order (log N)^(5/4)/(log log N)^(7/4) hits. Each of 01 and 10, and each binary digit, occurs at least order (log N)^(5/4)/(log log N)^(3/4) times."
+scope = "The uniform depth result applies separately to each logarithm. The same starts work for the two ln 2 heads at the specified powers of three. No endpoint at δ = 1 is asserted."
+proof = ["notes/phase87/Visits/RationalLogs.md", "notes/phase87/Visits/Frequency.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["CC-79"]
+
+[[result]]
+id = "CC-81"
+title = "Binary deadlines for ln 2, ln 3, π, π² and ζ(3)"
+blurb = "Each of ln 2, ln 3, π, π² and ζ(3) separately has a binary shift before every sufficiently large N that reaches the limiting lower threshold with tolerance two to the power −∛N. The shift can differ for each number."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For each of ln 2, ln 3, π, π² and ζ(3) separately, fixed levels have at least logarithmically many visits, and each polynomial tolerance N^(−A), A > 0 fixed, gives at least order log N/log log N starts. Each fixed 0 < δ ≤ 1/3 permits tolerance 2^(−N^δ) for a visit before all sufficiently large N. For e and real quadratic irrationals each fixed 0 < δ < 1 works."
+scope = "Use a sufficient exponent strictly less than 8 for each of the first five numbers to include 1/3. Onsets may depend on the constant and exponent. No common cross-constant time or normality follows."
+proof = ["notes/phase87/Transfer/README.md", "notes/phase87/Transfer/Sources.md"]
+inputs = ["Published bounds of Marcovecchio, Wu–Wang, Zeilberger–Zudilin, Zudilin and Rhin–Viola. Exact locators and access limits in Sources.md."]
+input_sources = []
+computation = []
+depends_on = ["CC-78"]
+
+[[result]]
+id = "CC-82"
+title = "Finite tent descent and waiting bounds at and above exponent two"
+blurb = "Lean checks that a lower bound on rational approximation errors limits the time a binary orbit can miss a specified level. The same denominator cutoff works at every recursion depth."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix"]
+status = "lean"
+statement = "Under the all-denominator bound of exponent ν > 2 from the starting cutoff, missing the binary threshold cᵣ on [p,T) gives T < ν^(r+2)(p+(3ν+1)(ν−1)/(ν(ν−2))). For ν=6 the additive constant is 95/24. A lower bound 2^(−L)/Q² gives T < (4p+23+4L+5r)2ʳ−(2+L)."
+scope = "Kernel-verified finite recurrence, level identities and conditional waiting implication. The sharper terminal exponent on paper and the arithmetic inputs for logarithms are separate."
+lean = ["NormalityChecker.Phase87Visits.power_wait", "NormalityChecker.Phase87Visits.first_return", "NormalityChecker.Phase87Visits.return_step", "NormalityChecker.Phase87Visits.Trail.return_trail", "NormalityChecker.Phase87Visits.sixth_wait", "NormalityChecker.Phase87Visits.quadratic_wait", "NormalityChecker.Phase87Visits.threshold_product"]
+proof = ["notes/phase87/Transfer/Boundary.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["CC-78"]
+
+[[result]]
+id = "CC-83"
+title = "A moving lower threshold for the binary orbit of √2"
+blurb = "For every N from 2048 on, Lean finds a binary shift of √2 from h = floor(log₂ N) up to but excluding N whose distance clears the limiting lower threshold with tolerance two to the power −N/(12h)."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually", "moving-window"]
+status = "lean"
+statement = "For every integer N ≥ 2048, writing h = floor(log₂ N), some h ≤ n < N has ‖2ⁿ√2‖ > θ−2^(−N/(12h))."
+scope = "The theorem proves existence, with no frequency or normality conclusion. The approximation bound for √2 is included."
+lean = ["NormalityChecker.Phase87Visits.sqrt_two_moving", "NormalityChecker.Phase87Visits.sqrt_two_measure", "NormalityChecker.Phase87Visits.quadratic_moving"]
+proof = ["notes/phase87/Transfer/Boundary.md"]
+inputs = []
+input_sources = []
+computation = []
+depends_on = ["CC-82"]
+
+[[result]]
+id = "CC-84"
+title = "Exponential binary tolerance from a quadratic approximation bound"
+blurb = "For every N ≥ 8 some binary shift of √2 before N clears the limiting lower threshold with tolerance two to the power −N/8. Using an earlier sample in the proof removes the logarithmic loss for a fixed starting cutoff."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "If |x−P/Q| ≥ c/Q² eventually for all integers P, 0 < c ≤ 1/2, a miss from p through t at level cᵣ gives t+1 ≤ 2ʳ(2p+log₂(1/c)+log₂(9/(2c))+1) once 2ᵖ reaches the cutoff. For √2 take p=0 and c=1/4. Every N ≥ 8 admits n < N with ‖2ⁿ√2‖ > θ−2^(−N/8)."
+scope = "Paper bound with fixed starting cutoff. The moving start in the separate formal theorem is stronger in a different respect."
+proof = ["notes/phase87/Transfer/ShortDenominator.md", "notes/phase87/Transfer/Boundary.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["CC-83"]
+
+[[result]]
+id = "CC-85"
+title = "Conditional linear exponents for shrinking binary targets"
+blurb = "If the unrefereed denominator bounds of Krisman and Yu hold, ln 2, ln 3 and π separately have a binary visit with tolerance two to the power −κN before every sufficiently large N for each fixed κ strictly between zero and one."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Conditional on the indicated two-part denominator estimate for each constant, for any fixed 0 < κ < 1 and all sufficiently large N, each of ln 2, ln 3 and π separately has a start n < N with ‖2ⁿx‖ > θ−2^(−κN)."
+scope = "Conditional. Requires a bound with a varying odd factor. A theorem restricted to smooth denominators does not suffice. The endpoint κ=1 remains open."
+proof = ["notes/phase87/Transfer/ShortDenominator.md", "notes/phase87/Transfer/Sources.md"]
+inputs = ["Krisman, Hexagon 2612.00577v1, Theorem 1.1 for logarithms and Yu, arXiv 2612.11441v1, Theorem 1.1 for π, both unrefereed."]
+input_sources = ["krisman-2026-ridout", "yu-2026-ridout"]
+computation = []
+related = ["CC-80", "CC-81"]
+
+[[result]]
+id = "CC-86"
+title = "A sharp fixed-level limitation from the Kempner number"
+blurb = "An irrational number with binary ones exactly at positions 1, 2, 4, 8 and so on clears any fixed distance target between one third and one half only logarithmically often. Even a quadratic approximation bound need not improve that count."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For the sum of 2^(−2ʲ) over j ≥ 0, any fixed 1/3 < c < 1/2 gives exactly log₂ N + O_c(1) starts n < N with ‖2ⁿx‖ ≥ c. An elementary argument gives |x−P/Q| > 1/(32Q³). Bounded partial quotients give a quadratic bound."
+scope = "This example limits what follows from an ordinary irrationality measure alone. It does not bound the frequency for ln 2. The first four one positions are 1, 2, 4, 8."
+proof = ["notes/phase87/Visits/Frequency.md", "notes/phase87/Transfer/Boundary.md"]
+inputs = ["Shallit on bounded partial quotients as in GF-28, needed only for the quadratic comparison."]
+input_sources = []
+computation = []
+related = ["GF-28"]

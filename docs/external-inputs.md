@@ -8,7 +8,7 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 20 | 52 |
+| Preprints not yet published after refereeing | 20 | 53 |
 | Public claims without a paper | 4 | 5 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
@@ -119,7 +119,7 @@ Registry pins repository commit 7c531763a45e8d40ad13b902afd3579614e035c6. PDF SH
 
 PDF SHA-256 32ca15f27bbeca3a681b3a15ad76a6c177ddc1bd0f7b209878d9dd6a0fa78b1e.
 
-**Results resting on it:** [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-538](results.md#gf-538) · [LS-59](results.md#ls-59)
+**Results resting on it:** [CC-85](results.md#cc-85) · [GF-530](results.md#gf-530) · [GF-531](results.md#gf-531) · [GF-538](results.md#gf-538) · [LS-59](results.md#ls-59)
 
 <a id="matomaki-radziwill-2020"></a>
 
@@ -207,7 +207,7 @@ arXiv posting of the same result as Hexagon 2612.00356.
 
 **Source:** [arXiv:2612.11441v1](https://arxiv.org/abs/2612.11441v1) · **Last checked:** 2026-12-21
 
-**Results resting on it:** [GF-530](results.md#gf-530) · [GF-533](results.md#gf-533)
+**Results resting on it:** [CC-85](results.md#cc-85) · [GF-530](results.md#gf-530) · [GF-533](results.md#gf-533)
 
 ## Public claims without a paper
 
