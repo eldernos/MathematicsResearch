@@ -1,0 +1,20 @@
+d=1 n=1..1 impossible; n=2 ranks 2/2, unique signed row
+d=2 n=1..2 impossible; n=3 ranks 6/6, unique signed row
+d=3 n=1..3 impossible; n=4 ranks 14/14, unique signed row
+d=4 n=1..4 impossible; n=5 ranks 30/30, unique signed row
+d=5 n=1..5 impossible; n=6 ranks 62/62, unique signed row
+n=4 d=1 supports=106 winners=7 all partitions
+n=4 d=2 supports=6476 winners=6 all partitions
+n=5 cap=d=2 unique cost=15
+n=6 cap=d=3 unique cost=41
+n=7 cap=d=4 unique cost=98
+sqrt(2) n=2 degrees=1..1 rank=1/2 deletion fails
+sqrt(2) n=3 degrees=1..2 rank=7/12 deletion fails
+sqrt(2) n=4 degrees=1..3 rank=25/42 deletion fails
+sqrt(2) n=5 degrees=1..4 rank=71/120 deletion fails
+sqrt(2) n=6 degrees=1..5 rank=181/310 deletion fails
+centered n=2 d=4 cost=None minimizers=0
+centered n=3 d=4 cost=6 minimizers=1
+centered n=2 d=5 cost=2 minimizers=1
+centered n=3 d=5 cost=2 minimizers=3
+x^2,3x root coefficient 1: pair rational yes, integral no

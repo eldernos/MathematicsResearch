@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-19 registered results: Lean-supported paper proof 9, Paper proof 9, Finite certificate 1. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+33 registered results: Kernel-verified 2, Lean-supported paper proof 10, Paper proof 18, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -159,3 +159,115 @@ For binary primes shuffled within groups sharing their leading half of digits, s
 For half-prefix permutations of binary primes, far swaps reduce a correlation estimate to counting low-loss shifts. An abstract model shows full-period rarity need not control short orbits at fixed seeds, and the actual estimate remains open on the paused route.
 
 **Paper proof** · [Phase 84](../phases-2.md#phase-84) · [statement, scope and proofs](../id/gf-601-625.md#gf-615) · proof: [phase84/Primes](../../../notes/phase84/Primes/README.md), [phase84/Results.md](../../../notes/phase84/Results.md)
+
+<a id="gf-616"></a>
+
+### GF-616 · Travel of the actual incoming phase under eventual periodicity
+
+If the natural reciprocal-prime sum repeats after a cutoff, the accumulated fractional parts must move in order across suitable runs of equal-length primes. The tested increments together travel less than one turn.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-616) · proof: [phase87/Natural](../../../notes/phase87/Natural/README.md)
+
+<a id="gf-617"></a>
+
+### GF-617 · Finite nonwrapping and telescoping travel for reciprocal tails
+
+Under the three tail recurrences and equality of the two shifted fractional parts, Lean proves that the circular increment is a positive ordinary difference below one. This supplies the coarser interval test.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-617) · proof: [phase87/Reciprocal/Lean.md](../../../notes/phase87/Reciprocal/Lean.md), [phase87/Natural](../../../notes/phase87/Natural/README.md)
+
+<a id="gf-618"></a>
+
+### GF-618 · A finite decimal exclusion for the natural reciprocal-prime sum
+
+A certified block of the natural decimal reciprocal-prime sum rules out periods h from 1 through 4096 whenever the initial nonrepeating part has at most 4,566,660 − h digits. Irrationality remains open.
+
+**Finite certificate** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-618) · proof: [phase87/Natural](../../../notes/phase87/Natural/README.md)
+
+<a id="gf-619"></a>
+
+### GF-619 · Coupled cancellation and a two-class irrationality criterion
+
+A freely chosen starting phase can cancel the entire future of a prime class. In natural order the continuing reciprocal sum is irrational exactly when the least denominators in explicit two-class intervals are unbounded.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-619) · proof: [phase87/Natural/Arcs.md](../../../notes/phase87/Natural/Arcs.md)
+
+<a id="gf-620"></a>
+
+### GF-620 · Uniform local dimensions for oscillating prime prefix schedules
+
+When primes with a common leading prefix are randomly permuted, the cumulative fraction of free digit positions determines the lower and upper local dimensions at every support point, even when the fraction oscillates.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-620) · proof: [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-621"></a>
+
+### GF-621 · Exact atomlessness criterion for independent uniform reciprocal pools
+
+Lean proves that a random reciprocal-pool sum has no point masses exactly when infinitely many pools allow a choice. Swapping two adjacent entries changes the value strictly, even when other subset sums coincide.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-621) · proof: [phase87/Reciprocal/Lean.md](../../../notes/phase87/Reciprocal/Lean.md), [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-622"></a>
+
+### GF-622 · Six free decimal digits suffice for almost sure transcendence
+
+Permute primes within aligned groups that leave only the final six decimal digits free. Almost every continuing sum is transcendental, using the published bound on gaps in prime triples.
+
+**Lean-supported paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-622) · proof: [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md), [phase87/Reciprocal/Lean.md](../../../notes/phase87/Reciprocal/Lean.md)
+
+<a id="gf-623"></a>
+
+### GF-623 · Computable transcendental reciprocal-prime orders with a Liouville difference
+
+Two computable orders preserve any requested initial prime list and stay arbitrarily close to the natural decimal sum. Both sums are transcendental, and their positive difference is Liouville even under arbitrarily sparse swap budgets.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-623) · proof: [phase87/Reciprocal/Construction.md](../../../notes/phase87/Reciprocal/Construction.md), [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-624"></a>
+
+### GF-624 · A perfect family of sparse prime orders and a field of Liouville losses
+
+One sparse set of allowed prime swaps supports a perfect family of sums algebraically independent over the field generated by the natural sum. Every irrational element of the field generated over the rationals by the losses is Liouville.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/gf-601-625.md#gf-624) · proof: [phase87/Reciprocal/Perfect.md](../../../notes/phase87/Reciprocal/Perfect.md), [phase87/Reciprocal/Construction.md](../../../notes/phase87/Reciprocal/Construction.md), [phase87/Reciprocal](../../../notes/phase87/Reciprocal/README.md)
+
+<a id="gf-625"></a>
+
+### GF-625 · Dimension cost of a determinant estimate
+
+An exact average over determinant rows still leaves a logarithmic cost in the dimension. Improving the spacing between approximations avoids that particular obstacle.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/gf-601-625.md#gf-625) · proof: [phase88/Interpolation](../../../notes/phase88/Interpolation/README.md), [phase88/Interpolation/Spacing.md](../../../notes/phase88/Interpolation/Spacing.md) · benchmark: [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="gf-626"></a>
+
+### GF-626 · Packing can be sharp at one approximation quality
+
+Long runs of zeros inserted into a binary expansion can fill nearly all the allowed logarithmic length. Membership in a cover at a single accuracy cannot by itself save this factor.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/gf-626-650.md#gf-626) · proof: [phase88/Interpolation/Packing.md](../../../notes/phase88/Interpolation/Packing.md)
+
+<a id="gf-627"></a>
+
+### GF-627 · Least denominators in two successive reciprocal-prime classes
+
+A finite computation gives the first four decimal minima with 77, 780, 7704 and 75817 bits. The starting residue can exclude the smallest fraction.
+
+**Finite certificate** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/gf-626-650.md#gf-627) · proof: [phase88/Natural](../../../notes/phase88/Natural/README.md)
+
+<a id="gf-628"></a>
+
+### GF-628 · Stabilization of the two-class denominator test
+
+For the natural sum of reciprocal primes in consecutive digit classes, unbounded least denominators would prove irrationality. A permanent finite minimum instead forces an exact carry from one class to the next.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/gf-626-650.md#gf-628) · proof: [phase88/Natural/Stabilization.md](../../../notes/phase88/Natural/Stabilization.md), [phase88/Natural](../../../notes/phase88/Natural/README.md)
+
+<a id="gf-629"></a>
+
+### GF-629 · Prime residues still leave both avoidance outcomes possible
+
+Even keeping all new prime residues and many final digits leaves room for either outcome in a relaxed fraction test. The actual numerator remains essential.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/gf-626-650.md#gf-629) · proof: [phase88/Natural/Avoidance.md](../../../notes/phase88/Natural/Avoidance.md)

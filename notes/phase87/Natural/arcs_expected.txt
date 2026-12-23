@@ -1,0 +1,11 @@
+arc b=2 k=5 n=3 S=18 sharp_grid=1 actual=0 travel_floor=1 last_pair_sign=1 arm_probes=24
+arc b=2 k=6 n=5 S=43 sharp_grid=42 actual=0 travel_floor=1 last_pair_sign=1 arm_probes=24
+arc b=10 k=2 n=19 S=4 sharp_grid=0 actual=0 travel_floor=10 last_pair_sign=1 arm_probes=24
+arc b=10 k=3 n=141 S=46 sharp_grid=0 actual=0 travel_floor=72 last_pair_sign=-1 arm_probes=24
+period b=2 classes=5-6 S=18 grid_h=27 initialized_h=34
+period b=2 classes=9-10 S=360 grid_h=401 initialized_h=568
+period b=10 classes=2-2 S=4 grid_h=20 initialized_h=21
+period b=10 classes=2-3 S=4 grid_h=234 initialized_h=235
+period b=10 classes=3-3 S=46 grid_h=197 initialized_h=214
+period b=10 classes=3-4 S=46 grid_h=2319 initialized_h=2336
+period b=10 classes=4-4 S=475 grid_h=1915 initialized_h=2121

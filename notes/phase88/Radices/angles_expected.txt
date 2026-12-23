@@ -1,0 +1,4 @@
+Rounded weights and dyadic cofactor cutoffs passed
+Quiet-run endpoint and tail inequalities passed in 22479 cases
+Dyadic buffers and 8642 circular predecessor controls passed
+Gaussian forms and rational enclosures passed for n=1..8

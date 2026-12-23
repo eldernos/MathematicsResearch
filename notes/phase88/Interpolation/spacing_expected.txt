@@ -1,0 +1,4 @@
+codimension plateaux: 4081 chains
+rational allocation: 8 dimensions
+parameter identities: 7 precisions
+one-exchange slice: upper length 960, cutoff length 5

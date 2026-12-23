@@ -11609,3 +11609,229 @@ input_sources = []
 computation = ["notes/phase84/Primes/check_revisits.py"]
 depends_on = ["GF-607", "GF-612"]
 related = ["GF-600"]
+
+[[result]]
+id = "GF-616"
+title = "Travel of the actual incoming phase under eventual periodicity"
+blurb = "If the natural reciprocal-prime sum repeats after a cutoff, the accumulated fractional parts must move in order across suitable runs of equal-length primes. The tested increments together travel less than one turn."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "In base b, suppose the natural-order continuing reciprocal-prime sum has period h after L places. On any run of primes of a common length k divisible by h, with B = bᵏ greater than 2b and starting after the preperiod, each eligible increment must lie in the interval of section 2 of width (1−1/b)(B−1)/B³. Their sum is less than one."
+scope = "Only increments with two successors in the run are included in this statement. The last pair has a separate signed test. The conditions are necessary. No classification follows."
+proof = ["notes/phase87/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase87/Natural/checker.py"]
+related = ["GF-595"]
+
+[[result]]
+id = "GF-617"
+title = "Finite nonwrapping and telescoping travel for reciprocal tails"
+blurb = "Under the three tail recurrences and equality of the two shifted fractional parts, Lean proves that the circular increment is a positive ordinary difference below one. This supplies the coarser interval test."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "lean"
+statement = "Given the ordered denominators and radius bounds in nonwrapping, including a > 2 and the first gap at least one, equality of the shifted fractional parts forces an increment between the leading gap minus 2/B² and the leading gap plus 2/B. The finite travel theorem telescopes the differences."
+scope = "Kernel-verified implications. The derivation from the infinite series and the narrower interval are separate paper arguments."
+lean = ["NormalityChecker.Phase87Reciprocal.nonwrapping", "NormalityChecker.Phase87Reciprocal.gap_margins", "NormalityChecker.Phase87Reciprocal.travel"]
+proof = ["notes/phase87/Reciprocal/Lean.md", "notes/phase87/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["GF-616"]
+
+[[result]]
+id = "GF-618"
+title = "A finite decimal exclusion for the natural reciprocal-prime sum"
+blurb = "A certified block of the natural decimal reciprocal-prime sum rules out periods h from 1 through 4096 whenever the initial nonrepeating part has at most 4,566,660 − h digits. Irrationality remains open."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["finite-range"]
+status = "computation"
+statement = "For the continuing sum in increasing prime order in decimal, every integer pair 1 ≤ h ≤ 4096 and 0 ≤ L ≤ 4,566,660 − h is excluded as period and preperiod. Independent integer enclosures agree on a 4,128-digit word at offset 4,562,537."
+scope = "Finite certificate using the last five places. The triple tests at lengths 2 through 7 are separate witnesses. No assertion for all preperiods."
+proof = ["notes/phase87/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase87/Natural/checker.py", "notes/phase87/Natural/reverse.py"]
+related = ["GF-616"]
+
+[[result]]
+id = "GF-619"
+title = "Coupled cancellation and a two-class irrationality criterion"
+blurb = "A freely chosen starting phase can cancel the entire future of a prime class. In natural order the continuing reciprocal sum is irrational exactly when the least denominators in explicit two-class intervals are unbounded."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually", "infinitely-often"]
+status = "paper"
+statement = "For each integer base, use the least denominators Qₖ of the two-class open intervals in section 5. If the sum is rational these minima eventually equal d/rad(d) for its denominator part d coprime to the base. Otherwise infinitely often Qₖ Qₖ₊₁ exceeds the reciprocal of the next width parameter wₖ₊₁. The threshold tends to infinity."
+scope = "A free incoming phase has different arithmetic from the true past. Neither side of the dichotomy is established. The interval relaxation requires the omitted tail in (1/b,1)."
+proof = ["notes/phase87/Natural/Arcs.md"]
+inputs = ["Prime number theorem with classical remainder."]
+input_sources = []
+computation = ["notes/phase87/Natural/arcs.py"]
+related = ["GF-616"]
+
+[[result]]
+id = "GF-620"
+title = "Uniform local dimensions for oscillating prime prefix schedules"
+blurb = "When primes with a common leading prefix are randomly permuted, the cumulative fraction of free digit positions determines the lower and upper local dimensions at every support point, even when the fraction oscillates."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law", "almost-every"]
+status = "paper"
+statement = "For independent uniform permutations of all prime prefix pools of each length in a fixed base, the liminf and limsup of cumulative free fractions give the lower and upper local dimensions everywhere on the support. The Hausdorff and lower box dimensions equal the liminf, and packing and upper box dimensions equal the limsup. Almost surely the corresponding finite-state dimensions in every integer radix are bounded below by these numbers."
+scope = "The local estimates are uniform over support points. A measure statement about individual digit strings does not classify natural order."
+proof = ["notes/phase87/Reciprocal/README.md"]
+inputs = ["Prime number theorem, standard dimension criteria and the finite-state counting argument in the proof."]
+input_sources = []
+computation = []
+improves = ["GF-600"]
+
+[[result]]
+id = "GF-621"
+title = "Exact atomlessness criterion for independent uniform reciprocal pools"
+blurb = "Lean proves that a random reciprocal-pool sum has no point masses exactly when infinitely many pools allow a choice. Swapping two adjacent entries changes the value strictly, even when other subset sums coincide."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["almost-every"]
+status = "lean"
+statement = "In the formal pool model with ordered distinct denominators, equal slot length within each pool, positive slot weights and independent uniform permutations, the law has no atoms exactly when infinitely many pools have at least two entries. The finite level bound, the vanishing mass implication and the finite-support converse are included."
+scope = "The theorem assumes the formal pool data. A separate specialization constructs the actual prime pools."
+lean = ["NormalityChecker.Phase87Reciprocal.Pools.noAtoms_iff", "NormalityChecker.Phase87Reciprocal.swap_gain", "NormalityChecker.Phase87Reciprocal.level_bound", "NormalityChecker.Phase87Reciprocal.mass_bound", "NormalityChecker.Phase87Reciprocal.null_singletons", "NormalityChecker.Phase87Reciprocal.finite_support", "NormalityChecker.Phase87Reciprocal.Pools.transcendental"]
+proof = ["notes/phase87/Reciprocal/Lean.md", "notes/phase87/Reciprocal/README.md"]
+inputs = []
+input_sources = []
+computation = []
+
+[[result]]
+id = "GF-622"
+title = "Six free decimal digits suffice for almost sure transcendence"
+blurb = "Permute primes within aligned groups that leave only the final six decimal digits free. Almost every continuing sum is transcendental, using the published bound on gaps in prime triples."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["almost-every"]
+status = "lean+paper"
+statement = "With the leading max(0,k−d) digits fixed at length k in base b and bᵈ > 398130, independent uniform pool permutations give an atomless law and almost sure transcendence. In decimal d = 6 works."
+scope = "The kernel checks the implication from PrimeTriples. The published gap theorem supplies that premise. The paper already stated the result. No minimality or natural-order claim."
+lean = ["NormalityChecker.Phase87Reciprocal.decimal_six", "NormalityChecker.Phase87Reciprocal.aligned_triple", "NormalityChecker.Phase87Reciprocal.late_prime_pairs", "NormalityChecker.Phase87Reciprocal.primePools_range", "NormalityChecker.Phase87Reciprocal.aligned_primes"]
+proof = ["notes/phase87/Reciprocal/README.md", "notes/phase87/Reciprocal/Lean.md"]
+inputs = ["D. H. J. Polymath (2014), Theorem 4(ii), preprint Theorem 1.4(ii), on the lower limit of the span of three consecutive primes."]
+input_sources = []
+computation = []
+depends_on = ["GF-621"]
+
+[[result]]
+id = "GF-623"
+title = "Computable transcendental reciprocal-prime orders with a Liouville difference"
+blurb = "Two computable orders preserve any requested initial prime list and stay arbitrarily close to the natural decimal sum. Both sums are transcendental, and their positive difference is Liouville even under arbitrarily sparse swap budgets."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "For any prescribed natural prefix, positive rational tolerance and computable unbounded nondecreasing budget, two decimal permutations use infinitely many disjoint adjacent swaps within six free digits. Both sums are transcendental and below the original by less than the tolerance. Their difference is positive and Liouville. The union of the changed slots obeys the budget and arbitrary computable lower bounds on change positions."
+scope = "Computable slots and individual digits. No practical runtime, Liouville conclusion for either sum, or irrationality of natural order is claimed."
+proof = ["notes/phase87/Reciprocal/Construction.md", "notes/phase87/Reciprocal/README.md"]
+inputs = ["Arbitrarily late nonsingleton pools by D. H. J. Polymath, Theorem 4(ii)."]
+input_sources = []
+computation = ["notes/phase87/Reciprocal/construct.py"]
+related = ["GF-622"]
+
+[[result]]
+id = "GF-624"
+title = "A perfect family of sparse prime orders and a field of Liouville losses"
+blurb = "One sparse set of allowed prime swaps supports a perfect family of sums algebraically independent over the field generated by the natural sum. Every irrational element of the field generated over the rationals by the losses is Liouville."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["every-prefix"]
+status = "paper"
+statement = "With the prefix, tolerance and budget of the paired construction, a computable continuous map from binary streams gives a perfect set of sums algebraically independent over the field generated by the natural order value U over the rationals. The losses U minus each sum are separately algebraically independent over that field. Every nonrational element of their field over the rationals is Liouville."
+scope = "The union over all streams respects the shared budget. Computable streams give computable orders. The natural value need not belong to the field of losses. No arithmetic classification of U follows."
+proof = ["notes/phase87/Reciprocal/Perfect.md", "notes/phase87/Reciprocal/Construction.md", "notes/phase87/Reciprocal/README.md"]
+inputs = ["D. H. J. Polymath, Theorem 4(ii) for late pools. The proof uses finite interpolation and rational enclosures."]
+input_sources = []
+computation = []
+related = ["GF-623"]
+
+[[result]]
+id = "GF-625"
+title = "Dimension cost of a determinant estimate"
+blurb = "An exact average over determinant rows still leaves a logarithmic cost in the dimension. Improving the spacing between approximations avoids that particular obstacle."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Along successful sequences for the row-mean test (*) with m,d tending to infinity, m is at least order d² log d. The construction attains this order."
+scope = "This is a limitation of the specified denominator allowance and row estimates. It does not lower-bound arbitrary interpolation methods."
+proof = ["notes/phase88/Interpolation/README.md", "notes/phase88/Interpolation/Spacing.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Interpolation/dimension.py", "notes/phase88/Interpolation/spacing.py"]
+related = ["CC-89"]
+
+[[result]]
+id = "GF-626"
+title = "Packing can be sharp at one approximation quality"
+blurb = "Long runs of zeros inserted into a binary expansion can fill nearly all the allowed logarithmic length. Membership in a cover at a single accuracy cannot by itself save this factor."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "At fixed quality d≥2, fixed ratio R>1 and k=m−1 intervals, a compatible binary orbit at level 1/3 can spend logarithmic length arbitrarily close to k log R in the constructed blocks."
+scope = "Counting the blocks as large runs requires R > 1+1/d. The construction varies the orbit. It supplies no saturation result for an unchanged logarithm or for all qualities simultaneously."
+proof = ["notes/phase88/Interpolation/Packing.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Interpolation/packing.py"]
+related = ["CC-92"]
+
+[[result]]
+id = "GF-627"
+title = "Least denominators in two successive reciprocal-prime classes"
+blurb = "A finite computation gives the first four decimal minima with 77, 780, 7704 and 75817 bits. The starting residue can exclude the smallest fraction."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["finite-range"]
+status = "computation"
+statement = "For the 27 enumerated pairs, the checker certifies the least reduced denominator strictly between the endpoints and tests the initialized alternative. The first decimal minimum is 105523016060794945894271."
+scope = "Their decimal bit lengths begin 77, 780, 7704 and 75817. A binary minimum falls from 185 to 143. The reversed order comparison concerns relaxed minima. No unbounded sequence is certified."
+proof = ["notes/phase88/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Natural/checker.py"]
+related = ["GF-619"]
+
+[[result]]
+id = "GF-628"
+title = "Stabilization of the two-class denominator test"
+blurb = "For the natural sum of reciprocal primes in consecutive digit classes, unbounded least denominators would prove irrationality. A permanent finite minimum instead forces an exact carry from one class to the next."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "In each integer base the natural continuing sum is irrational exactly when its relaxed two-class minima are unbounded along a subsequence. Under rationality let d be the part of the reduced denominator coprime to the base. They stabilize at d/rad(d), where rad(d) is the product of its distinct prime factors, and obey the stated carry."
+scope = "The repeated-factor congruences follow from a fixed rational value. Neither side is established for the actual sum."
+proof = ["notes/phase88/Natural/Stabilization.md", "notes/phase88/Natural/README.md"]
+inputs = []
+input_sources = []
+computation = []
+related = ["GF-627"]
+
+[[result]]
+id = "GF-629"
+title = "Prime residues still leave both avoidance outcomes possible"
+blurb = "Even keeping all new prime residues and many final digits leaves room for either outcome in a relaxed fraction test. The actual numerator remains essential."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For each fixed base and positive integer cap, all sufficiently late classes admit substitute numerators preserving the denominator, new prime residues and a positive proportion of trailing slots, with one interval containing an integer and another avoiding every denominator through the cap."
+scope = "Only the indicated quotient may vary. These substitutions are not claimed to be actual ordered prime sums."
+proof = ["notes/phase88/Natural/Avoidance.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase88/Natural/avoidance.py"]
+related = ["GF-628", "GF-619"]

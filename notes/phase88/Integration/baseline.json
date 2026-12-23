@@ -1,0 +1,231 @@
+{
+  "dispatch": {
+    "barriers": 343,
+    "benchmark_records_sha256": "0d2c9a1f1603cdfaa427ea2b202c2e4a02e0f0067551d740787cc2120eb9049c",
+    "blurbs": 903,
+    "commit": "bfd69d2580c3eaf79b5a867c2144812a8d22ba29",
+    "declarations": 5991,
+    "families": {
+      "AC": 11,
+      "CC": 86,
+      "CR": 7,
+      "DS": 11,
+      "GF": 624,
+      "LS": 73,
+      "MW": 10,
+      "OP": 22,
+      "ST": 35,
+      "SY": 24
+    },
+    "lake_manifest_blob": "879a27b47ed25f2b8eb00c95ebdfa4024adb5902",
+    "lean": "leanprover/lean4:v4.36.0",
+    "modules": 428,
+    "result_ids_sha256": "31346092e229087b7be512cc6e4b1dbe270f161c8dc0b50bc0c955d44c593816",
+    "results": 903,
+    "roster_counts": {
+      "BC": 50,
+      "BF": 27,
+      "EOP": 15,
+      "OB": 28
+    },
+    "roster_sha256": "cd0fe7655fbcfaa0f597b9bb98343300e81884a9c78223ac289ef369166b45f2",
+    "statuses": {
+      "computation": 21,
+      "lean": 165,
+      "lean+paper": 219,
+      "paper": 498
+    },
+    "tree": "dfe9dbaa7e64991723ad27b1bccd0e655e4424d2"
+  },
+  "main": {
+    "barriers": 339,
+    "benchmark_records_sha256": "ae9996473f1d72d73370fc1718a79a670232118eb5f759df443e55d957d71ab8",
+    "blurbs": 876,
+    "commit": "3e93272f23a0cbbb05ea41b0cbbae4b2e45eadba",
+    "declarations": 5867,
+    "families": {
+      "AC": 11,
+      "CC": 77,
+      "CR": 7,
+      "DS": 11,
+      "GF": 615,
+      "LS": 64,
+      "MW": 10,
+      "OP": 22,
+      "ST": 35,
+      "SY": 24
+    },
+    "lake_manifest_blob": "879a27b47ed25f2b8eb00c95ebdfa4024adb5902",
+    "lean": "leanprover/lean4:v4.36.0",
+    "modules": 413,
+    "result_ids_sha256": "7973c2d395e6602eef5a6780e1bbc3cdb7688d2019e52baa530e582455eecbc4",
+    "results": 876,
+    "roster_counts": {
+      "BC": 50,
+      "BF": 27,
+      "EOP": 15,
+      "OB": 28
+    },
+    "roster_sha256": "cd0fe7655fbcfaa0f597b9bb98343300e81884a9c78223ac289ef369166b45f2",
+    "statuses": {
+      "computation": 20,
+      "lean": 158,
+      "lean+paper": 218,
+      "paper": 480
+    },
+    "tree": "fc6d1eb75f5497293e4655fcbed126f41ecf7fcb"
+  },
+  "main_to_dispatch": {
+    "added_barriers": [
+      "BA-340",
+      "BA-341",
+      "BA-342",
+      "BA-343"
+    ],
+    "added_results": [
+      "CC-78",
+      "CC-79",
+      "CC-80",
+      "CC-81",
+      "CC-82",
+      "CC-83",
+      "CC-84",
+      "CC-85",
+      "CC-86",
+      "GF-616",
+      "GF-617",
+      "GF-618",
+      "GF-619",
+      "GF-620",
+      "GF-621",
+      "GF-622",
+      "GF-623",
+      "GF-624",
+      "LS-65",
+      "LS-66",
+      "LS-67",
+      "LS-68",
+      "LS-69",
+      "LS-70",
+      "LS-71",
+      "LS-72",
+      "LS-73"
+    ],
+    "changed_benchmark_fields": {
+      "BC-01": [
+        "registry_ids"
+      ],
+      "BC-08": [
+        "registry_ids"
+      ],
+      "BC-09": [
+        "discrepancy_summary",
+        "registry_ids"
+      ],
+      "BC-10": [
+        "discrepancy_summary",
+        "registry_ids"
+      ],
+      "BC-11": [
+        "discrepancy_summary",
+        "registry_ids"
+      ],
+      "BC-12": [
+        "registry_ids"
+      ],
+      "BC-16": [
+        "registry_ids"
+      ],
+      "BC-22": [
+        "registry_ids"
+      ],
+      "BF-21": [
+        "registry_ids"
+      ],
+      "BF-22": [
+        "registry_ids"
+      ],
+      "BF-23": [
+        "registry_ids"
+      ],
+      "EOP-07": [
+        "registry_ids"
+      ],
+      "EOP-08": [
+        "registry_ids"
+      ],
+      "EOP-09": [
+        "registry_ids"
+      ],
+      "EOP-10": [
+        "registry_ids"
+      ],
+      "OB-01": [
+        "registry_ids"
+      ],
+      "OB-05": [
+        "registry_ids"
+      ],
+      "OB-10": [
+        "evidence",
+        "gap_bounds",
+        "notes",
+        "registry_ids",
+        "source",
+        "strongest_lower_count"
+      ],
+      "OB-14": [
+        "notes",
+        "registry_ids"
+      ],
+      "OB-15": [
+        "registry_ids"
+      ]
+    },
+    "changed_result_statuses": []
+  },
+  "phase87": {
+    "barriers": 343,
+    "benchmark_records_sha256": "0d2c9a1f1603cdfaa427ea2b202c2e4a02e0f0067551d740787cc2120eb9049c",
+    "blurbs": 903,
+    "commit": "2edc117d8dc4717a6c3ce92d250bcc1c34efeb4d",
+    "declarations": 5991,
+    "families": {
+      "AC": 11,
+      "CC": 86,
+      "CR": 7,
+      "DS": 11,
+      "GF": 624,
+      "LS": 73,
+      "MW": 10,
+      "OP": 22,
+      "ST": 35,
+      "SY": 24
+    },
+    "lake_manifest_blob": "879a27b47ed25f2b8eb00c95ebdfa4024adb5902",
+    "lean": "leanprover/lean4:v4.36.0",
+    "modules": 428,
+    "result_ids_sha256": "31346092e229087b7be512cc6e4b1dbe270f161c8dc0b50bc0c955d44c593816",
+    "results": 903,
+    "roster_counts": {
+      "BC": 50,
+      "BF": 27,
+      "EOP": 15,
+      "OB": 28
+    },
+    "roster_sha256": "cd0fe7655fbcfaa0f597b9bb98343300e81884a9c78223ac289ef369166b45f2",
+    "statuses": {
+      "computation": 21,
+      "lean": 165,
+      "lean+paper": 219,
+      "paper": 498
+    },
+    "tree": "bb84a10146b2357c68ac9851f961cc159c9d4dbc"
+  },
+  "receipt_to_dispatch": {
+    "added_barriers": [],
+    "added_results": [],
+    "changed_benchmark_fields": {},
+    "changed_result_statuses": []
+  }
+}

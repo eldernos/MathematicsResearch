@@ -1,0 +1,7 @@
+ordered lists over F_2^3 of lengths 1 through 5: 37448
+rank 1: admitted=294 tight=70
+rank 2: admitted=4368 tight=420
+rank 3: admitted=6888 tight=840
+failure without coloop exclusion: rank=2 spread=1
+failure without positive spanning: reverse basis={0}
+failure of strict conclusion at weak ratios: product ratio=4=2^2

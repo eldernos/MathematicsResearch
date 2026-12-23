@@ -258,6 +258,22 @@ roots = [
   "NormalityChecker.Phase86DetFourier",
   "NormalityChecker.Phase86DetNormal",
   "NormalityChecker.Phase86DetControls",
+  "NormalityChecker.Phase87Nonlinear",
+  "NormalityChecker.Phase87NonlinearBlocks",
+  "NormalityChecker.Phase87NonlinearExamples",
+  "NormalityChecker.Phase87Reconstruction",
+  "NormalityChecker.Phase87SquareBin",
+  "NormalityChecker.Phase87SquareMean",
+  "NormalityChecker.Phase87SquareMesh",
+  "NormalityChecker.Phase87SquareNormal",
+  "NormalityChecker.Phase87SquareResidual",
+  "NormalityChecker.Phase87SquareTail",
+  "NormalityChecker.Phase88Boxes",
+  "NormalityChecker.Phase88BoxesWords",
+  "NormalityChecker.Phase88JointBin",
+  "NormalityChecker.Phase88JointNormal",
+  "NormalityChecker.Phase88JointResidual",
+  "NormalityChecker.Phase88JointWords",
 ]
 
 [[lean_lib]]
@@ -319,6 +335,7 @@ roots = [
   "NormalityChecker.TypicalShadow",
   "NormalityChecker.WeightedLambertIdentities",
   "NormalityChecker.WindowShadow",
+  "NormalityChecker.Phase87Visits",
 ]
 
 [[lean_lib]]
@@ -382,6 +399,11 @@ roots = [
   "NormalityChecker.Phase59AbcRadicals",
   "NormalityChecker.Phase59NonMonicQuadratic",
   "NormalityChecker.Phase60AllRadixDiscrepancy",
+  "NormalityChecker.Phase88Discrepancy",
+  "NormalityChecker.Phase88DiscrepancyControls",
+  "NormalityChecker.Phase88DiscrepancyExtraction",
+  "NormalityChecker.Phase88DiscrepancyRate",
+  "NormalityChecker.Phase88DiscrepancyTransfer",
   "NormalityChecker.Phase60Bridges",
   "NormalityChecker.Phase61DiscrepancySharpness",
   "NormalityChecker.Phase62MultiBaseDiscrepancy",
@@ -425,6 +447,10 @@ roots = [
   "NormalityChecker.Phase79TailsTransfer",
   "NormalityChecker.Phase80LambertObservables",
   "NormalityChecker.Phase80PrimeOrder",
+  "NormalityChecker.Phase87ReciprocalFinite",
+  "NormalityChecker.Phase87ReciprocalMass",
+  "NormalityChecker.Phase87ReciprocalPools",
+  "NormalityChecker.Phase87ReciprocalPrimes",
   "NormalityChecker.Phase81AnalyticDeform",
   "NormalityChecker.Phase81JointTails",
   "NormalityChecker.Phase81RatesTransfer",

@@ -6,28 +6,28 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 
 | ID | Constant | Category | Normality | Simple normality | Disjunctivity | Discrepancy | Digit frequencies | Barriers | Results |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 59 |
+| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 61 |
 | [BC-02](constants/bc-02.md) | √3 | algebraic | open | open | open | open | open | barrier proved | 16 |
 | [BC-03](constants/bc-03.md) | √5 | algebraic | open | open | open | open | open | barrier proved | 25 |
 | [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 53 |
 | [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 10 |
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
-| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 55 |
-| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 136 |
-| [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 13 |
-| [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 7 |
-| [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 8 |
-| [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 5 |
+| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 61 |
+| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 153 |
+| [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 20 |
+| [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 12 |
+| [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 11 |
+| [BC-13](constants/bc-13.md) | arctan(1/2) | logarithmic and pi | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-14](constants/bc-14.md) | Gelfond's constant e^π | logarithmic and pi | open | open | open | open | open | no barrier recorded | 3 |
 | [BC-15](constants/bc-15.md) | Gelfond–Schneider constant 2^√2 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 3 |
-| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 52 |
+| [BC-16](constants/bc-16.md) | e | exponential and bessel | open | open | open | open | open | barrier proved | 53 |
 | [BC-17](constants/bc-17.md) | 1/e | exponential and bessel | open | open | open | open | open | no barrier recorded | 8 |
 | [BC-18](constants/bc-18.md) | e² | exponential and bessel | open | open | open | open | open | no barrier recorded | 4 |
 | [BC-19](constants/bc-19.md) | Γ(1/4) | exponential and bessel | open | open | open | open | open | no barrier recorded | 3 |
 | [BC-20](constants/bc-20.md) | Γ(1/3) | exponential and bessel | open | open | open | open | open | no barrier recorded | 3 |
 | [BC-21](constants/bc-21.md) | Continued-fraction constant [0; 1, 2, 3, …] | exponential and bessel | open | open | open | open | open | barrier proved | 1 |
-| [BC-22](constants/bc-22.md) | Apéry's constant ζ(3) | zeta and l values | open | open | open | open | open | barrier proved | 14 |
+| [BC-22](constants/bc-22.md) | Apéry's constant ζ(3) | zeta and l values | open | open | open | open | open | barrier proved | 17 |
 | [BC-23](constants/bc-23.md) | L(1, χ_4) = π/4 | zeta and l values | open | open | open | open | open | no barrier recorded | 2 |
 | [BC-24](constants/bc-24.md) | L(1, χ_{−3}) = π/(3√3) | zeta and l values | open | open | open | open | open | no barrier recorded | 14 |
 | [BC-25](constants/bc-25.md) | L(1, χ_8) = ln(1 + √2)/√2 | zeta and l values | open | open | open | open | open | no barrier recorded | 8 |

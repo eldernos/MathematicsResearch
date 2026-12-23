@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-65 registered results: Kernel-verified 14, Lean-supported paper proof 14, Paper proof 37. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+78 registered results: Kernel-verified 19, Lean-supported paper proof 14, Paper proof 45. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -439,6 +439,110 @@ For the ln 2, π² and ζ(3) constructions, suppose one bound controls the magni
 Harmonic weights extend the five values built from ln 2, π² and ζ(3) to seven. For any seven separately chosen nonempty proper label sets, these values are jointly normal in every integer base, almost surely and for a new deterministic labelling.
 
 **Paper proof** · [Phase 86](../phases-2.md#phase-86) · [statement, scope and proofs](../id/ls-51-75.md#ls-64) · proof: [phase86/Endpoints/Harmonic.md](../../../notes/phase86/Endpoints/Harmonic.md), [phase86/Endpoints](../../../notes/phase86/Endpoints/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
+
+<a id="ls-65"></a>
+
+### LS-65 · Explicit separation for integer linear forms in logarithm class sums
+
+For two specific computable partitions of the odd series for ln 2, the first unequal label coefficients and their height give an explicit separation from zero. The estimate can require very high precision.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-65) · proof: [phase87/Separation](../../../notes/phase87/Separation/README.md), [phase87/Separation/Linear.md](../../../notes/phase87/Separation/Linear.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="ls-66"></a>
+
+### LS-66 · First-slot dominance through height eight and quotient guards
+
+In a linear combination of class sums from the odd ln 2 series, a leading nonzero coefficient fixes the sign if all later opposing coefficients have at most eight times its size. At height nine this test can fail.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-66) · proof: [phase87/Separation/Dominance.md](../../../notes/phase87/Separation/Dominance.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="ls-67"></a>
+
+### LS-67 · Exact recovery cost and all minimum families for formal polynomial totals
+
+To recover a degree d polynomial total from proper unions of independent atoms takes exactly two to the power d+1 minus two queries when there are enough atoms. Every minimum family comes from grouping the atoms into d+1 parts.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-67) · proof: [phase87/Reconstruction](../../../notes/phase87/Reconstruction/README.md)
+
+<a id="ls-68"></a>
+
+### LS-68 · Kernel classification of minimum Boolean moment recovery
+
+Lean proves the minimum number of proper subsets needed to recover all nonempty moments through a given degree. For torsion-free coefficients it also proves that all optimal families come from partitions.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-68) · proof: [phase87/Reconstruction/Lean.md](../../../notes/phase87/Reconstruction/Lean.md)
+
+<a id="ls-69"></a>
+
+### LS-69 · Reconstruction on a fixed-total hyperplane with polynomial menus
+
+For triangular formulas led by pure powers of ln 2, the first five costs are 2, 6, 14, 30 and 62. Changing the available polynomials can reduce the fourth cost to 6 and the fifth to 2.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-69) · proof: [phase87/Reconstruction](../../../notes/phase87/Reconstruction/README.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
+
+<a id="ls-70"></a>
+
+### LS-70 · A scaled nonlinear remainder at the actual retained cuts
+
+Lean bounds the total error of replacing nonlinear phases by linear approximations on the retained blocks. The normalized error tends to zero uniformly over prefixes, including the square and a mixed quadratic.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-70) · proof: [phase87/Nonlinear/Arithmetic.md](../../../notes/phase87/Nonlinear/Arithmetic.md), [phase87/Nonlinear](../../../notes/phase87/Nonlinear/README.md)
+
+<a id="ls-71"></a>
+
+### LS-71 · Absolute normality of the square of a deterministic class sum
+
+One computable partition of the odd series for ln 2 gives a class sum whose square is normal in every integer base. Lean verifies the algorithm and conclusion without assuming cancellation.
+
+**Kernel-verified** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-71) · proof: [phase87/Nonlinear/Square.md](../../../notes/phase87/Nonlinear/Square.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="ls-72"></a>
+
+### LS-72 · Joint rational images of harmonic and ordinary selections
+
+Harmonic weights allow nine jointly normal constructed values and arbitrarily large finite tuples in every integer base. A single deterministic selection works under the stated order restriction, and the random law allows more orders.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-72) · proof: [phase87/Nonlinear/Harmonic.md](../../../notes/phase87/Nonlinear/Harmonic.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-12 π²](../../constants/bc-12.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md)
+
+<a id="ls-73"></a>
+
+### LS-73 · A short-description obstruction for the original equal-rate rule
+
+For the original equal-rate selection, individual existing tests cannot closely approximate the new harmonic phases at the same starting positions. The required cancellation of the actual averages remains open.
+
+**Paper proof** · [Phase 87](../phases-3.md#phase-87) · [statement, scope and proofs](../id/ls-51-75.md#ls-73) · proof: [phase87/Nonlinear/Harmonic.md](../../../notes/phase87/Nonlinear/Harmonic.md)
+
+<a id="ls-74"></a>
+
+### LS-74 · Mixed Fourier cancellation through degree three on one computable stream
+
+One terminating rule selects odd terms from the series for ln 2. The resulting number, its square and its cube pass every nonzero integer Fourier test together in every base.
+
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-74) · proof: [phase88/Joint](../../../notes/phase88/Joint/README.md)
+
+<a id="ls-75"></a>
+
+### LS-75 · Joint digit words of a computed value, square and cube
+
+In base two, the simultaneous digits 0, 1, 1 of the selected sum, its square and its cube occur with frequency one eighth. Every triple of finite words satisfies the corresponding law in every base.
+
+**Kernel-verified** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-51-75.md#ls-75) · proof: [phase88/Joint/Assembly.md](../../../notes/phase88/Joint/Assembly.md), [phase88/Joint/Boxes.md](../../../notes/phase88/Joint/Boxes.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="ls-76"></a>
+
+### LS-76 · An effective exponent of two for every finite row of a guarded partition
+
+A modified rule for partitioning the odd series for ln 2 gives each nonconstant rational affine combination of finitely many class sums irrationality exponent two. The rule first changes a choice at slot nine.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-76) · proof: [phase88/Measures](../../../notes/phase88/Measures/README.md), [phase88/Measures/Replay.md](../../../notes/phase88/Measures/Replay.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="ls-77"></a>
+
+### LS-77 · A restricted denominator bound for the original first class
+
+When a denominator is a large power of three times a sufficiently small factor, the original first class has an effective separation from fractions. Arbitrary denominators remain open.
+
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/ls-76-100.md#ls-77) · proof: [phase88/Measures/Fixed.md](../../../notes/phase88/Measures/Fixed.md)
 
 <a id="gf-232"></a>
 

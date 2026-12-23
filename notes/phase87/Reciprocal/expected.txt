@@ -1,0 +1,17 @@
+synthetic: isolation, endpoint, extra pool, cancellation, Q=1 OK
+kind first offset size X-pair Y-pair bisections
+D 1 0 4 (2, 3) (3, 2) 0
+Q 1 bits 5 sha256 83891d7fe85c33e52c8b4e5814c92fb6a3b9467299200538a6babaa8b452d879
+X 5 4 21 (13, 11) (13, 11) 13
+Y 26 46 143 (101, 103) (101, 103) 1
+F 169 475 1061 (1013, 1009) (1013, 1009) 0
+D 1230 4719 8363 (10007, 10009) (10009, 10007) 0
+Q 2 bits 15706 sha256 400e95f052e03d4b4a953f6264dde02c3e3265f4d7dd6152dbbfa78d56703727
+X 9593 46534 68906 (100003, 100019) (100003, 100019) 1
+Y 78499 459970 70435 (1000003, 1000033) (1000003, 1000033) 1
+F 148934 953015 67883 (2000029, 2000003) (2000029, 2000003) 0
+D 216817 1428196 66330 (3000017, 3000029) (3000029, 3000017) 0
+Q 3 bits 4744436 sha256 ba3b63f54af6bb2b6502ff9a750f07e584f2ea71775fb7fc99c61cc72072005b
+first target strictly between X boxes, above both Y boxes
+sparse prefix=5 tolerance=1/10000 through 78498 changed [26, 27, 9593, 9594]
+independent prefix, tolerance, lower bound and budget checks OK

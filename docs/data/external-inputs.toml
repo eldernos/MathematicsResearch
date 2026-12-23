@@ -155,8 +155,8 @@ arxiv = "math/0609615"
 review_status = "published"
 published_ref = "Proc. London Math. Soc. (3) 98 (2009), 741–774"
 doi = "10.1112/plms/pdn046"
-checked = 2026-12-17
-notes = "DOI from arXiv metadata; reference from Crossref."
+checked = 2026-12-23
+notes = "Corrigendum to the proof of Theorem 1, DOI 10.1112/plms/pds053. Full corrected argument unavailable for this check. See reviews/phase88/ExternalInputs.md. DOI from arXiv metadata; reference from Crossref."
 
 [[source]]
 key = "ggpy-2008"
@@ -532,8 +532,8 @@ kind = "arxiv"
 arxiv = "1103.3986"
 review_status = "published"
 published_ref = "Publ. Math. Debrecen 79 (2011), 433–444"
-doi = "10.5486/PMD.2011.5092"
-checked = 2026-12-20
+doi = "10.5486/PMD.2011.5140"
+checked = 2026-12-23
 notes = "Theorem 1 verified directly on both arXiv v1 and the published journal text (pp. 433–434) during Phase 78 Package D review."
 
 [[source]]
@@ -577,3 +577,17 @@ published_ref = ""
 doi = ""
 checked = 2026-12-21
 notes = "Direct Lean 4 declaration AlgebraicIndependent ℚ ![Real.exp 1, Real.pi] (family 382), separated from general openai-math-2026 in Phase 83 F4. Andrew Sutherland's 19 Dec 2026 verification report (https://math.mit.edu/~drew/schanuel/index.html#algebraicindependenceepi) records passing per-target standard-axiom/kernel checks and supplementary full-closure lean4lean replay (while single-process fresh Lean replay ran out of memory). External kernel-checking and refereed publication remain distinct facts."
+
+[[source]]
+key = "darling-2026-pi"
+authors = "Mick Darling"
+title = "A Uniform Lower Bound for Digit Changes of π in Every Integer Base"
+identifier = "Hexagon 2612.03143v1"
+url = "https://hexagonmath.org/pdf/2612.03143v1"
+kind = "hexagon"
+arxiv = ""
+review_status = "preprint"
+published_ref = ""
+doi = ""
+checked = 2026-12-23
+notes = "Theorem C supports only the conditional comparison CC-93. Lemma 2 and Theorem D are prior art. The direct argument in CC-90 and CC-91 uses neither as a premise. PDF SHA-256 8d6a6f9cd005288da5b3e27ea5eb41446e50399a5952e3277ccfef5095955a34."

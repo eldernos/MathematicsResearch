@@ -1,0 +1,30 @@
+controls hand=8 rejects=2 enumerated=1596
+b= 2 k= 1 s=    0 m=   0+2    endbits=     7 q=5 true=3bits grid/initialized=1/1 ref=1 sha256=915a80c2f7f2ad1b9ee8cdb2d49f91fdbca8c94337928d22ad68e11878bcc5d9
+b= 2 k= 2 s=    0 m=   2+2    endbits=    18 q=185 true=8bits grid/initialized=1/1 ref=1 sha256=c15aaa0c9e4c62a0785f4918d041b6089e595eb460aea5312ab3e90be8da0e80
+b= 2 k= 3 s=    4 m=   2+2    endbits=    28 q=143 true=9bits grid/initialized=1/0 ref=1 sha256=84a99f94eb2c3ba7561ea071311863b06ec929f07bfacab1e37a485ed07d713d
+b= 2 k= 4 s=   10 m=   2+5    endbits=    64 q=23193 true=18bits grid/initialized=0/0 ref=1 sha256=ced841710715b90a29c1a55fa9973bd025b886c96bc0404fff9fc666369d3dea
+b= 2 k= 5 s=   18 m=   5+7    endbits=   130 q=230713654 true=35bits grid/initialized=1/0 ref=1 sha256=d007f6a507c2227b822f187f9bf8647be13d46bdd6618d22e51fd2f1f466307d
+b= 2 k= 6 s=   43 m=   7+13   endbits=   258 q=525630188922377 true=69bits grid/initialized=0/0 ref=1 sha256=cef5997ffbd7ae7d605300a081b3f167d8fd55cfd57b1cd9deb6054cfb67ce70
+b= 2 k= 7 s=   85 m=  13+23   endbits=   535 q=384449417700775778757395909179 true=139bits grid/initialized=0/0 ref=1 sha256=058727c947aacfc50a2fff0408e6d38eff774043f66136b3171a3646140ee6ed
+b= 2 k= 8 s=  176 m=  23+43   endbits=  1114 q=207bits true=285bits grid/initialized=0/0 ref=1 sha256=57ffddd7e62a5d131e068a83fd887ad837efaaea64a97e5fcb7598bb4607fb31
+b= 2 k= 9 s=  360 m=  43+75   endbits=  2223 q=402bits true=569bits grid/initialized=1/0 ref=1 sha256=d9377a02a1ce0863399595548143d9e6fb2970f2d361fa04d8866ecaa34bd2d1
+b= 2 k=10 s=  747 m=  75+137  endbits=  4420 q=778bits true=1130bits grid/initialized=0/0 ref=1 sha256=8f6546c9a997eb61ea4d81811da6153d13b0ec2563baf3f73a95556e076e40f2
+b= 3 k= 1 s=    0 m=   1+3    endbits=    19 q=232 true=8bits grid/initialized=1/1 ref=1 sha256=e86b16ab18a31e09bd98262de924f1398363da7da0b406190da0b28c8056aeb0
+b= 3 k= 2 s=    1 m=   3+5    endbits=    61 q=157913 true=18bits grid/initialized=1/0 ref=1 sha256=417792dd571544ba3ffb43907732307aa36c891b69d154060193c5d0bb1ea712
+b= 3 k= 3 s=    7 m=   5+13   endbits=   202 q=1042129935299316 true=54bits grid/initialized=0/0 ref=1 sha256=539051481ee52091c1a888e502d59b25eda7ef044399d7b048cfd1987103aef0
+b= 3 k= 4 s=   22 m=  13+31   endbits=   629 q=152bits true=165bits grid/initialized=1/0 ref=1 sha256=2a1a2c346aae6a937ace03f4593d78da51709ba1f9f83c9f0db98b3d754cd2da
+b= 3 k= 5 s=   74 m=  31+76   endbits=  1869 q=434bits true=485bits grid/initialized=0/0 ref=1 sha256=d77ace012a9132c0a61be1fabb2de7efa8231b9b1d69e7da36d77b83eac55983
+b= 3 k= 6 s=  229 m=  76+198  endbits=  5658 q=1300bits true=1461bits grid/initialized=0/0 ref=1 sha256=bb3a84e4ae6a6b549a5a7b0df41bddb3ba67d3fe5b8685edfe7dd7b631dda2f3
+b= 5 k= 1 s=    0 m=   2+7    endbits=    65 q=687762 true=20bits grid/initialized=1/1 ref=1 sha256=df956378c6e584bdcacc44b8bf9577edaa5a8ea4405e32168f8e89ff6d7f7abc
+b= 5 k= 2 s=    2 m=   7+21   endbits=   331 q=357800091749655698939742125 true=90bits grid/initialized=1/0 ref=1 sha256=86676b4b6f03881320efe7589913388e574f582617dcb9321a8f1eb5ecdfa96d
+b= 5 k= 3 s=   16 m=  21+84   endbits=  1760 q=452bits true=464bits grid/initialized=0/0 ref=1 sha256=93cc22795d48d6ecd01f65746c0e92a13324bd9e852ee03b30d68194d38f879f
+b= 5 k= 4 s=   79 m=  84+331  endbits=  8876 q=2236bits true=2313bits grid/initialized=0/0 ref=1 sha256=7a762cccf2d3d62421119be86cd6de801f0d012035a9322dd3f2deb3b125fc74
+b= 6 k= 1 s=    0 m=   3+8    endbits=    87 q=36621331 true=26bits grid/initialized=1/1 ref=1 sha256=a38ea0b4c0010cb8841fd3313ad19dc68bcc3c260053f9e4af7dc8e8c6ddacdf
+b= 6 k= 2 s=    3 m=   8+36   endbits=   598 q=160bits true=160bits grid/initialized=1/1 ref=1 sha256=97baee1e8a965050ff9470fedd45f301038ffca1e0f877268a4303ba4ea6d7eb
+b= 6 k= 3 s=   19 m=  36+163  endbits=  3736 q=966bits true=983bits grid/initialized=1/0 ref=1 sha256=e5e637fd5b3bc2ee6ce9051bb6a6d39192b7a44059074aed1defe03b15612bb7
+b=10 k= 1 s=    0 m=   4+21   endbits=   274 q=105523016060794945894271 true=77bits grid/initialized=1/1 ref=1 sha256=1f0bd805e1c7330cc7ab8d8cf8c78acc69935e5fd022b6145eb5a45810620f4f
+b=10 k= 2 s=    4 m=  21+143  endbits=  2940 q=780bits true=783bits grid/initialized=1/0 ref=1 sha256=0495d824d0d87ce2470f90354eb9af0484ee93f007d202aa716e33db94376e68
+b=10 k= 3 s=   46 m= 143+1061 endbits= 29683 q=7704bits true=7762bits grid/initialized=0/0 ref=1 sha256=c393448513c168e8fd3a0decca27d9af60878e5437cba7edf6e5e477e2540d5b
+b=10 k= 4 s=  475 m=1061+8363 endbits=295445 q=75817bits true=76503bits grid/initialized=0/0 ref=0 sha256=0a30b2f79fab625bd079a890a0f28c37cce5b78f381239b0540e92ed03640a2e
+order control b=10 k=2 reversed-q=781bits sha256=ee706378cedc38a29f617d52a85d505579805a63456b78d6aba8a1304b1f7f89
+rational completion b=10 k=2,3 off-base=7^5585 sha256=da190a8e79a8f9db6e271d6eb8e9d5af7567671207c8b7e4727b67e05b589689

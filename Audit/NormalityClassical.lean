@@ -192,6 +192,7 @@ run_cmd do
     `NormalityChecker.LogarithmTransitionBounds,
     `NormalityChecker.Phase71Averages,
     `NormalityChecker.Phase72Mixture,
+    `NormalityChecker.Phase87Visits,
     `NormalityChecker.Polylog,
     `NormalityChecker.PolylogGrowth,
     `NormalityChecker.ShadowCancellations,

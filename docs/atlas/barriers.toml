@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 86"
+status_as_of = "Phase 88"
 category_count = 5
-record_count = 339
+record_count = 346
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -5459,3 +5459,115 @@ bypass_conditions = "Distinguish the actual head from the negative defect or exp
 evidence_level = "Paper proof"
 lean_scope = "No formalization claimed."
 sources = ["notes/phase86/Endpoints/README.md", "notes/phase86/Endpoints/checker.py"]
+
+[[barrier]]
+id = "BA-340"
+name = "Ordinary approximation bounds allow only logarithmically many fixed hits"
+category = "proof_mechanism_limitation"
+registry_ids = ["CC-86"]
+expansion_ids = []
+benchmarks = ["BC-09", "BF-21"]
+target_property = "More than logarithmic growth of binary visits for ln 2."
+blocked_mechanism = "Apply only an ordinary all-denominator lower bound."
+statement = "Even bounded partial quotients are compatible with only logarithmically many binary hits at any fixed level strictly between one third and one half."
+witness_or_bound = "The binary ones of the Kempner number occur at powers of two."
+bypass_conditions = "Retain arithmetic information about the logarithm, as in CC-79."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase87/Visits/Frequency.md", "notes/phase87/Transfer/Boundary.md"]
+
+[[barrier]]
+id = "BA-341"
+name = "One freely chosen starting phase can cancel the entire prime tail"
+category = "information_limitation"
+registry_ids = ["GF-619"]
+expansion_ids = []
+benchmarks = []
+target_property = "Irrationality of the natural-order continuing reciprocal-prime sum."
+blocked_mechanism = "Derive a contradiction for every incoming phase from ordered travel and the known subsequent terms."
+statement = "A single phase chosen from the future produces an exact periodic control throughout the class."
+witness_or_bound = "For a whole class choose the initial phase to cancel its normalized continuing tail modulo one."
+bypass_conditions = "Use the actual preceding residue or force unbounded two-class denominators."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase87/Natural/Arcs.md"]
+
+[[barrier]]
+id = "BA-342"
+name = "Same-start short tests miss the harmonic phase"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-73"]
+expansion_ids = []
+benchmarks = []
+target_property = "Harmonic cancellation along the original equal-rate selector."
+blocked_mechanism = "Approximate the new harmonic test at the same starts by a single old test or the bounded combinations in section 4."
+statement = "The resampled correlation tends to zero uniformly over the stated comparison family."
+witness_or_bound = "At M fresh blocks the estimate is O_M(w^(−M/2)+1/r)."
+bypass_conditions = "Prove a new centered estimate on that history or go beyond the comparison budget."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase87/Nonlinear/Harmonic.md"]
+
+[[barrier]]
+id = "BA-343"
+name = "First-slot sign detection reaches an integer height ceiling"
+category = "proof_mechanism_limitation"
+registry_ids = ["LS-66"]
+expansion_ids = []
+benchmarks = ["BC-09"]
+target_property = "Effective separation by the first occupied odd slot."
+blocked_mechanism = "Use only the leading weight and a bound on opposing coefficients, ignoring the selection rule."
+statement = "The universal integer height guarantee stops at eight for a unit leading coefficient."
+witness_or_bound = "At height nine the unrestricted slot controls permit cancellation."
+bypass_conditions = "Retain actual labels and their rational prefix or use the centered estimates."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase87/Separation/Dominance.md"]
+
+[[barrier]]
+id = "BA-344"
+name = "Averaging determinant rows retains the dimension cost"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-625"]
+expansion_ids = []
+benchmarks = ["BF-23"]
+target_property = "Reduce the interpolation dimension."
+blocked_mechanism = "Keep the same denominator allowance and use the exact row mean."
+statement = "The necessary inequalities in test (*) still require a logarithmic factor in the dimension."
+witness_or_bound = "The lower order is d² log d in this test."
+bypass_conditions = "Exploit cancellations in the series denominators before averaging."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase88/Interpolation/README.md", "notes/phase88/Interpolation/Spacing.md"]
+
+[[barrier]]
+id = "BA-345"
+name = "A single quality permits nearly complete occupancy"
+category = "information_limitation"
+registry_ids = ["GF-626"]
+expansion_ids = []
+benchmarks = []
+target_property = "Save logarithmic length by charging only initialized runs."
+blocked_mechanism = "Use one separated cover at one quality without relating scales."
+statement = "Binary filler with inserted zero runs can approach the whole available length."
+witness_or_bound = "For fixed d ≥ 2 and R > 1+1/d the limiting large-run charge for k blocks is k log R."
+bypass_conditions = "Compare compatible starts at multiple qualities."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase88/Interpolation/Packing.md"]
+
+[[barrier]]
+id = "BA-346"
+name = "New prime residues and a partial tail do not decide avoidance"
+category = "information_limitation"
+registry_ids = ["GF-629"]
+expansion_ids = []
+benchmarks = []
+target_property = "Prove irrationality of the natural continuing sum."
+blocked_mechanism = "Allow the quotient to vary after fixing the residues and trailing slots."
+statement = "Both hitting an integer and avoiding all small denominators are possible."
+witness_or_bound = "The interval width exceeds the permitted translation step for all large classes."
+bypass_conditions = "Bound the actual ordered quotient relative to the forbidden intervals."
+evidence_level = "Paper proof"
+lean_scope = "No formalization of the obstruction claimed."
+sources = ["notes/phase88/Natural/Avoidance.md"]

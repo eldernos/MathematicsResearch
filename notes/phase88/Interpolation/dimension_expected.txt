@@ -1,0 +1,4 @@
+parameter ledger: 5 tuples and strict/equality/failing margins
+score ledger: 9 simplex heights, clipped counts and two moments
+integer ledger: 79 lcm ratios and composite-base clearing control
+translation ledger: both reversed signs fail the formal jet

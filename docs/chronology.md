@@ -93,6 +93,8 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 84](#phase-84) |  | 7 | 1 |
 | [Phase 85](#phase-85) |  | 7 | 5 |
 | [Phase 86](#phase-86) |  | 16 | 10 |
+| [Phase 87](#phase-87) |  | 27 | 15 |
+| [Phase 88](#phase-88) |  | 16 | 11 |
 
 <a id="checkpoint-1"></a>
 
@@ -1111,8 +1113,32 @@ Polynomial-time labels for logarithm subsums, simultaneous absolute normality un
 
 Simultaneous visits for binary shifts of ln 2, a computable normal partition in Lean, explicit separation, sparse labels, equal-rate series and a short guide to each registered result.
 
-[notes/phase86](../notes/phase86) · [reviews/phase86](../reviews/phase86)
+[notes/phase86](../notes/phase86) · [reviews/phase86](../reviews/phase86) · [receipt Verification.md](../reviews/phase86/Verification.md)
 
 **Results:** [CC-76](results.md#cc-76) · [CC-77](results.md#cc-77) · [LS-51](results.md#ls-51) · [LS-52](results.md#ls-52) · [LS-53](results.md#ls-53) · [LS-54](results.md#ls-54) · [LS-55](results.md#ls-55) · [LS-56](results.md#ls-56) · [LS-57](results.md#ls-57) · [LS-58](results.md#ls-58) · [LS-59](results.md#ls-59) · [LS-60](results.md#ls-60) · [LS-61](results.md#ls-61) · [LS-62](results.md#ls-62) · [LS-63](results.md#ls-63) · [LS-64](results.md#ls-64)
 
 **Lean modules first added:** [Phase86DetBin](../NormalityChecker/Phase86DetBin.lean) · [Phase86DetControls](../NormalityChecker/Phase86DetControls.lean) · [Phase86DetEnergy](../NormalityChecker/Phase86DetEnergy.lean) · [Phase86DetFourier](../NormalityChecker/Phase86DetFourier.lean) · [Phase86DetGrid](../NormalityChecker/Phase86DetGrid.lean) · [Phase86DetMean](../NormalityChecker/Phase86DetMean.lean) · [Phase86DetMesh](../NormalityChecker/Phase86DetMesh.lean) · [Phase86DetNormal](../NormalityChecker/Phase86DetNormal.lean) · [Phase86DetTree](../NormalityChecker/Phase86DetTree.lean) · [Phase86EqualRate](../NormalityChecker/Phase86EqualRate.lean)
+
+<a id="phase-87"></a>
+
+## Phase 87
+
+Superlogarithmic binary returns of rational logarithms, sparse transcendental prime orders, a deterministic normal square in Lean and sharp reconstruction costs.
+
+[notes/phase87](../notes/phase87) · [reviews/phase87](../reviews/phase87) · [receipt Verification.md](../reviews/phase87/Verification.md)
+
+**Results:** [CC-78](results.md#cc-78) · [CC-79](results.md#cc-79) · [CC-80](results.md#cc-80) · [CC-81](results.md#cc-81) · [CC-82](results.md#cc-82) · [CC-83](results.md#cc-83) · [CC-84](results.md#cc-84) · [CC-85](results.md#cc-85) · [CC-86](results.md#cc-86) · [GF-616](results.md#gf-616) · [GF-617](results.md#gf-617) · [GF-618](results.md#gf-618) · [GF-619](results.md#gf-619) · [GF-620](results.md#gf-620) · [GF-621](results.md#gf-621) · [GF-622](results.md#gf-622) · [GF-623](results.md#gf-623) · [GF-624](results.md#gf-624) · [LS-65](results.md#ls-65) · [LS-66](results.md#ls-66) · [LS-67](results.md#ls-67) · [LS-68](results.md#ls-68) · [LS-69](results.md#ls-69) · [LS-70](results.md#ls-70) · [LS-71](results.md#ls-71) · [LS-72](results.md#ls-72) · [LS-73](results.md#ls-73)
+
+**Lean modules first added:** [Phase87Nonlinear](../NormalityChecker/Phase87Nonlinear.lean) · [Phase87NonlinearBlocks](../NormalityChecker/Phase87NonlinearBlocks.lean) · [Phase87NonlinearExamples](../NormalityChecker/Phase87NonlinearExamples.lean) · [Phase87ReciprocalFinite](../NormalityChecker/Phase87ReciprocalFinite.lean) · [Phase87ReciprocalMass](../NormalityChecker/Phase87ReciprocalMass.lean) · [Phase87ReciprocalPools](../NormalityChecker/Phase87ReciprocalPools.lean) · [Phase87ReciprocalPrimes](../NormalityChecker/Phase87ReciprocalPrimes.lean) · [Phase87Reconstruction](../NormalityChecker/Phase87Reconstruction.lean) · [Phase87SquareBin](../NormalityChecker/Phase87SquareBin.lean) · [Phase87SquareMean](../NormalityChecker/Phase87SquareMean.lean) · [Phase87SquareMesh](../NormalityChecker/Phase87SquareMesh.lean) · [Phase87SquareNormal](../NormalityChecker/Phase87SquareNormal.lean) · [Phase87SquareResidual](../NormalityChecker/Phase87SquareResidual.lean) · [Phase87SquareTail](../NormalityChecker/Phase87SquareTail.lean) · [Phase87Visits](../NormalityChecker/Phase87Visits.lean)
+
+<a id="phase-88"></a>
+
+## Phase 88
+
+Uniform digit changes and discrepancy for logarithms and angles, joint cubic word frequencies in Lean and an effective exponent of two for a new partition.
+
+[notes/phase88](../notes/phase88) · [reviews/phase88](../reviews/phase88)
+
+**Results:** [CC-87](results.md#cc-87) · [CC-88](results.md#cc-88) · [CC-89](results.md#cc-89) · [CC-90](results.md#cc-90) · [CC-91](results.md#cc-91) · [CC-92](results.md#cc-92) · [CC-93](results.md#cc-93) · [GF-625](results.md#gf-625) · [GF-626](results.md#gf-626) · [GF-627](results.md#gf-627) · [GF-628](results.md#gf-628) · [GF-629](results.md#gf-629) · [LS-74](results.md#ls-74) · [LS-75](results.md#ls-75) · [LS-76](results.md#ls-76) · [LS-77](results.md#ls-77)
+
+**Lean modules first added:** [Phase88Boxes](../NormalityChecker/Phase88Boxes.lean) · [Phase88BoxesWords](../NormalityChecker/Phase88BoxesWords.lean) · [Phase88Discrepancy](../NormalityChecker/Phase88Discrepancy.lean) · [Phase88DiscrepancyControls](../NormalityChecker/Phase88DiscrepancyControls.lean) · [Phase88DiscrepancyExtraction](../NormalityChecker/Phase88DiscrepancyExtraction.lean) · [Phase88DiscrepancyRate](../NormalityChecker/Phase88DiscrepancyRate.lean) · [Phase88DiscrepancyTransfer](../NormalityChecker/Phase88DiscrepancyTransfer.lean) · [Phase88JointBin](../NormalityChecker/Phase88JointBin.lean) · [Phase88JointNormal](../NormalityChecker/Phase88JointNormal.lean) · [Phase88JointResidual](../NormalityChecker/Phase88JointResidual.lean) · [Phase88JointWords](../NormalityChecker/Phase88JointWords.lean)
