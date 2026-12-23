@@ -1,0 +1,4 @@
+paired suffixes 4800 both tail extremes; period-16 control loses mismatch
+cyclic word counts verified through order 11
+period schedule: three occurrences of every word of length 1, 2, 4, 8
+divisibility on shells 16..65535

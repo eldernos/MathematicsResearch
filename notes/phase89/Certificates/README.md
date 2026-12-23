@@ -62,7 +62,7 @@ cmp optimized.txt expected.txt
 sha256sum checker.py expected.txt normal.txt optimized.txt
 ~~~
 
-The expected exit status of each checker is zero, with corrupt claims rejected inside the run. Add --details to either checker invocation to see the rational records. The execution base is 44e76ecf6e7057de095171fda54229e70e298da3, tree 045d59237d26884a4271377d211244062034fa08. Hail provides Python 3.14.4. The new files were unavailable on Hail through the existing mounts, so the two replays and their exit statuses remain unverified.
+The expected exit status of each checker is zero, with corrupt claims rejected inside the run. Add --details to either checker invocation to see the rational records. The execution base is 44e76ecf6e7057de095171fda54229e70e298da3, tree 045d59237d26884a4271377d211244062034fa08. Hail provides Python 3.14.4. The initial mount check could not access the sources. The coordinator transferred the LF files from the integration commit e9815ea1 to a fresh Hail directory. Both modes exited zero and exactly matched the fixture.
 
 | LF artifact | SHA-256 |
 | --- | --- |
