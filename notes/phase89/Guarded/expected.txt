@@ -1,0 +1,10 @@
+image m=5 w=2 cap=17 threat=9/13 branch=1
+image m=5 w=3 cap=12 threat=None branch=0
+image m=5 w=2 cap=12 threat=0 branch=1
+image m=5 w=2 cap=12 threat=0 branch=1
+image m=5 w=3 cap=10 threat=13/9 branch=1
+scaled control input-cap=17 image-cap=0
+closed-grid intervals=276 critical=skip/pass pole=skip/pass invalid=3
+new slots 1..13 odd=0,0,0,0,2,1,0
+mesh shells=216,217,728,729 built-in expressions=3
+old LS-44 cut=5 survives=70/101 cut=7 excluded batch=1..101 cut=13
