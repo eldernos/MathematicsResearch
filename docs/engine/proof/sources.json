@@ -31,7 +31,7 @@
   },
   "linked_hash": "de45e401639400d680144b9706b202ce30415d9efee1467bbe766c2b145629f1",
   "notes_hash": "73d6859099c5729e8f07dc135751ec7752e9a27523fd1b8039bd3e4ed6a61cac",
-  "pin": "948c5259d831c572c53d55ed60c1a84898f5e44e",
+  "pin": "476f2277372e4eb50dafcade8591ffde87de01a3",
   "private_extensions": [
     "99f3bd338d90636632517fd3039f21cd1a246473133f062a30a8b3b4a2480c05",
     "df3d7e409cb0e2d68eda44594ce7c1ec8ea238adaeca727cc260f12aea0213d6",
@@ -39,5 +39,5 @@
     "0e4bdbe74bbb4041039fd5aa0a42b2fb829b1451e93edbfb95fcf926ff617e17"
   ],
   "private_manifest": "7e948311aec62227a6cb4d7b9fe06a8b2b2e54644ebd6740c260cdba35e79bc5",
-  "public_manifest": "7458c208a78c0a9967e4b47ea5cf78a071a592595478a2ae3fb432ac997fe314"
+  "public_manifest": "a077ee8a9593dec598c336b3b3bda70ea86eac447e852d3ff5ae9e70da1d33dd"
 }
