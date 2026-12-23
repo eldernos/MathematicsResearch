@@ -1,0 +1,26 @@
+ln2 base=2 places=48 guard=8 final_cut=51 carry=0 digits=101100010111001000010111111101111101000111001111
+e base=2 places=48 guard=8 final_cut=18 carry=0 digits=101101111110000101010001011000101000101011101101
+pi base=2 places=48 guard=8 final_cut=12 carry=0 digits=001001000011111101101010100010001000010110100011
+quadratic base=2 places=48 sqrt2=011010100000100111100110011001111111001110111100 phi=100111100011011101111001101110010111111101001010
+ln2 base=3 places=24 guard=8 final_cut=46 carry=0 digits=200201022012211102122022
+e base=3 places=24 guard=8 final_cut=17 carry=0 digits=201101121221102011012222
+pi base=3 places=24 guard=8 final_cut=11 carry=0 digits=010211012222010211002111
+quadratic base=3 places=24 sqrt2=102011221222001212212220 phi=121200112202121020010210
+ln2 base=10 places=24 guard=8 final_cut=100 carry=0 digits=693147180559945309417232
+e base=10 places=24 guard=8 final_cut=29 carry=0 digits=718281828459045235360287
+pi base=10 places=24 guard=8 final_cut=23 carry=0 digits=141592653589793238462643
+quadratic base=10 places=24 sqrt2=414213562373095048801688 phi=618033988749894848204586
+ln2 base=2 places=48 guard=0 final_cut=43 carry=0,1 digits=101100010111001000010111111101111101000111001111
+e base=2 places=48 guard=0 final_cut=16 carry=0,1 digits=101101111110000101010001011000101000101011101101
+pi base=2 places=48 guard=0 final_cut=11 carry=0 digits=001001000011111101101010100010001000010110100011
+ln2 grid cut=8 prime=5 v2=11
+ln2 grid cut=16 prime=11 v2=20
+ln2 grid cut=32 prime=17 v2=37
+ln2 grid cut=64 prime=37 v2=70
+e grid cut=6 scale_exponent=9 v3=2
+e grid cut=36 scale_exponent=138 v3=17
+e grid cut=216 scale_exponent=1368 v3=106
+Kempner prefix=1024 nonzero=11 factors_1_2_4_8_16_128=[2, 4, 7, 13, 25, 193]
+delay prefix=4095 internal_starts=4093 word_count_range=511..512 zero_tail_checked=65
+controls splice_prefix=101101111110000101010001 near_zero_cut=18 competing_cut=18 signed_carries=-1,0,2 same_log_floor=24_bits
+all finite controls passed
