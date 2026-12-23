@@ -1,0 +1,9 @@
+sharp word envelopes: 261 exhaustive cases
+arithmetic controls: 105 residue comparisons, 7 interval budgets
+scale controls: 8 dyadic drifts, 14 slow-drift stages, 254 odd losses
+binary width 64, depth 8: 1162144876643701751809 starts and 7 lookahead digits
+independent 256-bin seed bound: 5460236245818027279277/297509088420787648463104
+uninitialized arithmetic seed bound: 92233720368547755931/1162144876643701751809
+next-start initialized bound: 5460236245818027279533/297509088420787648463360
+uniform cutoff bound: 521803049613022086828416/4758983269855958673657855 < 1/9
+matched seed followed by zeros: doubling bound rejected at the very first scale
