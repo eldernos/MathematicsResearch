@@ -46,7 +46,22 @@ Use epochs numbered $s=1,2,\ldots$, from shell $a_s=16+s^2$ up to but excluding 
 
 At the end of epoch s the initial fraction occupied by earlier epochs is $2^{-(2s+1)}$. For any fixed word length j the errors due to seam crossings and to flips are at most $O_j(1+\sum_{m\le a_{s+1}}h_m)$ starts besides that initial segment. Dividing by the total gives a vanishing error even as the chosen periods vary. Every periodic law above is thus a limit, and a diagonal choice of epochs gives every invariant probability. This is a single computable orbit with polynomial query cost in the bit length of the index. The assertion concerns symbolic frequencies. Pushing forward by binary evaluation modulo one also gives all doubling-invariant circle laws, because the canonical digit map is a measurable shift-equivariant lift.
 
-There is more information at the zero epochs. Replace the epoch endpoints by $a_1=17$, $a_{s+1}=2^{a_s}$, keeping the schedule of periods. An input position can locate its epoch by capping the recursion at one above its shell index. At a zero epoch endpoint $N=2^{a_{s+1}}$, the initial segment has length $2^{a_s}=\log_2 N=o(G(N))$. The finite-change comparison therefore gives the sparse orders for the three counts and the discrepancy gap along these endpoints. Along another subsequence the word laws approach the fair Bernoulli law, hence $D_N\to0$ there by grid bracketing. Since $|D_{N+1}-D_N|\le1/(N+1)$, the discrepancy limit set is exactly $[0,1]$. The construction also allows any finite run of earlier epochs to be replaced by the normal backgrounds, preserving their common prefix and all of these conclusions.
+There is more information at the zero epochs. Replace the epoch endpoints by $a_1=17$, $a_{s+1}=2^{a_s}$, keeping the schedule of periods. An input position can locate its epoch by capping the recursion at one above its shell index. At a zero epoch endpoint $N=2^{a_{s+1}}$, the initial segment has length $2^{a_s}=\log_2 N=o(G(N))$. Compare this finite block with the sparse expansion. The number
+of ones and changes differ by at most $\log_2 N+2$. The last
+$J=\lceil\log_2 N\rceil$ suffixes may see a different future.
+Except for those and the initial segment, every shift has the same
+first J bits as its sparse counterpart. For visits it suffices to
+compare the first four bits. In late sparse shells these contain at
+most one one. If it comes first the possible phases lie in
+$[1/2,9/16]$, inside the target, and otherwise they lie below
+$106/257$. Thus at most $O(\log N)$ starts can change status.
+For discrepancy the paired phases are within $2^{-J}$. Enlarging
+and shrinking each test interval at both ends and clipping at the
+unit endpoints costs at most $2N2^{-J}$ besides the omitted starts.
+The two signs and both suprema therefore differ by at most
+$O(\log N)$ in unnormalized units. This proves the four sparse
+orders along these endpoints even with entirely different later
+digits. See the [endpoint review](../../../reviews/phase89/B-challenge.md). Along another subsequence the word laws approach the fair Bernoulli law, hence $D_N\to0$ there by grid bracketing. Since $|D_{N+1}-D_N|\le1/(N+1)$, the discrepancy limit set is exactly $[0,1]$. The construction also allows any finite run of earlier epochs to be replaced by the normal backgrounds, preserving their common prefix and all of these conclusions.
 
 This separates a uniform numerical restriction from an identifying recurrence. It makes no assertion that binary normality extends to independent bases. The approximation implication permits every one of these incompatible outcomes.
 
