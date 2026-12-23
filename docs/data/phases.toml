@@ -2282,6 +2282,6 @@ title = "Phase 89"
 headline = "All-qualities sparse and normal histories, calibrated arithmetic persistence, the sharp binary Champernowne limsup and joint powers in Lean."
 review = "review/phases/89.html"
 folders = ["notes/phase89", "reviews/phase89"]
-receipts = []
+receipts = ["reviews/phase89/Verification.md"]
 lean_modules = ["Phase89Certificate", "Phase89CertificateControls", "Phase89JointBin", "Phase89JointNormal", "Phase89JointPolynomial", "Phase89JointResidual", "Phase89JointWords", "Phase89Persistence", "Phase89PersistenceBinary", "Phase89SparseControls", "Phase89SparseDistance", "Phase89SparseParity"]
 results = ["CC-94", "CC-95", "CC-96", "CC-97", "GF-630", "GF-631", "GF-632", "GF-633", "GF-634", "GF-635", "GF-636", "GF-637", "GF-638", "GF-639", "GF-640", "GF-641", "GF-642", "GF-643", "GF-644", "LS-78", "LS-79", "LS-80", "LS-81"]

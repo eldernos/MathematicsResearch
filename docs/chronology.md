@@ -1150,7 +1150,7 @@ Uniform digit changes and discrepancy for logarithms and angles, joint cubic wor
 
 All-qualities sparse and normal histories, calibrated arithmetic persistence, the sharp binary Champernowne limsup and joint powers in Lean.
 
-[notes/phase89](../notes/phase89) · [reviews/phase89](../reviews/phase89)
+[notes/phase89](../notes/phase89) · [reviews/phase89](../reviews/phase89) · [receipt Verification.md](../reviews/phase89/Verification.md)
 
 **Results:** [CC-94](results.md#cc-94) · [CC-95](results.md#cc-95) · [CC-96](results.md#cc-96) · [CC-97](results.md#cc-97) · [GF-630](results.md#gf-630) · [GF-631](results.md#gf-631) · [GF-632](results.md#gf-632) · [GF-633](results.md#gf-633) · [GF-634](results.md#gf-634) · [GF-635](results.md#gf-635) · [GF-636](results.md#gf-636) · [GF-637](results.md#gf-637) · [GF-638](results.md#gf-638) · [GF-639](results.md#gf-639) · [GF-640](results.md#gf-640) · [GF-641](results.md#gf-641) · [GF-642](results.md#gf-642) · [GF-643](results.md#gf-643) · [GF-644](results.md#gf-644) · [LS-78](results.md#ls-78) · [LS-79](results.md#ls-79) · [LS-80](results.md#ls-80) · [LS-81](results.md#ls-81)
 

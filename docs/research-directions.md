@@ -1,5 +1,7 @@
 # Research directions after Phase 89
 
+**[Phase 90 dispatch](phase90-dispatch.md)** · Prioritize the binary Champernowne lower limit and a common effective field construction. Continue the original-number tests only where the exact arithmetic survives. The preliminary minimax enclosure requires independent review.
+
 [Latest results](../notes/phase89/Results.md) · [Results digest](digest/README.md) · [Dispatch](phase89-dispatch.md)
 
 1. **Can actual logarithm tails force a positive density of changes?** First bound the ordinary length of quiet time using a signed joint estimate that fails for the [periodic backgrounds](../notes/phase89/Sparse/Backgrounds.md). Stop if the bound uses only separate exception counts or the scalar mixed test in [History](../notes/phase89/History/README.md).
