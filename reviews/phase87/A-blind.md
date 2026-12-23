@@ -122,7 +122,7 @@ Set $B_0=6p-2$, $B_{i+1}=6B_i+A_i$ with $(A_0,A_1,A_2,A_3,\ldots)=(6,4,3,2,2,\ld
 50451970187565/8796093022208.
 ~~~
 
-These are $(2+2/b_i)^6D_{i+1}/2$. In particular $C_2$ is **above** three. Monotonicity thereafter gives $C_i<3$ for $i\ge3$. Integrality now gives $v_i\le B_i$ and $t+1\le B_r+1$ by the same induction, with an early stop bounded by $B_{i+1}$. Even replacing every $A_i$ by six gives
+These are $(2+2/b_i)^6D_{i+1}/2$. In particular $C_2$ is **above** three. Monotonicity thereafter gives $C_i<3$ for $i\ge3$. In particular $C_i<A_i+1$ for each $i$, so a strict charge above $6v_i$ of less than $C_i$ costs at most the integer $A_i$. At $i=2$ use $C_2<4$ and $u_2=4$ to round down to an increment at most three before using the congruence. The strict comparison $C_i<3$ is used only from $i=3$.  Integrality now gives $v_i\le B_i$ and $t+1\le B_r+1$ by the same induction, with an early stop bounded by $B_{i+1}$. Even replacing every $A_i$ by six gives
 
 ~~~math
 t+1\le B_r+1\le 6^r(6p-4/5)-1/5<6^{r+1}p.
@@ -139,7 +139,7 @@ Only the last singleton costs an extra one. Charging two full runs at every leve
 
 ## Shrinking margins
 
-Let $P_i=\prod_{j<i}(1-1/b_j)$ and $\theta=1/2-P_\infty/4$. This product converges to a positive number by the finite sum of losses and the product loss bound on a sufficiently late tail. With $s=2^r$ and $a=2^{-s}$, $P_r=2T_r/b_r$ gives $c_r=1/2-P_r/(4(1+a))$. Subtract the infinite product. Its remaining factors after $1-a$ lose at most $\sum_{m\ge1}a^{2m}=a^2/(1-a^2)$. Thus
+Let $P_i=\prod_{j<i}(1-1/b_j)$ and $\theta=1/2-P_\infty/4$. This product converges to a positive number by the finite sum of losses and the product loss bound on a sufficiently late tail. With $s=2^r$ and $a=2^{-s}$, $P_r=2T_r/b_r$ gives $c_r=1/2-P_r/(4(1+a))$. Subtract the infinite product. Its remaining factors after $1-a$ lose at most $\sum_{m\ge1}a^{2^m}\le\sum_{m\ge1}a^{2m}=a^2/(1-a^2)$. Thus
 
 ~~~math
 0<\theta-c_r
@@ -164,7 +164,7 @@ y_n\ge\theta-2^{-L},\qquad
 For $x=\ln 2$, the two literal heads at $N=M=3^j$ obey the same simultaneous conclusions using the error estimate stated in Literal §2 as an input. Indeed $3(2/3)^N/R_{\rm cut}=o(2^{-L})$ for $R_{\rm cut}\ge1$ and $L=o(N)$, and distance is 1-Lipschitz. The unused half margin absorbs both errors. This transfer assumes that estimate without auditing its sources.
 
 At six this replaces $\delta<\log_{36}2$ by $\delta<\log_6 2$. For $L=A\log_2 N$ with fixed $A>0$, take a fixed admissible $p_0$, $K=\lceil 2\nu L^\alpha\rceil$ and use disjoint intervals $[p_0K^j,p_0K^{j+1})$ contained in $[0,N)$. Each contains a hit by the last wait bound. The count is at least $\lfloor\log(N/p_0)/\log K\rfloor$, giving lower limit at least $1/\alpha$ after division by $\log N/\log\log N$ with natural logs. Fixed depth gives order at least $\log N$ by the same argument with $K=\lceil2\nu^{r+1}\rceil$. For fixed-level transfers use one higher depth and the fixed positive level gap.
-## What the elementary integral adds for ln 2
+## What the integral with the prime number theorem adds for ln 2
 
 This separate specialization uses the prime number theorem in the form $\log\operatorname{lcm}(1,\ldots,m)=m+o(m)$ already used in Literal (natural logs here). In particular it justifies six and allows some room beyond its endpoint. Put $\lambda=\log(3+2\sqrt2)$ and $\mu=2\lambda/(\lambda-1)$. Every fixed $\nu>\mu$ works for $x=\ln 2$.
 
@@ -177,7 +177,7 @@ I_m=\int_1^2 K(z)^m\,\frac{dz}{z}
 
 Here $A_m$ is the integral constant Laurent coefficient. For each $j>0$, the coefficient at $-j$ is divisible by $2^j$, so integration of both nonconstant signs gives $B_m\in\mathbb Z$. Bounding the constant coefficient by the sum of absolute term weights at $z=\sqrt2$ gives $|A_m|\le(3+2\sqrt2)^m$. The nonnegative kernel has maximum $3-2\sqrt2=e^{-\lambda}$ at $\sqrt2$, so $\log I_m=-\lambda m+o(m)$ by integration on a fixed neighborhood where $K\ge e^{-\lambda-\epsilon}$ for each fixed $\epsilon>0$, followed by $\epsilon\downarrow0$.
 
-Take $1/(\lambda-1)<d<\nu/(2\lambda)$ and $m=\lceil d\log Q\rceil$. Then $0<QLI_m<1/2$ eventually. Its distance to the integer $LA_mP+QB_m$ is at least $QLI_m$, hence $A_m\ne0$ and $|\ln 2-P/Q|\ge I_m/|A_m|\ge Q^{-2\lambda d+o(1)}>Q^{-\nu}$. This uses arbitrary denominators. Thus for ln 2 the elementary argument gives every $0<\delta<\log_\mu 2$ (about $0.4528$ for the upper endpoint), by choosing $\mu<\nu<2^{1/\delta}$. It includes $\delta=\log_6 2$ through a **stronger input**. No claim is made at $\log_\mu 2$. No outside improvement of the irrationality measure is needed or audited here.
+Take $1/(\lambda-1)<d<\nu/(2\lambda)$ and $m=\lceil d\log Q\rceil$. Then $0<QLI_m<1/2$ eventually. Its distance to the integer $LA_mP+QB_m$ is at least $QLI_m$, hence $A_m\ne0$ and $|\ln 2-P/Q|\ge I_m/|A_m|\ge Q^{-2\lambda d+o(1)}>Q^{-\nu}$. This uses arbitrary denominators. Thus for ln 2 this prime number theorem argument gives every $0<\delta<\log_\mu 2$ (about $0.4528$ for the upper endpoint), by choosing $\mu<\nu<2^{1/\delta}$. It includes $\delta=\log_6 2$ through a **stronger input**. No claim is made at $\log_\mu 2$. No outside improvement of the irrationality measure is needed or audited here.
 
 ## Controls, failures and first gap
 

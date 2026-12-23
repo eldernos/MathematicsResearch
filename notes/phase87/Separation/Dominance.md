@@ -205,6 +205,9 @@ together at cuts depending on $q$.
 
 ## 4. Guards and actual work
 
+Take nonnegative integers $\beta,t$ for the gap exponent and target bit count.
+Replace a supplied negative gap exponent by zero, weakening the gap to one.
+This is needed for $\delta^{-1}\le\delta^{-2}$ in the combined guard.
 Suppose $|Q|\ge\delta=2^{-\beta}$ and $|P|\le S$, for example
 $S=|a_0(P)|+\max_i|c_i(P)|$. For exact partial-sum approximations
 with both absolute errors at most $\varepsilon\le\delta/2$,

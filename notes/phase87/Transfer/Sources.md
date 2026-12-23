@@ -2,7 +2,7 @@
 
 Checked 22 December 2026 against the [Phase 87 brief](../../../docs/phase87-dispatch.md)
 at `fb8d7fbefbe091c517bdfbc01f02783171a3085d`.
-The [transfer](README.md) remains conditional pending review of A.
+The [transfer](README.md) passed [review](../../../reviews/phase87/D-check.md) for the published rows. The denominator refinements below retain their stated conditions.
 The checks here concern the exact cited statements, their versions and their
 implications. They do not independently establish the external proofs or
 reproduce the optimization of the published constants. No source files

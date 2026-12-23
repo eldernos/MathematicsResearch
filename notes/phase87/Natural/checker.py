@@ -276,9 +276,11 @@ def suffix(S):
     check(len(word) == length, "word length")
     # The final 32 places must repeat h places earlier.
     check(word.find(word[-32:]) == H, "possible period")
+    check(all(word[-5:] != word[-5-h:-h] for h in range(1, H+1)), "short suffix")
     print(f"decimal S={S} terms={count} rounded={rounded} places={length}"
           f" sha256={sha256(word.encode('ascii')).hexdigest()}")
     print(f"last 32={word[-32:]} unique, excluded 1<=h<={H}, 0<=L<={S+H}-h")
+    print(f"last 5={word[-5:]} unmatched for shifts 1..{H}, excluded 0<=L<={S+length-5}-h")
 
 
 if __name__ == "__main__":

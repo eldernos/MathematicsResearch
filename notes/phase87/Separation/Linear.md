@@ -195,7 +195,9 @@ On any subinterval $[a,b]\subset[1,3]$, integration by parts gives
 
 ~~~math
  \left|\int_a^b e(C/v)\,dv\right|
- \le\frac{2b^2}{2\pi |C|}
+ \le\frac{a^2+b^2}{2\pi |C|}
+       +\int_a^b\frac{2v}{2\pi|C|}\,dv
+ =\frac{2b^2}{2\pi |C|}
  \le\frac9{\pi |C|}.
 ~~~
 

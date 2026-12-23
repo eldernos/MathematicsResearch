@@ -364,9 +364,7 @@ so both heads simultaneously pass the two original inequalities.
 
 The argument improves guaranteed accuracy. It proves neither
 a crossing at $\theta$ nor positive lower density, normality,
-or recurrence of any particular ternary digit. A first open step
-for the elementary method is a count growing faster than $\log N$
-at the fixed $106/257$ for $\ln 2$. Even the improved published
+or recurrence of any particular ternary digit. The separate [frequency proof](Frequency.md) obtains a count growing faster than $\log N$ at the fixed $106/257$ for $\ln 2$ by bounding the total length of exceptional runs. Even the improved published
 exponent alone cannot force this for the whole class.
 
 Indeed for the [GF-28](../../../docs/results.md#gf-28) control

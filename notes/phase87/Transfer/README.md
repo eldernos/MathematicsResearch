@@ -1,6 +1,6 @@
 # Waiting for a binary shift of a fixed real number
 
-**Conditional pending the review of A.** This is a separate reconstruction of the
+**Paper proof using published external inputs.** See the [A1 review](../../../reviews/phase87/A1-check.md) and [D review](../../../reviews/phase87/D-check.md). The last denominator refinement remains conditional on separate unrefereed work. This is a separate reconstruction of the
 one-run argument and its arithmetic consequences, from the
 [Phase 87 brief](../../../docs/phase87-dispatch.md). It assumes no result from
 another Phase 87 package. The proof below identifies the precise step to check

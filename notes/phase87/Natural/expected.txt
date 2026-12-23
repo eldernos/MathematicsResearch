@@ -64,3 +64,4 @@ k=7 pair at S=4562509 floor(10^10 travel)=15605305773 turn=True
 last pair S=4562523 (9999973, 9999991) floor(10^10 delta)=9535325753 both lifts fail
 decimal S=4562537 terms=665097 rounded=665095 places=4128 sha256=730ade8b30b9105a840e857b6ebeba4f7f69463c7ca7333c7046a759e124eb17
 last 32=83309181645303619975194920696998 unique, excluded 1<=h<=4096, 0<=L<=4566633-h
+last 5=96998 unmatched for shifts 1..4096, excluded 0<=L<=4566660-h

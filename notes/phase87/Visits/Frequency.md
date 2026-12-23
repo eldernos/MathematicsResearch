@@ -1,6 +1,6 @@
 # Counting fixed binary visits to ln 2
 
-**Paper proof, proposed for review.** Write $x=\ln 2$, $y_n=\|2^n x\|$
+**Paper proof.** See the [interpolation](../../../reviews/phase87/A2-interpolation.md), [determinant](../../../reviews/phase87/A2-determinant.md) and [full](../../../reviews/phase87/A2-full.md) reviews. Cross-model review is not independent human peer review. Write $x=\ln 2$, $y_n=\|2^n x\|$
 (distance to the nearest integer), $c=106/257$ and
 $V(N)=\#\{0\le n<N:y_n\ge c\}$. Logs without a base are natural.
 For all sufficiently large integers $N$ the bound obtained here is
@@ -194,7 +194,7 @@ Only the existence of such $H$ after the points are fixed is needed.
 
 Work where $Y\ne0$ with commuting fields
 $D_0=Y\partial_Y+\sum_i\partial_{X_i}$, $D_i=\partial_{X_i}$.
-Suppose $Z$ is an irreducible component of the zero set of polynomials
+Let $T$ be a positive integer. Suppose $Z$ is an irreducible component of the zero set of polynomials
 of $W$-degree at most $T$, of codimension $1\le k\le m$. Suppose also
 that every derivative of each equation by these fields of cost
 $V\cdot\gamma<\delta=\sigma T/(m+2)$ vanishes on $Z$. At a general
@@ -249,7 +249,9 @@ $X+s\mathbf1$ vanishes identically in $s$. Indeed exponential
 polynomials with distinct integer exponents are independent over
 polynomials, by letting real $s\to+\infty$ after analytic continuation
 and peeling off the largest exponent. Here $Y\ne0$. Hence
-$\sum_i\partial_{X_i}$ is tangent, so the positive images sum to
+the translated arc with $Y$ fixed also lies in the zero set. Locally
+the chosen general point lies on the unique reduced component $Z$,
+so that arc is on $Z$. In particular $\sum_i\partial_{X_i}$ is tangent, so the positive images sum to
 zero. Since they span dimension $k\ge1$, there is a nonbasis positive
 image with a nonzero coefficient at a basis member. Exchange the two.
 Of these two positive bases use the one containing the larger differing
@@ -319,11 +321,11 @@ relatively ample. Also $bA-E$ is ample for large integral $b$,
 by relative very ampleness and a large twist from the base (equivalently
 use global generation of $I\otimes L^{b-1}$ and the product embedding).
 Thus $A-E$ is ample as a positive combination of the nef and ample
-classes, by [Kleiman's theorem, Lazarsfeld §1.4](https://www.math.stonybrook.edu/~roblaz/Reprints/Laz.PAG.Chapt1.pdf#page=49).
+classes, by [Kleiman's theorem, Lazarsfeld, Corollary 1.4.10](https://www.math.stonybrook.edu/~roblaz/Reprints/Laz.PAG.Chapt1.pdf#page=49).
 
 For large $n$, $p_*\mathcal O(-nE)=I^n$ by the
 [graded module theorem on Proj](https://stacks.math.columbia.edu/tag/01YR)
-on a finite affine cover applied to the Rees algebra. By projection
+(Lemma 30.14.3) on a finite affine cover applied to the Rees algebra as its own graded module. By projection
 formula and the low-degree Leray injection,
 $H^1(X,I^n\otimes L^n)$ injects into $H^1(X',\mathcal O(n(A-E)))=0$
 by Serre vanishing. Hence sections realize all classes modulo $I^n$,
@@ -338,7 +340,7 @@ has order at least $H$, proving the asserted surjection.
 integer $D\ge1$ let
 
 ~~~math
- \mathcal E_d(D)=\{v\ge1:\ \|D2^v x\|\le 2^{-v/d}\}.
+ \mathcal E_d(D)=\{v\in\mathbb Z_{\ge1}:\ \|D2^v x\|\le 2^{-v/d}\}.
 ~~~
 
 There are numbers $m=O(d^2\log d)$, $R_d>1$ and $U_d>1$, independent
@@ -635,8 +637,7 @@ choosing the first $2^r\ge1+A'\log_2 N$ gives
 $\gg_{A'}(\log N)^{5/4}/(\log\log N)^{7/4}$ hits from below
 at the limiting threshold minus $N^{-A'}$, for each fixed $A'>0$.
 The target is a lower threshold, with overshoots allowed.
-This does not extend to a fixed positive power of $N$ in the
-exponent of an exponentially small tolerance by this argument.
+The same rate does not follow at exponentially small tolerance. A weaker divergent count at each fixed sublinear exponent follows by [choosing a later starting time](RationalLogs.md).
 
 ## 6. Two arithmetic controls on the actual sequence
 

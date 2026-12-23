@@ -490,8 +490,9 @@ one free common moment per level, plus deletion of one singleton.
 Appending the root mark increases rank exactly when some constant
 row has nonzero mark. The centered examples use total 2, searching
 by increasing size through all minimizing families on two and three
-atoms or exhausting them if impossible. A residue check tests the
-integer obstruction. These finite tests establish only their stated
+atoms or exhausting them if impossible. The residue check covers all pairs modulo three since
+$3(a-b)-2\equiv1\pmod3$ for every integer pair. Compare the LF
+fixture from Git when reproducing the hashes. These finite tests establish only their stated
 instances. Cross-model review is not independent human peer review.
 
 **First open step.** Determine the minimum for intermediate size caps,

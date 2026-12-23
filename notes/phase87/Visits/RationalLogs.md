@@ -15,7 +15,7 @@ $0<\rho<1$. For all sufficiently large integers $N$, **uniformly in
 integers** $r\ge0$ with $2^r\le N^{\rho}$, we have
 
 ~~~math
-\#\{n:\lceil N^{(1+\rho)/2}\rceil\le n<N,\ 
+\#\{n:\lceil N^{(1+\rho)/2}\rceil\le n<N,\quad
            \|2^nx\|\ge c_r\}
 \gg_{x,\rho}\frac{L^{5/4}}{(r+1)l^{3/4}} .
 ~~~

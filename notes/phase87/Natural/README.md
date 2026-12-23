@@ -4,7 +4,7 @@
 periodic with period *h* after *L* digits for any integers
 
 ~~~math
-1\le h\le4096,\qquad 0\le L\le4\,566\,633-h .
+1\le h\le4096,\qquad 0\le L\le4\,566\,660-h .
 ~~~
 
 For example, even a period of 4,096 starting immediately after digit
@@ -221,8 +221,9 @@ For $i<j$ reduce $(B-1)b^{S-S_{i-1}+k_i-1}$ modulo $p_i$. For $i=j$
 reduce $b^{2k-1}$ modulo $p_j$. These exponents are positive, so even
 $p_i=b$ or $p_i\mid b$ contributes residue zero. With $M=10^{32}$
 sum $\lfloor M r_i/p_i\rfloor$ to get *N* and count the nonzero division
-remainders to get *R*. This counts every actual rounding, including any
-cancellations from $B-1$ by counting exact divisions as zero error.
+remainders to get *R*. A division contributes one error unit exactly when its remainder
+is nonzero. In particular even a nonzero residue can divide exactly
+at this scale. Cancellations from $B-1$ cost no rounding unit.
 The unrounded sum lies in $[N,N+R]/M$ before taking fractional parts.
 Only the lower endpoint is reduced modulo *M*, then add $R/M$ and
 split at one if necessary. A split in a numerical witness causes the
@@ -247,7 +248,12 @@ We enclose the first 4,128 digits of $\{10^S U\}$. Its last 32 digits
 
 occur just once in that word. If $1\le h\le4096$ and $L+h\le S+4096$,
 their copy *h* places earlier would start at $S+4097-h>L$ inside the
-same word. This proves the stated exclusion, including overlapping copies.
+same word. This proves the initial exclusion, including overlapping copies.
+The [independent check](../../../reviews/phase87/B-check.md)
+shortens the comparison to the last five digits, 96998. Both replays
+now check a mismatch at each of the 4,096 shifts on those five places.
+The earlier copy would begin at $S+4124-h$. Hence every
+$L\le S+4123-h=4\,566\,660-h$ is excluded.
 The hash identifies the computed word. The comparison uses the digits.
 
 For each slot take $e=S-S_{i-1}+k_i-1$. For $e\ge0$ the numerator
@@ -285,6 +291,8 @@ divides $10^{8\cdot1242}$ times the product of the 1,242 primes.
 
 Run from this directory on Linux with standard-library Python. The reverse
 check is silent on success. Neither checker relies on removable assertions.
+
+Use the LF fixtures in a clean Linux checkout. Windows working copies may have CRLF line endings.
 
 ~~~sh
 set -e

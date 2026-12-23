@@ -216,7 +216,7 @@ length, as in [LS-49 §7.2](../../phase85/Field/README.md).
 $D=11\cdot3^{11}$ and $Q=DW_1-2$. On Early the truncation through 11
 vanishes exactly. Through 15 it becomes $22/(15\cdot81)>1/64$ and
 later terms are nonnegative. On LS-44 the same form is between
-$-2$ and $-1$ by the birth bound. Thus $\beta=6$ works on both.
+$-2$ and $-1$ by the birth bound. Since $22/1215>2^{-6}$, the closed gap with $\beta=6$ works on both.
 For $P=1,t=20$ the preceding prescription gives $m=54$.
 [Early §2](../../phase86/Selection/Early/README.md#2-early-and-the-first-strict-choice)
 gives exactly slots $11,15,21$ for label 1 through 54. LS-44 has none.

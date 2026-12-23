@@ -12,7 +12,7 @@ classification of $U$.
 
 There is a computable continuous map from binary streams $\alpha$ to
 orders $z(\alpha)$, with pairwise distinct sums $X_\alpha$. It preserves
-the prescribed initial order. The union of the changed positions **over
+the prescribed natural prefix. The union of the changed positions **over
 all streams** obeys the two sparsity bounds. Each order makes infinitely
 many disjoint adjacent swaps, within the allowed pools. Put
 $Y_\alpha=U-X_\alpha$. Then
@@ -86,7 +86,7 @@ coefficient. Every $P(U,\cdot)$ that is not the zero polynomial is
 eventually admitted. Clearing the finitely many nonzero denominators in
 any polynomial over $\mathbb Q(U)$ shows that these suffice.
 
-At the beginning of stage $n$, split each current node into two children,
+At the beginning of stage $n$, split each current node into two children per parent, together
 indexed by all $2^n$ bit strings of length $n$. On the next reserved
 pair use the new bit as the swap indicator. On the following pair swap
 for everyone. All nodes have used the same number of reserved positions.
@@ -98,7 +98,7 @@ product $F$ of every admitted polynomial evaluated at $U$ on every
 ordered tuple of **distinct** current nodes of the required arity.
 An empty product is one. Every substitution is an injection on variables
 and the product is a nonzero polynomial over the real numbers. Let $d$
-be the sum of formal degrees in the node variables before specialization,
+be the sum of formal degrees over all ordered occurrences before specialization,
 an upper bound. Use the next $d$ reserved pairs as a common block. For
 each node allow no further swap in this block or just one of the $d$
 swaps. Adding each such loss to that node's earlier sum gives $d+1$
@@ -107,7 +107,7 @@ so their choices are independent in this finite search.
 
 The product cannot vanish on the entire Cartesian grid. Interpolation
 in one variable at a time would force every coefficient to vanish.
-For example, for a single linear test on two nodes the two choices at
+For example, for a product consisting of a single linear test on two nodes the two choices at
 each node already suffice. For the search at any stage, refine interval
 evaluations on the entire finite grid in parallel until one excludes
 zero. Use a fixed ordering to break ties at the first successful
@@ -158,5 +158,5 @@ $K(K')^a 2^{-i}D_i^{ea-i}$. This proves the field assertion.
 
 The method does not show that a single $X_\alpha$ is Liouville. In the
 difference the common $U$ cancels exactly. Nor does independence over
-$\mathbb Q(U)$ prove that $U$ itself is irrational. No frequency law or
+$\mathbb Q(U)$ prove that $U$ itself is irrational. The [suffix variant](../../../reviews/phase87/C-perfect.md) can even arrange the same weak sign at every swap for every ordered pair of streams. This additional property requires a different schedule. Independence is asserted separately for the two sets, since $X_\alpha+Y_\alpha=U$. No frequency law or
 priority claim is implied.

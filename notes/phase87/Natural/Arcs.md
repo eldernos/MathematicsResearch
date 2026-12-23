@@ -13,7 +13,7 @@ V_i=\sum_{\ell\le i}b^{-S_{\ell-1}}A_\ell,\qquad
 U=\lim_i V_i,\qquad \Phi_i=\{b^{S_i}V_i\}.
 $$
 
-Braces mean fractional part. At the start of any run of $M\ge3$ consecutive primes of length $k$ put $s=S_{i-1}$, $x=\Phi_{i-1}$, $B=b^k>2b$, $a_j=A_{i+j}$ for $0\le j<M$. Use zero-based local indices. Then
+Braces mean fractional part. At the start of any run of $M\ge3$ consecutive primes of length $k$ put $s=S_{i-1}$, $x=\Phi_{i-1}$, $B=b^k>2b$, $a_j=A_{i+j}$ for $0\le j<M$. Require $p_i>b^{k-1}$ throughout the run arguments. This excludes the first two-digit prime when it equals a prime base. For instance in base 5 the tail starting at 5 exceeds $1+1/35$ since the first term is one and the next contributes $1/35$. All sufficiently large classes and the stated finite witnesses meet the restriction. Use zero-based local indices. Then
 
 $$
 x=\left\{\sum_{\ell<i}\frac{b^{s-S_{\ell-1}+k_\ell-1}\bmod p_\ell}{p_\ell}\right\}

@@ -46,6 +46,8 @@ def verify():
     ):
         raise ValueError("wrong word")
     for h in range(1, 4097):
+        if not any(word[-i-1] != word[-i-h-1] for i in range(5)):
+            raise ValueError(("short suffix", h))
         if word[-32:] == word[-32-h:-h]:
             raise ValueError(("repeat", h))
 
