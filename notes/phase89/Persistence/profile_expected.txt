@@ -1,0 +1,4 @@
+partial grid comparisons 31348 including whole-width carry and corruption controls
+grid 65536 initial starts 458753 residual oscillation 2619399/32768
+all later starts 133143986177 bound 281887321286677/13088586417045504 < 1/46
+all later starts 1162144876643701751809 bound 1212412254244573211453461/114243489953582457009733632 < 1/94
