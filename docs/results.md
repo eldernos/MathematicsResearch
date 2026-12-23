@@ -3274,7 +3274,7 @@ One deterministic algorithm labels each positive odd index *m* in time *m*^(7+o(
 - **Computation:** [checker.py](../notes/phase85/Efficient/checker.py)
 - **Improves:** [LS-39](#ls-39)
 - **Formalized by:** [LS-48](#ls-48)
-- **Used by:** [LS-49](#ls-49) · [LS-52](#ls-52) · [LS-54](#ls-54) · [LS-81](#ls-81)
+- **Used by:** [LS-49](#ls-49) · [LS-52](#ls-52) · [LS-54](#ls-54) · [LS-80](#ls-80) · [LS-81](#ls-81)
 - **Related:** [LS-29](#ls-29)
 
 <a id="ls-45"></a>
@@ -3848,7 +3848,7 @@ For the original LS-44 W₀, q=3^a u, a≥3^1728, r=floor(log₃ a), 1≤u≤r a
 
 **Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
 
-For X from Phase89Joint.jointLabels, every integer base b≥2 and every finite D, the tuple (X,…,X^D) has the half-open box volume law and simultaneous word frequency b to the negative sum of the lengths.
+For X the sum of 2/(m3^m) over positive odd m with Phase89Joint.jointLabels(m)=0, every integer base b≥2 and every finite D, the tuple (X,…,X^D) has the half-open box volume law and simultaneous word frequency b to the negative sum of the lengths.
 
 **Scope.** Kernel-verified, including the fourth power and the conversion to starts wholly inside the prefix. This selector has no claimed identity with the cubic or guarded programs.
 
@@ -3891,6 +3891,7 @@ One odd-logarithm partition gives a class-zero sum X for which each nonconstant 
 - **Asserts:** eventually, limit law
 - **Phase:** Phase 89
 - **Computation:** [guarded.py](../notes/phase89/Guarded/guarded.py)
+- **Uses:** [LS-44](#ls-44)
 - **Related:** [LS-76](#ls-76) · [LS-78](#ls-78)
 
 <a id="ls-81"></a>
@@ -3899,7 +3900,7 @@ One odd-logarithm partition gives a class-zero sum X for which each nonconstant 
 
 **Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
 
-For LS-44 class zero, O(log(2H)) actual odd labels isolate at most one reduced fraction of denominator ≤ H within the stated enlarged enclosure. Potential failures among denominators in a dyadic band number o(H).
+For original LS-44 class zero let t be the least positive odd slot with 3^t≥128H². Enlarge the actual partial sum interval with its geometric tail by 1/(128H²) on both sides. It contains at most one reduced fraction of denominator ≤ H. Potential escape failures among denominators in a dyadic band number o(H).
 
 **Scope.** This is a counting conclusion and an effective finite-candidate reduction. It leaves the ordinary finite-exponent question open, including the coprime-denominator case.
 
@@ -11217,7 +11218,7 @@ Conditional on Darling’s Theorem C, for fixed integer b ≥ 2, N(1−D_N(π,b)
 
 **Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
 
-For x among π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio and every N≥40, N(1−D_N) ≥ A₄₀(x)=40(1−U₄₀(x)), with U₄₀ the certified upper extreme discrepancy from the 64 fractional bits. In particular for e, A₄₀=4406147/131072.
+In base two, for x among π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio and every N≥40, N(1−D_N) ≥ A₄₀(x)=40(1−U₄₀(x)), with U₄₀ the certified upper extreme discrepancy from the 64 fractional bits. In particular for e, A₄₀=4406147/131072.
 
 **Scope.** The proof uses signed interval additivity and a rigorous endpoint enclosure. A statistic of the first 40 shifts does not by itself supply a positive lower transition density or limiting law.
 
@@ -11250,11 +11251,11 @@ For s≥40 a change occurs within fractional digits s+1 through Q(s). Sufficient
 
 **Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
 
-Keeping the 64-bit fractional prefix of e, there are continuations meeting both specified numerical waiting rules with limiting transition densities one and zero, respectively. In the latter case the discrepancy tends to one.
+Keeping the 64-bit fractional prefix of e in base two, there are continuations meeting the binary waiting windows GF-464 for s≥0 and GF-469 for s≥1 except s=5 with limiting transition densities one and zero, respectively. In the latter case the discrepancy tends to one.
 
 **Scope.** These are substituted tails. Even the all-quality exclusion can coexist with the window tests and collapse, by the separate periodic-background comparison.
 
-- **Proof:** [README.md](../notes/phase89/Applications/README.md) · [Backgrounds.md](../notes/phase89/Sparse/Backgrounds.md)
+- **Proof:** [README.md](../notes/phase89/Applications/README.md) · [Backgrounds.md](../notes/phase89/Sparse/Backgrounds.md) · [EFH.md](../reviews/phase89/EFH.md)
 - **Asserts:** limit law
 - **Phase:** Phase 89
 - **Computation:** [checker.py](../notes/phase89/Applications/checker.py)
@@ -11266,7 +11267,7 @@ Keeping the 64-bit fractional prefix of e, there are continuations meeting both 
 
 **Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
 
-Under the displayed Phase 88 size, multiplier and spacing conditions at sufficiently large d, a single tuple with equal halves of approximation exponents 1+19/(20d) and 1+21/(20d) is excluded for ln 2 and π. The Taylor denominator allowance at fixed volume ratio is O((1+log F)/v₀).
+For ln 2 and π separately, in fixed radix b with common multiplier D, the Phase 88 tuple at the stated first index and spacing is impossible for all large eligible d when half its indices v have ‖Db^v x‖ ≤ b^(−19v/(20d)) and the other half have ‖Db^v x‖ ≤ b^(−21v/(20d)). The normalized denominator cost is O((1+log F)/v₀) for Taylor truncation parameter F and zeroth jet weight v₀ at fixed volume ratio.
 
 **Scope.** Uses the same numerator history within the joint estimate. Absolute values discard signs. The remaining numerical implications accept a sparse orbit. No improved leading power or permanent density follows.
 
@@ -17555,7 +17556,7 @@ For each fixed base and positive integer cap, all sufficiently late classes admi
 
 **Evidence:** Written proof · **Subject:** [Computability and excluded methods](groups.md#computability-barriers)
 
-The maps n+floor(n²/M²) and n+floor(2^(n−M)) both preserve the first M−1 digits and give zero asymptotic occupied density. Two inequivalent leading-zero-invariant index machines with m and n states admit a distinguishing input of length at most m+n−2.
+Moving digit n to the position given by each of the maps n+floor(n²/M²) and n+floor(2^(n−M)) and filling gaps with zeros preserves the first M−1 digits and gives density zero to positions occupied by source digits. Two inequivalent leading-zero-invariant finite automata reading the radix expansion of an index with m and n states admit a distinguishing input of length at most m+n−2.
 
 **Scope.** The quadratic rule reaches one half holes at 2M². The alternating construction has prescribed computable lower and upper frequencies. An exact √2 prefix splice illustrates the loss of the original arithmetic rule.
 
@@ -17570,7 +17571,7 @@ The maps n+floor(n²/M²) and n+floor(2^(n−M)) both preserve the first M−1 d
 
 **Evidence:** Lean · **Subject:** [Sparse coefficients, carries and the translation kernel](groups.md#sparse-carries)
 
-Under the integer grid, arm-length, shift and precision hypotheses of not_near_of_sparse_window, the two shifted products differ by more than 1/16 from each integer, contradicting propagation of the given small distance.
+For positive D, precision T≥10 and a sparse binary grid window with the spacing, center and two arms specified by not_near_of_sparse_window, the difference of the two shifted products lies more than 1/16 from every integer. Hence |D·2^v x−z| > 2^(−T) for each integer z at the initial shift v.
 
 **Scope.** Kernel-verified local implication. Selecting the shell and inverting the quality dependence are paper steps. The multiplier is the same for the two propagated tests.
 
@@ -17587,7 +17588,7 @@ Under the integer grid, arm-length, shift and precision hypotheses of not_near_o
 
 **Evidence:** Lean + written deduction · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
 
-For every integer d≥2, D≥1 and v≥1024d(1+log₂D), distance of D·2^v x to the integers at most 2^(−v/d) implies log v ≤ 2^40 d² log²(2d). Ones, changes and interior visits have order G=(log N)^(3/2)/log log N. The scaled discrepancy gap has order G log N.
+There exists a computable irrational x with the following property. For every integer d≥2, D≥1 and v≥1024d(1+log₂D), distance of D·2^v x to the integers at most 2^(−v/d) implies log v ≤ 2^40 d² log²(2d). Binary ones, changes and visits to [106/257,151/257] have order G=(log N)^(3/2)/log log N. N(1−D_N) in base two has order G log N.
 
 **Scope.** One fixed x works for all d and D. At each fixed D the exceptional sum of 1/v has order d²log²d. The proof covers fixed powers of two as radices, without a simultaneous independent-base conclusion.
 
@@ -17656,7 +17657,7 @@ With a fixed k-word and known suffix state, min-plus and max-plus path recurrenc
 
 **Evidence:** Lean · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
 
-The formal all-prefix theorem gives E(m) ≤ B+T+1/N₀ for m≥N₀ under the initial range, doubling-error tail and one-step bounds in its statement. The separate contraction theorem gives convergence under the indicated hypotheses.
+Let E be a real sequence bounded above by B from N₀>0 through 2N₀. For every n≥N₀ assume E(2n)≤E(n)+η(n), E(n+1)≤E(n)+1/(n+1), and η nonincreasing. If all partial sums of η at the successive doublings of N₀ are at most T, then E(m)≤B+T+1/N₀ for every m≥N₀.
 
 **Scope.** These are implications. Balance on powers of two alone does not prove convergence at intermediate lengths. Retained mass can still preserve a weaker margin. The arithmetic premises must be proved separately.
 
@@ -17674,7 +17675,7 @@ The formal all-prefix theorem gives E(m) ≤ B+T+1/N₀ for m≥N₀ under the i
 
 For B(m) the excess of ones over zeros among binary integers from 1 to m−1, checking m from 171 to 342 proves 85m/171 ≤ B(m) ≤ m−1 for every m≥171. A second window gives the strict digit-prefix result after 42.
 
-**Scope.** This binary analogue of Champernowne uses ordinary expansions without padding. The all-cutoff digit balance bound also yields simple normality as a paper deduction. The decimal benchmark is a separate instance.
+**Scope.** This binary analogue of Champernowne uses ordinary expansions without padding. The all-cutoff digit balance bound also yields simple normality as a paper deduction. The decimal benchmark is a separate instance. The checked window gives a sufficient starting point. No failure at earlier indices or novelty for classical digit-sum identities is claimed.
 
 - **Lean:** [`excess_slope_from_171`](../NormalityChecker/Phase89Certificate.lean#L117) · [`ones_exceed_zeros`](../NormalityChecker/Phase89Certificate.lean#L131) · [`binary_digit_balance`](../NormalityChecker/Phase89PersistenceBinary.lean#L225) · [`corrupted_certificates_rejected`](../NormalityChecker/Phase89CertificateControls.lean#L142)
 - **Fully qualified:** `NormalityChecker.Phase89Persistence.excess_slope_from_171`, `NormalityChecker.Phase89Persistence.ones_exceed_zeros`, `NormalityChecker.Phase89Persistence.binary_digit_balance`, `NormalityChecker.Phase89Persistence.corrupted_certificates_rejected`
@@ -17689,7 +17690,7 @@ For B(m) the excess of ones over zeros among binary integers from 1 to m−1, ch
 
 **Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
 
-For base b≥2 the successive-integer generator satisfies D(2n)≤(D(n)+h_b(n))/2 at every n≥T₁, with the explicit h_b of equation (2) tending to zero. The interval bound applies to every subrange of starts.
+For every base b≥2 the consecutive integer concatenation satisfies D(2n)≤(D(n)+h_b(n))/2 for all n≥b−1. Here r is the width of the integer containing the next digit after n, Qᵣ is the sum of b^d−1 for 1≤d<r, and h_b(n)=(1+2/(b−1))/r+(Qᵣ+Qᵣ₊₁+2(r+1))/n tends to zero.
 
 **Scope.** This recovers a known order. The first histogram improves one specified envelope, while a coarse cap below one also follows from the rule alone.
 
@@ -17705,7 +17706,7 @@ For base b≥2 the successive-integer generator satisfies D(2n)≤(D(n)+h_b(n))/
 
 **Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
 
-For the concatenation of positive integers written in binary, both scaled discrepancies have limsup 2/3. The binary specialization of the GF-564 signed profile is nonpositive at every endpoint, with strict improvement at fixed interior width fractions.
+For the concatenation of positive integers written in binary, extreme and star discrepancy multiplied by log₂ N each have limsup 2/3. The GF-564 signed profile is nonpositive at every endpoint. At any fixed interior fraction of a width the leading scaled value is strictly less than 2/3.
 
 **Scope.** The earlier profile and completed-width constant were known in the project. This determines the maximum over partial widths. It concerns the binary analogue, not the base-two expansion of the decimal Champernowne number.
 
@@ -17722,9 +17723,9 @@ For the concatenation of positive integers written in binary, both scaled discre
 
 **Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
 
-At N₀=63·2^64+1, grid depth 16 and residual oscillation at most 2^40, consecutive binary integers beginning at 2^64 after the cut imply D_N<1/94 for all N≥N₀. The true binary concatenation passes. The analogous check at width 32 gives D_N<1/46.
+At N₀=63·2^64+1, grid depth 16 and residual oscillation at most 2^40, consecutive binary integers beginning with 2^64 immediately after digit N₀ imply D_N<1/94 for all N≥N₀. The true binary concatenation passes. The analogous check at width 32 gives D_N<1/46.
 
-**Scope.** The finite histogram needs fifteen lookahead digits. The proof compresses the calculation using complete widths. A seed-free proof suffices for the original generator from its start. Altering the earlier digits can break the guarantee.
+**Scope.** For the first N₀ starts let H(z) be the count below z minus N₀z. Take the range of H(z)+2^64 T(z) on multiples of 2^(−16), with T the Takagi function. This requires fifteen lookahead bits. The true generator also has a seed-free proof. Arbitrary earlier histories with the same successor tail can fail the margin.
 
 - **Proof:** [Profile.md](../notes/phase89/Persistence/Profile.md)
 - **Asserts:** every prefix

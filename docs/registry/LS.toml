@@ -1458,7 +1458,7 @@ topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["limit-law"]
 status = "lean"
-statement = "For X from Phase89Joint.jointLabels, every integer base b≥2 and every finite D, the tuple (X,…,X^D) has the half-open box volume law and simultaneous word frequency b to the negative sum of the lengths."
+statement = "For X the sum of 2/(m3^m) over positive odd m with Phase89Joint.jointLabels(m)=0, every integer base b≥2 and every finite D, the tuple (X,…,X^D) has the half-open box volume law and simultaneous word frequency b to the negative sum of the lengths."
 scope = "Kernel-verified, including the fourth power and the conversion to starts wholly inside the prefix. This selector has no claimed identity with the cubic or guarded programs."
 lean = ["NormalityChecker.Phase89Joint.powers_words", "NormalityChecker.Phase89Joint.powers_uniform", "NormalityChecker.Phase89Joint.powers_inside", "NormalityChecker.Phase89Joint.powers_fourier", "NormalityChecker.Phase89Joint.fourth_words"]
 proof = ["notes/phase89/Joint/README.md", "notes/phase89/Joint/Replay.md"]
@@ -1499,6 +1499,8 @@ inputs = []
 input_sources = []
 computation = ["notes/phase89/Guarded/guarded.py"]
 related = ["LS-76", "LS-78"]
+depends_on = ["LS-44"]
+
 
 [[result]]
 id = "LS-81"
@@ -1508,7 +1510,7 @@ topic = "localized"
 group = "logarithm-selections"
 quantifiers = ["eventually"]
 status = "paper"
-statement = "For LS-44 class zero, O(log(2H)) actual odd labels isolate at most one reduced fraction of denominator ≤ H within the stated enlarged enclosure. Potential failures among denominators in a dyadic band number o(H)."
+statement = "For original LS-44 class zero let t be the least positive odd slot with 3^t≥128H². Enlarge the actual partial sum interval with its geometric tail by 1/(128H²) on both sides. It contains at most one reduced fraction of denominator ≤ H. Potential escape failures among denominators in a dyadic band number o(H)."
 scope = "This is a counting conclusion and an effective finite-candidate reduction. It leaves the ordinary finite-exponent question open, including the coprime-denominator case."
 proof = ["notes/phase89/Guarded/Fixed.md"]
 inputs = []

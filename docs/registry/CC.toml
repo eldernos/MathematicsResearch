@@ -1978,7 +1978,7 @@ topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["every-prefix"]
 status = "paper"
-statement = "For x among π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio and every N≥40, N(1−D_N) ≥ A₄₀(x)=40(1−U₄₀(x)), with U₄₀ the certified upper extreme discrepancy from the 64 fractional bits. In particular for e, A₄₀=4406147/131072."
+statement = "In base two, for x among π, e, ln 2, ln 3, arctan(1/2), √2 and the golden ratio and every N≥40, N(1−D_N) ≥ A₄₀(x)=40(1−U₄₀(x)), with U₄₀ the certified upper extreme discrepancy from the 64 fractional bits. In particular for e, A₄₀=4406147/131072."
 scope = "The proof uses signed interval additivity and a rigorous endpoint enclosure. A statistic of the first 40 shifts does not by itself supply a positive lower transition density or limiting law."
 proof = ["notes/phase89/Applications/README.md", "notes/phase89/Certificates/README.md"]
 inputs = []
@@ -2009,9 +2009,9 @@ topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["limit-law"]
 status = "paper"
-statement = "Keeping the 64-bit fractional prefix of e, there are continuations meeting both specified numerical waiting rules with limiting transition densities one and zero, respectively. In the latter case the discrepancy tends to one."
+statement = "Keeping the 64-bit fractional prefix of e in base two, there are continuations meeting the binary waiting windows GF-464 for s≥0 and GF-469 for s≥1 except s=5 with limiting transition densities one and zero, respectively. In the latter case the discrepancy tends to one."
 scope = "These are substituted tails. Even the all-quality exclusion can coexist with the window tests and collapse, by the separate periodic-background comparison."
-proof = ["notes/phase89/Applications/README.md", "notes/phase89/Sparse/Backgrounds.md"]
+proof = ["notes/phase89/Applications/README.md", "notes/phase89/Sparse/Backgrounds.md", "reviews/phase89/EFH.md"]
 inputs = []
 input_sources = []
 computation = ["notes/phase89/Applications/checker.py"]
@@ -2025,7 +2025,7 @@ topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually"]
 status = "paper"
-statement = "Under the displayed Phase 88 size, multiplier and spacing conditions at sufficiently large d, a single tuple with equal halves of approximation exponents 1+19/(20d) and 1+21/(20d) is excluded for ln 2 and π. The Taylor denominator allowance at fixed volume ratio is O((1+log F)/v₀)."
+statement = "For ln 2 and π separately, in fixed radix b with common multiplier D, the Phase 88 tuple at the stated first index and spacing is impossible for all large eligible d when half its indices v have ‖Db^v x‖ ≤ b^(−19v/(20d)) and the other half have ‖Db^v x‖ ≤ b^(−21v/(20d)). The normalized denominator cost is O((1+log F)/v₀) for Taylor truncation parameter F and zeroth jet weight v₀ at fixed volume ratio."
 scope = "Uses the same numerator history within the joint estimate. Absolute values discard signs. The remaining numerical implications accept a sparse orbit. No improved leading power or permanent density follows."
 proof = ["notes/phase89/History/README.md", "notes/phase89/History/Replay.md"]
 inputs = []
