@@ -1,0 +1,21 @@
+controls separation=1/12 errors=1/24,-1/24 dependent=2,4,16 mixed-gcd=1
+sync m=12 n=7 a=1002 b=535 j=14 lengths=3,1 J=[24049/98304,12025/49152]
+sync m=29 n=18 a=131340461 b=94778809 j=1621 lengths=7,4 J=[50434737025/206158430208,25217368513/103079215104]
+B2@65536 b=2 s=65536 digits=000000000000000 zero4=12/12 internal=9/9 miss=12,12
+B2@65536 b=3 s=41348 digits=000000000000000 zero4=12/12 internal=9/9 miss=12,12
+B2@131064 b=2 s=131064 digits=000000010000000 zero4=8/12 internal=5/9 miss=8,4
+B2@131064 b=3 s=82692 digits=000002100021200 zero4=2/12 internal=2/9 miss=4,1
+B2@131080 b=2 s=131080 digits=000000000000000 zero4=12/12 internal=9/9 miss=12,12
+B2@131080 b=3 s=82702 digits=212000102100022 zero4=0/12 internal=0/9 miss=3,0
+B3@65536 b=2 s=103872 digits=000000000000000 zero4=12/12 internal=9/9 miss=12,12
+B3@65536 b=3 s=65536 digits=000000000000000 zero4=12/12 internal=9/9 miss=12,12
+B3@131064 b=2 s=207731 digits=000000000000011 zero4=10/12 internal=9/9 miss=10,6
+B3@131064 b=3 s=131064 digits=000000010000000 zero4=8/12 internal=5/9 miss=10,7
+B3@131080 b=2 s=207756 digits=101100101100000 zero4=2/12 internal=0/9 miss=2,0
+B3@131080 b=3 s=131080 digits=000000000000000 zero4=12/12 internal=9/9 miss=12,12
+affine-a b=2 s=29 digits=011101100110011 zero4=0/12 internal=0/9 miss=0,0
+affine-b b=2 s=29 digits=101101011000100 zero4=0/12 internal=0/9 miss=0,0
+affine-a b=3 s=18 digits=211211002010200 zero4=0/12 internal=0/9 miss=0,0
+affine-b b=3 s=18 digits=000121211021202 zero4=0/12 internal=0/9 miss=1,0
+ln2 b=2 s=48 digits=011110011010101 zero4=0/12 internal=0/9 miss=1,0
+ln2 b=3 s=30 digits=012222012001020 zero4=0/12 internal=0/9 miss=3,0
