@@ -1,0 +1,7 @@
+CHECK 0 (AST hygiene): PASS (files=3, asserts=0, floats=0)
+CHECK 1 (Cut recurrence, bijection, 110^infty, edges, n=10x4 & n=12x2): PASS (12288 words exhaustive, exact 0<=C_s<2*3^J_s & 110^infty verified)
+CHECK 2 (Reset primes, GF-590 reciprocals, reversal, reset vs continuing): PASS (primes<512 injective, first reset/continuing diff at index 2, total diffs=25/49)
+CHECK 3 (C2 ref vs oracle, 1792 predicate checks, 9-bit collision, reverse C2, Cert(4,2)): PASS (collision state=(2,3), toy[6,6] levels=[3, 3] edits=2, Cert(4,2)=True)
+CHECK 4 (Radix covering, mixture entropy separation, bounded-free-digit pool cap): PASS (covering checks=800, max cells<=2, mixture mean=4/3<5/3, max_dec_pool=17<=100)
+CHECK 5 (6 deliberate bad controls incl. m=2/0/2^n): PASS (all 6 adversarial failures confirmed)
+ALL CHECKS PASSED
