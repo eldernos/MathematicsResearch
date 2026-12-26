@@ -279,6 +279,10 @@ roots = [
   "NormalityChecker.Phase89JointPolynomial",
   "NormalityChecker.Phase89JointResidual",
   "NormalityChecker.Phase89JointWords",
+  "NormalityChecker.Phase90GuardBudget",
+  "NormalityChecker.Phase90GuardBridge",
+  "NormalityChecker.Phase90GuardSpec",
+  "NormalityChecker.Phase90GuardTheorem",
 ]
 
 [[lean_lib]]
@@ -415,6 +419,7 @@ roots = [
   "NormalityChecker.Phase89SparseControls",
   "NormalityChecker.Phase89SparseDistance",
   "NormalityChecker.Phase89SparseParity",
+  "NormalityChecker.Phase90Profile",
   "NormalityChecker.Phase88DiscrepancyTransfer",
   "NormalityChecker.Phase60Bridges",
   "NormalityChecker.Phase61DiscrepancySharpness",

@@ -118,6 +118,10 @@ modules = [
   "Phase89JointPolynomial",
   "Phase89JointResidual",
   "Phase89JointWords",
+  "Phase90GuardBudget",
+  "Phase90GuardBridge",
+  "Phase90GuardSpec",
+  "Phase90GuardTheorem",
 ]
 
 [[unit]]
@@ -185,6 +189,7 @@ modules = [
   "Phase89SparseControls",
   "Phase89SparseDistance",
   "Phase89SparseParity",
+  "Phase90Profile",
   "Phase88DiscrepancyTransfer", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase62MultiBaseDiscrepancy",
   "Phase62MultiBaseLimsup", "Phase63DoublingWindowDiscrepancy", "Phase63QuadraticOvershoot", "Phase64DecimalEuler",
   "Phase64MonicQuadraticAndWindows", "Phase64ParityThreshold", "Phase65DecimalEulerEffective", "Phase65EulerVariableLags",

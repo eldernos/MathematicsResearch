@@ -98,7 +98,11 @@ run_cmd do
     `NormalityChecker.Phase89JointNormal,
     `NormalityChecker.Phase89JointPolynomial,
     `NormalityChecker.Phase89JointResidual,
-    `NormalityChecker.Phase89JointWords]
+    `NormalityChecker.Phase89JointWords,
+    `NormalityChecker.Phase90GuardBridge,
+    `NormalityChecker.Phase90GuardBudget,
+    `NormalityChecker.Phase90GuardSpec,
+    `NormalityChecker.Phase90GuardTheorem]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

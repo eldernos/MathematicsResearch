@@ -2274,6 +2274,7 @@ run_cmd do
     `NormalityChecker.Phase89SparseControls,
     `NormalityChecker.Phase89SparseDistance,
     `NormalityChecker.Phase89SparseParity,
+    `NormalityChecker.Phase90Profile,
     `NormalityChecker.PositivePowerRadix,
     `NormalityChecker.PositiveSummation,
     `NormalityChecker.PowerSumPeeling,

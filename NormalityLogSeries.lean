@@ -66,3 +66,7 @@ import NormalityChecker.Phase89JointNormal
 import NormalityChecker.Phase89JointPolynomial
 import NormalityChecker.Phase89JointResidual
 import NormalityChecker.Phase89JointWords
+import NormalityChecker.Phase90GuardBridge
+import NormalityChecker.Phase90GuardBudget
+import NormalityChecker.Phase90GuardSpec
+import NormalityChecker.Phase90GuardTheorem
