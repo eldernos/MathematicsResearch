@@ -1,0 +1,5 @@
+phase91_logs_verify: OK
+target_cc98: ln2_dual=PASS hits_160=71 pos_gaps=69 span=1..158 C_0000=13
+g1_mixed_minors: u_basis_rescaling=PASS collinear_rk=2/3 offdiag_skip=[(3, 0)] AB_sep_rkB=6/8 l4_cancel=30->0 hv_det=1024 shifted_det=1 mix_Slow_rkAB=64/64(gap=0)
+g2_crossbase: ln2_bezout_120_min=1 coupling=15 chain4_m=[15, 24, 37, 59] fourier_exact=2 beta_obstruction=7/7
+controls: gf648_lin_excl21=PASS ba351_slow_ones=110 gf632_634_flip=PASS disp_carry_inv=PASS
