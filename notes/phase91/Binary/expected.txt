@@ -1,0 +1,7 @@
+Twins: H=1/3, drifts 2/7,1/14 | dyadic and kink controls OK
+Tilt thresholds: merges 5,27 | sync <= 40 | prime obstruction 1309391
+Reference: period 1040384, tilt 1496319/8258048, clearance >= 9/16516096
+Common bits 67108864 | rational denominators q_t,q_z > 2^66068480
+Level 4: first split 3230 (zero-based), A gain > 2^-3230/50000
+Level 4: 29/51 below hull | Level 5 envelope gain > 2^-750
+Corrupt certificates rejected 4/4
