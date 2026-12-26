@@ -50,6 +50,10 @@ def audit_own_ast(source_path):
         node_count += 1
         if isinstance(node, ast.Assert):
             raise VerificationFailure("AST audit failed: ast.Assert is forbidden")
+        if isinstance(node, ast.Div):
+            raise VerificationFailure(
+                "AST audit failed: ast.Div (/) is forbidden; use Fraction(num, den)"
+            )
         if isinstance(node, ast.Constant) and isinstance(node.value, (float, complex)):
             raise VerificationFailure("AST audit failed: float/complex literal found")
         if isinstance(node, ast.Import):
@@ -115,10 +119,10 @@ def doubling_orbit_q(x):
 def sum_doubling_series_q(values, p0, per):
     total = Fraction(0)
     for i in range(p0):
-        total += values[i] / (1 << i)
+        total += Fraction(values[i], 1 << i)
     cyc = Fraction(0)
     for j in range(per):
-        cyc += values[p0 + j] / (1 << j)
+        cyc += Fraction(values[p0 + j], 1 << j)
     if cyc != 0:
         factor = Fraction(1 << per, (1 << p0) * ((1 << per) - 1))
         total += cyc * factor
@@ -154,7 +158,7 @@ def A_series_q(t, z):
 
 
 def H_profile_q(t, z):
-    return A_series_q(t, z) / (1 + t)
+    return Fraction(A_series_q(t, z), 1 + t)
 
 
 def A_partial_q(n, t, z):
@@ -162,7 +166,7 @@ def A_partial_q(n, t, z):
     cur_z = fract_q(z)
     cur_t = fract_q(t)
     for i in range(n):
-        total += (c_kernel_q(t, cur_z) - K_kernel_q(cur_t, z)) / (1 << i)
+        total += Fraction(c_kernel_q(t, cur_z) - K_kernel_q(cur_t, z), 1 << i)
         cur_z = fract_q(2 * cur_z)
         cur_t = fract_q(2 * cur_t)
     return total
@@ -271,8 +275,8 @@ def maximize_z_dyadic(a, k, tol_shift=58, max_pops=6000, return_cover=False):
                 pruned_leaves.append((d + 1, cm))
     ub_rem = max((-heap[0][0] if heap else best_lb), best_lb)
     t_frac = Fraction(a, 1 << k)
-    lb_frac = Fraction(best_lb, 1 << (3 * Q_BITS)) / (1 + t_frac)
-    ub_frac = Fraction(ub_rem, 1 << (3 * Q_BITS)) / (1 + t_frac)
+    lb_frac = Fraction(Fraction(best_lb, 1 << (3 * Q_BITS)), 1 + t_frac)
+    ub_frac = Fraction(Fraction(ub_rem, 1 << (3 * Q_BITS)), 1 + t_frac)
     if not return_cover:
         return lb_frac, ub_frac, best_z
     cover = pruned_leaves + [(item[2], item[3]) for item in heap]
@@ -339,13 +343,13 @@ def min_max_linear_fractional(t0, t1, lines):
         for j2 in range(j + 1, n_lines):
             a2, b2 = lines[j2]
             if b1 != b2:
-                t_int = (a2 - a1) / (b1 - b2)
+                t_int = Fraction(a2 - a1, b1 - b2)
                 if t0 < t_int < t1:
                     candidates.append(t_int)
     best = None
     for p in candidates:
         den = 1 + p
-        val = max((al + be * p) / den for al, be in lines)
+        val = max(Fraction(al + be * p, den) for al, be in lines)
         if best is None or val < best:
             best = val
     return best
@@ -480,7 +484,8 @@ def discover_minimax_certificate(target_gap=Fraction(1, 10 ** 16), max_pops=600)
 
 
 # ---------------------------------------------------------------------------
-# 4. Independent pure-Fraction minimax certificate verifier
+# 4. Pure-Fraction minimax certificate verifier
+#    (separate upper dyadic evaluator; shared exact rational support-line builder)
 # ---------------------------------------------------------------------------
 
 
@@ -524,7 +529,13 @@ def evaluate_A_dyadic_pair_q(t_a, t_k, z_m, z_d):
 
 
 def verify_minimax_certificate(cert):
-    """Independently verify l < M < h from an explicit dyadic partition certificate."""
+    """Verify l < M < h from an explicit dyadic partition certificate.
+
+    Part A checks full [0, 1] t-coverage, strict Fraction types, and recomputes all
+    supporting lines and linear-fractional minima via build_support_line_q and
+    min_max_linear_fractional. Part B checks full [0, 1] z-coverage and evaluates
+    dyadic endpoints via evaluate_A_dyadic_pair_q (separate from eval_A_3Q_scaled).
+    """
     l_bound = cert["l"]
     h_bound = cert["h"]
     require_cert(
@@ -558,6 +569,12 @@ def verify_minimax_certificate(cert):
             require_cert(
                 isinstance(zd, int) and zd >= 0 and isinstance(zm, int) and 0 <= zm <= (1 << zd),
                 "invalid dyadic z witness in t-leaf",
+            )
+            require_cert(
+                isinstance(tau, Fraction)
+                and isinstance(claimed_alpha, Fraction)
+                and isinstance(claimed_beta, Fraction),
+                "non-Fraction rational parameter in t-leaf supporting line",
             )
             require_cert(t0 <= tau <= t1, "reference tau outside t-leaf")
             # Recompute exact affine lower bound from elementary min(X,Y) <= X, Y + mandatory K-tail
@@ -604,6 +621,10 @@ def verify_minimax_certificate(cert):
         claimed_tail = zleaf["tail"]
         require_cert(isinstance(d, int) and d >= 1, "invalid z-leaf depth d")
         require_cert(isinstance(m, int) and 0 <= m < (1 << d), "z-leaf index out of [0, 2^d)")
+        require_cert(
+            isinstance(claimed_tail, Fraction),
+            "non-Fraction tail parameter in z-leaf",
+        )
         z0 = Fraction(m, 1 << d)
         z1 = Fraction(m + 1, 1 << d)
         require_cert(z0 == z_cursor, f"z-partition coverage gap or overlap at {z_cursor} vs {z0}")
@@ -615,7 +636,7 @@ def verify_minimax_certificate(cert):
         a_left = get_A_wit(m, d)
         a_right = get_A_wit(m + 1, d)
         a_end_max = a_left if a_left >= a_right else a_right
-        leaf_ub = a_end_max / (1 + t_wit) + claimed_tail
+        leaf_ub = Fraction(a_end_max, 1 + t_wit) + claimed_tail
         require_cert(leaf_ub < h_bound, f"z-leaf [{z0}, {z1}] ub {leaf_ub} >= h {h_bound}")
         if leaf_ub > max_z_leaf_ub:
             max_z_leaf_ub = leaf_ub
@@ -711,12 +732,12 @@ def certify_reversed_quantifiers():
         t_wit = Fraction(a, 1 << k_t)
         a_l = evaluate_A_dyadic_pair_q(a, k_t, m, d)
         a_r = evaluate_A_dyadic_pair_q(a, k_t, m + 1, d)
-        leaf_ub = (a_l if a_l >= a_r else a_r) / (1 + t_wit) + Fraction(2, 3) * Fraction(1, 1 << d)
+        leaf_ub = Fraction(a_l if a_l >= a_r else a_r, 1 + t_wit) + Fraction(2, 3) * Fraction(1, 1 << d)
         if leaf_ub > verified_ub_rev:
             verified_ub_rev = leaf_ub
     require(z_cur == Fraction(1), "reversed-quantifier z-cover incomplete right boundary")
 
-    # Lower bound on max_z min_t H(t, z) at explicit witness z_rev = 575663 / 2^20 (~ 123/224)
+    # Lower bound on max_z min_t H(t, z) at explicit witness z_rev = 575780 / 2^20 = floor(123 * 2^20 / 224) / 2^20
     z_rev_d = 20
     z_rev_m = (123 << z_rev_d) // 224
     t_heap = []
@@ -745,7 +766,7 @@ def certify_reversed_quantifiers():
             verified_lb_rev = v
     require(t_cur == Fraction(1), "reversed-quantifier t-partition incomplete")
 
-    return verified_lb_rev, verified_ub_rev, len(z_cover), (z_rev_m, z_rev_d)
+    return verified_lb_rev, verified_ub_rev, len(t_part), len(z_cover), (z_rev_m, z_rev_d)
 
 
 def prep_sorted_periodic_t(pref_bits, per_bits):
@@ -783,7 +804,7 @@ def eval_S_sorted_periodic(tdata, z):
     zf = zd.__floor__()
     thresh = zf - 1 if zd == zf else zf
     idx = bisect.bisect_right(u_keys, thresh)
-    return ((1 - z) * pref_wu[idx] + z * suff_w1mu[idx]) / (d_t * d_t)
+    return Fraction((1 - z) * pref_wu[idx] + z * suff_w1mu[idx], d_t * d_t)
 
 
 def eval_C_rational_t_dyadic_z(num_t, d_t, m, d):
@@ -840,7 +861,7 @@ def enclose_Psi_periodic_t(pref_bits, per_bits, probe_z_list, tol=Fraction(1, 10
             best_lb_a = a_l
         if a_r > best_lb_a:
             best_lb_a = a_r
-        ub = (a_l if a_l >= a_r else a_r) + Fraction(2, 3) * (1 + t) / 2
+        ub = (a_l if a_l >= a_r else a_r) + Fraction(1 + t, 3)
         uid += 1
         heapq.heappush(heap, (-ub, uid, 1, mm, a_l, a_r))
 
@@ -860,7 +881,7 @@ def enclose_Psi_periodic_t(pref_bits, per_bits, probe_z_list, tol=Fraction(1, 10
         a_m = eval_a_dyad(2 * mm + 1, d + 1)
         if a_m > best_lb_a:
             best_lb_a = a_m
-        tail = Fraction(2, 3) * (1 + t) / (1 << (d + 1))
+        tail = Fraction(2 * (1 + t), 3 * (1 << (d + 1)))
         for cm, c_l, c_r in ((2 * mm, a_l, a_m), (2 * mm + 1, a_m, a_r)):
             cub = (c_l if c_l >= c_r else c_r) + tail
             if cap_a is not None:
@@ -877,7 +898,105 @@ def enclose_Psi_periodic_t(pref_bits, per_bits, probe_z_list, tol=Fraction(1, 10
                     max_seen_ub = cub
 
     ub_final = max((-heap[0][0] if heap else max_seen_ub), best_lb_a)
-    return t, best_lb_a / (1 + t), ub_final / (1 + t), pops
+    return t, Fraction(best_lb_a, 1 + t), Fraction(ub_final, 1 + t), pops
+
+
+def verify_exact_level_zero_psi_one_third():
+    """Verify Psi(1/3) = 1/3 exactly via the closed 15-line doubling invariant."""
+    t0 = Fraction(1, 3)
+    require(H_profile_q(t0, Fraction(2, 7)) == Fraction(1, 3), "H(1/3, 2/7) != 1/3")
+    require(H_profile_q(t0, Fraction(4, 7)) == Fraction(1, 3), "H(1/3, 4/7) != 1/3")
+
+    # Candidate upper-bound lines s*z + b >= 9*C(1/3, z) on each closed third [j/3, (j+1)/3]
+    lines_by_third = {
+        0: [(-2, 8), (10, 4), (10, 6), (16, 4), (22, 2), (34, 6)],
+        1: [(-14, 16), (-8, 12), (-2, 8), (10, 4)],
+        2: [(-26, 32), (-20, 24), (-14, 16), (-8, 12), (-2, 8)],
+    }
+    initial_lines = [(10, 4), (-2, 8), (-8, 12)]
+    for j, init_sb in enumerate(initial_lines):
+        require(init_sb in lines_by_third[j], f"missing initial line {init_sb} on third {j}")
+        s0, b0 = init_sb
+        for z_pt in (Fraction(j, 3), Fraction(2 * j + 1, 6), Fraction(j + 1, 3)):
+            require(
+                4 + 9 * S_series_q(t0, z_pt) == s0 * z_pt + b0,
+                f"4 + 9*S(1/3, z) mismatch on third {j} at z={z_pt}",
+            )
+
+    # Check doubling closure across all 15 * 2 = 30 sixth-subintervals [h/6, (h+1)/6]
+    total_lines = sum(len(v) for v in lines_by_third.values())
+    transition_checks = 0
+    for j in range(3):
+        for s, b in lines_by_third[j]:
+            for h in (2 * j, 2 * j + 1):
+                if h < 3:
+                    r_h, g_h = 12, 0
+                elif h == 3:
+                    r_h, g_h = -24, 18
+                else:
+                    r_h, g_h = -6, 6
+                for z_pt in (Fraction(h, 6), Fraction(2 * h + 1, 12), Fraction(h + 1, 6)):
+                    c_val = Fraction(0) if z_pt == 1 else 9 * c_kernel_q(t0, z_pt)
+                    require(c_val == r_h * z_pt + g_h, f"9*c_(1/3) affine piece mismatch on sixth {h}")
+                sp = s - r_h
+                bp = 2 * (b - g_h) + (h // 3) * sp
+                target_third = h % 3
+                in_collection = (sp, bp) in lines_by_third[target_third]
+                w_lo = Fraction(target_third, 3)
+                w_hi = Fraction(target_third + 1, 3)
+                dominates_takagi = (sp * w_lo + bp >= 8) and (sp * w_hi + bp >= 8)
+                require(
+                    in_collection or dominates_takagi,
+                    f"15-line doubling closure failed at third={j}, line={(s, b)}, sixth={h}",
+                )
+                transition_checks += 1
+    require(total_lines == 15 and transition_checks == 30, "unexpected Level-0 line/transition count")
+    return total_lines, transition_checks
+
+
+def eval_D_n_level4_exact(tdata4, z4, z_orb4, n):
+    """Exact evaluation of D_n = 2^n * (A(t^(4), z^(4) + 2^-n) - A(t^(4), z^(4))).
+
+    Since 2^n * (z^(4) + 2^-n) = 2^n * z^(4) + 1, all C terms with i >= n coincide
+    identically; all n moving C terms (0 <= i < n) are summed in exact integer arithmetic.
+    """
+    t4 = tdata4[0]
+    num_t = t4.numerator
+    den_t = t4.denominator
+    den_z = (1 << 62) - 1
+    y_nums = [int(y * den_z) for y in z_orb4]
+    require(all(Fraction(yn, den_z) == y for yn, y in zip(y_nums, z_orb4)), "z^(4) denominator mismatch")
+    acc = 0
+    for i in range(n):
+        k = n - i
+        yn = y_nums[i % 62]
+        full = den_z << k
+        half = den_z << (k - 1)
+        yn_k = yn << k
+        if yn_k <= half:
+            c0 = (den_t + num_t) * yn_k
+        else:
+            pos_dt = ((yn_k << 1) - full) * den_t
+            t_full = num_t * full
+            mn = t_full if t_full < pos_dt else pos_dt
+            c0 = (full - yn_k) * den_t - mn + num_t * yn_k
+        yn_p = yn_k + den_z
+        if yn_p >= full:
+            yn_p -= full
+        if yn_p <= half:
+            c1 = (den_t + num_t) * yn_p
+        else:
+            pos_dt = ((yn_p << 1) - full) * den_t
+            t_full = num_t * full
+            mn = t_full if t_full < pos_dt else pos_dt
+            c1 = (full - yn_p) * den_t - mn + num_t * yn_p
+        acc += c1 - c0
+    c_scaled = Fraction(acc, den_t * den_z)
+    s_scaled = (1 << n) * (
+        eval_S_sorted_periodic(tdata4, z4 + Fraction(1, 1 << n))
+        - eval_S_sorted_periodic(tdata4, z4)
+    )
+    return c_scaled - s_scaled
 
 
 # ---------------------------------------------------------------------------
@@ -970,7 +1089,7 @@ def run_all_checks():
         require(A_series_q(t, Fraction(0)) == 0, "A(t, 0) != 0")
         require(A_series_q(t, Fraction(1)) == 0, "A(t, 1) != 0")
         h_half = H_profile_q(t, Fraction(1, 2))
-        expected_half = Fraction(1, 2) - takagi_q(t) / (2 * (1 + t))
+        expected_half = Fraction(1, 2) - Fraction(takagi_q(t), 2 * (1 + t))
         require(h_half == expected_half, "H(t, 1/2) closed form mismatch")
         if t == Fraction(1, 3):
             require(h_half == Fraction(1, 4), "H(1/3, 1/2) != 1/4")
@@ -1009,7 +1128,7 @@ def run_all_checks():
             gy = 2 * y * (1 - y)
             y2 = fract_q(2 * y)
             gy2 = 2 * y2 * (1 - y2)
-            lhs = c_kernel_q(t, y) + gy2 / 2 - gy
+            lhs = c_kernel_q(t, y) + Fraction(gy2, 2) - gy
             rhs = y * (1 - 2 * y) if 2 * y <= 1 else Fraction(0)
             require(lhs >= rhs >= 0, "Lyapunov step inequality failed")
             lyap_checks += 1
@@ -1018,21 +1137,23 @@ def run_all_checks():
         f"(B(1/2,3/4)=1/8, a_0(3/4,7/8)=-1/16, A(3/4,7/8)=9/32, lyapunov_pts={lyap_checks})"
     )
 
-    # CHECK 04: Genuine integer cutoffs & uniform finite-N residual bounds
+    # CHECK 04: Genuine integer cutoffs & uniform finite-N residual bounds (two-sided intervals)
     bits = build_binary_champernowne_bits(9)
     cutoff_checks = 0
     max_point_ratio = Fraction(0)
-    max_disc_ratio = Fraction(0)
+    max_star_ratio = Fraction(0)
+    max_ext_ratio = Fraction(0)
     for r in (5, 6, 7, 8, 9):
         l_width = 1 << (r - 1)
         t_prev = (r - 2) * l_width + 1
         point_bound = Fraction(r * r + 3 * r)
-        disc_bound = Fraction(2 * r * r + 6 * r)
+        ext_bound = Fraction(2 * r * r + 6 * r)
         for t_target in (Fraction(0), Fraction(10, 31), Fraction(1, 3), Fraction(1, 2), Fraction(1)):
             a_cut = min((l_width * t_target).__floor__(), l_width - 1)
             t_n = Fraction(a_cut, l_width)
-            _, psi_ub, _ = maximize_z_dyadic(a_cut, r - 1, tol_shift=44)
-            model_amp = l_width * (1 + t_n) * psi_ub
+            psi_lb, psi_ub, _ = maximize_z_dyadic(a_cut, r - 1, tol_shift=44)
+            model_lo = l_width * (1 + t_n) * psi_lb
+            model_hi = l_width * (1 + t_n) * psi_ub
             for f_rem in (0, r - 1):
                 n_cut = t_prev + r * a_cut + f_rem
                 star_lb, star_ub, ext_lb, ext_ub, win_ints = exact_discrepancies_from_bits(
@@ -1044,21 +1165,26 @@ def run_all_checks():
                     h_n_z = Fraction(c_count) - n_cut * z_test
                     err_pt = abs(h_n_z + l_width * A_series_q(t_n, z_test))
                     require(err_pt < point_bound, f"Lemma 1 bound violated at N={n_cut}")
-                    ratio = err_pt / point_bound
+                    ratio = Fraction(err_pt, point_bound)
                     if ratio > max_point_ratio:
                         max_point_ratio = ratio
-                # Discrepancy Theorem A check for both star and extreme discrepancy
-                for d_lb, d_ub in ((star_lb, star_ub), (ext_lb, ext_ub)):
-                    err_d = max(abs(d_ub - model_amp), abs(model_amp - d_lb))
-                    require(err_d < disc_bound, f"Theorem A bound violated at N={n_cut}")
-                    dr = err_d / disc_bound
-                    if dr > max_disc_ratio:
-                        max_disc_ratio = dr
+                # Two-sided interval checks against r^2+3r (star) and 2r^2+6r (extreme)
+                err_star = max(star_ub - model_lo, model_hi - star_lb)
+                require(err_star < point_bound, f"Star discrepancy bound violated at N={n_cut}")
+                sr = Fraction(err_star, point_bound)
+                if sr > max_star_ratio:
+                    max_star_ratio = sr
+                err_ext = max(ext_ub - model_lo, model_hi - ext_lb)
+                require(err_ext < ext_bound, f"Extreme discrepancy bound violated at N={n_cut}")
+                er = Fraction(err_ext, ext_bound)
+                if er > max_ext_ratio:
+                    max_ext_ratio = er
                 cutoff_checks += 1
     lines.append(
         f"[CHECK 04] FINITE_CUTOFFS_AND_RESIDUALS: PASS "
         f"(cutoffs={cutoff_checks}, max_pt_err/bound={format_decimal_ceil(max_point_ratio, 4)}, "
-        f"max_disc_err/bound={format_decimal_ceil(max_disc_ratio, 4)})"
+        f"max_star_err/bound={format_decimal_ceil(max_star_ratio, 4)}, "
+        f"max_ext_err/bound={format_decimal_ceil(max_ext_ratio, 4)})"
     )
 
     # CHECK 05: Continuity at fractional-part wraps & discontinuity negative control
@@ -1101,7 +1227,7 @@ def run_all_checks():
         # Exact attainment of H - H_n = (2/3)*2^{-n} at t in {0, 1}, z = 1 / (3 * 2^n)
         z_att = Fraction(1, 3 * (1 << n_sum))
         for t_att in (Fraction(0), Fraction(1)):
-            diff_h = H_profile_q(t_att, z_att) - A_partial_q(n_sum, t_att, z_att) / (1 + t_att)
+            diff_h = H_profile_q(t_att, z_att) - Fraction(A_partial_q(n_sum, t_att, z_att), 1 + t_att)
             require(diff_h == Fraction(2, 3) * Fraction(1, 1 << n_sum), "upper H-tail bound not attained")
         for t in t_grid:
             for z in z_grid:
@@ -1117,7 +1243,10 @@ def run_all_checks():
         z_near1 = 1 - Fraction(1, 1 << (2 * n_sum + 24))
         t_hi = Fraction(1)
         t_lo = 1 - Fraction(1, 1 << (3 * n_sum + 30))
-        obs_slope_t = (A_partial_q(n_sum, t_hi, z_near1) - A_partial_q(n_sum, t_lo, z_near1)) / (t_hi - t_lo)
+        obs_slope_t = Fraction(
+            A_partial_q(n_sum, t_hi, z_near1) - A_partial_q(n_sum, t_lo, z_near1),
+            t_hi - t_lo,
+        )
         require(obs_slope_t <= lip_t_sharp, "Lip_t bound exceeded")
         require(lip_t_sharp - obs_slope_t < Fraction(1, 1 << 20), "Lip_t bound not sharp")
 
@@ -1130,14 +1259,17 @@ def run_all_checks():
             t_tiny = Fraction(1, 1 << 26)
             z_a = Fraction(1, 2)
             z_b = Fraction(1, 2) + Fraction(1, 1 << 28)
-            obs_slope_z1 = abs(A_partial_q(1, t_tiny, z_b) - A_partial_q(1, t_tiny, z_a)) / (z_b - z_a)
+            obs_slope_z1 = Fraction(
+                abs(A_partial_q(1, t_tiny, z_b) - A_partial_q(1, t_tiny, z_a)),
+                z_b - z_a,
+            )
             require(obs_slope_z1 > Fraction(2999999, 1000000) and obs_slope_z1 <= lip_z_orbit, "n=1 steep z-slope check failed")
     lines.append(
         f"[CHECK 06] TAIL_AND_LIPSCHITZ_SHARPNESS: PASS "
         f"(tail_checks={tail_checks}, exact_H_tail=(2/3)*2^-n, Lip_t=n+2-2^(1-n), steep_z_slope>2.999999)"
     )
 
-    # CHECK 07: Blind discovery & independent verification of tight rational enclosure l < M < h < 1/3
+    # CHECK 07: Blind discovery & verification of tight rational enclosure l < M < h < 1/3
     cert = discover_minimax_certificate(target_gap=Fraction(1, 10 ** 16), max_pops=600)
     v_min_leaf, v_max_z_ub = verify_minimax_certificate(cert)
     l_bound = cert["l"]
@@ -1146,10 +1278,18 @@ def run_all_checks():
     margin_below_third = Fraction(1, 3) - h_bound
     require(l_bound < v_min_leaf <= v_max_z_ub < h_bound, "verified certificate extrema out of order")
     require(h_bound < Fraction(1, 3), "failed to prove M < 1/3 strictly")
-    require(gap_bound <= Fraction(1, 10 ** 15), "enclosure width exceeded 10^-15")
+    require(
+        gap_bound < Fraction(859, 10 ** 19) and gap_bound < Fraction(1, 10 ** 16),
+        "enclosure width exceeded 8.59e-17",
+    )
+    require(
+        (l_bound.numerator * (10 ** 16)) // l_bound.denominator == 3314557452181703
+        and (h_bound.numerator * (10 ** 16)) // h_bound.denominator == 3314557452181704,
+        "unexpected 16-place decimal floor digits for (l, h)",
+    )
     lines.append(
         f"[CHECK 07] MINIMAX_ENCLOSURE_CERTIFIED: PASS "
-        f"(t_leaves={len(cert['t_leaves'])}, z_leaves={len(cert['z_leaves'])}, M<1/3=True)"
+        f"(t_leaves={len(cert['t_leaves'])}, z_leaves={len(cert['z_leaves'])}, width<8.59e-17=True, M<1/3=True)"
     )
     lines.append(f"  L_EXACT = {l_bound.numerator}/{l_bound.denominator}")
     lines.append(f"  H_EXACT = {h_bound.numerator}/{h_bound.denominator}")
@@ -1158,37 +1298,46 @@ def run_all_checks():
     lines.append(f"  MARGIN_BELOW_1_3_DEC12 = {format_decimal_floor(margin_below_third, 12)}")
 
     # CHECK 08: Reversed-quantifier strict minimax duality gap
-    lb_rev, ub_rev, rev_z_leaves, rev_wit_z = certify_reversed_quantifiers()
+    lb_rev, ub_rev, rev_t_leaves, rev_z_leaves, rev_wit_z = certify_reversed_quantifiers()
     duality_gap_lb = l_bound - ub_rev
+    require(rev_wit_z == (575780, 20), "unexpected reversed-quantifier z witness")
+    require(rev_t_leaves == 85 and rev_z_leaves == 50, "unexpected reversed-quantifier leaf counts")
+    require(
+        lb_rev == Fraction(1010902532380423781, 3050426411402919936)
+        and ub_rev == Fraction(5517349, 16646016),
+        "unexpected reversed-quantifier rational bounds (l', h')",
+    )
     require(lb_rev <= ub_rev < l_bound < h_bound, "failed to prove strict minimax duality gap M_rev < M")
+    require(duality_gap_lb > Fraction(41234, 10 ** 10), "duality gap l - h' did not exceed 4.1234e-6")
     lines.append(
         f"[CHECK 08] REVERSED_QUANTIFIER_DUALITY_GAP: PASS "
-        f"(z_leaves={rev_z_leaves}, M_rev_in=[{format_decimal_floor(lb_rev, 9)}, {format_decimal_ceil(ub_rev, 9)}], "
-        f"min_gap={format_decimal_floor(duality_gap_lb, 9)})"
+        f"(z_wit=575780/2^20, t_leaves={rev_t_leaves}, z_leaves={rev_z_leaves}, "
+        f"M_rev_in=[{format_decimal_floor(lb_rev, 9)}, {format_decimal_ceil(ub_rev, 9)}], "
+        f"min_gap={format_decimal_floor(duality_gap_lb, 10)})"
     )
 
-    # CHECK 09: Deliberate corrupt-certificate rejections (10 distinct negative controls)
+    # CHECK 09: Deliberate corrupt-certificate rejections (10 distinct negative controls + 2 type guards)
     corruptions = []
 
     c1 = copy.deepcopy(cert)
     del c1["t_leaves"][len(c1["t_leaves"]) // 2]
-    corruptions.append(("t_interior_gap", c1))
+    corruptions.append(("t_interior_gap", c1, "t-partition coverage gap or overlap"))
 
     c2 = copy.deepcopy(cert)
     del c2["t_leaves"][0]
-    corruptions.append(("t_left_boundary_gap", c2))
+    corruptions.append(("t_left_boundary_gap", c2, "t-partition coverage gap or overlap"))
 
     c3 = copy.deepcopy(cert)
     del c3["t_leaves"][-1]
-    corruptions.append(("t_right_boundary_gap", c3))
+    corruptions.append(("t_right_boundary_gap", c3, "incomplete right boundary in t-partition"))
 
     c4 = copy.deepcopy(cert)
     c4["t_leaves"].insert(1, copy.deepcopy(c4["t_leaves"][0]))
-    corruptions.append(("t_overlap_duplicate", c4))
+    corruptions.append(("t_overlap_duplicate", c4, "t-partition coverage gap or overlap"))
 
     c5 = copy.deepcopy(cert)
     del c5["z_leaves"][len(c5["z_leaves"]) // 2]
-    corruptions.append(("z_interior_gap", c5))
+    corruptions.append(("z_interior_gap", c5, "z-partition coverage gap or overlap"))
 
     c6 = copy.deepcopy(cert)
     mid_leaf = c6["t_leaves"][len(c6["t_leaves"]) // 2]
@@ -1198,80 +1347,189 @@ def run_all_checks():
     )
     e0["alpha"] = no_tail_al
     e0["beta"] = no_tail_be
-    corruptions.append(("lost_K_tail_lower", c6))
+    corruptions.append(("lost_K_tail_lower", c6, "corrupted or tail-omitted supporting line coefficients"))
 
     c7 = copy.deepcopy(cert)
     c7["z_leaves"][0]["tail"] = Fraction(0)
-    corruptions.append(("lost_c_tail_upper", c7))
+    corruptions.append(("lost_c_tail_upper", c7, "lost or undersized c_t tail term in z-leaf"))
 
     c8 = copy.deepcopy(cert)
     c8["t_leaves"][0]["lines"][0]["alpha"] += Fraction(1, 1 << 60)
-    corruptions.append(("inflated_support_intercept", c8))
+    corruptions.append(("inflated_support_intercept", c8, "corrupted or tail-omitted supporting line coefficients"))
 
     c9 = copy.deepcopy(cert)
-    c9["h"] = ub_rev  # illegitimately substituting reversed-quantifier bound for M
-    corruptions.append(("reversed_quantifier_bound_substitution", c9))
+    # Substitute [l', h'] for [l, h] so 0 < l' < h' and all t-leaves pass (min_leaf > l > h' > l'),
+    # forcing rejection specifically inside Part B's upper-cover leaf comparison leaf_ub < h.
+    c9["l"] = lb_rev
+    c9["h"] = ub_rev
+    corruptions.append(("reversed_quantifier_bound_substitution", c9, "] ub "))
 
     c10 = copy.deepcopy(cert)
     c10["t_wit_a"] = 5
     c10["t_wit_k"] = 2  # t_wit = 5/4 > 1 (out of domain, breaks wrap continuity)
-    corruptions.append(("out_of_domain_witness", c10))
+    corruptions.append(("out_of_domain_witness", c10, "witness t_wit outside [0, 1]"))
 
     rejected_names = []
-    for name, bad_cert in corruptions:
-        rejected = False
+    for name, bad_cert, expected_msg in corruptions:
+        rejected_msg = None
         try:
             verify_minimax_certificate(bad_cert)
-        except CertificateError:
-            rejected = True
-        require(rejected, f"corrupt certificate '{name}' was NOT rejected")
+        except CertificateError as exc:
+            rejected_msg = str(exc)
+        require(rejected_msg is not None, f"corrupt certificate '{name}' was NOT rejected")
+        require(
+            expected_msg in rejected_msg,
+            f"corrupt certificate '{name}' rejected with unexpected reason '{rejected_msg}'",
+        )
         rejected_names.append(name)
+
+    type_corruptions = []
+    ct1 = copy.deepcopy(cert)
+    ct1["t_leaves"][0]["lines"][0]["tau"] = 0
+    type_corruptions.append(("non_fraction_tau", ct1, "non-Fraction rational parameter"))
+    ct2 = copy.deepcopy(cert)
+    ct2["z_leaves"][0]["tail"] = 1
+    type_corruptions.append(("non_fraction_tail", ct2, "non-Fraction tail parameter"))
+    type_guard_hits = 0
+    for name, bad_cert, expected_msg in type_corruptions:
+        rejected_msg = None
+        try:
+            verify_minimax_certificate(bad_cert)
+        except CertificateError as exc:
+            rejected_msg = str(exc)
+        require(
+            rejected_msg is not None and expected_msg in rejected_msg,
+            f"type-guard corruption '{name}' was not properly rejected",
+        )
+        type_guard_hits += 1
+
     lines.append(
         f"[CHECK 09] CORRUPT_CERTIFICATE_REJECTIONS: PASS "
-        f"(rejected={len(rejected_names)}/{len(corruptions)})"
+        f"(rejected={len(rejected_names)}/{len(corruptions)}, type_guards={type_guard_hits}/{len(type_corruptions)})"
     )
 
-    # CHECK 10: Candidate optimizer hierarchy & Sturmian perturbation refutation
+    # CHECK 10: Candidate optimizer hierarchy, slope-drift refutation of z^(4), & Sturmian t-drift
     b51 = "010101010" + "0101010" * 6
     b58 = "010101010" + "0101010" * 7
     z62 = binary_periodic_rational("", "100" * 2 + "01" + "100" * 18)
-    z_probes = [Fraction(2, 7), Fraction(4, 7), Fraction(1019, 1792), z62]
+    w80 = Fraction(1019, 1792) - Fraction(1, 1 << 80)
+    z_probes = [Fraction(2, 7), Fraction(4, 7), Fraction(1019, 1792), w80, z62]
 
-    # Exact tie at t^(0) = 1/3
-    require(H_profile_q(Fraction(1, 3), Fraction(2, 7)) == Fraction(1, 3), "H(1/3, 2/7) != 1/3")
-    require(H_profile_q(Fraction(1, 3), Fraction(4, 7)) == Fraction(1, 3), "H(1/3, 4/7) != 1/3")
-    t0_cand, lb0, ub0, _ = enclose_Psi_periodic_t("", "01", z_probes, tol=Fraction(1, 10 ** 24))
-    require(lb0 == Fraction(1, 3) and ub0 <= Fraction(1, 3) + Fraction(1, 10 ** 24), "Psi(1/3) != 1/3")
+    # Exact Level-0 proof Psi(1/3) = 1/3 via closed 15-line doubling invariant (zero tolerance)
+    lvl0_lines, lvl0_trans = verify_exact_level_zero_psi_one_third()
+    require(lvl0_lines == 15 and lvl0_trans == 30, "Level-0 15-line check count mismatch")
 
-    t1_cand, lb1, ub1, _ = enclose_Psi_periodic_t("", "01010", z_probes, tol=Fraction(1, 10 ** 24))
-    t2_cand, lb2, ub2, _ = enclose_Psi_periodic_t("0101001010", "0101010", z_probes, tol=Fraction(1, 10 ** 24))
+    t1_cand, lb1, ub1, _ = enclose_Psi_periodic_t("", "01010", z_probes, tol=Fraction(1, 10 ** 26))
+    t2_cand, lb2, ub2, _ = enclose_Psi_periodic_t("0101001010", "0101010", z_probes, tol=Fraction(1, 10 ** 26))
     t3_cand, lb3, ub3, _ = enclose_Psi_periodic_t(
         "0101001010010101010", "0101010", z_probes, tol=Fraction(1, 10 ** 28)
     )
-    t4_cand, lb4, ub4, _ = enclose_Psi_periodic_t("0101001010", b51, z_probes, tol=Fraction(1, 10 ** 30))
+    require(
+        H_profile_q(t3_cand, w80) > H_profile_q(t3_cand, Fraction(1019, 1792)),
+        "expected w80 = 1019/1792 - 2^-80 to strictly beat 1019/1792 at t^(3)",
+    )
+    t4_cand, lb4, ub4, _ = enclose_Psi_periodic_t("0101001010", b51, z_probes, tol=Fraction(1, 10 ** 36))
     h4_at_z62 = H_profile_q(t4_cand, z62)
-    require(lb4 == h4_at_z62, "Psi(t^(4)) lower bound did not match H(t^(4), z^(4))")
+    require(lb4 >= h4_at_z62 and ub4 > h4_at_z62, "invalid enclosure around Psi(t^(4))")
+    require(
+        format_decimal_floor(lb1, 23) == format_decimal_floor(ub1, 23) == "0.33145665573467782077427"
+        and format_decimal_floor(lb2, 23) == format_decimal_floor(ub2, 23) == "0.33145575619233227075853"
+        and format_decimal_floor(lb3, 23) == format_decimal_floor(ub3, 23) == "0.33145574521817040482924"
+        and format_decimal_floor(lb4, 34) == format_decimal_floor(ub4, 34) == "0.3314557452181704048292393379446975",
+        "table decimal prefix mismatch for Levels 1-4",
+    )
 
-    # Verify nonzero Sturmian orbit-frequency drift in the 51-cycle of t^(4) against z^(4)
+    # Exact z-slope-drift refutation proving H(t^(4), z^(4)) < Psi(t^(4)) strictly:
+    z4_orb, z4_p0, z4_per = doubling_orbit_q(z62)
+    require(z4_p0 == 0 and z4_per == 62, "z^(4) orbit is not purely periodic of period 62")
+    half_one_plus_t4 = Fraction(1 + t4_cand, 2)
+    b1_cnt = sum(1 for y in z4_orb if 0 < y < Fraction(1, 2))
+    b2_cnt = sum(1 for y in z4_orb if Fraction(1, 2) < y < half_one_plus_t4)
+    b3_cnt = sum(1 for y in z4_orb if half_one_plus_t4 < y < 1)
+    require((b1_cnt, b2_cnt, b3_cnt) == (41, 20, 1), "unexpected branch counts for z^(4)")
+    cuts_z4 = (Fraction(0), Fraction(1, 2), half_one_plus_t4, Fraction(1))
+    min_cut_dist = min(abs(y - c) for y in z4_orb for c in cuts_z4)
+    require(min_cut_dist > Fraction(1, 32), "z^(4) iterate within 1/32 of a c_t branch cut")
+    cycle_slope_z4 = b1_cnt * (1 + t4_cand) + b2_cnt * (t4_cand - 3) + b3_cnt * (t4_cand - 1)
+    expected_cycle_slope = Fraction(22024862843009, 36028797018963952)
+    require(
+        cycle_slope_z4 == 62 * t4_cand - 20 == expected_cycle_slope > 0,
+        "unexpected 62-period c_t slope sum at (t^(4), z^(4))",
+    )
+
     orb4, p0_4, per_4 = doubling_orbit_q(t4_cand)
-    require(per_4 == 51, "t^(4) minimal binary period != 51")
+    require(p0_4 == 5 and per_4 == 51 and len(orb4) == 56, "t^(4) orbit parameters != (5, 51)")
+    min_tz_dist = min(abs(u - z62) for u in orb4)
+    require(
+        min_tz_dist > Fraction(1, 100) and all(u != 0 for u in orb4),
+        "t^(4) orbit too close to z^(4) or hits 0",
+    )
+    require(30000 * cycle_slope_z4 - 14 > 0, "D_1860004 Lipschitz lower bound failed")
+
+    tdata4 = prep_sorted_periodic_t("0101001010", b51)
+    d71_series = (1 << 71) * (A_series_q(t4_cand, z62 + Fraction(1, 1 << 71)) - A_series_q(t4_cand, z62))
+    d71_direct = eval_D_n_level4_exact(tdata4, z62, z4_orb, 71)
+    require(
+        d71_series == d71_direct
+        and Fraction(-274346, 1000000) < d71_direct < Fraction(-274345, 1000000),
+        "D_71 check failed at (t^(4), z^(4))",
+    )
+    d27909_direct = eval_D_n_level4_exact(tdata4, z62, z4_orb, 27909)
+    require(
+        d27909_direct == d71_direct + 449 * cycle_slope_z4 > 0,
+        "D_27909 = D_71 + 449*(62*t^(4) - 20) > 0 refutation check failed",
+    )
+
+    # Verify exact Sturmian t-orbit drift numerator at (t^(4), z^(4)) and C-kink threshold example
     n_lt_4 = sum(1 for u in orb4[p0_4:] if u < z62)
     drift_4 = Fraction(n_lt_4) - 51 * z62
-    require(n_lt_4 == 29 and drift_4 < 0, "unexpected Sturmian drift sign for (t^(4), z^(4))")
+    den_z62 = (1 << 62) - 1
+    num_z62 = int(z62 * den_z62)
+    require(
+        den_z62 == 4611686018427387903
+        and 29 * den_z62 - 51 * num_z62 == -2573485501354569
+        and n_lt_4 == 29
+        and drift_4 == Fraction(-2573485501354569, 4611686018427387903) < 0,
+        "exact Sturmian drift numerator check failed for (t^(4), z^(4))",
+    )
 
-    # Certify over ALL z in [0, 1] that t^(5) (673-bit prefix + 58-bit period) strictly beats H(t^(4), z^(4)) <= Psi(t^(4))
+    # Referee C-kink threshold witness: t_0 = 1/3 (p_0 = 0, P = 2), z_0 = 1283/1536
+    t0_kink = Fraction(1, 3)
+    z0_kink = Fraction(1283, 1536)
+    kink_vals = []
+    for m_k in (3, 4, 5):
+        d_k = Fraction(1, 1 << (2 * m_k))
+        kap_k = (
+            Fraction((1 + t0_kink + d_k) * (H_profile_q(t0_kink + d_k, z0_kink) - H_profile_q(t0_kink, z0_kink)), d_k)
+            + m_k * (2 - 2 * z0_kink)
+        )
+        kink_vals.append(kap_k)
+    require(
+        kink_vals == [Fraction(563, 4608), Fraction(-589, 4608), Fraction(-589, 4608)],
+        "C-kink threshold counterexample verification failed",
+    )
+
+    # Level-5 first differing bit from Level 4 is bit 732 (1-indexed after binary point)
+    bits_t4 = "0101001010" + b51 * 16
+    bits_t5 = "0101001010" + b51 * 13 + b58 * 3
+    first_diff_bit = next(idx + 1 for idx, (b_a, b_b) in enumerate(zip(bits_t4, bits_t5)) if b_a != b_b)
+    require(first_diff_bit == 732, "expected first differing bit between t^(4) and t^(5) to be 732")
+
+    # Certify over ALL z in [0, 1] that Psi(t^(5)) < H(t^(4), z^(4)) - 2^-750 < Psi(t^(4)) - 2^-750
     t5_cand, lb5, ub5, pops5 = enclose_Psi_periodic_t(
         "0101001010" + b51 * 13, b58, [z62], strict_cap=h4_at_z62
     )
     require(
-        Fraction(1, 3) > ub1 and lb1 > ub2 and lb2 > ub3 and lb3 > ub4 and h4_at_z62 > ub5,
-        "strict descending cascade Psi(t^(0)) > ... > Psi(t^(5)) failed",
+        Fraction(1, 3) > ub1 and lb1 > ub2 and lb2 > ub3 and lb3 > ub4 and lb4 >= h4_at_z62 > ub5,
+        "strict descending cascade Psi(t^(0)) > ... > Psi(t^(4)) > H(t^(4), z^(4)) > Psi(t^(5)) failed",
     )
-    gain_5_bits = (h4_at_z62 - ub5).denominator.bit_length() - (h4_at_z62 - ub5).numerator.bit_length()
+    gain_5 = h4_at_z62 - ub5
+    require(gain_5 > Fraction(1, 1 << 750), "Level-5 global gain did not exceed 2^-750")
+    gain_5_bits = gain_5.denominator.bit_length() - gain_5.numerator.bit_length()
     lines.append(
         f"[CHECK 10] OPTIMIZER_CASCADE_AND_STURMIAN_DRIFT: PASS "
-        f"(1/3 > Psi(10/31) > Psi(1311/4064) > Psi(167809/520192) > Psi(t^(4)) > Psi(t^(5)), "
-        f"n_lt=29/51, pops5={pops5}, gain5>2^-{gain_5_bits + 1})"
+        f"(Psi(1/3)=1/3 > Psi(10/31) > Psi(1311/4064) > Psi(167809/520192) > Psi(t^(4)) > H(t^(4),z^(4)) > Psi(t^(5)), "
+        f"D_27909>0, drift4=-2573485501354569/4611686018427387903, pops5={pops5}, gain5>2^-{gain_5_bits + 1})"
     )
 
     lines.append("ALL_CHECKS_PASSED: 10/10")
