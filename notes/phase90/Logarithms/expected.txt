@@ -1,0 +1,5 @@
+c1_operational: chg_160=71 tm257_160=26 pos_gaps=69 span=1..158 excess_L4=13
+c2_rejections: bg_flip=[0] post_prefix_taylor=FAIL disp_init=FAIL pade_U3=378*ln2-262>0
+c3_attempt1: cleared4=41660974 cleared6_nz=True ln3_pi_disc=PASS bg48_inside=IDENTICAL sign_reset_ratio=10009/10000 inc_gap_A=10379/144000 inc_gap_B=0
+c3_attempt2: carry_alt=PASS fib_chg200=153 fib_tm200=47 fib_pairs=1580 crossbase_min_delta=1 gf642_delta=1
+stop_decision: OBSTRUCTION_PROVED missing_lemma=ORDINARY_TIME_CARRY_NONCONCENTRATION
