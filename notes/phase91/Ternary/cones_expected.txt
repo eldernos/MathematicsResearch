@@ -1,0 +1,2 @@
+minimum cover 968
+maximum cover 1506
