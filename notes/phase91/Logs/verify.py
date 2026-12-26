@@ -364,17 +364,64 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
         diag_scale /= (eps_ln2[0] ** beta[0]) * (eps_ln2[1] ** beta[1]) * (x_ref ** r)
     for (b, l) in S_8:
         diag_scale *= (eps_ln2[0] ** b[0]) * (eps_ln2[1] ** b[1]) * (x_ref ** l)
+    require(log1p_power_coeff(1, 2) == Q(-1, 2),
+            "u-basis row change is rational unitriangular with C_{2,1} = -1/2")
     require(det_U != 0 and det_t == det_u and det_u == diag_scale * det_U,
-            "exact unimodular u-basis and diagonal rescaling identity")
+            "exact rational unitriangular u-basis and diagonal rescaling identity")
 
     # Verify rank invariance under sign flips and swapped qualities
     eps_flip = (-eps_ln2[1], eps_ln2[0])
     det_u_flip = det_fraction([[A_u_entry(row, lab, eps_flip, x_ref) for lab in S_8] for row in rows_8])
     require(det_u_flip != 0, "algebraic rank invariant under sign flip and coordinate swap")
 
+    # Exact certified bracket for lambda = (ln 2) / 2
+    lam_lo, lam_hi = lo / 2, hi / 2
+
     # 2. Exact Four-Layer Separation:
-    # Layer 1 vs Layer 2: y0 < theta (H=6, K=2, v0=2, ws=(1,1), theta=3/4) separates distinct vs matched.
-    # Also Layer 2 vs Layer 3a (Combinatorial matching vs Algebraic rank of A):
+    # Layer 1 vs Layer 2 (Distinct labels vs Combinatorial matching):
+    # H=6, K=2, v0=2, w=(1,1), theta=3/4 (M=48), homogeneous nu=21/20, lam=347/1000.
+    rows_48 = []
+    for beta in gen_simplex_tuples((Q(1), Q(1)), Q(9, 2), strict=True):
+        wb = beta[0] + beta[1]
+        r = 0
+        while 6 * r + 4 * wb < 18:
+            for j in range(2):
+                rows_48.append((j, r, beta))
+            r += 1
+    require(len(rows_48) == 48 and (0, 0, (4, 0)) in rows_48,
+            "48-row Layer 1->2 separation simplex includes forced j=0 degree-4 row")
+    nu_1, lam_1 = Q(21, 20), Q(347, 1000)
+    labs_48 = sorted(
+        (nu_1 * (b[0] + b[1]) + lam_1 * l, b, l)
+        for b in gen_simplex_tuples((Q(1), Q(1)), Q(6), strict=False)
+        for l in range(25)
+    )
+    sc_low_48 = sum(x[0] for x in labs_48[:48])
+    cut_48 = labs_48[47][0]
+    tied_48 = [x for x in labs_48 if x[0] <= cut_48]
+    require(max(b[0] + b[1] for (_, b, _) in tied_48) == 3,
+            "cheapest 48 labels (even including cutoff ties) have max total b-degree 3")
+    forced_deg4 = [beta for (j, r, beta) in rows_48 if j == 0 and r == 0 and beta[0] + beta[1] == 4]
+    require(len(forced_deg4) == 5, "five forced j=0 rows require total b-degree 4")
+    # Exhaustive box check and unconditional global lower bound over all of N_0^2 x N_0:
+    pool_48 = labs_48[:120]
+    require(nu_1 * 7 > pool_48[-1][0] and lam_1 * 25 > pool_48[-1][0],
+            "48-row search box exhausts all lattice labels up to top-120 cutoff")
+    lb_match3_48 = sum(x[0] for x in labs_48[:43]) + 5 * (nu_1 * 4)
+    BIG = 10 ** 12
+    costs_48 = []
+    for (j, r, beta) in rows_48:
+        row_c = []
+        for (sc, b, l) in pool_48:
+            ok = (b[0] >= beta[0] and b[1] >= beta[1] and l >= r
+                  and (j != 0 or (b == beta and l == r)))
+            row_c.append(int(sc * 1000) if ok else BIG)
+        costs_48.append(row_c)
+    sc_match3_48 = Q(min_cost_bipartite_int(costs_48), 1000)
+    require(sc_match3_48 > lb_match3_48 > sc_low_48,
+            "Layer 1->2: incidence matching strictly exceeds distinct-label score")
+
+    # Layer 2 vs Layer 3a (Combinatorial matching vs Algebraic rank of A):
     # (a) Collinear degree collision: m=1, K=3, beta=0, r=0, S_col = {((0,),0), ((1,),0), ((0,),1)}.
     rows_col = [(0, 0, (0,)), (1, 0, (0,)), (2, 0, (0,))]
     S_col = [((0,), 0), ((1,), 0), ((0,), 1)]
@@ -405,7 +452,6 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
         val = sum(c * U_entry(row, lab) for (lab, c) in kern_monoms)
         require(val == 0, "(U - V)^3 lies in exact kernel of R(6)")
     # Compare exact lowM, match3, and algebraic rankA on R(6)!
-    nu_1, lam_1 = Q(21, 20), Q(347, 1000)
     labs_off = []
     for b in range(7):
         for l in range(25):
@@ -414,7 +460,6 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
     sc_low_off = sum(x[0] for x in labs_off[:24])
     # Exact matching under (b>=beta, l>=r, j=0=>(b=beta,l=r)) on top 40 labels
     pool_off = labs_off[:40]
-    BIG = 10 ** 12
     costs_off = []
     for (j, r, beta) in rows_off:
         row_c = []
@@ -441,6 +486,8 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
                 break
         elif idx < 24:
             skipped_off.append((b[0], l))
+    require(len(chosen_off) == 24 and len(basis_off) == 24,
+            "greedy matroid basis must select 24 independent columns")
     sc_rankA_off = sum(x[0] for x in chosen_off)
     require(sc_low_off == sc_match3_off and sc_rankA_off > sc_match3_off and skipped_off == [(3, 0)],
             "off-diagonal (U-V)^3 strictly separates match3 from rankA")
@@ -452,18 +499,48 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
         require(sum(c * U_entry(row, lab) for (lab, c) in diff_kern) == 0,
                 "(U1 - U2)^3 annihilates equal-weight box")
 
-    # (d) Product-ideal kernel U(U - 1) when y0 > K*theta:
-    #     m=1, K=2, v0=1/2, w1=5, theta=1/5, H=25 => w1*beta < 5 forces beta=0 ONLY, r in 0..49 (M=100),
-    #     y0 = (lam*K*theta/(nu*v0))^(1/2) > 1/2 > 2/5 = K*theta;
-    #     U(U-1) = U^2 - U lies in exact kernel J_25 and caps b <= 1 while low-100 uses b = 2!
+    # (d) Finite product-ideal relation U(U - 1) at H=25 (and failure at H=26):
+    #     m=1, K=2, v0=1/2, w1=5, theta=1/5, H=25 => w1*beta < 5 forces beta=0 ONLY, r in 0..49 (M=100).
+    #     At H=26, row (0, 0, (1,)) enters and evaluates d/dU (U^2 - U)|_{U=0} = -1 != 0.
     rows_prod = [(j, r, (0,)) for r in range(50) for j in range(2)]
     prod_kern = [(((2,), 0), Q(1)), (((1,), 0), Q(-1))]
     for row in rows_prod:
         require(sum(c * U_entry(row, lab) for (lab, c) in prod_kern) == 0,
-                "U(U-1) lies in exact product-ideal kernel when y0 > K*theta")
+                "U(U-1) lies in exact product-ideal kernel at H=25")
+    val_h26 = sum(c * U_entry((0, 0, (1,)), lab) for (lab, c) in prod_kern)
+    require(val_h26 == Q(-1), "U(U-1) ceases to lie in J_H once H > 25")
     labs_prod = sorted((nu_1 * 5 * b + lam_1 * l, (b,), l) for b in range(6) for l in range(80))
     bmax_low_prod = max(b[0] for (_, b, _) in labs_prod[:100])
-    require(bmax_low_prod >= 2, "S_low exceeds product-ideal cap b <= 1 when y0 > K*theta")
+    require(bmax_low_prod >= 2, "S_low(25) uses b >= 2 creating linear dependence modulo U(U-1)")
+
+    # 2b. Blocker 1 checks: corrected mixed-quality normalization y_0^{m+1} = lam*K*theta^m/(v_0*g)
+    #     (i) Referee m=10 counterexample to erroneous g^m normalization:
+    #         m=10, homogeneous nu=3/2, theta=9/10, K=40, v0=1, w0=1/100.
+    m_c1, nu_c1, th_c1, K_c1, v0_c1, w0_c1 = 10, Q(3, 2), Q(9, 10), 40, Q(1), Q(1, 100)
+    rho_c1 = K_c1 * w0_c1 * (th_c1 ** m_c1) / v0_c1
+    require(rho_c1 < 1, "m=10 normalization counterexample satisfies rho < 1")
+    require(lam_hi * K_c1 / v0_c1 < th_c1 * (nu_c1 ** m_c1),
+            "old g^m formula falsely places y0 < theta at m=10")
+    margin_a0 = -1 + lam_lo * K_c1 / ((m_c1 + 2) * v0_c1)
+    if negative_mode == "g1-wrong-gnorm":
+        require(margin_a0 < 0, "old g^m normalization fails at m=10")
+    require(margin_a0 > 0 and lam_lo * K_c1 / v0_c1 > nu_c1 * th_c1,
+            "corrected normalization certifies y0 > theta and positive a*=0 margin at m=10")
+
+    #     (ii) Phase 88 §3 + History D2 balanced mixed-quality cutoff failure:
+    #          theta*nu_max > z = g*y_0 > nu_min, verified via exact 2(m+1)-th powers!
+    for (d_p88, m_p88) in ((10, 1000), (20, 2000)):
+        t_p = Q(1, 100 * d_p88)
+        nu_min_p, nu_max_p = 1 + 95 * t_p, 1 + 105 * t_p
+        th_p = (1 - t_p + 2 * t_p * t_p) ** 2 + t_p * t_p
+        P_p = 1 - t_p + t_p * t_p
+        # z^{2(m+1)} = (nu_min*nu_max)^m * (lam/2)^2 * P^{2m}
+        z_hi_pow = ((nu_min_p * nu_max_p) ** m_p88) * ((lam_hi / 2) ** 2) * (P_p ** (2 * m_p88))
+        z_lo_pow = ((nu_min_p * nu_max_p) ** m_p88) * ((lam_lo / 2) ** 2) * (P_p ** (2 * m_p88))
+        require(z_hi_pow < (th_p * nu_max_p) ** (2 * (m_p88 + 1)),
+                "Phase 88 + History D2 has theta*nu_max > z (misses forced heavy-quality j=0 labels)")
+        require(z_lo_pow > nu_min_p ** (2 * (m_p88 + 1)),
+                "Phase 88 + History D2 has z > nu_min (includes light-quality zero-B-row labels)")
 
     # Layer 3a vs 3b (Algebraic rank of A vs Simultaneous rank of A and B):
     # On rows_8 (M=8) with w0=1, ws=(2, 3), H=6, N_col=23:
@@ -507,8 +584,9 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
     require(nz_l4 == 30 and sum_l4 == 0,
             "30 simultaneous full-rank label pairs cancel identically in C(1,1)")
 
-    # 3. Exact Full-Rank Counterfamilies & Asymptotic Collapse:
+    # 3. Exact Full-Rank Counterfamilies & Finite Mixed-Quality Check:
     # (a) Confluent Hermite-Vandermonde basis S_1(H) for m=2, K=3, v0=2, ws=(2, 3), theta=1/2, H=6:
+    #     Verify block LOWER-triangular form when both beta and b are ordered by decreasing total degree.
     rows_hv = []
     beta_smax = {}
     for beta in gen_simplex_tuples((Q(2), Q(3)), Q(3), strict=True):
@@ -519,8 +597,17 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
                 rows_hv.append((j, r, beta))
             r += 1
         beta_smax[beta] = r
-    S_hv = [(beta, l) for beta, sm in sorted(beta_smax.items()) for l in range(3 * sm)]
-    det_hv = abs(det_fraction([[U_entry(row, lab) for lab in S_hv] for row in rows_hv]))
+    betas_desc = sorted(beta_smax.keys(), key=lambda b: (-sum(b), b))
+    rows_hv_ord = [row for beta in betas_desc for row in rows_hv if row[2] == beta]
+    S_hv = [(beta, l) for beta in betas_desc for l in range(3 * beta_smax[beta])]
+    # Check block lower-triangularity: for block_idx(row) < block_idx(col), U_entry == 0.
+    block_of_beta = {beta: idx for idx, beta in enumerate(betas_desc)}
+    for row in rows_hv_ord:
+        for lab in S_hv:
+            if block_of_beta[row[2]] < block_of_beta[lab[0]]:
+                require(U_entry(row, lab) == 0,
+                        "decreasing total degree yields block lower-triangular U on S_1(H)")
+    det_hv = abs(det_fraction([[U_entry(row, lab) for lab in S_hv] for row in rows_hv_ord]))
     # Exact Vandermonde-Hermite formula: prod_beta (prod_{0<=j1<j2<3} (j2-j1))^(smax^2) = prod_beta 2^(smax^2)
     expected_hv = 1
     for sm in beta_smax.values():
@@ -542,11 +629,9 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
         ]
         require(det_fraction(mat_sh) == 1, "shifted order-ideal binomial determinant equals 1")
 
-    # (c) Exact mixed-quality simultaneous full-rank collapse on S_low(H) in separated-weight regime
-    #     with BOTH coordinates beta_1 and beta_2 active:
-    #     m=2, K=4, v0=1, w0=1/2, ws=(2, 4), theta=1/2, H=9 => rho = 4*(1/2)*(1/4)/1 = 1/2,
-    #     M = 64, N_col = 79, y0 > theta and w1 > v0, tested for BOTH mixed quality pairs:
-    #     CC-97 style (1095/1000, 1105/1000) and asymmetric (105/100, 140/100)!
+    # (c) Finite mixed-quality simultaneous full-rank certificate on S_low(9) (w2/w1 = 2):
+    #     m=2, K=4, v0=1, w0=1/2, ws=(2, 4), theta=1/2, H=9 => rho=1/2, M=64, N_col=79.
+    #     Certified over the exact enclosure [lam_lo, lam_hi] of (ln 2)/2 and all of N_0^2 x N_0!
     rows_mix = []
     for beta in gen_simplex_tuples((Q(2), Q(4)), Q(9, 2), strict=True):
         wb = 2 * beta[0] + 4 * beta[1]
@@ -562,28 +647,55 @@ def check_g1_mixed_minors(lo, hi, negative_mode):
         while Q(h, 2) + wa <= 9:
             cols_mix.append((h, alpha))
             h += 1
-    require(len(rows_mix) == 64 and len(cols_mix) == 79, "mixed-quality collapse dimensions")
+    require(len(rows_mix) == 64 and len(cols_mix) == 79, "mixed-quality finite certificate dimensions")
     require(any(beta[0] > 0 for (_, _, beta) in rows_mix)
             and any(beta[1] > 0 for (_, _, beta) in rows_mix),
             "both coordinates active in rows_mix")
     bs_mix = gen_simplex_tuples((Q(2), Q(4)), Q(9), strict=False)
     for nu_pair in ((Q(1095, 1000), Q(1105, 1000)), (Q(105, 100), Q(140, 100))):
-        labs_mix = sorted(
-            (nu_pair[0] * 2 * b[0] + nu_pair[1] * 4 * b[1] + lam_1 * l, b, l)
+        labs_lo = sorted(
+            (nu_pair[0] * 2 * b[0] + nu_pair[1] * 4 * b[1] + lam_lo * l, b, l)
             for b in bs_mix for l in range(25)
         )
-        S_low_mix = [(b, l) for (_, b, l) in labs_mix[:64]]
+        labs_hi = sorted(
+            (nu_pair[0] * 2 * b[0] + nu_pair[1] * 4 * b[1] + lam_hi * l, b, l)
+            for b in bs_mix for l in range(25)
+        )
+        S_lo_set = {(b, l) for (_, b, l) in labs_lo[:64]}
+        S_hi_set = {(b, l) for (_, b, l) in labs_hi[:64]}
+        require(S_lo_set == S_hi_set and len(S_lo_set) == 64,
+                "top-64 mixed-quality set agrees at both endpoints of (ln 2)/2 enclosure")
+        # Since scores are affine and nondecreasing in lam, max_{x in S} sc(x; lam_hi) < min_{y not in S} sc(y; lam_lo)
+        # certifies S_low(9) identically for true lambda = (ln 2)/2!
+        tau_64_hi = max(sc for (sc, b, l) in labs_hi if (b, l) in S_lo_set)
+        next_65_lo = min(sc for (sc, b, l) in labs_lo if (b, l) not in S_lo_set)
+        require(tau_64_hi < next_65_lo,
+                "strict cutoff separation certifies S_low(9) across true (ln 2)/2 enclosure")
+        # Box exhaustiveness over all of N_0^2 x N_0: any b with 2*b1+4*b2 > 9 has 2*b1+4*b2 >= 10,
+        # and any l >= 25 costs >= 25*lam_lo; both strictly exceed tau_64_hi (< 8).
+        require(tau_64_hi < 8 and min(nu_pair) * 10 > tau_64_hi and 25 * lam_lo > tau_64_hi,
+                "finite search box exhausts all labels of N_0^2 x N_0 for true S_low(9)")
+        S_low_mix = [(b, l) for (_, b, l) in labs_lo[:64]]
         above_th = sum(1 for (b, _) in S_low_mix if 2 * b[0] + 4 * b[1] >= Q(9, 2))
         require(above_th >= 6, "S_low_mix uses genuinely dilated labels above theta*H")
         rk_U_mix = rank_fraction([[U_entry(row, lab) for lab in S_low_mix] for row in rows_mix])
         rk_B_mix = rank_fraction([[B_entry(lab, col) for col in cols_mix] for lab in S_low_mix])
         require(rk_U_mix == 64 and rk_B_mix == 64,
-                "mixed-quality S_low achieves exact simultaneous full rank in A and B (gap=0)")
+                "finite H=9 mixed-quality S_low achieves simultaneous full rank in A and B")
+
+    # (d) Major 2 check: exact integer-side incidence failure of continuum dilation (b,l)=(gamma*beta, gamma^{-m}*s)
+    #     on persistent region (1 - gamma^{-m})*s < (gamma - 1)*|beta| (including all s=0, beta!=0).
+    gamma_test = Q(3, 2)
+    m_test = 2
+    for (s_int, beta_sum) in ((0, 1), (1, 2)):
+        require((1 - gamma_test ** (-m_test)) * s_int < (gamma_test - 1) * beta_sum,
+                "continuum dilation violates l + |b| - |beta| <= s on persistent cone")
 
     return (
-        f"g1_mixed_minors: u_basis_rescaling=PASS collinear_rk={rk_col}/3 "
-        f"offdiag_skip={skipped_off} AB_sep_rkB={rk_B_sep}/8 l4_cancel={nz_l4}->0 "
-        f"hv_det={det_hv} shifted_det=1 mix_Slow_rkAB=64/64(gap=0)"
+        f"g1_mixed_minors: u_basis_rescaling=PASS l12_48row={sc_low_48}<{sc_match3_48} "
+        f"collinear_rk={rk_col}/3 offdiag_skip={skipped_off} AB_sep_rkB={rk_B_sep}/8 "
+        f"l4_cancel={nz_l4}->0 p88_mix_fail=PASS hv_det={det_hv} shifted_det=1 "
+        f"fin_H9_rkAB=64/64"
     )
 
 
@@ -730,11 +842,12 @@ def check_g2_crossbase(lo, hi, negative_mode):
                 "x_wit realizes all 4 synchronized binary and ternary zero runs")
         require(q * e3 - r * e2 == j_res, "x_wit realizes exact varying signed residue j_i")
 
-    # 4. Exact integer verification of Theorem 3.1 (p-fold boxcar convolution Fourier elimination)
-    #    at (alpha=1/5, k=3) and (alpha=1/10, k=6):
-    #    Verify: (i) (1+alpha)^k < 2, (ii) binary/ternary non-overlap 2*U_i*2^{m_i} < 2^{m_{i+1}-1}
-    #    and 2*V_i*3^{n_i} < 3^{n_{i+1}-1}, (iii) exact 2-adic/3-adic elimination 2^{m_1}*3^{n_1} > sum_{i} U_i*2^{m_i},
-    #    (iv) high-frequency tail < (1/2) * main term!
+    # 4. Exact integer verification of Theorem 3.1 (p-fold boxcar convolution on restricted sub-boxes
+    #    B'_{m_i} = [0, 1/8 * 2^{-L2}), T'_{m_i} = [1/2 * 3^{-L3}, 3^{-L3})) at (alpha=1/5, k=3) and (alpha=1/10, k=6):
+    #    Verify: (i) (1+alpha)^k < 2 and p = 4*k*m_k >= 4, (ii) exact integral cutoffs U2 = 8*p*2^{L2}, U3 = 2*p*3^{L3}
+    #    with binary/ternary non-overlap, (iii) exact 2-adic/3-adic elimination 2^{m_1}*3^{n_1} > sum_i U2_i*2^{m_i},
+    #    (iv) high-frequency tail (k/2)*16^k*3^{-p} < (1/2)*(4*p)^{-2k}*prod(2^{-L2}*3^{-L3}),
+    #    (v) positive & strictly increasing Bezout residues 1 <= (1/4)*q_i^{1-a} < Delta_i < 9*q_i^{1-a}!
     fourier_ok = 0
     for (a_num, a_den, scales) in (
         (1, 5, (300, 380, 476)),
@@ -744,35 +857,48 @@ def check_g2_crossbase(lo, hi, negative_mode):
         require((a_den + a_num) ** k_cnt < 2 * (a_den ** k_cnt), "(1+alpha)^k < 2")
         mk = scales[-1]
         p_ord = 4 * k_cnt * mk
+        require(p_ord >= 4, "boxcar convolution order p >= 4")
         L2s = [(a_num * m) // a_den for m in scales]
         ns_rs = [n_of_m(m) for m in scales]
         L3s = [(a_num * n) // a_den for (n, _) in ns_rs]
-        U2s = [p_ord * (1 << L2) + 1 for L2 in L2s]
-        U3s = [p_ord * (3 ** L3) + 1 for L3 in L3s]
+        U2s = [8 * p_ord * (1 << L2) for L2 in L2s]
+        U3s = [2 * p_ord * (3 ** L3) for L3 in L3s]
         # Strict non-overlap: sum_{i<=j} U2_i * 2^{m_i} < 2^{m_{j+1} - 1}
         for j_idx in range(k_cnt - 1):
             lhs2 = sum(U2s[i] << scales[i] for i in range(j_idx + 1))
             rhs2 = 1 << (scales[j_idx + 1] - 1)
-            require(lhs2 < rhs2, "binary Fourier non-overlap")
+            require(lhs2 < rhs2, "binary Fourier non-overlap on restricted sub-boxes")
             lhs3 = sum(U3s[i] * ns_rs[i][1] for i in range(j_idx + 1))
             rhs3 = ns_rs[j_idx + 1][1] // 3
-            require(lhs3 < rhs3, "ternary Fourier non-overlap")
+            require(lhs3 < rhs3, "ternary Fourier non-overlap on restricted sub-boxes")
         # Exact 2-adic/3-adic elimination: 2^{m_1} * 3^{n_1} > sum_{i} U2_i * 2^{m_i}
         max_A = sum(U2s[i] << scales[i] for i in range(k_cnt))
         div_prod = (1 << scales[0]) * ns_rs[0][1]
         require(div_prod > max_A, "exact 2-adic/3-adic zero cross-term elimination")
-        # High-frequency tail bound: 2*k * 4^{2k-1} * 3^{-p} < (1/2) * p^{-2k} * prod 2^{-L2} * 3^{-L3}
-        # Cross-multiply exact integers:
-        # 4*k * 4^{2k-1} * p^{2k} * prod(2^{L2} * 3^{L3}) < 3^p
+        # High-frequency tail bound: (k/2)*16^k*3^{-p} < (1/2)*(4*p)^{-2k}*prod 2^{-L2}*3^{-L3}
+        # Cross-multiply exact integers: k * 16^k * (4*p)^{2k} * prod(2^{L2} * 3^{L3}) < 3^p
         prod_eps_inv = 1
         for L2, L3 in zip(L2s, L3s):
             prod_eps_inv *= (1 << L2) * (3 ** L3)
-        lhs_tail = (4 * k_cnt) * (4 ** (2 * k_cnt - 1)) * (p_ord ** (2 * k_cnt)) * prod_eps_inv
+        lhs_tail = k_cnt * (16 ** k_cnt) * ((4 * p_ord) ** (2 * k_cnt)) * prod_eps_inv
         rhs_tail = 3 ** p_ord
         require(lhs_tail < rhs_tail, "exact p-fold convolution tail strictly below half main term")
+        # Positive & strictly increasing Bezout residues: (1/4)*q_1^{1-a} >= 1 and (1/4)*q_{i+1}^{1-a} > 9*q_i^{1-a}
+        require((1 << ((a_den - a_num) * scales[0])) >= (4 ** a_den),
+                "restricted sub-boxes force positive Bezout residue >= 1")
+        for i_idx in range(k_cnt - 1):
+            require((1 << ((a_den - a_num) * (scales[i_idx + 1] - scales[i_idx]))) > (36 ** a_den),
+                    "restricted sub-boxes force strictly increasing Bezout residues")
         fourier_ok += 1
 
-    # 5. Exact Beta-Slice Truncated-Mean Identity & Uniform 1/(10*sqrt(m)) Obstruction (Theorem 3.2):
+    # 5. Exact Beta-Slice Truncated-Mean Identity, Balanced Loss, Counterexamples & Cost-Inclusive Proof (Theorem 3.2):
+    # (a) Exact half-point CDF identity P(Beta(k, k+2) <= 1/2) == 1/2 + C(2k+1, k) * 2^{-(2k+1)} (Minor 1)
+    for k_half in range(1, 11):
+        cdf_half = beta_cdf_exact(k_half, k_half, Q(1, 2))
+        expected_half = Q(1, 2) + Q(math.comb(2 * k_half + 1, k_half), 1 << (2 * k_half + 1))
+        require(cdf_half == expected_half, "exact half-point Beta CDF symmetry identity")
+    require(beta_cdf_exact(1, 1, Q(1, 2)) == Q(7, 8), "k=1 half-point Beta(1,3) CDF equals 7/8")
+
     beta_checked = 0
     for m in (2, 4, 6, 8, 10, 12, 20):
         p = m // 2
@@ -808,10 +934,54 @@ def check_g2_crossbase(lo, hi, negative_mode):
         require(1 - 2 * a2_hi > 1 - a1_lo, "balanced mixed-radix loss strictly exceeds one-radix loss")
         beta_checked += 1
 
+    # (b) Major 4 referee counterexample: unbalanced m=4, p=1, t=3, q*=10^{-12}
+    #     P(Beta(3,3) <= 10^{-5}) < 10^{-12} => u_{3,*} > 10^{-5},
+    #     whereas balanced bound 1 - sqrt(1 - sqrt(6)*10^{-6}) < 3*10^{-6}.
+    q_unb = Q(1, 10 ** 12)
+    cdf_unb = beta_cdf_exact(3, 1, Q(1, 10 ** 5))
+    if negative_mode == "g2-unbalanced-beta":
+        require(cdf_unb >= q_unb, "unbalanced Beta(3,3) exceeds balanced bound")
+    require(cdf_unb < q_unb and (Q(6, 10 ** 6) - Q(9, 10 ** 12)) ** 2 > Q(6, 10 ** 12),
+            "Major 4: unbalanced Beta(3,3) refutes applying balanced Part 3 without p=t")
+
+    # (c) Blocker 2 referee counterexample to cost-free dimension inference:
+    #     m=d even, K=w0=2, rho=theta=1/2, v0=8*2^{-m}, nu=1+1/d, q*=1/4 => cost-free LHS > 0 (tends to 1/2).
+    lam_lo = lo / 2
+    for m_cf in (20, 30):
+        k_cf = m_cf // 2
+        nu_cf = Q(m_cf + 1, m_cf)
+        K_cf, w0_cf, rho_cf, th_cf = 2, 2, Q(1, 2), Q(1, 2)
+        v0_cf = Q(8, 1 << m_cf)
+        require(K_cf * w0_cf * (th_cf ** m_cf) / v0_cf == rho_cf and rho_cf / K_cf == Q(1, 4),
+                "Blocker 2 cost-free counterexample satisfies volume relation and q*=1/4")
+        u_lo, u_hi = Q(0), Q(1, 2)
+        for _ in range(30):
+            u_mid = (u_lo + u_hi) / 2
+            if beta_cdf_exact(k_cf, k_cf, u_mid) < Q(1, 4):
+                u_lo = u_mid
+            else:
+                u_hi = u_mid
+        a2_cf_lo, _ = beta_trunc_mean_exact(k_cf, k_cf, u_lo)
+        y0_cf_lo = Q(85, 100)
+        require(y0_cf_lo ** (m_cf + 1) < lam_lo * rho_cf / (nu_cf * w0_cf),
+                "certified rational lower bound on y0 in cost-free counterexample")
+        lhs_cf_lo = 2 * a2_cf_lo + nu_cf * y0_cf_lo - 1 - nu_cf * th_cf * Q(m_cf, m_cf + 2)
+        require(lhs_cf_lo > 0, "Blocker 2: cost-free mixed inequality passes at m=d")
+
+    # (d) Exact sum-of-squares and integer step in cost-inclusive Theorem 3.2 Part 4:
+    #     9*x^3 - 9*x^2 + x + 1 == 9*x*(x - 2/3)^2 + 3*(x - 1/2)^2 + 1/4 > 0, and 2*53^2 < 75^2 (1/sqrt(2)-2/3 > 1/25).
+    for num_x in range(0, 21):
+        xv = Q(num_x, 20)
+        poly_lhs = 9 * (xv ** 3) - 9 * (xv ** 2) + xv + 1
+        poly_sos = 9 * xv * ((xv - Q(2, 3)) ** 2) + 3 * ((xv - Q(1, 2)) ** 2) + Q(1, 4)
+        require(poly_lhs == poly_sos and poly_lhs > 0,
+                "sum-of-squares identity certifies x*(1-x) < (1/3)*sqrt(1-x^2)")
+    require(2 * (53 ** 2) < 75 ** 2, "integer check 1/sqrt(2) - 2/3 > 1/25")
+
     return (
         f"g2_crossbase: ln2_bezout_120_min={min_abs_delta} coupling={coupling_checks} "
         f"chain4_m={[r[0] for r in chain_records]} fourier_exact={fourier_ok} "
-        f"beta_obstruction={beta_checked}/7"
+        f"beta_obstruction={beta_checked}/7 unb_refute=PASS cf_refute=PASS"
     )
 
 
@@ -928,8 +1098,10 @@ def main(argv):
         allowed = {
             "incomplete-wait",
             "g1-collinear-rank",
+            "g1-wrong-gnorm",
             "g2-reversed-weight",
             "g2-beta-no-loss",
+            "g2-unbalanced-beta",
             "control-linear-onset",
         }
         if negative_mode not in allowed:
