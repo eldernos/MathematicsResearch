@@ -1,0 +1,7 @@
+actual m=3 greedy=012 guarded=201 cap=3 threat=1/2 margin=1/162
+greedy upper error=35938409/30993639120 guarded gap>=4976256961/216955473840
+actual mesh indices 0..5 checked at 24 shell joins (including width changes)
+toy cancellation, shrinking partials, third variable, unborn label and pole passed
+toy exact margin rejected, saved bounds checked at 36 descendant vertices
+toy syntax, constants, zero polynomials and malformed codes passed
+toy minimum denominators matched enumeration on 4950 closed intervals
