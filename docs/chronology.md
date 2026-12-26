@@ -1163,7 +1163,7 @@ All-qualities sparse and normal histories, calibrated arithmetic persistence, th
 
 Exact 16-digit binary Champernowne lower-limit enclosure below 1/3 (and kernel-verified Lean enclosure plus base-3 sign change), a computable algebraically independent normal field with effective exponent two, and a same-selector Lean theorem combining all-degree normality with rational-image exponent two.
 
-[notes/phase90](../notes/phase90) · [reviews/phase90](../reviews/phase90)
+[notes/phase90](../notes/phase90) · [reviews/phase90](../reviews/phase90) · [receipt Verification.md](../reviews/phase90/Verification.md)
 
 **Results:** [CC-98](results.md#cc-98) · [GF-645](results.md#gf-645) · [GF-646](results.md#gf-646) · [GF-647](results.md#gf-647) · [GF-648](results.md#gf-648) · [GF-649](results.md#gf-649) · [LS-82](results.md#ls-82) · [LS-83](results.md#ls-83)
 
