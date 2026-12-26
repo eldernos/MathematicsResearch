@@ -35,7 +35,7 @@ C(t,z)=c_t(z)+C(t,Sz)/2,\qquad
 P(t,z)=K(t,z)+P(St,z)/2.
 ~~~
 
-The original parameters in the costs stay fixed. A single continuation $A(St,Sz)/2$ would, for example, vanish at $t=1/2,z=1/4$. The actual continuation there is $3/8$.
+The original parameters in the costs stay fixed. A single diagonal continuation $A(St,Sz)/2$ would, for example, equal $A(0,1/2)/2 = T(1/2)/2 = 1/4$ at $t=1/2,z=1/4$. The actual continuation there is $3/8$.
 
 ## Vertices and one-sided slopes
 

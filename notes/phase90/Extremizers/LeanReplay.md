@@ -7,7 +7,7 @@ the suprema on the unit interval. The proof of
 $199/1000 < M < 1/3$. Neither the sharper Python certificate nor the
 asymptotic transfer in GF-639 is part of this Lean statement.
 
-The source was developed against dispatch `6ddaf2dff7c50c38bd9c5365b4f971c10c441111`.
+The source was developed against worktree base `6ddaf2dff7c50c38bd9c5365b4f971c10c441111` (descending from Phase 90 dispatch `ab432f5417bc4a3bdcd9e9bd69131ad7add4cfb5`).
 For this isolated module replay on Hail, the prepared checkout was cloned
 at `93ec81ed9aeebbcb9f2ee967a2321b768f01966c`, its dependency cache
 was copied, and the module was added. It imports only Mathlib. This
