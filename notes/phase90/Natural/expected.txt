@@ -1,9 +1,10 @@
 primes=70 max_p=349 crossings=7->11,97->101 valuations_ok=True
-d=1 hits_G=0 hits_Ghat=0; d=77 hit=(67,331) miss=(68,337); d=14121 hits=(25,97),(26,101) miss=(27,103)
+coverage: 1step=545 p_div_d=1 2step_zy=535 adj_cmp=1
+d=1 hits_G=0 hits_Ghat=0; d=77 hit=(67,331) miss=(68,337); d=14121 identical_hits=(25,97),(26,101) miss=(27,103)
 p=101 d=1 deletion: G_26(2-omit)=9/9591 G_hat(2-omit)=0/9600 G_hat(3-omit)=8 first_pass_t=1 fail_t=9
 p=193 adj(A_44 cap G_43) 2->3 omit hits: d=1:0->6 d=3:0->2 d=7:0->4 d=9:0->6 d=11:0->7
-ThmC crossing(97,101) r=2 d=1 omit=[79, 83, 89] e_nonzero=False pass_lifts=6
-ThmC intra(191,193) r=2 omit=[173, 179, 181] e_nonzero=True pass_lifts=d=1:5 d=3:2 d=7:4 d=9:4 d=11:6
-ThmC intra(61,67,71) r=3 d=1 omit=[43, 47, 53, 59] e_nonzero=True pass_lifts=6
-ThmC G_hat crossing(97,101) r=2 d=1 omit=[73, 79, 83, 89] e_nonzero=True pass_lifts=36
-d_vs_rad_ok=True pullback_redundancy_ok=True negative_controls_ok=True
+ThmC crossing(97,101) r=2 d=1 omit=[79, 83, 89] e_nonzero=False pass_lifts=6 nowrap_fail_lifts=4
+ThmC intra(191,193) r=2 omit=[173, 179, 181] e_nonzero=True pass/nowrap_fail=d=1:5/6 d=3:2/1 d=7:4/4 d=9:4/5 d=11:6/6
+ThmC intra(61,67,71) r=3 d=1 omit=[43, 47, 53, 59] e_nonzero=True pass_lifts=6 nowrap_fail_lifts=6
+ThmC G_hat crossing(97,101) r=2 d=1 omit=[73, 79, 83, 89] e_nonzero=True pass_lifts=36 nowrap_fail_lifts=40
+d_vs_rad_ok=True pullback_z_val_ok=True b1_b2_m1_m2_controls_ok=True
