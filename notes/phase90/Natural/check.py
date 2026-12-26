@@ -664,13 +664,17 @@ def check_negative_controls(states):
     # 6b. k_{i_0} < h + 1 makes z_{i_0}(x) nonintegral (d=1, h=2, i_0=6, M=0, K=0)
     z6_b1b = Fraction(-N_hat6, 10)  # 10^(k_6 - 1 - h) = 10^(-1)
     require(z6_b1b == Fraction(-160831031, 10) and z6_b1b.denominator == 10, "B1b nonintegral z_6")
-    # 6c. Transition INTO i_0 fails when p_{i_0} | d (d=13, i_0=6, M=0, K=0)
-    L5_13, L6_13 = lcm(st5["D"], 13), lcm(st6["D"], 13)
-    require(L5_13 == L6_13 == 3003, "B1c L_6 == L_5 == 3003")
-    y5_b1c = -(((L5_13 // st5["D"]) * st5["I"]) // (10 ** (2 * st5["k"] - 1)))
-    y6_b1c = -(((L6_13 // st6["D"]) * st6["I"]) // (10 ** (2 * st6["k"] - 1)))
-    rhs_b1c = 13 * (10 ** (2 * st5["k"] - st6["k"])) * y5_b1c - L5_13
-    require(rhs_b1c == 13 * y6_b1c and rhs_b1c != y6_b1c, "B1c transition into i_0 fails")
+    # 6c. Admissible anchor with p_{i_0} | d: d=103, h=2, i_0=27, M=0, K=0 (transition INTO i_0 fails)
+    st26_a, st27_a = states[25], states[26]
+    h_b1c = 2
+    require(10 ** (h_b1c + 1) > 9 * 103 and st27_a["k"] >= h_b1c + 1, "B1c d=103 h=2 admissible")
+    require(st27_a["S"] - 2 * st27_a["k"] + 1 > 0, "B1c m_hat_{27} > M=0")
+    L26_103, L27_103 = lcm(st26_a["D"], 103), lcm(st27_a["D"], 103)
+    require(L26_103 == L27_103, "B1c L_27 == L_26")
+    y26_b1c = -(((L26_103 // st26_a["D"]) * st26_a["I"]) // (10 ** (2 * st26_a["k"] - 1)))
+    y27_b1c = -(((L27_103 // st27_a["D"]) * st27_a["I"]) // (10 ** (2 * st27_a["k"] - 1)))
+    rhs_b1c = 103 * (10 ** (2 * st26_a["k"] - st27_a["k"])) * y26_b1c - L26_103
+    require(y27_b1c != 0 and rhs_b1c == 103 * y27_b1c and rhs_b1c != y27_b1c, "B1c transition into i_0=27 fails")
 
     # 7. B2 negative control: exact wraparound witness at i=26, r=2, d=1, h=0, t=5836 (alpha=76036)
     G_b2 = 79 * 83 * 89
@@ -727,7 +731,24 @@ def main():
     obs = check_deletion_control_and_obstruction(states)
     check_negative_controls(states)
 
-    # Verify d = 1 has zero hits across all 70 primes on both G_i and G_hat_i
+    # Sweep all 45 positive integers d <= 111 coprime to 10 at minimal height for true adjacent cleared hits
+    d_45 = [d for d in range(1, 112) if gcd(d, 10) == 1]
+    require(len(d_45) == 45, "45 values of d <= 111 coprime to 10")
+    adj_cleared_45 = 0
+    for d in d_45:
+        h = min_height(d)
+        prev_hit = False
+        for idx, st in enumerate(states, start=1):
+            if idx >= 4 and st["k"] >= h + 1:
+                cur_hit = grid_hit(st["V"], st["S"], d, st["start"] - h) is not None
+                if prev_hit and cur_hit:
+                    adj_cleared_45 += 1
+                prev_hit = cur_hit
+            else:
+                prev_hit = False
+    require(adj_cleared_45 == 0, "zero true adjacent cleared hits across all 45 d <= 111")
+
+    # Verify d = 1 has zero hits across G_i (1..70) and G_hat_i (4..70)
     require(hits_by_d[1] == ([], []), "d=1 zero hits through p=349")
     # Verify d = 77 hit at p_67 = 331 (k = h+1 = 3) and subsequent miss at p_68 = 337
     require((67, 331) in hits_by_d[77][0] and (68, 337) not in hits_by_d[77][0], "d=77 hit 331 then miss 337")
@@ -737,10 +758,11 @@ def main():
     require((27, 103) not in hits_by_d[14121][0], "d=14121 miss at 103")
 
     g26_h, g26_m, gh2_h, gh2_m, gh3_h, gh3_t0, gh3_tf = obs["p101_deletion"]
+    intra_e_nz = all(obs["c_intra_r2"][d][1] for d in (1, 3, 7, 9, 11))
     print("primes=70 max_p=349 crossings=7->11,97->101 valuations_ok=True")
     print(
         f"coverage: 1step={cov['one_step_regular']} p_div_d={cov['p_div_d_steps']} "
-        f"2step_zy={cov['two_step_checks']} adj_cmp={cov['adj_hit_comparisons']}"
+        f"2step_zy={cov['two_step_checks']} adj_cmp={cov['adj_hit_comparisons']} adj_cleared_scan_45={adj_cleared_45}"
     )
     print("d=1 hits_G=0 hits_Ghat=0; d=77 hit=(67,331) miss=(68,337); d=14121 identical_hits=(25,97),(26,101) miss=(27,103)")
     print(f"p=101 d=1 deletion: G_26(2-omit)={g26_h}/{g26_m} G_hat(2-omit)={gh2_h}/{gh2_m} G_hat(3-omit)={gh3_h} first_pass_t={gh3_t0} fail_t={gh3_tf}")
@@ -749,7 +771,7 @@ def main():
     om_c, nz_c, cnt_c, fcnt_c = obs["c_cross_r2_d1"]
     print(f"ThmC crossing(97,101) r=2 d=1 omit={om_c} e_nonzero={nz_c} pass_lifts={cnt_c} nowrap_fail_lifts={fcnt_c}")
     parts = [f"d={d}:{obs['c_intra_r2'][d][2]}/{obs['c_intra_r2'][d][3]}" for d in (1, 3, 7, 9, 11)]
-    print(f"ThmC intra(191,193) r=2 omit={obs['c_intra_r2'][1][0]} e_nonzero=True pass/nowrap_fail={' '.join(parts)}")
+    print(f"ThmC intra(191,193) r=2 omit={obs['c_intra_r2'][1][0]} e_nonzero={intra_e_nz} pass/nowrap_fail={' '.join(parts)}")
     om_3, nz_3, cnt_3, fcnt_3 = obs["c_r3_d1"]
     print(f"ThmC intra(61,67,71) r=3 d=1 omit={om_3} e_nonzero={nz_3} pass_lifts={cnt_3} nowrap_fail_lifts={fcnt_3}")
     om_g, nz_g, cnt_g, fcnt_g = obs["c_ghat_r2_d1"]
