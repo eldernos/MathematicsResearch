@@ -579,22 +579,35 @@ def run_symbolic_and_corrupt_tests():
     w2 = ("var", 2)
     r = lambda a, b=1: ("rat", a, b)
 
+    passed = 0
+
     # Disguised rationals (Case 1)
     e_one = ("add", ("div", w0, ("add", w0, w1)), ("div", w1, ("add", w0, w1)))
     e_third = ("div", ("add", w0, ("add", w0, w0)), ("mul", r(9), w0))
     H_val, kind = pair_hamming_distance(e_one, e_third, 2)
     check(kind == ("case1_both_rat", F(1), F(1, 3)) and H_val == F(1, 2), "case1 disguised rat")
+    passed += 1
 
-    # Rational non-dyadic pair (0, 1/(2^L - 1)) exact 1/L
+    # Rational non-dyadic pair (0, 1/(b^L - 1)) exact 1/L for (b, L) != (2, 1), and excluded (2, 1) -> 0
+    h_excl, _ = pair_hamming_distance(r(0), r(1, 1), 2)
+    check(h_excl == F(0), "excluded (b,L)=(2,1) gives H(0,1;2)=0")
+    passed += 1
     for L in (2, 3, 4, 5, 6):
         h_rat, _ = pair_hamming_distance(r(0), r(1, (1 << L) - 1), 2)
         check(h_rat == F(1, L), f"rational 1/(2^L-1) L={L}")
+        passed += 1
+    for L in (1, 2, 3):
+        h_rat3, _ = pair_hamming_distance(r(0), r(1, 3 ** L - 1), 3)
+        check(h_rat3 == F(1, L), f"rational 1/(3^L-1) L={L}")
+        passed += 1
 
     # One rational, one irrational (Case 2)
     H_val, kind = pair_hamming_distance(r(1, 3), w0, 2)
     check(kind == ("case2_one_rat", 0, F(1, 3)) and H_val == F(1, 2), "case2 binary")
+    passed += 1
     H_val3, _ = pair_hamming_distance(w0, r(1, 7), 3)
     check(H_val3 == F(2, 3), "case2 ternary")
+    passed += 1
 
     # Independent irrationals (Case 3)
     for pair in [
@@ -606,6 +619,7 @@ def run_symbolic_and_corrupt_tests():
         h2, k2 = pair_hamming_distance(pair[0], pair[1], 2)
         h3, _ = pair_hamming_distance(pair[0], pair[1], 3)
         check(k2 == ("case3_indep",) and h2 == F(1, 2) and h3 == F(2, 3), "case3 indep")
+        passed += 1
 
     # Dependent irrationals with repeated labels and removable poles (Case 4)
     # x = (w0^2 - w1^2)/(w0 - w1) = w0 + w1; y = 3*(w0 + w1)
@@ -613,6 +627,7 @@ def run_symbolic_and_corrupt_tests():
     y_3x = ("add", ("mul", r(3), w0), ("mul", r(3), w1))
     h_3x, k_3x = pair_hamming_distance(x_rem, y_3x, 2)
     check(k_3x == ("case4_dep_irr", 1, 3, F(0)) and h_3x == F(1, 3), "case4 removable pole 3x")
+    passed += 1
 
     # x = w0/(w0+w1), y = w1/(w0+w1) => y = -x + 1 => complementary in even base!
     x_f = ("div", w0, ("add", w0, w1))
@@ -621,6 +636,7 @@ def run_symbolic_and_corrupt_tests():
     h_comp3, _ = pair_hamming_distance(x_f, y_f, 3)
     check(k_comp == ("case4_dep_irr", 1, -1, F(1)), "case4 complementary relation")
     check(h_comp2 == F(1) and h_comp3 == F(2, 3), "case4 complementary base 2 vs 3")
+    passed += 1
 
     # Corrupt / undefined input rejections
     bad_exprs = [
@@ -663,7 +679,7 @@ def run_symbolic_and_corrupt_tests():
         else:
             raise ValueError("failed to reject invalid parameter")
 
-    print(f"symbolic_and_corrupt_tests passed=14 rejected_bad_exprs={rejected} rejected_bad_params={len(bad_param_calls)}")
+    print(f"symbolic_and_corrupt_tests passed={passed} rejected_bad_exprs={rejected} rejected_bad_params={len(bad_param_calls)}")
 
 
 def run_overlap_formula_and_extremal_tests():
@@ -720,9 +736,12 @@ def run_overlap_formula_and_extremal_tests():
                 b,
             )
         check(h_neg == target, f"negative witness b={b}")
-        # Global maximum H = 1 witness: x = w0, y = -(b-1)*w0
+        # Global maximum H = 1 witness: x = w0, y = -(b-1)*w0 (reduced coprime family, Cor 4.4(4))
         h_max, _ = pair_hamming_distance(w0, ("mul", r(-(b - 1)), w0), b)
         check(h_max == F(1), f"max H=1 witness b={b}")
+        # Negation y = -x: H = 1 in even bases (Cor 4.4(3)), 1 - 1/b in odd bases
+        h_neg_zero, _ = pair_hamming_distance(w0, ("neg", w0), b)
+        check(h_neg_zero == (F(1) if b % 2 == 0 else F(b - 1, b)), f"negation witness b={b}")
         # Shift y = b*x always has H = 1 - 1/b
         h_shift, _ = pair_hamming_distance(w0, ("mul", r(b), w0), b)
         check(h_shift == F(b - 1, b), f"y=bx witness b={b}")
@@ -856,29 +875,72 @@ def run_finite_tuple_polytope_tests():
 
 
 def run_c2_collatz_and_crossbase_tests():
-    # 1. Exact Collatz affine-state propagation with disjoint sparse forced-flip schedule s_k = P + k^2
+    # 1. Exact Collatz affine-state propagation with disjoint sparse forced-flip schedules:
+    #    ordinary C2 schedule s_k = P + k^2, and Tier 1 disjoint schedule s_k = P + k^2 + 1
+    #    (disjoint from square reservations r_j = P + j^2).
     P_prot = 4
     N_len = 40
-    flip_sites = {P_prot + k * k for k in range(1, 6)}  # {5, 8, 13, 20, 29}
+    res_sites = {P_prot + j * j for j in range(1, 6)}          # {5, 8, 13, 20, 29}
+    flip_sites_ord = {P_prot + k * k for k in range(1, 6)}     # {5, 8, 13, 20, 29}
+    flip_sites_t1 = {P_prot + k * k + 1 for k in range(1, 6)}  # {6, 9, 14, 21, 30}
+    check(flip_sites_t1.isdisjoint(res_sites), "Tier 1 forced flips must avoid square reservations")
     sources = {
         "zero": [0] * N_len,
+        "ones": [1] * N_len,
         "alt": [i & 1 for i in range(N_len)],
-        "pattern": [(i * i + i + 1) & 1 for i in range(N_len)],
+        "pattern": [((i // 2) + (i % 3)) & 1 for i in range(N_len)],
     }
-    for name, A_bits in sources.items():
-        B_bits = [1 - A_bits[i] if i in flip_sites else A_bits[i] for i in range(N_len)]
-        # Protected prefix preserved
-        check(B_bits[:P_prot] == A_bits[:P_prot], f"{name}: protected prefix")
-        # Exact forced mismatches at every s_k
-        diffs = {i for i in range(N_len) if A_bits[i] != B_bits[i]}
-        check(diffs == flip_sites, f"{name}: exact forced mismatch set")
-        # Run affine-state Collatz map for default (0,1) and shifted (5, 7)
-        for c_off, m_sl in ((0, 1), (5, 7)):
-            Y_bits, states = collatz_prefix_stream(B_bits, c=c_off, m=m_sl)
-            B_rec = collatz_inverse_from_parity(Y_bits, c=c_off, m=m_sl)
-            check(B_rec == B_bits, f"{name}: exact inverse recovery c={c_off} m={m_sl}")
-            # Final state M is m_sl * 3^(number of odd outputs)
-            check(states[-1][1] == m_sl * (3 ** sum(Y_bits)), f"{name}: exact slope growth")
+    for sched_name, flip_sites in (("ord", flip_sites_ord), ("tier1", flip_sites_t1)):
+        for name, A_bits in sources.items():
+            B_bits = [1 - A_bits[i] if i in flip_sites else A_bits[i] for i in range(N_len)]
+            # Protected prefix preserved
+            check(B_bits[:P_prot] == A_bits[:P_prot], f"{sched_name}/{name}: protected prefix")
+            # Exact forced mismatches at every s_k
+            diffs = {i for i in range(N_len) if A_bits[i] != B_bits[i]}
+            check(diffs == flip_sites, f"{sched_name}/{name}: exact forced mismatch set")
+            # Run affine-state Collatz map for default (0,1) and shifted (5, 7)
+            for c_off, m_sl in ((0, 1), (5, 7)):
+                Y_bits, states = collatz_prefix_stream(B_bits, c=c_off, m=m_sl)
+                B_rec = collatz_inverse_from_parity(Y_bits, c=c_off, m=m_sl)
+                check(B_rec == B_bits, f"{sched_name}/{name}: exact inverse recovery c={c_off} m={m_sl}")
+                # Final state M is m_sl * 3^(number of odd outputs)
+                check(states[-1][1] == m_sl * (3 ** sum(Y_bits)), f"{sched_name}/{name}: exact slope growth")
+
+    # 1b. Canonical vs raw Hamming distance control (Major 1):
+    #     A = 1^infinity represents x_A = 1 (canonical fractional tail 0^infinity),
+    #     while sparse-flipped B has canonical digits 1 outside flip_sites_ord.
+    A_ones = sources["ones"]
+    B_from_ones = [1 - A_ones[i] if i in flip_sites_ord else A_ones[i] for i in range(N_len)]
+    raw_diff = F(sum(1 for a, b in zip(A_ones, B_from_ones) if a != b), N_len)
+    x_A_canon = canonical_word(F(1), 2, N_len)  # (0, 0, ..., 0)
+    canon_diff = F(sum(1 for a, b in zip(x_A_canon, B_from_ones) if a != b), N_len)
+    check(raw_diff == F(len(flip_sites_ord), N_len) and canon_diff == 1 - raw_diff, "canonical vs raw mismatch control")
+
+    # 1c. Carry-indexing boundary control (Minor 5):
+    #     L = N = 1, x = .011_2 = 3/8, delta^+ = 2^-3 = 1/8 => x_1 = 1/2 = .100_2.
+    #     H_1(x, x_1; 2) = 1 while S^+ cap [0, 2) = empty and f_1(x; 1; 2) = 0; +1/N restores the bound.
+    x_carry = F(3, 8)
+    d_plus = F(1, 8)
+    x1_carry = x_carry + d_plus
+    d0_x = canonical_digit(x_carry, 2)
+    d0_x1 = canonical_digit(x1_carry, 2)
+    h1_carry = F(1 if d0_x != d0_x1 else 0, 1)
+    # Check exact carry recurrence c_{j+1} = floor({2^{j+1} x} + {2^{j+1} delta^+}) on j = 0..4
+    for j in range(5):
+        c_next = ((F(1 << (j + 1)) * x_carry) % 1 + (F(1 << (j + 1)) * d_plus) % 1)
+        c_bit = c_next.numerator // c_next.denominator
+        dj_x = canonical_digit(F(1 << j) * x_carry, 2)
+        dj_d = canonical_digit(F(1 << j) * d_plus, 2)
+        dj_x1 = canonical_digit(F(1 << j) * x1_carry, 2)
+        check(dj_x1 == ((dj_x + dj_d + c_bit) & 1), f"carry digit recurrence j={j}")
+    # Check exact borrow recurrence b_{j+1} = 1[{2^{j+1} x1} < {2^{j+1} delta^-}] on x1 - 1/8 = x
+    for j in range(5):
+        b_bit = 1 if ((F(1 << (j + 1)) * x1_carry) % 1 < (F(1 << (j + 1)) * d_plus) % 1) else 0
+        dj_x1 = canonical_digit(F(1 << j) * x1_carry, 2)
+        dj_d = canonical_digit(F(1 << j) * d_plus, 2)
+        dj_x = canonical_digit(F(1 << j) * x_carry, 2)
+        check(dj_x == ((dj_x1 - dj_d - b_bit) & 1), f"borrow digit recurrence j={j}")
+    check(h1_carry == F(1) and d0_x == 0 and h1_carry <= F(1, 1) + F(0), "carry boundary +1/N control")
 
     # 2. Cross-base determinism obstruction: exact full-period base-3 equidistribution of A / 2^n
     # Verifies ord_{2^n}(3) = 2^{n-2} and interval count error <= 2 for all L=1,2,3 ternary words.
@@ -912,8 +974,8 @@ def run_c2_collatz_and_crossbase_tests():
                     period_checks += 1
 
     print(
-        f"c2_collatz_and_crossbase sources={len(sources)} forced_flips={len(flip_sites)} "
-        f"N={N_len} base3_period_word_checks={period_checks}"
+        f"c2_collatz_and_crossbase sources={len(sources)} schedules=2 forced_flips={len(flip_sites_ord)} "
+        f"N={N_len} raw_vs_canon={raw_diff}:{canon_diff} base3_period_word_checks={period_checks}"
     )
 
 
