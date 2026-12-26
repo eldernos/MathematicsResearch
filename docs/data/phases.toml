@@ -2285,3 +2285,15 @@ folders = ["notes/phase89", "reviews/phase89"]
 receipts = ["reviews/phase89/Verification.md"]
 lean_modules = ["Phase89Certificate", "Phase89CertificateControls", "Phase89JointBin", "Phase89JointNormal", "Phase89JointPolynomial", "Phase89JointResidual", "Phase89JointWords", "Phase89Persistence", "Phase89PersistenceBinary", "Phase89SparseControls", "Phase89SparseDistance", "Phase89SparseParity"]
 results = ["CC-94", "CC-95", "CC-96", "CC-97", "GF-630", "GF-631", "GF-632", "GF-633", "GF-634", "GF-635", "GF-636", "GF-637", "GF-638", "GF-639", "GF-640", "GF-641", "GF-642", "GF-643", "GF-644", "LS-78", "LS-79", "LS-80", "LS-81"]
+
+[[phase]]
+key = "phase-90"
+kind = "phase"
+number = 90
+title = "Phase 90"
+headline = "Exact 16-digit binary Champernowne lower-limit enclosure below 1/3 (and kernel-verified Lean enclosure plus base-3 sign change), a computable algebraically independent normal field with effective exponent two, and a same-selector Lean theorem combining all-degree normality with rational-image exponent two."
+review = "review/phases/90.html"
+folders = ["notes/phase90", "reviews/phase90"]
+receipts = []
+lean_modules = ["Phase90GuardBridge", "Phase90GuardBudget", "Phase90GuardSpec", "Phase90GuardTheorem", "Phase90Profile"]
+results = ["CC-98", "GF-645", "GF-646", "GF-647", "GF-648", "GF-649", "LS-82", "LS-83"]

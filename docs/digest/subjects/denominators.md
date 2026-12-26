@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-149 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 100. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+150 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 101. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1199,3 +1199,11 @@ For Wallis-exponential sums approaching π/(2e), a least-residue bound detects l
 Under a fixed denominator restriction, two adjacent passing tests must give the same rational even when the decimal length of the prime changes. The missing step is to force later failures on the actual ordered sum.
 
 **Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-643) · proof: [phase89/Natural](../../../notes/phase89/Natural/README.md)
+
+<a id="gf-649"></a>
+
+### GF-649 · Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes
+
+On the increasing decimal reciprocal primes, exact clearing sharpens the carry recursions. Cut-dependent shifts on preceding primes still realize passing carry chains and failures while keeping all final prime residues and heads fixed, leaving irrationality open.
+
+**Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-649) · proof: [phase90/Natural](../../../notes/phase90/Natural/README.md), [reviews/phase90/E-review.md](../../../reviews/phase90/E-review.md), [reviews/phase90/E-recheck.md](../../../reviews/phase90/E-recheck.md)

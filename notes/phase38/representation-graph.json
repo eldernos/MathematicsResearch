@@ -11680,6 +11680,67 @@
       "bypass_conditions": "Use the true final residues with the actual ordered history.",
       "evidence_level": "Paper proof",
       "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-351",
+      "kind": "barrier",
+      "label": "Sturmian all-quality exclusions and slow gaps separate logarithmic occupancy from ordinary time",
+      "atlas_id": "BA-351",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-648",
+        "CC-98"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [
+        "BC-09"
+      ],
+      "target_property": "Prove positive lower binary transition density or superlinear subword complexity from all-quality dyadic exclusions.",
+      "blocked_mechanism": "Use uniform quality exclusions above C ≥ 20 or exception-free bounds with superlinear onset alone.",
+      "statement": "The binary Fibonacci Sturmian words have minimal irrational complexity p(k) = k + 1 with zero post-onset exceptions above 20 d(1 + log₂ D), while an explicit slow-gap orbit has zero transition density under an exception-free superlinear onset.",
+      "witness_or_bound": "ξ_Fib obeys ‖D 2^v x‖ > 2^(−v/d) for all v ≥ 20 d(1 + log₂ D); the ω(v) = ⌊log₂ log₂(v + 4)⌋ + 2 orbit satisfies onset 8 d(log₂ log₂ d + 2) at D = 1.",
+      "bypass_conditions": "Establish ordinary-time non-concentration of initialized carries or Taylor residues bounded away from integers on a positive fraction of shifts.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-352",
+      "kind": "barrier",
+      "label": "Cut-dependent shifts on preceding primes preserve arbitrary fixed multi-slot carry chains",
+      "atlas_id": "BA-352",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-649"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Rule out permanent passing carry chains on the increasing-order reciprocal-prime sum.",
+      "blocked_mechanism": "Apply any test valid for every completion retaining the r final prime residues, heads, denominators and stated decimal residues at individual cuts.",
+      "statement": "At every sufficiently late cut, cut-dependent shifts on the r + 1 preceding primes (or r + 2 for the maximal base-cleared grid) realize both exact zero-carry r-slot passing chains and no-wraparound final-slot failures.",
+      "witness_or_bound": "Acceptance and no-wraparound failing intervals in (L_i, 2L_i) have lengths diverging past r + 2 steps while avoiding all omitted prime classes.",
+      "bypass_conditions": "Exploit invariants of the full initialized prefix, the unique global CRT representative across all primes, or consistency across moving windows.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "No formalization of the obstruction claimed."
+    },
+    {
+      "id": "BA-353",
+      "kind": "barrier",
+      "label": "Binary Champernowne minimax resists quantifier interchange, low-denominator saddles and base-three sign transfer",
+      "atlas_id": "BA-353",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-645",
+        "GF-647"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Evaluate the Champernowne lower discrepancy limit by interchanging min and max, low-denominator rational saddles, or binary sign-definiteness in base three.",
+      "blocked_mechanism": "Interchange min and max, stop at apparent periodic rational saddles, or carry the binary F ≤ 0 sign argument to base three.",
+      "statement": "For binary Champernowne, max_z min_t H(t, z) lies strictly below M by more than 4.1234×10⁻⁶, rational minimizers require denominators above 10^8 (10^10 for z) with a six-level strict descent past bit 732, and in base three F_3(1/2, 1/2) = 3/8 > 0 while F_3(1/2, 1/3) = −1/4 < 0.",
+      "witness_or_bound": "Exact rational cell covers give M − M' > 4.1234×10⁻⁶ and Ψ(t^(5)) < Ψ(t^(4)) − 2^(−750); base-3 witness at t = 1/2 separates extreme from star discrepancy by at least 1/6.",
+      "bypass_conditions": "Use coupled non-diagonal doubling dynamics, direct minimax cell covers preserving quantifier order, and separate star/extreme analysis for bases b ≥ 3.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "Coarse binary minimax enclosure 199/1000 < M < 1/3 is kernel-verified in NormalityChecker.Phase90Profile; the duality gap, cascade and base-3 sign change are paper proofs with exact rational checks."
     }
   ],
   "edges": [

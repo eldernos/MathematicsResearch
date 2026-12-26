@@ -160,6 +160,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-79](#ls-79) | Rational polynomial images of the all-degree selector | Lean | II |
 | [LS-80](#ls-80) | A guarded sum with effective exponent two for rational functions | Written proof | II |
 | [LS-81](#ls-81) | At most one rational candidate for the original first class | Written proof | II |
+| [LS-82](#ls-82) | A computable partition generating an algebraically independent normal field with effective exponent two | Written proof | II |
+| [LS-83](#ls-83) | Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector | Lean | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -542,6 +544,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-95](#cc-95) | Explicit future change windows for seven binary expansions | Written proof |  |
 | [CC-96](#cc-96) | A matched history of e with opposite transition densities | Written proof |  |
 | [CC-97](#cc-97) | Mixed-quality exclusion for initialized logarithm and angle approximations | Written proof |  |
+| [CC-98](#cc-98) | Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2 | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -898,6 +901,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-642](#gf-642) | Synchronized binary and ternary zero blocks near the separation threshold | Written proof |  |
 | [GF-643](#gf-643) | An initialized prime-slot test for reciprocal-prime rationality | Written proof |  |
 | [GF-644](#gf-644) | Auditable finite histories in two radices | Exact computation |  |
+| [GF-645](#gf-645) | Binary Champernowne lower limit, duality gap and optimizer cascade | Written proof |  |
+| [GF-646](#gf-646) | Kernel-verified dyadic covering and bound below one third for the binary profile | Lean |  |
+| [GF-647](#gf-647) | Sign change and star-versus-extreme separation in base-three Champernowne | Written proof |  |
+| [GF-649](#gf-649) | Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | II |
@@ -954,6 +961,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-446](#gf-446) | Matched free-skeleton and logarithmic non-repetition obstructions for the base-six Stoneham gap | Written proof |  |
 | [GF-453](#gf-453) | Elementary cross-clearance matched-model limitation, consecutive-level rigidity and single-real digit splice for α₃,₅ in base six | Written proof |  |
 | [GF-588](#gf-588) | Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test | Written proof |  |
+| [GF-648](#gf-648) | Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -3274,7 +3282,7 @@ One deterministic algorithm labels each positive odd index *m* in time *m*^(7+o(
 - **Computation:** [checker.py](../notes/phase85/Efficient/checker.py)
 - **Improves:** [LS-39](#ls-39)
 - **Formalized by:** [LS-48](#ls-48)
-- **Used by:** [LS-49](#ls-49) · [LS-52](#ls-52) · [LS-54](#ls-54) · [LS-80](#ls-80) · [LS-81](#ls-81)
+- **Used by:** [LS-49](#ls-49) · [LS-52](#ls-52) · [LS-54](#ls-54) · [LS-80](#ls-80) · [LS-81](#ls-81) · [LS-82](#ls-82)
 - **Related:** [LS-29](#ls-29)
 
 <a id="ls-45"></a>
@@ -3825,6 +3833,7 @@ One deterministic partition retains the zero-background LS-44 normality law. For
 - **Asserts:** eventually
 - **Phase:** Phase 88
 - **Computation:** [checker.py](../notes/phase88/Measures/checker.py) · [selector.py](../notes/phase88/Measures/selector.py)
+- **Improved by:** [LS-82](#ls-82)
 - **Related:** [LS-44](#ls-44) · [LS-65](#ls-65)
 
 <a id="ls-77"></a>
@@ -3857,6 +3866,7 @@ For X the sum of 2/(m3^m) over positive odd m with Phase89Joint.jointLabels(m)=0
 - **Proof:** [README.md](../notes/phase89/Joint/README.md) · [Replay.md](../notes/phase89/Joint/Replay.md)
 - **Asserts:** limit law
 - **Phase:** Phase 89
+- **Improved by:** [LS-83](#ls-83)
 - **Used by:** [LS-79](#ls-79)
 - **Related:** [LS-75](#ls-75)
 
@@ -3875,6 +3885,7 @@ For X in LS-78 and any rational polynomial P, P(X) is normal in base b≥2 exact
 - **Proof:** [README.md](../notes/phase89/Joint/README.md) · [Replay.md](../notes/phase89/Joint/Replay.md)
 - **Asserts:** limit law
 - **Phase:** Phase 89
+- **Improved by:** [LS-83](#ls-83)
 - **Uses:** [LS-78](#ls-78)
 
 <a id="ls-80"></a>
@@ -3891,6 +3902,8 @@ One odd-logarithm partition gives a class-zero sum X for which each nonconstant 
 - **Asserts:** eventually, limit law
 - **Phase:** Phase 89
 - **Computation:** [guarded.py](../notes/phase89/Guarded/guarded.py)
+- **Improved by:** [LS-82](#ls-82)
+- **Formalized by:** [LS-83](#ls-83)
 - **Uses:** [LS-44](#ls-44)
 - **Related:** [LS-76](#ls-76) · [LS-78](#ls-78)
 
@@ -3910,6 +3923,43 @@ For original LS-44 class zero let t be the least positive odd slot with 3^t≥12
 - **Computation:** [guarded.py](../notes/phase89/Guarded/guarded.py)
 - **Uses:** [LS-44](#ls-44)
 - **Related:** [LS-77](#ls-77)
+
+<a id="ls-82"></a>
+
+### LS-82 · A computable partition generating an algebraically independent normal field with effective exponent two
+
+**Evidence:** Written proof · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+One computable partition of all positive odd indices into infinite classes with a_m = 2/(m 3^m) and class sums W_i simultaneously achieves: (1) algebraic independence of {W_i} over Q(ln 2); (2) every nonconstant rational function R ∈ Q(W_{i_1}, …, W_{i_d}) is defined, absolutely normal in every integer base b ≥ 2, and has irrationality exponent exactly 2 with an oracle-free persistent-certificate algorithm computing an explicit onset Q_0(R, labels, ε) for |R(W) − p/q| > q^(−2−ε); (3) finite tuples (R_1(W), …, R_k(W)) are jointly absolutely normal if and only if no nonzero integer linear combination is constant; and (4) survival of post-selected bounded-column normality and cold label bit cost m^(7+o(1)) time and m^(2+o(1)) space.
+
+**Scope.** Paper proof with exact rational discriminating verifier on the new multivariable guarded selector. Does not extend the exponent-two claim to general Q(ln 2) coefficients, arbitrary infinite rows or the full sum ln 2, and leaves the unmodified LS-44 / LS-81 fixed-selector question open.
+
+- **Proof:** [README.md](../notes/phase90/Field/README.md) · [B-review.md](../reviews/phase90/B-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 90
+- **Computation:** [guard.py](../notes/phase90/Field/guard.py) · [verify.py](../notes/phase90/Field/verify.py)
+- **Improves:** [LS-76](#ls-76) · [LS-80](#ls-80)
+- **Uses:** [LS-44](#ls-44)
+- **Related:** [LS-78](#ls-78) · [LS-81](#ls-81)
+
+<a id="ls-83"></a>
+
+### LS-83 · Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+On a single computable guarded selector guardLabels producing class-zero real guardX = ∑_{guardLabels m = 0} 2/(m 3^m), Lean 4 proves unconditionally (via forced-choice energy budget preservation and a finite rational interval-Horner guard bridge): (1) for every base b ≥ 2 and degree D, (guardX, …, guardX^D) is jointly uniform; (2) P(guardX) is normal in every base b ≥ 2 iff P ∈ Q[X] is nonconstant, and guardX is transcendental over Q; (3) closed-form effective exponent-2 bounds 1/q^(2+ε) < |y − a/q| for y = guardX and y = guardX^2 from explicit onsets effectiveOnset; and (4) every nonconstant rational image P(guardX)/Q(guardX) is defined, irrational and satisfies ExponentAtMostTwo.
+
+**Scope.** Kernel-verified across 616 declarations in four Lean 4 modules with standard axioms only and zero real comparisons in the selector. Gives closed-form effective onsets for X and X^2 and unconditional existence (via terminating certification search) for general nonconstant P/Q; exact equality μ = 2 uses Dirichlet's theorem. Multivariate fields (LS-82), bit complexity and non-polynomial rational normality remain paper proofs.
+
+- **Lean:** [`guard_main_theorem`](../NormalityChecker/Phase90GuardTheorem.lean#L430) · [`guard_rational_image_exponent`](../NormalityChecker/Phase90GuardTheorem.lean#L323) · [`guardX_exponent_effective`](../NormalityChecker/Phase90GuardTheorem.lean#L235) · [`guardX_sq_exponent_effective`](../NormalityChecker/Phase90GuardTheorem.lean#L252) · [`perturbed_powers_uniform`](../NormalityChecker/Phase90GuardBudget.lean#L1017) · [`perturbed_polynomial_normal_iff`](../NormalityChecker/Phase90GuardBudget.lean#L1108) · [`guard_step_margin`](../NormalityChecker/Phase90GuardBridge.lean#L1039)
+- **Fully qualified:** `NormalityChecker.Phase90Guard.guard_main_theorem`, `NormalityChecker.Phase90Guard.guard_rational_image_exponent`, `NormalityChecker.Phase90Guard.guardX_exponent_effective`, `NormalityChecker.Phase90Guard.guardX_sq_exponent_effective`, `NormalityChecker.Phase90Guard.perturbed_powers_uniform`, `NormalityChecker.Phase90Guard.perturbed_polynomial_normal_iff`, `NormalityChecker.Phase90Guard.guard_step_margin`
+- **Proof:** [README.md](../notes/phase90/Formal/README.md) · [Replay.md](../notes/phase90/Formal/Replay.md) · [D-review.md](../reviews/phase90/D-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 90
+- **Improves:** [LS-78](#ls-78) · [LS-79](#ls-79)
+- **Formalizes:** [LS-80](#ls-80)
+- **Related:** [LS-82](#ls-82)
 
 <a id="gf-126"></a>
 
@@ -11278,6 +11328,22 @@ For ln 2 and π separately, in fixed radix b with common multiplier D, the Phase
 - **Uses:** [CC-89](#cc-89)
 - **Related:** [GF-625](#gf-625) · [CC-90](#cc-90)
 
+<a id="cc-98"></a>
+
+### CC-98 · Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For x = ln 2 and signed carries k_v = ⌊2^(v+1)x + 1/2⌋ − 2⌊2^v x + 1/2⌋, nonzero carries strictly alternate in sign and C_{0^w}(n_1, n_{J+1}) = ∑_{j=1}^J (g_j − w)_+. Positive lower binary transition density liminf V_chg(N)/N > 0 is existentially equivalent to an upper bound #{0 ≤ v < N : (k_v,…,k_{v+L−1}) = 0^L} ≤ η N + C_0 for some L ≥ 1 and η < 1, to liminf N^(−1) ∑ ‖2^v ln 2‖ > 0, and to a positive lower fraction of Taylor residues N_v/L_v = 2^v H_2(v) bounded away from integers by a fixed δ > 0. Audited signed-center ECT, zero-tail Cauchy–Binet, parity-averaging and relaxed bipartite incidence identities do not bound surviving nonzero minors.
+
+**Scope.** Establishes the ordinary-time equivalence and documents two focused signed-arithmetic and carry-concentration attempts under shifted-phase and sign-reset controls, triggering a clean stop for this cycle. Leaves Phase 89 History §D2, CrossBase §F3 and binary transition density of ln 2 (BC-09) open, keeping Phase 88 CC-90–92 and Phase 89 CC-94–95 strictly distinct.
+
+- **Proof:** [README.md](../notes/phase90/Logarithms/README.md) · [Replay.md](../notes/phase90/Logarithms/Replay.md) · [C-review.md](../reviews/phase90/C-review.md) · [C-recheck.md](../reviews/phase90/C-recheck.md)
+- **Asserts:** eventually
+- **Phase:** Phase 90
+- **Computation:** [checker.py](../notes/phase90/Logarithms/checker.py)
+- **Related:** [CC-90](#cc-90) · [CC-94](#cc-94) · [CC-95](#cc-95) · [CC-97](#cc-97) · [GF-648](#gf-648)
+
 <a id="sy-08"></a>
 
 ### SY-08 · Jointly normal components of logarithms, pi and rational targets
@@ -16495,6 +16561,7 @@ Establishes the exact normalized extreme half-open interval discrepancy profile 
 - **Asserts:** eventually, limit law
 - **Phase:** Phase 65
 - **Computation:** [phase65_w1_x_wildcard_opus.py](../scripts/phase65_w1_x_wildcard_opus.py)
+- **Used by:** [GF-647](#gf-647)
 - **Related:** [GF-546](#gf-546)
 
 <a id="gf-565"></a>
@@ -17714,7 +17781,7 @@ For the concatenation of positive integers written in binary, extreme and star d
 - **Asserts:** limit law
 - **Phase:** Phase 89
 - **Computation:** [profile.py](../notes/phase89/Persistence/profile.py) · [independent.py](../notes/phase89/Persistence/independent.py)
-- **Used by:** [GF-640](#gf-640)
+- **Used by:** [GF-640](#gf-640) · [GF-645](#gf-645)
 - **Related:** [GF-564](#gf-564) · [GF-638](#gf-638)
 
 <a id="gf-640"></a>
@@ -17779,6 +17846,7 @@ For each d coprime to ten the natural continuing decimal sum is rational with of
 - **Asserts:** eventually
 - **Phase:** Phase 89
 - **Computation:** [check.py](../notes/phase89/Natural/check.py)
+- **Improved by:** [GF-649](#gf-649)
 - **Related:** [GF-628](#gf-628) · [GF-629](#gf-629)
 
 <a id="gf-644"></a>
@@ -17795,6 +17863,77 @@ Finite certificates for π, e, ln 2, ln 3, arctan(1/2), √2 and the golden rati
 - **Asserts:** finite range
 - **Phase:** Phase 89
 - **Computation:** [checker.py](../notes/phase89/Certificates/checker.py) · [checker.py](../notes/phase89/Applications/checker.py)
+
+<a id="gf-645"></a>
+
+### GF-645 · Binary Champernowne lower limit, duality gap and optimizer cascade
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For the ordinary binary Champernowne concatenation, both (log₂ N) D_N and (log₂ N) D_N* have common limit set [M, 2/3] with M = min_{0≤t≤1} max_{0≤z≤1} H(t, z). Two independent exact rational certificates prove 0.3314557452181704 = 414319681522713/1250000000000000 < M < 16572787260908521/50000000000000000 = 0.33145574521817042 < 1/3. Reversing the quantifiers gives max_z min_t H(t, z) < M − 0.000004123 (gap > 4.1234×10⁻⁶). A six-level strict descending cascade starts at Ψ(1/3) = 1/3 (exact) and descends past t^(3) = 167809/520192 and a 51-periodic t^(4) (whose paired 62-periodic z^(4) fails local maximality via D_27909 > 0) to Ψ(t^(5)) < Ψ(t^(4)) − 2^(−750). Any rational minimizer t* has denominator exceeding 100000000 (10^8) and any rational maximizer z* there has denominator exceeding 10^10.
+
+**Scope.** The continuum reduction to H(t, z) = −F(t, z)/(1+t) uses GF-564 and GF-639; the enclosures, duality gap, cascade and denominator bounds are proved from exact rational cell covers and symbolic slope drift. Uniqueness and rationality of M remain open.
+
+- **Proof:** [README.md](../notes/phase90/Profile/README.md) · [README.md](../notes/phase90/Extremizers/README.md) · [A1-review.md](../reviews/phase90/A1-review.md) · [A1-recheck.md](../reviews/phase90/A1-recheck.md) · [A2-review.md](../reviews/phase90/A2-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 90
+- **Computation:** [certify_minimax.py](../notes/phase90/Profile/certify_minimax.py) · [vertices.py](../notes/phase90/Extremizers/vertices.py)
+- **Formalized by:** [GF-646](#gf-646)
+- **Uses:** [GF-639](#gf-639)
+- **Related:** [GF-564](#gf-564)
+- **Figures:** [Binary Champernowne minimax profile and certified lower-limit band](figures.md#champernowne-minimax-profile)
+
+<a id="gf-646"></a>
+
+### GF-646 · Kernel-verified dyadic covering and bound below one third for the binary profile
+
+**Evidence:** Lean · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+In Lean 4, the exact series profile A(t, z) = ∑_{i≥0} 2^(−i)(c_t({2^i z}) − K({2^i t}, z)) satisfies signed remainder bounds −2^(−n−1) ≤ A − A_n ≤ 2^(1−n), closed dyadic covering implications in both quantifier orders (lower_cover and upper_cover), and the strict minimax enclosure 199/1000 < M < 1/3.
+
+**Scope.** Kernel-verified from the real series definition of M = inf_t sup_z A(t, z)/(1+t) with standard axioms only (arithmetic certificate uses propext alone). The sharper 16-digit Python enclosures and the asymptotic identification with binary Champernowne shifts in GF-639 are outside this Lean module.
+
+- **Lean:** [`enclosure`](../NormalityChecker/Phase90Profile.lean#L362) · [`lower_cover`](../NormalityChecker/Phase90Profile.lean#L123) · [`upper_cover`](../NormalityChecker/Phase90Profile.lean#L136) · [`remainder`](../NormalityChecker/Phase90Profile.lean#L72) · [`arithmetic`](../NormalityChecker/Phase90Profile.lean#L212)
+- **Fully qualified:** `NormalityChecker.Phase90Profile.enclosure`, `NormalityChecker.Phase90Profile.lower_cover`, `NormalityChecker.Phase90Profile.upper_cover`, `NormalityChecker.Phase90Profile.remainder`, `NormalityChecker.Phase90Profile.arithmetic`
+- **Proof:** [README.md](../notes/phase90/Extremizers/README.md) · [LeanReplay.md](../notes/phase90/Extremizers/LeanReplay.md) · [A2-review.md](../reviews/phase90/A2-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 90
+- **Formalizes:** [GF-645](#gf-645)
+- **Related:** [GF-639](#gf-639)
+
+<a id="gf-647"></a>
+
+### GF-647 · Sign change and star-versus-extreme separation in base-three Champernowne
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For the base-three Champernowne concatenation profile F_3(t, z) of GF-564, at relative width parameter t = 1/2 one has exact signed values F_3(1/2, 1/2) = 3/8 > 0 and F_3(1/2, 1/3) = −1/4 < 0. Consequently the extreme discrepancy profile strictly exceeds the star discrepancy profile by at least 1/6 at t = 1/2.
+
+**Scope.** Proved by exact rational evaluation and certified three-term tail bounds against the GF-564 base-3 profile convention. Shows that the binary sign-definiteness F ≤ 0 and star-extreme coincidence of GF-639 do not transfer to base three.
+
+- **Proof:** [README.md](../notes/phase90/Extremizers/README.md) · [A2-review.md](../reviews/phase90/A2-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 90
+- **Computation:** [vertices.py](../notes/phase90/Extremizers/vertices.py)
+- **Uses:** [GF-564](#gf-564)
+- **Related:** [GF-639](#gf-639) · [GF-645](#gf-645)
+
+<a id="gf-649"></a>
+
+### GF-649 · Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For the increasing decimal reciprocal-prime sum U, 10^(2k_i − 1) ∥ I_i for all i ≥ 4 (sharpening GF-643's clearing threshold to i ≥ 4, k_i ≥ h + 1), giving exact one- and two-step carry recursions on both G_i and the maximal base-cleared grid Ĝ_i. Every anchored rational satisfies all unreduced pullback CRT, unit, valuation and zero-carry identities for i > i_0. For any fixed d coprime to 10, admissible h and chain length r ≥ 1, at every sufficiently late cut i (including length crossings) cut-dependent shifts on the r + 1 preceding primes (or r + 2 for Ĝ_j) realize both an exact r-slot passing chain with C'_j = 0 and a no-wraparound final-slot failure in (L_i, 2L_i) while preserving all r final prime residues, heads, denominators D_j and stated decimal residues.
+
+**Scope.** Applies to the increasing-order reciprocal-prime sum U (distinct from the Copeland–Erdős constant BC-48 and reordered series). Rules out tests valid on every completion of those retained data at individual cuts; does not preclude invariants of the full initialized prefix or cross-window consistency. Irrationality and even d = 1 remain open.
+
+- **Proof:** [README.md](../notes/phase90/Natural/README.md) · [E-review.md](../reviews/phase90/E-review.md) · [E-recheck.md](../reviews/phase90/E-recheck.md)
+- **Asserts:** eventually
+- **Phase:** Phase 90
+- **Computation:** [check.py](../notes/phase90/Natural/check.py)
+- **Improves:** [GF-643](#gf-643)
+- **Related:** [GF-628](#gf-628) · [GF-629](#gf-629)
 
 ## Counterexamples and impossibility results
 
@@ -18795,6 +18934,22 @@ On the true Pell scales of √2, one grid sequence simultaneously satisfies unif
 - **Uses:** [GF-571](#gf-571) · [GF-573](#gf-573) · [GF-574](#gf-574) · [GF-576](#gf-576)
 - **Used by:** [GF-592](#gf-592)
 - **Related:** [GF-519](#gf-519) · [GF-583](#gf-583)
+
+<a id="gf-648"></a>
+
+### GF-648 · Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+The complementary binary Fibonacci Sturmian reals ξ_Fib = ∑ 2^(−⌊nφ²⌋) and ξ_Beatty = 1 − ξ_Fib = ∑ 2^(−⌊nφ⌋) have factor complexity p(k) = k + 1, irrationality exponent 1 + φ, positive binary transition and [106/257, 151/257] visit densities, and satisfy ‖D 2^v x‖ > 2^(−v/d) for every integer d ≥ 2, D ≥ 1 and v ≥ 20 d(1 + log₂ D). Separately, the slow-gap binary expansion with gaps ω(v) = ⌊log₂ log₂(v + 4)⌋ + 2 has V_chg(N)/N → 0 and excess gap fraction → 1 while obeying ‖2^v x‖ > 2^(−v/d) for all v ≥ 8 d(log₂ log₂ d + 2) (and eventually for each fixed D ≥ 1).
+
+**Scope.** Demonstrates two-way independence between factor complexity and transition density, blocks deducing p(k) ≥ k + 2 from quality exclusions above C ≥ 20, and shows that exception-free bounds with superlinear onset still permit zero transition density. Does not establish impossibility for ln 2.
+
+- **Proof:** [README.md](../notes/phase90/Logarithms/README.md) · [C-review.md](../reviews/phase90/C-review.md) · [C-recheck.md](../reviews/phase90/C-recheck.md)
+- **Asserts:** every prefix, eventually
+- **Phase:** Phase 90
+- **Computation:** [checker.py](../notes/phase90/Logarithms/checker.py)
+- **Related:** [GF-632](#gf-632) · [GF-634](#gf-634) · [CC-90](#cc-90) · [CC-92](#cc-92)
 
 ## Manuscripts
 

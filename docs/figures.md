@@ -15,6 +15,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 7. [Proof-dependency map: which common mathematical techniques support the main theorems](#proof-dependency-map)
 8. [Illustrative joint distributions of digits of distinct Stoneham powers](#stoneham-joint-digits)
 9. [Comparison of logarithmic denominator growth in classical-constant models](#classical-denominator-growth)
+10. [Binary Champernowne minimax profile and certified lower-limit band](#champernowne-minimax-profile)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -193,5 +194,25 @@ Results: [CC-01](results.md#cc-01) · [CC-03](results.md#cc-03) · [CC-06](resul
 <summary>Text description</summary>
 
 Line chart. Horizontal axis: position N on a logarithmic scale from 32 to 4096. Vertical axis: log of the reduced denominator divided by N, from 0 to 1.1. Thin dotted reference lines mark the theorem rates 1, 2/3, 1/2 and 1/3. A solid grey curve for the standard ln 2 series fluctuates between about 0.8 and 1 and settles near 0.99, near rate 1. A dash-dot curve for arctan(1/2), marked paper-only, settles near 2/3. A dashed curve for the half-rate ln 2 series and open circles for ln(4/3) nearly coincide and approach 1/2. A dotted curve for ln(8/7) approaches 1/3. A violet shaded region along the bottom, bounded by 3 log N / N, shrinks toward zero and marks the denominators allowed by the rational-prefix certificate.
+
+</details>
+
+<a id="champernowne-minimax-profile"></a>
+
+## Figure 10. Binary Champernowne minimax profile and certified lower-limit band
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/champernowne-minimax-profile-dark.svg">
+  <img src="../assets/figures/champernowne-minimax-profile-light.svg" alt="Two stacked panels plotting the binary Champernowne profile Psi(t). The top panel spans t from 0 to 1 and vertical values from 0.30 to 0.70, with dashed reference lines at 2/3 and 1/3; a dark curve with a tight blue certified band starts at 2/3 at t = 0, dips just below 1/3 near t = 0.3226, and rises back to 2/3 at t = 1. The bottom inset zooms tightly onto the minimum neighborhood around t = 0.3226, showing the certified blue band cleanly below the 1/3 reference line and touching an orange dashed minimax line at approximately 0.331456.">
+</picture>
+
+**Exact finite computation.** Scaled leading discrepancy profile *Ψ*(*t*) = max_*z* *H*(*t*, *z*) for the binary Champernowne concatenation on 0 ≤ *t* ≤ 1 (GF-639, GF-645). Top panel: certified cell-wise lower and upper bands over 512 dyadic *t*-cells (shaded blue) together with left-endpoint rational sample values (ink curve), showing the sharp endpoint maximum 2/3 at *t* = 0 and *t* = 1 and the deep dip below 1/3 near *t* ≈ 0.32259. Bottom panel: inset across the minimum region at denominator 262 144, separating the certified cell band from the reference line 1/3 and marking the exact two-method minimax enclosure 0.3314557452181704 < *M* < 0.33145574521817042 (orange dashed line; Lean also certifies 199/1000 < *M* < 1/3, GF-646).
+
+Results: [GF-639](results.md#gf-639) · [GF-645](results.md#gf-645) · [GF-646](results.md#gf-646) · Files: [light SVG](../assets/figures/champernowne-minimax-profile-light.svg) · [dark SVG](../assets/figures/champernowne-minimax-profile-dark.svg) · [PDF](../assets/figures/pdf/champernowne-minimax-profile.pdf) · [generator](../scripts/figures/fig_champernowne_minimax.py) · [champernowne-minimax-profile.csv](../assets/figures/data/champernowne-minimax-profile.csv)
+
+<details>
+<summary>Text description</summary>
+
+Two stacked panels plotting the binary Champernowne profile Psi(t). The top panel spans t from 0 to 1 and vertical values from 0.30 to 0.70, with dashed reference lines at 2/3 and 1/3; a dark curve with a tight blue certified band starts at 2/3 at t = 0, dips just below 1/3 near t = 0.3226, and rises back to 2/3 at t = 1. The bottom inset zooms tightly onto the minimum neighborhood around t = 0.3226, showing the certified blue band cleanly below the 1/3 reference line and touching an orange dashed minimax line at approximately 0.331456.
 
 </details>

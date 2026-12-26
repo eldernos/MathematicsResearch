@@ -39,3 +39,35 @@ version = "v1"
 date = "2026-12-23"
 platform_license = "alphaXiv non-exclusive"
 sha256 = "fcbc544fe3293e003f08b51dfdac4ed84a35d68f784075c78fac8d71b9a4b176"
+
+[[record]]
+title = "A Signed Discrepancy Profile for Binary Champernowne"
+url = "https://www.alphaxiv.org/abs/2612.signed-discrepancy-binary-champernowne"
+version = "v1"
+date = "2026-12-23"
+platform_license = "CC BY 4.0"
+sha256 = "427fea8c9a54aa29ae7588bcb24ee1d0fabba14fada838ab6bd2eb16b0afafba"
+
+[[record]]
+title = "Digit Changes, Binary Returns and Discrepancy of Radix Orbits"
+url = "https://www.alphaxiv.org/abs/2612.digit-changes-binary-returns-radix-orbits"
+version = "v1"
+date = "2026-12-23"
+platform_license = "CC BY 4.0"
+sha256 = "0d28bbbdc5c75e41877dfab066f3fc89a6236d3e94074a8107371fd5359870c6"
+
+[[record]]
+title = "Common Dyadic Approximation Bounds for Normal and Sparse Binary Expansions"
+url = "https://www.alphaxiv.org/abs/2612.dyadic-bounds-normal-sparse-expansions"
+version = "v1"
+date = "2026-12-23"
+platform_license = "CC BY 4.0"
+sha256 = "c8dfc5f02ffb1d36f3d78a3b019c5b11a23a7708fcb25a26f267448b02b57963"
+
+[[record]]
+title = "Sparse Prime Permutations With Algebraically Independent Reciprocal Sums"
+url = "https://www.alphaxiv.org/abs/2612.sparse-prime-permutations-reciprocal-sums"
+version = "v1"
+date = "2026-12-23"
+platform_license = "alphaXiv non-exclusive"
+sha256 = "f7ec6719557a5484f4fdde5ff4bda9b7cb855e24c1886bffd0becedf2b7e031f"

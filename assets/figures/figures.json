@@ -260,5 +260,32 @@
     "data": [
       "assets/figures/data/classical-denominator-growth.csv"
     ]
+  },
+  {
+    "number": 10,
+    "summary": "The binary Champernowne discrepancy profile Psi(t) across [0, 1] with certified cell-wise lower and upper bands and an inset showing the minimax value M strictly below 1/3 (GF-645, GF-646).",
+    "title": "Binary Champernowne minimax profile and certified lower-limit band",
+    "caption": "Scaled leading discrepancy profile *Ψ*(*t*) = max_*z* *H*(*t*, *z*) for the binary Champernowne concatenation on 0 ≤ *t* ≤ 1 (GF-639, GF-645). Top panel: certified cell-wise lower and upper bands over 512 dyadic *t*-cells (shaded blue) together with left-endpoint rational sample values (ink curve), showing the sharp endpoint maximum 2/3 at *t* = 0 and *t* = 1 and the deep dip below 1/3 near *t* ≈ 0.32259. Bottom panel: inset across the minimum region at denominator 262 144, separating the certified cell band from the reference line 1/3 and marking the exact two-method minimax enclosure 0.3314557452181704 < *M* < 0.33145574521817042 (orange dashed line; Lean also certifies 199/1000 < *M* < 1/3, GF-646).",
+    "alt": "Two stacked panels plotting the binary Champernowne profile Psi(t). The top panel spans t from 0 to 1 and vertical values from 0.30 to 0.70, with dashed reference lines at 2/3 and 1/3; a dark curve with a tight blue certified band starts at 2/3 at t = 0, dips just below 1/3 near t = 0.3226, and rises back to 2/3 at t = 1. The bottom inset zooms tightly onto the minimum neighborhood around t = 0.3226, showing the certified blue band cleanly below the 1/3 reference line and touching an orange dashed minimax line at approximately 0.331456.",
+    "provenance": "exact",
+    "results": [
+      "GF-639",
+      "GF-645",
+      "GF-646"
+    ],
+    "sources": [
+      "NormalityChecker.Phase90Profile.enclosure",
+      "notes/phase90/Profile/README.md",
+      "notes/phase90/Extremizers/README.md",
+      "notes/phase90/Extremizers/figure.json"
+    ],
+    "slug": "champernowne-minimax-profile",
+    "light": "assets/figures/champernowne-minimax-profile-light.svg",
+    "dark": "assets/figures/champernowne-minimax-profile-dark.svg",
+    "pdf": "assets/figures/pdf/champernowne-minimax-profile.pdf",
+    "script": "scripts/figures/fig_champernowne_minimax.py",
+    "data": [
+      "assets/figures/data/champernowne-minimax-profile.csv"
+    ]
   }
 ]

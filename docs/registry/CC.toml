@@ -2033,3 +2033,19 @@ input_sources = []
 computation = ["notes/phase89/History/check.py"]
 depends_on = ["CC-89"]
 related = ["GF-625", "CC-90"]
+
+[[result]]
+id = "CC-98"
+title = "Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2"
+blurb = "Positive lower binary transition density for ln 2 is equivalent to a fixed upper fraction of long zero-carry windows and to a positive lower fraction of bounded-away Taylor residues. Two signed determinant and mixed-base closure routes remain open."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For x = ln 2 and signed carries k_v = ⌊2^(v+1)x + 1/2⌋ − 2⌊2^v x + 1/2⌋, nonzero carries strictly alternate in sign and C_{0^w}(n_1, n_{J+1}) = ∑_{j=1}^J (g_j − w)_+. Positive lower binary transition density liminf V_chg(N)/N > 0 is existentially equivalent to an upper bound #{0 ≤ v < N : (k_v,…,k_{v+L−1}) = 0^L} ≤ η N + C_0 for some L ≥ 1 and η < 1, to liminf N^(−1) ∑ ‖2^v ln 2‖ > 0, and to a positive lower fraction of Taylor residues N_v/L_v = 2^v H_2(v) bounded away from integers by a fixed δ > 0. Audited signed-center ECT, zero-tail Cauchy–Binet, parity-averaging and relaxed bipartite incidence identities do not bound surviving nonzero minors."
+scope = "Establishes the ordinary-time equivalence and documents two focused signed-arithmetic and carry-concentration attempts under shifted-phase and sign-reset controls, triggering a clean stop for this cycle. Leaves Phase 89 History §D2, CrossBase §F3 and binary transition density of ln 2 (BC-09) open, keeping Phase 88 CC-90–92 and Phase 89 CC-94–95 strictly distinct."
+proof = ["notes/phase90/Logarithms/README.md", "notes/phase90/Logarithms/Replay.md", "reviews/phase90/C-review.md", "reviews/phase90/C-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase90/Logarithms/checker.py"]
+related = ["CC-90", "CC-94", "CC-95", "CC-97", "GF-648"]

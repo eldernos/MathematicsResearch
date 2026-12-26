@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-39 registered results: Kernel-verified 4, Lean-supported paper proof 10, Paper proof 22, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+42 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 24, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -319,3 +319,27 @@ For binary Champernowne, multiplying either star or extreme interval discrepancy
 An initial word histogram plus exact succession of later binary integers can certify discrepancy below 1/94 at every subsequent cutoff. Without a condition on the earlier digits the same tail can start far above that threshold.
 
 **Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-640) · proof: [phase89/Persistence/Profile.md](../../../notes/phase89/Persistence/Profile.md)
+
+<a id="gf-645"></a>
+
+### GF-645 · Binary Champernowne lower limit, duality gap and optimizer cascade
+
+For binary Champernowne, scaled star and extreme discrepancies share a lower limit strictly between 0.3314557452181704 and 0.33145574521817042, below one third. Reversing min and max fails by over 0.000004123, and rational cuts need denominator above 100000000.
+
+**Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-645) · proof: [phase90/Profile](../../../notes/phase90/Profile/README.md), [phase90/Extremizers](../../../notes/phase90/Extremizers/README.md), [reviews/phase90/A1-review.md](../../../reviews/phase90/A1-review.md), [reviews/phase90/A1-recheck.md](../../../reviews/phase90/A1-recheck.md), [reviews/phase90/A2-review.md](../../../reviews/phase90/A2-review.md)
+
+<a id="gf-646"></a>
+
+### GF-646 · Kernel-verified dyadic covering and bound below one third for the binary profile
+
+Lean checks the dyadic covering rules, signed tail errors and a closed rational certificate for the binary Champernowne profile. It proves the minimax lower limit lies strictly between 199/1000 and 1/3; the asymptotic transfer to shifts remains on paper.
+
+**Kernel-verified** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-646) · proof: [phase90/Extremizers](../../../notes/phase90/Extremizers/README.md), [phase90/Extremizers/LeanReplay.md](../../../notes/phase90/Extremizers/LeanReplay.md), [reviews/phase90/A2-review.md](../../../reviews/phase90/A2-review.md)
+
+<a id="gf-647"></a>
+
+### GF-647 · Sign change and star-versus-extreme separation in base-three Champernowne
+
+In base three, the signed Champernowne discrepancy profile takes value 3/8 at one half and minus 1/4 at one third when the width parameter is one half. The extreme profile exceeds the star profile by at least 1/6 there, so the binary sign property fails in base three.
+
+**Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-647) · proof: [phase90/Extremizers](../../../notes/phase90/Extremizers/README.md), [reviews/phase90/A2-review.md](../../../reviews/phase90/A2-review.md)

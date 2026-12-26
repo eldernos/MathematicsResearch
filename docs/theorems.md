@@ -2,19 +2,19 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 6194 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 6356 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1152 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1303 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2347 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -4029,6 +4029,185 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase89Joint.fourth_words`](../NormalityChecker/Phase89JointWords.lean#L46) [LS-78](results.md#ls-78) |  |
 | [`Phase89Joint.powers_inside`](../NormalityChecker/Phase89JointWords.lean#L58) [LS-78](results.md#ls-78) | With maximum word length L, count only starts fully inside N digits. |
 | [`Phase89Joint.diagonal_control`](../NormalityChecker/Phase89JointWords.lean#L86) | A diagonal pair has normal marginals and fails the paired word law. |
+
+### Phase90GuardBridge
+
+[`NormalityChecker/Phase90GuardBridge.lean`](../NormalityChecker/Phase90GuardBridge.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase90Guard.boxMem_of_sub`](../NormalityChecker/Phase90GuardBridge.lean#L53) |  |
+| [`Phase90Guard.weightQ_pos`](../NormalityChecker/Phase90GuardBridge.lean#L58) |  |
+| [`Phase90Guard.weightQ_cast`](../NormalityChecker/Phase90GuardBridge.lean#L62) |  |
+| [`Phase90Guard.tailQ_pos`](../NormalityChecker/Phase90GuardBridge.lean#L67) |  |
+| [`Phase90Guard.weightQ_step`](../NormalityChecker/Phase90GuardBridge.lean#L72) |  |
+| [`Phase90Guard.weightQ_two_step`](../NormalityChecker/Phase90GuardBridge.lean#L83) |  |
+| [`Phase90Guard.weightQ_anti`](../NormalityChecker/Phase90GuardBridge.lean#L88) |  |
+| [`Phase90Guard.tailQ_step_le`](../NormalityChecker/Phase90GuardBridge.lean#L96) |  |
+| [`Phase90Guard.partialQ_cast`](../NormalityChecker/Phase90GuardBridge.lean#L101) |  |
+| [`Phase90Guard.oddTerm_zero_nonneg`](../NormalityChecker/Phase90GuardBridge.lean#L105) |  |
+| [`Phase90Guard.oddTerm_zero_le`](../NormalityChecker/Phase90GuardBridge.lean#L110) |  |
+| [`Phase90Guard.tail_enclosure`](../NormalityChecker/Phase90GuardBridge.lean#L123) | Every completion of any label stream `l` lies in the closed parent enclosure `[partialQ l (m - 1), partialQ l (m - 1) + tailQ m]` for every odd `m ≥ 1`. |
+| [`Phase90Guard.partialQ_mono`](../NormalityChecker/Phase90GuardBridge.lean#L180) |  |
+| [`Phase90Guard.parentBox_nest`](../NormalityChecker/Phase90GuardBridge.lean#L192) | Exact nesting of parent boxes along ANY label stream `l`: for odd `m₁ ≤ m₂`, `I_{m₂} ⊆ I_{m₁}`. |
+| [`Phase90Guard.childBox0_sub`](../NormalityChecker/Phase90GuardBridge.lean#L248) |  |
+| [`Phase90Guard.childBox1_sub`](../NormalityChecker/Phase90GuardBridge.lean#L258) |  |
+| [`Phase90Guard.childBox_gap`](../NormalityChecker/Phase90GuardBridge.lean#L272) | Strict gap `> (7/8) * weightQ m` between the closed child boxes `J_1` and `J_0` whenever `width ≥ 2`. |
+| [`Phase90Guard.partialQ_block_advance`](../NormalityChecker/Phase90GuardBridge.lean#L282) | If a block `[m, m + 2w)` assigns label `0` solely to `m + 2*t0` (`t0 < w`), then `partialQ` advances by exactly `weightQ (m + 2*t0)`. |
+| [`Phase90Guard.boxAdd_mem`](../NormalityChecker/Phase90GuardBridge.lean#L320) |  |
+| [`Phase90Guard.boxMul_mem`](../NormalityChecker/Phase90GuardBridge.lean#L348) |  |
+| [`Phase90Guard.boxAdd_mono`](../NormalityChecker/Phase90GuardBridge.lean#L354) |  |
+| [`Phase90Guard.boxMul_mono`](../NormalityChecker/Phase90GuardBridge.lean#L358) |  |
+| [`Phase90Guard.evalListQ_cast`](../NormalityChecker/Phase90GuardBridge.lean#L386) |  |
+| [`Phase90Guard.evalBox_mem`](../NormalityChecker/Phase90GuardBridge.lean#L398) |  |
+| [`Phase90Guard.evalBox_valid`](../NormalityChecker/Phase90GuardBridge.lean#L406) |  |
+| [`Phase90Guard.evalBox_mono`](../NormalityChecker/Phase90GuardBridge.lean#L411) |  |
+| [`Phase90Guard.evalBox_tendsto`](../NormalityChecker/Phase90GuardBridge.lean#L419) | Interval Horner enclosures converge to the true polynomial value as boxes shrink to `X`. |
+| [`Phase90Guard.toPoly_listAdd`](../NormalityChecker/Phase90GuardBridge.lean#L472) |  |
+| [`Phase90Guard.toPoly_listNeg`](../NormalityChecker/Phase90GuardBridge.lean#L483) |  |
+| [`Phase90Guard.toPoly_listSub`](../NormalityChecker/Phase90GuardBridge.lean#L491) |  |
+| [`Phase90Guard.toPoly_listScale`](../NormalityChecker/Phase90GuardBridge.lean#L495) |  |
+| [`Phase90Guard.toPoly_listMul`](../NormalityChecker/Phase90GuardBridge.lean#L505) |  |
+| [`Phase90Guard.toPoly_listDeriv`](../NormalityChecker/Phase90GuardBridge.lean#L514) |  |
+| [`Phase90Guard.toPoly_wronskian`](../NormalityChecker/Phase90GuardBridge.lean#L523) |  |
+| [`Phase90Guard.hasDerivAt_toPoly`](../NormalityChecker/Phase90GuardBridge.lean#L528) |  |
+| [`Phase90Guard.evalRatQ_cast`](../NormalityChecker/Phase90GuardBridge.lean#L551) |  |
+| [`Phase90Guard.hasDerivAt_evalR`](../NormalityChecker/Phase90GuardBridge.lean#L555) |  |
+| [`Phase90Guard.certify_mono`](../NormalityChecker/Phase90GuardBridge.lean#L614) | **Nested Future Stability of Certification.** Once `certify p q I` succeeds with `(c, C)`, it automatically succeeds on every nested subbox `I' ⊆ I` with… |
+| [`Phase90Guard.certify_spec`](../NormalityChecker/Phase90GuardBridge.lean#L651) | **Calculus / Mean Value Theorem Specification of `certify`.** On a certified box `I`, `Q` has no zero and `R = P/Q` is strictly monotone (either increasing or… |
+| [`Phase90Guard.imageBox_mem`](../NormalityChecker/Phase90GuardBridge.lean#L776) |  |
+| [`Phase90Guard.imageBox_sub`](../NormalityChecker/Phase90GuardBridge.lean#L794) |  |
+| [`Phase90Guard.imageBox_width_le`](../NormalityChecker/Phase90GuardBridge.lean#L808) |  |
+| [`Phase90Guard.childImage_sep`](../NormalityChecker/Phase90GuardBridge.lean#L833) |  |
+| [`Phase90Guard.rat_div_den_le`](../NormalityChecker/Phase90GuardBridge.lean#L884) | The reduced denominator of `(a : ℚ) / (q : ℚ)` divides `q`, hence is `≤ q` when `0 < q`. |
+| [`Phase90Guard.unique_rat_in_short_Icc`](../NormalityChecker/Phase90GuardBridge.lean#L902) | **Closed-interval spacing lemma (auditing closed/weak endpoints vs strict length).** If `Q > 0` and the CLOSED rational interval `[L, U]` has length strictly… |
+| [`Phase90Guard.findThreat_some`](../NormalityChecker/Phase90GuardBridge.lean#L953) |  |
+| [`Phase90Guard.findThreat_none`](../NormalityChecker/Phase90GuardBridge.lean#L971) |  |
+| [`Phase90Guard.distBox_le_abs`](../NormalityChecker/Phase90GuardBridge.lean#L997) |  |
+| [`Phase90Guard.approx_iff_linear_form`](../NormalityChecker/Phase90GuardBridge.lean#L1027) | **Factor-`q` equivalence between approximation error and linear form.** |
+| [`Phase90Guard.guard_step_margin`](../NormalityChecker/Phase90GuardBridge.lean#L1039) [LS-83](results.md#ls-83) | **Single-Step Finite Rational Guard Theorem.** If `certify p q [S, S + tailQ m] = some (c, C)` (with odd `m ≥ 1`, `w ≥ 2`) and `X` lies in the child box… |
+| [`Phase90Guard.evalR_exprX`](../NormalityChecker/Phase90GuardBridge.lean#L1157) |  |
+| [`Phase90Guard.evalR_exprXSq`](../NormalityChecker/Phase90GuardBridge.lean#L1160) |  |
+| [`Phase90Guard.certify_exprX`](../NormalityChecker/Phase90GuardBridge.lean#L1163) |  |
+| [`Phase90Guard.certify_exprXSq`](../NormalityChecker/Phase90GuardBridge.lean#L1167) |  |
+| [`Phase90Guard.decodeInt_encodeInt`](../NormalityChecker/Phase90GuardBridge.lean#L1195) |  |
+| [`Phase90Guard.decodeListNat_encodeListNat`](../NormalityChecker/Phase90GuardBridge.lean#L1209) |  |
+| [`Phase90Guard.decodeExpr_encodeExpr`](../NormalityChecker/Phase90GuardBridge.lean#L1228) |  |
+| [`Phase90Guard.decodeExpr_surjective`](../NormalityChecker/Phase90GuardBridge.lean#L1234) |  |
+| [`Phase90Guard.exists_int_lists_of_polys`](../NormalityChecker/Phase90GuardBridge.lean#L1257) | Every rational polynomial pair `(P, Q)` has an integer-list representative `(p, q)` with `toPoly p = C L * P` and `toPoly q = C L * Q` for a positive integer… |
+| [`Phase90Guard.trailingZeros_mul_odd`](../NormalityChecker/Phase90GuardBridge.lean#L1314) |  |
+| [`Phase90Guard.width_ge_two`](../NormalityChecker/Phase90GuardBridge.lean#L1349) |  |
+| [`Phase90Guard.width_le_r`](../NormalityChecker/Phase90GuardBridge.lean#L1354) |  |
+| [`Phase90Guard.four_r_sq_le_three_pow`](../NormalityChecker/Phase90GuardBridge.lean#L1364) |  |
+| [`Phase90Guard.four_width_r_le_three_pow`](../NormalityChecker/Phase90GuardBridge.lean#L1375) |  |
+| [`Phase90Guard.r_le_count`](../NormalityChecker/Phase90GuardBridge.lean#L1380) |  |
+| [`Phase90Guard.rankOf_lt_count`](../NormalityChecker/Phase90GuardBridge.lean#L1386) |  |
+| [`Phase90Guard.slotOf_rankOf`](../NormalityChecker/Phase90GuardBridge.lean#L1392) |  |
+| [`Phase90Guard.slotOf_some_iff`](../NormalityChecker/Phase90GuardBridge.lean#L1416) |  |
+| [`Phase90Guard.offerSlot_odd`](../NormalityChecker/Phase90GuardBridge.lean#L1437) |  |
+| [`Phase90Guard.offerSlot_bounds`](../NormalityChecker/Phase90GuardBridge.lean#L1442) |  |
+| [`Phase90Guard.offer_ratio_within`](../NormalityChecker/Phase90GuardBridge.lean#L1477) | Consecutive offer ratio within shell `r`: `r * m' ≤ (r + 6 * P) * m`. |
+| [`Phase90Guard.offer_ratio_join`](../NormalityChecker/Phase90GuardBridge.lean#L1488) | Consecutive offer ratio across the shell boundary `r → r + 1`: `r * m' ≤ (r + 6 * P) * m` when `r - P ≤ t < r` and `2 * t' < P`. |
+| [`Phase90Guard.weight_rpow_le`](../NormalityChecker/Phase90GuardBridge.lean#L1548) | Key exponential weight transfer: if `6 ≤ m` and `m' ≤ (1 + δ) * m` with `0 ≤ δ`, then `(weightQ m : ℝ) ^ (1 + δ) ≤ (weightQ m' : ℝ)`. |
+| [`Phase90Guard.nthOffer_spec`](../NormalityChecker/Phase90GuardBridge.lean#L1596) | Clean invariant for `nthOffer`: tracks `(r, t)` with `t + 1 = 2^i * (2*k + 1)`. |
+| [`Phase90Guard.nthOffer_trailingZeros`](../NormalityChecker/Phase90GuardBridge.lean#L1617) |  |
+| [`Phase90Guard.nthOffer_slot_strictMono`](../NormalityChecker/Phase90GuardBridge.lean#L1623) |  |
+| [`Phase90Guard.nthOffer_step_ratio`](../NormalityChecker/Phase90GuardBridge.lean#L1661) |  |
+| [`Phase90Guard.denominator_coverage_effective`](../NormalityChecker/Phase90GuardBridge.lean#L1696) | **Effective Denominator Coverage Theorem.** Suppose `y : ℝ` satisfies the guard margin at every offer `(r, t) = nthOffer i rStar n` (with bounds `c_n ≥ c0 >… |
+
+### Phase90GuardBudget
+
+[`NormalityChecker/Phase90GuardBudget.lean`](../NormalityChecker/Phase90GuardBudget.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase90Guard.forcedSteps_le`](../NormalityChecker/Phase90GuardBudget.lean#L60) |  |
+| [`Phase90Guard.descendWith_lt`](../NormalityChecker/Phase90GuardBudget.lean#L75) | Earlier disclosed blocks (`i < q - k`) are never modified by `descendWith`. |
+| [`Phase90Guard.forcedSteps_le_filter_card`](../NormalityChecker/Phase90GuardBudget.lean#L90) | If `override` returns `none` outside a finite set `R`, then the number of forced steps during `descendWith` is bounded by the number of elements of `R` in `[q… |
+| [`Phase90Guard.forcedSteps_le_card`](../NormalityChecker/Phase90GuardBudget.lean#L131) |  |
+| [`Phase90Guard.descendWith_none`](../NormalityChecker/Phase90GuardBudget.lean#L139) | If `override` always returns `none`, `descendWith` reduces identically to the original greedy `descend`. |
+| [`Phase90Guard.greedy_energy_step`](../NormalityChecker/Phase90GuardBudget.lean#L215) | Single-step greedy energy bound (identical to `Phase86DetTree.descend_le`). |
+| [`Phase90Guard.forced_energy_step`](../NormalityChecker/Phase90GuardBudget.lean#L247) | Single-step forced-choice square-root energy bound: an ARBITRARY choice `a : A` increases `√energy` by at most `√(s.card) * L`. |
+| [`Phase90Guard.descendWith_sqrt_energy_le`](../NormalityChecker/Phase90GuardBudget.lean#L265) | **Robust Forced-Choice Budget Lemma on the Real Score Tree.** Starting from depth `k ≤ q`, after `g = k - f₀` greedy steps and `f₀ = forcedSteps` arbitrary… |
+| [`Phase90Guard.descendWith_score_le`](../NormalityChecker/Phase90GuardBudget.lean#L330) | Corollary from a zero-energy root: every individual test score at the leaf is bounded in absolute value by `(√q + forcedSteps) * √(s.card) * L`. |
+| [`Phase90Guard.nat_sq_le_three_pow`](../NormalityChecker/Phase90GuardBudget.lean#L409) |  |
+| [`Phase90Guard.budgetSmall_of_eventually_le_r`](../NormalityChecker/Phase90GuardBudget.lean#L424) |  |
+| [`Phase90Guard.perturbedStable`](../NormalityChecker/Phase90GuardBudget.lean#L440) |  |
+| [`Phase90Guard.perturbedLabels_one`](../NormalityChecker/Phase90GuardBudget.lean#L455) |  |
+| [`Phase90Guard.perturbedX_lower`](../NormalityChecker/Phase90GuardBudget.lean#L462) |  |
+| [`Phase90Guard.perturbedX_pos`](../NormalityChecker/Phase90GuardBudget.lean#L472) |  |
+| [`Phase90Guard.perturbed_selected_score`](../NormalityChecker/Phase90GuardBudget.lean#L475) |  |
+| [`Phase90Guard.perturbed_grid_total`](../NormalityChecker/Phase90GuardBudget.lean#L534) |  |
+| [`Phase90Guard.perturbed_synthesis`](../NormalityChecker/Phase90GuardBudget.lean#L568) |  |
+| [`Phase90Guard.perturbed_fourier_of_slope_ne`](../NormalityChecker/Phase90GuardBudget.lean#L944) |  |
+| [`Phase90Guard.perturbed_normal_of_slope_ne`](../NormalityChecker/Phase90GuardBudget.lean#L966) |  |
+| [`Phase90Guard.perturbed_slope_ne`](../NormalityChecker/Phase90GuardBudget.lean#L980) | Lower-degree derivative descent survives unchanged on any budget-small perturbed history. |
+| [`Phase90Guard.perturbed_powers_fourier`](../NormalityChecker/Phase90GuardBudget.lean#L1006) |  |
+| [`Phase90Guard.perturbed_powers_normal`](../NormalityChecker/Phase90GuardBudget.lean#L1012) |  |
+| [`Phase90Guard.perturbed_powers_uniform`](../NormalityChecker/Phase90GuardBudget.lean#L1017) [LS-83](results.md#ls-83) |  |
+| [`Phase90Guard.perturbed_powers_box`](../NormalityChecker/Phase90GuardBudget.lean#L1023) |  |
+| [`Phase90Guard.perturbed_powers_words`](../NormalityChecker/Phase90GuardBudget.lean#L1034) |  |
+| [`Phase90Guard.perturbed_powers_inside`](../NormalityChecker/Phase90GuardBudget.lean#L1041) |  |
+| [`Phase90Guard.perturbed_rational_row`](../NormalityChecker/Phase90GuardBudget.lean#L1068) |  |
+| [`Phase90Guard.perturbed_polynomial_normal`](../NormalityChecker/Phase90GuardBudget.lean#L1093) |  |
+| [`Phase90Guard.perturbed_polynomial_normal_iff`](../NormalityChecker/Phase90GuardBudget.lean#L1108) [LS-83](results.md#ls-83) |  |
+| [`Phase90Guard.perturbed_X_transcendental`](../NormalityChecker/Phase90GuardBudget.lean#L1117) |  |
+| [`Phase90Guard.perturbed_polynomial_uniform`](../NormalityChecker/Phase90GuardBudget.lean#L1130) |  |
+| [`Phase90Guard.perturbed_polynomial_words`](../NormalityChecker/Phase90GuardBudget.lean#L1139) |  |
+
+### Phase90GuardSpec
+
+[`NormalityChecker/Phase90GuardSpec.lean`](../NormalityChecker/Phase90GuardSpec.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase90Guard.guardStable`](../NormalityChecker/Phase90GuardSpec.lean#L73) |  |
+| [`Phase90Guard.guardX_series`](../NormalityChecker/Phase90GuardSpec.lean#L77) |  |
+| [`Phase90Guard.guardApproximate_error`](../NormalityChecker/Phase90GuardSpec.lean#L86) |  |
+| [`Phase90Guard.guardX_lower`](../NormalityChecker/Phase90GuardSpec.lean#L94) |  |
+| [`Phase90Guard.guardX_pos`](../NormalityChecker/Phase90GuardSpec.lean#L96) |  |
+| [`Phase90Guard.guardX_upper`](../NormalityChecker/Phase90GuardSpec.lean#L98) |  |
+| [`Phase90Guard.view_congr_lt`](../NormalityChecker/Phase90GuardSpec.lean#L110) | `view r past x` at slots `< first r j` depends ONLY on `past` and blocks `< j` of `x`. |
+| [`Phase90Guard.guardOverride_congr`](../NormalityChecker/Phase90GuardSpec.lean#L125) | `guardOverride r past j` depends ONLY on `past` and blocks `< j` of `x`. |
+| [`Phase90Guard.guard_forcedCount_le`](../NormalityChecker/Phase90GuardSpec.lean#L144) | In every shell `r`, `guardOverride` makes at most `r` forced choices. |
+| [`Phase90Guard.guard_budgetSmall`](../NormalityChecker/Phase90GuardSpec.lean#L166) | The frozen guarded selector unconditionally satisfies `BudgetSmall`. |
+| [`Phase90Guard.descendWith_forced_eq`](../NormalityChecker/Phase90GuardSpec.lean#L177) | If `override` is prefix-causal (reads only blocks `< j`), then whenever `override j leaf = some a` at the final leaf `leaf = descendWith q s f override k x`… |
+| [`Phase90Guard.partialQ_view_eq`](../NormalityChecker/Phase90GuardSpec.lean#L208) | Prefix partial sum agrees between `view r (guardState r) (guardPath r)` and `guardLabels`. |
+| [`Phase90Guard.guard_offer_margin`](../NormalityChecker/Phase90GuardSpec.lean#L224) | **Offer Firing Theorem.** At any reserved offer `(r, t)` (`216 ≤ r`, `t < r`) with `m = offerSlot r t` and `(p, q) = decodeExpr (trailingZeros (t + 1))`, if… |
+
+### Phase90GuardTheorem
+
+[`NormalityChecker/Phase90GuardTheorem.lean`](../NormalityChecker/Phase90GuardTheorem.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase90Guard.guard_powers_fourier`](../NormalityChecker/Phase90GuardTheorem.lean#L50) |  |
+| [`Phase90Guard.guard_powers_normal`](../NormalityChecker/Phase90GuardTheorem.lean#L55) |  |
+| [`Phase90Guard.guard_powers_uniform`](../NormalityChecker/Phase90GuardTheorem.lean#L59) |  |
+| [`Phase90Guard.guard_powers_box`](../NormalityChecker/Phase90GuardTheorem.lean#L63) |  |
+| [`Phase90Guard.guard_powers_words`](../NormalityChecker/Phase90GuardTheorem.lean#L71) |  |
+| [`Phase90Guard.guard_powers_inside`](../NormalityChecker/Phase90GuardTheorem.lean#L78) |  |
+| [`Phase90Guard.guard_fourth_uniform`](../NormalityChecker/Phase90GuardTheorem.lean#L85) |  |
+| [`Phase90Guard.guard_fourth_words`](../NormalityChecker/Phase90GuardTheorem.lean#L94) |  |
+| [`Phase90Guard.guard_polynomial_normal_iff`](../NormalityChecker/Phase90GuardTheorem.lean#L104) |  |
+| [`Phase90Guard.guard_X_transcendental`](../NormalityChecker/Phase90GuardTheorem.lean#L108) |  |
+| [`Phase90Guard.guard_polynomial_uniform`](../NormalityChecker/Phase90GuardTheorem.lean#L111) |  |
+| [`Phase90Guard.guard_polynomial_words`](../NormalityChecker/Phase90GuardTheorem.lean#L117) |  |
+| [`Phase90Guard.linear_form_of_approx`](../NormalityChecker/Phase90GuardTheorem.lean#L136) | Equivalent linear-form version: eventually `\|q * y - a\| > 1 / q^(1 + ε)`. |
+| [`Phase90Guard.irrational_of_exponentAtMostTwo`](../NormalityChecker/Phase90GuardTheorem.lean#L151) | Any real with `ExponentAtMostTwo y` is irrational (excluding every rational `r : ℚ`). |
+| [`Phase90Guard.guard_certified_exponent_effective`](../NormalityChecker/Phase90GuardTheorem.lean#L184) | **Effective Onset Theorem from any Certified Shell.** If `decodeExpr i = (p, q)` and `certify p q [S_L, S_L + tailQ (3^rL)] = some (c0, C0)` at shell `rL`,… |
+| [`Phase90Guard.guardX_exponent_effective`](../NormalityChecker/Phase90GuardTheorem.lean#L235) [LS-83](results.md#ls-83) | **Explicit Closed-Form Exponent-2 Theorem for `guardX`.** |
+| [`Phase90Guard.guardX_exponentAtMostTwo`](../NormalityChecker/Phase90GuardTheorem.lean#L242) |  |
+| [`Phase90Guard.guardX_linear_effective`](../NormalityChecker/Phase90GuardTheorem.lean#L245) |  |
+| [`Phase90Guard.guardX_sq_exponent_effective`](../NormalityChecker/Phase90GuardTheorem.lean#L252) [LS-83](results.md#ls-83) | **Explicit Closed-Form Exponent-2 Theorem for `guardX ^ 2`.** |
+| [`Phase90Guard.guardX_sq_exponentAtMostTwo`](../NormalityChecker/Phase90GuardTheorem.lean#L313) |  |
+| [`Phase90Guard.guard_rational_image_exponent`](../NormalityChecker/Phase90GuardTheorem.lean#L323) [LS-83](results.md#ls-83) | **Unconditional All-Rational-Images Exponent-2 Theorem on `guardX`.** For EVERY pair of rational polynomials `P, Q : Polynomial ℚ` with `Q ≠ 0` and… |
+| [`Phase90Guard.guard_main_theorem`](../NormalityChecker/Phase90GuardTheorem.lean#L430) [LS-83](results.md#ls-83) | **Master Unconditional Same-Selector Theorem (Phase 90 Package D).** On the SINGLE concrete computable guarded selector `guardLabels` (with class-zero value… |
+| [`Phase90Guard.replay_prefix`](../NormalityChecker/Phase90GuardTheorem.lean#L454) | Replay 1 (Prefix stability & exact partial sum on `guardLabels`): `guardLabels` evaluates to `0` at slots `1, 3, 7`, and `guardApproximate 3 = 56/81`. |
+| [`Phase90Guard.replay_non_greedy_forced_choice`](../NormalityChecker/Phase90GuardTheorem.lean#L467) | Replay 2 (Non-greedy forced choice on `descendWith` vs greedy `descend`): On a 1-block tree (`q = 1`, `A = Bool`, `T = Unit`) with score `false ↦ 0`, `true ↦… |
+| [`Phase90Guard.replay_failed_guard_tests`](../NormalityChecker/Phase90GuardTheorem.lean#L503) | Replay 3 (Failed guard tests → fallback to greedy, and recovery after shrinkage): - Critical point `t^2 - t` fails `certify` on `[2/5, 3/5]` and succeeds on… |
+| [`Phase90Guard.replay_ordinary_greedy_step`](../NormalityChecker/Phase90GuardTheorem.lean#L517) | Replay 4 (Ordinary greedy step at an unreserved block in shell 216): Block `j = 1` in shell `216` is unreserved (`slotOf 216 1 = none`), so `guardOverride`… |
+| [`Phase90Guard.replay_active_guard_and_negative_control`](../NormalityChecker/Phase90GuardTheorem.lean#L556) | Replay 5 (Active guard avoiding a real threat + negative control): At `m = 5`, `w = 2`, `S = 56/81`, for the centered square `R(t) = t^2 - (S + a_5)^2` whose… |
 
 ### Polylog
 
@@ -9134,6 +9313,24 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase89Sparse.valuation_add_of_abs_lt`](../NormalityChecker/Phase89SparseParity.lean#L23) [GF-631](results.md#gf-631) | A nonzero signed displacement shorter than a dyadic step retains its valuation when added to any multiple of that step. |
 | [`Phase89Sparse.center_valuations`](../NormalityChecker/Phase89SparseParity.lean#L51) [GF-631](results.md#gf-631) | The centers at indices `(4n+1)2^k` and `(4n+2)2^k` have valuations `k` and `k+1`. |
 | [`Phase89Sparse.gridBit_eq_iff`](../NormalityChecker/Phase89SparseParity.lean#L78) | At equal displacements strictly between the neighboring centers, the two grid words agree except at displacement zero, where the digits differ. |
+
+### Phase90Profile
+
+[`NormalityChecker/Phase90Profile.lean`](../NormalityChecker/Phase90Profile.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase90Profile.c_bounds`](../NormalityChecker/Phase90Profile.lean#L17) |  |
+| [`Phase90Profile.K_bounds`](../NormalityChecker/Phase90Profile.lean#L31) |  |
+| [`Phase90Profile.remainder`](../NormalityChecker/Phase90Profile.lean#L72) [GF-646](results.md#gf-646) |  |
+| [`Phase90Profile.Cover.all`](../NormalityChecker/Phase90Profile.lean#L112) |  |
+| [`Phase90Profile.lower_cover`](../NormalityChecker/Phase90Profile.lean#L123) [GF-646](results.md#gf-646) |  |
+| [`Phase90Profile.upper_cover`](../NormalityChecker/Phase90Profile.lean#L136) [GF-646](results.md#gf-646) |  |
+| [`Phase90Profile.lower`](../NormalityChecker/Phase90Profile.lean#L186) |  |
+| [`Phase90Profile.arithmetic`](../NormalityChecker/Phase90Profile.lean#L212) [GF-646](results.md#gf-646) |  |
+| [`Phase90Profile.cell_range`](../NormalityChecker/Phase90Profile.lean#L222) |  |
+| [`Phase90Profile.upper`](../NormalityChecker/Phase90Profile.lean#L357) |  |
+| [`Phase90Profile.enclosure`](../NormalityChecker/Phase90Profile.lean#L362) [GF-646](results.md#gf-646) |  |
 
 ### PositivePowerRadix
 

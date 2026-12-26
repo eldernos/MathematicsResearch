@@ -12074,3 +12074,89 @@ proof = ["notes/phase89/Certificates/README.md", "notes/phase89/Applications/REA
 inputs = []
 input_sources = []
 computation = ["notes/phase89/Certificates/checker.py", "notes/phase89/Applications/checker.py"]
+
+[[result]]
+id = "GF-645"
+title = "Binary Champernowne lower limit, duality gap and optimizer cascade"
+blurb = "For binary Champernowne, scaled star and extreme discrepancies share a lower limit strictly between 0.3314557452181704 and 0.33145574521817042, below one third. Reversing min and max fails by over 0.000004123, and rational cuts need denominator above 100000000."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For the ordinary binary Champernowne concatenation, both (log₂ N) D_N and (log₂ N) D_N* have common limit set [M, 2/3] with M = min_{0≤t≤1} max_{0≤z≤1} H(t, z). Two independent exact rational certificates prove 0.3314557452181704 = 414319681522713/1250000000000000 < M < 16572787260908521/50000000000000000 = 0.33145574521817042 < 1/3. Reversing the quantifiers gives max_z min_t H(t, z) < M − 0.000004123 (gap > 4.1234×10⁻⁶). A six-level strict descending cascade starts at Ψ(1/3) = 1/3 (exact) and descends past t^(3) = 167809/520192 and a 51-periodic t^(4) (whose paired 62-periodic z^(4) fails local maximality via D_27909 > 0) to Ψ(t^(5)) < Ψ(t^(4)) − 2^(−750). Any rational minimizer t* has denominator exceeding 100000000 (10^8) and any rational maximizer z* there has denominator exceeding 10^10."
+scope = "The continuum reduction to H(t, z) = −F(t, z)/(1+t) uses GF-564 and GF-639; the enclosures, duality gap, cascade and denominator bounds are proved from exact rational cell covers and symbolic slope drift. Uniqueness and rationality of M remain open."
+proof = ["notes/phase90/Profile/README.md", "notes/phase90/Extremizers/README.md", "reviews/phase90/A1-review.md", "reviews/phase90/A1-recheck.md", "reviews/phase90/A2-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase90/Profile/certify_minimax.py", "notes/phase90/Extremizers/vertices.py"]
+depends_on = ["GF-639"]
+related = ["GF-564"]
+figures = ["champernowne-minimax-profile"]
+
+[[result]]
+id = "GF-646"
+title = "Kernel-verified dyadic covering and bound below one third for the binary profile"
+blurb = "Lean checks the dyadic covering rules, signed tail errors and a closed rational certificate for the binary Champernowne profile. It proves the minimax lower limit lies strictly between 199/1000 and 1/3; the asymptotic transfer to shifts remains on paper."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "lean"
+statement = "In Lean 4, the exact series profile A(t, z) = ∑_{i≥0} 2^(−i)(c_t({2^i z}) − K({2^i t}, z)) satisfies signed remainder bounds −2^(−n−1) ≤ A − A_n ≤ 2^(1−n), closed dyadic covering implications in both quantifier orders (lower_cover and upper_cover), and the strict minimax enclosure 199/1000 < M < 1/3."
+scope = "Kernel-verified from the real series definition of M = inf_t sup_z A(t, z)/(1+t) with standard axioms only (arithmetic certificate uses propext alone). The sharper 16-digit Python enclosures and the asymptotic identification with binary Champernowne shifts in GF-639 are outside this Lean module."
+lean = ["NormalityChecker.Phase90Profile.enclosure", "NormalityChecker.Phase90Profile.lower_cover", "NormalityChecker.Phase90Profile.upper_cover", "NormalityChecker.Phase90Profile.remainder", "NormalityChecker.Phase90Profile.arithmetic"]
+proof = ["notes/phase90/Extremizers/README.md", "notes/phase90/Extremizers/LeanReplay.md", "reviews/phase90/A2-review.md"]
+inputs = []
+input_sources = []
+computation = []
+formalizes = ["GF-645"]
+related = ["GF-639"]
+
+[[result]]
+id = "GF-647"
+title = "Sign change and star-versus-extreme separation in base-three Champernowne"
+blurb = "In base three, the signed Champernowne discrepancy profile takes value 3/8 at one half and minus 1/4 at one third when the width parameter is one half. The extreme profile exceeds the star profile by at least 1/6 there, so the binary sign property fails in base three."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For the base-three Champernowne concatenation profile F_3(t, z) of GF-564, at relative width parameter t = 1/2 one has exact signed values F_3(1/2, 1/2) = 3/8 > 0 and F_3(1/2, 1/3) = −1/4 < 0. Consequently the extreme discrepancy profile strictly exceeds the star discrepancy profile by at least 1/6 at t = 1/2."
+scope = "Proved by exact rational evaluation and certified three-term tail bounds against the GF-564 base-3 profile convention. Shows that the binary sign-definiteness F ≤ 0 and star-extreme coincidence of GF-639 do not transfer to base three."
+proof = ["notes/phase90/Extremizers/README.md", "reviews/phase90/A2-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase90/Extremizers/vertices.py"]
+depends_on = ["GF-564"]
+related = ["GF-639", "GF-645"]
+
+[[result]]
+id = "GF-648"
+title = "Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction"
+blurb = "The binary Fibonacci Sturmian words have minimal irrational complexity and positive transition densities while obeying every quality bound after a fixed linear onset. A separate slow-gap word has density zero of changes under a superlinear onset."
+topic = "counterexamples"
+group = "pi-log2-discrepancy"
+quantifiers = ["every-prefix", "eventually"]
+status = "paper"
+statement = "The complementary binary Fibonacci Sturmian reals ξ_Fib = ∑ 2^(−⌊nφ²⌋) and ξ_Beatty = 1 − ξ_Fib = ∑ 2^(−⌊nφ⌋) have factor complexity p(k) = k + 1, irrationality exponent 1 + φ, positive binary transition and [106/257, 151/257] visit densities, and satisfy ‖D 2^v x‖ > 2^(−v/d) for every integer d ≥ 2, D ≥ 1 and v ≥ 20 d(1 + log₂ D). Separately, the slow-gap binary expansion with gaps ω(v) = ⌊log₂ log₂(v + 4)⌋ + 2 has V_chg(N)/N → 0 and excess gap fraction → 1 while obeying ‖2^v x‖ > 2^(−v/d) for all v ≥ 8 d(log₂ log₂ d + 2) (and eventually for each fixed D ≥ 1)."
+scope = "Demonstrates two-way independence between factor complexity and transition density, blocks deducing p(k) ≥ k + 2 from quality exclusions above C ≥ 20, and shows that exception-free bounds with superlinear onset still permit zero transition density. Does not establish impossibility for ln 2."
+proof = ["notes/phase90/Logarithms/README.md", "reviews/phase90/C-review.md", "reviews/phase90/C-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase90/Logarithms/checker.py"]
+related = ["GF-632", "GF-634", "CC-90", "CC-92"]
+
+[[result]]
+id = "GF-649"
+title = "Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes"
+blurb = "On the increasing decimal reciprocal primes, exact clearing sharpens the carry recursions. Cut-dependent shifts on preceding primes still realize passing carry chains and failures while keeping all final prime residues and heads fixed, leaving irrationality open."
+topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For the increasing decimal reciprocal-prime sum U, 10^(2k_i − 1) ∥ I_i for all i ≥ 4 (sharpening GF-643's clearing threshold to i ≥ 4, k_i ≥ h + 1), giving exact one- and two-step carry recursions on both G_i and the maximal base-cleared grid Ĝ_i. Every anchored rational satisfies all unreduced pullback CRT, unit, valuation and zero-carry identities for i > i_0. For any fixed d coprime to 10, admissible h and chain length r ≥ 1, at every sufficiently late cut i (including length crossings) cut-dependent shifts on the r + 1 preceding primes (or r + 2 for Ĝ_j) realize both an exact r-slot passing chain with C'_j = 0 and a no-wraparound final-slot failure in (L_i, 2L_i) while preserving all r final prime residues, heads, denominators D_j and stated decimal residues."
+scope = "Applies to the increasing-order reciprocal-prime sum U (distinct from the Copeland–Erdős constant BC-48 and reordered series). Rules out tests valid on every completion of those retained data at individual cuts; does not preclude invariants of the full initialized prefix or cross-window consistency. Irrationality and even d = 1 remain open."
+proof = ["notes/phase90/Natural/README.md", "reviews/phase90/E-review.md", "reviews/phase90/E-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase90/Natural/check.py"]
+improves = ["GF-643"]
+related = ["GF-628", "GF-629"]

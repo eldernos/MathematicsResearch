@@ -335,3 +335,8 @@ public import NormalityChecker.Phase89PersistenceBinary
 public import NormalityChecker.Phase89SparseControls
 public import NormalityChecker.Phase89SparseDistance
 public import NormalityChecker.Phase89SparseParity
+public import NormalityChecker.Phase90GuardBudget
+public import NormalityChecker.Phase90GuardBridge
+public import NormalityChecker.Phase90GuardSpec
+public import NormalityChecker.Phase90GuardTheorem
+public import NormalityChecker.Phase90Profile

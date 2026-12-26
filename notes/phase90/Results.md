@@ -1,32 +1,49 @@
 # Phase 90 · Exact discrepancy, effective normal fields and initialized arithmetic
 
-[Dispatch](../../docs/phase90-dispatch.md) · [Baseline fingerprints](Integration/baseline-blurbs.tsv) · [Prior receipt](../../reviews/phase89/Verification.md)
+[Dispatch](../../docs/phase90-dispatch.md) · [Baseline fingerprints](Integration/baseline-blurbs.tsv) · [Prior receipt](../../reviews/phase89/Verification.md) · [Public editions](../../reviews/phase90/Publication.md)
 
-**Status:** Wave 1 active (opening commit). Independent worktrees launched across Packages A1 (blind), A2 (structural + Lean), B (multivariate guarded field), C (actual logarithm/angle test), D (Lean normality + guard bridge), E (natural reciprocal primes), and F (prior work + publication audit).
+**Two independent rational certificates and a kernel-verified Lean proof place the binary Champernowne lower discrepancy limit strictly below 1/3, one computable partition generates an algebraically independent countable normal field with effective irrationality exponent two, and Lean unconditionally combines all-degree joint normality with rational-image exponent two on one selector.** Both the actual `ln 2` signed-arithmetic attempts and the increasing-order reciprocal-prime final-residue tests hit cleanly characterized obstructions and stopped for this cycle.
 
 ## Current package verdicts
 
-| Package | Scope | Status | Links |
+| Package | Scope | Verdict | Links |
 | --- | --- | --- | --- |
-| A1 | Blind binary Champernowne minimax reconstruction | In progress (Wave 1) | `notes/phase90/Profile/` |
-| A2 | Structural dynamics, independent second verifier and Lean dyadic covering | In progress (Wave 1) | `notes/phase90/Extremizers/` |
-| B | Multivariate guarded selector for a countable normal field with exponent two | In progress (Wave 1) | `notes/phase90/Field/` |
-| C | Actual logarithm and angle signed-arithmetic attempt (`ln 2`) | In progress (Wave 1) | `notes/phase90/Logarithms/` |
-| D | Same-selector Lean bridge (forced-choice budget and rational guard) | In progress (Wave 1) | `notes/phase90/Formal/` |
-| E | Natural reciprocal primes — final-residue test | In progress (Wave 1) | `notes/phase90/Natural/` |
-| F | Prior work and publication reconciliation | In progress (Wave 1) | `notes/phase90/PriorArt/` |
-| G | Integration, verification receipt and PR readiness | Pending Wave 1–3 | `notes/phase90/Integration/` |
+| A1 | Blind binary Champernowne minimax reconstruction, duality gap and 6-level cascade | **Accepted after repair** (re-checked at `713f3135`, §3.3 minor fixed at `82649d9f`) | [Profile](Profile/README.md) · [Review](../../reviews/phase90/A1-review.md) · [Recheck](../../reviews/phase90/A1-recheck.md) |
+| A2 | Serialized convex-vertex verifier, structural denominator bounds, base-3 sign change & Lean `Phase90Profile` | **Accepted after 1-line fix** (`443bbc6d`) | [Extremizers](Extremizers/README.md) · [Lean replay](Extremizers/LeanReplay.md) · [Review](../../reviews/phase90/A2-review.md) |
+| B | Multivariate guarded selector for a countable normal field over $\mathbb Q(\ln 2)$ with effective exponent two | **Accepted** (0 Blockers, 0 Majors) | [Field](Field/README.md) · [Review](../../reviews/phase90/B-review.md) |
+| C | Actual `ln 2` signed-arithmetic & carry-concentration test + Fibonacci Sturmian & slow-gap obstructions | **Honest stop** (repaired & re-checked; 3 final prose fixes at `6ddaf2df`; `History` §D2 & `CrossBase` §F3 stay open) | [Logarithms](Logarithms/README.md) · [Review](../../reviews/phase90/C-review.md) · [Recheck](../../reviews/phase90/C-recheck.md) |
+| D | Unconditional same-selector Lean 4 theorem (`Phase90Guard*`, 616 declarations) | **Accepted** (0 Blockers, 0 Majors; Hail + `leanchecker` verified) | [Formal](Formal/README.md) · [Replay](Formal/Replay.md) · [Review](../../reviews/phase90/D-review.md) |
+| E | Increasing-order reciprocal primes — exact clearing, carry recursions and cut-dependent obstruction | **Honest stop** (repaired & re-checked; 3 final items closed at `c6e134c2`; `BC-48` untouched) | [Natural](Natural/README.md) · [Review](../../reviews/phase90/E-review.md) · [Recheck](../../reviews/phase90/E-recheck.md) |
+| F | Prior-work literature audit and public-edition reconciliation (18 public alphaXiv records) | **Completed** (4 former priority editions already posted 23 Dec 2026) | [PriorArt](PriorArt/README.md) · [Publication](../../reviews/phase90/Publication.md) |
+| G | Integration, Lean units, figures, portal, running review and Hail receipt | **In progress** | [Integration](Integration/README.md) |
+
+## All Phase 90 result records
+
+- [GF-645](../../docs/results.md#gf-645) · **Paper proof** (`certify_minimax.py`, `vertices.py`) — Common binary Champernowne lower limit strictly inside `0.3314557452181704 < M < 0.33145574521817042 < 1/3`, strict reversed-quantifier duality gap $M - M' > 4.1234\times10^{-6}$, exact $\Psi(1/3)=1/3$, six-level descending cascade past bit 732 (with $D_{27909}>0$ refuting local maximality of $z^{(4)}$ and certified global gain $\Psi(t^{(5)})<\Psi(t^{(4)})-2^{-750}$), and rational denominator bounds $q_t > 10^8$, $q_z > 10^{10}$.
+- [GF-646](../../docs/results.md#gf-646) · **Kernel-verified** (`NormalityChecker.Phase90Profile`) — Lean 4 verification of signed tail bounds, closed-cell dyadic covering implications in both quantifier orders, and strict enclosure $199/1000 < M < 1/3$ (asymptotic transfer to shifts remains on paper via GF-639).
+- [GF-647](../../docs/results.md#gf-647) · **Paper proof** (`vertices.py`) — Base-three Champernowne signed profile changes sign at $t=1/2$: $F_3(1/2,1/2)=3/8>0$ and $F_3(1/2,1/3)=-1/4<0$, so the extreme profile strictly exceeds the star profile by at least $1/6$.
+- [GF-648](../../docs/results.md#gf-648) · **Paper proof** (`checker.py`) — Complementary binary Fibonacci Sturmian reals ($p(k)=k+1$, $\mu=1+\varphi$, positive transition and `[106/257, 151/257]` visit densities) obey $\|D 2^v x\| > 2^{-v/d}$ for all $d\ge2, D\ge1, v\ge20 d(1+\log_2 D)$; a separate slow-gap word has $V_{\mathrm{chg}}(N)/N\to0$ under superlinear onset $8d(\log_2\log_2 d+2)$ at $D=1$.
+- [GF-649](../../docs/results.md#gf-649) · **Paper proof** (`check.py`) — Exact maximal clearing $10^{2k_i-1}\parallel I_i$ ($i\ge4$), signed one- and two-step carry recursions on $\mathcal G_i$ and $\widehat{\mathcal G}_i$, exact unreduced pullback redundancy, 2-vs-3 deletion widths, and multi-slot cut-dependent obstruction keeping all $r$ final prime residues, heads, denominators and stated decimal residues fixed while realizing both zero-carry passing chains and no-wraparound failures in $(L_i, 2L_i)$.
+- [LS-82](../../docs/results.md#ls-82) · **Paper proof** (`guard.py`, `verify.py`) — One computable partition of odd logarithm terms gives sums $W_i$ algebraically independent over $\mathbb Q(\ln 2)$ such that every nonconstant $R\in\mathbb Q(W_{i_1},\ldots,W_{i_d})$ is defined, absolutely normal in every base $b\ge2$, and has effective irrationality exponent 2 via an oracle-free persistent certificate, with joint normality characterized by $\mathbb Q$-linear independence with 1 and cold-label bit cost $m^{7+o(1)}$ time / $m^{2+o(1)}$ space.
+- [LS-83](../../docs/results.md#ls-83) · **Kernel-verified** (`NormalityChecker.Phase90Guard*`, 616 declarations) — One computable Lean 4 selector `guardLabels` / `guardX` unconditionally combines all-degree joint normality, polynomial normality iff nonconstant, transcendence, closed-form effective exponent-2 onsets for `guardX` and `guardX^2`, and definedness + `Irrational` + `ExponentAtMostTwo` for every nonconstant rational image `P(guardX)/Q(guardX)`.
+- [CC-98](../../docs/results.md#cc-98) · **Paper proof** (`checker.py`) — Universal carry sign alternation, $C_{0^w} = \sum(g_j-w)_+$, and existential equivalence between positive lower binary transition density of $\ln 2$ (`BC-09`, Open) and ordinary-time non-concentration of initialized carries / Taylor residues $N_v/L_v$, alongside audited signed-center identities leaving `History` §D2 and `CrossBase` §F3 open.
+
+**New barriers:** [BA-351](../../docs/barriers.md#ba-351) (Sturmian & superlinear slow-gap ordinary-time separation), [BA-352](../../docs/barriers.md#ba-352) (cut-dependent preceding-prime multi-slot carry obstruction), [BA-353](../../docs/barriers.md#ba-353) (Champernowne minimax duality gap, rational-saddle cascade and base-3 sign failure).
+
+**Benchmark roster impact:** Zero benchmark statuses changed (`BC` 50, `BF` 27, `EOP` 15, `OB` 28 intact). `BC-09` ($\ln 2$) links `CC-98` and `LS-82` (and `BF-23` links `CC-98`) while remaining Open; `BC-48` is untouched.
 
 ## Opening inventory (26 December 2026)
 
 - **Dispatch commit:** `ab432f5417bc4a3bdcd9e9bd69131ad7add4cfb5` (`research/phase-90-dispatch`, tree `d18cd57273e27dca62b833947f9021c218ab1d03`).
 - **Phase 89 receipt:** `d5dc80de1f326dd239d5dbde65f5d08aabc14926` (`research/phase-89-digit-persistence`, tree `7d45e3a6a92632a87db9ce2301a812e088f6c42c`).
-- **Remote `origin/main`:** `c4cac31130434e490ffc1970884824e136cd8652` (Merge PR #28, Phase 88 receipt tree `bd37fb7d28c51ec5245b4f74fad2ec22cd55d83b`); 2 commits ahead on `origin/main`, 47 commits ahead on dispatch.
-- **Starting counts:** 942 registered results (942 baseline blurb rows), 350 barriers, 451 Lean modules (450 under `NormalityChecker/` plus root/unit modules), 6,194 indexed declarations, and intact BC 50, BF 27, EOP 15 and OB 28 rosters.
-- **Branch:** `research/phase-90-exact-discrepancy` created from dispatch `ab432f5417bc4a3bdcd9e9bd69131ad7add4cfb5`.
+- **Remote `origin/main`:** `c4cac31130434e490ffc1970884824e136cd8652` (Merge PR #28, Phase 88 receipt tree `bd37fb7d28c51ec5245b4f74fad2ec22cd55d83b`).
+- **Starting counts:** 942 registered results, 350 barriers, 451 Lean modules, 6,194 indexed declarations.
+- **After Phase 90 additions:** 950 registered results (+8), 353 barriers (+3), 456 Lean modules (+5).
 
 ## Change history
 
-- **Opening, 26 December 2026.** Verified dispatch ancestry, Phase 89 receipt tree, remote refs, Hail toolchain (Python 3.14.4, Node 24.22.1, pdfTeX 1.40.29, Lean 4.36.0 via elan), and generated the 942-row baseline blurb fingerprint (`notes/phase90/Integration/baseline-blurbs.tsv`). Launched Wave 1 across disjoint worktrees.
+- **Integration, 26 December 2026.** Synced 5 new Lean modules (`Phase90Profile`, `Phase90GuardBudget`, `Phase90GuardBridge`, `Phase90GuardSpec`, `Phase90GuardTheorem`) into `docs/data/lean-units.toml` and `Audit.lean` (`8c4c5fa7`). Registered `GF-645`–`GF-649`, `LS-82`–`LS-83`, `CC-98` and `BA-351`–`BA-353`, added Figure 10 (`champernowne-minimax-profile`), updated `docs/data/public-preprints.toml` with the four 23 December 2026 public records, and rebuilt portal, site and running review.
+- **Wave 2–3 cross-family reviews & repairs, 26 December 2026.** Package B (`42017110`) accepted by Gemini Carbon (`B-review.md`, 0 Blockers, 0 Majors). Package D (`196e6634`) accepted by Codex with independent Hail `leanchecker` replay (`D-review.md`, 0 Blockers, 0 Majors). Package E (`f531778a`) reviewed by Codex (`E-review.md`, 2 blockers caught), repaired (`0ae1747e`), re-checked (`E-recheck.md`) and polished (`c6e134c2`). Package C (`87f93f51`) reviewed by Codex (`C-review.md`, History §D2 & CrossBase §F3 closure claims rejected and cleanly withdrawn), repaired (`45e2a73d`), re-checked (`C-recheck.md`) and polished (`6ddaf2df`). Package A1 (`2f4fff5a`, blind) reviewed by Codex (`A1-review.md`, exact enclosure/duality gap/cascade/Level-5 gain accepted; Level-4 peak refutation $D_{27909}>0$ and exact Level-0 15-line proof incorporated), repaired (`713f3135`), re-checked (`A1-recheck.md`) and §3.3 minor fixed (`82649d9f`). Package A2 (`facc7738`) reviewed by Gemini Neon (`A2-review.md`, 0 Blockers, 1 one-line Major fixed at `443bbc6d`).
+- **Opening, 26 December 2026.** Branched `research/phase-90-exact-discrepancy` from dispatch `ab432f54`, generated 942-row baseline fingerprint (`f519356f`), and ran Wave 1 across disjoint worktrees. Package F Wave 1 (`25053b22`) reconciled all 18 public alphaXiv records and confirmed all four former priority editions were already posted on 23 December 2026.
 
 Cross-model review is not independent human peer review. Finite checks verify only their inputs.

@@ -2,7 +2,7 @@
 
 # The 50 benchmark constants
 
-The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classical-constants.toml), statuses as of 23 December 2026 (Phase 89). A status changes only when a registered result or a named published theorem establishes it ([format](benchmarks/SCHEMA.md)). Each page lists the registered results that name the constant, the barriers aimed at it and the open problems about it. The [progress page](benchmarks/progress.md) summarizes the statuses by objective. In the first four status columns, ◆ marks a status whose recorded evidence is a registered result of this project and that was not recorded as known before the program, ◇ one established since then by outside work, and † one whose evidence rests on a source not yet published after refereeing. The marks record where the evidence comes from, not priority.
+The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classical-constants.toml), statuses as of 26 December 2026 (Phase 90). A status changes only when a registered result or a named published theorem establishes it ([format](benchmarks/SCHEMA.md)). Each page lists the registered results that name the constant, the barriers aimed at it and the open problems about it. The [progress page](benchmarks/progress.md) summarizes the statuses by objective. In the first four status columns, ◆ marks a status whose recorded evidence is a registered result of this project and that was not recorded as known before the program, ◇ one established since then by outside work, and † one whose evidence rests on a source not yet published after refereeing. The marks record where the evidence comes from, not priority.
 
 | ID | Constant | Category | Normality | Simple normality | Disjunctivity | Discrepancy | Digit frequencies | Barriers | Results |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -14,7 +14,7 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
 | [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 64 |
-| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 156 |
+| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 158 |
 | [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 22 |
 | [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 12 |
 | [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 11 |

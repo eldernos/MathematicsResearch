@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-45 registered results: Kernel-verified 8, Lean-supported paper proof 9, Paper proof 26, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+47 registered results: Kernel-verified 8, Lean-supported paper proof 9, Paper proof 28, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -280,6 +280,14 @@ One determinant handles a mixture of stronger and weaker accuracies for ln 2 and
 
 **Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/cc-76-100.md#cc-97) · proof: [phase89/History](../../../notes/phase89/History/README.md), [phase89/History/Replay.md](../../../notes/phase89/History/Replay.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
+<a id="cc-98"></a>
+
+### CC-98 · Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2
+
+Positive lower binary transition density for ln 2 is equivalent to a fixed upper fraction of long zero-carry windows and to a positive lower fraction of bounded-away Taylor residues. Two signed determinant and mixed-base closure routes remain open.
+
+**Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/cc-76-100.md#cc-98) · proof: [phase90/Logarithms](../../../notes/phase90/Logarithms/README.md), [phase90/Logarithms/Replay.md](../../../notes/phase90/Logarithms/Replay.md), [reviews/phase90/C-review.md](../../../reviews/phase90/C-review.md), [reviews/phase90/C-recheck.md](../../../reviews/phase90/C-recheck.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
 <a id="gf-322"></a>
 
 ### GF-322 · Strict binary upper discrepancy is equivalent to positive lower transition density
@@ -367,3 +375,11 @@ In even base b, round bⁱx to integers aᵢ and form the increments aᵢ₊₁�
 One computable irrational meets the numerical exclusion at all qualities and still has change density zero with discrepancy tending to one. The exceptional logarithmic lengths attain the predicted order.
 
 **Lean-supported paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-632) · proof: [phase89/Sparse](../../../notes/phase89/Sparse/README.md), [phase89/Sparse/Replay.md](../../../notes/phase89/Sparse/Replay.md), [phase89/Sparse/Lean.md](../../../notes/phase89/Sparse/Lean.md)
+
+<a id="gf-648"></a>
+
+### GF-648 · Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction
+
+The binary Fibonacci Sturmian words have minimal irrational complexity and positive transition densities while obeying every quality bound after a fixed linear onset. A separate slow-gap word has density zero of changes under a superlinear onset.
+
+**Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-648) · proof: [phase90/Logarithms](../../../notes/phase90/Logarithms/README.md), [reviews/phase90/C-review.md](../../../reviews/phase90/C-review.md), [reviews/phase90/C-recheck.md](../../../reviews/phase90/C-recheck.md)

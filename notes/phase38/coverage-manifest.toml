@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 942
-count_representation_synthesis = 237
-count_transfer_tool = 209
+total = 950
+count_representation_synthesis = 239
+count_transfer_tool = 210
 count_cancellation_rationalization = 72
-count_limitation = 134
-count_target_constant = 285
+count_limitation = 137
+count_target_constant = 287
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4727,3 +4727,43 @@ reason = "A guarded sum with effective exponent two for rational functions."
 id = "LS-81"
 category = "transfer_tool"
 reason = "At most one rational candidate for the original first class."
+
+[[entry]]
+id = "CC-98"
+category = "target_constant"
+reason = "Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2."
+
+[[entry]]
+id = "GF-645"
+category = "target_constant"
+reason = "Binary Champernowne lower limit, duality gap and optimizer cascade."
+
+[[entry]]
+id = "GF-646"
+category = "transfer_tool"
+reason = "Kernel-verified dyadic covering and bound below one third for the binary profile."
+
+[[entry]]
+id = "GF-647"
+category = "limitation"
+reason = "Sign change and star-versus-extreme separation in base-three Champernowne."
+
+[[entry]]
+id = "GF-648"
+category = "limitation"
+reason = "Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction."
+
+[[entry]]
+id = "GF-649"
+category = "limitation"
+reason = "Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes."
+
+[[entry]]
+id = "LS-82"
+category = "representation_synthesis"
+reason = "A computable partition generating an algebraically independent normal field with effective exponent two."
+
+[[entry]]
+id = "LS-83"
+category = "representation_synthesis"
+reason = "Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector."

@@ -96,6 +96,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 87](#phase-87) |  | 27 | 15 |
 | [Phase 88](#phase-88) |  | 16 | 11 |
 | [Phase 89](#phase-89) |  | 23 | 12 |
+| [Phase 90](#phase-90) |  | 8 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1155,3 +1156,15 @@ All-qualities sparse and normal histories, calibrated arithmetic persistence, th
 **Results:** [CC-94](results.md#cc-94) · [CC-95](results.md#cc-95) · [CC-96](results.md#cc-96) · [CC-97](results.md#cc-97) · [GF-630](results.md#gf-630) · [GF-631](results.md#gf-631) · [GF-632](results.md#gf-632) · [GF-633](results.md#gf-633) · [GF-634](results.md#gf-634) · [GF-635](results.md#gf-635) · [GF-636](results.md#gf-636) · [GF-637](results.md#gf-637) · [GF-638](results.md#gf-638) · [GF-639](results.md#gf-639) · [GF-640](results.md#gf-640) · [GF-641](results.md#gf-641) · [GF-642](results.md#gf-642) · [GF-643](results.md#gf-643) · [GF-644](results.md#gf-644) · [LS-78](results.md#ls-78) · [LS-79](results.md#ls-79) · [LS-80](results.md#ls-80) · [LS-81](results.md#ls-81)
 
 **Lean modules first added:** [Phase89Certificate](../NormalityChecker/Phase89Certificate.lean) · [Phase89CertificateControls](../NormalityChecker/Phase89CertificateControls.lean) · [Phase89JointBin](../NormalityChecker/Phase89JointBin.lean) · [Phase89JointNormal](../NormalityChecker/Phase89JointNormal.lean) · [Phase89JointPolynomial](../NormalityChecker/Phase89JointPolynomial.lean) · [Phase89JointResidual](../NormalityChecker/Phase89JointResidual.lean) · [Phase89JointWords](../NormalityChecker/Phase89JointWords.lean) · [Phase89Persistence](../NormalityChecker/Phase89Persistence.lean) · [Phase89PersistenceBinary](../NormalityChecker/Phase89PersistenceBinary.lean) · [Phase89SparseControls](../NormalityChecker/Phase89SparseControls.lean) · [Phase89SparseDistance](../NormalityChecker/Phase89SparseDistance.lean) · [Phase89SparseParity](../NormalityChecker/Phase89SparseParity.lean)
+
+<a id="phase-90"></a>
+
+## Phase 90
+
+Exact 16-digit binary Champernowne lower-limit enclosure below 1/3 (and kernel-verified Lean enclosure plus base-3 sign change), a computable algebraically independent normal field with effective exponent two, and a same-selector Lean theorem combining all-degree normality with rational-image exponent two.
+
+[notes/phase90](../notes/phase90) · [reviews/phase90](../reviews/phase90)
+
+**Results:** [CC-98](results.md#cc-98) · [GF-645](results.md#gf-645) · [GF-646](results.md#gf-646) · [GF-647](results.md#gf-647) · [GF-648](results.md#gf-648) · [GF-649](results.md#gf-649) · [LS-82](results.md#ls-82) · [LS-83](results.md#ls-83)
+
+**Lean modules first added:** [Phase90GuardBridge](../NormalityChecker/Phase90GuardBridge.lean) · [Phase90GuardBudget](../NormalityChecker/Phase90GuardBudget.lean) · [Phase90GuardSpec](../NormalityChecker/Phase90GuardSpec.lean) · [Phase90GuardTheorem](../NormalityChecker/Phase90GuardTheorem.lean) · [Phase90Profile](../NormalityChecker/Phase90Profile.lean)

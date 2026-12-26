@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 350 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 89; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 353 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 90; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 120 |
-| [Limitations of the available information](#information-limitation) | 144 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 121 |
+| [Limitations of the available information](#information-limitation) | 146 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 33 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2275,6 +2275,24 @@ The 350 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** No formalization of the obstruction claimed.
 - **Results:** [GF-636](results.md#gf-636)
 - **Sources:** [Lean.md](../notes/phase89/Certificates/Lean.md) · [README.md](../notes/phase89/Persistence/README.md)
+
+<a id="ba-353"></a>
+
+### BA-353 · Binary Champernowne minimax resists quantifier interchange, low-denominator saddles and base-three sign transfer
+
+**Evidence:** Paper proof · **Target:** Evaluate the Champernowne lower discrepancy limit by interchanging min and max, low-denominator rational saddles, or binary sign-definiteness in base three.
+
+**Blocked mechanism.** Interchange min and max, stop at apparent periodic rational saddles, or carry the binary F ≤ 0 sign argument to base three.
+
+**Statement.** For binary Champernowne, max_z min_t H(t, z) lies strictly below M by more than 4.1234×10⁻⁶, rational minimizers require denominators above 10^8 (10^10 for z) with a six-level strict descent past bit 732, and in base three F_3(1/2, 1/2) = 3/8 > 0 while F_3(1/2, 1/3) = −1/4 < 0.
+
+**Witness or bound.** Exact rational cell covers give M − M' > 4.1234×10⁻⁶ and Ψ(t^(5)) < Ψ(t^(4)) − 2^(−750); base-3 witness at t = 1/2 separates extreme from star discrepancy by at least 1/6.
+
+**To bypass.** Use coupled non-diagonal doubling dynamics, direct minimax cell covers preserving quantifier order, and separate star/extreme analysis for bases b ≥ 3.
+
+- **Lean scope:** Coarse binary minimax enclosure 199/1000 < M < 1/3 is kernel-verified in NormalityChecker.Phase90Profile; the duality gap, cascade and base-3 sign change are paper proofs with exact rational checks.
+- **Results:** [GF-645](results.md#gf-645) · [GF-647](results.md#gf-647)
+- **Sources:** [README.md](../notes/phase90/Profile/README.md) · [README.md](../notes/phase90/Extremizers/README.md)
 
 <a id="information-limitation"></a>
 
@@ -4970,6 +4988,43 @@ The 350 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** No formalization of the obstruction claimed.
 - **Results:** [GF-643](results.md#gf-643)
 - **Sources:** [README.md](../notes/phase89/Natural/README.md)
+
+<a id="ba-351"></a>
+
+### BA-351 · Sturmian all-quality exclusions and slow gaps separate logarithmic occupancy from ordinary time
+
+**Evidence:** Paper proof · **Target:** Prove positive lower binary transition density or superlinear subword complexity from all-quality dyadic exclusions.
+
+**Blocked mechanism.** Use uniform quality exclusions above C ≥ 20 or exception-free bounds with superlinear onset alone.
+
+**Statement.** The binary Fibonacci Sturmian words have minimal irrational complexity p(k) = k + 1 with zero post-onset exceptions above 20 d(1 + log₂ D), while an explicit slow-gap orbit has zero transition density under an exception-free superlinear onset.
+
+**Witness or bound.** ξ_Fib obeys ‖D 2^v x‖ > 2^(−v/d) for all v ≥ 20 d(1 + log₂ D); the ω(v) = ⌊log₂ log₂(v + 4)⌋ + 2 orbit satisfies onset 8 d(log₂ log₂ d + 2) at D = 1.
+
+**To bypass.** Establish ordinary-time non-concentration of initialized carries or Taylor residues bounded away from integers on a positive fraction of shifts.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-648](results.md#gf-648) · [CC-98](results.md#cc-98)
+- **Benchmarks:** [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase90/Logarithms/README.md) · [Replay.md](../notes/phase90/Logarithms/Replay.md)
+
+<a id="ba-352"></a>
+
+### BA-352 · Cut-dependent shifts on preceding primes preserve arbitrary fixed multi-slot carry chains
+
+**Evidence:** Paper proof · **Target:** Rule out permanent passing carry chains on the increasing-order reciprocal-prime sum.
+
+**Blocked mechanism.** Apply any test valid for every completion retaining the r final prime residues, heads, denominators and stated decimal residues at individual cuts.
+
+**Statement.** At every sufficiently late cut, cut-dependent shifts on the r + 1 preceding primes (or r + 2 for the maximal base-cleared grid) realize both exact zero-carry r-slot passing chains and no-wraparound final-slot failures.
+
+**Witness or bound.** Acceptance and no-wraparound failing intervals in (L_i, 2L_i) have lengths diverging past r + 2 steps while avoiding all omitted prime classes.
+
+**To bypass.** Exploit invariants of the full initialized prefix, the unique global CRT representative across all primes, or consistency across moving windows.
+
+- **Lean scope:** No formalization of the obstruction claimed.
+- **Results:** [GF-649](results.md#gf-649)
+- **Sources:** [README.md](../notes/phase90/Natural/README.md)
 
 <a id="actual-restriction"></a>
 
