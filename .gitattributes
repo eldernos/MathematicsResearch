@@ -2,4 +2,5 @@
 *.tex text eol=lf
 *.bib text eol=lf
 scripts/phase29_convergence_dynamics_probe.py text eol=lf
+notes/phase91/Collatz/Core/expected.txt text eol=lf
 papers/public-2612/** -text

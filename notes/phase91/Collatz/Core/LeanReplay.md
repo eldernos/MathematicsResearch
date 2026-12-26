@@ -102,4 +102,4 @@ python3 -I -B -O notes/phase91/Collatz/Core/check.py | cmp -s - notes/phase91/Co
 - `lake build NormalityChecker.Phase91CollatzCut`: `Built NormalityChecker.Phase91CollatzCut (1.5s)`, exited `0`.
 - `lake env leanchecker -v NormalityChecker.Phase91CollatzCut`: `replaying NormalityChecker.Phase91CollatzCut`, exited `0`.
 - `collectAxioms` audit across all 26 public theorems: exited `0`; every declaration uses a subset of `[propext, Classical.choice, Quot.sound]` with zero `sorryAx`.
-- Python verification (`Python 3.14.4` on Hail and local Python, both `python -I -B` and `python -I -B -O`): exited `0`, byte-for-byte identical to [`expected.txt`](expected.txt) (SHA-256 `d0dd5683e552cdf0c88c2c35dd7b86dcae928382bf25240695cae1d56f5b4532`).
+- Python verification (local Python and `Python 3.14.4` on Hail, both `python -I -B` and `python -I -B -O`): exited `0`, byte-for-byte identical to [`expected.txt`](expected.txt) (`804` bytes, LF SHA-256 `2a6273dbcf55889d70f0e5631b756ef513c5297a0a1d6fbcb9b13bad24e106b5`).

@@ -235,7 +235,9 @@ def run_c2_stream(
 ) -> Dict[str, object]:
     """Run deterministic C2 short-block edit transformation on supplied prefix a_stream.
 
-    Carries TRUE exact integer states (C_s, M_s) across every block.
+    Carries TRUE exact integer states (C_s, M_s) across every block for all states
+    in the finite supplied list init_states (does not execute the paper's background
+    pair-generation/admission schedule or online C2.4 epoch search).
     Note: A -> (B, E) is many-to-one (non-invertible), whereas B <-> E is prefix-bijective.
     """
     n_avail = len(a_stream)

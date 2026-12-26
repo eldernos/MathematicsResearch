@@ -350,19 +350,57 @@ def check_2_primes_and_reciprocals() -> str:
                 )
                 require(f_hi == f_lo, f"reversal equivariance failed at p={p}")
 
+    # Compare reset vs continuing parities on the first 12 primes (49 bits)
+    # under BOTH bit orientations (native low-first vs printed high-first):
+    lo_stream: List[int] = []
+    v_reset_lo: List[int] = []
     u_stream: List[int] = []
     v_reset: List[int] = []
     block_lens: List[int] = []
+    s_prev = 0
+    concat_int_lo = 0
+    concat_int_hi = 0
     for p in primes[:12]:
         k = p.bit_length()
-        u_stream.extend(hi_bits(p, k))
-        v_reset.extend(reversed(parity_direct(0, 1, low_bits(p, k))))
+        lb = low_bits(p, k)
+        hb = hi_bits(p, k)
+        el = parity_direct(0, 1, lb)
+        lo_stream.extend(lb)
+        v_reset_lo.extend(el)
+        u_stream.extend(hb)
+        v_reset.extend(reversed(el))
         block_lens.append(k)
+        concat_int_lo += p << s_prev
+        concat_int_hi += bits_to_low_int(hb) << s_prev
+        s_prev += k
+
+    require(
+        bits_to_low_int(lo_stream) == concat_int_lo,
+        "low-first prime concatenation must use shifts S_{m-1}",
+    )
+    require(
+        bits_to_low_int(u_stream) == concat_int_hi,
+        "printed prime concatenation reverses each padded integer before shifting by S_{m-1}",
+    )
+    c_lo2, m_lo2, _ = c2_reference.advance_exact_state(0, 1, low_bits(2, 2))
+    c_hi2, m_hi2, _ = c2_reference.advance_exact_state(0, 1, hi_bits(2, 2))
+    require((c_lo2, m_lo2) == (2, 3), "low-first 01 carry after p=2 must be (2, 3)")
+    require((c_hi2, m_hi2) == (1, 3), "printed 10 carry after p=2 must be (1, 3)")
+
+    e_cont_lo = parity_direct(0, 1, lo_stream)
+    diffs_lo = [i for i in range(len(lo_stream)) if v_reset_lo[i] != e_cont_lo[i]]
+    require(
+        len(diffs_lo) == 21 and diffs_lo[0] == 6,
+        "low-first continuing vs chronological reset: first diff at index 6, 21/49 diffs",
+    )
+
     e_cont = parity_direct(0, 1, u_stream)
     diffs = [i for i in range(len(u_stream)) if v_reset[i] != e_cont[i]]
-    require(len(diffs) > 0, "reset vs continuing must differ on prime stream")
+    require(
+        len(diffs) == 25 and diffs[0] == 2,
+        "printed continuing vs reversed reset: first diff at index 2, 25/49 diffs",
+    )
     first_diff = diffs[0]
-    require(first_diff == 2, "reset vs continuing differ at index 2 (second prime p=3)")
 
     ell = 3
     w1, w2 = (1, 0, 1), (0, 0, 1)
@@ -393,8 +431,8 @@ def check_2_primes_and_reciprocals() -> str:
 
     return (
         f"CHECK 2 (Reset primes, GF-590 reciprocals, reversal, reset vs continuing): PASS "
-        f"(primes<512 injective, first reset/continuing diff at index {first_diff}, "
-        f"total diffs={len(diffs)}/{len(u_stream)})"
+        f"(primes<512 injective, low-first diff@{diffs_lo[0]} {len(diffs_lo)}/{len(lo_stream)}, "
+        f"printed diff@{first_diff} {len(diffs)}/{len(u_stream)})"
     )
 
 
