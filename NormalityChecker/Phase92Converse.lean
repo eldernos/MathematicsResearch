@@ -1,7 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -17,6 +19,8 @@ are in notes/phase92/Converse.
 namespace NormalityChecker.Phase92Converse
 
 open Finset
+
+public section
 
 /-- If a suffix is missing, some descendant loses at least one whole word.
 The exponent d is the increase in the announced overhead. -/
@@ -72,5 +76,7 @@ theorem finite_budget (k g c : ℕ → ℕ) (N : ℕ)
     rw [sum_range_succ]
     exact le_trans (by rw [← add_assoc, add_right_comm]
                        exact add_le_add_left step _) prev
+
+end
 
 end NormalityChecker.Phase92Converse
