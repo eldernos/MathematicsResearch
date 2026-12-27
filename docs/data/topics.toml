@@ -118,6 +118,10 @@ modules = [
   "Phase91FieldBudget",
   "Phase91FieldSpec",
   "Phase91FieldTheorem",
+  "Phase92FieldBridge",
+  "Phase92FieldBudget",
+  "Phase92FieldSpec",
+  "Phase92FieldTheorem",
   "LocalizedCertificateModulus", "LocalizedDenominatorPrimes", "LocalizedJoint",
   "LocalizedJointStatements", "LocalizedSignedAxis",
   "LocalizedCertificate", "LocalizedCertifiedNormal", "LocalizedClearing", "LocalizedDiscrepancy", "LocalizedExamples",
@@ -154,6 +158,7 @@ modules = [
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
   "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum", "LambertActualDigits", "LambertPairSeparation",
   "Phase91CollatzCut",
+  "Phase92Converse",
 ]
 
 [certificates]

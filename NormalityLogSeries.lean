@@ -74,3 +74,7 @@ import NormalityChecker.Phase91FieldBridge
 import NormalityChecker.Phase91FieldBudget
 import NormalityChecker.Phase91FieldSpec
 import NormalityChecker.Phase91FieldTheorem
+import NormalityChecker.Phase92FieldBridge
+import NormalityChecker.Phase92FieldBudget
+import NormalityChecker.Phase92FieldSpec
+import NormalityChecker.Phase92FieldTheorem

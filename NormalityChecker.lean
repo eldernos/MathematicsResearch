@@ -345,3 +345,8 @@ public import NormalityChecker.Phase91FieldBridge
 public import NormalityChecker.Phase91FieldBudget
 public import NormalityChecker.Phase91FieldSpec
 public import NormalityChecker.Phase91FieldTheorem
+public import NormalityChecker.Phase92Converse
+public import NormalityChecker.Phase92FieldBridge
+public import NormalityChecker.Phase92FieldBudget
+public import NormalityChecker.Phase92FieldSpec
+public import NormalityChecker.Phase92FieldTheorem
