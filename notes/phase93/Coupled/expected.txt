@@ -1,0 +1,12 @@
+ba358_controls Z1=(1-i)/4 Z2=0 Z3=(1+3i)/128 |Z3|^2=5/8192 gibbs_m2=9/32 gibbs_m3=71/259 m256_int_bound=OK corrupt_tilt=rejected
+jumps_3x5_mod8 states=1024 distinct_laws=30 min_P(dx>=1)=7/8 min_P(dz>=1)=1/8 max|cov|=5/8 min_det_cov=11/64 dz_pos_hist={1: 96, 2: 288, 3: 416, 4: 224} C3<2048_2r-26=OK
+jumps_general (3,1)x(-3,1)@k=3:1024:laws=30:min_p+=1/8:det>=11/64 (3,1)x(9,1)@k=3:1024:laws=30:min_p+=1/8:det>=11/64 (5,1)x(7,1)@k=3:1024:laws=30:min_p+=1/8:det>=11/64 (3,1)x(7,1)@k=4:16384:laws=125:min_p+=1/8:det>=15/64 (3,1)x(3,-1)@k=4:4096:laws=64:min_p+=1/4:det>=39/64
+1step_testfn points_checked=1360 all_OK corrupt_balance=rejected
+1step_wave_obstruction M=16,L=4:p1=5/16:strip=11/16:M2*||p||2^2=55/36 M=64,L=8:p1=9/32:strip=39/64:M2*||p||2^2=61/28 M=64,L=16:p1=7/64:strip=175/192:M2*||p||2^2=719/324
+1step_wave_M256 M=256,L=32:p1=255/2432:strip=4185/4864:M2*||p||2^2=5691/1444 l2_ratio_256_over_64>1
+alpha13_drift neg=-26/27 pos=25/27 mgf_3/2_neg=2497/2916 mgf_3/2_pos=4985/5832
+alpha13_1step_obstruction M=8:pi(0)=4/15 M=16:pi(0)=64/255 M=32:pi(0)=16384/65535
+alpha13_3step_M16 pi(0)>1/6=True mass_|z|<=2>7/10=True peak/trough>50=True sig=f5054ae43e773a35
+exact_abp_box M=8,L=6 g_l2^2=5 abp_ok=True gambler_ok=True sig=6de90c54900d624c corrupt_g=rejected
+finite_diag_spectral_avg3step M=2:|lam2|^2=0 M=4:|lam2|^2=1/8 M=8:|lam2|^2=5/16+7/32*sqrt2<3/4
+finite_diag_actual_n10 M=2:M2*||p_10||2^2=4097/4096 M=4:M2*||p_10||2^2=33051/32768 M=8:M2*||p_10||2^2=16589/8192
