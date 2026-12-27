@@ -1,48 +1,59 @@
-# Phase 91 · Running Results Ledger
+# Phase 91 · Arithmetic transformations, discrepancy rigidity and bivariate formalization
 
-**Current verdict:** Wave 1 dispatched from commit `fc901ae5f1647d6aa633f4f55260f3a5a332d71b` (`tree 16f9ffd045fb4cf3efe49bd1d91f6b00ae8a9f2c`) on `research/phase-91-arithmetic-transformations`.
+[Dispatch](../../docs/phase91-dispatch.md) · [Baseline fingerprints](Integration/baseline-blurbs.tsv) · [Prior receipt](../../reviews/phase90/Verification.md) · [Public editions](../../reviews/phase91/Publication.md) · [External inputs](../../reviews/phase91/ExternalInputs.md)
 
-**Strongest theorem so far:** Pending Wave 1–3 independent reconstructions, cross-family reviews, and Hail verification.
+**Phase 91 proved lossless $N+o(N)$ sparse Collatz parity encoding recovering the unedited binary source from continuing parities alone, generalized the 2-adic transducer mechanism to every odd multiplier $|a| \ge 3$, kernel-verified bivariate same-selector rational-field normality and effective exponent two in Lean 4 (673 declarations), settled ternary Champernowne star-vs-extreme separation across $[0, 2]$ with exact onset $476/3159$ and four strictly separated extrema, proved binary Champernowne rational-minimizer drift rigidity with denominator lower bound $2^{66\,068\,480}$, classified aligned Hamming distances on the `LS-82` normal field with sharp irrational-difference infimum $(b-1)/(b+1)$, and reached clean bounded obstructions on the two open initialized `ln 2` mechanisms (`BC-09` unchanged).**
 
-**Owner implications (early snapshot):**
-- `Field 1.0` (`50ab304ef9d28e64abfdd60f769bbda8621f94fbbd13ea6371b2bdaf279b17f4`): Phase 90 branch pushed; links live at `496fd028`. Pending owner rights/disclosure sign-off, private queue check, and scope-shorthand check (`E = Q(W_0, W_1, ...)` vs coefficient field `Q(ln 2)`).
-- `Profile 2.0` (`02987f32490297c41f5e3b18de218380a0f0b91650c7ab279b819ea4bd0cc0d6`): Same-ID revision of `2612.signed-discrepancy-binary-champernowne` (v1). Pending A1's independent verdict on rational-minimizer rigidity and owner sign-off.
-- `Collatz` draft: Pending B1/B2 independent reconstruction, lossless encoding verdict, and cross-family review.
+## Package verdicts
 
-**First missing estimate / open boundary:** To be populated as packages A–G report.
+| Package | Scope | Verdict | Links |
+| --- | --- | --- | --- |
+| A | Blind binary Champernowne rational-minimizer drift rigidity & 67,108,864-bit branch recursion | **Accepted with minor notes** (0/0/2; Minor 1 polished at `389c8ce6`) | [Binary](Binary/README.md) · [Review](../../reviews/phase91/A-review.md) |
+| B1 | Blind state-uniform Collatz conditional-bit lemma, prime companions & 26-theorem Lean cut (`Phase91CollatzCut`) | **Accepted after repair** (re-checked at `d8c4969e`, 0/0/3; Hail + `leanchecker` verified) | [Core](Collatz/Core/README.md) · [Primes](Collatz/Primes/README.md) · [Review](../../reviews/phase91/B1-review.md) · [Recheck](../../reviews/phase91/B1-recheck.md) |
+| B2 | Genuine lossless forced-header $N+o(N)$ sparse Collatz parity encoding & $N$-from-$N$ impossibility | **Accepted with minor notes** (0/0/3; 9,216 B1↔B2 checks passed) | [Edits](Collatz/Edits/README.md) · [Review](../../reviews/phase91/B2-review.md) |
+| C | Blind digit geometry of `LS-82` field $E = \mathbb{Q}(W_0, W_1, \dots)$ & Collatz sparse-edit intersection | **Accepted after repair** (re-checked at `d76e1ff3`, **0/0/0**) | [Distance](Distance/README.md) · [Review](../../reviews/phase91/C-review.md) · [Recheck](../../reviews/phase91/C-recheck.md) |
+| D | Generalized 2-adic affine transducers ($|a| \ge 3$), abstract criterion, finite-state controls & multi-partner editing | **Accepted with minor notes** (0/0/4) | [Transducers](Transducers/README.md) · [Review](../../reviews/phase91/D-review.md) |
+| E | Kernel-verified bivariate same-selector rational-field guard & normality in Lean 4 (`Phase91Field*`, 673 decls) | **Accepted with minor notes** (0/0/4; independent Hail `leanchecker` + axiom replay) | [FieldLean](FieldLean/README.md) · [Review](../../reviews/phase91/E-review.md) |
+| F | Ternary Champernowne signed profile, exact equality region $[0, 476/3159] \cup \{2\}$ & four separated extrema | **Accepted with minor notes** (0/0/1; third independent rational verifier) | [Ternary](Ternary/README.md) · [Review](../../reviews/phase91/F-review.md) |
+| G | Bounded audit of `History` §D2 mixed-quality minors and `CrossBase` §F3 varying-residue overlaps for `ln 2` | **Honest bounded stop** (2 Blockers repaired & re-checked at `f46818e3`; final 3 Thm 2.2 items fixed at `635c88fe`; `BC-09` Open) | [Logs](Logs/README.md) · [Review](../../reviews/phase91/G-review.md) · [Recheck](../../reviews/phase91/G-recheck.md) |
+| H | Private manuscripts (`Field 1.0`, `Profile 2.0`, `Collatz 1.0`), integration, portal, running review & Hail verification | **Complete** (manuscripts reviewed privately outside Git, 0/0/8) | [Integration](Integration/README.md) · [Publication](../../reviews/phase91/Publication.md) |
 
----
+## All Phase 91 result records
 
-## Baseline & Provenance Pins (26 December 2026)
+- [GF-650](../../docs/results.md#gf-650) · **Paper proof** (`notes/phase91/Binary/verify.py`) — Every rational minimizing cut $t^*$ of the binary Champernowne profile requires at least two active maximizing endpoints with opposite nonzero drifts (ruling out dyadic cuts/endpoints and forcing both coordinates irrational whenever the active endpoint is unique); active endpoints at any rational minimizing cut are finite, rational and separated by sweep breakpoints; exact branch recursion certifies 67,108,864 common bits and pushes rational minimizer denominators past $2^{66\,068\,480}$, while ties across distinct sweep pieces, uniqueness and irrationality of $M$ remain open.
+- [GF-651](../../docs/results.md#gf-651) · **Lean-supported paper proof** (`NormalityChecker.Phase91CollatzCut`, `notes/phase91/Collatz/Core/check.py`) — Independent state-uniform conditional-bit concentration proves almost-sure joint normality of continuing shortcut Collatz parity records $(B, E)$ from fixed incoming state $(c, m)$ under independent perturbations, with 26 public theorems kernel-verified in `Phase91CollatzCut.lean` covering the 2-adic affine cut, prefix bijection, carry-out flip, unit slope and exact reversal.
+- [GF-652](../../docs/results.md#gf-652) · **Paper proof** (`notes/phase91/Collatz/Core/check.py`) — Sparse deterministic editing turns prime-bit streams into normal continuing Collatz parity companions while preserving prime-bit sparsity (and does not classify `BC-48` or natural prime order); unedited continuing prime parity records remain open at the explicit incoming-offset decorrelation premise.
+- [GF-653](../../docs/results.md#gf-653) · **Paper proof** (`notes/phase91/Collatz/Edits/verify.py`) — Reproduces the exact 9-bit C2 collision (`000000000` vs `000000001` $\to$ `000000001`, state `(2,3)`), proves exact uniform $N$-from-$N$ recovery impossible for normal-only outputs, gives Tier 1 square ($P+N^2+1$) and logarithmic ($P+\lceil N\log_2(N+2)\rceil+1$) reservation codecs, and constructs a Tier 2 forced-header near-synchronous codec recovering every unedited binary input $A$ from continuing parities $E$ alone with $N+o(N)$ consumption, logarithmic lookahead, linear space, $O(N^3+N^2\log^6 N)$ bit time, and computable input-uniform moduli (finite inversion unconditional; asymptotic normality conditional on `GF-651`'s state-uniform probability lemma).
+- [GF-654](../../docs/results.md#gf-654) · **Paper proof** (`notes/phase91/Distance/verify.py`) — On the `LS-82` computable field $E = \mathbb{Q}(W_0, W_1, \dots)$, aligned base-$b$ Hamming distance satisfies $\liminf H_N(x,y;b)=0 \iff x-y\in\mathbb{Z}[1/b]$; exact Parseval/$B_2$ overlap $S(q,p,\alpha;b) = \frac{1}{b} + \frac{g^2}{bpq}(\max(\delta-t,0)-\delta^2)$ establishes the sharp global irrational-difference infimum $(b-1)/(b+1)$ ($1/3$ binary) with equality classification; every finite tuple in $E$ has an exact rational-polytope joint law with integer entropy rate $r$; infinite-edit Collatz sparse-edit pairs lie outside $E$; and an explicit super-lacunary zero-density binary perturbation in $K_2$ has $\operatorname{Dim}_{\mathrm{FS}}(\delta; 3)=1$.
+- [GF-655](../../docs/results.md#gf-655) · **Paper proof** (`notes/phase91/Transducers/verify.py`) — Two-sided state-uniform conditional-bit joint normality holds for every odd 2-adic affine multiplier $|a|\ge 3$ with sharp uniform index bound $2^{v_2(a^2-1)-2}$ (fixed slope cosets cost $O(1)$ bits); an abstract 4-hypothesis criterion separates prefix inversion, stationary cuts, slope entropy and averaging against $a = \pm 1$ and autonomous finite-state controls; one forced-header sparse edit yields individually normal recoverable partners simultaneously across any computable list of admissible quadruples, while scaled quadruples refute unrestricted mutual independence.
+- [GF-656](../../docs/results.md#gf-656) · **Paper proof** (`notes/phase91/Ternary/verify.py`, `cones.py`, `figure.json`) — For the ternary Champernowne signed profile $F_3(t, z)$ on $t \in [0, 2]$, the exact star-vs-extreme equality region is $[0, 476/3159] \cup \{2\}$ ($476/3159 = (0.011001\overline{211})_3$) with strict separation on $(476/3159, 2)$, and all four global extrema separate strictly: $M_* \in (0.14510, 0.14511) < M_{\mathrm{ext}} \in (0.17388, 0.17389)$ (extreme minimizers inside the equality region) and exact $U_* = 21/52$ (at $t=0,2$ only) $< U_{\mathrm{ext}} \in (0.49028, 0.49029)$ attained uniquely at $t = 7/8$.
+- [LS-84](../../docs/results.md#ls-84) · **Kernel-verified** (`NormalityChecker.Phase91Field{Bridge,Budget,Spec,Theorem}`, 673 declarations) — On one frozen computable bivariate selector `fieldLabels`, Lean 4 unconditionally kernel-verifies `AlgebraicIndependent ℚ ![fieldW 0, fieldW 1]`, `JointUniform b ![fieldW 0, fieldW 1, fieldW 0 * fieldW 1, fieldW 0 / fieldW 1]`, closed-form effective exponent-2 onsets for both `fieldW 0 * fieldW 1` and `fieldW 0 / fieldW 1`, inactive-label invariance, and for every nonconstant bivariate rational `P/Q`: definedness, `NormalIn b (P/Q)` for every `b ≥ 2`, `Irrational`, and `ExponentAtMostTwo` (plus univariate `fieldW0_univariate_rational_normal`).
+- [CC-99](../../docs/results.md#cc-99) · **Paper proof** (`notes/phase91/Logs/verify.py`, 7 `--negative` controls) — Bounded audit of the two open initialized `ln 2` mechanisms (`BC-09` unchanged): proves unimodular $(x,\varepsilon,\nu)$-invariance of zero-tail rank of $A$, shows literal $S_{\mathrm{low}}(H)$ fails both rank tests under corrected mixed normalization $z = g y_0$, proves positive Lebesgue measure $\mu(\Omega') > 0$ across $k = \Theta(d)$ comparable binary/ternary scales with strictly increasing Bézout residues, and proves the cost-inclusive balanced Beta-slice test ($*_{\mathrm{mix}}$) infeasible for all large even $m$.
 
-| Item | Pin / Digest |
-| --- | --- |
-| Phase 91 dispatch | `fc901ae5f1647d6aa633f4f55260f3a5a332d71b` (`tree 16f9ffd045fb4cf3efe49bd1d91f6b00ae8a9f2c`) |
-| Phase 90 receipt | `839efdb8fcbd9fd18d306e78540d074de41e467d` (`tree fcd34a35f6d1d5ac6c7d2bde9550558ef2936ea9`) |
-| Phase 89 receipt | `d5dc80de1f326dd239d5dbde65f5d08aabc14926` (`tree 7d45e3a6a92632a87db9ce2301a812e088f6c42c`) |
-| Remote `origin/main` | `c4cac31130434e490ffc1970884824e136cd8652` (`tree bd37fb7d28c51ec5245b4f74fad2ec22cd55d83b`) |
-| Baseline counts | 950 results, 353 barriers, 456 Lean modules (7 units), 6,356 declarations, 50 BC / 27 BF / 15 EOP / 28 OB |
-| Blurb fingerprint baseline | `notes/phase91/Integration/baseline-blurbs.tsv` (950 rows) |
-| Release tags | 21 original tags preserved; zero open PRs at dispatch |
+**New barriers:** [BA-354](../../docs/barriers.md#ba-354) (unreserved C2 collision, uniform $N$-from-$N$ impossibility, $a=\pm 1$ degeneration and scaled multi-partner dependence), [BA-355](../../docs/barriers.md#ba-355) (mixed-quality lowest-score rank failure, multi-window binary/ternary overlap and balanced Beta-slice regression for `ln 2`), [BA-356](../../docs/barriers.md#ba-356) (binary Champernowne cross-piece ties, ternary star-extreme separation and zero-density cross-base normality failure).
 
----
+**Benchmark roster impact:** Zero benchmark statuses changed (`BC` 50, `BF` 27, `EOP` 15, `OB` 28 intact). `BC-09` ($\ln 2$) and `BF-23` link `CC-99` while remaining **Open**; `BC-48` is untouched.
 
-## Package Status
+## Provenance pins & counts (26 December 2026)
 
-| Package | Scope | Status |
-| --- | --- | --- |
-| **A** (`notes/phase91/Binary/`) | Binary Champernowne optimizer rigidity (blind derivation first, then A2 structural analysis) | Wave 1 dispatched |
-| **B1** (`notes/phase91/Collatz/Core/`, `Primes/`, Lean cut module) | Independent Collatz probability lemma & prime/continuing reconstruction + Lean port | Wave 1 dispatched |
-| **B2** (`notes/phase91/Collatz/Edits/`) | Genuine lossless sparse Collatz encoding (reservation + near-synchronous $N+o(N)$ decoder) | Wave 1 dispatched |
-| **C** (`notes/phase91/Distance/`) | Digit geometry of LS-82 computable field + Collatz sparse-edit intersection | Wave 1 dispatched |
-| **D** (`notes/phase91/Transducers/`) | Generalized 2-adic affine transducers beyond shortcut Collatz | Queued after B1 interface |
-| **E** (`notes/phase91/FieldLean/`, `NormalityChecker/Phase91Field*.lean`) | Multivariate guard formalization on one selector in Lean 4 on Hail | Wave 1 dispatched |
-| **F** (`notes/phase91/Ternary/`) | Ternary Champernowne signed profile and star-vs-extreme separation | Wave 1 dispatched |
-| **G** (`notes/phase91/Logs/`) | Two unresolved initialized logarithm mechanisms (`History` §D2, `CrossBase` §F3) | Queued (Wave 1b) |
-| **H** (Coordinator) | Manuscripts, attribution, registry/portal/review integration, Hail verification & receipt | Active |
+- **Dispatch commit:** `fc901ae5f1647d6aa633f4f55260f3a5a332d71b` (`research/phase-91-dispatch`, tree `16f9ffd045fb4cf3efe49bd1d91f6b00ae8a9f2c`).
+- **Phase 90 receipt:** `839efdb8fcbd9fd18d306e78540d074de41e467d` (`research/phase-90-exact-discrepancy`, tree `fcd34a35f6d1d5ac6c7d2bde9550558ef2936ea9`).
+- **Phase 89 receipt:** `d5dc80de1f326dd239d5dbde65f5d08aabc14926` (`research/phase-89-digit-persistence`, tree `7d45e3a6a92632a87db9ce2301a812e088f6c42c`).
+- **Remote `origin/main`:** `c4cac31130434e490ffc1970884824e136cd8652` (tree `bd37fb7d28c51ec5245b4f74fad2ec22cd55d83b`).
+- **Counts after Phase 91 additions:** **959** registered results (+9), **356** barriers (+3), **461** Lean modules (+5 across 7 acyclic units), **6,544** indexed public theorems and lemmas (+188), **11** figures (+1: `ternary-champernowne-separation`).
 
----
+## Dated corrections & review log
 
-## Dated Corrections & Review Log
+- **2026-12-26 (Opening):** Verified inherited scope boundaries: `LS-82` field is $E = \mathbb{Q}(W_0, W_1, \dots)$ (normality/exponent-2 over $\mathbb{Q}$, generators algebraically independent over $\mathbb{Q}(\ln 2)$); `BC-01` = $\sqrt{2}$, `BC-08` = $\pi$, `BC-09` = $\ln 2$, `BC-48` = ordinary decimal prime concatenation; `GF-648` exception-free linear onset vs `BA-351` superlinear onset kept strictly separate.
+- **2026-12-26 (Wave 2–3 cross-family reviews & repairs):**
+  - **A (`39c7ae8d`):** Reviewed and reconciled by Gemini Carbon (`A-review.md`, `ce347e66`, 0/0/2); Minor 1 ($4 \mid P/r$) polished at `389c8ce6`.
+  - **B1 (`9174ad63`):** Reviewed and Hail-audited by Codex (`B1-review.md`, `70acf4b7`, 0/5/6 — multi-affine generation cost, reverse sliding-to-aligned entropy, continuing prime orientation, prior-work attributions and Plasma paths), repaired (`d8c4969e`), and re-checked by Codex (`B1-recheck.md`, `a05a74b3`, 0/0/3; all 9,216 B1↔B2 checks and 26 Lean theorems passed).
+  - **B2 (`80920d82`):** Reviewed by Gemini Carbon (`B2-review.md`, `5ae5c02b`, 0/0/3); LF `.gitattributes` added at `389c8ce6`.
+  - **C (`46d6b472`):** Reviewed and reconciled by Codex (`C-review.md`, `eae7ed51`, 0/2/7 — raw vs. canonical stream distance and ordinary C2 block seam count; 256,938 exact checks passed), repaired (`d76e1ff3`), and re-checked by Codex (`C-recheck.md`, `c1d8a4a2`, **ACCEPT 0/0/0**).
+  - **D (`733238b7`):** Reviewed by Gemini Neon (`D-review.md`, `998ebe95`, 0/0/4; 1,820 LTE pairs verified).
+  - **E (`984a26d1`):** Independently Hail-compiled and axiom-audited by Codex (`E-review.md`, `60434274`, 0/0/4; all 673 declarations passed `leanchecker -v` with zero warnings and standard axioms only).
+  - **F (`aac204b6`):** Reviewed by Gemini Neon with a third from-scratch rational verifier (`F-review.md`, `1f5f8baf`, 0/0/1; all 4,374 `figure.json` cells independently checked).
+  - **G (`6d69c273`):** Reviewed by Codex (`G-review.md`, `6731f255`, 2/4/2 — corrected mixed normalization $z = g y_0$ and counterexample to cost-free $m=\Omega(d^4)$ regression), repaired (`f46818e3`), re-checked by Codex (`G-recheck.md`, `ff92a098`, 0/2/1 — both original Blockers passed, 16/16 verifier runs passed), and final 3 surgical Theorem 2.2 edits applied at `635c88fe`.
+- **2026-12-26 (Integration):** Synced 5 new Lean modules (`Phase91CollatzCut`, `Phase91Field{Bridge,Budget,Spec,Theorem}`) into `lean-units.toml`, `Audit.lean` (112 Phase 73–91 modules), and `scripts/verification/runner.py` (`ee2b699d`), built all 9,586 Lean jobs and refreshed `declarations.json` (6,544 declarations) on Hail, registered `GF-650`–`GF-656`, `LS-84`, `CC-99` and `BA-354`–`BA-356`, added Figure 11 (`ternary-champernowne-separation`), updated portal, site, and running review.
 
-- **2026-12-26 (Opening):** Inherited scope boundaries verified before Wave 1: `LS-82` field is $E = \mathbb{Q}(W_0, W_1, \dots)$ (generators algebraically independent over $\mathbb{Q}(\ln 2)$; normality/exponent-2 theorem is over $\mathbb{Q}$, not $\mathbb{Q}(\ln 2)$); `BC-01` = $\sqrt{2}$, `BC-08` = $\pi$, `BC-09` = $\ln 2$, `BC-48` = ordinary decimal concatenation of primes; `GF-648` exception-free linear onset vs `BA-351` superlinear onset kept strictly distinct; lossless Collatz encoding requires exact recovery of unedited input $A$ from $E$ alone.
+Cross-model review is not independent human peer review. Finite computations certify only their stated finite facts.

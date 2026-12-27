@@ -2049,3 +2049,20 @@ inputs = []
 input_sources = []
 computation = ["notes/phase90/Logarithms/checker.py"]
 related = ["CC-90", "CC-94", "CC-95", "CC-97", "GF-648"]
+
+[[result]]
+id = "CC-99"
+title = "Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2"
+blurb = "For ln 2, zero-tail mixed-quality algebraic rank is independent of x and error signs while the literal lowest-score set fails both rank tests. Multi-window binary/ternary overlap has positive measure across Θ(d) scales and the balanced Beta-slice test fails at all large even m."
+topic = "classical"
+group = "pi-log2-discrepancy"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For x = ln 2 (BC-09): (1) unimodular row transformation u = log(1 + t) factors the zero-tail mixed-quality minor matrix as D_R U_{R,S} D_S with U independent of x ≠ 0, error signs and mixed qualities ν_i, separates four finite rank/cancellation layers, and under corrected volume normalization z = g y_0 proves the literal lowest-M score set S_low(H) fails both det U = 0 and rank(B) < M in the Phase 88 §3 + History §D2 family; (2) elementary p-fold boxcar convolution proves positive Lebesgue measure μ(Ω') > 0 for k comparable binary/ternary scales in [m_1, 2 m_1] whenever (1 + α)^k < 2 (giving k = Θ(d) scales at α = 1/d) with strictly increasing positive Bézout residues Δ_{2,3}(m_i); and (3) the exact truncated-Beta valuation identity proves that the cost-inclusive balanced mixed relaxed test (*_mix) admits no feasible parameters for all sufficiently large even m."
+scope = "Bounded stop recording exact obstructions for the tested relaxations of History §D2 and CrossBase §F3. Leaves asymptotic common-basis replacement cost, nonzero-tail transfer, integer-side matching cost, signed noncancellation and binary transition density of ln 2 (BC-09) open, keeping GF-648, BA-351 and GF-632–634 strictly distinct."
+proof = ["notes/phase91/Logs/README.md", "reviews/phase91/G-review.md", "reviews/phase91/G-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase91/Logs/verify.py"]
+depends_on = ["CC-97", "CC-98"]
+related = ["GF-625", "GF-642", "GF-648"]

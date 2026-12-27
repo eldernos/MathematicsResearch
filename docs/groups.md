@@ -15,7 +15,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 13 | 31 | 0 |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | 19 | 0 | 2 | 0 |
 | [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 9 | 14 | 0 |
-| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 35 | 4 | 5 | 26 | 0 |
+| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 38 | 4 | 6 | 28 | 0 |
 | [07 · Bounded partial quotients and absolute normality](#bounded-quotients) | 18 | 1 | 2 | 15 | 0 |
 | [08 · Sparse coefficients, carries and the translation kernel](#sparse-carries) | 15 | 3 | 5 | 7 | 0 |
 | [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 7 | 12 | 0 |
@@ -24,17 +24,17 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 27 | 65 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 42 | 5 | 10 | 24 | 3 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 44 | 5 | 10 | 26 | 3 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
-| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 47 | 8 | 9 | 28 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 150 | 18 | 31 | 101 | 0 |
+| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 9 | 29 | 2 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 151 | 18 | 31 | 102 | 0 |
 | [21 · Several bases and simultaneous digits](#several-bases) | 26 | 1 | 9 | 16 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 7 | 11 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 24 | 0 | 7 | 17 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 84 | 22 | 14 | 48 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 86 | 23 | 14 | 49 | 0 |
 
 <a id="addition"></a>
 
@@ -271,6 +271,9 @@ An explicit positive series can be programmed to have any limiting discrepancy, 
 | [GF-162](results.md#gf-162) | Sharp normalized word floors and entropy | Written proof | moving window |
 | [GF-633](results.md#gf-633) | Normal and collapsing continuations with a common numerical onset | Written proof | every prefix, limit law |
 | [GF-634](results.md#gf-634) | A single computable orbit with every stationary binary law | Written proof | limit law |
+| [GF-651](results.md#gf-651) | Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality | Lean + written deduction | limit law |
+| [GF-653](results.md#gf-653) | Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery | Written proof | every prefix, limit law |
+| [GF-655](results.md#gf-655) | Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3 | Written proof | limit law |
 
 <a id="bounded-quotients"></a>
 
@@ -607,6 +610,8 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-645](results.md#gf-645) | Binary Champernowne lower limit, duality gap and optimizer cascade | Written proof | limit law |
 | [GF-646](results.md#gf-646) | Kernel-verified dyadic covering and bound below one third for the binary profile | Lean | limit law |
 | [GF-647](results.md#gf-647) | Sign change and star-versus-extreme separation in base-three Champernowne | Written proof | limit law |
+| [GF-650](results.md#gf-650) | Binary Champernowne optimizer drift rigidity, rational peak finiteness and 67-million-bit denominator bound | Written proof | limit law |
+| [GF-656](results.md#gf-656) | Exact ternary Champernowne equality region [0, 476/3159] ∪ {2} and strict separation of all four star and extreme extrema | Written proof | limit law |
 
 <a id="euler-number"></a>
 
@@ -766,6 +771,7 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 | [CC-96](results.md#cc-96) | A matched history of e with opposite transition densities | Written proof | limit law |
 | [CC-97](results.md#cc-97) | Mixed-quality exclusion for initialized logarithm and angle approximations | Written proof | eventually |
 | [CC-98](results.md#cc-98) | Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2 | Written proof | eventually |
+| [CC-99](results.md#cc-99) | Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2 | Written proof | eventually |
 | [GF-322](results.md#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Lean + written deduction | eventually, density one |
 | [GF-348](results.md#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Lean + written deduction | eventually |
 | [GF-402](results.md#gf-402) † | Restricted approximation forces more than squared-log unwrapped shifts | Written proof | eventually |
@@ -941,6 +947,7 @@ A rational approximation can determine many digits and still say little about th
 | [GF-609](results.md#gf-609) | Exact 3-adic partial-sum branch hitting criterion and low-degree Padé approximation audit for pi/e and Wallis-exponential deformations | Written proof | every prefix, eventually, limit law |
 | [GF-643](results.md#gf-643) | An initialized prime-slot test for reciprocal-prime rationality | Written proof | eventually |
 | [GF-649](results.md#gf-649) | Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes | Written proof | eventually |
+| [GF-652](results.md#gf-652) | Reset prime companions and continuing reciprocal-prime joint normality under the shortcut Collatz map | Written proof | limit law |
 
 <a id="several-bases"></a>
 
@@ -1198,6 +1205,7 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-81](results.md#ls-81) | At most one rational candidate for the original first class | Written proof | eventually |
 | [LS-82](results.md#ls-82) | A computable partition generating an algebraically independent normal field with effective exponent two | Written proof | eventually, limit law |
 | [LS-83](results.md#ls-83) | Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector | Lean | eventually, limit law |
+| [LS-84](results.md#ls-84) | Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector | Lean | eventually, limit law |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |
@@ -1210,3 +1218,4 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [GF-287](results.md#gf-287) | Sharpened positive dyadic partition deadline N (log N)^4 (log log N)^14/(log log log N)^9, small-order and joint prime-power banks of widths (log p)^(3+θ) and (log Q)^(4S+4), and the cap-K Pareto schedule with matching necessary exponent K/(K−1) | Written proof | eventually |
 | [GF-288](results.md#gf-288) | Sharp reduced-depth cancellation with E_G − R_G = (1 − o(1)) log_2 M_G (29-atom packet with drop 20), positive dissections of unsplit BC-26 Taylor rows and mixed BBP rows, and higher polylogarithmic common groups | Written proof |  |
 | [GF-587](results.md#gf-587) | Sharp support tests from six bins on the true logarithm split | Lean | infinitely often |
+| [GF-654](results.md#gf-654) | Exact digit distance, sharp (b − 1)/(b + 1) separation and sparse-edit geometry of the LS-82 field | Written proof | limit law |

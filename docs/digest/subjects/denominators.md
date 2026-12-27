@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-150 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 101. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+151 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 102. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1207,3 +1207,11 @@ Under a fixed denominator restriction, two adjacent passing tests must give the 
 On the increasing decimal reciprocal primes, exact clearing sharpens the carry recursions. Cut-dependent shifts on preceding primes still realize passing carry chains and failures while keeping all final prime residues and heads fixed, leaving irrationality open.
 
 **Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-649) · proof: [phase90/Natural](../../../notes/phase90/Natural/README.md), [reviews/phase90/E-review.md](../../../reviews/phase90/E-review.md), [reviews/phase90/E-recheck.md](../../../reviews/phase90/E-recheck.md)
+
+<a id="gf-652"></a>
+
+### GF-652 · Reset prime companions and continuing reciprocal-prime joint normality under the shortcut Collatz map
+
+Reset reversed Collatz parity companions of binary primes and reciprocal-prime blocks are jointly base-two normal across every intra-length ordering. Continuing unedited reciprocal-prime sums are almost surely jointly normal with their unreset parity records.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-652) · proof: [phase91/Collatz/Primes](../../../notes/phase91/Collatz/Primes/README.md), [reviews/phase91/B1-review.md](../../../reviews/phase91/B1-review.md), [reviews/phase91/B1-recheck.md](../../../reviews/phase91/B1-recheck.md)

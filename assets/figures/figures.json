@@ -287,5 +287,30 @@
     "data": [
       "assets/figures/data/champernowne-minimax-profile.csv"
     ]
+  },
+  {
+    "number": 11,
+    "summary": "Ternary Champernowne star and extreme leading discrepancy profiles across [0, 2], showing exact equality on [0, 476/3159] and {2}, strict separation throughout (476/3159, 2), and strict separation of both minima and both maxima (GF-656).",
+    "title": "Ternary Champernowne star and extreme discrepancy separation",
+    "caption": "Scaled leading star profile *Ψ*_*(*t*) = max(*p*, *q*)/(1 + *t*) and extreme profile *Ψ*_ext(*t*) = (*p* + *q*)/(1 + *t*) for the ternary Champernowne concatenation on 0 ≤ *t* ≤ 2 (GF-647, GF-656). Top panel: certified cell-wise lower and upper bands aggregated conservatively over 4,374 exact rational cells (width 1/2187) with sample curves, marking the exact equality region [0, 476/3159] ∪ {2} (shaded), exact star maximum *U*_* = 21/52 at *t* ∈ {0, 2}, and unique extreme maximum *U*_ext ∈ (0.49028, 0.49029) at *t* = 7/8. Bottom panel: inset on [0, 0.50] showing the exact onset *t* = 476/3159 ≈ 0.15068, the extreme minimum *M*_ext ∈ (0.17388, 0.17389) inside the equality region, and the strictly lower star minimum *M*_* ∈ (0.14510, 0.14511) near *t* ≈ 0.379.",
+    "alt": "Two stacked panels comparing the ternary Champernowne extreme discrepancy profile (blue) and star discrepancy profile (orange) over t in [0, 2]. Both profiles agree on the shaded equality interval [0, 476/3159] and at t = 2, and separate strictly throughout (476/3159, 2). The top panel marks U_star = 21/52 at t = 0 and 2 and U_ext near 0.49029 at t = 7/8. The bottom inset on [0, 0.50] zooms into the onset 476/3159, showing M_ext near 0.17389 just inside the equality region and M_star near 0.14511 near t = 0.379.",
+    "provenance": "exact",
+    "results": [
+      "GF-647",
+      "GF-656"
+    ],
+    "sources": [
+      "notes/phase91/Ternary/README.md",
+      "notes/phase91/Ternary/verify.py",
+      "notes/phase91/Ternary/figure.json"
+    ],
+    "slug": "ternary-champernowne-separation",
+    "light": "assets/figures/ternary-champernowne-separation-light.svg",
+    "dark": "assets/figures/ternary-champernowne-separation-dark.svg",
+    "pdf": "assets/figures/pdf/ternary-champernowne-separation.pdf",
+    "script": "scripts/figures/fig_ternary_champernowne.py",
+    "data": [
+      "assets/figures/data/ternary-champernowne-separation.csv"
+    ]
   }
 ]

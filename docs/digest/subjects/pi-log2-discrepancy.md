@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-47 registered results: Kernel-verified 8, Lean-supported paper proof 9, Paper proof 28, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+48 registered results: Kernel-verified 8, Lean-supported paper proof 9, Paper proof 29, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -287,6 +287,14 @@ One determinant handles a mixture of stronger and weaker accuracies for ln 2 and
 Positive lower binary transition density for ln 2 is equivalent to a fixed upper fraction of long zero-carry windows and to a positive lower fraction of bounded-away Taylor residues. Two signed determinant and mixed-base closure routes remain open.
 
 **Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/cc-76-100.md#cc-98) · proof: [phase90/Logarithms](../../../notes/phase90/Logarithms/README.md), [phase90/Logarithms/Replay.md](../../../notes/phase90/Logarithms/Replay.md), [reviews/phase90/C-review.md](../../../reviews/phase90/C-review.md), [reviews/phase90/C-recheck.md](../../../reviews/phase90/C-recheck.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-99"></a>
+
+### CC-99 · Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2
+
+For ln 2, zero-tail mixed-quality algebraic rank is independent of x and error signs while the literal lowest-score set fails both rank tests. Multi-window binary/ternary overlap has positive measure across Θ(d) scales and the balanced Beta-slice test fails at all large even m.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/cc-76-100.md#cc-99) · proof: [phase91/Logs](../../../notes/phase91/Logs/README.md), [reviews/phase91/G-review.md](../../../reviews/phase91/G-review.md), [reviews/phase91/G-recheck.md](../../../reviews/phase91/G-recheck.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-322"></a>
 

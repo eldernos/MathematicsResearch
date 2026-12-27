@@ -162,6 +162,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [LS-81](#ls-81) | At most one rational candidate for the original first class | Written proof | II |
 | [LS-82](#ls-82) | A computable partition generating an algebraically independent normal field with effective exponent two | Written proof | II |
 | [LS-83](#ls-83) | Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector | Lean | II |
+| [LS-84](#ls-84) | Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector | Lean | II |
 | [GF-126](#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof |  |
 | [GF-150](#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof |  |
 | [GF-151](#gf-151) | Adaptive all-prime normal constructions below complete orbit periods | Written proof |  |
@@ -169,6 +170,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-169](#gf-169) ★ | Moving-window joint rectangle discrepancy in a selected cap-two field | Written proof |  |
 | [GF-179](#gf-179) ★ | All-length moving-window joint rectangle discrepancy in a selected cap-two field | Written proof |  |
 | [GF-267](#gf-267) | Sixteenfold widening and super-logarithmic full-head breakthrough for consecutive logarithm-ray normality, exact zero-valuation theorem and Fouvry global-modulus cutoff wall | Written proof |  |
+| [GF-654](#gf-654) | Exact digit distance, sharp (b − 1)/(b + 1) separation and sparse-edit geometry of the LS-82 field | Written proof |  |
 | [MW-01](#mw-01) ★ | Classification of full-support rational polynomial weights | Lean | II |
 | [MW-02](#mw-02) | Masks retaining late powers of an off-base prime | Lean | II |
 | [MW-03](#mw-03) | Masks on a single prime-power axis | Lean | II |
@@ -351,6 +353,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-591](#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Lean + written deduction |  |
 | [GF-593](#gf-593) | Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer | Lean + written deduction |  |
 | [GF-596](#gf-596) | Full-length binary prime-block gap-excess identity, 1/log 2 threshold audit, and conditional binary nonnormality of T_2 | Lean + written deduction |  |
+| [GF-651](#gf-651) | Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality | Lean + written deduction |  |
+| [GF-653](#gf-653) | Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery | Written proof |  |
+| [GF-655](#gf-655) | Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3 | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -545,6 +550,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-96](#cc-96) | A matched history of e with opposite transition densities | Written proof |  |
 | [CC-97](#cc-97) | Mixed-quality exclusion for initialized logarithm and angle approximations | Written proof |  |
 | [CC-98](#cc-98) | Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2 | Written proof |  |
+| [CC-99](#cc-99) | Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2 | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -905,6 +911,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-646](#gf-646) | Kernel-verified dyadic covering and bound below one third for the binary profile | Lean |  |
 | [GF-647](#gf-647) | Sign change and star-versus-extreme separation in base-three Champernowne | Written proof |  |
 | [GF-649](#gf-649) | Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes | Written proof |  |
+| [GF-650](#gf-650) | Binary Champernowne optimizer drift rigidity, rational peak finiteness and 67-million-bit denominator bound | Written proof |  |
+| [GF-652](#gf-652) | Reset prime companions and continuing reciprocal-prime joint normality under the shortcut Collatz map | Written proof |  |
+| [GF-656](#gf-656) | Exact ternary Champernowne equality region [0, 476/3159] ∪ {2} and strict separation of all four star and extreme extrema | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | II |
@@ -3939,7 +3948,9 @@ One computable partition of all positive odd indices into infinite classes with 
 - **Phase:** Phase 90
 - **Computation:** [guard.py](../notes/phase90/Field/guard.py) · [verify.py](../notes/phase90/Field/verify.py)
 - **Improves:** [LS-76](#ls-76) · [LS-80](#ls-80)
+- **Formalized by:** [LS-84](#ls-84)
 - **Uses:** [LS-44](#ls-44)
+- **Used by:** [GF-654](#gf-654)
 - **Related:** [LS-78](#ls-78) · [LS-81](#ls-81)
 
 <a id="ls-83"></a>
@@ -3958,8 +3969,27 @@ On a single computable guarded selector guardLabels producing class-zero real gu
 - **Asserts:** eventually, limit law
 - **Phase:** Phase 90
 - **Improves:** [LS-78](#ls-78) · [LS-79](#ls-79)
+- **Improved by:** [LS-84](#ls-84)
 - **Formalizes:** [LS-80](#ls-80)
 - **Related:** [LS-82](#ls-82)
+
+<a id="ls-84"></a>
+
+### LS-84 · Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector
+
+**Evidence:** Lean · **Paper:** [II. Normality of localized logarithms and polylogarithms on finite prime supports](../papers/02-localized-normality-v2) (draft) · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+On one frozen computable selector fieldLabels producing infinitely many positive odd-logarithm classes fieldW i, Lean 4 proves unconditionally (field_main_theorem): (1) AlgebraicIndependent Q ![fieldW 0, fieldW 1]; (2) JointUniform b ![fieldW 0, fieldW 1, fieldW 0 * fieldW 1, fieldW 0 / fieldW 1] for every base b ≥ 2; (3) closed-form effective exponent-2 bounds 1/q^(2+ε) < |y − a/q| for both y = fieldW 0 * fieldW 1 and y = fieldW 0 / fieldW 1 from explicit fieldEffectiveOnset thresholds; (4) for every nonconstant bivariate rational function P/Q ∈ Q(X_0, X_1), Q(fieldW 0, fieldW 1) ≠ 0, NormalIn b (P/Q) for every base b ≥ 2, Irrational (P/Q) and ExponentAtMostTwo (P/Q); and (5) inactive-label invariance and univariate rational-function normality fieldW0_univariate_rational_normal.
+
+**Scope.** Kernel-verified across 673 declarations in four Lean 4 modules (Phase91FieldBridge, Budget, Spec, Theorem) with standard axioms only and six concrete witness/decline/inactive-label replays. Exact equality μ = 2 uses Dirichlet's theorem; algebraic independence over Q(ln 2), arbitrary finite generator count d > 2 and bit complexity remain paper proofs in LS-82.
+
+- **Lean:** [`field_main_theorem`](../NormalityChecker/Phase91FieldTheorem.lean#L756) · [`field_algIndep`](../NormalityChecker/Phase91FieldTheorem.lean#L66) · [`field_four_tuple_uniform`](../NormalityChecker/Phase91FieldTheorem.lean#L153) · [`fieldProd_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L403) · [`fieldQuot_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L457) · [`field_mvRat_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L73) · [`field_mvRat_exponent`](../NormalityChecker/Phase91FieldTheorem.lean#L514) · [`fieldW0_univariate_rational_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L286) · [`evalBivRatR_inactive_invariant`](../NormalityChecker/Phase91FieldBridge.lean#L341)
+- **Fully qualified:** `NormalityChecker.Phase91Field.field_main_theorem`, `NormalityChecker.Phase91Field.field_algIndep`, `NormalityChecker.Phase91Field.field_four_tuple_uniform`, `NormalityChecker.Phase91Field.fieldProd_exponent_effective`, `NormalityChecker.Phase91Field.fieldQuot_exponent_effective`, `NormalityChecker.Phase91Field.field_mvRat_normal`, `NormalityChecker.Phase91Field.field_mvRat_exponent`, `NormalityChecker.Phase91Field.fieldW0_univariate_rational_normal`, `NormalityChecker.Phase91Field.evalBivRatR_inactive_invariant`
+- **Proof:** [README.md](../notes/phase91/FieldLean/README.md) · [Replay.md](../notes/phase91/FieldLean/Replay.md) · [E-review.md](../reviews/phase91/E-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 91
+- **Improves:** [LS-83](#ls-83)
+- **Formalizes:** [LS-82](#ls-82)
 
 <a id="gf-126"></a>
 
@@ -4097,6 +4127,23 @@ For the binary (b = 2, p = 3, c = 1) and native ternary (b = 3, p = 5, c = 2) co
 - **Supersedes:** [GF-250](#gf-250)
 - **Improves:** [GF-250](#gf-250)
 - **Related:** [GF-236](#gf-236) · [GF-266](#gf-266) · [GF-275](#gf-275) · [CR-07](#cr-07)
+
+<a id="gf-654"></a>
+
+### GF-654 · Exact digit distance, sharp (b − 1)/(b + 1) separation and sparse-edit geometry of the LS-82 field
+
+**Evidence:** Written proof · **Subject:** [Sparse selections and partitions of the logarithm series](groups.md#logarithm-selections)
+
+For any real subfield E whose irrational elements are absolutely normal (instantiated symbolically on LS-82's field E = Q(W_0, W_1, …)) and integer base b ≥ 2: (1) liminf H_N(x, y; b) = 0 iff x − y ∈ Z[1/b] iff canonical base-b digits eventually coincide, with elementary bound (1 − 2b^(−k))/k for irrational differences and no uniform positive bound across non-b-adic rational shifts; (2) every pair in E² has a rational, symbolically computable limiting Hamming distance and aligned word law governed for coprime q > 0, p ≠ 0 by S(q, p, α; b) = 1/b + (g²/(bpq))(max(δ − t, 0) − δ²), giving sharp global infimum min_{x−y ∉ Q} H(x, y; b) = (b − 1)/(b + 1) (1/3 in binary) with complete equality classification; (3) finite tuples in E^d follow rational polytope volumes with integer base-b entropy rate r = dim_Q span{1, x_1, …, x_d} − 1; and (4) any binary sparse-edit pair (A, B) differing infinitely often at density zero cannot both lie in E, whereas an explicit super-lacunary zero-density binary perturbation attains base-3 strong finite-state dimension 1.
+
+**Scope.** Paper proof with exact symbolic rational verifier (notes/phase91/Distance/verify.py; 256,938 independent exact checks in C-review.md). Scoped strictly to E = Q(W_0, W_1, …) (excluding general Q(ln 2) elements, LS-44 and LS-83); sparse-edit Collatz asymptotics remain linked to GF-651/GF-653; symbolic limit computability does not supply effective convergence rates.
+
+- **Proof:** [README.md](../notes/phase91/Distance/README.md) · [C-review.md](../reviews/phase91/C-review.md) · [C-recheck.md](../reviews/phase91/C-recheck.md)
+- **Asserts:** limit law
+- **Phase:** Phase 91
+- **Computation:** [verify.py](../notes/phase91/Distance/verify.py)
+- **Uses:** [LS-82](#ls-82)
+- **Related:** [GF-218](#gf-218) · [GF-364](#gf-364) · [GF-653](#gf-653)
 
 ## Polynomial weights and masked supports
 
@@ -7598,6 +7645,59 @@ For the full-length binary shifted reciprocal-prime blocks T_2 of GF-591: (1) un
 - **Uses:** [GF-591](#gf-591) · [GF-593](#gf-593)
 - **Used by:** [CC-73](#cc-73) · [CC-74](#cc-74)
 - **Related:** [GF-595](#gf-595)
+
+<a id="gf-651"></a>
+
+### GF-651 · Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality
+
+**Evidence:** Lean + written deduction · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+For the 2-adic shortcut Collatz map T(y) = y/2 (even) and (3y + 1)/2 (odd), Lean 4 kernel-verifies across 26 public theorems the affine cut identity T^i(c + m(X_i + 2^i z)) = C_i + m 3^{J_i} z for odd m, prefix bijection B_{<n} ↔ E_{<n}, exact reversal equivariance of joint word counts and equivalence between observed-window and brute-force block tests. On paper, a self-contained proof establishes the two-sided state-uniform conditional-bit joint normality lemma (without assuming limiting source frequencies), supporting polynomial-time short-block editing C2, computable input-uniform certified tiles C2.4 and role-swapped editing.
+
+**Scope.** NormalityChecker.Phase91CollatzCut kernel-verifies only the finite integer/list cut lifting, bijection, reversal and block-test arithmetic; the conditional-bit concentration lemma and asymptotic editing theorems are Paper proofs explicitly crediting Plasma (356812b5, e501190a) and rStation 301 v2 / 393 v1 for shared slope-entropy mechanisms without claiming priority. Gives no resolution of the Collatz conjecture.
+
+- **Lean:** [`shortcutTIter_lift`](../NormalityChecker/Phase91CollatzCut.lean#L134) · [`encodePrefix_getElem_eq_parity`](../NormalityChecker/Phase91CollatzCut.lean#L152) · [`decodePrefix_encodePrefix`](../NormalityChecker/Phase91CollatzCut.lean#L245) · [`encodePrefix_decodePrefix`](../NormalityChecker/Phase91CollatzCut.lean#L264) · [`jointWindowCount_reverse`](../NormalityChecker/Phase91CollatzCut.lean#L396) · [`observedBlockPasses_eq_bruteForceBlockPasses`](../NormalityChecker/Phase91CollatzCut.lean#L904)
+- **Fully qualified:** `NormalityChecker.Phase91CollatzCut.shortcutTIter_lift`, `NormalityChecker.Phase91CollatzCut.encodePrefix_getElem_eq_parity`, `NormalityChecker.Phase91CollatzCut.decodePrefix_encodePrefix`, `NormalityChecker.Phase91CollatzCut.encodePrefix_decodePrefix`, `NormalityChecker.Phase91CollatzCut.jointWindowCount_reverse`, `NormalityChecker.Phase91CollatzCut.observedBlockPasses_eq_bruteForceBlockPasses`
+- **Proof:** [README.md](../notes/phase91/Collatz/Core/README.md) · [Provenance.md](../notes/phase91/Collatz/Core/Provenance.md) · [LeanReplay.md](../notes/phase91/Collatz/Core/LeanReplay.md) · [B1-review.md](../reviews/phase91/B1-review.md) · [B1-recheck.md](../reviews/phase91/B1-recheck.md)
+- **Asserts:** limit law
+- **Phase:** Phase 91
+- **External inputs:** Shared slope-entropy and flip-domination architecture credited to Plasma (commits 356812b5, e501190a) and rStation 301 v2 / 393 v1 (audited in Provenance.md; self-contained proof reconstructed in Core/README.md).
+- **Computation:** [check.py](../notes/phase91/Collatz/Core/check.py)
+- **Used by:** [GF-652](#gf-652) · [GF-653](#gf-653) · [GF-655](#gf-655)
+
+<a id="gf-653"></a>
+
+### GF-653 · Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+Unreserved C2 editing is non-injective: at (P, c, m) = (0, 0, 1), inputs 000000000 and 000000001 both yield B = E = 000000001 and state (2, 3), while exact uniform N-from-N recovery is impossible for any all-source normal-only output. For any fixed P ≥ 0, c ∈ Z and odd m, two genuine lossless continuing encoders recover the unedited source A from E and (P, c, m) alone while keeping B_{<P} = A_{<P}, d_H(A_{<N}, B_{<N}) = o(N), f_N(E; v) → 2^(−|v|) and f_N(D, E; u, v) − 2^(−|v|) f_N(D; u) → 0 for D ∈ {A, B}: sparse reservations with deadlines P + N² + 1 and P + ⌈N log₂(N + 2)⌉ + 1, and forced parity headers with M = ⌈√(s(r + 1))⌉ achieving near-synchronous recovery in N + o(N) parity bits, logarithmic lookahead, linear space, O(N³ + N² log⁶ N) bit cost and computable input-uniform moduli via C2.4 slack tiles.
+
+**Scope.** Finite encoding, decoding, collision and N-from-N impossibility are unconditional; asymptotic normality, edit-density and uniform moduli depend on GF-651's state-uniform probability lemma. Makes no assumption or claim regarding the Collatz conjecture.
+
+- **Proof:** [README.md](../notes/phase91/Collatz/Edits/README.md) · [B2-review.md](../reviews/phase91/B2-review.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 91
+- **Computation:** [lossless_codec.py](../notes/phase91/Collatz/Edits/lossless_codec.py) · [verify.py](../notes/phase91/Collatz/Edits/verify.py)
+- **Uses:** [GF-651](#gf-651)
+- **Used by:** [GF-655](#gf-655)
+- **Related:** [GF-634](#gf-634)
+
+<a id="gf-655"></a>
+
+### GF-655 · Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+For every odd multiplier |a| ≥ 3 and odd c, the 2-adic affine map T_{a,c}(y) = y/2 (even), (ay + c)/2 (odd) has subgroup ⟨a⟩ ⊂ (Z/2^r Z)^× of sharp uniform index 2^(v_2(a² − 1) − 2) for r ≥ v_2(a² − 1), and fixed slope cosets impose no obstruction to the two-sided state-uniform conditional-bit joint normality theorem. An abstract four-hypothesis criterion isolates prefix inversion, stationary cuts, conditional slope entropy and conditional averaging, separated by finite-state degeneration controls at a = ±1 (identity coding (1, −1), carry-shift (1, 1), bounded-state (−1, c)) and autonomous transducers. One forced-header sparse edit produces individually normal partners simultaneously for any computable list of admissible quadruples (a, c, c_0, m) with N + o(N) exact recovery from any listed partner, while scaled quadruples (a, λc, λc_0, λm) produce identical normal records and refute unrestricted mutual independence.
+
+**Scope.** Paper proof with exact finite certificate (10,710 cuts, 21,420 flips, 1,024 autonomous-machine controls in notes/phase91/Transducers/verify.py). Unedited continuing-prime decorrelation under T_{a,c} remains open.
+
+- **Proof:** [README.md](../notes/phase91/Transducers/README.md) · [Controls.md](../notes/phase91/Transducers/Controls.md) · [Editing.md](../notes/phase91/Transducers/Editing.md) · [D-review.md](../reviews/phase91/D-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 91
+- **Computation:** [verify.py](../notes/phase91/Transducers/verify.py)
+- **Uses:** [GF-651](#gf-651) · [GF-653](#gf-653)
 
 ## Rational-orbit certificates
 
@@ -11326,6 +11426,7 @@ For ln 2 and π separately, in fixed radix b with common multiplier D, the Phase
 - **Phase:** Phase 89
 - **Computation:** [check.py](../notes/phase89/History/check.py)
 - **Uses:** [CC-89](#cc-89)
+- **Used by:** [CC-99](#cc-99)
 - **Related:** [GF-625](#gf-625) · [CC-90](#cc-90)
 
 <a id="cc-98"></a>
@@ -11342,7 +11443,25 @@ For x = ln 2 and signed carries k_v = ⌊2^(v+1)x + 1/2⌋ − 2⌊2^v x + 1/2�
 - **Asserts:** eventually
 - **Phase:** Phase 90
 - **Computation:** [checker.py](../notes/phase90/Logarithms/checker.py)
+- **Used by:** [CC-99](#cc-99)
 - **Related:** [CC-90](#cc-90) · [CC-94](#cc-94) · [CC-95](#cc-95) · [CC-97](#cc-97) · [GF-648](#gf-648)
+
+<a id="cc-99"></a>
+
+### CC-99 · Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For x = ln 2 (BC-09): (1) unimodular row transformation u = log(1 + t) factors the zero-tail mixed-quality minor matrix as D_R U_{R,S} D_S with U independent of x ≠ 0, error signs and mixed qualities ν_i, separates four finite rank/cancellation layers, and under corrected volume normalization z = g y_0 proves the literal lowest-M score set S_low(H) fails both det U = 0 and rank(B) < M in the Phase 88 §3 + History §D2 family; (2) elementary p-fold boxcar convolution proves positive Lebesgue measure μ(Ω') > 0 for k comparable binary/ternary scales in [m_1, 2 m_1] whenever (1 + α)^k < 2 (giving k = Θ(d) scales at α = 1/d) with strictly increasing positive Bézout residues Δ_{2,3}(m_i); and (3) the exact truncated-Beta valuation identity proves that the cost-inclusive balanced mixed relaxed test (*_mix) admits no feasible parameters for all sufficiently large even m.
+
+**Scope.** Bounded stop recording exact obstructions for the tested relaxations of History §D2 and CrossBase §F3. Leaves asymptotic common-basis replacement cost, nonzero-tail transfer, integer-side matching cost, signed noncancellation and binary transition density of ln 2 (BC-09) open, keeping GF-648, BA-351 and GF-632–634 strictly distinct.
+
+- **Proof:** [README.md](../notes/phase91/Logs/README.md) · [G-review.md](../reviews/phase91/G-review.md) · [G-recheck.md](../reviews/phase91/G-recheck.md)
+- **Asserts:** eventually
+- **Phase:** Phase 91
+- **Computation:** [verify.py](../notes/phase91/Logs/verify.py)
+- **Uses:** [CC-97](#cc-97) · [CC-98](#cc-98)
+- **Related:** [GF-625](#gf-625) · [GF-642](#gf-642) · [GF-648](#gf-648)
 
 <a id="sy-08"></a>
 
@@ -16561,7 +16680,7 @@ Establishes the exact normalized extreme half-open interval discrepancy profile 
 - **Asserts:** eventually, limit law
 - **Phase:** Phase 65
 - **Computation:** [phase65_w1_x_wildcard_opus.py](../scripts/phase65_w1_x_wildcard_opus.py)
-- **Used by:** [GF-647](#gf-647)
+- **Used by:** [GF-647](#gf-647) · [GF-656](#gf-656)
 - **Related:** [GF-546](#gf-546)
 
 <a id="gf-565"></a>
@@ -17001,7 +17120,7 @@ For every integer base b ≥ 2, concatenating the k_b(p)-digit reciprocal blocks
 - **Phase:** Phase 78
 - **External inputs:** Prime Number Theorem / Chebyshev prime bounds (Montgomery–Vaughan 2007, Theorem 6.9) and Hoeffding's inequality (1963, §4); Pollack–Vandehey (2015) cited for prior comparison.
 - **Computation:** [check_prime_blocks.py](../notes/phase78/Primes/check_prime_blocks.py)
-- **Used by:** [GF-595](#gf-595)
+- **Used by:** [GF-595](#gf-595) · [GF-652](#gf-652)
 - **Related:** [CC-70](#cc-70)
 
 <a id="gf-592"></a>
@@ -17057,7 +17176,7 @@ For every integer base b ≥ 2, order the primes within each base-b length class
 - **External inputs:** Chebyshev's prime lower bound / Prime Number Theorem and Borel–Cantelli lemma on paper.
 - **Computation:** [check_prime_order.py](../notes/phase80/Primes/check_prime_order.py)
 - **Uses:** [GF-590](#gf-590)
-- **Used by:** [GF-600](#gf-600) · [GF-607](#gf-607) · [GF-612](#gf-612)
+- **Used by:** [GF-600](#gf-600) · [GF-607](#gf-607) · [GF-612](#gf-612) · [GF-652](#gf-652)
 - **Related:** [GF-591](#gf-591) · [GF-593](#gf-593) · [GF-596](#gf-596) · [CC-70](#cc-70)
 
 <a id="gf-597"></a>
@@ -17135,7 +17254,7 @@ For every integer base b ≥ 2 and 0 ≤ α ≤ 1, independently and uniformly p
 - **Computation:** [check_prime_prefix_pools.py](../notes/phase81/Primes/check_prime_prefix_pools.py)
 - **Improved by:** [GF-620](#gf-620)
 - **Uses:** [GF-595](#gf-595)
-- **Used by:** [GF-607](#gf-607) · [GF-612](#gf-612)
+- **Used by:** [GF-607](#gf-607) · [GF-612](#gf-612) · [GF-652](#gf-652)
 - **Related:** [GF-590](#gf-590) · [GF-596](#gf-596) · [CC-70](#cc-70)
 
 <a id="gf-601"></a>
@@ -17878,6 +17997,7 @@ For the ordinary binary Champernowne concatenation, both (log₂ N) D_N and (log
 - **Asserts:** limit law
 - **Phase:** Phase 90
 - **Computation:** [certify_minimax.py](../notes/phase90/Profile/certify_minimax.py) · [vertices.py](../notes/phase90/Extremizers/vertices.py)
+- **Improved by:** [GF-650](#gf-650)
 - **Formalized by:** [GF-646](#gf-646)
 - **Uses:** [GF-639](#gf-639)
 - **Related:** [GF-564](#gf-564)
@@ -17915,6 +18035,7 @@ For the base-three Champernowne concatenation profile F_3(t, z) of GF-564, at re
 - **Asserts:** limit law
 - **Phase:** Phase 90
 - **Computation:** [vertices.py](../notes/phase90/Extremizers/vertices.py)
+- **Improved by:** [GF-656](#gf-656)
 - **Uses:** [GF-564](#gf-564)
 - **Related:** [GF-639](#gf-639) · [GF-645](#gf-645)
 
@@ -17934,6 +18055,58 @@ For the increasing decimal reciprocal-prime sum U, 10^(2k_i − 1) ∥ I_i for a
 - **Computation:** [check.py](../notes/phase90/Natural/check.py)
 - **Improves:** [GF-643](#gf-643)
 - **Related:** [GF-628](#gf-628) · [GF-629](#gf-629)
+
+<a id="gf-650"></a>
+
+### GF-650 · Binary Champernowne optimizer drift rigidity, rational peak finiteness and 67-million-bit denominator bound
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For the binary Champernowne leading profile H(t, z) = A(t, z)/(1 + t) on [0, 1]², every rational minimizing cut t must be nondyadic and have at least two active maximizing endpoints in Z(t) with opposite nonzero periodic sweep drifts z − a(z)/P (uniform across arbitrary compact Z(t)), so any minimizing cut with a unique active endpoint has both coordinates irrational. By localized threshold avoidance and mod-2 synchronization, at any rational minimizing cut Z(t) is finite, consists solely of rationals, and has every pair separated by a sweep breakpoint. An exact branch recursion over the Phase 90 localization certifies 67,108,864 common binary digits for every optimal endpoint and improves both rational denominator lower bounds to q_t, q_z > 2^66068480.
+
+**Scope.** Paper proof paired with exact rational branch-recursion and prime-obstruction certificates (notes/phase91/Binary/verify.py). Uniqueness of the minimizing cut, elimination of cross-piece ties, unconditional irrationality of (t*, z*) and irrationality of M remain open.
+
+- **Proof:** [README.md](../notes/phase91/Binary/README.md) · [A-review.md](../reviews/phase91/A-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 91
+- **Computation:** [verify.py](../notes/phase91/Binary/verify.py)
+- **Improves:** [GF-645](#gf-645)
+
+<a id="gf-652"></a>
+
+### GF-652 · Reset prime companions and continuing reciprocal-prime joint normality under the shortcut Collatz map
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+Resetting the shortcut Collatz map on each block and reversing parity bits makes ordinary binary primes and GF-590 padded reciprocal-prime block integers jointly base-2 normal with their companions across all intra-class permutations and all prefixes. For continuing unreset GF-595/GF-600 reciprocal-prime sums with s_k = o(k), the fractional binary digits and continuing Collatz parity stream are almost surely jointly base-2 normal. At positive preserved prefix fraction θ ∈ (0, 1), unconditional lower aligned block entropy satisfies h_align((B, E); 4) ≥ (1 − θ)/2 (and ≥ 1 − θ conditionally on Plasma's entropy_rows).
+
+**Scope.** Paper proof combining GF-651 with GF-590, GF-595 and GF-600; the 1 − θ paired upgrade is explicitly Conditional on entropy_rows (External input BHV 2005 / Case–Lutz 2022 for dim_FS). Continuing unedited deterministic binary primes, GF-622 (six free trailing decimal digits, box dimension 0), natural reciprocal-prime order and Copeland–Erdős BC-48 remain open and unchanged.
+
+- **Proof:** [README.md](../notes/phase91/Collatz/Primes/README.md) · [B1-review.md](../reviews/phase91/B1-review.md) · [B1-recheck.md](../reviews/phase91/B1-recheck.md)
+- **Asserts:** limit law
+- **Phase:** Phase 91
+- **External inputs:** Conditional paired dimension upgrade to 1 − θ invokes Plasma entropy_rows (e501190a) and Bourke–Hitchcock–Vinodchandran (2005) / Case–Lutz (2022).
+- **Computation:** [check.py](../notes/phase91/Collatz/Core/check.py)
+- **Uses:** [GF-651](#gf-651) · [GF-590](#gf-590) · [GF-595](#gf-595) · [GF-600](#gf-600)
+- **Related:** [GF-622](#gf-622)
+
+<a id="gf-656"></a>
+
+### GF-656 · Exact ternary Champernowne equality region [0, 476/3159] ∪ {2} and strict separation of all four star and extreme extrema
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+For the base-3 Champernowne signed profile F_3(t, z) on t ∈ [0, 2] with p(t) = max_z F_3(t, z) and q(t) = −min_z F_3(t, z), the leading profiles Ψ_*(t) = max(p, q)/(1 + t) and Ψ_ext(t) = (p + q)/(1 + t) coincide on the exact set [0, 476/3159] ∪ {2} (476/3159 = (0.011001 211…)_3) and satisfy Ψ_ext(t) > Ψ_*(t) strictly throughout (476/3159, 2). Both global extrema separate strictly: M_* ∈ (0.14510, 0.14511) (cuts in (0.379, 0.380)) < M_ext ∈ (0.17388, 0.17389) (cuts in (0.1506, 476/3159), inside the equality region), and U_* = 21/52 exactly (attained at t = 0, 2 only) < U_ext ∈ (0.49028, 0.49029) attained uniquely at t = 7/8.
+
+**Scope.** Paper proof with two independent exact rational verifiers (notes/phase91/Ternary/verify.py, cones.py; 4,374 certified cells in figure.json) and a third from-scratch rational verification in F-review.md. Exact values and uniqueness of the minimizing cuts for M_* and M_ext remain open.
+
+- **Proof:** [README.md](../notes/phase91/Ternary/README.md) · [F-review.md](../reviews/phase91/F-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 91
+- **Computation:** [verify.py](../notes/phase91/Ternary/verify.py) · [cones.py](../notes/phase91/Ternary/cones.py)
+- **Improves:** [GF-647](#gf-647)
+- **Uses:** [GF-564](#gf-564)
+- **Related:** [GF-639](#gf-639) · [GF-645](#gf-645)
 
 ## Counterexamples and impossibility results
 

@@ -12160,3 +12160,120 @@ input_sources = []
 computation = ["notes/phase90/Natural/check.py"]
 improves = ["GF-643"]
 related = ["GF-628", "GF-629"]
+
+[[result]]
+id = "GF-650"
+title = "Binary Champernowne optimizer drift rigidity, rational peak finiteness and 67-million-bit denominator bound"
+blurb = "Any rational minimizing cut of the binary Champernowne profile has finitely many rational maximizing peaks with opposite nonzero sweep drifts, so a unique peak forces both coordinates irrational. Certified branch recursion forces rational denominators above two to the 66068480."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For the binary Champernowne leading profile H(t, z) = A(t, z)/(1 + t) on [0, 1]², every rational minimizing cut t must be nondyadic and have at least two active maximizing endpoints in Z(t) with opposite nonzero periodic sweep drifts z − a(z)/P (uniform across arbitrary compact Z(t)), so any minimizing cut with a unique active endpoint has both coordinates irrational. By localized threshold avoidance and mod-2 synchronization, at any rational minimizing cut Z(t) is finite, consists solely of rationals, and has every pair separated by a sweep breakpoint. An exact branch recursion over the Phase 90 localization certifies 67,108,864 common binary digits for every optimal endpoint and improves both rational denominator lower bounds to q_t, q_z > 2^66068480."
+scope = "Paper proof paired with exact rational branch-recursion and prime-obstruction certificates (notes/phase91/Binary/verify.py). Uniqueness of the minimizing cut, elimination of cross-piece ties, unconditional irrationality of (t*, z*) and irrationality of M remain open."
+proof = ["notes/phase91/Binary/README.md", "reviews/phase91/A-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase91/Binary/verify.py"]
+improves = ["GF-645"]
+
+[[result]]
+id = "GF-651"
+title = "Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality"
+blurb = "Lean checks the 2-adic shortcut Collatz cut lift, prefix bijection, word reversal and finite window equivalence. On paper, conditional-bit joint normality holds uniformly in the incoming state and drives polynomial-time short-block editing in either direction."
+topic = "discrepancy"
+group = "prescribed-statistics"
+quantifiers = ["limit-law"]
+status = "lean+paper"
+statement = "For the 2-adic shortcut Collatz map T(y) = y/2 (even) and (3y + 1)/2 (odd), Lean 4 kernel-verifies across 26 public theorems the affine cut identity T^i(c + m(X_i + 2^i z)) = C_i + m 3^{J_i} z for odd m, prefix bijection B_{<n} ↔ E_{<n}, exact reversal equivariance of joint word counts and equivalence between observed-window and brute-force block tests. On paper, a self-contained proof establishes the two-sided state-uniform conditional-bit joint normality lemma (without assuming limiting source frequencies), supporting polynomial-time short-block editing C2, computable input-uniform certified tiles C2.4 and role-swapped editing."
+scope = "NormalityChecker.Phase91CollatzCut kernel-verifies only the finite integer/list cut lifting, bijection, reversal and block-test arithmetic; the conditional-bit concentration lemma and asymptotic editing theorems are Paper proofs explicitly crediting Plasma (356812b5, e501190a) and rStation 301 v2 / 393 v1 for shared slope-entropy mechanisms without claiming priority. Gives no resolution of the Collatz conjecture."
+lean = ["NormalityChecker.Phase91CollatzCut.shortcutTIter_lift", "NormalityChecker.Phase91CollatzCut.encodePrefix_getElem_eq_parity", "NormalityChecker.Phase91CollatzCut.decodePrefix_encodePrefix", "NormalityChecker.Phase91CollatzCut.encodePrefix_decodePrefix", "NormalityChecker.Phase91CollatzCut.jointWindowCount_reverse", "NormalityChecker.Phase91CollatzCut.observedBlockPasses_eq_bruteForceBlockPasses"]
+proof = ["notes/phase91/Collatz/Core/README.md", "notes/phase91/Collatz/Core/Provenance.md", "notes/phase91/Collatz/Core/LeanReplay.md", "reviews/phase91/B1-review.md", "reviews/phase91/B1-recheck.md"]
+inputs = ["Shared slope-entropy and flip-domination architecture credited to Plasma (commits 356812b5, e501190a) and rStation 301 v2 / 393 v1 (audited in Provenance.md; self-contained proof reconstructed in Core/README.md)."]
+input_sources = []
+computation = ["notes/phase91/Collatz/Core/check.py"]
+
+[[result]]
+id = "GF-652"
+title = "Reset prime companions and continuing reciprocal-prime joint normality under the shortcut Collatz map"
+blurb = "Reset reversed Collatz parity companions of binary primes and reciprocal-prime blocks are jointly base-two normal across every intra-length ordering. Continuing unedited reciprocal-prime sums are almost surely jointly normal with their unreset parity records."
+topic = "classical"
+group = "denominators"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "Resetting the shortcut Collatz map on each block and reversing parity bits makes ordinary binary primes and GF-590 padded reciprocal-prime block integers jointly base-2 normal with their companions across all intra-class permutations and all prefixes. For continuing unreset GF-595/GF-600 reciprocal-prime sums with s_k = o(k), the fractional binary digits and continuing Collatz parity stream are almost surely jointly base-2 normal. At positive preserved prefix fraction θ ∈ (0, 1), unconditional lower aligned block entropy satisfies h_align((B, E); 4) ≥ (1 − θ)/2 (and ≥ 1 − θ conditionally on Plasma's entropy_rows)."
+scope = "Paper proof combining GF-651 with GF-590, GF-595 and GF-600; the 1 − θ paired upgrade is explicitly Conditional on entropy_rows (External input BHV 2005 / Case–Lutz 2022 for dim_FS). Continuing unedited deterministic binary primes, GF-622 (six free trailing decimal digits, box dimension 0), natural reciprocal-prime order and Copeland–Erdős BC-48 remain open and unchanged."
+proof = ["notes/phase91/Collatz/Primes/README.md", "reviews/phase91/B1-review.md", "reviews/phase91/B1-recheck.md"]
+inputs = ["Conditional paired dimension upgrade to 1 − θ invokes Plasma entropy_rows (e501190a) and Bourke–Hitchcock–Vinodchandran (2005) / Case–Lutz (2022)."]
+input_sources = []
+computation = ["notes/phase91/Collatz/Core/check.py"]
+depends_on = ["GF-651", "GF-590", "GF-595", "GF-600"]
+related = ["GF-622"]
+
+[[result]]
+id = "GF-653"
+title = "Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery"
+blurb = "A forced-header sparse editor modifies any binary source on density zero while producing a continuing normal Collatz parity partner from which a deterministic decoder recovers the unedited first N source bits using N + o(N) parity bits and public parameters alone."
+topic = "discrepancy"
+group = "prescribed-statistics"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "Unreserved C2 editing is non-injective: at (P, c, m) = (0, 0, 1), inputs 000000000 and 000000001 both yield B = E = 000000001 and state (2, 3), while exact uniform N-from-N recovery is impossible for any all-source normal-only output. For any fixed P ≥ 0, c ∈ Z and odd m, two genuine lossless continuing encoders recover the unedited source A from E and (P, c, m) alone while keeping B_{<P} = A_{<P}, d_H(A_{<N}, B_{<N}) = o(N), f_N(E; v) → 2^(−|v|) and f_N(D, E; u, v) − 2^(−|v|) f_N(D; u) → 0 for D ∈ {A, B}: sparse reservations with deadlines P + N² + 1 and P + ⌈N log₂(N + 2)⌉ + 1, and forced parity headers with M = ⌈√(s(r + 1))⌉ achieving near-synchronous recovery in N + o(N) parity bits, logarithmic lookahead, linear space, O(N³ + N² log⁶ N) bit cost and computable input-uniform moduli via C2.4 slack tiles."
+scope = "Finite encoding, decoding, collision and N-from-N impossibility are unconditional; asymptotic normality, edit-density and uniform moduli depend on GF-651's state-uniform probability lemma. Makes no assumption or claim regarding the Collatz conjecture."
+proof = ["notes/phase91/Collatz/Edits/README.md", "reviews/phase91/B2-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase91/Collatz/Edits/lossless_codec.py", "notes/phase91/Collatz/Edits/verify.py"]
+depends_on = ["GF-651"]
+related = ["GF-634"]
+
+[[result]]
+id = "GF-654"
+title = "Exact digit distance, sharp (b − 1)/(b + 1) separation and sparse-edit geometry of the LS-82 field"
+blurb = "In the computable normal field of logarithm subsums, every pair has a rational, symbolically computable limiting Hamming distance with sharp irrational-difference minimum (b − 1)/(b + 1) (1/3 in binary). Infinite zero-density edits leave the field and can break base-3 normality."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For any real subfield E whose irrational elements are absolutely normal (instantiated symbolically on LS-82's field E = Q(W_0, W_1, …)) and integer base b ≥ 2: (1) liminf H_N(x, y; b) = 0 iff x − y ∈ Z[1/b] iff canonical base-b digits eventually coincide, with elementary bound (1 − 2b^(−k))/k for irrational differences and no uniform positive bound across non-b-adic rational shifts; (2) every pair in E² has a rational, symbolically computable limiting Hamming distance and aligned word law governed for coprime q > 0, p ≠ 0 by S(q, p, α; b) = 1/b + (g²/(bpq))(max(δ − t, 0) − δ²), giving sharp global infimum min_{x−y ∉ Q} H(x, y; b) = (b − 1)/(b + 1) (1/3 in binary) with complete equality classification; (3) finite tuples in E^d follow rational polytope volumes with integer base-b entropy rate r = dim_Q span{1, x_1, …, x_d} − 1; and (4) any binary sparse-edit pair (A, B) differing infinitely often at density zero cannot both lie in E, whereas an explicit super-lacunary zero-density binary perturbation attains base-3 strong finite-state dimension 1."
+scope = "Paper proof with exact symbolic rational verifier (notes/phase91/Distance/verify.py; 256,938 independent exact checks in C-review.md). Scoped strictly to E = Q(W_0, W_1, …) (excluding general Q(ln 2) elements, LS-44 and LS-83); sparse-edit Collatz asymptotics remain linked to GF-651/GF-653; symbolic limit computability does not supply effective convergence rates."
+proof = ["notes/phase91/Distance/README.md", "reviews/phase91/C-review.md", "reviews/phase91/C-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase91/Distance/verify.py"]
+depends_on = ["LS-82"]
+related = ["GF-218", "GF-364", "GF-653"]
+
+[[result]]
+id = "GF-655"
+title = "Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3"
+blurb = "Every 2-adic map sending odd y to (ay + c)/2 for odd multiplier a outside ±1 satisfies the two-sided state-uniform normality lemma with sharp bounded 2-adic index. One sparse edit serves any computable list of maps with forced-header recovery from any listed partner."
+topic = "discrepancy"
+group = "prescribed-statistics"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For every odd multiplier |a| ≥ 3 and odd c, the 2-adic affine map T_{a,c}(y) = y/2 (even), (ay + c)/2 (odd) has subgroup ⟨a⟩ ⊂ (Z/2^r Z)^× of sharp uniform index 2^(v_2(a² − 1) − 2) for r ≥ v_2(a² − 1), and fixed slope cosets impose no obstruction to the two-sided state-uniform conditional-bit joint normality theorem. An abstract four-hypothesis criterion isolates prefix inversion, stationary cuts, conditional slope entropy and conditional averaging, separated by finite-state degeneration controls at a = ±1 (identity coding (1, −1), carry-shift (1, 1), bounded-state (−1, c)) and autonomous transducers. One forced-header sparse edit produces individually normal partners simultaneously for any computable list of admissible quadruples (a, c, c_0, m) with N + o(N) exact recovery from any listed partner, while scaled quadruples (a, λc, λc_0, λm) produce identical normal records and refute unrestricted mutual independence."
+scope = "Paper proof with exact finite certificate (10,710 cuts, 21,420 flips, 1,024 autonomous-machine controls in notes/phase91/Transducers/verify.py). Unedited continuing-prime decorrelation under T_{a,c} remains open."
+proof = ["notes/phase91/Transducers/README.md", "notes/phase91/Transducers/Controls.md", "notes/phase91/Transducers/Editing.md", "reviews/phase91/D-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase91/Transducers/verify.py"]
+depends_on = ["GF-651", "GF-653"]
+
+[[result]]
+id = "GF-656"
+title = "Exact ternary Champernowne equality region [0, 476/3159] ∪ {2} and strict separation of all four star and extreme extrema"
+blurb = "For base-three Champernowne, leading star and extreme discrepancy profiles agree exactly from 0 to 476/3159 and at 2, and separate strictly in between. Both global extrema separate strictly, with star maximum 21/52 at 0 and 2 and extreme maximum uniquely at 7/8."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For the base-3 Champernowne signed profile F_3(t, z) on t ∈ [0, 2] with p(t) = max_z F_3(t, z) and q(t) = −min_z F_3(t, z), the leading profiles Ψ_*(t) = max(p, q)/(1 + t) and Ψ_ext(t) = (p + q)/(1 + t) coincide on the exact set [0, 476/3159] ∪ {2} (476/3159 = (0.011001 211…)_3) and satisfy Ψ_ext(t) > Ψ_*(t) strictly throughout (476/3159, 2). Both global extrema separate strictly: M_* ∈ (0.14510, 0.14511) (cuts in (0.379, 0.380)) < M_ext ∈ (0.17388, 0.17389) (cuts in (0.1506, 476/3159), inside the equality region), and U_* = 21/52 exactly (attained at t = 0, 2 only) < U_ext ∈ (0.49028, 0.49029) attained uniquely at t = 7/8."
+scope = "Paper proof with two independent exact rational verifiers (notes/phase91/Ternary/verify.py, cones.py; 4,374 certified cells in figure.json) and a third from-scratch rational verification in F-review.md. Exact values and uniqueness of the minimizing cuts for M_* and M_ext remain open."
+proof = ["notes/phase91/Ternary/README.md", "reviews/phase91/F-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase91/Ternary/verify.py", "notes/phase91/Ternary/cones.py"]
+improves = ["GF-647"]
+depends_on = ["GF-564"]
+related = ["GF-639", "GF-645"]

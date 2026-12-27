@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-35 registered results: Kernel-verified 4, Lean-supported paper proof 5, Paper proof 26. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+38 registered results: Kernel-verified 4, Lean-supported paper proof 6, Paper proof 28. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -287,3 +287,27 @@ A computable binary normal number has arbitrarily long prefixes that can also be
 One binary expansion obeys the uniform approximation restriction while every stationary word distribution occurs as a subsequential limit. Its discrepancy has every value between zero and one as a limit point.
 
 **Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-634) · proof: [phase89/Sparse/Backgrounds.md](../../../notes/phase89/Sparse/Backgrounds.md)
+
+<a id="gf-651"></a>
+
+### GF-651 · Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality
+
+Lean checks the 2-adic shortcut Collatz cut lift, prefix bijection, word reversal and finite window equivalence. On paper, conditional-bit joint normality holds uniformly in the incoming state and drives polynomial-time short-block editing in either direction.
+
+**Lean-supported paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-651) · proof: [phase91/Collatz/Core](../../../notes/phase91/Collatz/Core/README.md), [phase91/Collatz/Core/Provenance.md](../../../notes/phase91/Collatz/Core/Provenance.md), [phase91/Collatz/Core/LeanReplay.md](../../../notes/phase91/Collatz/Core/LeanReplay.md), [reviews/phase91/B1-review.md](../../../reviews/phase91/B1-review.md), [reviews/phase91/B1-recheck.md](../../../reviews/phase91/B1-recheck.md)
+
+<a id="gf-653"></a>
+
+### GF-653 · Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery
+
+A forced-header sparse editor modifies any binary source on density zero while producing a continuing normal Collatz parity partner from which a deterministic decoder recovers the unedited first N source bits using N + o(N) parity bits and public parameters alone.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-653) · proof: [phase91/Collatz/Edits](../../../notes/phase91/Collatz/Edits/README.md), [reviews/phase91/B2-review.md](../../../reviews/phase91/B2-review.md)
+
+<a id="gf-655"></a>
+
+### GF-655 · Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3
+
+Every 2-adic map sending odd y to (ay + c)/2 for odd multiplier a outside ±1 satisfies the two-sided state-uniform normality lemma with sharp bounded 2-adic index. One sparse edit serves any computable list of maps with forced-header recovery from any listed partner.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-655) · proof: [phase91/Transducers](../../../notes/phase91/Transducers/README.md), [phase91/Transducers/Controls.md](../../../notes/phase91/Transducers/Controls.md), [phase91/Transducers/Editing.md](../../../notes/phase91/Transducers/Editing.md), [reviews/phase91/D-review.md](../../../reviews/phase91/D-review.md)

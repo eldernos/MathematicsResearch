@@ -2,16 +2,16 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 6356 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 6544 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1303 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1465 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 774 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 800 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -4209,6 +4209,196 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase90Guard.replay_ordinary_greedy_step`](../NormalityChecker/Phase90GuardTheorem.lean#L517) | Replay 4 (Ordinary greedy step at an unreserved block in shell 216): Block `j = 1` in shell `216` is unreserved (`slotOf 216 1 = none`), so `guardOverride`… |
 | [`Phase90Guard.replay_active_guard_and_negative_control`](../NormalityChecker/Phase90GuardTheorem.lean#L556) | Replay 5 (Active guard avoiding a real threat + negative control): At `m = 5`, `w = 2`, `S = 56/81`, for the centered square `R(t) = t^2 - (S + a_5)^2` whose… |
 
+### Phase91FieldBridge
+
+[`NormalityChecker/Phase91FieldBridge.lean`](../NormalityChecker/Phase91FieldBridge.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase91Field.partialQFor_zero_eq`](../NormalityChecker/Phase91FieldBridge.lean#L53) |  |
+| [`Phase91Field.partialQFor_cast`](../NormalityChecker/Phase91FieldBridge.lean#L56) |  |
+| [`Phase91Field.singleLabel_bounded`](../NormalityChecker/Phase91FieldBridge.lean#L60) |  |
+| [`Phase91Field.oddTerm_singleLabel_nonneg`](../NormalityChecker/Phase91FieldBridge.lean#L65) |  |
+| [`Phase91Field.partialQFor_nonneg`](../NormalityChecker/Phase91FieldBridge.lean#L71) |  |
+| [`Phase91Field.partialQFor_mono`](../NormalityChecker/Phase91FieldBridge.lean#L80) |  |
+| [`Phase91Field.sum_oddTerm_singleLabel_le`](../NormalityChecker/Phase91FieldBridge.lean#L90) |  |
+| [`Phase91Field.simplex_tail_enclosure`](../NormalityChecker/Phase91FieldBridge.lean#L114) | **Shared Future Mass (Positive Completion Simplex) Lemma.** For EVERY finite set `I : Finset ℕ` of distinct labels, EVERY stream `l : ℕ → ℕ`, and EVERY odd… |
+| [`Phase91Field.tail_enclosure_for`](../NormalityChecker/Phase91FieldBridge.lean#L176) | Single-label closed-interval enclosure for any label `lbl : ℕ` and odd `m`. |
+| [`Phase91Field.biv_simplex_enclosure`](../NormalityChecker/Phase91FieldBridge.lean#L186) | Two-generator completion simplex bound for `(W_0, W_1)` at any odd `m`. |
+| [`Phase91Field.parentBoxFor_nest`](../NormalityChecker/Phase91FieldBridge.lean#L202) | Coordinatewise nesting of parent boxes for ANY label `lbl : ℕ` and odd `m₁ ≤ m₂`. |
+| [`Phase91Field.partialQFor_block_advance`](../NormalityChecker/Phase91FieldBridge.lean#L245) | If block `[m, m + 2w)` assigns label `lbl` solely to `m + 2*t0` (`t0 < w`), then `partialQFor lbl` advances by `weightQ (m + 2*t0)`. |
+| [`Phase91Field.partialQFor_congr_label`](../NormalityChecker/Phase91FieldBridge.lean#L276) | **Inactive-label invariance for partial sums and full series.** Reassigning odd slots arbitrarily among inactive labels (any labels `≠ lbl`) leaves… |
+| [`Phase91Field.value_congr_label`](../NormalityChecker/Phase91FieldBridge.lean#L290) |  |
+| [`Phase91Field.evalBivQ_cast`](../NormalityChecker/Phase91FieldBridge.lean#L319) |  |
+| [`Phase91Field.evalBivRatQ_cast`](../NormalityChecker/Phase91FieldBridge.lean#L334) |  |
+| [`Phase91Field.evalBivRatR_inactive_invariant`](../NormalityChecker/Phase91FieldBridge.lean#L341) [LS-84](results.md#ls-84) | Inactive-label invariance of ANY bivariate rational expression `R(W_0, W_1)`: modifying a stream purely on inactive labels (`≥ 2`, preserving `0`-slots and… |
+| [`Phase91Field.aeval_rowToMvPoly`](../NormalityChecker/Phase91FieldBridge.lean#L358) |  |
+| [`Phase91Field.aeval_toMvPoly`](../NormalityChecker/Phase91FieldBridge.lean#L365) |  |
+| [`Phase91Field.rowToMvPoly_listAdd`](../NormalityChecker/Phase91FieldBridge.lean#L404) |  |
+| [`Phase91Field.rowToMvPoly_listNeg`](../NormalityChecker/Phase91FieldBridge.lean#L415) |  |
+| [`Phase91Field.rowToMvPoly_listScale`](../NormalityChecker/Phase91FieldBridge.lean#L425) |  |
+| [`Phase91Field.rowToMvPoly_listMul`](../NormalityChecker/Phase91FieldBridge.lean#L435) |  |
+| [`Phase91Field.pderiv0_rowToMvPoly`](../NormalityChecker/Phase91FieldBridge.lean#L444) |  |
+| [`Phase91Field.pderiv1_rowToMvPoly`](../NormalityChecker/Phase91FieldBridge.lean#L453) |  |
+| [`Phase91Field.toMvPoly_bivAdd`](../NormalityChecker/Phase91FieldBridge.lean#L463) |  |
+| [`Phase91Field.toMvPoly_bivNeg`](../NormalityChecker/Phase91FieldBridge.lean#L474) |  |
+| [`Phase91Field.toMvPoly_bivSub`](../NormalityChecker/Phase91FieldBridge.lean#L483) |  |
+| [`Phase91Field.toMvPoly_bivScaleInt`](../NormalityChecker/Phase91FieldBridge.lean#L487) |  |
+| [`Phase91Field.toMvPoly_bivScaleRow`](../NormalityChecker/Phase91FieldBridge.lean#L497) |  |
+| [`Phase91Field.toMvPoly_bivMul`](../NormalityChecker/Phase91FieldBridge.lean#L507) |  |
+| [`Phase91Field.toMvPoly_bivDeriv0`](../NormalityChecker/Phase91FieldBridge.lean#L516) |  |
+| [`Phase91Field.toMvPoly_bivDeriv1`](../NormalityChecker/Phase91FieldBridge.lean#L526) |  |
+| [`Phase91Field.toMvPoly_bivWronskian0`](../NormalityChecker/Phase91FieldBridge.lean#L537) |  |
+| [`Phase91Field.toMvPoly_bivWronskian1`](../NormalityChecker/Phase91FieldBridge.lean#L543) |  |
+| [`Phase91Field.evalBivR_bivAdd`](../NormalityChecker/Phase91FieldBridge.lean#L549) |  |
+| [`Phase91Field.evalBivR_bivSub`](../NormalityChecker/Phase91FieldBridge.lean#L553) |  |
+| [`Phase91Field.evalBivR_bivScaleInt`](../NormalityChecker/Phase91FieldBridge.lean#L557) |  |
+| [`Phase91Field.evalBivR_bivMul`](../NormalityChecker/Phase91FieldBridge.lean#L561) |  |
+| [`Phase91Field.exists_bivPoly_of_mvPoly`](../NormalityChecker/Phase91FieldBridge.lean#L567) | Every rational bivariate polynomial `P : MvPolynomial (Fin 2) ℚ` clears denominators to an integer `BivPoly` with positive integer multiplier `L`. |
+| [`Phase91Field.exists_bivPoly_of_mvPolys`](../NormalityChecker/Phase91FieldBridge.lean#L598) | Simultaneous denominator clearing for any pair `P, Q : MvPolynomial (Fin 2) ℚ`. |
+| [`Phase91Field.hasDerivAt_evalBivR_fst`](../NormalityChecker/Phase91FieldBridge.lean#L611) | 1D calculus of `evalBivR p` along axis `0` (holding `y` fixed). |
+| [`Phase91Field.hasDerivAt_evalBivR_snd`](../NormalityChecker/Phase91FieldBridge.lean#L631) | 1D calculus of `evalBivR p` along axis `1` (holding `x` fixed). |
+| [`Phase91Field.hasDerivAt_evalBivRatR_fst`](../NormalityChecker/Phase91FieldBridge.lean#L643) |  |
+| [`Phase91Field.hasDerivAt_evalBivRatR_snd`](../NormalityChecker/Phase91FieldBridge.lean#L653) |  |
+| [`Phase91Field.evalBivBox_mem`](../NormalityChecker/Phase91FieldBridge.lean#L670) |  |
+| [`Phase91Field.evalBivBox_valid`](../NormalityChecker/Phase91FieldBridge.lean#L679) |  |
+| [`Phase91Field.evalBivBox_mono`](../NormalityChecker/Phase91FieldBridge.lean#L685) |  |
+| [`Phase91Field.evalBivBox_tendsto`](../NormalityChecker/Phase91FieldBridge.lean#L695) |  |
+| [`Phase91Field.boxDistZero_nonneg`](../NormalityChecker/Phase91FieldBridge.lean#L727) |  |
+| [`Phase91Field.boxMaxAbs_nonneg`](../NormalityChecker/Phase91FieldBridge.lean#L729) |  |
+| [`Phase91Field.boxDistZero_le_abs`](../NormalityChecker/Phase91FieldBridge.lean#L731) |  |
+| [`Phase91Field.abs_le_boxMaxAbs`](../NormalityChecker/Phase91FieldBridge.lean#L739) |  |
+| [`Phase91Field.boxDistZero_le_boxMaxAbs`](../NormalityChecker/Phase91FieldBridge.lean#L749) |  |
+| [`Phase91Field.boxDistZero_mono`](../NormalityChecker/Phase91FieldBridge.lean#L755) |  |
+| [`Phase91Field.boxMaxAbs_mono`](../NormalityChecker/Phase91FieldBridge.lean#L760) |  |
+| [`Phase91Field.bivCertify_mono`](../NormalityChecker/Phase91FieldBridge.lean#L817) | **Nested Future Stability of Multivariate Certification.** Once `bivCertify p q I0 I1` succeeds with `(axis, c, C)`, it automatically succeeds on EVERY nested… |
+| [`Phase91Field.bivCertify_spec`](../NormalityChecker/Phase91FieldBridge.lean#L899) | **Calculus / Mean Value Theorem Specification of `bivCertify`.** On a certified rectangle `I0 × I1`: 1. |
+| [`Phase91Field.width_ge_three`](../NormalityChecker/Phase91FieldBridge.lean#L1091) |  |
+| [`Phase91Field.fieldCand0_symm_slots`](../NormalityChecker/Phase91FieldBridge.lean#L1117) |  |
+| [`Phase91Field.fieldCand1_symm_slots`](../NormalityChecker/Phase91FieldBridge.lean#L1141) |  |
+| [`Phase91Field.fieldCand0_symm_ge3`](../NormalityChecker/Phase91FieldBridge.lean#L1164) |  |
+| [`Phase91Field.fieldCand1_symm_ge3`](../NormalityChecker/Phase91FieldBridge.lean#L1180) |  |
+| [`Phase91Field.inBivSimplex_boxMem`](../NormalityChecker/Phase91FieldBridge.lean#L1235) |  |
+| [`Phase91Field.biv_guard_step_margin`](../NormalityChecker/Phase91FieldBridge.lean#L1248) | **Single-Step Multivariate Rational Guard Theorem (`LS-82` §4).** If `bivCertify p q [S0, S0 + tailQ m] [S1, S1 + tailQ m] = some (axis, c, C)` at an odd slot… |
+| [`Phase91Field.evalBivRatR_W0`](../NormalityChecker/Phase91FieldBridge.lean#L1519) |  |
+| [`Phase91Field.evalBivRatR_W1`](../NormalityChecker/Phase91FieldBridge.lean#L1522) |  |
+| [`Phase91Field.evalBivRatR_Prod`](../NormalityChecker/Phase91FieldBridge.lean#L1525) |  |
+| [`Phase91Field.evalBivRatR_Quot`](../NormalityChecker/Phase91FieldBridge.lean#L1528) |  |
+| [`Phase91Field.evalBivRatR_Sum`](../NormalityChecker/Phase91FieldBridge.lean#L1531) |  |
+| [`Phase91Field.bivCertify_W0`](../NormalityChecker/Phase91FieldBridge.lean#L1535) |  |
+| [`Phase91Field.bivCertify_W1`](../NormalityChecker/Phase91FieldBridge.lean#L1541) |  |
+| [`Phase91Field.bivCertify_Sum`](../NormalityChecker/Phase91FieldBridge.lean#L1547) |  |
+| [`Phase91Field.bivCertify_Prod`](../NormalityChecker/Phase91FieldBridge.lean#L1579) | Explicit certification of the product `W_0 * W_1` whenever `2/3 ≤ I0.1 ≤ I0.2 ≤ 1` and `0 ≤ I1.1 ≤ I1.2 ≤ 2/3`. |
+| [`Phase91Field.bivCertify_Quot`](../NormalityChecker/Phase91FieldBridge.lean#L1612) | Explicit certification of the quotient `W_0 / W_1` whenever `2/3 ≤ I0.1 ≤ I0.2 ≤ 3/4`, `0 < d0 ≤ I1.1 ≤ I1.2 ≤ D0`, `I1.2 ≤ 2/3`, and `I1.2 ≤ (11/10) * I1.1`… |
+| [`Phase91Field.decodeBivPoly_encodeBivPoly`](../NormalityChecker/Phase91FieldBridge.lean#L1674) |  |
+| [`Phase91Field.decodeBivExpr_encodeBivExpr`](../NormalityChecker/Phase91FieldBridge.lean#L1697) |  |
+| [`Phase91Field.decodeBivExpr_surjective`](../NormalityChecker/Phase91FieldBridge.lean#L1701) |  |
+| [`Phase91Field.field_denominator_coverage_effective`](../NormalityChecker/Phase91FieldBridge.lean#L1724) | **Effective Denominator Coverage Theorem for Multivariate Guards (`LS-82` §5).** If `y : ℝ` satisfies the guard margin at every offer `nthOffer i… |
+
+### Phase91FieldBudget
+
+[`NormalityChecker/Phase91FieldBudget.lean`](../NormalityChecker/Phase91FieldBudget.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase91Field.two_bivDeg_sq_le_width`](../NormalityChecker/Phase91FieldBudget.lean#L51) |  |
+| [`Phase91Field.bivDeg_tendsto`](../NormalityChecker/Phase91FieldBudget.lean#L57) |  |
+| [`Phase91Field.length_padListZ`](../NormalityChecker/Phase91FieldBudget.lean#L69) |  |
+| [`Phase91Field.evalListQ_padListZ`](../NormalityChecker/Phase91FieldBudget.lean#L77) |  |
+| [`Phase91Field.length_padBivPoly`](../NormalityChecker/Phase91FieldBudget.lean#L100) |  |
+| [`Phase91Field.row_length_padBivPoly`](../NormalityChecker/Phase91FieldBudget.lean#L108) |  |
+| [`Phase91Field.evalBivQ_padBivPoly`](../NormalityChecker/Phase91FieldBudget.lean#L123) |  |
+| [`Phase91Field.exists_row_decodeRowBiv`](../NormalityChecker/Phase91FieldBudget.lean#L286) | Whenever `bivBoxSize p, bivBoxSize q ≤ bivDeg r` and `bivMaxAbs p, bivMaxAbs q ≤ K r`, there exists a row `u : Phase86Det.Row r` whose decoded `(P_u, Q_u) =… |
+| [`Phase91Field.bivObs_fixed`](../NormalityChecker/Phase91FieldBudget.lean#L368) |  |
+| [`Phase91Field.bivDelta_abs`](../NormalityChecker/Phase91FieldBudget.lean#L380) |  |
+| [`Phase91Field.bivDelta_inactive`](../NormalityChecker/Phase91FieldBudget.lean#L387) |  |
+| [`Phase91Field.bivTotal_step`](../NormalityChecker/Phase91FieldBudget.lean#L415) |  |
+| [`Phase91Field.fieldBudgetSmall_of_eventually_le_r`](../NormalityChecker/Phase91FieldBudget.lean#L459) |  |
+| [`Phase91Field.fieldPerturbedStable`](../NormalityChecker/Phase91FieldBudget.lean#L474) |  |
+| [`Phase91Field.fieldPerturbedLabels_one`](../NormalityChecker/Phase91FieldBudget.lean#L488) |  |
+| [`Phase91Field.fieldPerturbed_selected_score`](../NormalityChecker/Phase91FieldBudget.lean#L495) |  |
+| [`Phase91Field.fieldPerturbed_grid_total`](../NormalityChecker/Phase91FieldBudget.lean#L556) |  |
+| [`Phase91Field.bivActual_eq`](../NormalityChecker/Phase91FieldBudget.lean#L580) |  |
+| [`Phase91Field.bivApprox_error`](../NormalityChecker/Phase91FieldBudget.lean#L592) |  |
+| [`Phase91Field.bivReconstruct_eq`](../NormalityChecker/Phase91FieldBudget.lean#L602) |  |
+| [`Phase91Field.fieldPerturbed_synthesis`](../NormalityChecker/Phase91FieldBudget.lean#L610) |  |
+| [`Phase91Field.two_slot_cavg_le`](../NormalityChecker/Phase91FieldBudget.lean#L658) | **Two-Slot Permutation Conditioning Bound.** Averaging `f0 (a i0) * f1 (a i1)` over `a : Perm (Fin w)` (`w ≥ 2`, `i0 ≠ i1`, `‖f_k‖ ≤ 1`) is bounded by the 1D… |
+| [`Phase91Field.block_label`](../NormalityChecker/Phase91FieldBudget.lean#L749) |  |
+| [`Phase91Field.biv_tangent_mean_fst`](../NormalityChecker/Phase91FieldBudget.lean#L767) |  |
+| [`Phase91Field.biv_tangent_mean_snd`](../NormalityChecker/Phase91FieldBudget.lean#L810) |  |
+| [`Phase91Field.field_fourier_of_wronskian_ne`](../NormalityChecker/Phase91FieldBudget.lean#L1595) |  |
+| [`Phase91Field.field_normal_of_wronskian_ne`](../NormalityChecker/Phase91FieldBudget.lean#L1633) |  |
+| [`Phase91Field.fieldPerturbed_mvPoly_grad_ne`](../NormalityChecker/Phase91FieldBudget.lean#L1762) | Strong total-degree descent: every nonconstant bivariate polynomial `P` (`0 < P.totalDegree`) has nonvanishing gradient at `(W_0, W_1)` on any budget-small… |
+| [`Phase91Field.fieldPerturbed_mvPoly_normal_iff`](../NormalityChecker/Phase91FieldBudget.lean#L1794) |  |
+| [`Phase91Field.fieldPerturbed_algIndep`](../NormalityChecker/Phase91FieldBudget.lean#L1809) | **Algebraic Independence of `(W_0, W_1)` over `ℚ`** on any budget-small history (proved BEFORE and WITHOUT assuming any rational guard ever succeeds!). |
+| [`Phase91Field.bivNonconstant_poly_iff`](../NormalityChecker/Phase91FieldBudget.lean#L1830) |  |
+| [`Phase91Field.fieldPerturbed_mvRat_normal`](../NormalityChecker/Phase91FieldBudget.lean#L1854) | **Full Bivariate Rational-Field Normality Theorem on `fieldPerturbedLabels ov`.** For EVERY pair `P, Q : MvPolynomial (Fin 2) ℚ` with `Q ≠ 0` and… |
+| [`Phase91Field.fieldPerturbed_mvRat_uniform`](../NormalityChecker/Phase91FieldBudget.lean#L1914) | Joint uniformity for any finite tuple of bivariate rational functions over a common nonzero denominator `Q` whose nonzero `ℤ`-linear combinations have… |
+| [`Phase91Field.fieldPerturbed_mvRat_words`](../NormalityChecker/Phase91FieldBudget.lean#L1936) |  |
+
+### Phase91FieldSpec
+
+[`NormalityChecker/Phase91FieldSpec.lean`](../NormalityChecker/Phase91FieldSpec.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase91Field.fieldStable`](../NormalityChecker/Phase91FieldSpec.lean#L81) |  |
+| [`Phase91Field.fieldW_series`](../NormalityChecker/Phase91FieldSpec.lean#L85) |  |
+| [`Phase91Field.fieldApproximate_error`](../NormalityChecker/Phase91FieldSpec.lean#L94) |  |
+| [`Phase91Field.field_infinite_label`](../NormalityChecker/Phase91FieldSpec.lean#L106) | Every class `lbl : ℕ` (including active generators `0, 1`, inactive guard label `2`, and all higher classes `3, 4, ...`) occurs infinitely often at odd slots… |
+| [`Phase91Field.fieldW_pos`](../NormalityChecker/Phase91FieldSpec.lean#L137) |  |
+| [`Phase91Field.fieldLabels_one`](../NormalityChecker/Phase91FieldSpec.lean#L150) |  |
+| [`Phase91Field.fieldState_eq_zero_of_le_216`](../NormalityChecker/Phase91FieldSpec.lean#L153) |  |
+| [`Phase91Field.fieldLabels_eq_zero_of_lt_pow216`](../NormalityChecker/Phase91FieldSpec.lean#L174) |  |
+| [`Phase91Field.field_box0_bounds`](../NormalityChecker/Phase91FieldSpec.lean#L181) | Explicit enclosure `[2/3, 25/36]` on `partialQFor 0 fieldLabels (m - 1)` and its parent box at EVERY odd slot `m ≥ 3`. |
+| [`Phase91Field.fieldW0_bounds`](../NormalityChecker/Phase91FieldSpec.lean#L194) |  |
+| [`Phase91Field.field_box1_bounds`](../NormalityChecker/Phase91FieldSpec.lean#L302) | Explicit positive-term lower and upper bounds on `partialQFor 1 fieldLabels (m - 1)` at EVERY odd slot `m ≥ 3 ^ 729`: block `0` of shell `216` (`width 216 =… |
+| [`Phase91Field.fieldW1_bounds`](../NormalityChecker/Phase91FieldSpec.lean#L331) |  |
+| [`Phase91Field.fieldOverride_congr`](../NormalityChecker/Phase91FieldSpec.lean#L337) |  |
+| [`Phase91Field.field_forcedCount_le`](../NormalityChecker/Phase91FieldSpec.lean#L356) | In every shell `r`, `fieldOverride` makes at most `r` forced choices. |
+| [`Phase91Field.field_budgetSmall`](../NormalityChecker/Phase91FieldSpec.lean#L378) | The frozen multivariate selector unconditionally satisfies `FieldBudgetSmall`. |
+| [`Phase91Field.partialQFor_view_eq`](../NormalityChecker/Phase91FieldSpec.lean#L381) |  |
+| [`Phase91Field.field_offer_margin`](../NormalityChecker/Phase91FieldSpec.lean#L400) | **Multivariate Offer Firing Theorem.** At any reserved offer `(r, t)` (`729 ≤ r`, `t < r`) with `m = offerSlot r t` and `(p, q) = decodeBivExpr (trailingZeros… |
+
+### Phase91FieldTheorem
+
+[`NormalityChecker/Phase91FieldTheorem.lean`](../NormalityChecker/Phase91FieldTheorem.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase91Field.field_algIndep`](../NormalityChecker/Phase91FieldTheorem.lean#L66) [LS-84](results.md#ls-84) |  |
+| [`Phase91Field.field_mvPoly_normal_iff`](../NormalityChecker/Phase91FieldTheorem.lean#L69) |  |
+| [`Phase91Field.field_mvRat_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L73) [LS-84](results.md#ls-84) |  |
+| [`Phase91Field.field_mvRat_uniform`](../NormalityChecker/Phase91FieldTheorem.lean#L81) |  |
+| [`Phase91Field.field_mvRat_words`](../NormalityChecker/Phase91FieldTheorem.lean#L90) |  |
+| [`Phase91Field.fieldW0_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L127) |  |
+| [`Phase91Field.fieldW1_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L131) |  |
+| [`Phase91Field.fieldSum_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L135) |  |
+| [`Phase91Field.fieldProd_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L139) |  |
+| [`Phase91Field.fieldQuot_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L143) |  |
+| [`Phase91Field.field_four_tuple_uniform`](../NormalityChecker/Phase91FieldTheorem.lean#L153) [LS-84](results.md#ls-84) | **Simultaneous 4-Tuple Joint Uniformity of `(W_0, W_1, W_0 * W_1, W_0 / W_1)`** in EVERY integer base `b ≥ 2` on `fieldLabels`. |
+| [`Phase91Field.field_four_tuple_words`](../NormalityChecker/Phase91FieldTheorem.lean#L210) |  |
+| [`Phase91Field.field_prod_quot_pairNormal`](../NormalityChecker/Phase91FieldTheorem.lean#L224) | Paired normality of `(W_0 * W_1, W_0 / W_1)` in every base `b ≥ 2`. |
+| [`Phase91Field.fieldW0_univariate_rational_normal`](../NormalityChecker/Phase91FieldTheorem.lean#L286) [LS-84](results.md#ls-84) | **One-Generator Rational-Function Normality under the Split-Row Rational-Pair Menu.** Specializing `field_mvRat_normal` to polynomials in `X_0` alone verifies… |
+| [`Phase91Field.field_certified_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L323) | **Effective Onset Theorem from any Certified Shell (`rL`).** If `decodeBivExpr i = (p, q)` and `bivCertify p q I0_L I1_L = some (axis0, c0, C0)` at shell… |
+| [`Phase91Field.fieldW0_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L379) | **Explicit Closed-Form Exponent-2 Theorem for `fieldW 0`.** |
+| [`Phase91Field.fieldW1_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L387) | **Explicit Closed-Form Exponent-2 Theorem for `fieldW 1`.** |
+| [`Phase91Field.fieldSum_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L395) | **Explicit Closed-Form Exponent-2 Theorem for `fieldW 0 + fieldW 1`.** |
+| [`Phase91Field.fieldProd_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L403) [LS-84](results.md#ls-84) | **Explicit Closed-Form Exponent-2 Theorem for the Product `fieldW 0 * fieldW 1`.** |
+| [`Phase91Field.fieldProd_linear_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L442) |  |
+| [`Phase91Field.fieldProd_exponentAtMostTwo`](../NormalityChecker/Phase91FieldTheorem.lean#L448) |  |
+| [`Phase91Field.fieldQuot_exponent_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L457) [LS-84](results.md#ls-84) | **Explicit Closed-Form Exponent-2 Theorem for the Quotient `fieldW 0 / fieldW 1`.** |
+| [`Phase91Field.fieldQuot_linear_effective`](../NormalityChecker/Phase91FieldTheorem.lean#L499) |  |
+| [`Phase91Field.fieldQuot_exponentAtMostTwo`](../NormalityChecker/Phase91FieldTheorem.lean#L505) |  |
+| [`Phase91Field.field_mvRat_exponent`](../NormalityChecker/Phase91FieldTheorem.lean#L514) [LS-84](results.md#ls-84) | **Unconditional All-Bivariate-Rational-Images Exponent-2 Theorem on `(W_0, W_1)`.** For EVERY pair `P, Q : MvPolynomial (Fin 2) ℚ` with `Q ≠ 0` and… |
+| [`Phase91Field.field_main_theorem`](../NormalityChecker/Phase91FieldTheorem.lean#L756) [LS-84](results.md#ls-84) | **Master Unconditional Same-Selector Multivariate Theorem (Phase 91 Package E).** On the SINGLE concrete computable guarded selector `fieldLabels` (with… |
+| [`Phase91Field.replay_field_prefix_and_LS82_slot3`](../NormalityChecker/Phase91FieldTheorem.lean#L806) | Replay 1 (`fieldLabels` prefix + `LS-82` §7 slot-3 `(2, 0, 1)` certificate): 1. |
+| [`Phase91Field.replay_quotient_guard_small_params`](../NormalityChecker/Phase91FieldTheorem.lean#L893) | Replay 2 (Direct quotient guard at small parameters + negative control): At `m = 5, w = 3, S0 = 2/3, S1 = 1/3`, for the centered quotient `R(x, y) = (296703 x… |
+| [`Phase91Field.replay_nontrivial_declined_guards`](../NormalityChecker/Phase91FieldTheorem.lean#L975) | Replay 3 (Five distinct nontrivial declined-guard witnesses → greedy fallback, plus recovery): 1. |
+| [`Phase91Field.replay_vanishing_other_partial_allowed`](../NormalityChecker/Phase91FieldTheorem.lean#L1017) | Replay 4 (Vanishing non-selected partial derivative permitted): For `R(x, y) = x + (3 y - 1)^2` at `S0 = 2/3, S1 = 1/3, m = 5`, `∂_1 R = 6 (3 y - 1)` vanishes… |
+| [`Phase91Field.replay_inactive_label_invariance_and_counterexample`](../NormalityChecker/Phase91FieldTheorem.lean#L1046) | **Replay 5 (Inactive-Label Invariance + Counterexample to Dropping the Inactive-Label Check).** 1. |
+| [`Phase91Field.replay_dependent_pair_negative_control`](../NormalityChecker/Phase91FieldTheorem.lean#L1128) | Replay 6 (Joint dependency negative control vs independent product/quotient pair): Equal coordinates `(W_0 * W_1, W_0 * W_1)` fail `PairNormalIn` in every… |
+
 ### Polylog
 
 [`NormalityChecker/Polylog.lean`](../NormalityChecker/Polylog.lean)
@@ -5565,6 +5755,39 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase35AffineCertificate.completeWordCount_le_of_delays`](../NormalityChecker/Phase35AffineCertificate.lean#L159) [GF-157](results.md#gf-157) | A complete source occurrence can be charged to any row giving a target occurrence. |
 | [`Phase35AffineCertificate.completeWordCount_le_of_affine_certificate`](../NormalityChecker/Phase35AffineCertificate.lean#L186) [GF-157](results.md#gf-157) | A checked table for every supplied phase and division branch transfers complete word counts on the same window. |
 | [`Phase35AffineCertificate.completeWordCount_div_three_001`](../NormalityChecker/Phase35AffineCertificate.lean#L205) [GF-157](results.md#gf-157) | The length-17 binary word of value 8968 forces the word `001` in `x / 3` at a delay of 3, 8, or 13. |
+
+### Phase91CollatzCut
+
+[`NormalityChecker/Phase91CollatzCut.lean`](../NormalityChecker/Phase91CollatzCut.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase91CollatzCut.encodePrefix_length`](../NormalityChecker/Phase91CollatzCut.lean#L78) | Encoding preserves prefix length. |
+| [`Phase91CollatzCut.decodePrefix_length`](../NormalityChecker/Phase91CollatzCut.lean#L86) | Decoding preserves prefix length. |
+| [`Phase91CollatzCut.shortcutTIter_lift`](../NormalityChecker/Phase91CollatzCut.lean#L134) [GF-651](results.md#gf-651) | Exact lifting identity at a cut of length `bs.length` for arbitrary integer suffix `z`. |
+| [`Phase91CollatzCut.encodePrefix_getElem_eq_parity`](../NormalityChecker/Phase91CollatzCut.lean#L152) [GF-651](results.md#gf-651) | Elementwise parity agreement: the `i`-th emitted bit of `encodePrefix c m bs` equals the shortcut parity `T^i(c + m * (X_n + 2^n * z)) mod 2`, independently… |
+| [`Phase91CollatzCut.encodePrefix_getElem_eq_parity_zero`](../NormalityChecker/Phase91CollatzCut.lean#L200) | Specialization of `encodePrefix_getElem_eq_parity` to finite integer `c + m * X_n` (`z = 0`). |
+| [`Phase91CollatzCut.encodePrefix_slope`](../NormalityChecker/Phase91CollatzCut.lean#L207) | Exact slope formula `M_i = m * 3^{J_i}`. |
+| [`Phase91CollatzCut.odd_slope_preserved`](../NormalityChecker/Phase91CollatzCut.lean#L231) | Oddness of slope `m` is preserved along any prefix. |
+| [`Phase91CollatzCut.decodePrefix_encodePrefix`](../NormalityChecker/Phase91CollatzCut.lean#L245) [GF-651](results.md#gf-651) | Left inverse: decoding the parity word recovers the exact digit word when `m` is odd. |
+| [`Phase91CollatzCut.encodePrefix_decodePrefix`](../NormalityChecker/Phase91CollatzCut.lean#L264) [GF-651](results.md#gf-651) | Right inverse: encoding a decoded parity word recovers the exact parity word when `m` is odd. |
+| [`Phase91CollatzCut.cutState_bounds`](../NormalityChecker/Phase91CollatzCut.lean#L283) | Exact state size invariant: `0 ≤ c < 2 * m` and `1 ≤ m` are preserved by every step. |
+| [`Phase91CollatzCut.cutState_bounds_zero_one`](../NormalityChecker/Phase91CollatzCut.lean#L299) | State size specialization at `(c, m) = (0, 1)`: `0 ≤ C_i < 2 * M_i`. |
+| [`Phase91CollatzCut.slice_length`](../NormalityChecker/Phase91CollatzCut.lean#L326) |  |
+| [`Phase91CollatzCut.slice_reverse`](../NormalityChecker/Phase91CollatzCut.lean#L332) | Reversing a list reverses every complete internal window at the reflected index `n - ℓ - j`. |
+| [`Phase91CollatzCut.wordWindowCount_reverse`](../NormalityChecker/Phase91CollatzCut.lean#L380) | Single-row reversal equivariance: overlapping counts of `u` in `r.reverse` equal overlapping counts of `u.reverse` in `r`. |
+| [`Phase91CollatzCut.jointWindowCount_reverse`](../NormalityChecker/Phase91CollatzCut.lean#L396) [GF-651](results.md#gf-651) | Simultaneous two-row reversal equivariance: for equal-length rows `r, w` and equal-length words `u, v`, simultaneous overlapping counts in `(r.reverse,… |
+| [`Phase91CollatzCut.allWords_length`](../NormalityChecker/Phase91CollatzCut.lean#L421) |  |
+| [`Phase91CollatzCut.mem_allWords_iff`](../NormalityChecker/Phase91CollatzCut.lean#L428) |  |
+| [`Phase91CollatzCut.pairwise_ne_allWords`](../NormalityChecker/Phase91CollatzCut.lean#L441) |  |
+| [`Phase91CollatzCut.mem_dedupList`](../NormalityChecker/Phase91CollatzCut.lean#L465) |  |
+| [`Phase91CollatzCut.pairwise_ne_dedupList`](../NormalityChecker/Phase91CollatzCut.lean#L477) |  |
+| [`Phase91CollatzCut.nodup_subset_missing_iff_length_lt`](../NormalityChecker/Phase91CollatzCut.lean#L565) | Finite pigeonhole equivalence for duplicate-free subsets of a duplicate-free universe `A`. |
+| [`Phase91CollatzCut.observedMarginalOk_eq_bruteForceMarginalOk`](../NormalityChecker/Phase91CollatzCut.lean#L759) | Per-width marginal equivalence: the `O(M)`-word observed-window marginal test agrees identically with the `2^ℓ`-word brute-force marginal test for every width… |
+| [`Phase91CollatzCut.observedJointOk_eq_bruteForceJointOk`](../NormalityChecker/Phase91CollatzCut.lean#L804) | Per-width joint equivalence: the `O(M)`-pair observed-window joint test agrees identically with the `4^ℓ`-pair brute-force joint test whenever `w.length =… |
+| [`Phase91CollatzCut.observedMarginalOk_iff_forall`](../NormalityChecker/Phase91CollatzCut.lean#L880) | Universal `Prop` characterization of `observedMarginalOk`: passes iff every length-`ℓ` word `v : List Bool` satisfies the cleared-denominator marginal… |
+| [`Phase91CollatzCut.observedJointOk_iff_forall`](../NormalityChecker/Phase91CollatzCut.lean#L892) | Universal `Prop` characterization of `observedJointOk`: passes iff every pair of length-`ℓ` words `u, v : List Bool` satisfies the cleared-denominator joint… |
+| [`Phase91CollatzCut.observedBlockPasses_eq_bruteForceBlockPasses`](../NormalityChecker/Phase91CollatzCut.lean#L904) [GF-651](results.md#gf-651) | Full multi-width equivalence: across all widths `1 ≤ ℓ ≤ j` on equal-length candidate rows `(w, e)`, the fast observed-window block check… |
 
 ### RepresentationSynthesis
 

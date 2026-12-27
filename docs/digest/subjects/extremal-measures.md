@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-42 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 24, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+44 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 26, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -343,3 +343,19 @@ Lean checks the dyadic covering rules, signed tail errors and a closed rational 
 In base three, the signed Champernowne discrepancy profile takes value 3/8 at one half and minus 1/4 at one third when the width parameter is one half. The extreme profile exceeds the star profile by at least 1/6 there, so the binary sign property fails in base three.
 
 **Paper proof** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/gf-626-650.md#gf-647) · proof: [phase90/Extremizers](../../../notes/phase90/Extremizers/README.md), [reviews/phase90/A2-review.md](../../../reviews/phase90/A2-review.md)
+
+<a id="gf-650"></a>
+
+### GF-650 · Binary Champernowne optimizer drift rigidity, rational peak finiteness and 67-million-bit denominator bound
+
+Any rational minimizing cut of the binary Champernowne profile has finitely many rational maximizing peaks with opposite nonzero sweep drifts, so a unique peak forces both coordinates irrational. Certified branch recursion forces rational denominators above two to the 66068480.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-626-650.md#gf-650) · proof: [phase91/Binary](../../../notes/phase91/Binary/README.md), [reviews/phase91/A-review.md](../../../reviews/phase91/A-review.md)
+
+<a id="gf-656"></a>
+
+### GF-656 · Exact ternary Champernowne equality region [0, 476/3159] ∪ {2} and strict separation of all four star and extreme extrema
+
+For base-three Champernowne, leading star and extreme discrepancy profiles agree exactly from 0 to 476/3159 and at 2, and separate strictly in between. Both global extrema separate strictly, with star maximum 21/52 at 0 and 2 and extreme maximum uniquely at 7/8.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-656) · proof: [phase91/Ternary](../../../notes/phase91/Ternary/README.md), [reviews/phase91/F-review.md](../../../reviews/phase91/F-review.md)

@@ -97,6 +97,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 88](#phase-88) |  | 16 | 11 |
 | [Phase 89](#phase-89) |  | 23 | 12 |
 | [Phase 90](#phase-90) |  | 8 | 5 |
+| [Phase 91](#phase-91) |  | 9 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1168,3 +1169,15 @@ Exact 16-digit binary Champernowne lower-limit enclosure below 1/3 (and kernel-v
 **Results:** [CC-98](results.md#cc-98) · [GF-645](results.md#gf-645) · [GF-646](results.md#gf-646) · [GF-647](results.md#gf-647) · [GF-648](results.md#gf-648) · [GF-649](results.md#gf-649) · [LS-82](results.md#ls-82) · [LS-83](results.md#ls-83)
 
 **Lean modules first added:** [Phase90GuardBridge](../NormalityChecker/Phase90GuardBridge.lean) · [Phase90GuardBudget](../NormalityChecker/Phase90GuardBudget.lean) · [Phase90GuardSpec](../NormalityChecker/Phase90GuardSpec.lean) · [Phase90GuardTheorem](../NormalityChecker/Phase90GuardTheorem.lean) · [Phase90Profile](../NormalityChecker/Phase90Profile.lean)
+
+<a id="phase-91"></a>
+
+## Phase 91
+
+Binary Champernowne drift rigidity and 2^66068480 denominator bound, lossless N + o(N) sparse Collatz parity encoding (and all odd |a| ≥ 3 transducers), sharp (b − 1)/(b + 1) digit separation in the LS-82 field, exact base-3 equality region [0, 476/3159] ∪ {2} with separated global extrema, and kernel-verified bivariate rational-field normality plus exponent-two guards in Lean 4.
+
+[notes/phase91](../notes/phase91) · [reviews/phase91](../reviews/phase91)
+
+**Results:** [CC-99](results.md#cc-99) · [GF-650](results.md#gf-650) · [GF-651](results.md#gf-651) · [GF-652](results.md#gf-652) · [GF-653](results.md#gf-653) · [GF-654](results.md#gf-654) · [GF-655](results.md#gf-655) · [GF-656](results.md#gf-656) · [LS-84](results.md#ls-84)
+
+**Lean modules first added:** [Phase91CollatzCut](../NormalityChecker/Phase91CollatzCut.lean) · [Phase91FieldBridge](../NormalityChecker/Phase91FieldBridge.lean) · [Phase91FieldBudget](../NormalityChecker/Phase91FieldBudget.lean) · [Phase91FieldSpec](../NormalityChecker/Phase91FieldSpec.lean) · [Phase91FieldTheorem](../NormalityChecker/Phase91FieldTheorem.lean)

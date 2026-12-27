@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 950
-count_representation_synthesis = 239
-count_transfer_tool = 210
+total = 959
+count_representation_synthesis = 241
+count_transfer_tool = 213
 count_cancellation_rationalization = 72
-count_limitation = 137
-count_target_constant = 287
+count_limitation = 138
+count_target_constant = 290
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4767,3 +4767,48 @@ reason = "A computable partition generating an algebraically independent normal 
 id = "LS-83"
 category = "representation_synthesis"
 reason = "Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector."
+
+[[entry]]
+id = "CC-99"
+category = "target_constant"
+reason = "Bounded audit of mixed-quality minors and varying-residue binary/ternary overlaps for ln 2."
+
+[[entry]]
+id = "GF-650"
+category = "target_constant"
+reason = "Binary Champernowne rational-minimizer drift rigidity and 67,108,864-bit denominator lower bound."
+
+[[entry]]
+id = "GF-651"
+category = "transfer_tool"
+reason = "State-uniform conditional-bit Collatz parity normality and kernel-verified 2-adic affine cut."
+
+[[entry]]
+id = "GF-652"
+category = "limitation"
+reason = "Non-normal prime-bit Collatz parity companions and continuing-record offset obstruction."
+
+[[entry]]
+id = "GF-653"
+category = "representation_synthesis"
+reason = "Lossless forced-header N + o(N) sparse Collatz parity encoding and exact N-from-N impossibility."
+
+[[entry]]
+id = "GF-654"
+category = "transfer_tool"
+reason = "Exact Hamming distance, sharp (b-1)/(b+1) separation, polytope laws and sparse-edit non-membership for LS-82."
+
+[[entry]]
+id = "GF-655"
+category = "transfer_tool"
+reason = "Generalized 2-adic affine transducers for odd |a| >= 3, abstract criterion, finite-state controls and multi-partner encoding."
+
+[[entry]]
+id = "GF-656"
+category = "target_constant"
+reason = "Ternary Champernowne exact equality region [0, 476/3159] U {2} and strict separation of all four extrema."
+
+[[entry]]
+id = "LS-84"
+category = "representation_synthesis"
+reason = "Kernel-verified bivariate same-selector rational-field normality and effective exponent-two bridge in Lean 4."

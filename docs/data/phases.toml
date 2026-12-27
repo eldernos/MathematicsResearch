@@ -2297,3 +2297,15 @@ folders = ["notes/phase90", "reviews/phase90"]
 receipts = ["reviews/phase90/Verification.md"]
 lean_modules = ["Phase90GuardBridge", "Phase90GuardBudget", "Phase90GuardSpec", "Phase90GuardTheorem", "Phase90Profile"]
 results = ["CC-98", "GF-645", "GF-646", "GF-647", "GF-648", "GF-649", "LS-82", "LS-83"]
+
+[[phase]]
+key = "phase-91"
+kind = "phase"
+number = 91
+title = "Phase 91"
+headline = "Binary Champernowne drift rigidity and 2^66068480 denominator bound, lossless N + o(N) sparse Collatz parity encoding (and all odd |a| ≥ 3 transducers), sharp (b − 1)/(b + 1) digit separation in the LS-82 field, exact base-3 equality region [0, 476/3159] ∪ {2} with separated global extrema, and kernel-verified bivariate rational-field normality plus exponent-two guards in Lean 4."
+review = "review/phases/91.html"
+folders = ["notes/phase91", "reviews/phase91"]
+receipts = []
+lean_modules = ["Phase91CollatzCut", "Phase91FieldBridge", "Phase91FieldBudget", "Phase91FieldSpec", "Phase91FieldTheorem"]
+results = ["CC-99", "GF-650", "GF-651", "GF-652", "GF-653", "GF-654", "GF-655", "GF-656", "LS-84"]

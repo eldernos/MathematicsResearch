@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 353 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 90; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 356 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 91; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 121 |
-| [Limitations of the available information](#information-limitation) | 146 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 122 |
+| [Limitations of the available information](#information-limitation) | 147 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 33 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 34 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -2293,6 +2293,25 @@ The 353 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** Coarse binary minimax enclosure 199/1000 < M < 1/3 is kernel-verified in NormalityChecker.Phase90Profile; the duality gap, cascade and base-3 sign change are paper proofs with exact rational checks.
 - **Results:** [GF-645](results.md#gf-645) · [GF-647](results.md#gf-647)
 - **Sources:** [README.md](../notes/phase90/Profile/README.md) · [README.md](../notes/phase90/Extremizers/README.md)
+
+<a id="ba-355"></a>
+
+### BA-355 · Mixed-quality lowest-score rank failure, multi-window binary/ternary overlap and balanced Beta-slice regression for ln 2
+
+**Evidence:** Paper proof · **Target:** Improve the GF-625 dimension cost m = Ω(d² log d) or prove positive lower binary transition density for ln 2 via literal lowest-score sets S_low(H), isolated comparable binary/ternary scales or balanced Beta-slice relaxations.
+
+**Blocked mechanism.** Select the unconstrained lowest-M score set S_low(H) under balanced mixed qualities, infer multi-window incompatibility across Θ(d) comparable scales in [m_1, 2 m_1], or separate 2-adic and 3-adic minimal valuations in the cost-inclusive balanced test (*_mix).
+
+**Statement.** In Phase 88 §3 + History §D2, corrected mixed normalization z = g y_0 forces θ ν_max > z > ν_min so literal S_low(H) fails both det U = 0 and rank(B) < M; p-fold boxcar convolution yields positive Lebesgue measure μ(Ω') > 0 for k = Θ(d) comparable binary/ternary scales with strictly increasing positive Bézout residues; and the cost-inclusive balanced Beta-slice test (*_mix) has no feasible parameters for all sufficiently large even m.
+
+**Witness or bound.** Linear coefficients 103 > 99 > 95 in t = 1/(100 d); μ(Ω') ≥ (1/2)(4p)^(−2k) ∏ 2^(−L_{2,i}) 3^(−L_{3,i}) > 0; polynomial 9x³ − 9x² + x + 1 > 0 forcing balanced valuation deficit ≥ 1/(30√m) (notes/phase91/Logs/verify.py).
+
+**To bypass.** Quantify asymptotic common-basis replacement cost with nonzero tails τ_i and signed noncancellation for History §D2, or exploit global initialized cross-window coupling beyond balanced Beta slices.
+
+- **Lean scope:** none (paper proof with exact rational verification and 7 negative controls in notes/phase91/Logs/verify.py)
+- **Results:** [CC-99](results.md#cc-99)
+- **Benchmarks:** [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase91/Logs/README.md) · [verify.py](../notes/phase91/Logs/verify.py)
 
 <a id="information-limitation"></a>
 
@@ -5026,6 +5045,24 @@ The 353 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-649](results.md#gf-649)
 - **Sources:** [README.md](../notes/phase90/Natural/README.md)
 
+<a id="ba-354"></a>
+
+### BA-354 · Unreserved Collatz editing collision, uniform N-from-N impossibility, a = ±1 degeneration and multi-partner dependence
+
+**Evidence:** Paper proof · **Target:** Recover unedited binary inputs from unreserved C2 parities or from exact length-N normal-only outputs, decorrelate digits under a = ±1 or autonomous finite-state maps, or infer mutual independence across simultaneous affine partners.
+
+**Blocked mechanism.** Invert unreserved C2 via the prefix bijection B ↔ E alone, demand uniform N-from-N recovery with normal-only output, use odd multipliers \|a\| = 1, or apply union bounds across scaled affine quadruples.
+
+**Statement.** Under default unreserved C2 at (P, c, m) = (0, 0, 1), inputs 000000000 and 000000001 collide into B = E = 000000001 and state (2, 3); exact uniform N-from-N recovery forces every length-N output word to occur, contradicting a normal-only image; 2-adic maps with \|a\| = 1 and autonomous finite-state transducers fail conditional slope entropy; and scaled quadruples (a, λc, λc_0, λm) produce identical normal partners, refuting unrestricted mutual independence.
+
+**Witness or bound.** 9-bit collision 000000000 vs 000000001; pigeonhole exhaustion of 2^N output words; identity (1, −1), carry-shift (1, 1) and bounded-state (−1, c) controls; odd-unit scaling identity (notes/phase91/Collatz/Edits/verify.py, notes/phase91/Transducers/verify.py).
+
+**To bypass.** Allow sublinear overhead N + o(N) via forced parity headers (GF-653), restrict to odd multipliers \|a\| ≥ 3 (GF-655), and add explicit mixed-partner tests rather than separate marginal union bounds.
+
+- **Lean scope:** Finite cut bijection and reversal core are kernel-verified in NormalityChecker.Phase91CollatzCut; the collision, N-from-N impossibility and multi-partner controls are paper proofs with exact Python certificates.
+- **Results:** [GF-653](results.md#gf-653) · [GF-655](results.md#gf-655)
+- **Sources:** [README.md](../notes/phase91/Collatz/Edits/README.md) · [Controls.md](../notes/phase91/Transducers/Controls.md) · [Editing.md](../notes/phase91/Transducers/Editing.md)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -6503,6 +6540,24 @@ The 353 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-601](results.md#gf-601) · [GF-602](results.md#gf-602)
 - **Benchmarks:** [BC-49](constants/bc-49.md)
 - **Sources:** [README.md](../notes/phase81/Joint/README.md) · [Phase81JointTails.lean](../NormalityChecker/Phase81JointTails.lean) · [check.py](../notes/phase81/Joint/check.py)
+
+<a id="ba-356"></a>
+
+### BA-356 · Cross-piece ties in binary Champernowne, base-three star-extreme separation and zero-density cross-base normality failure
+
+**Evidence:** Paper proof · **Target:** Prove unconditional irrationality of the binary Champernowne minimizer from single-piece threshold avoidance, transfer binary star-extreme equality to base three, or preserve base-three normality under arbitrary zero-density binary edits.
+
+**Blocked mechanism.** Compare competing active peaks across different sweep pieces in binary Champernowne, assume Ψ_* = Ψ_ext in base 3, or extrapolate base-2 word-frequency invariance of density-zero edits to base 3.
+
+**Statement.** Despite pushing rational binary Champernowne denominators above 2^66068480 and ruling out ties inside any single open sweep piece, ties across distinct sweep pieces with opposite nonzero drifts remain unexcluded; in base three Ψ_ext strictly exceeds Ψ_* throughout (476/3159, 2) and separates both global minima and global maxima; and an explicit super-lacunary zero-density binary perturbation δ = ∑ 2^(−n_k) (n_{k+1} = 2^(2^(n_k))) lies in K_2 yet has Dim_FS(δ; 3) = 1, preventing universal base-3 normality preservation under density-zero binary edits.
+
+**Witness or bound.** Exact base-3 onset 476/3159, U_* = 21/52 < U_ext(7/8) ∈ (0.49028, 0.49029), M_* < M_ext; super-lacunary binary sum with Dim_FS(δ; 3) = 1 (notes/phase91/Binary/verify.py, notes/phase91/Ternary/verify.py, notes/phase91/Distance/verify.py).
+
+**To bypass.** Control competing sweep pieces simultaneously in binary Champernowne; analyze Ψ_* and Ψ_ext separately for bases b ≥ 3; and restrict zero-density binary edits to Rauzy-class or base-3-controlled perturbations when preserving absolute normality.
+
+- **Lean scope:** none (paper proofs with exact rational verifiers in notes/phase91/{Binary,Ternary,Distance}/verify.py)
+- **Results:** [GF-650](results.md#gf-650) · [GF-654](results.md#gf-654) · [GF-656](results.md#gf-656)
+- **Sources:** [README.md](../notes/phase91/Binary/README.md) · [README.md](../notes/phase91/Ternary/README.md) · [README.md](../notes/phase91/Distance/README.md)
 
 <a id="equivalence-reformulation"></a>
 

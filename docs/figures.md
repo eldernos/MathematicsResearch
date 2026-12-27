@@ -16,6 +16,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 8. [Illustrative joint distributions of digits of distinct Stoneham powers](#stoneham-joint-digits)
 9. [Comparison of logarithmic denominator growth in classical-constant models](#classical-denominator-growth)
 10. [Binary Champernowne minimax profile and certified lower-limit band](#champernowne-minimax-profile)
+11. [Ternary Champernowne star and extreme discrepancy separation](#ternary-champernowne-separation)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -214,5 +215,25 @@ Results: [GF-639](results.md#gf-639) · [GF-645](results.md#gf-645) · [GF-646](
 <summary>Text description</summary>
 
 Two stacked panels plotting the binary Champernowne profile Psi(t). The top panel spans t from 0 to 1 and vertical values from 0.30 to 0.70, with dashed reference lines at 2/3 and 1/3; a dark curve with a tight blue certified band starts at 2/3 at t = 0, dips just below 1/3 near t = 0.3226, and rises back to 2/3 at t = 1. The bottom inset zooms tightly onto the minimum neighborhood around t = 0.3226, showing the certified blue band cleanly below the 1/3 reference line and touching an orange dashed minimax line at approximately 0.331456.
+
+</details>
+
+<a id="ternary-champernowne-separation"></a>
+
+## Figure 11. Ternary Champernowne star and extreme discrepancy separation
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/ternary-champernowne-separation-dark.svg">
+  <img src="../assets/figures/ternary-champernowne-separation-light.svg" alt="Two stacked panels comparing the ternary Champernowne extreme discrepancy profile (blue) and star discrepancy profile (orange) over t in [0, 2]. Both profiles agree on the shaded equality interval [0, 476/3159] and at t = 2, and separate strictly throughout (476/3159, 2). The top panel marks U_star = 21/52 at t = 0 and 2 and U_ext near 0.49029 at t = 7/8. The bottom inset on [0, 0.50] zooms into the onset 476/3159, showing M_ext near 0.17389 just inside the equality region and M_star near 0.14511 near t = 0.379.">
+</picture>
+
+**Exact finite computation.** Scaled leading star profile *Ψ*_*(*t*) = max(*p*, *q*)/(1 + *t*) and extreme profile *Ψ*_ext(*t*) = (*p* + *q*)/(1 + *t*) for the ternary Champernowne concatenation on 0 ≤ *t* ≤ 2 (GF-647, GF-656). Top panel: certified cell-wise lower and upper bands aggregated conservatively over 4,374 exact rational cells (width 1/2187) with sample curves, marking the exact equality region [0, 476/3159] ∪ {2} (shaded), exact star maximum *U*_* = 21/52 at *t* ∈ {0, 2}, and unique extreme maximum *U*_ext ∈ (0.49028, 0.49029) at *t* = 7/8. Bottom panel: inset on [0, 0.50] showing the exact onset *t* = 476/3159 ≈ 0.15068, the extreme minimum *M*_ext ∈ (0.17388, 0.17389) inside the equality region, and the strictly lower star minimum *M*_* ∈ (0.14510, 0.14511) near *t* ≈ 0.379.
+
+Results: [GF-647](results.md#gf-647) · [GF-656](results.md#gf-656) · Files: [light SVG](../assets/figures/ternary-champernowne-separation-light.svg) · [dark SVG](../assets/figures/ternary-champernowne-separation-dark.svg) · [PDF](../assets/figures/pdf/ternary-champernowne-separation.pdf) · [generator](../scripts/figures/fig_ternary_champernowne.py) · [ternary-champernowne-separation.csv](../assets/figures/data/ternary-champernowne-separation.csv)
+
+<details>
+<summary>Text description</summary>
+
+Two stacked panels comparing the ternary Champernowne extreme discrepancy profile (blue) and star discrepancy profile (orange) over t in [0, 2]. Both profiles agree on the shaded equality interval [0, 476/3159] and at t = 2, and separate strictly throughout (476/3159, 2). The top panel marks U_star = 21/52 at t = 0 and 2 and U_ext near 0.49029 at t = 7/8. The bottom inset on [0, 0.50] zooms into the onset 476/3159, showing M_ext near 0.17389 just inside the equality region and M_star near 0.14511 near t = 0.379.
 
 </details>

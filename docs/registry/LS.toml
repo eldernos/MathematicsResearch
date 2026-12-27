@@ -1555,3 +1555,21 @@ computation = []
 improves = ["LS-78", "LS-79"]
 formalizes = ["LS-80"]
 related = ["LS-82"]
+
+[[result]]
+id = "LS-84"
+title = "Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector"
+blurb = "One computable Lean selector gives two algebraically independent sums with jointly normal tuple including their product and quotient, explicit exponent-two onsets for both, and absolute normality plus exponent two for every nonconstant bivariate rational image."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually", "limit-law"]
+status = "lean"
+statement = "On one frozen computable selector fieldLabels producing infinitely many positive odd-logarithm classes fieldW i, Lean 4 proves unconditionally (field_main_theorem): (1) AlgebraicIndependent Q ![fieldW 0, fieldW 1]; (2) JointUniform b ![fieldW 0, fieldW 1, fieldW 0 * fieldW 1, fieldW 0 / fieldW 1] for every base b ≥ 2; (3) closed-form effective exponent-2 bounds 1/q^(2+ε) < |y − a/q| for both y = fieldW 0 * fieldW 1 and y = fieldW 0 / fieldW 1 from explicit fieldEffectiveOnset thresholds; (4) for every nonconstant bivariate rational function P/Q ∈ Q(X_0, X_1), Q(fieldW 0, fieldW 1) ≠ 0, NormalIn b (P/Q) for every base b ≥ 2, Irrational (P/Q) and ExponentAtMostTwo (P/Q); and (5) inactive-label invariance and univariate rational-function normality fieldW0_univariate_rational_normal."
+scope = "Kernel-verified across 673 declarations in four Lean 4 modules (Phase91FieldBridge, Budget, Spec, Theorem) with standard axioms only and six concrete witness/decline/inactive-label replays. Exact equality μ = 2 uses Dirichlet's theorem; algebraic independence over Q(ln 2), arbitrary finite generator count d > 2 and bit complexity remain paper proofs in LS-82."
+lean = ["NormalityChecker.Phase91Field.field_main_theorem", "NormalityChecker.Phase91Field.field_algIndep", "NormalityChecker.Phase91Field.field_four_tuple_uniform", "NormalityChecker.Phase91Field.fieldProd_exponent_effective", "NormalityChecker.Phase91Field.fieldQuot_exponent_effective", "NormalityChecker.Phase91Field.field_mvRat_normal", "NormalityChecker.Phase91Field.field_mvRat_exponent", "NormalityChecker.Phase91Field.fieldW0_univariate_rational_normal", "NormalityChecker.Phase91Field.evalBivRatR_inactive_invariant"]
+proof = ["notes/phase91/FieldLean/README.md", "notes/phase91/FieldLean/Replay.md", "reviews/phase91/E-review.md"]
+inputs = []
+input_sources = []
+computation = []
+improves = ["LS-83"]
+formalizes = ["LS-82"]

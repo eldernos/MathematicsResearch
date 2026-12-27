@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-84 registered results: Kernel-verified 22, Lean-supported paper proof 14, Paper proof 48. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+86 registered results: Kernel-verified 23, Lean-supported paper proof 14, Paper proof 49. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -592,6 +592,14 @@ One terminating Lean selector gives a single real whose finite power tuples are 
 
 **Kernel-verified** · [Phase 90](../phases-3.md#phase-90) · [statement, scope and proofs](../id/ls-76-100.md#ls-83) · proof: [phase90/Formal](../../../notes/phase90/Formal/README.md), [phase90/Formal/Replay.md](../../../notes/phase90/Formal/Replay.md), [reviews/phase90/D-review.md](../../../reviews/phase90/D-review.md)
 
+<a id="ls-84"></a>
+
+### LS-84 · Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector
+
+One computable Lean selector gives two algebraically independent sums with jointly normal tuple including their product and quotient, explicit exponent-two onsets for both, and absolute normality plus exponent two for every nonconstant bivariate rational image.
+
+**Kernel-verified** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/ls-76-100.md#ls-84) · proof: [phase91/FieldLean](../../../notes/phase91/FieldLean/README.md), [phase91/FieldLean/Replay.md](../../../notes/phase91/FieldLean/Replay.md), [reviews/phase91/E-review.md](../../../reviews/phase91/E-review.md)
+
 <a id="gf-232"></a>
 
 ### GF-232 · Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier
@@ -679,3 +687,11 @@ The terms of the ln 2 series can be grouped into finite sets with dyadic sums co
 There are dyadic groups of ln 2 terms whose reduced binary depth falls below the maximal native depth by (1−o(1)) times log₂ of the largest index, and a 29-term example has a drop of 20. No digit law follows.
 
 **Paper proof** · [Phase 43](../phases-2.md#phase-43) · [statement, scope and proofs](../id/gf-276-300.md#gf-288) · proof: [phase43/w1-partitions-sol.md](../../../notes/phase43/w1-partitions-sol.md), [phase43/r2-review-dghjt-gemini.md](../../../notes/phase43/r2-review-dghjt-gemini.md), [phase43/r7-review-lean-engine-sonnet.md](../../../notes/phase43/r7-review-lean-engine-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BC-25 L(1, χ\_8) = ln(1 + √2)/√2](../../constants/bc-25.md), [BC-26 L(1, χ\_{12}) = ln(2 + √3)/√3](../../constants/bc-26.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="gf-654"></a>
+
+### GF-654 · Exact digit distance, sharp (b − 1)/(b + 1) separation and sparse-edit geometry of the LS-82 field
+
+In the computable normal field of logarithm subsums, every pair has a rational, symbolically computable limiting Hamming distance with sharp irrational-difference minimum (b − 1)/(b + 1) (1/3 in binary). Infinite zero-density edits leave the field and can break base-3 normality.
+
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-654) · proof: [phase91/Distance](../../../notes/phase91/Distance/README.md), [reviews/phase91/C-review.md](../../../reviews/phase91/C-review.md), [reviews/phase91/C-recheck.md](../../../reviews/phase91/C-recheck.md)
