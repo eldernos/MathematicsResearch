@@ -506,7 +506,7 @@ def check_a2_resonance_and_factorization():
         require(len(set(freqs)) == len(box), f"b={b} >= 2K+1 must be injective")
 
     # 3. Exact tensor polynomial integral factorization & leading-power inequality
-    # across ALL pairs b, c in [3, 8] (H = 3 = K + 1, H = 4, H = 6 = 2K + 2):
+    # across all 64 ordered pairs (b, c) in {3, 4, 5, 6, 7, 11, 13, 17}^2 at H = min(b, c) >= K + 1 = 3:
     # Choose exact rational Fourier coefficients alpha_h = prod_i c_i(h_i), beta_k = prod_j d_j(k_j).
     c_1d = {-2: Q(1, 11), -1: Q(2, 7), 0: Q(3, 5), 1: Q(2, 7), 2: Q(1, 11)}
     d_1d = {-2: Q(-1, 13), -1: Q(1, 5), 0: Q(4, 9), 1: Q(1, 5), 2: Q(-1, 13)}

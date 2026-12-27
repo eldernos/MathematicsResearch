@@ -47,7 +47,8 @@ sha256sum ../p93-d-audit.lean ../p93-d-audit.log
 
 The executed Hail verification exited with status `0`, producing:
 - `p93-d-audit.lean` SHA-256: `c7f72e68004bf9e578d56967a439279ae5b959e28c98512f44e3778d405f94c0`
-- `p93-d-audit.log` SHA-256: `4d274ad1ae55d583eb145128e9c6b03c019f67b9415d793ab3e76d11e7b48c93`
+- Raw `p93-d-audit.log` SHA-256 (reproducible Hail stdout/stderr of `lake env lean -j2 -DwarningAsError=true ../p93-d-audit.lean > ../p93-d-audit.log 2>&1`): `69cc0e0ca74587afd3dc0e4aec0f49ee47aab93847ef32d6c4cde6fde6f50473`
+- Whitespace-normalized token-stream SHA-256 (`" ".join(s.split()) + "\n"` in UTF-8 LF): `a840eb9cbd08a324ca32937dd83a18fed5a0a282bb2ca6f0fbbb60703fbabc57` for `p93-d-audit.log` alone (`3,653` tokens: 3 count messages, 85 `#check` types, and 42 `#print axioms` dependency lines), and `36d65c93b9504f8058b6be96627b92ebe9d02d86659f03642c02c1411466e9ce` when prepended with the two `lake env leanchecker -v` stdout lines (`3,657` tokens, matching the combined block displayed below).
 
 Temporary staging directory `~/p93-pkg-d` and `~/p93-d-audit.*` were removed immediately after verification.
 
@@ -215,7 +216,9 @@ open NormalityChecker NormalityChecker.Phase93Range Finset Filter Topology
 
 ---
 
-## Verbatim Hail `leanchecker -v`, `#check` Types, and `#print axioms` Output
+## Hail `leanchecker -v`, `#check` Types, and `#print axioms` Transcript
+
+The combined excerpt below prepends the two `lake env leanchecker -v` stdout messages to the output of `p93-d-audit.lean`, compacting blank lines and wrapping each `#print axioms` dependency list onto a single line. It preserves the exact whitespace-normalized token stream (`" ".join(s.split()) + "\n"`, `3,657` tokens, SHA-256 `36d65c93b9504f8058b6be96627b92ebe9d02d86659f03642c02c1411466e9ce`; without the two `leanchecker -v` lines, `3,653` tokens, SHA-256 `a840eb9cbd08a324ca32937dd83a18fed5a0a282bb2ca6f0fbbb60703fbabc57`, matching raw Hail `p93-d-audit.log` SHA-256 `69cc0e0ca74587afd3dc0e4aec0f49ee47aab93847ef32d6c4cde6fde6f50473`), and the 85-declaration `#check` type section matches `p93-d-audit.log` verbatim after trimming outer blank lines.
 
 ```text
 replaying NormalityChecker.Phase93RangeCore
