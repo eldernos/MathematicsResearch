@@ -1,0 +1,8 @@
+[CHECK 01] AST self-audit: LF-only, zero assert, zero true-div, zero float/complex
+[CHECK 02] Breakpoint disjointness, barycenters, BqL/Bq(-db) mod d & mod-2 parity verified (6 cuts)
+[CHECK 03] Twin tie t=1/3: adjacent secant 1/3=(5/6)(2/7)+(1/6)(4/7), nonadj b02=4/9, mod-3 & v2 OK
+[CHECK 04] Stress tests T/t5/t4 (bracketing d<0,d<0,d>0), z4 62-period, C-kink & wrap guards OK
+[CHECK 05] Two-sided rigidity: N_back=67108824, 4-boundary clr >= 36/66064384, tail (100)^19 + break, 2-exp=133177303
+[CHECK 06] Backward cyclic 2-adic identity, Theorem 4 mod-d controls & Theorem 5 cusp signs OK
+[CHECK 07] Negative controls rejected 8/8
+ALL PHASE 92 PACKAGE D CHECKS PASSED
