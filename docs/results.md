@@ -360,6 +360,13 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-657](#gf-657) | Quantitative dyadic summability converse for lossless normal-output encoders | Lean + written deduction |  |
 | [GF-658](#gf-658) | Sharp matching upper rates for lossless normal-output and sparse Collatz parity encoders | Written proof |  |
 | [GF-659](#gf-659) | Coupled continuing parity records: unconditional width-one mixed separation and conditional all-width bridge | Written proof |  |
+| [GF-663](#gf-663) | Sharp exponential base-range law across all tolerances and certified Fourier-decay upper bound | Written proof |  |
+| [GF-664](#gf-664) | Oracle-free computable exponential and slow base-range witnesses with exact range calculator | Written proof |  |
+| [GF-665](#gf-665) | Exact algebraic exception subspaces, finite unions and self-contained Cantor Fourier decay for nonlinear transformations | Written proof |  |
+| [GF-666](#gf-666) | Absolute-normality implication hierarchy, modulus duality and kernel-verified Lean 4 range and transfer core | Lean + written deduction |  |
+| [GF-668](#gf-668) | Unconditional full stationary slope entropy for fair coupled continuing parity records | Written proof |  |
+| [GF-669](#gf-669) | Sharp lossless decoding threshold for all-base absolutely normal outputs | Written proof |  |
+| [GF-671](#gf-671) | Polynomial-time capacitated tile-matching sparse continuing parity codec with square-root logarithmic overhead | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -921,6 +928,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-660](#gf-660) | General-radix Champernowne scalar reduction, infinite re-entry family and decimal extrema | Written proof |  |
 | [GF-661](#gf-661) | Two-sided 2-adic cross-piece tie rigidity and cusp barrier for the binary Champernowne minimizer | Written proof |  |
 | [GF-662](#gf-662) | Prime state-fibre entropy cap and one continuing pool-permuted parity stream for primes and reciprocals | Written proof |  |
+| [GF-667](#gf-667) | Sharp two-sample first-failure bound, uniform arithmetic-free cap and natural-example audit | Written proof |  |
+| [GF-672](#gf-672) | Four-word prime state-fibre cap, truncation entropy threshold and continuous offset covariance obstruction | Written proof |  |
+| [GF-673](#gf-673) | Unconditional elimination of binary Champernowne residual tie family R1 and active-endpoint cardinality bound | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | II |
@@ -978,6 +988,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-453](#gf-453) | Elementary cross-clearance matched-model limitation, consecutive-level rigidity and single-real digit splice for α₃,₅ in base six | Written proof |  |
 | [GF-588](#gf-588) | Joint Pell grid countermodel, two-cut incompatibility and shifted-cut mean test | Written proof |  |
 | [GF-648](#gf-648) | Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction | Written proof |  |
+| [GF-670](#gf-670) | Negative resolution of comeager individual-source divergence for lossless normal-output encoders | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -7745,6 +7756,7 @@ For any continuous (or discontinuous) lossless binary encoder F on a nonempty cy
 - **External inputs:** Zero external arithmetic inputs; finite descendant-selection, destination-discount and telescoping budget kernel-verified in Phase92Converse.lean; stream, Baire category, compact graph-closure and nonmonotone arguments proved on paper.
 - **Computation:** [verify.py](../notes/phase92/Converse/verify.py)
 - **Improves:** [GF-653](#gf-653)
+- **Used by:** [GF-669](#gf-669) · [GF-670](#gf-670)
 
 <a id="gf-658"></a>
 
@@ -7760,7 +7772,9 @@ Matching GF-657 across four encoder classes (write λ_k for k-fold iterated bina
 - **Asserts:** every prefix, limit law
 - **Phase:** Phase 92
 - **Computation:** [verify.py](../notes/phase92/Rates/verify.py)
+- **Improved by:** [GF-669](#gf-669) · [GF-671](#gf-671)
 - **Uses:** [GF-651](#gf-651) · [GF-653](#gf-653)
+- **Used by:** [GF-670](#gf-670)
 - **Related:** [GF-657](#gf-657)
 
 <a id="gf-659"></a>
@@ -7777,7 +7791,127 @@ For coupled continuing 2-adic affine parity transducers T_{a_1, c_1} and T_{a_2,
 - **Asserts:** limit law
 - **Phase:** Phase 92
 - **Computation:** [verify.py](../notes/phase92/Partners/verify.py)
+- **Improved by:** [GF-668](#gf-668)
 - **Uses:** [GF-655](#gf-655)
+
+<a id="gf-663"></a>
+
+### GF-663 · Sharp exponential base-range law across all tolerances and certified Fourier-decay upper bound
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Fix a single real *x* and let *B*_*x*(*N*, *ε*), *S*_*x*(*N*, *ε*) and *B*_*x*^*(*N*, *ε*), *S*_*x*^*(*N*, *ε*) denote the instantaneous and persistent consecutive passing base ranges in extreme and star discrepancy at length *N* and tolerance *ε* ∈ (0, 1). Define the Bernoulli relative-entropy minimum *I*(*ε*) = inf_{0 < *p* < 1 − *ε*} *D*_KL(*p* + *ε* ‖ *p*). Then: (1) *I*(*ε*) has the exact parametric formula *p* = *t*⁻¹ − (*e*^*t* − 1)⁻¹, *ε* = *tp*(1 − *p*), *I*(*ε*) = *t*(*p* + *ε*) − log(1 + *p*(*e*^*t* − 1)) = 2*ε*² + (4/9)*ε*⁴ + (32/135)*ε*⁶ + (7072/42525)*ε*⁸ + *O*(*ε*¹⁰), strictly smaller than the midpoint trial *ε* log((1 + *ε*)/(1 − *ε*)) because *p*_*(*ε*) > (1 − *ε*)/2; (2) for Lebesgue-almost every *x*, simultaneously for all real *ε* ∈ (0, 1), all four ranges satisfy *N*⁻¹ log *R*_*x*(*N*, *ε*) → *I*(*ε*) (the upper bound uses inner-tapered Fejér tests with *n* = 0 omitted, leading-power resonance pair bound |*R*_*H*(*b*)| ≤ *K*²(31 + 30 log *K*)*N*², and *W*_*b* *W*_*c* ≤ *W*_*b* variance charging); (3) for shrinking tolerances *ε*_*N* → 0 with *Nε*_*N*² / log *N* → ∞, all four ranges satisfy log *R*_*x*(*N*, *ε*_*N*) ~ 2*Nε*_*N*² a.e., while LIL forces base-2 collapse below *c*√((log log *N*)/*N*) (*c* < 1/√2) and *ε*_{*M*_*k*} = 1/(4√*M*_*k*) along *M*_*k* = 2^(2^*k*) separates frozen from moving persistence; and (4) for every Borel probability measure *μ* with polynomial Fourier decay |*μ̂*(*ξ*)| ≤ *C*_*μ*|*ξ*|^{−*σ*} (*σ* > 0), including curved Cantor pushforwards, limsup *N*⁻¹ log *S*_*x*(*N*, *ε*) ≤ *I*(*ε*) holds *μ*-a.e. simultaneously for all *ε* ∈ (0, 1), whereas an explicit absolutely continuous mixture *μ*_*γ* obstructs single-base Borel–Cantelli tails at *σ* log 2 < *λ*.
+
+**Scope.** Paper proof backed by exact zero-float verifiers notes/phase93/Frontier/verify.py (647 B LF) and notes/phase93/Resonance/verify.py (805 B LF, 16,550 resonance relations across 9 small and 2 large shells), two blind derivations (A-blind-1, A-blind-2), and cross-model reviews (A-review, A-recheck, A-recheck-2, A-signoff: 0 Blocker / 0 Major / 0 Minor). Metric a.e. result; gives no rate for any unmodified classical constant. Upper asymptotic in the window log log N = o(N ε_N²) with N ε_N² = O(log N) and the matching lower bound for singular curved Cantor pushforwards remain Open.
+
+- **Proof:** [README.md](../notes/phase93/Frontier/README.md) · [Shrinking.md](../notes/phase93/Frontier/Shrinking.md) · [README.md](../notes/phase93/Resonance/README.md) · [A-blind-1.md](../reviews/phase93/A-blind-1.md) · [A-blind-2.md](../reviews/phase93/A-blind-2.md) · [A-review.md](../reviews/phase93/A-review.md) · [A-recheck.md](../reviews/phase93/A-recheck.md) · [A-recheck-2.md](../reviews/phase93/A-recheck-2.md) · [A-signoff.md](../reviews/phase93/A-signoff.md)
+- **Asserts:** eventually, almost every number
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Frontier/verify.py) · [verify.py](../notes/phase93/Resonance/verify.py)
+- **Used by:** [GF-664](#gf-664) · [GF-666](#gf-666)
+- **Figures:** [Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)](figures.md#base-range-growth)
+
+<a id="gf-664"></a>
+
+### GF-664 · Oracle-free computable exponential and slow base-range witnesses with exact range calculator
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Given any finite binary prefix and any computable nondecreasing unbounded schedule *f*(*N*) → ∞, there exist two computable absolutely normal numbers *x* and *z* sharing that prefix such that, simultaneously for every real *ε* ∈ (0, 1): (1) every range *R* ∈ {*B*, *B*^*, *S*, *S*^*} of *x* satisfies *N*⁻¹ log *R*_*x*(*N*, *ε*) → *I*(*ε*) with computable onsets for rational tolerance and positive rational slack, extending simultaneously to every nonconstant rational function *R*(*x*) over ℚ and to a uniformly computable algebraically independent sequence covering every nonconstant finite-support rational expression over ℚ; (2) every range *R* of *z* tends to ∞ with computable joint onsets yet satisfies *R*_*z*(*N*, *ε*) < *f*(*N*) infinitely often and liminf *N*⁻¹ log *R*_*z*(*N*, *ε*) = 0 along power-of-two bases, refuting exponential growth even for computable absolutely normal numbers with computable joint moduli; and (3) two independent zero-float rational evaluators certify extreme and star discrepancies across 4,368 rational comparisons and nine inputs over *N* = 4…24, bases 2…48, *ε* = 1/4, producing finite-horizon upper bounds on persistent ranges for Figure 13.
+
+**Scope.** Paper proof plus exact zero-float rational certificate (notes/phase93/Effective/{calculator,oracle,verify}.py, figure.json, B-review.md: 0 Blocker / 0 Major). Exhaustive nested-interval selection has no near-linear bit-cost guarantee. Finite horizon data through T = 24 neither predicts nor proves any asymptotic base-range limit for classical constants or LS-85.
+
+- **Proof:** [README.md](../notes/phase93/Effective/README.md) · [Selection.md](../notes/phase93/Effective/Selection.md) · [Slow.md](../notes/phase93/Effective/Slow.md) · [B-review.md](../reviews/phase93/B-review.md)
+- **Asserts:** eventually, infinitely often, limit law
+- **Phase:** Phase 93
+- **Computation:** [calculator.py](../notes/phase93/Effective/calculator.py) · [oracle.py](../notes/phase93/Effective/oracle.py) · [verify.py](../notes/phase93/Effective/verify.py)
+- **Uses:** [GF-663](#gf-663)
+- **Used by:** [GF-666](#gf-666)
+- **Figures:** [Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)](figures.md#base-range-growth)
+
+<a id="gf-665"></a>
+
+### GF-665 · Exact algebraic exception subspaces, finite unions and self-contained Cantor Fourier decay for nonlinear transformations
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For transformations of absolutely normal numbers: (1) rational affine maps *ax* + *b* (*a* ∈ ℚ^×, *b* ∈ ℚ) preserve fixed-base and absolute normality in both directions, and the universal preservers of absolute normality in ℚ(*t*) are precisely nonconstant rational affine maps; (2) for every non-affine *f* ∈ ℚ(*t*), a singular Cantor-branch law produces *X* such that simultaneously for all *R* ∈ ℚ(*t*), *R*(*X*) is absolutely normal if and only if *R* ∉ ℚ + ℚ*f* (with an exact joint-character criterion), and for any finite list of non-affine *f*_1, …, *f*_*m* ∈ ℚ(*t*) a law realizes the exact union ⋃_*j* (ℚ + ℚ*f*_*j*) as the nonnormal exception set; and (3) a self-contained proof establishes explicit polynomial Fourier decay |(*H*_* *μ*_*Y*)^(*ξ*)| ≤ *A*|*ξ*|^{−1/36} for every *C*² map *H* on [0, 1] with strictly signed curvature, yielding an oracle-free computable selection of *X* for both single maps and finite lists.
+
+**Scope.** Paper proof backed by exact rational verifier notes/phase93/Images/verify.py and C-review.md (0 Blocker / 0 Major). Part (1)'s locally C² preserver classification and curved-inverse separation are anticipated at the preprint level by C. Manai (arXiv:2609.24665v1, Theorem 1.3), credited explicitly in Images/Sources.md and Sources/README.md; no priority claim is made for (1). Part (3) is self-contained without relying on external decay citations.
+
+- **Proof:** [README.md](../notes/phase93/Images/README.md) · [Decay.md](../notes/phase93/Images/Decay.md) · [Selection.md](../notes/phase93/Images/Selection.md) · [Several.md](../notes/phase93/Images/Several.md) · [Sources.md](../notes/phase93/Images/Sources.md) · [C-review.md](../reviews/phase93/C-review.md)
+- **Asserts:** limit law, almost every number
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Images/verify.py)
+- **Used by:** [GF-666](#gf-666)
+
+<a id="gf-666"></a>
+
+### GF-666 · Absolute-normality implication hierarchy, modulus duality and kernel-verified Lean 4 range and transfer core
+
+**Evidence:** Lean + written deduction · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Across nine absolute-normality nodes from fixed-base normality to all-rational joint normality: (1) `Phase93RangeCore.lean` and `Phase93RangeTransfer.lean` kernel-verify (101 public declarations, 241 total, standard axioms only) the ℕ∞ base-range interface, finite-horizon upper bound, all-base convergence equivalences, circular-arc complementation, *g*² gridding with 1/*b* digit perturbation, super-Liouville discrepancy floor, bounded-frequency tensor orthogonality and zero covariance outside the resonance set, sharp leading-power resonance inequality down to *H* = *K* + 1, multidimensional Weyl `iff`, rational-image and all-polynomial collapses (*R*_rat(ℚ) ≡ *J*_rat(ℚ) and *P*_poly(ℚ) ≡ *J*_pow), and `Polynomial ℚ` non-containments for *t*² − *t* and 1/*t*; (2) instantiating GF-665 on *f*(*t*) = *t*² − *t* yields a computable *X*_* whose nonzero integer powers are all absolutely normal while (*X*_*, *X*_*²) fails base-3 joint uniformity, and *f*(*t*) = 1/*t* separates all-polynomial from all-rational normality; (3) persistent range and maximum onset obey the exact Galois duality *B* ≤ *B*_*x*^*(*N*, *ε*) ⇔ max_{2≤*b*≤*B*} *N*_*x*^*(*b*, *ε*) ≤ *N*, equating joint computable moduli with computable diverging persistent schedules, while an explicit computable binary-normal witness *x*_diag defeats every total computable base-2 modulus; and (4) Lebesgue-almost every real simultaneously belongs to *J*_rat(ℚ) with irrationality exponent 2 and exponential rate *I*(*ε*) for every nonconstant rational image.
+
+**Scope.** Lean-supported paper proof: 101 named public declarations (241 total) kernel-verified in Phase93RangeCore.lean and Phase93RangeTransfer.lean (audited independently on Hail in D-review.md, D-recheck.md, D-signoff.md: 0 Blocker / 0 Major / 0 Minor). Singleton converse, concrete Package C instantiations, Turing-computable search over positive inputs, Theorem 3.3 diagonalization, and generic baseline are Paper proofs. G_pos ⇒ G_I, G_I ⇒ P_pow, and per-base-to-joint computable modulus transfer remain Open.
+
+- **Lean:** [`absoluteNormal_iff_persistentExtremeBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1518) · [`persistentBaseRange_le_finsetInf`](../NormalityChecker/Phase93RangeCore.lean#L1222) · [`radixDiscrepancy_le_grid_add_inv_base`](../NormalityChecker/Phase93RangeCore.lean#L901) · [`natCast_le_persistentBaseRange_iff_persistentOnset`](../NormalityChecker/Phase93RangeCore.lean#L1285) · [`covariance_tensorTrigPoly_eq_zero`](../NormalityChecker/Phase93RangeTransfer.lean#L341) · [`leading_power_resonance_inequality`](../NormalityChecker/Phase93RangeTransfer.lean#L414) · [`jointUniform_iff_scalar_normal`](../NormalityChecker/Phase93RangeTransfer.lean#L823) · [`univariate_rat_image_collapse_iff`](../NormalityChecker/Phase93RangeTransfer.lean#L901) · [`all_poly_normal_iff_jointUniform_powers`](../NormalityChecker/Phase93RangeTransfer.lean#L979) · [`powers_normal_not_jointUniform_of_sq_sub_span`](../NormalityChecker/Phase93RangeTransfer.lean#L1140)
+- **Fully qualified:** `NormalityChecker.Phase93Range.absoluteNormal_iff_persistentExtremeBaseRange`, `NormalityChecker.Phase93Range.persistentBaseRange_le_finsetInf`, `NormalityChecker.Phase93Range.radixDiscrepancy_le_grid_add_inv_base`, `NormalityChecker.Phase93Range.natCast_le_persistentBaseRange_iff_persistentOnset`, `NormalityChecker.Phase93Range.covariance_tensorTrigPoly_eq_zero`, `NormalityChecker.Phase93Range.leading_power_resonance_inequality`, `NormalityChecker.Phase93Range.jointUniform_iff_scalar_normal`, `NormalityChecker.Phase93Range.univariate_rat_image_collapse_iff`, `NormalityChecker.Phase93Range.all_poly_normal_iff_jointUniform_powers`, `NormalityChecker.Phase93Range.powers_normal_not_jointUniform_of_sq_sub_span`
+- **Proof:** [README.md](../notes/phase93/Geometry/README.md) · [LeanReplay.md](../notes/phase93/Geometry/LeanReplay.md) · [D-review.md](../reviews/phase93/D-review.md) · [D-recheck.md](../reviews/phase93/D-recheck.md) · [D-signoff.md](../reviews/phase93/D-signoff.md)
+- **Asserts:** every prefix, eventually, limit law, almost every number
+- **Phase:** Phase 93
+- **External inputs:** Zero external arithmetic inputs; 101 public Lean 4 declarations kernel-verified in Phase93RangeCore and Phase93RangeTransfer; singleton converse, concrete Package C instantiations, Theorem 3.3 diagonalization, and generic baseline proved on paper.
+- **Computation:** [verify.py](../notes/phase93/Geometry/verify.py)
+- **Uses:** [GF-663](#gf-663) · [GF-664](#gf-664) · [GF-665](#gf-665)
+
+<a id="gf-668"></a>
+
+### GF-668 · Unconditional full stationary slope entropy for fair coupled continuing parity records
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+For coupled continuing 2-adic affine parity transducers *T*_{*a*_1, *c*_1} and *T*_{*a*_2, *c*_2} driven by fair i.i.d. binary input (*α* = 1/2) from arbitrary incoming states *S*_0 ∈ (ℤ_2 × ℤ_2^×)² and all three sampling directions *R* ∈ {*B*, *E*^(1), *E*^(2)}: (1) a discrete parabolic Aleksandrov–Bakelman–Pucci maximum principle combined with Gambler's Ruin on the *k*_*–step mimicking Markov kernel unconditionally proves *H*_{*ν*_∞}(*U*_{*r*, 1}, *U*_{*r*, 2}) ≥ *H*_2(*p*) ≥ 2*r* − 26 for all *r* ≥ 4 on (3, 1) and (5, 1), and 2*r* − *O*_{*a*_1, *c*_1, *a*_2, *c*_2}(1) for every distinct odd pair |*a*_*j*| ≥ 3 and every equal-multiplier disjoint-coset pair; (2) this unconditionally discharges GF-659's open joint slope-entropy premise in Regime 1, yielding all-width state-uniform joint exponential concentration, product joining rigidity, fixed-lag independence and *o*(*N*) joint-editor overhead; and (3) auxiliary relaxation bounds separate three 1-step balance tiers (sharp coefficient 3/2 under uniform *Z*-marginal, 19/12 with *p*_1 ≥ 1/12, neither satisfying statewise 3-step escape) and construct universal slope-residue-compatible 3-step biased (*α* < 1/2) stationary distributions collapsing joint entropy to *r* + *O*_*α*(1).
+
+**Scope.** Paper proof backed by exact zero-float verifier notes/phase93/Coupled/verify.py (1,682 B LF, cross-platform Windows and Hail, F-review.md + F-recheck.md: 0 Blocker / 0 Major). Unconditional full entropy applies to fair i.i.d. α = 1/2 input; biased α ≠ 1/2 general-input behavior and equal-multiplier shared-coset Tier IV reachability remain Open. Makes no claim regarding the Collatz conjecture.
+
+- **Proof:** [README.md](../notes/phase93/Coupled/README.md) · [F-review.md](../reviews/phase93/F-review.md) · [F-recheck.md](../reviews/phase93/F-recheck.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Coupled/verify.py)
+- **Improves:** [GF-659](#gf-659)
+
+<a id="gf-669"></a>
+
+### GF-669 · Sharp lossless decoding threshold for all-base absolutely normal outputs
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+Let *g* be a nonnegative nondecreasing integer function on positive integers. There exists a continuous lossless binary encoder *F* such that every binary fractional output *F*(*X*) is absolutely normal in every integer base *b* ≥ 2 and satisfies worst-case prefix-recovery cut *L*(*n*) ≤ *n* + *g*(*n*) + *O*(1) at every *n* ≥ 1 if and only if ∑_{*i*≥1} 2^{−*g*(2^*i*)} < ∞. When *g* is computable with a computable tail bound, the encoder, prefix decoder and uniform convergence moduli are computable, with a schedule-dependent persistent base-range lower bound; sufficiency holds simultaneously for any fixed finite list of nonconstant rational functions over ℚ applied to *F*(*X*).
+
+**Scope.** Paper proof backed by exact verifier notes/phase93/Encoding/AllBase/verify.py (206 B LF) and G1G3-review.md (0 Blocker / 0 Major). No sparsity or polynomial-time bound is claimed; selects a set of reals rather than preserving arbitrary normal inputs.
+
+- **Proof:** [README.md](../notes/phase93/Encoding/AllBase/README.md) · [G1G3-review.md](../reviews/phase93/G1G3-review.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Encoding/AllBase/verify.py)
+- **Improves:** [GF-658](#gf-658)
+- **Uses:** [GF-657](#gf-657)
+
+<a id="gf-671"></a>
+
+### GF-671 · Polynomial-time capacitated tile-matching sparse continuing parity codec with square-root logarithmic overhead
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+For the continuing 3*x* + 1 parity transducer, a capacitated tile-matching sparse editing codec produces normal continuing parity outputs on every binary source while recovering the first *n* source bits from at most *n* + *O*(√*n* log(*n* + 2)) continuing parity bits at every cut *n* ≥ 1 (strictly below *O*(*n*^*η*) for every *η* > 1/2), with *O*(log(*n* + 2)) bit lookahead, *O*(*n*(*n* + *a*)) bit time for both encoding and decoding of an *n*-bit prefix from an *a*-bit initial state, and *O*(*n* + *a*) working memory.
+
+**Scope.** Paper proof backed by exact verifier notes/phase93/Encoding/Sparse/verify.py (170 B LF) and G1G3-review.md (0 Blocker / 0 Major). Improves GF-658's polynomial-time logarithmic-lookahead bound O(n(1 + λ_3)² / log_2 n) to O(√n log n); closing the remaining gap to polylogarithmic overhead in polynomial time stays Open.
+
+- **Proof:** [README.md](../notes/phase93/Encoding/Sparse/README.md) · [G1G3-review.md](../reviews/phase93/G1G3-review.md)
+- **Asserts:** every prefix, limit law
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Encoding/Sparse/verify.py)
+- **Improves:** [GF-658](#gf-658)
 
 ## Rational-orbit certificates
 
@@ -18223,6 +18357,7 @@ At any rational minimizing cut t = a/(2^k r) of the binary Champernowne leading 
 - **Phase:** Phase 92
 - **Computation:** [verify.py](../notes/phase92/Binary/verify.py)
 - **Improves:** [GF-650](#gf-650)
+- **Improved by:** [GF-673](#gf-673)
 
 <a id="gf-662"></a>
 
@@ -18238,7 +18373,55 @@ For continuing unreset shortcut-Collatz parity records on deterministic prime co
 - **Asserts:** limit law
 - **Phase:** Phase 92
 - **Computation:** [verify.py](../notes/phase92/Continuing/verify.py)
+- **Improved by:** [GF-672](#gf-672)
 - **Uses:** [GF-652](#gf-652) · [GF-655](#gf-655)
+
+<a id="gf-667"></a>
+
+### GF-667 · Sharp two-sample first-failure bound, uniform arithmetic-free cap and natural-example audit
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+Let *F*(*x*, *N*, *ε*) denote the least integer base *b* ≥ 2 with *D*_*N*(*x*; *b*) > *ε*. Then: (1) for every irrational *x* and *ε* ∈ (0, 1), *D*_2(*x*; *b*) = 1 − ‖(*b* − 1)*x*‖ and *F*(*x*, 2, *ε*) ≤ ⌈1/(1 − *ε*)⌉, which is sharp for every *ε* ∈ (0, 1); (2) for every integer *N* ≥ 2, *d* = *N* − 1, *r* = (1 − *ε*)/4, *K* = ⌈8*d*/*r*^{*d*+1}⌉, *t*_0 = *r*^*d*/4, *t*_{*j*+1} = *t*_*j*²/4, *T* = *t*_{*d*−1}, *L* = ⌈1/*T*⌉, and *Q* = *d*! *K* *L*^{*d*−1}, any *x* with min_{1≤*q*≤*Q*} ‖*qx*‖ ≥ *Δ* > 0 satisfies *F*(*x*, *N*, *ε*) ≤ 1 + ⌈1/(2*ΔT*)⌉; (3) putting *S* = 1 + (*Q* + 1) + ⋯ + (*Q* + 1)^{*d*−1}, every real number *x* (rational or irrational, without any Diophantine hypothesis) satisfies the uniform cap *F*(*x*, *N*, *ε*) ≤ 1 + max{*Q*, ⌈*S*/(2*rT*)⌉}; and (4) a bounded operational two-axis literature audit through 27 December 2026 records no verified independently motivated computable absolutely normal constant while documenting primary-source overlaps for earlier tracks.
+
+**Scope.** Paper proof plus exact zero-float rational verifier notes/phase93/Applications/verify.py (18 certified first failures and 6 Fourier caps across √2, φ, π, ln 2, ln 3, e; E-review.md: 0 Blocker / 0 Major). Bounded search did not directly query MathSciNet or zbMATH and cannot certify nonexistence. Changes zero classical-constant benchmark statuses (BC-01, BC-04, BC-08, BC-09, BC-10, BC-16 unchanged) and restarts zero paused tracks.
+
+- **Proof:** [README.md](../notes/phase93/Applications/README.md) · [README.md](../notes/phase93/Sources/README.md) · [E-review.md](../reviews/phase93/E-review.md)
+- **Asserts:** every prefix, finite range
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Applications/verify.py)
+
+<a id="gf-672"></a>
+
+### GF-672 · Four-word prime state-fibre cap, truncation entropy threshold and continuous offset covariance obstruction
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For unreset continuing Collatz parity blocks of increasing binary primes of width *k*: (1) the eventual full-state fibre bound sharpens from 6 words to at most 4 prime words per incoming state residue (*H*(*w*_*p* | *S*_*p*) ≤ log_2 4 = 2); (2) truncated conditional entropy satisfies *H*(*w*_*p* | *S*_*p* mod 2^*m*) = *k* − *o*(*k*) if and only if the retained precision obeys *m* = *o*(*k*); and (3) a single continuous 2-adic offset control preserves the increasing primes, every truncated boundary state and every exact boundary slope while forcing covariance tending to 1 for the `01` test, isolating the short-shift remainder bound *R*_*H* = *o*(*n*_*k* *H*) at *H* = ⌊√*n*_*k*⌋ as the first missing arithmetic input for genuine zero-offset covariance.
+
+**Scope.** Paper proof backed by exact verifier notes/phase93/Primes/verify.py (913 B LF) and H1-review.md (0 Blocker / 0 Major). The control changes the initial 2-adic offset; genuine zero-offset continuing prime parity normality and BC-48 remain Open.
+
+- **Proof:** [README.md](../notes/phase93/Primes/README.md) · [H1-review.md](../reviews/phase93/H1-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Primes/verify.py)
+- **Improves:** [GF-662](#gf-662)
+
+<a id="gf-673"></a>
+
+### GF-673 · Unconditional elimination of binary Champernowne residual tie family R1 and active-endpoint cardinality bound
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+At any rational minimizing cut *t* = *a*/(2^*k* *r*) of the binary Champernowne leading profile *H*(*t*, *z*) = *A*(*t*, *z*)/(1 + *t*) with endpoint period *P* and odd denominator factor *d*: (1) combining the exact carry identity with a five-interval rotation formula and period divisibility eliminates residual cross-piece tie family R1 unconditionally, proving that every distinct pair of active endpoints in *Z*(*t*) encloses a cyclic doubling iterate; (2) residual families R2 and R3 are excluded whenever *d* = 2^*P* − 1, and new four-power congruence and integral-length exclusions constrain R4 and R5; and (3) the active-endpoint set obeys |*Z*(*t*)| ≤ *P* + 1 universally, sharpening to |*Z*(*t*)| ≤ min(*P* + 1, (2^*P* − 1)/*d*) for positive preperiod *k* ≥ 1.
+
+**Scope.** Paper proof backed by exact rational verifier notes/phase93/Binary/verify.py (385 B LF) and H2-review.md (0 Blocker / 0 Major). General cyclic and mixed cross-piece ties in R2–R5, uniqueness of the minimizer, and unconditional irrationality of (t*, z*) remain Open.
+
+- **Proof:** [README.md](../notes/phase93/Binary/README.md) · [H2-review.md](../reviews/phase93/H2-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Binary/verify.py)
+- **Improves:** [GF-661](#gf-661)
 
 ## Counterexamples and impossibility results
 
@@ -19255,6 +19438,22 @@ The complementary binary Fibonacci Sturmian reals ξ_Fib = ∑ 2^(−⌊nφ²⌋
 - **Phase:** Phase 90
 - **Computation:** [checker.py](../notes/phase90/Logarithms/checker.py)
 - **Related:** [GF-632](#gf-632) · [GF-634](#gf-634) · [CC-90](#cc-90) · [CC-92](#cc-92)
+
+<a id="gf-670"></a>
+
+### GF-670 · Negative resolution of comeager individual-source divergence for lossless normal-output encoders
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+Answering GF-657's open individual-source question negatively while leaving the unconditional worst-case converse *L*(*n*) − *n* → +∞ intact: (1) a square-template normal-output encoder has exact zero individual overhead *r*_*X*(*n*) = *L*_*X*(*n*) − *n* = 0 infinitely often simultaneously with limsup *r*_*X*(*n*) = +∞ on a comeager set of binary sources; (2) for any nondecreasing allowance *g* passing ∑ 2^{−*g*(2^*j*)} < ∞, a delayed-bit repair of flag coding yields a continuous normal-output encoder with worst-case *L*(*n*) ≤ *n* + *g*(*n*) + 16, comeager liminf *r*_*X*(*n*) = 0, and almost-sure divergence *r*_*X*(*n*) → +∞ (while long flags with unrestricted lookahead reach comeager liminf *r*_*X*(*n*) = −∞); and (3) a modified sparse continuing parity flag editor preserves sparsity and polynomial prefix time with worst-case cut Θ(*n*(1 + *λ*_3)² / log_2 *n*) and comeager liminf *r*_*X*(*n*) = 0.
+
+**Scope.** Paper proof backed by exact verifier notes/phase93/Encoding/Individual/verify.py (551 B LF) and G2-review.md (0 Blocker / 0 Major). Also refutes plain black-box flags for exact equality in Construction 2, replacing them with the delayed-bit repair.
+
+- **Proof:** [README.md](../notes/phase93/Encoding/Individual/README.md) · [G2-review.md](../reviews/phase93/G2-review.md)
+- **Asserts:** every prefix, infinitely often, limit law
+- **Phase:** Phase 93
+- **Computation:** [verify.py](../notes/phase93/Encoding/Individual/verify.py)
+- **Uses:** [GF-657](#gf-657) · [GF-658](#gf-658)
 
 ## Manuscripts
 

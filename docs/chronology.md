@@ -99,6 +99,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 90](#phase-90) |  | 8 | 5 |
 | [Phase 91](#phase-91) |  | 9 | 5 |
 | [Phase 92](#phase-92) |  | 7 | 5 |
+| [Phase 93](#phase-93) |  | 11 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -1194,3 +1195,15 @@ Sharp matching dyadic-summability converse and all-cutoff upper rates for lossle
 **Results:** [GF-657](results.md#gf-657) · [GF-658](results.md#gf-658) · [GF-659](results.md#gf-659) · [GF-660](results.md#gf-660) · [GF-661](results.md#gf-661) · [GF-662](results.md#gf-662) · [LS-85](results.md#ls-85)
 
 **Lean modules first added:** [Phase92Converse](../NormalityChecker/Phase92Converse.lean) · [Phase92FieldBridge](../NormalityChecker/Phase92FieldBridge.lean) · [Phase92FieldBudget](../NormalityChecker/Phase92FieldBudget.lean) · [Phase92FieldSpec](../NormalityChecker/Phase92FieldSpec.lean) · [Phase92FieldTheorem](../NormalityChecker/Phase92FieldTheorem.lean)
+
+<a id="phase-93"></a>
+
+## Phase 93
+
+Sharp exponential base-range law I(ε) across all four ranges and polynomial Fourier-decay upper bound, oracle-free computable exponential and slow witnesses (Figure 13), exact nonlinear exception spans and self-contained 1/36 Cantor Fourier decay, tested 9-node hierarchy with 101 Lean 4 declarations in Phase93RangeCore/Transfer, sharp N = 2 and uniform real first-failure caps, unconditional fair-input full coupled slope entropy discharging GF-659, all-base lossless decoding threshold, comeager individual-overhead counterexamples, O(√n log n) polynomial-time sparse parity codec, 4-word continuing-prime fibre cap with continuous offset obstruction, and full R1 binary Champernowne tie elimination.
+
+[notes/phase93](../notes/phase93) · [reviews/phase93](../reviews/phase93)
+
+**Results:** [GF-663](results.md#gf-663) · [GF-664](results.md#gf-664) · [GF-665](results.md#gf-665) · [GF-666](results.md#gf-666) · [GF-667](results.md#gf-667) · [GF-668](results.md#gf-668) · [GF-669](results.md#gf-669) · [GF-670](results.md#gf-670) · [GF-671](results.md#gf-671) · [GF-672](results.md#gf-672) · [GF-673](results.md#gf-673)
+
+**Lean modules first added:** [Phase93RangeCore](../NormalityChecker/Phase93RangeCore.lean) · [Phase93RangeTransfer](../NormalityChecker/Phase93RangeTransfer.lean)

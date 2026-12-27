@@ -1,11 +1,38 @@
 # Phase 93 · Running Results Ledger
 
-**Current verdict (Opening, 27 December 2026):** Opened Phase 93 on `research/phase-93-absolute-normality` from dispatch commit `3072f0828fbd036f84fd2870eabb5c00796429d4` (`tree aa5affd9f872648cc97c8c90efaabb6e2b0352eb`). Wave 1 launching across isolated worktrees (`A-blind-1`, `A-blind-2`, `A1`, `A2`, `C`, `E`, `F`, `G2`), with `B`, `D` (Lean `Phase93Range*`), `G1`/`G3`, `H1`, and `H2` queued for Wave 1b once A's exponential threshold and G2's early verdict stabilize.
+**Final status (27 December 2026):** All nine research packages (**A-blind-1 + A-blind-2 + A1 + A2 + A3**, **B**, **C**, **D + Lean 4**, **E**, **F**, **G1 + G2 + G3**, **H1 + H2**, **I**) completed in isolated worktrees, independently cross-family reviewed (with Wave 2–3 repairs, rechecks, and sign-offs closing every Blocker and Major across Packages A2/A3, D, and F), integrated into the registry (**11** new results `GF-663`–`GF-673` → **977** total; **4** new barriers `BA-360`–`BA-363` → **363** total; **2** new Lean modules → **468** modules in 7 acyclic units, **6,799** public declarations = **+101**; Figure 13 `base-range-growth`), and audited against all portal, digest, fingerprint, site, and Hail verification gates. **Zero benchmark statuses changed** (`BC-01`–`BC-50`, `BF-01`–`BF-27`, `EOP-01`–`EOP-15`, `OB-01`–`OB-28` preserved; review dates refreshed to 27 December 2026).
 
-**Early owner priorities:**
-- **Exponential base-range threshold (`A-blind-1`, `A-blind-2`, `A1`, `A2`):** Independent blind derivations followed by full reconstruction and challenge of $\lim_{N\to\infty} \frac{\log B_x(N,\epsilon)}{N} = \lim_{N\to\infty} \frac{\log B_x^*(N,\epsilon)}{N} = I(\epsilon)$ a.e.
-- **Individual-source converse (`G2`):** Independent verification of the three individual-source recovery constructions for early editorial decision on `Collatz 1.0`.
-- **Owner publication queue (`I1`):** Reconcile public alphaXiv status (18 public records as of Phase 92 close) and deliver an early, concise owner decision card strictly outside Git.
+**Strongest theorems:**
+- **Sharp exponential base-range law (`GF-663`):** Simultaneously for Lebesgue-a.e. $x$ and every real $\epsilon \in (0, 1)$, all four instantaneous and persistent extreme/star base ranges grow at the exact parametric relative-entropy rate $I(\epsilon) = t(p + \epsilon) - \log(1 + p(e^t - 1)) = 2\epsilon^2 + \frac{4}{9}\epsilon^4 + \frac{32}{135}\epsilon^6 + \frac{7072}{42525}\epsilon^8 + O(\epsilon^{10})$ (strictly below the midpoint trial $\epsilon\log\frac{1+\epsilon}{1-\epsilon}$). Shrinking tolerances obey $\log R_x(N, \epsilon_N) \sim 2N\epsilon_N^2$ for $N\epsilon_N^2/\log N \to \infty$, and every polynomial Fourier-decay measure $\mu$ satisfies $\limsup N^{-1}\log S_x(N, \epsilon) \le I(\epsilon)$ $\mu$-a.e.
+- **Oracle-free computable exponential and slow witnesses (`GF-664`):** Given any binary prefix and computable unbounded $f(N)$, two computable absolutely normal reals share that prefix: one attains $I(\epsilon)$ across all four ranges and simultaneously across every nonconstant rational image (and a uniformly computable algebraically independent sequence), while the other stays below $f(N)$ infinitely often with $\liminf N^{-1}\log R_z(N, \epsilon) = 0$ even inside $\mathcal{A}\mathcal{N}_{\mathrm{mod}}$, paired with a two-evaluator zero-float range calculator and Figure 13.
+- **Exact nonlinear algebraic exception spaces & self-contained $1/36$ Cantor Fourier decay (`GF-665`):** Nonconstant rational affine maps are the only universal rational preservers (crediting Manai 2026 preprint); for every non-affine $f \in \mathbb{Q}(t)$ (and any finite list), a self-contained $1/36$ Fourier-decay proof yields a computable singular Cantor-branch real whose rational images are absolutely normal precisely outside $\bigcup_j(\mathbb{Q} + \mathbb{Q} f_j)$.
+- **Nine-node hierarchy, modulus duality & Lean 4 `Phase93Range` core (`GF-666`):** 101 named public Lean 4 theorems (241 audited declarations) in `Phase93RangeCore` and `Phase93RangeTransfer` formalize the $\mathbb{N}\infty$ base-range interface, circular-arc gridding, tensor orthogonality, sharp leading-power resonance inequality, multidimensional Weyl `iff`, rational-image and all-polynomial collapses, and `Polynomial ℚ` non-containments separating all-power from joint normality ($t^2 - t$) and all-polynomial from all-rational normality ($1/t$), paired with Galois range-onset duality and an explicit computable binary-normal witness defeating every total computable base-2 modulus.
+- **Unconditional fair-input full coupled slope entropy (`GF-668`):** Discrete parabolic ABP + Gambler's Ruin on the $k_*$-step mimicking kernel unconditionally proves $H_{\nu_\infty}(U_{r, 1}, U_{r, 2}) \ge H_2(p) \ge 2r - 26$ ($r \ge 4$) on $(3, 1)$ & $(5, 1)$ and $2r - O(1)$ for all distinct odd $|a_j| \ge 3$ and disjoint-coset equal multipliers under fair i.i.d. $\alpha = 1/2$ input, unconditionally discharging `GF-659` Regime 1!
+- **All-base lossless decoding (`GF-669`), polynomial-time $O(\sqrt{n}\log n)$ sparse parity (`GF-671`), and full R1 binary Champernowne elimination (`GF-673`):** Extends the sharp dyadic-summability lossless decoding threshold to all-base absolutely normal outputs, slashes polynomial-time sparse continuing parity recovery overhead to $O(\sqrt{n}\log(n+2))$ with $O(\log n)$ lookahead, and unconditionally eliminates binary Champernowne residual tie family R1 ($|Z(t)| \le P + 1$).
+
+**Strongest obstructions & refutations:**
+- **Comeager individual-source divergence refuted (`GF-670`, `BA-363`):** Three explicit normal-output codecs (square template, delayed-bit passing-allowance repair $L(n) \le n + g(n) + 16$, and modified sparse parity flag editor) achieve comeager $\liminf r_X(n) = 0$ (and $-\infty$ with long flags) alongside $\limsup = +\infty$, answering `GF-657`'s individual-source question negatively while keeping the worst-case converse intact.
+- **Polynomial Fourier-decay small-base obstruction & method boundaries (`GF-663`, `BA-360`):** $\mu_\gamma \ll \mathrm{Leb}$ obstructs single-base Borel–Cantelli exponential tails from global Fourier decay alone ($\sigma \log 2 < \lambda$); $\omega_N = O(1)$ is an open upper-bound method boundary; LIL forces base-2 collapse below $c\sqrt{(\log\log N)/N}$ ($c < 1/\sqrt{2}$); sparse $\epsilon_{M_k} = 1/(4\sqrt{M_k})$ collapses moving persistence to 1 while frozen persistence diverges.
+- **Biased coupled parity & continuing prime obstructions (`GF-668`, `GF-672`, `BA-362`):** Universal slope-residue-compatible 3-step biased ($\alpha < 1/2$) stationary distributions collapse joint coupled entropy to $r + O_\alpha(1)$; unreset continuing binary primes admit at most 4 words per incoming state residue ($H \le 2$), keep $H(w_p \mid S_p \bmod 2^m) = k - o(k) \iff m = o(k)$, and admit a continuous 2-adic offset control preserving primes, truncated states and exact slopes while forcing `01` covariance $\to 1$.
+
+---
+
+## Package Registry, Evidence & Independent Cross-Family Review Ledger
+
+| Package | Registry ID | Barrier | Evidence Label | Builder | Independent Reviewer(s) | Final Verdict | Verifier / Replay |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **A-blind-1 / 2** | *(feeds `GF-663`)* | `BA-360` | `Paper proof` (blind controls) | Grok 4.7, Claude Sonnet 5.6 | Cross-checked in `A-review.md` | Complete (`A-blind-1.md`, `A-blind-2.md`) | Confirmed exact $I(\epsilon)$ & midpoint refutation |
+| **A1 + A2 + A3** | **`GF-663`** | `BA-360` | `Paper proof` + `Finite certificate` | Codex (`A1`), Gemini Carbon (`A2/A3`) | Claude Sonnet 5.6 (`A-review.md`) + Codex (`A-recheck.md`, `A-recheck-2.md`, `A-signoff.md`) | **ACCEPT** (`0/0/0` after repairs; A1 `0/0/2`) | `Frontier/verify.py` (647 B), `Resonance/verify.py` (805 B) |
+| **B** | **`GF-664`** | `BA-360` | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Cursor `grok-4.7` (`B-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/2`) | `Effective/verify.py` (`aabc9f2f…`), Figure 13 |
+| **C** | **`GF-665`** | `BA-361` | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Cursor `grok-4.7` (`C-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/3`) | `Images/verify.py` (244 B) |
+| **D** | **`GF-666`** | `BA-361` | `Lean-supported paper proof` (`Phase93Range{Core,Transfer}.lean`, 101 public / 241 total) | Gemini Carbon | Codex (`D-review.md` → repairs → `D-recheck.md` → `D-signoff.md`) | **ACCEPT** (`0/0/0` after repairs; Hail Lean passed 1st try) | `Geometry/verify.py` (630 B) + Hail `leanchecker -v` & `collectAxioms` |
+| **E** | **`GF-667`** | — | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Gemini Neon (`E-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/3`, polished) | `Applications/verify.py` (1,131 B, 0 benchmark changes) |
+| **F** | **`GF-668`** | `BA-362` | `Paper proof` + `Finite certificate` | Gemini Neon | Codex (`F-review.md` → repairs → `F-recheck.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/2`) | `Coupled/verify.py` (1,682 B LF, Windows & Hail) |
+| **G1** | **`GF-669`** | — | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Gemini Neon (`G1G3-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/2`, typo fixed) | `Encoding/AllBase/verify.py` (206 B) |
+| **G2** | **`GF-670`** | `BA-363` | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Gemini Neon (`G2-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/3`) | `Encoding/Individual/verify.py` (551 B) |
+| **G3** | **`GF-671`** | — | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Gemini Neon (`G1G3-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/2`) | `Encoding/Sparse/verify.py` (170 B) |
+| **H1** | **`GF-672`** | `BA-362` | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Cursor `grok-4.7` (`H1-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/4`) | `Primes/verify.py` (913 B) |
+| **H2** | **`GF-673`** | `BA-363` | `Paper proof` + `Finite certificate` | Codex `gpt-6.3-astra` | Gemini Neon (`H2-review.md`) | **ACCEPT WITH MINOR NOTES** (`0/0/2`) | `Binary/verify.py` (385 B) |
 
 ---
 
@@ -15,34 +42,9 @@
 | --- | --- |
 | Phase 93 dispatch | `3072f0828fbd036f84fd2870eabb5c00796429d4` (`tree aa5affd9f872648cc97c8c90efaabb6e2b0352eb`) |
 | Phase 92 receipt | `f7d960d003a24743be47155681524e452f19a5de` (`tree 416d85229f93a4e6674b0d6f3433d4e4035e7d7b`) |
-| Phase 92 lock `C` / snapshot `S` | `55ecf91599a75f3a80d8eeb0c378df538180e2ac` / `8ec130fa9fca206136ed82ae8a56cbc2d3566427` |
-| Phase 92 dispatch | `e2dc66fd92649cf05a25dd6d4fc6e9c7674de93c` |
-| Remote `origin/main` | `c4cac31130434e490ffc1970884824e136cd8652` (merge-base `75c0243a559623b3b23e68ced9c41fbc029798be`, Phase 88 receipt; 140 ahead, 2 behind) |
-| Baseline counts | **966** results, **359** barriers, **466** Lean modules (7 acyclic units), **6,698** declarations, **12** figures, 50 BC / 27 BF / 15 EOP / 28 OB |
-| Blurb fingerprint baseline | `notes/phase93/Integration/baseline-blurbs.tsv` (966 rows) |
-| Release tags & PRs | **21** original release tags intact; **0** open PRs (`#28` latest, merged) |
+| Remote `origin/main` | `c4cac31130434e490ffc1970884824e136cd8652` (merge-base `75c0243a559623b3b23e68ced9c41fbc029798be`, Phase 88 receipt) |
+| Phase 93 counts | **977** results (+11), **363** barriers (+4), **468** Lean modules (+2, 7 acyclic units), **6,799** public declarations (+101), **13** figures (+1), 50 BC / 27 BF / 15 EOP / 28 OB (0 status changes) |
+| Blurb fingerprint baseline | `notes/phase93/Integration/baseline-blurbs.tsv` (966 rows preserved byte-identically) |
+| Public alphaXiv status | **18** public records unchanged (signed-out check `2026-12-27 18:10Z`; `reviews/phase93/Publication.md`) |
 
----
-
-## Package Status
-
-| Package | Exclusive Area | Scope | Status |
-| --- | --- | --- | --- |
-| **A-blind-1** | `reviews/phase93/A-blind-1.md` | Blind typical-growth estimate for $B_x(N,\epsilon)$ and $B_x^*(N,\epsilon)$ (definitions only) | Wave 1 launching |
-| **A-blind-2** | `reviews/phase93/A-blind-2.md` | Blind challenge of candidate rate $I(\epsilon)$ (no construction supplied) | Wave 1 launching |
-| **A1** | `notes/phase93/Frontier/` | Metric lower bound, rate function $I(\epsilon)$, persistent quantifiers, small-base tails, varying $\epsilon_N$ | Wave 1 launching |
-| **A2** | `notes/phase93/Resonance/` | Matching upper bound via auxiliary trials, degree-$K$ trig polynomials, $O_K(N^2)$ resonance pairs, A3 extensions | Wave 1 launching |
-| **B** | `notes/phase93/Effective/` | Effective computable witness attaining A, slow-growth witness (B2), auditable range calculator (B3) | Wave 1b (after A) |
-| **C** | `notes/phase93/Images/` | Transformation classification, singular Cantor $X=\sqrt{1+Y}$ & $1/(1+Y)$, exact $\mathbb{Q}+\mathbb{Q}t^2$ exception set, C3 effectivity | Wave 1 launching |
-| **D** | `notes/phase93/Geometry/` + `NormalityChecker/Phase93Range*.lean` | Tested implication hierarchy, collapse/separation controls, convergence moduli, Lean 4 formal core | Wave 1b (after A & C) |
-| **E** | `notes/phase93/Sources/` + `notes/phase93/Applications/` | Independently motivated examples & literature overlap (E1), unchanged constants & first-bad-radix upper bound (E2) | Wave 1 launching |
-| **F** | `notes/phase93/Coupled/` | Coupled $(3,1)$ & $(5,1)$ two-partner stationary slope entropy ($\mathrm{Hyp}_{\mathrm{ent}}$) | Wave 1 launching |
-| **G** | `notes/phase93/Encoding/` (+ Lean if needed) | G2 early individual-source converse (Wave 1); G1 all-base normal outputs & G3 poly-time sparse overhead (Wave 1b) | G2 Wave 1 / G1,G3 Wave 1b |
-| **H1, H2** | `notes/phase93/Primes/`, `notes/phase93/Binary/` | H1 continuing unreset prime covariance; H2 binary Champernowne residual family R1 | Wave 1b |
-| **I** | Shared integration + private owner delivery outside Git | Early owner posting card, registry/site/review/Hail closeout & private manuscripts | Active |
-
----
-
-## Dated Corrections & Review Log
-
-- **2026-12-27 (Opening):** Verified all Phase 92 and Phase 93 baseline pins (`f7d960d0`, `55ecf915`, `8ec130fa`, `e2dc66fd`, `3072f082`), live remote state (`origin/main = c4cac311`, 0 open PRs, 21 release tags), and 966-row blurb baseline. Preserved all paused routes (`ln 2` `BA-351`/`BA-355`, natural reciprocal primes `BA-352`, Pell, Stoneham, 4/11, $\pi/e$, prime-pool Fourier). Cross-model review is not independent human peer review; finite computations certify only their stated finite facts.
+Finite certificates verify only their stated finite inputs. Cross-model review is not independent human peer review.

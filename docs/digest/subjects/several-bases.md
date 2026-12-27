@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-26 registered results: Kernel-verified 1, Lean-supported paper proof 9, Paper proof 16. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+30 registered results: Kernel-verified 1, Lean-supported paper proof 10, Paper proof 19. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -215,3 +215,35 @@ For x = 1 + Σ b raised to −nₖ with integer b ≥ 2 and nₖ₊₁/nₖ tend
 Every open prefix interval admits a computable irrational with simultaneous long zero blocks in bases two and three. Their lengths can approach the starting indices from below.
 
 **Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-642) · proof: [phase89/CrossBase](../../../notes/phase89/CrossBase/README.md)
+
+<a id="gf-663"></a>
+
+### GF-663 · Sharp exponential base-range law across all tolerances and certified Fourier-decay upper bound
+
+For almost every real number and every tolerance between 0 and 1, all four instantaneous and persistent base ranges grow at the exact relative-entropy rate I, strictly below the midpoint value, with a matching shrinking-tolerance law and Fourier-decay upper bound.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-663) · proof: [phase93/Frontier](../../../notes/phase93/Frontier/README.md), [phase93/Frontier/Shrinking.md](../../../notes/phase93/Frontier/Shrinking.md), [phase93/Resonance](../../../notes/phase93/Resonance/README.md), [reviews/phase93/A-blind-1.md](../../../reviews/phase93/A-blind-1.md), [reviews/phase93/A-blind-2.md](../../../reviews/phase93/A-blind-2.md), [reviews/phase93/A-review.md](../../../reviews/phase93/A-review.md), [reviews/phase93/A-recheck.md](../../../reviews/phase93/A-recheck.md), [reviews/phase93/A-recheck-2.md](../../../reviews/phase93/A-recheck-2.md), [reviews/phase93/A-signoff.md](../../../reviews/phase93/A-signoff.md)
+
+<a id="gf-664"></a>
+
+### GF-664 · Oracle-free computable exponential and slow base-range witnesses with exact range calculator
+
+Given any binary prefix and computable unbounded schedule, two computable absolutely normal numbers share that prefix: one attains the full exponential base-range rate for all rational images, while the other stays below the schedule infinitely often with zero lower rate.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-664) · proof: [phase93/Effective](../../../notes/phase93/Effective/README.md), [phase93/Effective/Selection.md](../../../notes/phase93/Effective/Selection.md), [phase93/Effective/Slow.md](../../../notes/phase93/Effective/Slow.md), [reviews/phase93/B-review.md](../../../reviews/phase93/B-review.md)
+
+<a id="gf-665"></a>
+
+### GF-665 · Exact algebraic exception subspaces, finite unions and self-contained Cantor Fourier decay for nonlinear transformations
+
+Nonconstant rational affine maps are the only rational universal preservers of absolute normality; for any non-affine rational map or finite list of them, a computable singular Cantor-branch real makes rational images normal exactly outside the prescribed linear spans.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-665) · proof: [phase93/Images](../../../notes/phase93/Images/README.md), [phase93/Images/Decay.md](../../../notes/phase93/Images/Decay.md), [phase93/Images/Selection.md](../../../notes/phase93/Images/Selection.md), [phase93/Images/Several.md](../../../notes/phase93/Images/Several.md), [phase93/Images/Sources.md](../../../notes/phase93/Images/Sources.md), [reviews/phase93/C-review.md](../../../reviews/phase93/C-review.md)
+
+<a id="gf-666"></a>
+
+### GF-666 · Absolute-normality implication hierarchy, modulus duality and kernel-verified Lean 4 range and transfer core
+
+A nine-node hierarchy separates all-power normality from joint normality and computable normality from computable moduli, backed by 101 Lean 4 theorems formalizing range interfaces, arc gridding, tensor orthogonality, resonance inequalities and rational collapses.
+
+**Lean-supported paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-666) · proof: [phase93/Geometry](../../../notes/phase93/Geometry/README.md), [phase93/Geometry/LeanReplay.md](../../../notes/phase93/Geometry/LeanReplay.md), [reviews/phase93/D-review.md](../../../reviews/phase93/D-review.md), [reviews/phase93/D-recheck.md](../../../reviews/phase93/D-recheck.md), [reviews/phase93/D-signoff.md](../../../reviews/phase93/D-signoff.md)

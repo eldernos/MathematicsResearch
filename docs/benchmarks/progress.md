@@ -2,7 +2,7 @@
 
 # Benchmark progress
 
-**Status as of:** 27 December 2026 (Phase 92). Generated from [classical-constants.toml](classical-constants.toml) (50 fixed irrational constants) and [arithmetic-families.toml](arithmetic-families.toml) (27 arithmetic families). See [research-objectives.md](../research-objectives.md) and [SCHEMA.md](SCHEMA.md).
+**Status as of:** 27 December 2026 (Phase 93). Generated from [classical-constants.toml](classical-constants.toml) (50 fixed irrational constants) and [arithmetic-families.toml](arithmetic-families.toml) (27 arithmetic families). See [research-objectives.md](../research-objectives.md) and [SCHEMA.md](SCHEMA.md).
 
 **Evidence legend.** `lean` = Kernel-verified · `lean+paper` = Lean-supported paper proof · `paper` = Paper proof · `external` = External input · `open` = Open.
 

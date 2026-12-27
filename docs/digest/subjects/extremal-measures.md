@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-46 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 28, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+47 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 29, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -375,3 +375,11 @@ In every base b at least 3, the Champernowne discrepancy profile reduces to a sc
 At any rational minimizing cut of the binary Champernowne profile, an unconditional 2-adic tie identity rules out four cross-piece tie classes and pushes purely preperiodic denominators above 2 to the 133177343, while a cusp barrier isolates five residual tie families.
 
 **Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-661) · proof: [phase92/Binary](../../../notes/phase92/Binary/README.md), [reviews/phase92/D-review.md](../../../reviews/phase92/D-review.md), [reviews/phase92/D-recheck.md](../../../reviews/phase92/D-recheck.md)
+
+<a id="gf-673"></a>
+
+### GF-673 · Unconditional elimination of binary Champernowne residual tie family R1 and active-endpoint cardinality bound
+
+At any rational minimizing cut of the binary Champernowne profile, every pair of distinct active endpoints encloses a cyclic doubling iterate, eliminating residual tie family R1 unconditionally and bounding active endpoints by P plus 1.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-673) · proof: [phase93/Binary](../../../notes/phase93/Binary/README.md), [reviews/phase93/H2-review.md](../../../reviews/phase93/H2-review.md)

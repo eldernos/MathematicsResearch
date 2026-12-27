@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 966
-count_representation_synthesis = 243
-count_transfer_tool = 214
+total = 977
+count_representation_synthesis = 247
+count_transfer_tool = 217
 count_cancellation_rationalization = 72
-count_limitation = 140
-count_target_constant = 292
+count_limitation = 143
+count_target_constant = 293
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4847,3 +4847,58 @@ reason = "Continuing binary-prime state-fibre entropy cap log2(6) and single con
 id = "LS-85"
 category = "representation_synthesis"
 reason = "Kernel-verified uniform finite-dimensional rational-field normality, joint criterion and exact exponent two on one Lean selector."
+
+[[entry]]
+id = "GF-663"
+category = "transfer_tool"
+reason = "Sharp exponential base-range law I(eps) across all four ranges, shrinking-tolerance law and Fourier-decay upper bound."
+
+[[entry]]
+id = "GF-664"
+category = "representation_synthesis"
+reason = "Oracle-free computable exponential and slow base-range witnesses sharing any binary prefix, plus exact range calculator."
+
+[[entry]]
+id = "GF-665"
+category = "representation_synthesis"
+reason = "Exact nonlinear algebraic exception subspaces, finite unions and self-contained 1/36 Cantor Fourier decay with computable selection."
+
+[[entry]]
+id = "GF-666"
+category = "transfer_tool"
+reason = "Tested 9-node absolute-normality hierarchy, modulus duality and 101 Lean 4 declarations in Phase93RangeCore and Phase93RangeTransfer."
+
+[[entry]]
+id = "GF-667"
+category = "limitation"
+reason = "Sharp two-sample first-failure bound, uniform arithmetic-free cap for every real and bounded natural-example literature audit."
+
+[[entry]]
+id = "GF-668"
+category = "transfer_tool"
+reason = "Unconditional fair-input full coupled parity slope entropy 2r - 26 discharging GF-659 Regime 1 via discrete parabolic ABP."
+
+[[entry]]
+id = "GF-669"
+category = "representation_synthesis"
+reason = "Sharp dyadic-summability lossless decoding threshold for all-base absolutely normal outputs and finite rational-image lists."
+
+[[entry]]
+id = "GF-670"
+category = "limitation"
+reason = "Negative resolution of comeager individual-source overhead divergence via square template, delayed-bit flags and sparse parity flags."
+
+[[entry]]
+id = "GF-671"
+category = "representation_synthesis"
+reason = "Polynomial-time capacitated tile-matching sparse continuing parity codec with O(sqrt(n) log n) overhead and O(log n) lookahead."
+
+[[entry]]
+id = "GF-672"
+category = "limitation"
+reason = "Continuing binary-prime 4-word state-fibre cap, m = o(k) truncation threshold and continuous offset covariance obstruction."
+
+[[entry]]
+id = "GF-673"
+category = "target_constant"
+reason = "Unconditional full elimination of binary Champernowne residual tie family R1 and active-endpoint bound P + 1."

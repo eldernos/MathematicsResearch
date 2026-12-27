@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-152 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 103. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+154 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 105. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1223,3 +1223,19 @@ Reset reversed Collatz parity companions of binary primes and reciprocal-prime b
 Without resets, each incoming Collatz state residue admits at most 6 large binary prime words, blocking high conditional entropy. One computable pool-permuted continuing stream gives joint normality for ordinary and retained reciprocal prime blocks across all affine partners.
 
 **Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-662) · proof: [phase92/Continuing](../../../notes/phase92/Continuing/README.md), [reviews/phase92/F-review.md](../../../reviews/phase92/F-review.md)
+
+<a id="gf-667"></a>
+
+### GF-667 · Sharp two-sample first-failure bound, uniform arithmetic-free cap and natural-example audit
+
+At sample length 2, every irrational fails some base at most the ceiling of 1 over 1 minus tolerance; for every length at least 2, an explicit doubly exponential cap bounds the first failing base for every real number without arithmetic hypotheses.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-667) · proof: [phase93/Applications](../../../notes/phase93/Applications/README.md), [phase93/Sources](../../../notes/phase93/Sources/README.md), [reviews/phase93/E-review.md](../../../reviews/phase93/E-review.md)
+
+<a id="gf-672"></a>
+
+### GF-672 · Four-word prime state-fibre cap, truncation entropy threshold and continuous offset covariance obstruction
+
+For unreset continuing binary primes, each incoming state residue admits at most 4 prime words, truncated conditional entropy stays near k precisely when m is o(k), and a continuous offset control forces covariance to 1 on the 01 test.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-672) · proof: [phase93/Primes](../../../notes/phase93/Primes/README.md), [reviews/phase93/H1-review.md](../../../reviews/phase93/H1-review.md)

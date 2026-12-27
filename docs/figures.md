@@ -18,6 +18,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 10. [Binary Champernowne minimax profile and certified lower-limit band](#champernowne-minimax-profile)
 11. [Ternary Champernowne star and extreme discrepancy separation](#ternary-champernowne-separation)
 12. [Champernowne discrepancy phase diagram and re-entry across radices](#champernowne-radix-phase-diagram)
+13. [Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)](#base-range-growth)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -256,5 +257,25 @@ Results: [GF-564](results.md#gf-564) · [GF-645](results.md#gf-645) · [GF-656](
 <summary>Text description</summary>
 
 A two-by-three grid of six panels showing extreme (blue) and star (orange) Champernowne discrepancy profiles over normalized cut t/(b-1) in [0, 1] for bases b = 2, 3, 4, 5, 8, and 10. For b = 2 the two curves coincide across [0, 1]. For b = 3, 4, 5, 8, and 10 they agree on a small green-shaded interval near 0 (and at 1) and separate strictly across the interior, with base 8 displaying a second green re-entry band after the first crossing and base 10 peaking at t = 7/3.
+
+</details>
+
+<a id="base-range-growth"></a>
+
+## Figure 13. Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/base-range-growth-dark.svg">
+  <img src="../assets/figures/base-range-growth-light.svg" alt="A two-by-three grid of six logarithmic-scale panels for ln 2, LS-85 W0, pi, e, cyclic de Bruijn 23/255, and a 192-bit B1 prefix cylinder over lengths N = 4 to 24 at tolerance 1/4. Each panel shows an upward aqua dashed straight reference line exp(I(1/4) N) from 1.66 to 20.97, blue instantaneous extreme range points B_x(N, 1/4), and orange suffix-minimum upper bounds H_B(N). For ln 2 and LS-85 W0, B_x peaks at 8 while H_B drops to 4; for pi, B_x peaks at 3 with H_B = 2; for e, both reach 4; for de Bruijn and B1 prefix, B_x oscillates between 1 and 2.">
+</picture>
+
+**Exact finite computation.** Exact rational instantaneous extreme base range *B*_*x*(*N*, 1/4) (blue circles) and finite-horizon suffix minimum *H*_*B*(*N*) = min_{*N* ≤ *M* ≤ 24} *B*_*x*(*M*, 1/4) (orange, an exact upper bound on the infinite persistent range *B*_*x*^*(*N*, 1/4)) for six inputs over *N* = 4…24 at tolerance *ε* = 1/4 and base cap 48 (zero censored entries), plotted on a logarithmic vertical scale alongside the metric reference exp(*I*(1/4)*N*) (aqua dashed line, *I*(1/4) ≈ 0.126797). Built from `notes/phase93/Effective/figure.json`; all nine certified inputs (including 1/21, decimal Champernowne, and √2) are exported in the accompanying CSV. Finite measurements neither predict nor prove any asymptotic limit for the plotted classical constants.
+
+Results: [GF-663](results.md#gf-663) · [GF-664](results.md#gf-664) · Files: [light SVG](../assets/figures/base-range-growth-light.svg) · [dark SVG](../assets/figures/base-range-growth-dark.svg) · [PDF](../assets/figures/pdf/base-range-growth.pdf) · [generator](../scripts/figures/fig_base_range_growth.py) · [base-range-growth.csv](../assets/figures/data/base-range-growth.csv)
+
+<details>
+<summary>Text description</summary>
+
+A two-by-three grid of six logarithmic-scale panels for ln 2, LS-85 W0, pi, e, cyclic de Bruijn 23/255, and a 192-bit B1 prefix cylinder over lengths N = 4 to 24 at tolerance 1/4. Each panel shows an upward aqua dashed straight reference line exp(I(1/4) N) from 1.66 to 20.97, blue instantaneous extreme range points B_x(N, 1/4), and orange suffix-minimum upper bounds H_B(N). For ln 2 and LS-85 W0, B_x peaks at 8 while H_B drops to 4; for pi, B_x peaks at 3 with H_B = 2; for e, both reach 4; for de Bruijn and B1 prefix, B_x oscillates between 1 and 2.
 
 </details>

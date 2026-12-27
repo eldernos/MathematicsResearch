@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-41 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 30. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+45 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 34. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -335,3 +335,35 @@ Every nondecreasing integer schedule passing the dyadic summability test is atta
 For distinct odd multipliers outside plus or minus 1, coupled continuing parity records satisfy unconditional width-1 mixed separation with exponential tails and positive four-symbol density. All-width joint concentration is conditional on open slope entropy.
 
 **Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-659) · proof: [phase92/Partners](../../../notes/phase92/Partners/README.md), [phase92/Partners/Controls.md](../../../notes/phase92/Partners/Controls.md), [phase92/Partners/Editing.md](../../../notes/phase92/Partners/Editing.md), [reviews/phase92/B-review.md](../../../reviews/phase92/B-review.md), [reviews/phase92/B-recheck.md](../../../reviews/phase92/B-recheck.md)
+
+<a id="gf-668"></a>
+
+### GF-668 · Unconditional full stationary slope entropy for fair coupled continuing parity records
+
+Under fair independent binary input, coupled continuing parity transducers with distinct odd multipliers achieve full stationary slope entropy 2r minus a constant, unconditionally discharging the open all-width joint concentration premise.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-668) · proof: [phase93/Coupled](../../../notes/phase93/Coupled/README.md), [reviews/phase93/F-review.md](../../../reviews/phase93/F-review.md), [reviews/phase93/F-recheck.md](../../../reviews/phase93/F-recheck.md)
+
+<a id="gf-669"></a>
+
+### GF-669 · Sharp lossless decoding threshold for all-base absolutely normal outputs
+
+Lossless binary encoders whose every output is absolutely normal in all bases obey the exact same dyadic summability threshold as binary simple normality, extending simultaneously to any finite list of nonconstant rational-function images.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-669) · proof: [phase93/Encoding/AllBase](../../../notes/phase93/Encoding/AllBase/README.md), [reviews/phase93/G1G3-review.md](../../../reviews/phase93/G1G3-review.md)
+
+<a id="gf-670"></a>
+
+### GF-670 · Negative resolution of comeager individual-source divergence for lossless normal-output encoders
+
+Three lossless normal-output constructions refute comeager individual-source overhead divergence: comeager sets of sources simultaneously achieve zero overhead infinitely often and unbounded overhead infinitely often, while the worst-case converse remains intact.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-670) · proof: [phase93/Encoding/Individual](../../../notes/phase93/Encoding/Individual/README.md), [reviews/phase93/G2-review.md](../../../reviews/phase93/G2-review.md)
+
+<a id="gf-671"></a>
+
+### GF-671 · Polynomial-time capacitated tile-matching sparse continuing parity codec with square-root logarithmic overhead
+
+A polynomial-time sparse continuing parity encoder using capacitated tile matching recovers any source prefix with worst-case overhead O(sqrt(n) log n), O(log n) lookahead, quadratic bit time and linear working memory.
+
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-671) · proof: [phase93/Encoding/Sparse](../../../notes/phase93/Encoding/Sparse/README.md), [reviews/phase93/G1G3-review.md](../../../reviews/phase93/G1G3-review.md)

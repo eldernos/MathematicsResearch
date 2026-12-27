@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 359 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 92; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 363 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 93; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 123 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 125 |
 | [Limitations of the available information](#information-limitation) | 148 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 35 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 37 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -2330,6 +2330,42 @@ The 359 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proofs with exact Python verifiers in notes/phase92/Partners/verify.py and notes/phase92/Continuing/verify.py)
 - **Results:** [GF-659](results.md#gf-659) · [GF-662](results.md#gf-662)
 - **Sources:** [README.md](../notes/phase92/Partners/README.md) · [Controls.md](../notes/phase92/Partners/Controls.md) · [README.md](../notes/phase92/Continuing/README.md)
+
+<a id="ba-360"></a>
+
+### BA-360 · Polynomial Fourier-decay small-base tail obstruction, shrinking-tolerance method boundary and LIL collapse
+
+**Evidence:** Paper proof · **Target:** Prove the matching exponential base-range lower bound I(ε) for singular polynomial-Fourier-decay measures from global Fourier decay alone, extend the second-moment upper bound to N ε_N² = O(log N), or maintain unbounded base ranges below √((log log N)/N).
+
+**Blocked mechanism.** Deduce single-base exponential large-deviation tails μ{D_N^*(x; b) > ε} ≤ e^{−λ N} from global \|μ̂(ξ)\| ≤ C_μ \|ξ\|^{−σ} at small bases when σ log b < λ, ignore polynomial prefactors C_K^* N² at ω_N = O(1), or neglect fixed-base LIL fluctuations.
+
+**Statement.** Global polynomial Fourier decay \|μ̂(ξ)\| ≤ C_μ \|ξ\|^{−σ} alone cannot force single-base tails below e^{−(γ log 2) N} at base 2: the absolutely continuous mixture μ_γ = (1 − 2^{−γ}) ∑ 2^{−γ(m−1)} Unif([0, 2^{−m})) has \|μ̂_γ(ξ)\| ≪ \|ξ\|^{−γ} yet D_N^*(x; 2) ≥ 1 − 2^{−k} > ε on [0, 2^{−(N+k)}) of μ_γ-mass ≫ 2^{−γ N}; separately, polynomial prefactors C_{K_N}^* N² obstruct the second-moment upper bound at ω_N = N ε_N² / log N = O(1), LIL forces B_x(N, ε_N) = 1 i.o. a.e. for ε_N ≤ c√((log log N)/N) (c < 1/√2), and sparse ε_{M_k} = 1/(4√M_k) along M_k = 2^(2^k) collapses moving persistence identically to 1 while frozen persistence diverges.
+
+**Witness or bound.** Explicit mixture μ_γ and shifted dyadic prefix [0, 2^{−(N+k)}), sparse M_k = 2^(2^k) Paley–Zygmund witness, and zero-float controls in notes/phase93/Resonance/verify.py.
+
+**To bypass.** Use multiscale measure structure beyond global Fourier decay for subexponential bases 2 ≤ b < e^{η_0 N} on singular Cantor pushforwards; remove polynomial resonance prefactors in ω_N = O(1); keep N ε_N² / log N → ∞ for the two-sided shrinking law.
+
+- **Lean scope:** none (paper proofs with exact zero-float verifier notes/phase93/Resonance/verify.py)
+- **Results:** [GF-663](results.md#gf-663) · [GF-664](results.md#gf-664)
+- **Sources:** [README.md](../notes/phase93/Resonance/README.md) · [Shrinking.md](../notes/phase93/Frontier/Shrinking.md)
+
+<a id="ba-362"></a>
+
+### BA-362 · Biased coupled-parity inward-drift collapse and continuing-prime 4-word fibre and offset-covariance obstructions
+
+**Evidence:** Paper proof · **Target:** Prove full coupled slope entropy from 1-step balance alone or for biased inputs α < 1/2 via 3-step intercept-relaxed models, or prove unreset continuing binary-prime parity normality from state-fibre entropy, truncated precision m = Ω(k) or offset-invariant controls.
+
+**Blocked mechanism.** Rely on 1-step balance (capped at (3/2)r or (19/12)r) or intercept-unconstrained 3-step models at α < 1/2, or deduce continuing prime normality from per-state conditional entropy or offset-blind state/slope data.
+
+**Statement.** For coupled continuing parity records, 1-step balance with uniform Z-marginal caps joint entropy at (3/2)r (and (19/12)r with p_1 ≥ 1/12), while universal slope-residue-compatible 3-step biased (α < 1/2) stationary distributions collapse joint entropy to r + O_α(1) despite full-entropy marginals. Independently, for unreset continuing binary primes, each incoming state residue admits at most 4 prime words (H(w_p \| S_p) ≤ 2), truncated conditional entropy stays k − o(k) iff m = o(k), and a continuous 2-adic offset control preserves primes, truncated boundary states and exact boundary slopes while forcing covariance → 1 on the 01 test.
+
+**Witness or bound.** Exact 1-step ramp tiers and 16-slope-pair 3-step biased distributions (notes/phase93/Coupled/verify.py); 4-word prime fibre cap and continuous offset control (notes/phase93/Primes/verify.py).
+
+**To bypass.** Use multi-step statewise escape + discrete parabolic ABP under fair α = 1/2 input (GF-668, closing Regime 1); for continuing primes, establish the zero-offset short-shift remainder bound R_H = o(n_k H) at H = ⌊√n_k⌋ directly.
+
+- **Lean scope:** none (paper proofs with exact zero-float verifiers notes/phase93/Coupled/verify.py and notes/phase93/Primes/verify.py)
+- **Results:** [GF-668](results.md#gf-668) · [GF-672](results.md#gf-672)
+- **Sources:** [README.md](../notes/phase93/Coupled/README.md) · [README.md](../notes/phase93/Primes/README.md)
 
 <a id="information-limitation"></a>
 
@@ -6612,6 +6648,42 @@ The 359 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proofs with exact rational verifiers in notes/phase92/Binary/verify.py and notes/phase92/Radices/{verify,independent}.py)
 - **Results:** [GF-660](results.md#gf-660) · [GF-661](results.md#gf-661)
 - **Sources:** [README.md](../notes/phase92/Binary/README.md) · [README.md](../notes/phase92/Radices/README.md)
+
+<a id="ba-361"></a>
+
+### BA-361 · Prescribed nonlinear algebraic exception subspaces, all-power vs. joint normality separation and computable modulus diagonalization
+
+**Evidence:** Lean-supported paper proof · **Target:** Preserve absolute normality under non-affine rational maps, deduce joint uniformity from all-power absolute normality, deduce all-rational normality from all-polynomial normality, or obtain a computable base-2 modulus for every computable binary-normal number.
+
+**Blocked mechanism.** Transfer scalar absolute normality through non-affine rational maps or across individual powers without joint characters, or extract a computable convergence modulus from computability of a normal real alone.
+
+**Statement.** For every non-affine f ∈ ℚ(t) (and any finite list f_1, …, f_m), a computable singular Cantor-branch witness X makes R(X) absolutely normal iff R ∉ ⋃_j (ℚ + ℚ f_j); taking f(t) = t² − t gives a computable X_* whose every nonzero integer power X_*^m is absolutely normal while (X_*, X_*²) fails base-3 joint uniformity (and f(t) = 1/t separates all-polynomial from all-rational normality). Independently, an explicit computable binary-normal witness x_diag defeats every total computable convergence modulus in base 2, and GF-664 refutes exponential base-range growth even inside AN_mod.
+
+**Witness or bound.** Kernel-verified polynomial non-containments and bridge in NormalityChecker.Phase93RangeTransfer (monomial_not_in_span_sq_sub, poly_not_in_span_inv, powers_normal_not_jointUniform_of_sq_sub_span), computable Cantor selection in notes/phase93/Images/Selection.md, and Theorem 3.3 diagonalization in notes/phase93/Geometry/README.md.
+
+**To bypass.** Restrict universal preservers to nonconstant rational affine maps; verify multidimensional joint Weyl characters (univariate_rat_image_collapse_iff, all_poly_normal_iff_jointUniform_powers); supply an explicit computable diverging persistent base-range schedule for a joint computable modulus.
+
+- **Lean scope:** Polynomial non-containments, Weyl iff, collapses and range-onset Galois duality kernel-verified in Phase93RangeCore.lean and Phase93RangeTransfer.lean; computable Cantor selection and Theorem 3.3 diagonalization are Paper proofs.
+- **Results:** [GF-665](results.md#gf-665) · [GF-666](results.md#gf-666)
+- **Sources:** [Phase93RangeCore.lean](../NormalityChecker/Phase93RangeCore.lean) · [Phase93RangeTransfer.lean](../NormalityChecker/Phase93RangeTransfer.lean) · [README.md](../notes/phase93/Images/README.md) · [README.md](../notes/phase93/Geometry/README.md)
+
+<a id="ba-363"></a>
+
+### BA-363 · Comeager zero individual overhead in lossless normal encoders and surviving binary Champernowne cyclic/mixed tie families R2–R5
+
+**Evidence:** Paper proof · **Target:** Upgrade GF-657's worst-case overhead divergence L(n) − n → +∞ to comeager individual-source divergence liminf r_X(n) = +∞, or eliminate all rational binary Champernowne cross-piece ties from R1 exclusion alone.
+
+**Blocked mechanism.** Conclude individual-source overhead divergence on a comeager set from uniform worst-case overhead divergence, or rule out cyclic/mixed binary Champernowne cross-piece ties enclosing a doubling iterate.
+
+**Statement.** Three lossless normal-output constructions (square template, delayed-bit passing-allowance repair with L(n) ≤ n + g(n) + 16, and modified sparse parity flag editor) simultaneously achieve liminf r_X(n) = 0 and limsup r_X(n) = +∞ on a comeager set of binary sources (with long flags reaching comeager liminf r_X(n) = −∞), refuting comeager individual divergence even though r_X(n) → +∞ almost surely in Construction 2. Independently, after unconditional full elimination of binary Champernowne residual tie family R1 (forcing every distinct active-endpoint pair to enclose a cyclic doubling iterate) and d = 2^P − 1 exclusion of R2–R3, general cyclic and mixed cross-piece ties in R2–R5 remain open obstructions to uniqueness and irrationality.
+
+**Witness or bound.** Three explicit normal-output flag/template codecs (notes/phase93/Encoding/Individual/verify.py); active-endpoint cardinality bound \|Z(t)\| ≤ P + 1 and surviving R2–R5 congruence constraints (notes/phase93/Binary/verify.py).
+
+**To bypass.** Use worst-case supremum L(n) = sup_X L_X(n) or almost-sure (rather than comeager) individual divergence for lossless normal-output converses; eliminate cyclic and mixed cross-piece tie families R2–R5 directly for binary Champernowne.
+
+- **Lean scope:** none (paper proofs with exact verifiers notes/phase93/Encoding/Individual/verify.py and notes/phase93/Binary/verify.py)
+- **Results:** [GF-670](results.md#gf-670) · [GF-673](results.md#gf-673)
+- **Sources:** [README.md](../notes/phase93/Encoding/Individual/README.md) · [README.md](../notes/phase93/Binary/README.md)
 
 <a id="equivalence-reformulation"></a>
 
