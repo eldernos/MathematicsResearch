@@ -22,7 +22,7 @@ construction of a selected set of reals. It gives no preservation
 theorem on arbitrary absolutely normal inputs.
 
 Indeed absolute normality includes binary simple normality. A binary
-expansion of such a real is unique, so [GF-657, ``3–5](../../../phase92/Converse/README.md)
+expansion of such a real is unique, so [GF-657, §§3–5](../../../phase92/Converse/README.md)
 gives necessity even for discontinuous selectors, absorbing a constant
 by multiplying all weights by a fixed factor. The monotonicity concerns
 the allowance, or the running maximum of $L(n)-n$ when finite. The

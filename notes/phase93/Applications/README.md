@@ -18,7 +18,7 @@ Write $\|t\|$ for distance to the nearest integer. Two points give exactly $D_2=
 
 ## An explicit polynomial Weyl bound
 
-This is an elementary application of Fourier smoothing and van der Corput differencing, without a priority claim. The following also works at $N=2$ for a deliberately loose independent check. Define
+This is an elementary application of Fourier smoothing and van der Corput differencing, without a priority claim. For every integer $N\ge2$ (including $N=2$ as a deliberately loose independent check), define
 
 ~~~math
  d=N-1,\quad r=(1-\epsilon)/4,\quad
@@ -74,7 +74,7 @@ At $d=1$ this gives the elementary linear Fourier cap with $K=\lceil8/r^2\rceil$
 
 ### A uniform cap even without arithmetic data
 
-There is a useful alternative when the minimum above is tiny. Put $S=1+(Q+1)+\cdots+(Q+1)^{d-1}$. Then for **every real** $x$,
+There is a useful alternative when the minimum above is tiny. Put $S=1+(Q+1)+\cdots+(Q+1)^{d-1}$. Then for every integer $N\ge2$ and **every real** $x$,
 
 ~~~math
  F(x,N,\epsilon)\le 1+\max\{Q,\lceil S/(2rT)\rceil\}.
@@ -105,7 +105,7 @@ Read the [standing dossiers](../../../docs/benchmarks/classical-constants.toml) 
 | Unchanged values | Relevant established controls | Missing implication |
 | --- | --- | --- |
 | π (BC-08), ln 2 (BC-09), ln 3 (BC-10) | [GF-524](../../phase60/w1-a-allradix-logpi-sol.md) gives the displayed divergence for each fixed base via a kernel-verified bridge with external inputs. [CC-90/91](../../phase88/Radices/SharedFibre.md), paper proof, give at least order $G=(\log N)^{3/2}/\log\log N$ adjacent changes uniformly in integer bases and $N(1-D_N)\gg G\log N/\log b$ for $2\le b\le N/G$. | Even this uniform lower bound on the gap divided by $N$ tends to zero. Splitting a logarithm into selected normal subseries gives no transfer back to the sum. |
-| e (BC-16) | [GF-556](../../phase65/w1-e1-decimal-effective-opus.md), kernel-verified, gives a decimal change at some $n<j<2n$ for every integer $n\ge2$, and at least $2+\lfloor\log_2(N-2)\rfloor$ changes through $N\ge3$. | A transition count of logarithmic size does not supply positive density, let alone uniform word frequencies. |
+| e (BC-16) | [GF-556](../../phase65/w3-lean-decimal-effective-sol.md) ([paper note](../../phase65/w1-e1-decimal-effective-opus.md)), kernel-verified, gives a decimal change at some $n<j<2n$ for every integer $n\ge2$, and at least $2+\lfloor\log_2(N-2)\rfloor$ changes through $N\ge3$. | A transition count of logarithmic size does not supply positive density, let alone uniform word frequencies. |
 | √2 (BC-01), φ (BC-04) | [GF-542](../../phase63/w1-a1-quad-transport-sol.md), kernel-verified overshoot, gives more than $\sqrt{8n/\pi}+n^{1/4}/44$ fractional binary ones for arbitrarily large $n$. | This is a subsequence count with sublinear threshold. It gives no control near half density at every cutoff. |
 
 [CC-94](../../phase89/Applications/README.md) retains the first 40 binary shifts of each input. [CC-95](../../phase89/Applications/Deadlines.md) adds explicit later run deadlines giving at least order $(\log N)^2$ eventually for $N(1-D_N)$ in base two, without closing the density gap. Three further tests constrain proposed deductions for ln 2. They concern **other reals**.
