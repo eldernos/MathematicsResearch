@@ -4,4 +4,4 @@ collision_thresholds K=2 N=3 E[W2]=9/32!=1/4 E[W3^2]=55/512 E[W4^2]=105/1024 b>=
 binomial_thresholds p=3/10,tau=7/10 N=10,25,60:Sanov+Robbins=ok ratio_N1601->40/21(err<1/500,wrong=40/49)
 resonance_pairs small_shells=9 large_shells=2 relations=16550 max_small_lp=10 max_large_lp=3 archetypes=(6,8),(8,12),(10,18),(18,27)=ok
 omission_and_dep (8,11):omit=0,keep=1/32 (7,8)N2_keep=0 (5,7)N2_keep=5/128 shell_8_12=9/32!=1/4 star_N2:P23=0<1/25,P34=1/20>3/100 sigma2_1_3=14/27
-self_audit ast_lines=1102 zero_float=ok zero_assert=ok corruptions_rejected=11 verify_sha256_16=56866a4c8029ede7
+self_audit ast_lines=1102 zero_float=ok zero_assert=ok corruptions_rejected=11 verify_sha256_16=f9e03cdeab8a21b6

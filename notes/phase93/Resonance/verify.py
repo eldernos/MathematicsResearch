@@ -582,10 +582,10 @@ def certify_binomial_thresholds(false_asymptotic_ratio=None):
 
         if cap_n == 60:
             # Standalone test exponent lam_prime = 2/5 > lam0_hi (not tied to lam = 1/2 via Delta/3)
-            _, exp_lamp_hi = rational_exp_bracket(-lam_prime * cap_n)
+            exp_lamp_lo, exp_lamp_hi = rational_exp_bracket(-lam_prime * cap_n)
             _, pass_hi = rational_exp_bracket(2 * lam - 2 * lam * cap_n)
             check(
-                mu_n >= exp_lamp_hi and 2 * pass_hi <= exp_lamp_hi and 2 * pass_hi <= mu_n,
+                mu_n >= exp_lamp_hi and 2 * pass_hi <= exp_lamp_lo and 2 * pass_hi <= mu_n,
                 "Theorem 4.1 onset inequalities",
             )
 
