@@ -1,0 +1,13 @@
+A1 finite certificate
+e=1/10 p in (233/500,467/1000) 10^6 I in (20044,20045)
+e=1/2 p in (81/250,13/40) 10^6 I in (532295,532299)
+e=3/4 p in (21/100,211/1000) 10^6 I in (1339688,1339707)
+I coefficients 2,4,6,8: 2 4/9 32/135 7072/42525
+half-open arc checks: 3750
+x=1/21 e=5/14 N=5,6,7 B=S=1,3,1; singleton 1/2 D=1 D*=1/2
+g=b0=16 d=1/4 L=13 b=2 k=4 tail<=2097152/81
+g=b0=16 d=1/4 L=13 b=3 k=3 tail<=1048576/81
+g=b0=16 d=1/4 L=13 b=4 k=2 tail<=268435456/59049
+g=b0=16 d=1/4 L=13 b=15 k=2 tail<=268435456/59049
+g=b0=16 e=1/2 d=1/4 L=1024 sum over b=2..15 < 1/10^8
+rejected: false minimizer, endpoint, closed cut, shifted pass, short block, coarse grid
