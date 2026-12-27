@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 6698 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 6799 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 803 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 904 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -5977,6 +5977,121 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase92Converse.select_descendant`](../NormalityChecker/Phase92Converse.lean#L27) [GF-657](results.md#gf-657) | If a suffix is missing, some descendant loses at least one whole word. |
 | [`Phase92Converse.normalized_step`](../NormalityChecker/Phase92Converse.lean#L55) [GF-657](results.md#gf-657) | The unit loss is discounted at the destination, even for large jumps. |
 | [`Phase92Converse.finite_budget`](../NormalityChecker/Phase92Converse.lean#L65) [GF-657](results.md#gf-657) | Finite budget starting at any reindexed initial level. |
+
+### Phase93RangeCore
+
+[`NormalityChecker/Phase93RangeCore.lean`](../NormalityChecker/Phase93RangeCore.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase93Range.radixDiscrepancy_eq_seqDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L72) |  |
+| [`Phase93Range.interval_le_seqDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L89) |  |
+| [`Phase93Range.interval_le_radixDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L103) |  |
+| [`Phase93Range.seqDiscrepancy_le_of_forall`](../NormalityChecker/Phase93RangeCore.lean#L108) |  |
+| [`Phase93Range.radixDiscrepancy_le_of_forall`](../NormalityChecker/Phase93RangeCore.lean#L116) |  |
+| [`Phase93Range.seqDiscrepancy_bounds`](../NormalityChecker/Phase93RangeCore.lean#L121) |  |
+| [`Phase93Range.radixDiscrepancy_bounds_all`](../NormalityChecker/Phase93RangeCore.lean#L128) |  |
+| [`Phase93Range.anchored_le_starDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L132) |  |
+| [`Phase93Range.starDiscrepancy_le_of_forall`](../NormalityChecker/Phase93RangeCore.lean#L137) |  |
+| [`Phase93Range.starDiscrepancy_bounds`](../NormalityChecker/Phase93RangeCore.lean#L145) |  |
+| [`Phase93Range.starDiscrepancy_le_radixDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L154) | Star discrepancy never exceeds extreme discrepancy, and extreme discrepancy never exceeds twice star discrepancy. |
+| [`Phase93Range.radixDiscrepancy_le_two_mul_starDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L159) |  |
+| [`Phase93Range.one_div_le_radixDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L171) | Universal finite-sample extreme discrepancy lower bound `1 / N ≤ D_N(x; b)` for `N ≥ 1`. |
+| [`Phase93Range.liouville_base_discrepancy_lower`](../NormalityChecker/Phase93RangeCore.lean#L204) | Exact finite base-`q` Liouville clustering trap: if `\|x - p/q\| ≤ q^(-m)` with `q ≥ 3`, `2 ≤ N`, and `N + 1 ≤ m`, then all shifts `1 ≤ n < N` cluster within… |
+| [`Phase93Range.normalIn_iff_radixDiscrepancy_tendsto_zero`](../NormalityChecker/Phase93RangeCore.lean#L288) | General-base equivalence between overlapping-word normality `NormalIn b x` and vanishing extreme discrepancy `Tendsto (radixDiscrepancy b x) atTop (𝓝 0)` for… |
+| [`Phase93Range.normalIn_iff_starDiscrepancy_tendsto_zero`](../NormalityChecker/Phase93RangeCore.lean#L354) | General-base equivalence between `NormalIn b x` and vanishing star discrepancy. |
+| [`Phase93Range.inCircularArc_complement_iff`](../NormalityChecker/Phase93RangeCore.lean#L385) | Exact pointwise circular complement partition on `[0, 1)`, including shared half-open cuts. |
+| [`Phase93Range.arcFrequency_complement`](../NormalityChecker/Phase93RangeCore.lean#L438) | Empirical frequencies of a nontrivial circular arc and its circular complement sum to `1`. |
+| [`Phase93Range.arcExcess_complement`](../NormalityChecker/Phase93RangeCore.lean#L470) | Excesses of a circular arc and its circular complement sum to zero. |
+| [`Phase93Range.arcExcess_zero_length`](../NormalityChecker/Phase93RangeCore.lean#L478) |  |
+| [`Phase93Range.arcExcess_full_length`](../NormalityChecker/Phase93RangeCore.lean#L490) |  |
+| [`Phase93Range.arcFrequency_eq_frequency_of_le_one`](../NormalityChecker/Phase93RangeCore.lean#L509) |  |
+| [`Phase93Range.arcExcess_le_seqDiscrepancy`](../NormalityChecker/Phase93RangeCore.lean#L515) | Every half-open circular arc's positive excess is bounded by `seqDiscrepancy u N`. |
+| [`Phase93Range.seqDiscrepancy_eq_sSup_arcExcess`](../NormalityChecker/Phase93RangeCore.lean#L555) | **Circular-arc positive-excess characterization of extreme discrepancy** (`Frontier` §1): For `N ≥ 1` and `u n ∈ [0, 1)`, extreme discrepancy equals the… |
+| [`Phase93Range.radixDiscrepancy_eq_sSup_arcExcess`](../NormalityChecker/Phase93RangeCore.lean#L602) |  |
+| [`Phase93Range.gridArcMaxExcess_nonneg`](../NormalityChecker/Phase93RangeCore.lean#L614) |  |
+| [`Phase93Range.gridArcExcess_le_gridArcMaxExcess`](../NormalityChecker/Phase93RangeCore.lean#L620) |  |
+| [`Phase93Range.seqDiscrepancy_le_gridArcMaxExcess_add`](../NormalityChecker/Phase93RangeCore.lean#L630) | **Finite outward `1/g`-grid bound** (Package A1 §3): For any `[0, 1)`-valued sequence `u` (`N ≥ 1`) and grid denominator `g ≥ 1`, extreme interval discrepancy… |
+| [`Phase93Range.abs_seqDiscrepancy_sub_le_of_one_sided`](../NormalityChecker/Phase93RangeCore.lean#L778) | Sharp one-sided sequence perturbation lemma: if `0 ≤ v n ≤ u n < 1` and `u n - v n ≤ η` for all `n < N`, then `\|seqDiscrepancy u N - seqDiscrepancy v N\| ≤ η`… |
+| [`Phase93Range.digitApprox_bounds`](../NormalityChecker/Phase93RangeCore.lean#L862) |  |
+| [`Phase93Range.abs_radixDiscrepancy_sub_digitApprox_le`](../NormalityChecker/Phase93RangeCore.lean#L880) |  |
+| [`Phase93Range.radixDiscrepancy_le_grid_add_digit_pow`](../NormalityChecker/Phase93RangeCore.lean#L889) | **Combined A1 finite-gridding + `k`-digit approximation bound**: `D_N(x; b) ≤ gridArcMaxExcess (digitApprox b k x) g N + 2 / g + 1 / b^k`. |
+| [`Phase93Range.radixDiscrepancy_le_grid_add_inv_base`](../NormalityChecker/Phase93RangeCore.lean#L901) | **Leading-digit specialization (`k = 1`, Package A1 large-base step)**: `D_N(x; b) ≤ gridArcMaxExcess (leadingDigitApprox b x) g N + 2 / g + 1 / b`. |
+| [`Phase93Range.two_le_firstBadBase`](../NormalityChecker/Phase93RangeCore.lean#L939) |  |
+| [`Phase93Range.two_le_persistentFirstBadBase`](../NormalityChecker/Phase93RangeCore.lean#L946) |  |
+| [`Phase93Range.one_le_baseRange`](../NormalityChecker/Phase93RangeCore.lean#L965) |  |
+| [`Phase93Range.one_le_persistentBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L969) |  |
+| [`Phase93Range.pass_of_le_baseRange`](../NormalityChecker/Phase93RangeCore.lean#L973) |  |
+| [`Phase93Range.pass_of_le_persistentBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L991) |  |
+| [`Phase93Range.le_baseRange_iff`](../NormalityChecker/Phase93RangeCore.lean#L1009) |  |
+| [`Phase93Range.natCast_le_baseRange_iff`](../NormalityChecker/Phase93RangeCore.lean#L1017) |  |
+| [`Phase93Range.le_persistentBaseRange_iff`](../NormalityChecker/Phase93RangeCore.lean#L1024) |  |
+| [`Phase93Range.natCast_le_persistentBaseRange_iff`](../NormalityChecker/Phase93RangeCore.lean#L1032) |  |
+| [`Phase93Range.baseRange_eq_firstBadBase_sub_one`](../NormalityChecker/Phase93RangeCore.lean#L1041) | **Exact first-bad-base identity**: `B(N, ε) = firstBadBase(N, ε) - 1` in `ℕ∞` (with `⊤ - 1 = ⊤` when no base fails, and `2 - 1 = 1` when base `2` fails). |
+| [`Phase93Range.persistentBaseRange_eq_persistentFirstBadBase_sub_one`](../NormalityChecker/Phase93RangeCore.lean#L1089) | **Exact persistent first-bad-base identity**: `B^*(N, ε) = persistentFirstBadBase(N, ε) - 1` in `ℕ∞`. |
+| [`Phase93Range.baseRange_eq_one_iff`](../NormalityChecker/Phase93RangeCore.lean#L1135) |  |
+| [`Phase93Range.persistentBaseRange_eq_iInf`](../NormalityChecker/Phase93RangeCore.lean#L1155) | **Exact infimum identity**: `B^*(N, ε) = ⨅ M ≥ N, B(M, ε)` in `ℕ∞`. |
+| [`Phase93Range.baseRange_mono_eps`](../NormalityChecker/Phase93RangeCore.lean#L1172) |  |
+| [`Phase93Range.persistentBaseRange_mono_eps`](../NormalityChecker/Phase93RangeCore.lean#L1178) |  |
+| [`Phase93Range.persistentBaseRange_mono_N`](../NormalityChecker/Phase93RangeCore.lean#L1184) |  |
+| [`Phase93Range.persistentBaseRange_le_baseRange`](../NormalityChecker/Phase93RangeCore.lean#L1190) |  |
+| [`Phase93Range.baseRange_antitone_discrepancy`](../NormalityChecker/Phase93RangeCore.lean#L1195) |  |
+| [`Phase93Range.persistentBaseRange_antitone_discrepancy`](../NormalityChecker/Phase93RangeCore.lean#L1202) |  |
+| [`Phase93Range.extremeBaseRange_le_starBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1209) |  |
+| [`Phase93Range.persistentExtremeBaseRange_le_persistentStarBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1214) |  |
+| [`Phase93Range.persistentBaseRange_le_finsetInf`](../NormalityChecker/Phase93RangeCore.lean#L1222) | **Finite-horizon upper bound** (validating Package B3's range calculator): For any finite horizon `T`, `min_{N ≤ M ≤ T} B(M, ε)` is an **upper** bound on… |
+| [`Phase93Range.persistentBaseRange_le_finsetInf'`](../NormalityChecker/Phase93RangeCore.lean#L1228) |  |
+| [`Phase93Range.finsetInf_baseRange_antitone_horizon`](../NormalityChecker/Phase93RangeCore.lean#L1235) |  |
+| [`Phase93Range.exists_nonmonotone_baseRange`](../NormalityChecker/Phase93RangeCore.lean#L1243) | Instantaneous `baseRange` is **not** monotone in `N` in general (even for `[0, 1]`-bounded nonnegative discrepancy tables converging to `0` at every fixed… |
+| [`Phase93Range.natCast_le_persistentBaseRange_iff_persistentOnset`](../NormalityChecker/Phase93RangeCore.lean#L1285) | Exact Galois connection between `persistentBaseRange` and `persistentOnset`: for `1 ≤ N` and `1 ≤ B`, `(B : ℕ∞) ≤ B^*(N, ε)` iff `N^*(b, ε) ≤ N` for every `2… |
+| [`Phase93Range.one_le_scheduleOfModulus`](../NormalityChecker/Phase93RangeCore.lean#L1313) |  |
+| [`Phase93Range.scheduleOfModulus_mono_N`](../NormalityChecker/Phase93RangeCore.lean#L1317) |  |
+| [`Phase93Range.scheduleOfModulus_le_persistentBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1327) |  |
+| [`Phase93Range.scheduleOfModulus_tendsto_atTop`](../NormalityChecker/Phase93RangeCore.lean#L1348) |  |
+| [`Phase93Range.modulusOfSchedule_spec`](../NormalityChecker/Phase93RangeCore.lean#L1377) |  |
+| [`Phase93Range.cappedNatRange_le`](../NormalityChecker/Phase93RangeCore.lean#L1405) |  |
+| [`Phase93Range.tendsto_nhds_top_iff_tendsto_cappedNatRange`](../NormalityChecker/Phase93RangeCore.lean#L1413) |  |
+| [`Phase93Range.tendsto_zero_all_bases_iff_persistentBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1437) | **Exact equivalence between fixed-base convergence `D N b → 0` for all `b ≥ 2` and divergence of `persistentBaseRange`** (and likewise `baseRange`,… |
+| [`Phase93Range.tendsto_zero_all_bases_iff_baseRange_rat`](../NormalityChecker/Phase93RangeCore.lean#L1470) |  |
+| [`Phase93Range.absoluteNormal_iff_persistentExtremeBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1518) | **Headline Absolute-Normality Range Equivalence**: `AbsoluteNormal x` (`∀ b ≥ 2, NormalIn b x`) is equivalent to divergence of the persistent extreme base… |
+| [`Phase93Range.absoluteNormal_iff_cappedExtremeRange_atTop`](../NormalityChecker/Phase93RangeCore.lean#L1526) |  |
+| [`Phase93Range.absoluteNormal_iff_extremeBaseRange_rat`](../NormalityChecker/Phase93RangeCore.lean#L1534) |  |
+| [`Phase93Range.absoluteNormal_iff_persistentStarBaseRange`](../NormalityChecker/Phase93RangeCore.lean#L1543) |  |
+
+### Phase93RangeTransfer
+
+[`NormalityChecker/Phase93RangeTransfer.lean`](../NormalityChecker/Phase93RangeTransfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase93Range.zero_radix_relation_of_lt_base`](../NormalityChecker/Phase93RangeTransfer.lean#L61) | Single-base zero-relation uniqueness (Package A2 Lemma 2.3(1)): for `b ≥ K + 1`, the only vector `h : Fin d → ℤ` with `\|h_i\| ≤ K` satisfying `∑_{i < d} h_i… |
+| [`Phase93Range.zero_ico_radix_relation_of_lt_base`](../NormalityChecker/Phase93RangeTransfer.lean#L113) | `Ico 1 N` form of single-base zero-relation uniqueness (`1 ≤ i < N`, `b ≥ K + 1`). |
+| [`Phase93Range.injective_radix_freq_of_two_mul_lt`](../NormalityChecker/Phase93RangeTransfer.lean#L141) | Balanced-digit frequency injectivity for `b ≥ 2K + 1` (Package A2 Lemma 2.3(2)). |
+| [`Phase93Range.mem_freqBox_iff`](../NormalityChecker/Phase93RangeTransfer.lean#L171) |  |
+| [`Phase93Range.zero_mem_freqBox`](../NormalityChecker/Phase93RangeTransfer.lean#L178) |  |
+| [`Phase93Range.radixFreq_zero`](../NormalityChecker/Phase93RangeTransfer.lean#L187) |  |
+| [`Phase93Range.integral_phase_int`](../NormalityChecker/Phase93RangeTransfer.lean#L196) | Exact integral of a single integer character `x ↦ exp(2πi m x)` over `[0, 1]`. |
+| [`Phase93Range.integral_tensorTrigPoly_eq_const`](../NormalityChecker/Phase93RangeTransfer.lean#L250) | For every `b ≥ K + 1`, the integral of a degree-`≤ K` tensor trigonometric polynomial over `[0, 1]` equals its constant Fourier term `α 0` identically… |
+| [`Phase93Range.integral_tensorTrigPoly_mul_eq_mul_const`](../NormalityChecker/Phase93RangeTransfer.lean#L279) | **Bounded-frequency base independence outside the resonance set** (Package A2 §3): If `(b, c)` satisfies `NoBoundedResonance d K b c`, then the mixed integral… |
+| [`Phase93Range.integral_tensorTrigPoly_mul_factors`](../NormalityChecker/Phase93RangeTransfer.lean#L331) | **Exact expectation factorization and zero covariance outside the resonance set**: for `b, c ≥ K + 1` with `NoBoundedResonance d K b c`, the integral of the… |
+| [`Phase93Range.covariance_tensorTrigPoly_eq_zero`](../NormalityChecker/Phase93RangeTransfer.lean#L341) |  |
+| [`Phase93Range.integral_ico_tensorTrigPoly_mul_factors`](../NormalityChecker/Phase93RangeTransfer.lean#L384) | `N`-indexed (`1 ≤ i ≤ N - 1`, `N ≥ 2`) resonance-free factorization wrapper matching the dispatch equation `∑_{i=1}^{N-1} h_i b^i + ∑_{j=1}^{N-1} k_j c^j = 0`. |
+| [`Phase93Range.leading_power_resonance_inequality`](../NormalityChecker/Phase93RangeTransfer.lean#L414) | **Leading-power necessary resonance inequality** (Package A2 Theorem 3.1(1)–(2)): For `K ≥ 1`, `N ≥ 2`, and integer bases `b, c ≥ H ≥ K + 1`, if `(h, k)` is… |
+| [`Phase93Range.fourier_of_jointUniform`](../NormalityChecker/Phase93RangeTransfer.lean#L663) | Multidimensional Weyl necessity: `JointUniform b x` forces every nonzero integer frequency vector `t : Fin m → ℤ` to have vanishing Fourier mean along the… |
+| [`Phase93Range.scalar_normal_of_jointUniform`](../NormalityChecker/Phase93RangeTransfer.lean#L804) | **Exact character necessity**: if `x : Fin m → ℝ` is `JointUniform b` (`b ≥ 2`), then every nonzero integer linear combination `∑ j, t_j x_j` is `NormalIn b`. |
+| [`Phase93Range.jointUniform_iff_scalar_normal`](../NormalityChecker/Phase93RangeTransfer.lean#L823) | **Complete multidimensional Weyl character `iff`** for simultaneous base-`b` shifts (`b ≥ 2`). |
+| [`Phase93Range.not_normalIn_rat`](../NormalityChecker/Phase93RangeTransfer.lean#L829) | No rational number is normal in any integer base `b ≥ 2`. |
+| [`Phase93Range.not_jointUniform_of_not_normal_comb`](../NormalityChecker/Phase93RangeTransfer.lean#L854) | Any nonzero integer linear combination whose value is **not** base-`b` normal (including any non-normal irrational constant!) obstructs `JointUniform b`. |
+| [`Phase93Range.not_jointUniform_of_rat_linear_comb`](../NormalityChecker/Phase93RangeTransfer.lean#L863) | In particular, any nonzero integer linear combination equal to a rational constant `q : ℚ` obstructs `JointUniform b` in every base `b ≥ 2`. |
+| [`Phase93Range.aeval_ne_zero_of_all_poly_normal`](../NormalityChecker/Phase93RangeTransfer.lean#L871) | If every nonconstant polynomial in `Polynomial ℚ` is base-`b` normal at `x`, then `x` is transcendental over `ℚ` (no nonzero `Q : Polynomial ℚ` vanishes at… |
+| [`Phase93Range.univariate_rat_image_collapse_iff`](../NormalityChecker/Phase93RangeTransfer.lean#L901) | **All-rational-image character collapse** (Package D2 Collapse): If every nonconstant univariate rational function `A / B ∈ ℚ(t) \ ℚ` is base-`b` normal at… |
+| [`Phase93Range.jointUniform_rat_tuple_of_weyl`](../NormalityChecker/Phase93RangeTransfer.lean#L959) | Direct Weyl-average rational-tuple collapse via `Phase88Boxes.rectangle_of_weyl`: if every nonzero integer combination of `(R_0, ..., R_{m-1})` has vanishing… |
+| [`Phase93Range.all_poly_normal_iff_jointUniform_powers`](../NormalityChecker/Phase93RangeTransfer.lean#L979) | **All-polynomial vs. |
+| [`Phase93Range.monomial_ne_const_add_mul_sq_sub`](../NormalityChecker/Phase93RangeTransfer.lean#L1092) | **No positive power monomial lies in `ℚ + ℚ · (X^2 - X)`**: Even including `c = 0`, evaluating at the two roots `0` and `1` of `X^2 - X` forces `0 = a` and `1… |
+| [`Phase93Range.monomial_not_in_span_sq_sub`](../NormalityChecker/Phase93RangeTransfer.lean#L1104) | Explicit `c ≠ 0` signature requested for Package D2/C2: `∀ k ≥ 1, ∀ a c : ℚ, c ≠ 0 → X^k ≠ C a + C c * (X^2 - X)` in `Polynomial ℚ`. |
+| [`Phase93Range.one_ne_monomial_mul_const_add_sq_sub`](../NormalityChecker/Phase93RangeTransfer.lean#L1111) | Negative / Laurent powers `t^(-k)` (`k ≥ 1`) also avoid `ℚ + ℚ · (t^2 - t)` in `ℚ(t)`: cleared-denominator identity `1 ≠ X^k * (C a + C c * (X^2 - X))` in… |
+| [`Phase93Range.poly_not_in_span_inv`](../NormalityChecker/Phase93RangeTransfer.lean#L1121) | Every nonconstant polynomial `P ∈ ℚ[t] \ ℚ` (`1 ≤ P.natDegree`) avoids the reciprocal exception span `ℚ + ℚ · t⁻¹`: cleared-denominator identity `X * P ≠ C a… |
+| [`Phase93Range.powers_normal_not_jointUniform_of_sq_sub_span`](../NormalityChecker/Phase93RangeTransfer.lean#L1140) | **Kernel-verified D2 separation bridge (`P_pow ⊊ J_pow`)**: For any real `X_*` satisfying Package C's classification for `f(t) = t^2 - t` (every polynomial… |
 
 ### RepresentationSynthesis
 
