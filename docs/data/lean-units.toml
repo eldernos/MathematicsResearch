@@ -122,6 +122,10 @@ modules = [
   "Phase90GuardBridge",
   "Phase90GuardSpec",
   "Phase90GuardTheorem",
+  "Phase91FieldBridge",
+  "Phase91FieldBudget",
+  "Phase91FieldSpec",
+  "Phase91FieldTheorem",
 ]
 
 [[unit]]
@@ -190,6 +194,7 @@ modules = [
   "Phase89SparseDistance",
   "Phase89SparseParity",
   "Phase90Profile",
+  "Phase91CollatzCut",
   "Phase88DiscrepancyTransfer", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase62MultiBaseDiscrepancy",
   "Phase62MultiBaseLimsup", "Phase63DoublingWindowDiscrepancy", "Phase63QuadraticOvershoot", "Phase64DecimalEuler",
   "Phase64MonicQuadraticAndWindows", "Phase64ParityThreshold", "Phase65DecimalEulerEffective", "Phase65EulerVariableLags",

@@ -340,3 +340,8 @@ public import NormalityChecker.Phase90GuardBridge
 public import NormalityChecker.Phase90GuardSpec
 public import NormalityChecker.Phase90GuardTheorem
 public import NormalityChecker.Phase90Profile
+public import NormalityChecker.Phase91CollatzCut
+public import NormalityChecker.Phase91FieldBridge
+public import NormalityChecker.Phase91FieldBudget
+public import NormalityChecker.Phase91FieldSpec
+public import NormalityChecker.Phase91FieldTheorem

@@ -70,3 +70,7 @@ import NormalityChecker.Phase90GuardBridge
 import NormalityChecker.Phase90GuardBudget
 import NormalityChecker.Phase90GuardSpec
 import NormalityChecker.Phase90GuardTheorem
+import NormalityChecker.Phase91FieldBridge
+import NormalityChecker.Phase91FieldBudget
+import NormalityChecker.Phase91FieldSpec
+import NormalityChecker.Phase91FieldTheorem

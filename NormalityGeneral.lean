@@ -123,6 +123,7 @@ import NormalityChecker.Phase89SparseControls
 import NormalityChecker.Phase89SparseDistance
 import NormalityChecker.Phase89SparseParity
 import NormalityChecker.Phase90Profile
+import NormalityChecker.Phase91CollatzCut
 import NormalityChecker.PositivePowerRadix
 import NormalityChecker.PositiveSummation
 import NormalityChecker.PowerSumPeeling

@@ -102,7 +102,11 @@ run_cmd do
     `NormalityChecker.Phase90GuardBridge,
     `NormalityChecker.Phase90GuardBudget,
     `NormalityChecker.Phase90GuardSpec,
-    `NormalityChecker.Phase90GuardTheorem]
+    `NormalityChecker.Phase90GuardTheorem,
+    `NormalityChecker.Phase91FieldBridge,
+    `NormalityChecker.Phase91FieldBudget,
+    `NormalityChecker.Phase91FieldSpec,
+    `NormalityChecker.Phase91FieldTheorem]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

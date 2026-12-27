@@ -283,6 +283,10 @@ roots = [
   "NormalityChecker.Phase90GuardBridge",
   "NormalityChecker.Phase90GuardSpec",
   "NormalityChecker.Phase90GuardTheorem",
+  "NormalityChecker.Phase91FieldBridge",
+  "NormalityChecker.Phase91FieldBudget",
+  "NormalityChecker.Phase91FieldSpec",
+  "NormalityChecker.Phase91FieldTheorem",
 ]
 
 [[lean_lib]]
@@ -420,6 +424,7 @@ roots = [
   "NormalityChecker.Phase89SparseDistance",
   "NormalityChecker.Phase89SparseParity",
   "NormalityChecker.Phase90Profile",
+  "NormalityChecker.Phase91CollatzCut",
   "NormalityChecker.Phase88DiscrepancyTransfer",
   "NormalityChecker.Phase60Bridges",
   "NormalityChecker.Phase61DiscrepancySharpness",

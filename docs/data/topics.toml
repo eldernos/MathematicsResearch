@@ -114,6 +114,10 @@ modules = [
   "Phase90GuardBridge",
   "Phase90GuardSpec",
   "Phase90GuardTheorem",
+  "Phase91FieldBridge",
+  "Phase91FieldBudget",
+  "Phase91FieldSpec",
+  "Phase91FieldTheorem",
   "LocalizedCertificateModulus", "LocalizedDenominatorPrimes", "LocalizedJoint",
   "LocalizedJointStatements", "LocalizedSignedAxis",
   "LocalizedCertificate", "LocalizedCertifiedNormal", "LocalizedClearing", "LocalizedDiscrepancy", "LocalizedExamples",
@@ -149,6 +153,7 @@ modules = [
   "ChangingShellSchedules", "ConstraintSynthesis", "CarryClosure", "SignedBorrowClosure", "RepresentationSynthesis", "FrontierEscape", "JointArithmeticFrontiers", "ArithmeticSynthesis", "ArithmeticOptimization", "ConvergenceRuns",
   "ConvergenceDynamics", "CoupledInnovationCertificate", "InnovationInformation", "MarkedListCapacity", "GuardedTranslations", "Phase35AffineCertificate",
   "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum", "LambertActualDigits", "LambertPairSeparation",
+  "Phase91CollatzCut",
 ]
 
 [certificates]
