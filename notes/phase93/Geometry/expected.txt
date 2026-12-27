@@ -1,0 +1,12 @@
+Phase 93 Package D (Geometry) exact zero-float verification
+ast_self_audit_nodes=6092
+arc_complement_and_gridding_multisets=209
+nonmonotone_witness_1_21_at_5_14=1,3,1
+finite_horizon_caps_N6_T6_T7=3,1
+galois_exact_schedule_at_N60=54
+diagonal_stage_D64_ext=293960140692178047596494847/2475880078570760549798248448 D96_star=5187415431732758566690667626493/15211807202738752817960438464512
+monomial_pos_neg_noncontainment_t2_minus_t=100
+hierarchy_separations=X_sq_sub:(X^k_pass,(X,X^2)_fail) X_inv:(all_poly_pass,1/X_fail)
+a2_tensor_factorization_nonresonant_pairs=16 resonant_solutions=1820
+corrupted_input_rejections=14
+STATUS=PASS
