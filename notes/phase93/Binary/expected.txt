@@ -1,0 +1,7 @@
+Graph: 5 intervals, 6 images | T: 1040384 actions, jump 5, backward 57
+Sweep pairs by shape (odd, R1-R5): 176 30 9 20 68 111
+Two preperiodic visits: 6-bit pass, 7-bit rejection
+Four-power and integral-grid checks: 70690
+Envelope: Psi(t5)+2^-750 < Psi(t4) | drifts T,t4,t5: -,+,-
+Twins: same sign | synthetic cusp: left 3/28 right 3/14
+Corruptions and negative controls rejected: 16/16
