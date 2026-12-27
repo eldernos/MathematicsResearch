@@ -1189,7 +1189,7 @@ Binary Champernowne drift rigidity and 2^66068480 denominator bound, lossless N 
 
 Sharp matching dyadic-summability converse and all-cutoff upper rates for lossless normal-output and sparse Collatz parity encoders, unconditional width-1 mixed separation and conditional all-width bridge for coupled parity records, general-radix Champernowne scalar reduction with b ≡ 2 (mod 3) re-entry and decimal maxima at 7/3, binary cross-piece 2-adic tie rigidity, continuing prime state-fibre cap and pool-permuted companion, and one dimension-free Lean 4 selector for arbitrary finite-dimensional rational-field normality, exact joint criterion and exponent two.
 
-[notes/phase92](../notes/phase92) · [reviews/phase92](../reviews/phase92)
+[notes/phase92](../notes/phase92) · [reviews/phase92](../reviews/phase92) · [receipt Verification.md](../reviews/phase92/Verification.md)
 
 **Results:** [GF-657](results.md#gf-657) · [GF-658](results.md#gf-658) · [GF-659](results.md#gf-659) · [GF-660](results.md#gf-660) · [GF-661](results.md#gf-661) · [GF-662](results.md#gf-662) · [LS-85](results.md#ls-85)
 
