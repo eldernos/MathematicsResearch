@@ -567,7 +567,7 @@ def certify_binomial_thresholds(false_asymptotic_ratio=None):
         check(sum(terms_q) == 1 and all(modal_q > terms_q[k] for k in range(n + 1) if k != m_n),
               "unique modal index m_N")
         check(modal_q >= Fraction(1, cap_n), "elementary modal bound 1/N")
-        check(modal_q * modal_q >= Fraction(2, 1) / (pi_hi * cap_n * e_third_hi),
+        check(modal_q * modal_q >= Fraction(2, 1) / (pi_lo * cap_n * e_third_lo),
               "Robbins-Stirling modal bound")
 
         mu_n = sum(comb(n, m) * (p_tilde ** m) * ((1 - p_tilde) ** (n - m)) for m in range(m_n, n + 1))
@@ -581,9 +581,13 @@ def certify_binomial_thresholds(false_asymptotic_ratio=None):
         check(mu_n * mu_n >= robbins_sq_upper, "Lemma 2.4 Robbins-Stirling lower bound")
 
         if cap_n == 60:
+            # Standalone test exponent lam_prime = 2/5 > lam0_hi (not tied to lam = 1/2 via Delta/3)
             _, exp_lamp_hi = rational_exp_bracket(-lam_prime * cap_n)
             _, pass_hi = rational_exp_bracket(2 * lam - 2 * lam * cap_n)
-            check(mu_n >= exp_lamp_hi and 2 * pass_hi <= mu_n, "Theorem 4.1 onset inequalities")
+            check(
+                mu_n >= exp_lamp_hi and 2 * pass_hi <= exp_lamp_hi and 2 * pass_hi <= mu_n,
+                "Theorem 4.1 onset inequalities",
+            )
 
     # 2. Algebraic & exact numerical verification of P(Bin(N-1, p_t) = m_N - 1) / E[W_tilde_b]
     #    -> (tau - p_t) / (p_t * (1 - p_t))
@@ -932,34 +936,45 @@ def certify_omission_and_false_independence(
     var_f1_third = Fraction(1, 6) ** 2 + Fraction(1, 6) ** 2
     check(var_f1_third == Fraction(1, 18), "Var(f1_third) == 1/18")
 
-    # (a) Strongly separated pair (8, 11) at K = 1: avoids [-2, 2] across N in {2, 3, 4} (min gap 3 > 2)
+    # (a) Strongly separated pair (8, 11) at K = 1: avoids [-2, 2] across N in {2, 3, 4} (min gap 3 > 2).
+    # Verify BOTH omitted-n=0 zero covariance and retained-n=0 exact formula across ALL 6 (N, m_N, p) cases:
+    # (N, m_N) in {(2, 1), (3, 2), (4, 2)} and p in {1/2, 1/3}.
     for cap_n in (2, 3, 4):
         check(min_nonzero_mixed_gap(1, cap_n, 8, 11) == (False, 3), "(8,11) strong 2K separation")
 
-    alpha_omit_3 = build_wb_spectrum(f1_half, (1, 2), 2)
-    mb_o, mc_o, mix_o = eval_moments_from_tensor(alpha_omit_3, (1, 2), 8, 11)
-    cov_omit_8_11 = mix_o - mb_o * mc_o
-    check(mb_o == Fraction(1, 4) and mc_o == Fraction(1, 4) and cov_omit_8_11 == 0,
-          "omitted n=0 exact zero covariance (8,11)")
+    cases_8_11 = (
+        (2, 1, (1,), (0, 1), f1_half, var_f1_half, Fraction(1, 2), Fraction(1, 32)),
+        (2, 1, (1,), (0, 1), f1_third, var_f1_third, Fraction(1, 3), Fraction(2, 81)),
+        (3, 2, (1, 2), (0, 1, 2), f1_half, var_f1_half, Fraction(1, 2), Fraction(1, 32)),
+        (3, 2, (1, 2), (0, 1, 2), f1_third, var_f1_third, Fraction(1, 3), Fraction(8, 729)),
+        (4, 2, (1, 2, 3), (0, 1, 2, 3), f1_half, var_f1_half, Fraction(1, 2), Fraction(9, 512)),
+        (4, 2, (1, 2, 3), (0, 1, 2, 3), f1_third, var_f1_third, Fraction(1, 3), Fraction(8, 729)),
+    )
+    cov_omit_8_11 = None
+    cov_keep_8_11 = None
+    for cap_n, m_n, omit_pows, keep_pows, f_dict, var_f, p_val, expected_cov in cases_8_11:
+        n = cap_n - 1
+        alpha_o = build_wb_spectrum(f_dict, omit_pows, m_n)
+        mb_o, mc_o, mix_o = eval_moments_from_tensor(alpha_o, omit_pows, 8, 11)
+        cov_o = mix_o - mb_o * mc_o
+        check(cov_o == 0, f"omitted n=0 exact zero covariance (8,11) N={cap_n}")
 
-    alpha_keep_3 = build_wb_spectrum(f1_half, (0, 1, 2), 2)
-    mb_k, mc_k, mix_k = eval_moments_from_tensor(alpha_keep_3, (0, 1, 2), 8, 11)
-    cov_keep_8_11 = mix_k - mb_k * mc_k
-    pred_3_half = var_f1_half * ((comb(2, 1) * (Fraction(1, 2) ** 2)) ** 2)
-    if claim_zero_cov_with_n0:
-        check(cov_keep_8_11 == 0, "kept n=0 has nonzero covariance off [-2K, 2K]")
-        return
-    check(mb_k == Fraction(1, 2) and cov_keep_8_11 == pred_3_half == Fraction(1, 32),
-          "kept n=0 exact covariance (8,11) p=1/2")
+        alpha_k = build_wb_spectrum(f_dict, keep_pows, m_n)
+        mb_k, mc_k, mix_k = eval_moments_from_tensor(alpha_k, keep_pows, 8, 11)
+        cov_k = mix_k - mb_k * mc_k
+        pred = var_f * ((comb(n, m_n - 1) * (p_val ** (m_n - 1)) * ((1 - p_val) ** (n - m_n + 1))) ** 2)
+        if claim_zero_cov_with_n0 and cap_n == 3 and p_val == Fraction(1, 2):
+            check(cov_k == 0, "kept n=0 has nonzero covariance off [-2K, 2K]")
+            return
+        check(cov_k == pred == expected_cov, f"kept n=0 exact covariance (8,11) N={cap_n}")
+        if cap_n == 3 and p_val == Fraction(1, 2):
+            cov_omit_8_11 = cov_o
+            cov_keep_8_11 = cov_k
 
-    # Asymmetric p_tilde = 1/3 at N = 3, m_3 = 2: (8, 11) obeys formula (8/729), while (5, 7) deviates (65/5832)
+    # Asymmetric p_tilde = 1/3 at N = 3, m_3 = 2: (5, 7) deviates (65/5832 != 8/729)
     alpha_keep_3_third = build_wb_spectrum(f1_third, (0, 1, 2), 2)
-    pred_3_third = var_f1_third * ((comb(2, 1) * Fraction(1, 3) * Fraction(2, 3)) ** 2)
-    mb_8t, mc_11t, mix_8_11_t = eval_moments_from_tensor(alpha_keep_3_third, (0, 1, 2), 8, 11)
     mb_5t, mc_7t, mix_5_7_t = eval_moments_from_tensor(alpha_keep_3_third, (0, 1, 2), 5, 7)
-    check(mix_8_11_t - mb_8t * mc_11t == pred_3_third == Fraction(8, 729),
-          "kept n=0 asymmetric p=1/3 formula (8,11)")
-    check(mix_5_7_t - mb_5t * mc_7t == Fraction(65, 5832) != pred_3_third,
+    check(mix_5_7_t - mb_5t * mc_7t == Fraction(65, 5832) != Fraction(8, 729),
           "kept n=0 (5,7) deviation at p=1/3")
 
     # (b) Edge-case pairs hitting [-2K, 2K] \ {0} despite being non-resonant for n >= 1:
