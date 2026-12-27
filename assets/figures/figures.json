@@ -340,5 +340,32 @@
     "data": [
       "assets/figures/data/champernowne-radix-phase-diagram.csv"
     ]
+  },
+  {
+    "number": 13,
+    "summary": "Exact rational finite-horizon comparison of instantaneous extreme base ranges B_x(N, 1/4) and finite-horizon upper bounds H_B(N) = min_{N<=M<=24} B_x(M, 1/4) against the metric exponential scale exp(I(1/4) N) across six certified inputs.",
+    "title": "Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)",
+    "caption": "Exact rational instantaneous extreme base range *B*_*x*(*N*, 1/4) (blue circles) and finite-horizon suffix minimum *H*_*B*(*N*) = min_{*N* ≤ *M* ≤ 24} *B*_*x*(*M*, 1/4) (orange, an exact upper bound on the infinite persistent range *B*_*x*^*(*N*, 1/4)) for six inputs over *N* = 4…24 at tolerance *ε* = 1/4 and base cap 48 (zero censored entries), plotted on a logarithmic vertical scale alongside the metric reference exp(*I*(1/4)*N*) (aqua dashed line, *I*(1/4) ≈ 0.126797). Built from `notes/phase93/Effective/figure.json`; all nine certified inputs (including 1/21, decimal Champernowne, and √2) are exported in the accompanying CSV. Finite measurements neither predict nor prove any asymptotic limit for the plotted classical constants.",
+    "alt": "A two-by-three grid of six logarithmic-scale panels for ln 2, LS-85 W0, pi, e, cyclic de Bruijn 23/255, and a 192-bit B1 prefix cylinder over lengths N = 4 to 24 at tolerance 1/4. Each panel shows an upward aqua dashed straight reference line exp(I(1/4) N) from 1.66 to 20.97, blue instantaneous extreme range points B_x(N, 1/4), and orange suffix-minimum upper bounds H_B(N). For ln 2 and LS-85 W0, B_x peaks at 8 while H_B drops to 4; for pi, B_x peaks at 3 with H_B = 2; for e, both reach 4; for de Bruijn and B1 prefix, B_x oscillates between 1 and 2.",
+    "provenance": "exact",
+    "results": [
+      "GF-663",
+      "GF-664"
+    ],
+    "sources": [
+      "notes/phase93/Effective/README.md",
+      "notes/phase93/Effective/verify.py",
+      "notes/phase93/Effective/figure.json",
+      "notes/phase93/Frontier/README.md",
+      "notes/phase93/Resonance/README.md"
+    ],
+    "slug": "base-range-growth",
+    "light": "assets/figures/base-range-growth-light.svg",
+    "dark": "assets/figures/base-range-growth-dark.svg",
+    "pdf": "assets/figures/pdf/base-range-growth.pdf",
+    "script": "scripts/figures/fig_base_range_growth.py",
+    "data": [
+      "assets/figures/data/base-range-growth.csv"
+    ]
   }
 ]
