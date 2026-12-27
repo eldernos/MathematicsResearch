@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 356 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 91; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 359 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 92; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 122 |
-| [Limitations of the available information](#information-limitation) | 147 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 123 |
+| [Limitations of the available information](#information-limitation) | 148 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 34 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 35 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -2312,6 +2312,24 @@ The 356 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [CC-99](results.md#cc-99)
 - **Benchmarks:** [BC-09](constants/bc-09.md)
 - **Sources:** [README.md](../notes/phase91/Logs/README.md) · [verify.py](../notes/phase91/Logs/verify.py)
+
+<a id="ba-358"></a>
+
+### BA-358 · Gibbs-tilt failure of iterated conditional character contraction and log₂ 6 prime state-fibre cap
+
+**Evidence:** Paper proof · **Target:** Prove all-width coupled parity joint concentration by multiplying one-block conditional character bounds, or prove continuing unreset binary-prime parity normality via high conditional word entropy H(w_p \| S_p).
+
+**Blocked mechanism.** Iterate one-block conditional slope-character contractions across blocks under two-sided conditional-bit laws, or assume many prime words share one incoming Collatz state residue at large width.
+
+**Statement.** In coupled continuing parity records, multiplying one-block conditional character bounds across blocks fails even on fair inputs (9-bit non-monotonicity E[Z_2] = 0 vs E[Z_3] = (1 + 3i)/128) and fails exponentially under the two-sided α = 1/4 Gibbs tilt Q ∝ (2 + G) P (\|E_Q[Z_256]\| ≥ 1/6 > ρ^{256}), leaving joint slope entropy H_{ν_∞}(U_{r,1}, U_{r,2}) ≥ 2r − o(r) open; independently, for unreset continuing binary primes of large width k, every actual incoming state residue admits at most 6 prime words (H(w_p \| S_p) ≤ log₂ 6), blocking high-conditional-entropy proofs.
+
+**Witness or bound.** Fair 9-bit character return (1 + 3i)/128 and 769-bit Gibbs-tilt witness \|E_Q[Z]\| ≥ 1/6 (notes/phase92/Partners/verify.py); universal ≤ 6 prime-word state-fibre cap for large widths (notes/phase92/Continuing/verify.py).
+
+**To bypass.** Prove stationary joint slope entropy H_{ν_∞}(U_{r,1}, U_{r,2}) ≥ 2r − o(r) directly (Hyp_ent) for coupled all-width concentration, and establish o(1) covariance between genuine incoming prime states and fixed-state bad-block indicators (or use pool permutations as in GF-662 F2) for continuing primes.
+
+- **Lean scope:** none (paper proofs with exact Python verifiers in notes/phase92/Partners/verify.py and notes/phase92/Continuing/verify.py)
+- **Results:** [GF-659](results.md#gf-659) · [GF-662](results.md#gf-662)
+- **Sources:** [README.md](../notes/phase92/Partners/README.md) · [Controls.md](../notes/phase92/Partners/Controls.md) · [README.md](../notes/phase92/Continuing/README.md)
 
 <a id="information-limitation"></a>
 
@@ -5063,6 +5081,24 @@ The 356 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-653](results.md#gf-653) · [GF-655](results.md#gf-655)
 - **Sources:** [README.md](../notes/phase91/Collatz/Edits/README.md) · [Controls.md](../notes/phase91/Transducers/Controls.md) · [Editing.md](../notes/phase91/Transducers/Editing.md)
 
+<a id="ba-357"></a>
+
+### BA-357 · Dyadic summability lower bound for lossless normal-only encoders and nonmonotone separation
+
+**Evidence:** Lean-supported paper proof · **Target:** Decode arbitrary binary inputs from normal-only outputs with bounded overhead, overhead log₂ log₂ n + O(1), or any nondecreasing allowance failing ∑ 2^(−g(2^j)) < ∞.
+
+**Blocked mechanism.** Compress normal-only decoding overhead below the dyadic summability threshold (even with discontinuous selectors), or replace the monotone envelope R(n) by the nonmonotone sequence r(n) in the series test.
+
+**Statement.** Any lossless binary encoder (continuous or discontinuous) whose outputs are all simply normal in base 2 satisfies L(n) − n → +∞ and ∑_{j≥0} 2^(−g(2^j)) < ∞ for every nondecreasing uniform allowance g(n) ≥ L(n) − n (ruling out log₂ log₂ n + O(1) and every finite unit-coefficient iterated-logarithm sum), with dense G_δ and computable individual unboundedness; conversely, an explicit nonmonotone construction yields normal outputs with ∑ 2^(−r(2^j)) = ∞, and an easy path attains L_{0^∞}(n) = n.
+
+**Witness or bound.** Finite descendant-selection and destination-discounted telescoping budget (Phase92Converse.lean), explicit nonmonotone counterexample with divergent r(2^j) series, and matching GF-658 continuous/computable all-cutoff constructions (notes/phase92/Converse/verify.py, notes/phase92/Rates/verify.py).
+
+**To bypass.** Allow nondecreasing decoding overhead passing ∑ 2^(−g(2^j)) < ∞ (attained up to O(1) by GF-658), or drop the all-source normality requirement.
+
+- **Lean scope:** Finite descendant selection, destination discount and telescoping budget are kernel-verified in NormalityChecker.Phase92Converse; stream, Baire category, discontinuous graph-closure and nonmonotone counterexamples are Paper proofs.
+- **Results:** [GF-657](results.md#gf-657) · [GF-658](results.md#gf-658)
+- **Sources:** [Phase92Converse.lean](../NormalityChecker/Phase92Converse.lean) · [README.md](../notes/phase92/Converse/README.md) · [Nonmonotone.md](../notes/phase92/Converse/Nonmonotone.md) · [README.md](../notes/phase92/Rates/README.md)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -6558,6 +6594,24 @@ The 356 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proofs with exact rational verifiers in notes/phase91/{Binary,Ternary,Distance}/verify.py)
 - **Results:** [GF-650](results.md#gf-650) · [GF-654](results.md#gf-654) · [GF-656](results.md#gf-656)
 - **Sources:** [README.md](../notes/phase91/Binary/README.md) · [README.md](../notes/phase91/Ternary/README.md) · [README.md](../notes/phase91/Distance/README.md)
+
+<a id="ba-359"></a>
+
+### BA-359 · Binary Champernowne cusp barrier, five residual cross-piece tie families and general-radix re-entry for b ≥ 8, b ≡ 2 mod 3
+
+**Evidence:** Paper proof · **Target:** Deduce unconditional irrationality or uniqueness of the binary Champernowne minimizer from smooth single-piece arguments, or transfer single-threshold star-extreme equality from base 3 to all bases b ≥ 3.
+
+**Blocked mechanism.** Assume single-kink monotonicity or smooth local-minimum tests across competing binary sweep pieces, or assume the star-extreme equality locus [0, t_1] ∪ {b − 1} has only one crossing for every base b ≥ 3.
+
+**Statement.** In binary Champernowne, the exact witness C(1/3, 2/5) = 176/225 > 16/21 refutes single-kink monotonicity and a local-minimum cusp barrier leaves five explicit residual cross-piece tie families (R1)–(R5) unexcluded despite pushing purely preperiodic denominators above 2^133177343; across general radices, every base b ≥ 8 with b ≡ 2 (mod 3) re-enters the star-extreme equality region after its first crossing (with exactly 3 crossings in base 8), refuting naive single-threshold transfer from base 3.
+
+**Witness or bound.** Exact binary witness C(1/3, 2/5) = 176/225 > 16/21 and five residual tie families (notes/phase92/Binary/verify.py); base-8 three-crossing re-entry and infinite b ≡ 2 (mod 3) family (notes/phase92/Radices/verify.py, independent.py).
+
+**To bypass.** Eliminate the five residual binary cross-piece tie families (R1)–(R5) directly, and use the exact scalar digit recursion F_b(t, (b − 1)/b) ≤ 0 (GF-660) for arbitrary radices b ≥ 3.
+
+- **Lean scope:** none (paper proofs with exact rational verifiers in notes/phase92/Binary/verify.py and notes/phase92/Radices/{verify,independent}.py)
+- **Results:** [GF-660](results.md#gf-660) · [GF-661](results.md#gf-661)
+- **Sources:** [README.md](../notes/phase92/Binary/README.md) · [README.md](../notes/phase92/Radices/README.md)
 
 <a id="equivalence-reformulation"></a>
 

@@ -17,6 +17,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 9. [Comparison of logarithmic denominator growth in classical-constant models](#classical-denominator-growth)
 10. [Binary Champernowne minimax profile and certified lower-limit band](#champernowne-minimax-profile)
 11. [Ternary Champernowne star and extreme discrepancy separation](#ternary-champernowne-separation)
+12. [Champernowne discrepancy phase diagram and re-entry across radices](#champernowne-radix-phase-diagram)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -235,5 +236,25 @@ Results: [GF-647](results.md#gf-647) · [GF-656](results.md#gf-656) · Files: [l
 <summary>Text description</summary>
 
 Two stacked panels comparing the ternary Champernowne extreme discrepancy profile (blue) and star discrepancy profile (orange) over t in [0, 2]. Both profiles agree on the shaded equality interval [0, 476/3159] and at t = 2, and separate strictly throughout (476/3159, 2). The top panel marks U_star = 21/52 at t = 0 and 2 and U_ext near 0.49029 at t = 7/8. The bottom inset on [0, 0.50] zooms into the onset 476/3159, showing M_ext near 0.17389 just inside the equality region and M_star near 0.14511 near t = 0.379.
+
+</details>
+
+<a id="champernowne-radix-phase-diagram"></a>
+
+## Figure 12. Champernowne discrepancy phase diagram and re-entry across radices
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/champernowne-radix-phase-diagram-dark.svg">
+  <img src="../assets/figures/champernowne-radix-phase-diagram-light.svg" alt="A two-by-three grid of six panels showing extreme (blue) and star (orange) Champernowne discrepancy profiles over normalized cut t/(b-1) in [0, 1] for bases b = 2, 3, 4, 5, 8, and 10. For b = 2 the two curves coincide across [0, 1]. For b = 3, 4, 5, 8, and 10 they agree on a small green-shaded interval near 0 (and at 1) and separate strictly across the interior, with base 8 displaying a second green re-entry band after the first crossing and base 10 peaking at t = 7/3.">
+</picture>
+
+**Exact finite computation.** Normalized extreme profile *Ψ*_ext(*t*) (blue) and star profile *Ψ*_*(*t*) (orange) against relative cut *t*/(*b* − 1) ∈ [0, 1] for bases *b* = 2, 3, 4, 5, 8, and 10, built from exact rational cell bands in `notes/phase92/Radices/figure.json`. Shaded green bands mark the exact equality set {*t* : *Ψ*_ext(*t*) = *Ψ*_*(*t*)}: all of [0, 1] for *b* = 2, a single leading interval plus the endpoint *t* = *b* − 1 for *b* = 3, 4, 5, 10, and three crossings (re-entry) for *b* = 8 (part of the infinite re-entry family *b* ≥ 8, *b* ≡ 2 mod 3). For *b* = 10 both maxima occur uniquely at *t* = 7/3 (*U*_* = 46/81, *U*_ext ∈ (0.645723467, 0.645723468)).
+
+Results: [GF-564](results.md#gf-564) · [GF-645](results.md#gf-645) · [GF-656](results.md#gf-656) · [GF-660](results.md#gf-660) · Files: [light SVG](../assets/figures/champernowne-radix-phase-diagram-light.svg) · [dark SVG](../assets/figures/champernowne-radix-phase-diagram-dark.svg) · [PDF](../assets/figures/pdf/champernowne-radix-phase-diagram.pdf) · [generator](../scripts/figures/fig_champernowne_radices.py) · [champernowne-radix-phase-diagram.csv](../assets/figures/data/champernowne-radix-phase-diagram.csv)
+
+<details>
+<summary>Text description</summary>
+
+A two-by-three grid of six panels showing extreme (blue) and star (orange) Champernowne discrepancy profiles over normalized cut t/(b-1) in [0, 1] for bases b = 2, 3, 4, 5, 8, and 10. For b = 2 the two curves coincide across [0, 1]. For b = 3, 4, 5, 8, and 10 they agree on a small green-shaded interval near 0 (and at 1) and separate strictly across the interior, with base 8 displaying a second green re-entry band after the first crossing and base 10 peaking at t = 7/3.
 
 </details>

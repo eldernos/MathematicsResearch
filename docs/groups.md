@@ -15,7 +15,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 13 | 31 | 0 |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | 19 | 0 | 2 | 0 |
 | [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 9 | 14 | 0 |
-| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 38 | 4 | 6 | 28 | 0 |
+| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 41 | 4 | 7 | 30 | 0 |
 | [07 · Bounded partial quotients and absolute normality](#bounded-quotients) | 18 | 1 | 2 | 15 | 0 |
 | [08 · Sparse coefficients, carries and the translation kernel](#sparse-carries) | 15 | 3 | 5 | 7 | 0 |
 | [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 7 | 12 | 0 |
@@ -24,17 +24,17 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 27 | 65 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 44 | 5 | 10 | 26 | 3 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 46 | 5 | 10 | 28 | 3 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 9 | 29 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 151 | 18 | 31 | 102 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 152 | 18 | 31 | 103 | 0 |
 | [21 · Several bases and simultaneous digits](#several-bases) | 26 | 1 | 9 | 16 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 7 | 11 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 24 | 0 | 7 | 17 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 86 | 23 | 14 | 49 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 87 | 24 | 14 | 49 | 0 |
 
 <a id="addition"></a>
 
@@ -274,6 +274,9 @@ An explicit positive series can be programmed to have any limiting discrepancy, 
 | [GF-651](results.md#gf-651) | Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality | Lean + written deduction | limit law |
 | [GF-653](results.md#gf-653) | Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery | Written proof | every prefix, limit law |
 | [GF-655](results.md#gf-655) | Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3 | Written proof | limit law |
+| [GF-657](results.md#gf-657) | Quantitative dyadic summability converse for lossless normal-output encoders | Lean + written deduction | every prefix, limit law |
+| [GF-658](results.md#gf-658) | Sharp matching upper rates for lossless normal-output and sparse Collatz parity encoders | Written proof | every prefix, limit law |
+| [GF-659](results.md#gf-659) | Coupled continuing parity records: unconditional width-one mixed separation and conditional all-width bridge | Written proof | limit law |
 
 <a id="bounded-quotients"></a>
 
@@ -612,6 +615,8 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-647](results.md#gf-647) | Sign change and star-versus-extreme separation in base-three Champernowne | Written proof | limit law |
 | [GF-650](results.md#gf-650) | Binary Champernowne optimizer drift rigidity, rational peak finiteness and 67-million-bit denominator bound | Written proof | limit law |
 | [GF-656](results.md#gf-656) | Exact ternary Champernowne equality region [0, 476/3159] ∪ {2} and strict separation of all four star and extreme extrema | Written proof | limit law |
+| [GF-660](results.md#gf-660) | General-radix Champernowne scalar reduction, infinite re-entry family and decimal extrema | Written proof | limit law |
+| [GF-661](results.md#gf-661) | Two-sided 2-adic cross-piece tie rigidity and cusp barrier for the binary Champernowne minimizer | Written proof | limit law |
 
 <a id="euler-number"></a>
 
@@ -948,6 +953,7 @@ A rational approximation can determine many digits and still say little about th
 | [GF-643](results.md#gf-643) | An initialized prime-slot test for reciprocal-prime rationality | Written proof | eventually |
 | [GF-649](results.md#gf-649) | Multi-slot carry recursion and cut-dependent obstruction for increasing-order reciprocal primes | Written proof | eventually |
 | [GF-652](results.md#gf-652) | Reset prime companions and continuing reciprocal-prime joint normality under the shortcut Collatz map | Written proof | limit law |
+| [GF-662](results.md#gf-662) | Prime state-fibre entropy cap and one continuing pool-permuted parity stream for primes and reciprocals | Written proof | limit law |
 
 <a id="several-bases"></a>
 
@@ -1206,6 +1212,7 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-82](results.md#ls-82) | A computable partition generating an algebraically independent normal field with effective exponent two | Written proof | eventually, limit law |
 | [LS-83](results.md#ls-83) | Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector | Lean | eventually, limit law |
 | [LS-84](results.md#ls-84) | Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector | Lean | eventually, limit law |
+| [LS-85](results.md#ls-85) | Uniform finite-dimensional rational-field normality, joint criterion and exact exponent two on one Lean selector | Lean | eventually, limit law |
 | [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |

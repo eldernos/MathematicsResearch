@@ -98,6 +98,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 89](#phase-89) |  | 23 | 12 |
 | [Phase 90](#phase-90) |  | 8 | 5 |
 | [Phase 91](#phase-91) |  | 9 | 5 |
+| [Phase 92](#phase-92) |  | 7 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1181,3 +1182,15 @@ Binary Champernowne drift rigidity and 2^66068480 denominator bound, lossless N 
 **Results:** [CC-99](results.md#cc-99) · [GF-650](results.md#gf-650) · [GF-651](results.md#gf-651) · [GF-652](results.md#gf-652) · [GF-653](results.md#gf-653) · [GF-654](results.md#gf-654) · [GF-655](results.md#gf-655) · [GF-656](results.md#gf-656) · [LS-84](results.md#ls-84)
 
 **Lean modules first added:** [Phase91CollatzCut](../NormalityChecker/Phase91CollatzCut.lean) · [Phase91FieldBridge](../NormalityChecker/Phase91FieldBridge.lean) · [Phase91FieldBudget](../NormalityChecker/Phase91FieldBudget.lean) · [Phase91FieldSpec](../NormalityChecker/Phase91FieldSpec.lean) · [Phase91FieldTheorem](../NormalityChecker/Phase91FieldTheorem.lean)
+
+<a id="phase-92"></a>
+
+## Phase 92
+
+Sharp matching dyadic-summability converse and all-cutoff upper rates for lossless normal-output and sparse Collatz parity encoders, unconditional width-1 mixed separation and conditional all-width bridge for coupled parity records, general-radix Champernowne scalar reduction with b ≡ 2 (mod 3) re-entry and decimal maxima at 7/3, binary cross-piece 2-adic tie rigidity, continuing prime state-fibre cap and pool-permuted companion, and one dimension-free Lean 4 selector for arbitrary finite-dimensional rational-field normality, exact joint criterion and exponent two.
+
+[notes/phase92](../notes/phase92) · [reviews/phase92](../reviews/phase92)
+
+**Results:** [GF-657](results.md#gf-657) · [GF-658](results.md#gf-658) · [GF-659](results.md#gf-659) · [GF-660](results.md#gf-660) · [GF-661](results.md#gf-661) · [GF-662](results.md#gf-662) · [LS-85](results.md#ls-85)
+
+**Lean modules first added:** [Phase92Converse](../NormalityChecker/Phase92Converse.lean) · [Phase92FieldBridge](../NormalityChecker/Phase92FieldBridge.lean) · [Phase92FieldBudget](../NormalityChecker/Phase92FieldBudget.lean) · [Phase92FieldSpec](../NormalityChecker/Phase92FieldSpec.lean) · [Phase92FieldTheorem](../NormalityChecker/Phase92FieldTheorem.lean)

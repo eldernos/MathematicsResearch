@@ -1,0 +1,15 @@
+# Phase 92 · Public editions and mathematical scope
+
+The [tagged release ledger](../../papers/alphaxiv-records.toml) (9 records) and the [additional public index](../../docs/data/public-preprints.toml) (9 records) together record **18 public preprints** on alphaXiv as of 27 December 2026 (verified by signed-out public check on `2026-12-27 06:40Z`), unchanged from Phase 91 close. `2611.polynomial-images-of-stoneham-numbers` remains at `v2` on the public profile and all other 17 records (including `2612.signed-discrepancy-binary-champernowne`) remain at `v1`. No new upload, submission, revision post, release tag, pull-request operation, email, social post, or authenticated account action was performed during Phase 92.
+
+## Public status and editorial readiness
+
+- **Existing public preprints (18 total, unchanged):** Platform hosting labels and printed PDF licenses remain distinct evidence (five public records carry a platform non-exclusive label alongside a printed CC BY 4.0 notice).
+- **Private candidate editions prepared locally outside Git:**
+  - *Collatz 1.0* (*Normal parity records from arbitrary binary sequences by sparse deterministic editing*): upgraded with Phase 92's sharp lossless decoding converse (`GF-657`, including kernel-verified finite budget `Phase92Converse.lean`) and matching all-cutoff rates (`GF-658`) alongside `GF-651`–`GF-653`; mathematical proofs complete and cross-family reviewed; awaits owner rights/disclosure sign-off and manual upload decision.
+  - *Field 1.0* (countable effective normal field over $\mathbb{Q}$ from `LS-82` and kernel-verified `LS-83`, plus optional reviewed 1-page digit-geometry corollary from `GF-654`; distinct from Phase 91/92 Lean extensions `LS-84` and `LS-85` which are tracked cleanly in the repository): mathematical proofs complete and cross-family reviewed; awaits owner choice between the clean baseline and `+Corollary-C` variant plus rights/disclosure sign-off.
+  - *Profile 2.0* (same-ID revision candidate for `2612.signed-discrepancy-binary-champernowne` v1, incorporating `GF-650` drift rigidity and the 67,108,864-bit denominator bound while retaining the explicit cross-piece tie caveat reinforced by `GF-661`): mathematical proofs complete and cross-family reviewed; awaits owner rights/disclosure sign-off before any manual revision upload.
+  - *Visits 1.1* remains held; *Guarded*, *Images*, and *Counts* are not submitted separately.
+- **Additional Phase 92 research not fragmented into separate drafts:** `GF-659` (coupled continuing parity records), `GF-660` (general-radix Champernowne phase diagram & re-entry, Figure 12), `GF-661` (binary cross-piece tie rigidity & cusp barrier), `GF-662` (continuing prime state-fibre cap & pool-permuted companion), and `LS-85` (dimension-free Lean 4 rational-field formalization, 698 declarations) are integrated into the repository registry, site, and running review without fragmenting the preprint queue.
+
+All private manuscript files, rendered PDFs, checklists, and owner delivery notes remain strictly outside the Git repository. Cross-model review is not independent human peer review. AI Track screening is not peer review.

@@ -1573,3 +1573,21 @@ input_sources = []
 computation = []
 improves = ["LS-83"]
 formalizes = ["LS-82"]
+
+[[result]]
+id = "LS-85"
+title = "Uniform finite-dimensional rational-field normality, joint criterion and exact exponent two on one Lean selector"
+blurb = "One dimension-free Lean selector produces algebraically independent odd-logarithm sums over the rationals whose nonconstant finite-variable rational images are all defined, absolutely normal and have exact irrationality exponent 2, with an exact joint uniformity criterion."
+topic = "localized"
+group = "logarithm-selections"
+quantifiers = ["eventually", "limit-law"]
+status = "lean"
+statement = "On one dimension-free total computable selector mvFieldLabels : N → N producing infinite odd-logarithm classes mvFieldW i = ∑_{mvFieldLabels m = i} 2/(m 3^m) with dynamically computed fresh inactive spare labels freshSpare(vars) = max(vars) + 1, Lean 4 unconditionally verifies (mvField_main_theorem): (1) for every arity d ∈ N and every injective ι : Fin d ↪ N, AlgebraicIndependent Q (mvFieldW ∘ ι); (2) for every nonzero Q and every nonconstant P/Q ∈ Q(X_0, …, X_{d−1}), Q(mvFieldW ∘ ι) ≠ 0, NormalIn b (P/Q) for every base b ≥ 2, Irrational (P/Q), and exact IrrationalityExponentTwo (P/Q) (pairing ExponentAtMostTwo with inline kernel-verified Dirichlet lower bound dirichlet_exponent_at_least_two); (3) for every finite tuple of rational functions and every base b ≥ 2, JointUniform b holds if and only if no nonzero integer linear combination is a constant rational function over Q (with arbitrary-length simultaneous word frequencies); and (4) explicit closed-form effective onsets for W_0 W_1 W_2 and (W_0 W_2)/W_1 (dynamic spare = 3, r_L = 1728), verified effective certificate-to-onset map mvEffectiveOnset, terminating shell search mvSearchCertUpTo, and six kernel-verified replays and negative controls."
+scope = "Kernel-verified across 698 declarations in four Lean 4 modules (Phase92FieldBridge, Budget, Spec, Theorem) with -DwarningAsError=true, standalone leanchecker -v and standard axioms [propext, Classical.choice, Quot.sound] only (zero native_decide or sorry). Scoped strictly to rational base field Q (algebraic independence over Q(ln 2) and polynomial bit complexity remain Paper proofs in LS-82)."
+lean = ["NormalityChecker.Phase92Field.mvField_main_theorem", "NormalityChecker.Phase92Field.mvField_algIndep", "NormalityChecker.Phase92Field.mvField_mvPoly_normal_iff", "NormalityChecker.Phase92Field.mvField_mvRat_normal_of_not_const_mul", "NormalityChecker.Phase92Field.mvField_mvRat_exponent_of_not_const_mul", "NormalityChecker.Phase92Field.mvField_mvRat_jointUniform_iff", "NormalityChecker.Phase92Field.mvField_mvRat_words", "NormalityChecker.Phase92Field.mvProd3_exponent_effective", "NormalityChecker.Phase92Field.mvQuot3_exponent_effective", "NormalityChecker.Phase92Field.mvField_sparse_certify_terminates"]
+proof = ["notes/phase92/FieldLean/README.md", "notes/phase92/FieldLean/Replay.md", "reviews/phase92/E-review.md"]
+inputs = []
+input_sources = []
+computation = []
+improves = ["LS-84"]
+formalizes = ["LS-82"]

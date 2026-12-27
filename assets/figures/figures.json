@@ -312,5 +312,33 @@
     "data": [
       "assets/figures/data/ternary-champernowne-separation.csv"
     ]
+  },
+  {
+    "number": 12,
+    "summary": "Certified star and extreme Champernowne discrepancy profiles across six radices (b = 2, 3, 4, 5, 8, 10), illustrating exact binary equality, all-base separation for b >= 3, three-crossing re-entry in base 8, and the unique decimal maximum at t = 7/3.",
+    "title": "Champernowne discrepancy phase diagram and re-entry across radices",
+    "caption": "Normalized extreme profile *Ψ*_ext(*t*) (blue) and star profile *Ψ*_*(*t*) (orange) against relative cut *t*/(*b* − 1) ∈ [0, 1] for bases *b* = 2, 3, 4, 5, 8, and 10, built from exact rational cell bands in `notes/phase92/Radices/figure.json`. Shaded green bands mark the exact equality set {*t* : *Ψ*_ext(*t*) = *Ψ*_*(*t*)}: all of [0, 1] for *b* = 2, a single leading interval plus the endpoint *t* = *b* − 1 for *b* = 3, 4, 5, 10, and three crossings (re-entry) for *b* = 8 (part of the infinite re-entry family *b* ≥ 8, *b* ≡ 2 mod 3). For *b* = 10 both maxima occur uniquely at *t* = 7/3 (*U*_* = 46/81, *U*_ext ∈ (0.645723467, 0.645723468)).",
+    "alt": "A two-by-three grid of six panels showing extreme (blue) and star (orange) Champernowne discrepancy profiles over normalized cut t/(b-1) in [0, 1] for bases b = 2, 3, 4, 5, 8, and 10. For b = 2 the two curves coincide across [0, 1]. For b = 3, 4, 5, 8, and 10 they agree on a small green-shaded interval near 0 (and at 1) and separate strictly across the interior, with base 8 displaying a second green re-entry band after the first crossing and base 10 peaking at t = 7/3.",
+    "provenance": "exact",
+    "results": [
+      "GF-564",
+      "GF-645",
+      "GF-656",
+      "GF-660"
+    ],
+    "sources": [
+      "notes/phase92/Radices/README.md",
+      "notes/phase92/Radices/verify.py",
+      "notes/phase92/Radices/independent.py",
+      "notes/phase92/Radices/figure.json"
+    ],
+    "slug": "champernowne-radix-phase-diagram",
+    "light": "assets/figures/champernowne-radix-phase-diagram-light.svg",
+    "dark": "assets/figures/champernowne-radix-phase-diagram-dark.svg",
+    "pdf": "assets/figures/pdf/champernowne-radix-phase-diagram.pdf",
+    "script": "scripts/figures/fig_champernowne_radices.py",
+    "data": [
+      "assets/figures/data/champernowne-radix-phase-diagram.csv"
+    ]
   }
 ]

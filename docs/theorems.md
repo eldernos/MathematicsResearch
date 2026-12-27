@@ -2,16 +2,16 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 6544 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 6698 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
 - [Normality, discrepancy and Fourier criteria](#normality-discrepancy-and-fourier-criteria) · 1042 declarations
 - [Stoneham polynomial images and products](#stoneham-polynomial-images-and-products) · 373 declarations
-- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1465 declarations
+- [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 800 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 803 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -4399,6 +4399,185 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase91Field.replay_inactive_label_invariance_and_counterexample`](../NormalityChecker/Phase91FieldTheorem.lean#L1046) | **Replay 5 (Inactive-Label Invariance + Counterexample to Dropping the Inactive-Label Check).** 1. |
 | [`Phase91Field.replay_dependent_pair_negative_control`](../NormalityChecker/Phase91FieldTheorem.lean#L1128) | Replay 6 (Joint dependency negative control vs independent product/quotient pair): Equal coordinates `(W_0 * W_1, W_0 * W_1)` fail `PairNormalIn` in every… |
 
+### Phase92FieldBridge
+
+[`NormalityChecker/Phase92FieldBridge.lean`](../NormalityChecker/Phase92FieldBridge.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase92Field.evalMonomQ_cast`](../NormalityChecker/Phase92FieldBridge.lean#L78) |  |
+| [`Phase92Field.evalSparseQ_cast`](../NormalityChecker/Phase92FieldBridge.lean#L82) |  |
+| [`Phase92Field.evalSparseRatQ_cast`](../NormalityChecker/Phase92FieldBridge.lean#L91) |  |
+| [`Phase92Field.mem_activeVars`](../NormalityChecker/Phase92FieldBridge.lean#L143) |  |
+| [`Phase92Field.nodup_activeVars`](../NormalityChecker/Phase92FieldBridge.lean#L147) |  |
+| [`Phase92Field.le_listMaxNat`](../NormalityChecker/Phase92FieldBridge.lean#L159) |  |
+| [`Phase92Field.lt_freshSpare`](../NormalityChecker/Phase92FieldBridge.lean#L167) |  |
+| [`Phase92Field.freshSpare_not_mem`](../NormalityChecker/Phase92FieldBridge.lean#L170) |  |
+| [`Phase92Field.one_le_freshSpare`](../NormalityChecker/Phase92FieldBridge.lean#L173) |  |
+| [`Phase92Field.evalSparseQ_congr`](../NormalityChecker/Phase92FieldBridge.lean#L177) |  |
+| [`Phase92Field.evalSparseR_congr`](../NormalityChecker/Phase92FieldBridge.lean#L190) |  |
+| [`Phase92Field.evalSparseRatQ_congr`](../NormalityChecker/Phase92FieldBridge.lean#L203) |  |
+| [`Phase92Field.evalSparseRatR_congr`](../NormalityChecker/Phase92FieldBridge.lean#L210) |  |
+| [`Phase92Field.evalSparseRatR_inactive_invariant`](../NormalityChecker/Phase92FieldBridge.lean#L221) | **Arbitrary-Arity Inactive-Label Invariance Theorem.** For ANY rational expression `(p, q) : SparsePoly × SparsePoly`, modifying a label stream arbitrarily… |
+| [`Phase92Field.mem_sparseVars_sparseAdd`](../NormalityChecker/Phase92FieldBridge.lean#L281) |  |
+| [`Phase92Field.mem_sparseVars_sparseNeg`](../NormalityChecker/Phase92FieldBridge.lean#L285) |  |
+| [`Phase92Field.mem_sparseVars_sparseSub`](../NormalityChecker/Phase92FieldBridge.lean#L291) |  |
+| [`Phase92Field.mem_sparseVars_sparseScaleInt`](../NormalityChecker/Phase92FieldBridge.lean#L297) |  |
+| [`Phase92Field.mem_sparseVars_sparseMul`](../NormalityChecker/Phase92FieldBridge.lean#L303) |  |
+| [`Phase92Field.mem_sparseVars_sparseDeriv`](../NormalityChecker/Phase92FieldBridge.lean#L311) |  |
+| [`Phase92Field.mem_sparseVars_sparseWronskian`](../NormalityChecker/Phase92FieldBridge.lean#L317) |  |
+| [`Phase92Field.aeval_sparseToMvNat`](../NormalityChecker/Phase92FieldBridge.lean#L340) |  |
+| [`Phase92Field.sparseToMvNat_sparseConst`](../NormalityChecker/Phase92FieldBridge.lean#L351) |  |
+| [`Phase92Field.sparseToMvNat_sparseVar`](../NormalityChecker/Phase92FieldBridge.lean#L355) |  |
+| [`Phase92Field.sparseToMvNat_sparseAdd`](../NormalityChecker/Phase92FieldBridge.lean#L359) |  |
+| [`Phase92Field.sparseToMvNat_sparseNeg`](../NormalityChecker/Phase92FieldBridge.lean#L363) |  |
+| [`Phase92Field.sparseToMvNat_sparseSub`](../NormalityChecker/Phase92FieldBridge.lean#L372) |  |
+| [`Phase92Field.sparseToMvNat_sparseScaleInt`](../NormalityChecker/Phase92FieldBridge.lean#L376) |  |
+| [`Phase92Field.sparseToMvNat_sparseMul`](../NormalityChecker/Phase92FieldBridge.lean#L386) |  |
+| [`Phase92Field.sparseToMvNat_sparseDeriv`](../NormalityChecker/Phase92FieldBridge.lean#L426) |  |
+| [`Phase92Field.sparseToMvNat_sparseWronskian`](../NormalityChecker/Phase92FieldBridge.lean#L447) |  |
+| [`Phase92Field.evalSparseR_sparseAdd`](../NormalityChecker/Phase92FieldBridge.lean#L454) |  |
+| [`Phase92Field.evalSparseR_sparseSub`](../NormalityChecker/Phase92FieldBridge.lean#L458) |  |
+| [`Phase92Field.evalSparseR_sparseScaleInt`](../NormalityChecker/Phase92FieldBridge.lean#L462) |  |
+| [`Phase92Field.evalSparseR_sparseMul`](../NormalityChecker/Phase92FieldBridge.lean#L466) |  |
+| [`Phase92Field.pderiv_rename_of_injective`](../NormalityChecker/Phase92FieldBridge.lean#L471) | Formal partial derivative commutes with `MvPolynomial.rename ι` for injective `ι`. |
+| [`Phase92Field.rename_injective`](../NormalityChecker/Phase92FieldBridge.lean#L491) | Injectivity of `MvPolynomial.rename ι` for EVERY `d : ℕ` (including `d = 0`) and injective `ι : Fin d → ℕ`. |
+| [`Phase92Field.exists_sparsePoly_of_mvPoly`](../NormalityChecker/Phase92FieldBridge.lean#L525) | Denominator clearing from `MvPolynomial (Fin d) ℚ` along `ι : Fin d → ℕ` to `SparsePoly`, tracking that all variable labels lie in `univ.image ι`. |
+| [`Phase92Field.exists_sparsePolys_of_mvPolys`](../NormalityChecker/Phase92FieldBridge.lean#L568) | Simultaneous denominator clearing for any pair `P, Q : MvPolynomial (Fin d) ℚ` along `ι`, with `activeVars p q ⊆ univ.image ι`. |
+| [`Phase92Field.totalDegree_pderiv_lt_mv`](../NormalityChecker/Phase92FieldBridge.lean#L591) |  |
+| [`Phase92Field.exists_pderiv_ne_zero_mv`](../NormalityChecker/Phase92FieldBridge.lean#L608) |  |
+| [`Phase92Field.mvPoly_eq_C_of_forall_pderiv_zero`](../NormalityChecker/Phase92FieldBridge.lean#L646) |  |
+| [`Phase92Field.mvRatNonconstant_iff_not_const_mul`](../NormalityChecker/Phase92FieldBridge.lean#L690) | **Equivalence of Partial-Wronskian Nonconstancy and Non-Proportionality over `ℚ`.** For EVERY `d : ℕ` (including `d = 0`) and EVERY `P, Q : MvPolynomial (Fin… |
+| [`Phase92Field.hasDerivAt_evalSparseR`](../NormalityChecker/Phase92FieldBridge.lean#L824) |  |
+| [`Phase92Field.hasDerivAt_evalSparseRatR`](../NormalityChecker/Phase92FieldBridge.lean#L852) |  |
+| [`Phase92Field.evalSparseBox_congr`](../NormalityChecker/Phase92FieldBridge.lean#L878) |  |
+| [`Phase92Field.evalSparseBox_mem`](../NormalityChecker/Phase92FieldBridge.lean#L907) |  |
+| [`Phase92Field.evalSparseBox_valid`](../NormalityChecker/Phase92FieldBridge.lean#L921) |  |
+| [`Phase92Field.evalSparseBox_mono`](../NormalityChecker/Phase92FieldBridge.lean#L948) |  |
+| [`Phase92Field.evalSparseBox_tendsto`](../NormalityChecker/Phase92FieldBridge.lean#L992) |  |
+| [`Phase92Field.scanWronskians_eq_none_iff`](../NormalityChecker/Phase92FieldBridge.lean#L1030) |  |
+| [`Phase92Field.scanWronskians_spec`](../NormalityChecker/Phase92FieldBridge.lean#L1038) |  |
+| [`Phase92Field.mvCertify_congr`](../NormalityChecker/Phase92FieldBridge.lean#L1101) |  |
+| [`Phase92Field.mvCertify_mono`](../NormalityChecker/Phase92FieldBridge.lean#L1146) | **Nested Future Stability of Arbitrary-Arity Certification.** Once `mvCertify p q boxes` succeeds with `(axis, c, C)`, it automatically succeeds on EVERY… |
+| [`Phase92Field.mvCertify_spec`](../NormalityChecker/Phase92FieldBridge.lean#L1238) | **Calculus / `k`-Step Axis-Aligned Mean Value Theorem Specification of `mvCertify`.** On a certified box `boxes`: 1. |
+| [`Phase92Field.mvCand0_apply_slots`](../NormalityChecker/Phase92FieldBridge.lean#L1475) |  |
+| [`Phase92Field.mvCand1_apply_slots`](../NormalityChecker/Phase92FieldBridge.lean#L1489) |  |
+| [`Phase92Field.mv_simplex_enclosure`](../NormalityChecker/Phase92FieldBridge.lean#L1538) |  |
+| [`Phase92Field.sum_block_weights_add_tail_lt`](../NormalityChecker/Phase92FieldBridge.lean#L1542) |  |
+| [`Phase92Field.sum_blockChildSums_sub_le`](../NormalityChecker/Phase92FieldBridge.lean#L1561) |  |
+| [`Phase92Field.mv_guard_step_margin`](../NormalityChecker/Phase92FieldBridge.lean#L1609) | **Arity-Parametric Single-Step Multivariate Rational Guard Theorem (`LS-82` §4).** For ANY finite-support rational function `(p, q) : SparsePoly ×… |
+| [`Phase92Field.evalSparseRatR_W0`](../NormalityChecker/Phase92FieldBridge.lean#L1888) |  |
+| [`Phase92Field.evalSparseRatR_Prod2`](../NormalityChecker/Phase92FieldBridge.lean#L1892) |  |
+| [`Phase92Field.evalSparseRatR_Quot2`](../NormalityChecker/Phase92FieldBridge.lean#L1896) |  |
+| [`Phase92Field.evalSparseRatR_Prod3`](../NormalityChecker/Phase92FieldBridge.lean#L1900) |  |
+| [`Phase92Field.evalSparseRatR_Quot3`](../NormalityChecker/Phase92FieldBridge.lean#L1904) |  |
+| [`Phase92Field.decodeMonom_encodeMonom`](../NormalityChecker/Phase92FieldBridge.lean#L1916) |  |
+| [`Phase92Field.decodeSparsePoly_encodeSparsePoly`](../NormalityChecker/Phase92FieldBridge.lean#L1925) |  |
+| [`Phase92Field.decodeSparseExpr_encodeSparseExpr`](../NormalityChecker/Phase92FieldBridge.lean#L1944) |  |
+| [`Phase92Field.decodeSparseExpr_surjective`](../NormalityChecker/Phase92FieldBridge.lean#L1948) |  |
+| [`Phase92Field.mvCertify_W0`](../NormalityChecker/Phase92FieldBridge.lean#L2005) |  |
+| [`Phase92Field.mvCertify_Prod2`](../NormalityChecker/Phase92FieldBridge.lean#L2017) | Symbolic certification of the 2-variable product `W_0 * W_1` (`mvExprProd2`, `spare = 2`). |
+| [`Phase92Field.mvCertify_Quot2`](../NormalityChecker/Phase92FieldBridge.lean#L2049) | Symbolic certification of the 2-variable quotient `W_0 / W_1` (`mvExprQuot2`, `spare = 2`). |
+| [`Phase92Field.mvCertify_Prod3`](../NormalityChecker/Phase92FieldBridge.lean#L2107) | **Symbolic Certification of the 3-Variable Product `W_0 * W_1 * W_2`** (`mvExprProd3`, with dynamically computed fresh spare label `freshSpare [0, 1, 2] = 3`!). |
+| [`Phase92Field.mvCertify_Quot3`](../NormalityChecker/Phase92FieldBridge.lean#L2186) | **Symbolic Certification of the 3-Variable Quotient `(W_0 * W_2) / W_1`** (`mvExprQuot3`, with dynamically computed fresh spare label `freshSpare [0, 2, 1] =… |
+| [`Phase92Field.spare_lt_width_of_cube`](../NormalityChecker/Phase92FieldBridge.lean#L2297) | Permanent width threshold `(3 * (spare + 1))^3` guaranteeing `spare < width r`. |
+| [`Phase92Field.mv_denominator_coverage_effective`](../NormalityChecker/Phase92FieldBridge.lean#L2321) | **Effective Denominator Coverage Theorem for Arity-Parametric Guards (`LS-82` §5).** |
+| [`Phase92Field.dirichlet_approx_finite`](../NormalityChecker/Phase92FieldBridge.lean#L2548) | **Dirichlet's Finite Pigeonhole Approximation Theorem.** For EVERY real `y : ℝ` and EVERY integer cap `Q ≥ 1`, there exist `a : ℤ` and `1 ≤ q ≤ Q` such that… |
+| [`Phase92Field.dirichlet_exponent_at_least_two`](../NormalityChecker/Phase92FieldBridge.lean#L2612) | **Dirichlet's Universal Lower Irrationality Exponent Theorem (`μ ≥ 2` for every irrational).** For EVERY irrational `y : ℝ` and EVERY denominator threshold… |
+| [`Phase92Field.irrationalityExponentTwo_of_exponentAtMostTwo`](../NormalityChecker/Phase92FieldBridge.lean#L2687) |  |
+
+### Phase92FieldBudget
+
+[`NormalityChecker/Phase92FieldBudget.lean`](../NormalityChecker/Phase92FieldBudget.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase92Field.decodeSparseChunk_encode_padded`](../NormalityChecker/Phase92FieldBudget.lean#L141) |  |
+| [`Phase92Field.exists_row_decodeRowSparse`](../NormalityChecker/Phase92FieldBudget.lean#L213) | Whenever `(encodeSparseChunk p).length, (encodeSparseChunk q).length ≤ width r / 2` and `sparseChunkMaxAbs p, sparseChunkMaxAbs q ≤ K r`, there exists a row… |
+| [`Phase92Field.mvObs_fixed`](../NormalityChecker/Phase92FieldBudget.lean#L285) |  |
+| [`Phase92Field.mvDelta_abs`](../NormalityChecker/Phase92FieldBudget.lean#L297) |  |
+| [`Phase92Field.mvDelta_inactive`](../NormalityChecker/Phase92FieldBudget.lean#L304) |  |
+| [`Phase92Field.mvTotal_step`](../NormalityChecker/Phase92FieldBudget.lean#L332) |  |
+| [`Phase92Field.mvBudgetSmall_of_eventually_le_r`](../NormalityChecker/Phase92FieldBudget.lean#L376) |  |
+| [`Phase92Field.mvPerturbedStable`](../NormalityChecker/Phase92FieldBudget.lean#L391) |  |
+| [`Phase92Field.mvPerturbedLabels_one`](../NormalityChecker/Phase92FieldBudget.lean#L405) |  |
+| [`Phase92Field.mvPerturbed_selected_score`](../NormalityChecker/Phase92FieldBudget.lean#L412) |  |
+| [`Phase92Field.mvPerturbed_grid_total`](../NormalityChecker/Phase92FieldBudget.lean#L473) |  |
+| [`Phase92Field.mvActual_eq`](../NormalityChecker/Phase92FieldBudget.lean#L490) |  |
+| [`Phase92Field.mvApprox_error`](../NormalityChecker/Phase92FieldBudget.lean#L504) |  |
+| [`Phase92Field.mvReconstruct_eq`](../NormalityChecker/Phase92FieldBudget.lean#L514) |  |
+| [`Phase92Field.mvPerturbed_synthesis`](../NormalityChecker/Phase92FieldBudget.lean#L522) |  |
+| [`Phase92Field.multi_slot_cavg_le`](../NormalityChecker/Phase92FieldBudget.lean#L558) | **Multi-Slot Permutation Conditioning Bound (Arbitrary Finite Active Set).** Averaging `f_star (a i_star) * ∏ j ∈ J, f j (a j)` over `a : Perm (Fin w)`… |
+| [`Phase92Field.mv_tangent_mean`](../NormalityChecker/Phase92FieldBudget.lean#L692) |  |
+| [`Phase92Field.mv_fourier_of_wronskian_ne`](../NormalityChecker/Phase92FieldBudget.lean#L1623) |  |
+| [`Phase92Field.mv_normal_of_wronskian_ne`](../NormalityChecker/Phase92FieldBudget.lean#L1654) |  |
+| [`Phase92Field.mvPerturbed_mvPoly_grad_ne`](../NormalityChecker/Phase92FieldBudget.lean#L1713) | Strong total-degree descent in arbitrary finite dimension `d : ℕ`: every nonconstant multivariate polynomial `P : MvPolynomial (Fin d) ℚ` (`0 <… |
+| [`Phase92Field.mvPerturbed_mvPoly_normal_iff`](../NormalityChecker/Phase92FieldBudget.lean#L1742) |  |
+| [`Phase92Field.mvPerturbed_algIndep`](../NormalityChecker/Phase92FieldBudget.lean#L1759) | **Arbitrary-Dimension Algebraic Independence over `ℚ`** on any allowed history `ov` (valid for EVERY `d : ℕ`, including `d = 0`, and EVERY injective `ι : Fin… |
+| [`Phase92Field.mvPerturbed_mvRat_normal`](../NormalityChecker/Phase92FieldBudget.lean#L1780) | **Arbitrary-Dimension Rational-Field Normality Theorem on `mvPerturbedLabels ov`.** For EVERY `d : ℕ`, EVERY injective `ι : Fin d → ℕ`, and EVERY `P, Q :… |
+| [`Phase92Field.not_jointUniform_of_rat_comb`](../NormalityChecker/Phase92FieldBudget.lean#L1833) | **Rational Linear-Combination Obstruction to `JointUniform`.** If a finite tuple `x : Fin m → ℝ` satisfies `∑ j, (t j : ℝ) * x j = (c : ℝ)` for some nonzero… |
+| [`Phase92Field.mvPerturbed_mvRat_jointUniform_iff`](../NormalityChecker/Phase92FieldBudget.lean#L1994) | **Exact Base-Independent Joint Character `iff` Criterion (`LS-82` §3) on Allowed Histories.** For EVERY `d, m : ℕ`, EVERY injective `ι : Fin d → ℕ`, EVERY… |
+| [`Phase92Field.mvPerturbed_mvRat_words`](../NormalityChecker/Phase92FieldBudget.lean#L2049) | Simultaneous arbitrary-length base-`b` word law for any rational-function tuple satisfying the base-independent joint character criterion. |
+
+### Phase92FieldSpec
+
+[`NormalityChecker/Phase92FieldSpec.lean`](../NormalityChecker/Phase92FieldSpec.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase92Field.mvFieldStable`](../NormalityChecker/Phase92FieldSpec.lean#L93) |  |
+| [`Phase92Field.mvFieldW_series`](../NormalityChecker/Phase92FieldSpec.lean#L97) |  |
+| [`Phase92Field.mvFieldApproximate_error`](../NormalityChecker/Phase92FieldSpec.lean#L106) |  |
+| [`Phase92Field.mvField_infinite_label`](../NormalityChecker/Phase92FieldSpec.lean#L116) |  |
+| [`Phase92Field.mvFieldW_pos`](../NormalityChecker/Phase92FieldSpec.lean#L147) |  |
+| [`Phase92Field.mvFieldLabels_one`](../NormalityChecker/Phase92FieldSpec.lean#L160) |  |
+| [`Phase92Field.mvState_lt`](../NormalityChecker/Phase92FieldSpec.lean#L163) |  |
+| [`Phase92Field.mvFieldLabels_lt_width_pred`](../NormalityChecker/Phase92FieldSpec.lean#L175) |  |
+| [`Phase92Field.mvFieldLabels_eq_zero_of_lt_pow216`](../NormalityChecker/Phase92FieldSpec.lean#L182) |  |
+| [`Phase92Field.mvFieldLabels_lt_two_of_lt_pow729`](../NormalityChecker/Phase92FieldSpec.lean#L196) |  |
+| [`Phase92Field.mv_box0_bounds`](../NormalityChecker/Phase92FieldSpec.lean#L212) | Explicit enclosure `[2/3, 25/36]` on `partialQFor 0 mvFieldLabels (m - 1)` and its parent box at EVERY odd slot `m ≥ 3`. |
+| [`Phase92Field.mvFieldW0_bounds`](../NormalityChecker/Phase92FieldSpec.lean#L225) |  |
+| [`Phase92Field.mv_box1_bounds`](../NormalityChecker/Phase92FieldSpec.lean#L344) | Symbolic positive-term bounds on `W_1`'s disclosed boxes for every odd `m ≥ 3 ^ 729`. |
+| [`Phase92Field.mv_box2_bounds`](../NormalityChecker/Phase92FieldSpec.lean#L368) | Symbolic positive-term bounds on `W_2`'s disclosed boxes for every odd `m ≥ 3 ^ 1728`. |
+| [`Phase92Field.tailQ_pow729_le_weightQ_pow216`](../NormalityChecker/Phase92FieldSpec.lean#L393) | Symbolic dominance `tailQ (3 ^ 729) ≤ weightQ (3 ^ 216 + 2)` proved WITHOUT reducing ground powers `3 ^ 216` or `3 ^ 729`. |
+| [`Phase92Field.mvOverride_congr`](../NormalityChecker/Phase92FieldSpec.lean#L414) |  |
+| [`Phase92Field.mv_forcedCount_le`](../NormalityChecker/Phase92FieldSpec.lean#L433) |  |
+| [`Phase92Field.mv_budgetSmall`](../NormalityChecker/Phase92FieldSpec.lean#L452) |  |
+| [`Phase92Field.mvPartialQFor_view_eq`](../NormalityChecker/Phase92FieldSpec.lean#L455) |  |
+| [`Phase92Field.mv_offer_margin`](../NormalityChecker/Phase92FieldSpec.lean#L473) | **Arity-Parametric Multivariate Offer Firing Theorem on `mvFieldLabels`.** At any reserved offer `(r, t)` (`216 ≤ r`, `t < r`), let `pq = decodeSparseExpr… |
+
+### Phase92FieldTheorem
+
+[`NormalityChecker/Phase92FieldTheorem.lean`](../NormalityChecker/Phase92FieldTheorem.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase92Field.mvField_algIndep`](../NormalityChecker/Phase92FieldTheorem.lean#L82) [LS-85](results.md#ls-85) | **Single-Selector Arbitrary-Dimension Algebraic Independence over `ℚ`.** Holds for EVERY `d : ℕ` (including `d = 0`) and EVERY injective `ι : Fin d → ℕ` on… |
+| [`Phase92Field.mvField_mvPoly_normal_iff`](../NormalityChecker/Phase92FieldTheorem.lean#L86) [LS-85](results.md#ls-85) |  |
+| [`Phase92Field.mvField_mvRat_normal`](../NormalityChecker/Phase92FieldTheorem.lean#L92) | **Single-Selector Arbitrary-Dimension Rational-Field Normality Theorem (Wronskian form).** |
+| [`Phase92Field.mvField_mvRat_normal_of_not_const_mul`](../NormalityChecker/Phase92FieldTheorem.lean#L101) [LS-85](results.md#ls-85) | **Single-Selector Arbitrary-Dimension Rational-Field Normality Theorem (Non-proportional form).** |
+| [`Phase92Field.mvField_mvRat_jointUniform_iff`](../NormalityChecker/Phase92FieldTheorem.lean#L111) [LS-85](results.md#ls-85) | **Exact Base-Independent Joint Character `iff` Criterion on `mvFieldLabels`.** |
+| [`Phase92Field.mvField_mvRat_words`](../NormalityChecker/Phase92FieldTheorem.lean#L122) [LS-85](results.md#ls-85) |  |
+| [`Phase92Field.mvSearchCertUpTo_sound`](../NormalityChecker/Phase92FieldTheorem.lean#L161) |  |
+| [`Phase92Field.mvSearchCertUpTo_complete`](../NormalityChecker/Phase92FieldTheorem.lean#L196) |  |
+| [`Phase92Field.mvField_certified_exponent_effective`](../NormalityChecker/Phase92FieldTheorem.lean#L219) | **Level (b): Verified Effective Certificate-to-Onset Algorithm (`mvField_certified_exponent_effective`).** Whenever `decodeSparseExpr i = (p, q)` and… |
+| [`Phase92Field.mvW0_exponent_effective`](../NormalityChecker/Phase92FieldTheorem.lean#L272) | **Closed-Form Exponent-2 Bound for `mvFieldW 0`** (`spare = 1`, `rL = 216`). |
+| [`Phase92Field.mvProd2_exponent_effective`](../NormalityChecker/Phase92FieldTheorem.lean#L281) | **Closed-Form Exponent-2 Bound for `mvFieldW 0 * mvFieldW 1`** (`spare = 2`, `rL = 729`). |
+| [`Phase92Field.mvQuot2_exponent_effective`](../NormalityChecker/Phase92FieldTheorem.lean#L332) | **Closed-Form Exponent-2 Bound for `mvFieldW 0 / mvFieldW 1`** (`spare = 2`, `rL = 729`). |
+| [`Phase92Field.mvProd3_exponent_effective`](../NormalityChecker/Phase92FieldTheorem.lean#L390) [LS-85](results.md#ls-85) | **Closed-Form Exponent-2 Bound for the 3-Variable Product `mvFieldW 0 * mvFieldW 1 * mvFieldW 2`** (with dynamically computed fresh spare label `freshSpare… |
+| [`Phase92Field.mvQuot3_exponent_effective`](../NormalityChecker/Phase92FieldTheorem.lean#L447) [LS-85](results.md#ls-85) | **Closed-Form Exponent-2 Bound for the 3-Variable Quotient `(mvFieldW 0 * mvFieldW 2) / mvFieldW 1`** (with dynamically computed fresh spare label `freshSpare… |
+| [`Phase92Field.wronskian_ne_zero_mem_activeVars`](../NormalityChecker/Phase92FieldTheorem.lean#L523) |  |
+| [`Phase92Field.mvField_sparse_certify_terminates`](../NormalityChecker/Phase92FieldTheorem.lean#L647) [LS-85](results.md#ls-85) | **Level (c): Unconditional Termination of `mvCertifyAtShell` & `mvSearchCertUpTo`.** For ANY sparse rational expression `(p, q) : SparsePoly × SparsePoly`… |
+| [`Phase92Field.mvField_mvRat_exponent`](../NormalityChecker/Phase92FieldTheorem.lean#L734) | **Level (d): Single-Selector Arbitrary-Dimension Rational-Field Exponent-Two Theorem.** For EVERY `d : ℕ`, EVERY injective `ι : Fin d → ℕ`, and EVERY `P, Q :… |
+| [`Phase92Field.mvField_mvRat_exponent_of_not_const_mul`](../NormalityChecker/Phase92FieldTheorem.lean#L792) [LS-85](results.md#ls-85) |  |
+| [`Phase92Field.mvField_main_theorem`](../NormalityChecker/Phase92FieldTheorem.lean#L819) [LS-85](results.md#ls-85) | **Master Single-Selector Uniform Finite-Dimensional Normal Field Theorem (Phase 92 Package E).** On the ONE total computable guarded selector `mvFieldLabels :… |
+| [`Phase92Field.replay_three_var_prod_and_quot_spare3`](../NormalityChecker/Phase92FieldTheorem.lean#L894) | **Replay 1 (3-Variable Product `W_0 W_1 W_2` & Quotient `(W_0 W_2) / W_1` with Dynamic `freshSpare = 3`).** 1. |
+| [`Phase92Field.replay_nonconsecutive_injection_1_4_7`](../NormalityChecker/Phase92FieldTheorem.lean#L1070) | **Replay 2 (Nonconsecutive Label Injection `ι = ![1, 4, 7]` with Dynamic `freshSpare = 8`).** 1. |
+| [`Phase92Field.replay_arity_zero_and_redundant_variable`](../NormalityChecker/Phase92FieldTheorem.lean#L1134) | **Replay 3 (`d = 0` Empty Arity & Redundant / Cancelling Variables).** 1. |
+| [`Phase92Field.replay_nontrivial_declined_guards`](../NormalityChecker/Phase92FieldTheorem.lean#L1233) | **Replay 4 (Six Nontrivial Declined Guards → Greedy Fallback, plus Recovery).** 1. |
+| [`Phase92Field.replay_inactive_label_invariance_and_counterexample`](../NormalityChecker/Phase92FieldTheorem.lean#L1411) | **Replay 5 (Arbitrary-Arity Inactive-Label Invariance + 3-Variable Certified Counterexample).** 1. |
+| [`Phase92Field.replay_joint_character_iff_control`](../NormalityChecker/Phase92FieldTheorem.lean#L1566) | **Replay 6 (Joint Character `iff` Positive & Negative Controls).** 1. |
+
 ### Polylog
 
 [`NormalityChecker/Polylog.lean`](../NormalityChecker/Polylog.lean)
@@ -5788,6 +5967,16 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase91CollatzCut.observedMarginalOk_iff_forall`](../NormalityChecker/Phase91CollatzCut.lean#L880) | Universal `Prop` characterization of `observedMarginalOk`: passes iff every length-`ℓ` word `v : List Bool` satisfies the cleared-denominator marginal… |
 | [`Phase91CollatzCut.observedJointOk_iff_forall`](../NormalityChecker/Phase91CollatzCut.lean#L892) | Universal `Prop` characterization of `observedJointOk`: passes iff every pair of length-`ℓ` words `u, v : List Bool` satisfies the cleared-denominator joint… |
 | [`Phase91CollatzCut.observedBlockPasses_eq_bruteForceBlockPasses`](../NormalityChecker/Phase91CollatzCut.lean#L904) [GF-651](results.md#gf-651) | Full multi-width equivalence: across all widths `1 ≤ ℓ ≤ j` on equal-length candidate rows `(w, e)`, the fast observed-window block check… |
+
+### Phase92Converse
+
+[`NormalityChecker/Phase92Converse.lean`](../NormalityChecker/Phase92Converse.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase92Converse.select_descendant`](../NormalityChecker/Phase92Converse.lean#L27) [GF-657](results.md#gf-657) | If a suffix is missing, some descendant loses at least one whole word. |
+| [`Phase92Converse.normalized_step`](../NormalityChecker/Phase92Converse.lean#L55) [GF-657](results.md#gf-657) | The unit loss is discounted at the destination, even for large jumps. |
+| [`Phase92Converse.finite_budget`](../NormalityChecker/Phase92Converse.lean#L65) [GF-657](results.md#gf-657) | Finite budget starting at any reindexed initial level. |
 
 ### RepresentationSynthesis
 

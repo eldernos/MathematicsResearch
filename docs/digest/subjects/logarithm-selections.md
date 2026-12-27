@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-86 registered results: Kernel-verified 23, Lean-supported paper proof 14, Paper proof 49. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+87 registered results: Kernel-verified 24, Lean-supported paper proof 14, Paper proof 49. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -599,6 +599,14 @@ One terminating Lean selector gives a single real whose finite power tuples are 
 One computable Lean selector gives two algebraically independent sums with jointly normal tuple including their product and quotient, explicit exponent-two onsets for both, and absolute normality plus exponent two for every nonconstant bivariate rational image.
 
 **Kernel-verified** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/ls-76-100.md#ls-84) · proof: [phase91/FieldLean](../../../notes/phase91/FieldLean/README.md), [phase91/FieldLean/Replay.md](../../../notes/phase91/FieldLean/Replay.md), [reviews/phase91/E-review.md](../../../reviews/phase91/E-review.md)
+
+<a id="ls-85"></a>
+
+### LS-85 · Uniform finite-dimensional rational-field normality, joint criterion and exact exponent two on one Lean selector
+
+One dimension-free Lean selector produces algebraically independent odd-logarithm sums over the rationals whose nonconstant finite-variable rational images are all defined, absolutely normal and have exact irrationality exponent 2, with an exact joint uniformity criterion.
+
+**Kernel-verified** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/ls-76-100.md#ls-85) · proof: [phase92/FieldLean](../../../notes/phase92/FieldLean/README.md), [phase92/FieldLean/Replay.md](../../../notes/phase92/FieldLean/Replay.md), [reviews/phase92/E-review.md](../../../reviews/phase92/E-review.md)
 
 <a id="gf-232"></a>
 

@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-44 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 26, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+46 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 28, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -359,3 +359,19 @@ Any rational minimizing cut of the binary Champernowne profile has finitely many
 For base-three Champernowne, leading star and extreme discrepancy profiles agree exactly from 0 to 476/3159 and at 2, and separate strictly in between. Both global extrema separate strictly, with star maximum 21/52 at 0 and 2 and extreme maximum uniquely at 7/8.
 
 **Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-656) · proof: [phase91/Ternary](../../../notes/phase91/Ternary/README.md), [reviews/phase91/F-review.md](../../../reviews/phase91/F-review.md)
+
+<a id="gf-660"></a>
+
+### GF-660 · General-radix Champernowne scalar reduction, infinite re-entry family and decimal extrema
+
+In every base b at least 3, the Champernowne discrepancy profile reduces to a scalar curve with both global extrema strictly separated, every crossing lies in a narrow band, and every base at least 8 congruent to 2 modulo 3 re-enters equality, including 3 crossings in base 8.
+
+**Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-660) · proof: [phase92/Radices](../../../notes/phase92/Radices/README.md), [reviews/phase92/C-review.md](../../../reviews/phase92/C-review.md)
+
+<a id="gf-661"></a>
+
+### GF-661 · Two-sided 2-adic cross-piece tie rigidity and cusp barrier for the binary Champernowne minimizer
+
+At any rational minimizing cut of the binary Champernowne profile, an unconditional 2-adic tie identity rules out four cross-piece tie classes and pushes purely preperiodic denominators above 2 to the 133177343, while a cusp barrier isolates five residual tie families.
+
+**Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-661) · proof: [phase92/Binary](../../../notes/phase92/Binary/README.md), [reviews/phase92/D-review.md](../../../reviews/phase92/D-review.md), [reviews/phase92/D-recheck.md](../../../reviews/phase92/D-recheck.md)

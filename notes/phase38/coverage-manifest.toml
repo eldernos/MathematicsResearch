@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 959
-count_representation_synthesis = 241
-count_transfer_tool = 213
+total = 966
+count_representation_synthesis = 243
+count_transfer_tool = 214
 count_cancellation_rationalization = 72
-count_limitation = 138
-count_target_constant = 290
+count_limitation = 140
+count_target_constant = 292
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4812,3 +4812,38 @@ reason = "Ternary Champernowne exact equality region [0, 476/3159] U {2} and str
 id = "LS-84"
 category = "representation_synthesis"
 reason = "Kernel-verified bivariate same-selector rational-field normality and effective exponent-two bridge in Lean 4."
+
+[[entry]]
+id = "GF-657"
+category = "limitation"
+reason = "Quantitative dyadic summability lower bound for lossless normal-output encoders and Lean finite budget."
+
+[[entry]]
+id = "GF-658"
+category = "representation_synthesis"
+reason = "Matching all-cutoff upper rates for continuous, computable and sparse Collatz parity lossless normal encoders."
+
+[[entry]]
+id = "GF-659"
+category = "transfer_tool"
+reason = "Coupled continuing parity records: unconditional width-1 mixed separation and conditional all-width bridge."
+
+[[entry]]
+id = "GF-660"
+category = "target_constant"
+reason = "General-radix Champernowne scalar reduction, b = 2 mod 3 re-entry family and unique decimal maxima at 7/3."
+
+[[entry]]
+id = "GF-661"
+category = "target_constant"
+reason = "Two-sided 2-adic cross-piece tie rigidity, cusp barrier and five residual tie families for binary Champernowne."
+
+[[entry]]
+id = "GF-662"
+category = "limitation"
+reason = "Continuing binary-prime state-fibre entropy cap log2(6) and single continuing pool-permuted parity stream."
+
+[[entry]]
+id = "LS-85"
+category = "representation_synthesis"
+reason = "Kernel-verified uniform finite-dimensional rational-field normality, joint criterion and exact exponent two on one Lean selector."

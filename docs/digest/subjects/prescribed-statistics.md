@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-38 registered results: Kernel-verified 4, Lean-supported paper proof 6, Paper proof 28. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+41 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 30. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -311,3 +311,27 @@ A forced-header sparse editor modifies any binary source on density zero while p
 Every 2-adic map sending odd y to (ay + c)/2 for odd multiplier a outside ±1 satisfies the two-sided state-uniform normality lemma with sharp bounded 2-adic index. One sparse edit serves any computable list of maps with forced-header recovery from any listed partner.
 
 **Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-655) · proof: [phase91/Transducers](../../../notes/phase91/Transducers/README.md), [phase91/Transducers/Controls.md](../../../notes/phase91/Transducers/Controls.md), [phase91/Transducers/Editing.md](../../../notes/phase91/Transducers/Editing.md), [reviews/phase91/D-review.md](../../../reviews/phase91/D-review.md)
+
+<a id="gf-657"></a>
+
+### GF-657 · Quantitative dyadic summability converse for lossless normal-output encoders
+
+Any lossless binary encoder producing only simply normal outputs needs worst-case decoding overhead tending to infinity, and every nondecreasing uniform allowance g has convergent dyadic sum of 2 to the minus g at powers of 2, even without continuity.
+
+**Lean-supported paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-657) · proof: [phase92/Converse](../../../notes/phase92/Converse/README.md), [phase92/Converse/Nonmonotone.md](../../../notes/phase92/Converse/Nonmonotone.md), [phase92/Converse/LeanReplay.md](../../../notes/phase92/Converse/LeanReplay.md), [reviews/phase92/A1-blind.md](../../../reviews/phase92/A1-blind.md), [reviews/phase92/A1-review.md](../../../reviews/phase92/A1-review.md)
+
+<a id="gf-658"></a>
+
+### GF-658 · Sharp matching upper rates for lossless normal-output and sparse Collatz parity encoders
+
+Every nondecreasing integer schedule passing the dyadic summability test is attained up to a constant at all cutoffs by a continuous normal-only encoder, and computably with effective tails. Sparse continuing parity reaches doubly logarithmic overhead up to any slow factor.
+
+**Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-658) · proof: [phase92/Rates](../../../notes/phase92/Rates/README.md), [phase92/Rates/Concentration.md](../../../notes/phase92/Rates/Concentration.md), [reviews/phase92/A2-review.md](../../../reviews/phase92/A2-review.md)
+
+<a id="gf-659"></a>
+
+### GF-659 · Coupled continuing parity records: unconditional width-one mixed separation and conditional all-width bridge
+
+For distinct odd multipliers outside plus or minus 1, coupled continuing parity records satisfy unconditional width-1 mixed separation with exponential tails and positive four-symbol density. All-width joint concentration is conditional on open slope entropy.
+
+**Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-659) · proof: [phase92/Partners](../../../notes/phase92/Partners/README.md), [phase92/Partners/Controls.md](../../../notes/phase92/Partners/Controls.md), [phase92/Partners/Editing.md](../../../notes/phase92/Partners/Editing.md), [reviews/phase92/B-review.md](../../../reviews/phase92/B-review.md), [reviews/phase92/B-recheck.md](../../../reviews/phase92/B-recheck.md)

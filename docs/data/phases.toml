@@ -2309,3 +2309,15 @@ folders = ["notes/phase91", "reviews/phase91"]
 receipts = ["reviews/phase91/Verification.md"]
 lean_modules = ["Phase91CollatzCut", "Phase91FieldBridge", "Phase91FieldBudget", "Phase91FieldSpec", "Phase91FieldTheorem"]
 results = ["CC-99", "GF-650", "GF-651", "GF-652", "GF-653", "GF-654", "GF-655", "GF-656", "LS-84"]
+
+[[phase]]
+key = "phase-92"
+kind = "phase"
+number = 92
+title = "Phase 92"
+headline = "Sharp matching dyadic-summability converse and all-cutoff upper rates for lossless normal-output and sparse Collatz parity encoders, unconditional width-1 mixed separation and conditional all-width bridge for coupled parity records, general-radix Champernowne scalar reduction with b ≡ 2 (mod 3) re-entry and decimal maxima at 7/3, binary cross-piece 2-adic tie rigidity, continuing prime state-fibre cap and pool-permuted companion, and one dimension-free Lean 4 selector for arbitrary finite-dimensional rational-field normality, exact joint criterion and exponent two."
+review = "review/phases/92.html"
+folders = ["notes/phase92", "reviews/phase92"]
+receipts = []
+lean_modules = ["Phase92Converse", "Phase92FieldBridge", "Phase92FieldBudget", "Phase92FieldSpec", "Phase92FieldTheorem"]
+results = ["GF-657", "GF-658", "GF-659", "GF-660", "GF-661", "GF-662", "LS-85"]
