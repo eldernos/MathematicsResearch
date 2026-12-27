@@ -216,17 +216,23 @@ def certify_state_det(a1, c1, a2, c2, state, k):
 
 
 def check_determinant_certificates():
-    # Primary pair (3,1) vs (5,1) at k = 3 across all 1024 states mod 8 (Lemma 2.3)
+    # Primary pair (3,1) vs (5,1) at k = 3 across all 1024 states mod 8 (Lemma 2.3 & Theorem 2.8)
     k = 3
     q = 1 << k
     units = tuple(range(1, q, 2))
     all_w3 = tuple(words(k))
-    j3_1 = {(c0, m): [sum(run((3, 1, c0, m), w)[0]) for w in all_w3] for c0 in range(q) for m in units}
-    j3_2 = {(c0, m): [sum(run((5, 1, c0, m), w)[0]) for w in all_w3] for c0 in range(q) for m in units}
+    rec3_1 = {(c0, m): [run((3, 1, c0, m), w)[0] for w in all_w3] for c0 in range(q) for m in units}
+    rec3_2 = {(c0, m): [run((5, 1, c0, m), w)[0] for w in all_w3] for c0 in range(q) for m in units}
     hist_35 = Counter()
     max_v2_35 = 0
-    for s1, l1 in j3_1.items():
-        for s2, l2 in j3_2.items():
+    min_off_words = 8
+    min_on_words = 8
+    min_fair_off = Fraction(1, 1)
+    max_fair_off = Fraction(0, 1)
+    for r1_list in rec3_1.values():
+        l1 = [sum(e) for e in r1_list]
+        for r2_list in rec3_2.values():
+            l2 = [sum(e) for e in r2_list]
             uniq = sorted(set(zip(l1, l2)))
             p0 = uniq[0]
             vecs = [(p[0] - p0[0], p[1] - p0[1]) for p in uniq[1:]]
@@ -238,14 +244,57 @@ def check_determinant_certificates():
             hist_35[md] += 1
             if mv > max_v2_35:
                 max_v2_35 = mv
+            # Check Theorem 2.8 3-step off-diagonal word and bit bounds (independent of 3rd bit w_2)
+            off_counts = [sum(a ^ b for a, b in zip(e1, e2)) for e1, e2 in zip(r1_list, r2_list)]
+            for pref_idx in range(4):
+                check(off_counts[2 * pref_idx] == off_counts[2 * pref_idx + 1], "w2 independence")
+            off_w = sum(1 for d_off in off_counts if d_off > 0)
+            on_w = sum(1 for d_off in off_counts if d_off < 3)
+            if off_w < min_off_words:
+                min_off_words = off_w
+            if on_w < min_on_words:
+                min_on_words = on_w
+            rate = Fraction(sum(off_counts), 24)
+            if rate < min_fair_off:
+                min_fair_off = rate
+            if rate > max_fair_off:
+                max_fair_off = rate
     check(hist_35 == Counter({1: 896, 2: 128}) and max_v2_35 == 1, "Lemma 2.3 histogram")
+    check(min_off_words == 2 and min_on_words == 2, "Theorem 2.8 witness word counts")
+    check(min_fair_off == Fraction(1, 12) and max_fair_off == Fraction(11, 12), "Theorem 2.8 fair off-diag range")
+
+    # Proposition 2.4(2) non-multiplicativity witnesses:
+    # (a) Fair input at (0,1,0,1), r=4 (M=4), freq (1,1): E[Z_2] == 0 at n=6 while E[Z_3] == (1+3i)/128 != 0 at n=9
+    z_moments = {}
+    for n in (3, 6, 9):
+        re_num = 0
+        im_num = 0
+        for x in range(1 << n):
+            bits = tuple((x >> i) & 1 for i in range(n))
+            res = (sum(run(THREE, bits)[0]) + sum(run(FIVE, bits)[0])) & 3
+            if res == 0:
+                re_num += 1
+            elif res == 1:
+                im_num += 1
+            elif res == 2:
+                re_num -= 1
+            else:
+                im_num -= 1
+        den = 1 << n
+        z_moments[n] = (Fraction(re_num, den), Fraction(im_num, den))
+    check(z_moments[3] == (Fraction(1, 4), Fraction(-1, 4)), "Z_1 fair moment")
+    check(z_moments[6] == (Fraction(0, 1), Fraction(0, 1)), "Z_2 fair moment vanishes")
+    check(z_moments[9] == (Fraction(1, 128), Fraction(3, 128)), "Z_3 fair moment rebounds")
+    # (b) Gibbs-tilt integer inequality 6 * 127^256 < 128^256
+    check(6 * (127 ** 256) < (128 ** 256), "Gibbs-tilt integer bound")
+
     # Spot-check full midpoint + determinant verifier on boundary states
     for st in ((0, 1, 0, 1), (0, 1, 2, 5), (7, 7, 5, 3)):
         md, mv = certify_state_det(3, 1, 5, 1, st, 3)
         check(md in (1, 2) and mv <= 1, "spot det")
     reject("collinear state", certify_state_det, 5, 1, 5, -1, (0, 1, 0, -1), 3)
 
-    # Additional distinct multiplier pairs & reflected reachable-coset certificate
+    # Additional distinct multiplier pairs & reflected invariant slope-coset certificate
     summary = []
     for (a1, c1), (a2, c2), prec, restrict_coset3 in (
         ((3, 1), (-3, 1), 3, False),
@@ -275,7 +324,7 @@ def check_determinant_certificates():
                     max_v = mv
         summary.append(f"({a1},{c1})x({a2},{c2})@k={prec}:{total}:v2<={max_v}")
 
-    # Confirm all-state failure count on (3,1)x(3,-1) at k=4 is exactly the 64 anti-diagonal states (C, M, -C, -M) mod 16
+    # Confirm all-state failure count on (3,1)x(3,-1) at k=4 is exactly the 128 anti-diagonal states (C, M, -C, -M) mod 16
     u16 = tuple(range(1, 16, 2))
     w16 = tuple(words(4))
     t3_pos = {(c0, m): [sum(run((3, 1, c0, m), w)[0]) for w in w16] for c0 in range(16) for m in u16}
@@ -291,7 +340,9 @@ def check_determinant_certificates():
     expected_anti = [(c1, m1, (-c1) % 16, (-m1) % 16) for c1 in range(16) for m1 in u16]
     check(sorted(anti_collinear) == sorted(expected_anti) and len(anti_collinear) == 128, "anti-diagonal locus")
 
-    print(f"det_3x5_mod8 states=1024 min_det={{1:896,2:128}} max_v2=1 anti_diag_mod16={len(anti_collinear)}")
+    print("det_3x5_mod8 states=1024 min_det={1:896,2:128} max_v2=1 "
+          "off_diag_fair=[1/12,11/12] Z2=0_Z3=(1+3i)/128 "
+          f"anti_diag_mod16={len(anti_collinear)}")
     print("det_general " + " ".join(summary))
 
 
@@ -464,7 +515,16 @@ def check_controls_and_classification():
             check(walsh_avg_pair(e1, e2, (1,), (1,)) == 1, "scaled chi11 == 1")
             check((0, 1) not in zip(e1, e2) and (1, 0) not in zip(e1, e2), "off-diagonal absent")
 
-    # 2. Global bitwise complementation at a=1 vs impossibility at |a|>=3 (Proposition 1.2)
+    # 2. Global bitwise complementation at a=1: c_{0,2} = lam * (c_{0,1} - c_1) (Controls Prop. 1.2)
+    for c1, c0_1, m1, lam in ((-1, 0, 1, 1), (1, 2, 1, -1), (3, -1, 1, 3)):
+        q1 = (1, c1, c0_1, m1)
+        q2 = (1, -lam * c1, lam * (c0_1 - c1), lam * m1)
+        for bits in words(6):
+            e1 = run(q1, bits)[0]
+            e2 = run(q2, bits)[0]
+            check(e2 == tuple(1 - x for x in e1), "a=1 complementation formula")
+    # Confirm wrong offset sign lam*(c_{0,1} + c_1) at (1,-1,0,1), lam=1 gives (1,1,-1,1), failing on 00
+    check(run((1, 1, -1, 1), (0, 0))[0] == (1, 0), "wrong sign fails complementation")
     for bits in words(8):
         e_id = run((1, -1, 0, 1), bits)[0]
         e_comp = run((1, 1, 1, 1), bits)[0]
@@ -498,7 +558,18 @@ def check_controls_and_classification():
             check(e1[3:] == e2[3:], "001 suffix coalescence")
         if f1 == f2:
             coalesced_r10 += 1
-    check(coalesced_r10 >= 128, "positive-measure coalescence")
+    check(coalesced_r10 == 351, "step-10 coalescence count")
+    coalesced_r13 = 0
+    intercept_eq_r13 = 0
+    for x in range(1 << 13):
+        bits = tuple((x >> i) & 1 for i in range(13))
+        _, f1 = run(THREE, bits)
+        _, f2 = run(COALESCING_THREE, bits)
+        if f1 == f2:
+            coalesced_r13 += 1
+        if f1[2] == f2[2]:
+            intercept_eq_r13 += 1
+    check(coalesced_r13 == 3012 and intercept_eq_r13 == 3017, "step-13 full vs intercept coalescence")
 
     # 5. Tier IV same-coset non-power slope: (3,1,0,1) vs (3,1,0,11) hitting mod-16 and mod-32 diagonals
     diag_mod16_hits = 0
@@ -510,8 +581,16 @@ def check_controls_and_classification():
         if (f1[2] % 16, f1[3] % 16) == (f2[2] % 16, f2[3] % 16):
             diag_mod16_hits += 1
     check(diag_mod16_hits == 89, "Tier IV mod-16 hit count")
+    diag_mod32_hits = 0
+    for x in range(1 << 15):
+        bits = tuple((x >> i) & 1 for i in range(15))
+        _, f1 = run(THREE, bits)
+        _, f2 = run(SAME_COSET_ELEVEN, bits)
+        if (f1[2] % 32, f1[3] % 32) == (f2[2] % 32, f2[3] % 32):
+            diag_mod32_hits += 1
+    check(diag_mod32_hits == 48, "Tier IV mod-32 hit count")
     # Explicit 15-bit witness x = 929 reaching (188, 6561) and (6140, 216513) == (28, 1) mod 32,
-    # where E1 == E2 on all 32 5-bit continuations so level j = 5 (tolerance 1/5 < 1/4) fails identically!
+    # where E1 == E2 on all 32 5-bit continuations so level j = 5 (tolerance 1/5 < 1/4) fails on length 5
     w15_929 = tuple((929 >> i) & 1 for i in range(15))
     _, f1_929 = run(THREE, w15_929)
     _, f2_929 = run(SAME_COSET_ELEVEN, w15_929)
@@ -522,7 +601,7 @@ def check_controls_and_classification():
         p1 = run(f1_929, w5)[0]
         p2 = run(f2_929, w5)[0]
         check(p1 == p2, "mod-32 diagonal forces 5-bit equality")
-        check(not passes_joint_fast(w5, p1, p2, 5), "level-5 blocked on reachable Tier IV state")
+        check(not passes_joint_fast(w5, p1, p2, 5), "level-5 blocked on length 5 at Tier IV witness")
 
     # 6. Bounded-state |a|=1 and post-word offset controls
     for bits in words(6):
@@ -533,7 +612,8 @@ def check_controls_and_classification():
         check(direct((5, 1, -xb, 1), bits)[0] == (0,) * 6, "post-word offset 5")
 
     print(f"controls scaled, a=1_complement, delay_w1={dict(sorted(w1_delayed.items()))}, "
-          f"coalesced_r10={coalesced_r10}/1024, tier4_mod16={diag_mod16_hits}/8192 "
+          f"coalesced_r10={coalesced_r10}/1024, coalesced_r13={coalesced_r13}/8192(c_eq={intercept_eq_r13}), "
+          f"tier4_mod16={diag_mod16_hits}/8192, tier4_mod32={diag_mod32_hits}/32768 "
           "witness15=929->mod32(28,1)")
 
 
@@ -716,14 +796,14 @@ def check_joint_editing_and_recovery():
           "9-bit joint collision states")
     print("unreserved_collision 000000000 & 000000001 -> B=E3=E5=000000001 states=((3,1,2,3),(5,1,3,5))")
 
-    # 4. Forced-header joint editing, dual-state carry, prefix deadlines, and negative parameter controls
+    # 4. Forced-header joint editing, dual-state carry, prefix deadlines, symmetries, and decoder negative tests
     configs = (
         ("B1_default", THREE, FIVE, 0, (0, 1) * 2048),
         ("B1_shifted", (3, 1, -5, 3), (5, -1, 7, -3), 3, tuple(i.bit_count() & 1 for i in range(4096))),
         ("Tier2_reflected", THREE, REFLECTED_THREE, 2, tuple(i.bit_count() & 1 for i in range(4096))),
     )
     rejected = set()
-    wrong_param_failures = 0
+    wrong_offset_trials = 0
     for tag, q1, q2, protected, source in configs:
         bits, e1, e2, f1, f2, headers = encode_joint(source, q1, q2, protected, 5)
         n = len(bits)
@@ -732,6 +812,16 @@ def check_joint_editing_and_recovery():
         check(any(h for _, _, h, _, _ in headers), "nontrivial edits")
         # Confirm all 4 paired symbols occur in (E1, E2)
         check(set(zip(e1, e2)) == {(0, 0), (0, 1), (1, 0), (1, 1)}, "all 4 paired bits")
+        # Verify odd-unit scaling invariance (lam = 3 on Q1, lam = -1 on Q2) and P in {0, 1} startup symmetry
+        q1_scaled = (q1[0], 3 * q1[1], 3 * q1[2], 3 * q1[3])
+        q2_scaled = (q2[0], -q2[1], -q2[2], -q2[3])
+        check(decode_from_designated(e1, q1_scaled, protected) == source[:committed_len],
+              "scaled designated decode")
+        check(decode_from_partner(e2, q1_scaled, q2_scaled, protected) == source[:committed_len],
+              "scaled partner decode")
+        if protected == 0:
+            check(encode_joint(source, q1, q2, 1, 5)[:3] == (bits, e1, e2), "P=0/1 startup symmetry")
+            check(decode_from_designated(e1, q1, 1) == source[:committed_len], "P=0/1 designated decode")
         # Every prefix cut deadline check from BOTH designated E1 and partner E2
         for cut in range(n + 1):
             target = min(cut, max(protected, 1))
@@ -743,7 +833,7 @@ def check_joint_editing_and_recovery():
             rec1 = decode_from_designated(e1[:cut], q1, protected)
             rec2 = decode_from_partner(e2[:cut], q1, q2, protected)
             check(rec1 == source[:target] and rec2 == source[:target], "prefix deadline")
-        # Negative controls when decoding from partner E2 with wrong Q1 or wrong Q2
+        # Negative tests of decode_from_partner when given perturbed offsets c_{0,1}+1 or c_{0,2}+1
         for bad_q1, bad_q2 in (((q1[0], q1[1], q1[2] + 1, q1[3]), q2),
                                (q1, (q2[0], q2[1], q2[2] + 1, q2[3]))):
             failed_as_expected = False
@@ -753,8 +843,8 @@ def check_joint_editing_and_recovery():
                     failed_as_expected = True
             except ValueError:
                 failed_as_expected = True
-            check(failed_as_expected, "missing decoder parameter control")
-            wrong_param_failures += 1
+            check(failed_as_expected, "decoder perturbed-offset negative test")
+            wrong_offset_trials += 1
         # Corrupt header count and rank rejections
         for end, size, h, w, d in headers:
             for label, pos, width, limit in (
@@ -769,8 +859,9 @@ def check_joint_editing_and_recovery():
         print(f"{tag} P={protected} n={n} decoded={committed_len} "
               f"weights={[x[2] for x in headers]} J=({sum(e1)},{sum(e2)}) "
               f"sha256={digest[:24]}")
-    check(rejected == {"count", "rank"} and wrong_param_failures == 6, "header & param rejections")
-    print("all_prefix_deadlines_both_records=OK wrong_param_controls=6 corrupt_count_rank=rejected")
+    check(rejected == {"count", "rank"} and wrong_offset_trials == 6, "header & decoder rejections")
+    print("all_prefix_deadlines_both_records=OK symmetries=OK "
+          "perturbed_offset_decoder_tests=6 corrupt_count_rank=rejected")
 
 
 if __name__ == "__main__":

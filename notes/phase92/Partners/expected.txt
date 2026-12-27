@@ -1,12 +1,12 @@
 coupled_cuts=378 unequal_J=262 flips_3dir=1134 corrupt_cuts=5 rejected
-det_3x5_mod8 states=1024 min_det={1:896,2:128} max_v2=1 anti_diag_mod16=128
+det_3x5_mod8 states=1024 min_det={1:896,2:128} max_v2=1 off_diag_fair=[1/12,11/12] Z2=0_Z3=(1+3i)/128 anti_diag_mod16=128
 det_general (3,1)x(-3,1)@k=3:1024:v2<=1 (3,1)x(9,1)@k=3:1024:v2<=1 (5,1)x(7,1)@k=3:1024:v2<=1 (3,1)x(7,1)@k=4:16384:v2<=0 (3,1)x(3,-1)@k=4:4096:v2<=0
 walsh_inventory l=1:mixed_pair=1,mixed_triple=2 l=2:mixed_pair=9,mixed_triple=36 l=3:mixed_pair=49,mixed_triple=392
 fair_chi11 r=2:1/2 r=4:1/4 r=6:7/48 r=8:21/256 r=10:21/320 lag1_r10=0/1 max_w2_mixed_r8=67/112
-controls scaled, a=1_complement, delay_w1={(0, 0): 2816, (0, 1): 2304, (1, 0): 2816, (1, 1): 2304}, coalesced_r10=351/1024, tier4_mod16=89/8192 witness15=929->mod32(28,1)
+controls scaled, a=1_complement, delay_w1={(0, 0): 2816, (0, 1): 2304, (1, 0): 2816, (1, 1): 2304}, coalesced_r10=351/1024, coalesced_r13=3012/8192(c_eq=3017), tier4_mod16=89/8192, tier4_mod32=48/32768 witness15=929->mod32(28,1)
 joint_predicate_oracle=4292 Cert_joint(4,2)=16384/16384 OK empty_table rejected
 unreserved_collision 000000000 & 000000001 -> B=E3=E5=000000001 states=((3,1,2,3),(5,1,3,5))
 B1_default P=0 n=188 decoded=116 weights=[0, 0, 2, 5, 14] J=(94,94) sha256=30d50ed82b606a2033b91f7b
 B1_shifted P=3 n=383 decoded=257 weights=[0, 1, 6, 11, 15] J=(207,205) sha256=d8e195c280c0b3ddeff5f4a7
 Tier2_reflected P=2 n=353 decoded=239 weights=[0, 1, 4, 10, 13] J=(176,190) sha256=906b4f4b305c358cff459417
-all_prefix_deadlines_both_records=OK wrong_param_controls=6 corrupt_count_rank=rejected
+all_prefix_deadlines_both_records=OK symmetries=OK perturbed_offset_decoder_tests=6 corrupt_count_rank=rejected
