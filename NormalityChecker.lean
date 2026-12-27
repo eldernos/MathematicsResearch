@@ -350,3 +350,5 @@ public import NormalityChecker.Phase92FieldBridge
 public import NormalityChecker.Phase92FieldBudget
 public import NormalityChecker.Phase92FieldSpec
 public import NormalityChecker.Phase92FieldTheorem
+public import NormalityChecker.Phase93RangeCore
+public import NormalityChecker.Phase93RangeTransfer

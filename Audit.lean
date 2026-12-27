@@ -3208,7 +3208,9 @@ run_cmd do
     `NormalityChecker.Phase92FieldBridge,
     `NormalityChecker.Phase92FieldBudget,
     `NormalityChecker.Phase92FieldSpec,
-    `NormalityChecker.Phase92FieldTheorem]
+    `NormalityChecker.Phase92FieldTheorem,
+    `NormalityChecker.Phase93RangeCore,
+    `NormalityChecker.Phase93RangeTransfer]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
@@ -3220,7 +3222,7 @@ run_cmd do
         throwError "Unexpected dependency for {n}: {axs}"
     added := added + names.size
     logInfo m!"Checked {names.size} declarations in {m}."
-  logInfo m!"Phases 73–92: {added} declarations including generated names."
+  logInfo m!"Phases 73–93: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]

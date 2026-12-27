@@ -159,6 +159,8 @@ modules = [
   "IntrinsicDiscovery", "ArithmeticBalance", "DiscoveryIntegration", "LambertDivisibilitySpectrum", "LambertActualDigits", "LambertPairSeparation",
   "Phase91CollatzCut",
   "Phase92Converse",
+  "Phase93RangeCore",
+  "Phase93RangeTransfer",
 ]
 
 [certificates]

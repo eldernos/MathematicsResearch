@@ -291,6 +291,8 @@ roots = [
   "NormalityChecker.Phase92FieldBudget",
   "NormalityChecker.Phase92FieldSpec",
   "NormalityChecker.Phase92FieldTheorem",
+  "NormalityChecker.Phase93RangeCore",
+  "NormalityChecker.Phase93RangeTransfer",
 ]
 
 [[lean_lib]]

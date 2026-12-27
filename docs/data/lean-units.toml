@@ -130,6 +130,8 @@ modules = [
   "Phase92FieldBudget",
   "Phase92FieldSpec",
   "Phase92FieldTheorem",
+  "Phase93RangeCore",
+  "Phase93RangeTransfer",
 ]
 
 [[unit]]
