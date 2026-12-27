@@ -1,0 +1,3 @@
+incompatible 01 10 | positive tables 192 slots 5376 bad slots 584
+fixture 256 x 57 cuts | ends 17 35 56 | rejected range unused
+scheduled ends 3 8 16 28 45 66 93 owed 18

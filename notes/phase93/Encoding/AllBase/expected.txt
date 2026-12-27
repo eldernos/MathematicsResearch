@@ -1,0 +1,4 @@
+wraps 248 peak density 16/9
+intervals 13824 ambiguous 2810
+ternary accepted with ambiguity 90 rejected 103
+no pair at 1 | masks at 3/2 00000 01011 00000 01011 cuts 896 minimum mass 1/2 corruptions rejected
