@@ -1,0 +1,105 @@
+"""Compare immutable Git trees for Phase 93. Run from the repository root with Python 3.11+."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+import subprocess
+import tomllib
+
+
+MAIN = "c4cac31130434e490ffc1970884824e136cd8652"
+RECEIPT_89 = "d5dc80de1f326dd239d5dbde65f5d08aabc14926"
+RECEIPT_90 = "839efdb8fcbd9fd18d306e78540d074de41e467d"
+RECEIPT_91 = "9277b2668e0ea0101f9d2a98731a38f44b11def0"
+RECEIPT_92 = "f7d960d003a24743be47155681524e452f19a5de"
+DISPATCH_93 = "3072f0828fbd036f84fd2870eabb5c00796429d4"
+ROSTERS = {
+    "classical-constants": ("constant", 50),
+    "arithmetic-families": ("family", 27),
+    "open-problems": ("problem", 15),
+    "occurrence-benchmarks": ("occurrence", 28),
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args]).decode("utf-8").strip()
+
+
+def indexed(rows):
+    records = {r["id"]: r for r in rows}
+    if len(records) != len(rows):
+        raise ValueError("duplicate ID")
+    return records
+
+
+def fingerprint(data):
+    return hashlib.sha256(json.dumps(data, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def inventory(pin):
+    def read(path):
+        return git("show", f"{pin}:{path}")
+
+    paths = git("ls-tree", "-r", "--name-only", pin, "docs/registry", "NormalityChecker").splitlines()
+    results = indexed([r for path in paths if path.endswith(".toml")
+                       for r in tomllib.loads(read(path)).get("result", [])])
+    barriers = indexed(tomllib.loads(read("docs/atlas/barriers.toml"))["barrier"])
+    benchmarks = {}
+    for filename, (kind, size) in ROSTERS.items():
+        rows = indexed(tomllib.loads(read(f"docs/benchmarks/{filename}.toml"))[kind])
+        if len(rows) != size or benchmarks.keys() & rows.keys():
+            raise ValueError(f"roster mismatch: {kind}")
+        benchmarks.update(rows)
+    modules = [path for path in paths if path.endswith(".lean") and path.startswith("NormalityChecker/")]
+    declarations = json.loads(read("docs/data/declarations.json"))
+    summary = dict(commit=pin, tree=git("rev-parse", pin + "^{tree}"),
+                   results=len(results), barriers=len(barriers), modules=len(modules),
+                   declarations=len(declarations), families=Counter(k.split("-")[0] for k in results),
+                   statuses=Counter(v["status"] for v in results.values()),
+                   blurbs=sum(bool(v.get("blurb", "").strip()) for v in results.values()),
+                   roster_counts=Counter(k.split("-")[0] for k in benchmarks),
+                   roster_sha256=fingerprint(sorted(benchmarks)),
+                   benchmark_records_sha256=fingerprint(benchmarks),
+                   result_ids_sha256=fingerprint(sorted(results)),
+                   lean=read("lean-toolchain"), lake_manifest_blob=git("rev-parse", pin + ":lake-manifest.json"))
+    return summary, results, barriers, benchmarks
+
+
+def difference(base, target):
+    _, old, barriers, roster = base
+    _, new, now, after = target
+    if set(roster) != set(after) or old.keys() - new.keys() or barriers.keys() - now.keys():
+        raise ValueError("roster changed or permanent identifier missing")
+    changes = {k: sorted(f for f in roster[k].keys() | after[k].keys()
+                         if roster[k].get(f) != after[k].get(f)) for k in roster}
+    return dict(added_results=sorted(new.keys() - old.keys()), added_barriers=sorted(now.keys() - barriers.keys()),
+                changed_benchmark_fields={k: v for k, v in changes.items() if v},
+                changed_result_statuses=sorted(k for k in old if old[k]["status"] != new[k]["status"]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", help="also compare this descendant of dispatch")
+    args = parser.parse_args()
+    if git("rev-parse", DISPATCH_93 + "^") != RECEIPT_92:
+        raise ValueError("dispatch ancestry mismatch")
+    a, b89, b90, b91, b92, c = map(inventory, [MAIN, RECEIPT_89, RECEIPT_90, RECEIPT_91, RECEIPT_92, DISPATCH_93])
+    if [c[0][k] for k in ("results", "barriers", "declarations")] != [966, 359, 6698]:
+        raise ValueError("dispatch count mismatch")
+    if b92[1:] != c[1:]:
+        raise ValueError("dispatch changed results, barriers or benchmark records")
+    out = dict(main=a[0], phase89=b89[0], phase90=b90[0], phase91=b91[0], phase92=b92[0], dispatch=c[0],
+               main_to_dispatch=difference(a, c),
+               receipt92_to_dispatch=difference(b92, c))
+    if args.candidate:
+        pin = git("rev-parse", "--verify", "--end-of-options", args.candidate + "^{commit}")
+        if git("merge-base", DISPATCH_93, pin) != DISPATCH_93:
+            raise ValueError("candidate does not descend from dispatch")
+        candidate = inventory(pin)
+        out.update(candidate=candidate[0], dispatch_to_candidate=difference(c, candidate),
+                   main_to_candidate=difference(a, candidate))
+    print(json.dumps(out, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
