@@ -1,6 +1,7 @@
 """Exact zero-float verifier for Phase 92 Package D (Binary Champernowne cross-piece ties).
 
 No floating-point arithmetic, no removable assertions, stdlib only.
+Finite checks certify only their tested finite inputs and do not supply a universal proof.
 Run in both `python -I -B` and `python -I -B -O` and compare stdout byte-for-byte
 with `expected.txt`.
 """
@@ -226,8 +227,10 @@ def check_02_breakpoints_and_congruences():
                 need(b.numerator % 2 == 1, "preperiodic odd num")
             else:
                 need(b.denominator == d, "cyclic denom")
-        # Verify B*q*L_r == P*a (mod d) and B*q*(-Delta beta) == |S_cyc|*a (mod d)
-        # Note: for giant P (t4, t5), compute B mod d == 0 and avoid materializing 2^P
+        # Verify B*q*L_r == P*a (mod d) and B*q*(-Delta beta) == |S_cyc|*a (mod d).
+        # sweep_pieces constructs exact weights using B = 2^P - 1 for all 6 cuts (P <= 58);
+        # run the O(K^2) all-pairs check on the 4 cuts with P <= 20, and a per-residue
+        # modular check on the 2 larger cuts (t4: P=51, t5: P=58).
         if P <= 20:
             B = (1 << P) - 1
             for r in range(len(pieces)):
@@ -257,11 +260,11 @@ def check_02_breakpoints_and_congruences():
                     need(nb_int.numerator % d == (c_cyc * a) % d, "Bqdb mod d")
                     need(nb_int.numerator % 2 == c_pre % 2, "Bqdb preperiodic parity")
         else:
-            # Avoid materializing 2^P for P=51,58 by modular check directly on orbit
+            # Per-residue modular check on the orbit for t4 (P=51) and t5 (P=58)
             xs, _ = orbit(t)
             need(all((2 * (xs[p + ell].numerator * pow(2, P - ell - 1, d))) % d == a % d for ell in range(P)),
                  "cyclic congruence mod d")
-    print("[CHECK 02] Breakpoint disjointness, barycenters, BqL/Bq(-db) mod d & mod-2 parity verified (6 cuts)")
+    print("[CHECK 02] Orbit/disjointness/weights (6 cuts); all-pairs barycenter & mod-d/mod-2 (4 cuts, P<=20); residue mod-d (t4,t5)")
 
 
 def check_03_twin_stress_test():
@@ -281,26 +284,33 @@ def check_03_twin_stress_test():
     C0 = A0_val - (pieces[0][2] * z0 + pieces[0][3])
     C1 = A1_val - (pieces[1][2] * z1 + pieces[1][3])
     need(C0 == F(16, 21) and C1 == F(16, 21), "twin C values")
-    # Single kink at L_theta = 0 in (-10/9, 2/9)
-    L_theta = F(0)
-    need(pieces[0][2] < L_theta < pieces[1][2], "twin kink location")
+    # Endpoint supporting lines C0 + L*z0 and C1 + L*z1 intersect at L_int = 0 with value 16/21;
+    # this gives an exact secant identity, NOT a single-kink shape of G_{1/3}.
+    L_int = F(0)
+    need(pieces[0][2] < L_int < pieces[1][2], "twin intersection location")
     G0 = C0 + pieces[0][2] * z0
     G1 = C1 + pieces[1][2] * z1
     dL01 = pieces[1][2] - pieces[0][2]
     neg_db01 = -(pieces[1][3] - pieces[0][3])
     need(G1 - G0 == neg_db01, "twin tie eq")
     need((G1 - G0) * F(1, dL01) == F(1, 3), "twin secant slope")
-    lam = (pieces[1][2] - L_theta) * F(1, dL01)
-    need(lam == F(1, 6) and (1 - lam) * z0 + lam * z1 == F(1, 3), "twin convex comb")
-    # Exact modulo-d congruence at t=1/3: d=3, P=2, Q=3, |S_cyc|=1, jump=2/7=(2^1*1)/(2^3-1)
+    lam = (pieces[1][2] - L_int) * F(1, dL01)
+    need(lam == F(1, 6) and (1 - lam) * z0 + lam * z1 == F(1, 3), "twin secant identity")
+    # Exact z = 2/5 control refuting a single-kink V-shape at L = 0:
+    # orbit 2/5 -> 4/5 -> 3/5 -> 1/5 has costs (8, 2, 6, 4)/15 and C(1/3, 2/5) = 176/225 > 16/21.
+    ys_25, p_25 = orbit(F(2, 5))
+    need(p_25 == 0 and ys_25 == [F(2, 5), F(4, 5), F(3, 5), F(1, 5)], "2/5 orbit")
+    costs_25 = [eval_c_t(t, y) for y in ys_25]
+    need(costs_25 == [F(8, 15), F(2, 15), F(6, 15), F(4, 15)], "2/5 costs")
+    C_25 = sum((c * F(1, 1 << i) for i, c in enumerate(costs_25)), F(0)) * F(16, 15)
+    need(C_25 == F(176, 225) and C_25 == F(16, 21) + F(32, 1575) and C_25 > C0, "2/5 exceeds two-line intersection")
+    # Arithmetic metadata at t=1/3 (outside I; I-localized Theorems 1-4 do not apply here)
     Q = add_ord_h_mod2(t)
-    need(Q == 3, "twin Q")
-    need((1 * ((1 << Q) - 1)) % 3 == (P * 2 * 1) % 3, "twin mod d congruence")
-    # Check 2-adic escape at t=1/3 (outside I): v2(-db)=2, v2(dL*z0)=3, v2((L1-Ltheta)*(z1-z0))=2
+    need(Q == 3 and math.gcd(3, P) == 1, "twin Q and coprimality")
     need(odd_part_and_v2(neg_db01.numerator)[1] == 2, "twin v2 db")
     need(odd_part_and_v2((dL01 * z0).numerator)[1] == 3, "twin v2 dLz0")
-    need(odd_part_and_v2(((pieces[1][2] - L_theta) * (z1 - z0)).numerator)[1] == 2, "twin v2 kink")
-    # Same-sign positive drifts (not a local minimum)
+    need(odd_part_and_v2((neg_db01 - dL01 * z0).numerator)[1] == 2, "twin v2 diff")
+    # Same-sign positive drifts (not a local minimum under Theorem 5)
     d_z0 = z0 - F(pieces[0][4], P)
     d_z1 = z1 - F(pieces[1][4], P)
     need(d_z0 == F(2, 7) and d_z1 == F(1, 14) and d_z0 > 0 and d_z1 > 0, "twin same-sign drifts")
@@ -312,7 +322,7 @@ def check_03_twin_stress_test():
     # Piece 2 score strictly below 4/9 at z=4/7 and z=2/3
     need(C1 + pieces[2][2] * z1 + pieces[2][3] == F(8, 21) < F(4, 9), "twin piece 2 at 4/7")
     need(eval_A_periodic(t, F(2, 3)) == F(8, 27) < F(4, 9), "twin piece 2 at 2/3")
-    print("[CHECK 03] Twin tie t=1/3: adjacent secant 1/3=(5/6)(2/7)+(1/6)(4/7), nonadj b02=4/9, mod-3 & v2 OK")
+    print("[CHECK 03] Twin tie t=1/3: secant 1/3=(5/6)(2/7)+(1/6)(4/7), 2/5 control C=176/225>16/21 (not 1-kink), b02=4/9 OK")
 
 
 def check_04_phase90_91_candidates_and_guards():
@@ -343,7 +353,8 @@ def check_04_phase90_91_candidates_and_guards():
         else:
             need(ZL > F(below, P), f"{name} positive drift")
 
-    # 62-period z4 branch counts and positive slope drift 62*t4 - 20 > 0
+    # 62-period z4 branch counts and positive slope drift 62*t4 - 20 > 0;
+    # GF-650 A1 independently rejects z4 as a maximizer at t4 (Theorem 1 assumes a minimizing cut).
     ys, pz = orbit(z4)
     need((pz, len(ys)) == (0, 62), "z4 period 62")
     counts = [0, 0, 0]
@@ -355,15 +366,14 @@ def check_04_phase90_91_candidates_and_guards():
         else:
             counts[2] += 1
     need(counts == [41, 20, 1] and 62 * t4 - 20 > 0, "z4 cost drift")
-    # z4 cannot be purely periodic of period Q(t4) since 62 != Q(t4)
     need(add_ord_h_mod2(t4) == 2 * t4.denominator and 62 < add_ord_h_mod2(t4), "z4 period mismatch")
 
-    # Preperiod/C-kink guard from Phase 90: t0=1/3, z0=1283/1536 has C-breakpoint 131/384 = 1/3 + 2^-7
+    # Preperiod/C-kink guard from Phase 90: t0=1/3, z0=1283/1536 has C-breakpoint 131/384 = 1/3 + 2^-7.
+    # Finite residual samples m = 3, 4, 5 (crossing 2^-7 between m=3 and m=4).
     t0, z0 = F(1, 3), F(1283, 1536)
     ys0, _ = orbit(z0)
     c_breaks = sorted({max(2 * y - 1, F(0)) for y in ys0})
     need(F(131, 384) in c_breaks and F(131, 384) - t0 == F(1, 128), "C-kink breakpoint")
-    # Jump in d-scaled residual between m=3 (d=2^-6 > 2^-7) and m=4 (d=2^-8 < 2^-7)
     def scaled_resid(m):
         d = F(1, 1 << (2 * m))
         H0 = eval_A_periodic(t0, z0) * F(1, 1 + t0)
@@ -372,13 +382,13 @@ def check_04_phase90_91_candidates_and_guards():
     r3, r4, r5 = scaled_resid(3), scaled_resid(4), scaled_resid(5)
     need(r3 == F(563, 4608) and r4 == F(-589, 4608) and r5 == r4, "C-kink jump")
 
-    # Wrap continuity guard: t in [0,1] continuous at z=1/2, out-of-domain t=5/4 discontinuous > 1/9
+    # Finite-truncation wrap diagnostics at z=1/2: 40-term partial sum at t=T, 10-term at t=5/4
     eps = F(1, 1 << 40)
     need(abs(eval_H_partial(T, F(1, 2) + eps, 40) - eval_H_partial(T, F(1, 2) - eps, 40)) < F(1, 1 << 30),
          "wrap continuity")
     jump_ood = abs(eval_H_partial(F(5, 4), F(1, 2) + eps, 10) - eval_H_partial(F(5, 4), F(1, 2) - eps, 10))
     need(jump_ood > F(1, 10), "out-of-domain wrap jump")
-    print("[CHECK 04] Stress tests T/t5/t4 (bracketing d<0,d<0,d>0), z4 62-period, C-kink & wrap guards OK")
+    print("[CHECK 04] Stress cuts T/t5/t4 (local min in (t5,t4): d<0,d<0,d>0), z4 A1-drift, C-kink (m=3..5) & finite wrap guards OK")
 
 
 def trace_merge(t, lam, path):
@@ -407,26 +417,42 @@ def check_backward_budget(n_back, sync_steps, margin):
     need(F(1, 1 << 36) + (n_back + sync_steps + 3) * E < margin, "backward budget")
 
 
-def check_death_22(t, x21_shift=F(0)):
+def check_death_22(t, y_shift=F(0)):
+    """Verify the 21-step unique backward chain from L0 - 2 + y_shift to x21 and step-22 emptiness."""
     h = 1 + t
     a, b = thresholds(t)
+    u_lo, u_hi = a + h - 4, a + h
     gap_lo = b + h - 4
     gap_hi = a + 2 * h - 4
-    x21 = L0 + 5 - 21 * t + x21_shift
-    # Also check all 21 unique backward steps from L0 - 2 stay strictly inside their branch intervals
-    # Path from depth 21 forward to depth 0 is (0, 0, 4) * 7
-    cur = x21
+    margin_step = F(1, 1000)
+    margin_gap = F(4, 1000)
+    # Backward from L0 - 2 + y_shift: reverse of (0, 0, 4)*7 is (4, 0, 0)*7.
+    # At every step check BOTH that the expected preimage lies strictly inside its branch interval
+    # AND that the other two candidate preimages lie strictly outside their branch intervals.
+    y = L0 - 2 + y_shift
     for _ in range(7):
-        need(a + h - 4 + F(1, 1000) < cur < a - F(1, 1000), "death step 0a")
-        cur = cur + h
-        need(a + h - 4 + F(1, 1000) < cur < a - F(1, 1000), "death step 0b")
-        cur = cur + h
-        need(a + F(1, 1000) < cur < b - F(1, 1000), "death step 4")
-        cur = cur + h - 4
-    need(cur == L0 - 2 + x21_shift, "death endpoint")
-    # Margin > 4/1000 >> 2^-36 + 25*E
-    need(gap_lo + F(4, 1000) < x21 < gap_hi - F(4, 1000), "death gap margin")
-    need(F(1, 1 << 36) + 25 * E < F(1, 1000), "death perturbation budget")
+        for expected_k in (4, 0, 0):
+            cands = (
+                (0, y - h, u_lo, a),
+                (4, y - h + 4, a, b),
+                (2, y - h + 2, b, u_hi),
+            )
+            next_y = None
+            for k, c, lo, hi in cands:
+                if k == expected_k:
+                    need(lo + margin_step < c < hi - margin_step, "death unique preimage")
+                    next_y = c
+                else:
+                    need(max(lo - c, c - hi) > margin_step, "death excluded preimage")
+            y = next_y
+    x21 = L0 + 5 - 21 * t + y_shift
+    need(y == x21, "death endpoint")
+    # Step 22: x21 lies in the empty image gap (gap_lo, gap_hi) with margin > 4/1000,
+    # and all three candidate preimages lie strictly outside their branch intervals.
+    need(gap_lo + margin_gap < x21 < gap_hi - margin_gap, "death gap margin")
+    for c, lo, hi in ((x21 - h, u_lo, a), (x21 - h + 4, a, b), (x21 - h + 2, b, u_hi)):
+        need(max(lo - c, c - hi) > margin_gap, "death step 22 empty")
+    need(F(1, 1 << 36) + 25 * E < margin_step, "death perturbation budget")
 
 
 def check_05_two_sided_rigidity():
@@ -451,12 +477,13 @@ def check_05_two_sided_rigidity():
         need(A0 < a < A1 and B0 < b < B1, "threshold brackets")
         check_merge_exact(t, a, ALPHA_WORDS, M_ALPHA)
         check_merge_exact(t, b, BETA_WORDS, M_BETA)
-        # Verify 40-step synchronization arcs (-0.90, -0.55) and (1.10, 1.45) strictly inside branches of U_t
+        # Verify 40-step synchronization arcs (-0.90, -0.55) and (1.10, 1.45) strictly inside branches of U_t,
+        # excluding any third lift throughout the arc (-0.55 - 2 < u_lo and u_hi < 1.10 + 2).
         h = 1 + t
         u_lo, u_hi = a + h - 4, a + h
-        need(F(-90, 100) - 2 < u_lo < F(-90, 100) < F(-55, 100) < a, "sync lower lift")
+        need(F(-55, 100) - 2 < u_lo < F(-90, 100) < F(-55, 100) < a, "sync lower lift")
         need(b < F(110, 100) < F(145, 100) < u_hi < F(110, 100) + 2, "sync upper lift")
-        # Corroborating 22-step backward death of L - 2 throughout I
+        # Corroborating 22-step backward death of L - 2 throughout I (with inverse-uniqueness checks)
         check_death_22(t)
 
     # 40-step rotation gap < 7/20 = 0.35
@@ -512,14 +539,22 @@ def check_05_two_sided_rigidity():
     need((7 * (-k58) - 4) % (1 << 57) == 0, "w mod 2^57 == 4/7")
     need((7 * (-k58) - 4) % (1 << 58) != 0, "w mod 2^58 != 4/7")
 
-    # Verify backward budget N_BACK = N - 40 = 67,108,824
+    # Verify backward budget N_BACK = N - 40 = 67,108,824 and explicit variable budget N(delta) >= N, N(delta) < Q
     check_backward_budget(N_BACK, SYNC_BOUND, RHO)
+    need(E == F(549, 71494644084506624), "E exact")
+    need(SCALE == 127 * T.denominator, "SCALE = 127 * 520192")
+    rho_over_e = RHO * F(1, E)
+    rho_over_e_floor = rho_over_e.numerator // rho_over_e.denominator
+    need(rho_over_e_floor == 70963703 and rho_over_e_floor - 40 - 404 > N, "n0<=40 variable budget")
+    n41_val = 100 * RHO * (1 << 41)
+    n41_floor = n41_val.numerator // n41_val.denominator
+    need(n41_floor - 41 - 404 > N, "n0>=41 variable budget")
     # Verify double-exponent bound 2*N - R - 41 = 133,177,303 and q > 2^133177343
     exp_double = N + N_BACK - R - 1
     need(exp_double == 133177303, "double exponent")
     need((1 << 39) * E < F(1, 100), "n0 >= 39 so i_min >= 40")
     need(exp_double + 40 == 133177343, "q exponent")
-    print(f"[CHECK 05] Two-sided rigidity: N_back={N_BACK}, 4-boundary clr >= 36/{SCALE}, tail (100)^19 + break, 2-exp={exp_double}")
+    print(f"[CHECK 05] Two-sided rigidity: N_back={N_BACK}, var-budget & Q>N(d) OK, 4-boundary clr >= 36/{SCALE}, 2-exp={exp_double}")
 
 
 def check_preperiodic_parity(s_pre_count):
@@ -572,7 +607,8 @@ def check_mod_d_adjacent_cyclic(d, p, a_parity_odd, s_cyc_count):
 
 
 def check_06_2adic_and_mod_d_obstructions():
-    # 1. Verify exact backward cyclic digit identity c_{p+ell} == -d * sum_{j=1}^M b_{p+(ell-j mod P)} 2^(j-1) (mod 2^M)
+    # 1. Verify exact backward cyclic digit identity on 4 sample cuts for ell < min(P, 12), M = min(40, 2*P):
+    # c_{p+ell} == -d * sum_{j=1}^M b_{p+(ell-j mod P)} 2^(j-1) (mod 2^M)
     for t in (F(1, 3), F(13, 35), F(167809, 520192), periodic_bits("01010" * 2, "010101010" + "0101010" * 6)):
         d, p = odd_part_and_v2(t.denominator)
         xs, p_orb = orbit(t)
@@ -586,24 +622,45 @@ def check_06_2adic_and_mod_d_obstructions():
             need((c_val + d * s_bits) % (1 << M) == 0, "backward cyclic digit identity")
 
     # 2. Verify Theorem 4 positive controls:
-    # d=49 (7^2): P=21, gcd(d,P)=7, ord_7(2)=3. For p=0 (Q=49) and p=2 (Q=392), 3 does not divide Q -> 7 | |S_cyc|
+    # d=49 (7^2): P=21, gcd(d,P)=7, ord_7(2)=3 (odd factor). For p=0,2: 3 does not divide Q -> 7 | |S_cyc|
     check_mod_d_adjacent_cyclic(49, 0, True, 7)
     check_mod_d_adjacent_cyclic(49, 2, True, 7)
+    # Prime-power multiplicity control: d=343 (7^3), P=147, min(v_7(d), v_7(P))=2 -> 49 | |S_cyc| (not merely 7)
+    check_mod_d_adjacent_cyclic(343, 0, True, 49)
     # d=9 (3^2): P=6, gcd(d,P)=3, ord_3(2)=2. For p=0, a odd -> Q=9, 2 does not divide 9 -> 3 | |S_cyc|
     check_mod_d_adjacent_cyclic(9, 0, True, 3)
-    # Contrast: d=9, p=1 -> Q=36, 2 | 36 so 3 | (2^36 - 1), no obstruction to |S_cyc|=1!
+    # Contrast: d=9, p=1 -> Q=36, 2 | 36 so 3 | (2^36 - 1), no shared-prime obstruction to |S_cyc|=1
     need(((1 << 36) - 1) % 9 == 0, "d=9 p=1 divides 2^Q-1")
     check_mod_d_adjacent_cyclic(9, 1, True, 1)
-    # d=3 (t=1/3): gcd(3, 2) = 1, no obstruction to |S_cyc|=1!
+    # d=3 (t=1/3): gcd(3, 2) = 1, no shared-prime obstruction to |S_cyc|=1
     check_mod_d_adjacent_cyclic(3, 0, True, 1)
 
-    # 3. Verify Theorem 5 local-minimum cusp barrier sign check on synthetic opposite-drift vs same-drift pairs
-    # Opposite drifts: d(z_-) = -1/100 < 0 < +1/100 = d(z_+) -> BOTH delta>0 and delta<0 give positive leading rate
+    # 3. Non-Fermat, non-Wieferich r=641 control (refutes naive "non-Fermat => ord_r(2) not dividing Q"):
+    # 641 is prime (trial division through 25), divides F_5 = 2^32 + 1 so ord_641(2) = 64 (power of 2),
+    # and is non-Wieferich (2^640 mod 641^2 = 257683 != 1), so ord_{641^e}(2) = 64 * 641^(e-1).
+    r641 = 641
+    need(all(r641 % k != 0 for k in range(2, 26)), "641 prime")
+    need(pow(2, 32, r641) == r641 - 1 and mul_ord_2(r641) == 64, "ord_641(2) = 64")
+    need(pow(2, 640, r641 * r641) == 257683 and 257683 != 1, "641 non-Wieferich")
+    # Reduced example in I with e=5, p=5: Q = 64*d, so ord_641(2) = 64 | Q (even P | Q)
+    a641, d641_5 = 1117099111433081, r641 ** 5
+    q641_5 = 32 * d641_5
+    need(q641_5 == 3462901399654432 and math.gcd(a641, q641_5) == 1, "641^5 reduced")
+    t641 = F(a641, q641_5)
+    need(TL < t641 < TR, "t641 in I")
+    Q641_5 = add_ord_h_mod2(t641)
+    need(Q641_5 == 64 * d641_5 and Q641_5 % 64 == 0 and Q641_5 % (64 * (r641 ** 4)) == 0, "641^5 P|Q")
+    # Direct order-test check at d = 641^2: p=5 gives 64 | Q (no shared-prime obstruction),
+    # while p=4 (Q=32*641^2) and p=0 odd-a (Q=641^2) satisfy 64 not dividing Q -> 641 | |S_cyc|.
+    check_mod_d_adjacent_cyclic(r641 * r641, 5, True, 1)
+    check_mod_d_adjacent_cyclic(r641 * r641, 4, True, r641)
+    check_mod_d_adjacent_cyclic(r641 * r641, 0, True, r641)
+
+    # 4. Synthetic sign checks illustrating Theorem 5 opposite-drift vs same-drift rates (not a tie proof)
     d_neg, d_pos = F(-1, 100), F(1, 100)
     need(d_pos > 0 and (-d_neg) > 0, "cusp barrier both sides")
-    # Same drifts (t=1/3 twins): d(2/7)=2/7, d(4/7)=1/14 -> delta<0 lowers BOTH peaks
     need(F(2, 7) > 0 and F(1, 14) > 0 and min(F(2, 7), F(1, 14)) > 0, "same-sign descent")
-    print("[CHECK 06] Backward cyclic 2-adic identity, Theorem 4 mod-d controls & Theorem 5 cusp signs OK")
+    print("[CHECK 06] Backward cyclic 2-adic (4 cuts, ell<min(P,12), M=min(40,2P)), Thm 4 controls incl. r=641 & 7^3, synthetic cusp signs OK")
 
 
 def reject(label, fn, *args):
@@ -628,12 +685,17 @@ def check_07_negative_controls():
     reject("death gap margin", check_death_22, T, F(-1, 100))
     # 5. Corrupt preperiodic parity (adjacent preperiodic tie |S_pre| = 1)
     reject("odd preperiodic count", check_preperiodic_parity, 1)
-    # 6. Corrupt Theorem 4 adjacent cyclic tie at d=49, p=0 and p=2 (non-Fermat prime power)
+    # 6. Corrupt Theorem 4 adjacent cyclic tie at d=49, p=0 and p=2 (ord_7(2)=3 has odd factor)
     reject("mod-d cyclic obstruction", check_mod_d_adjacent_cyclic, 49, 0, True, 1)
     reject("mod-d cyclic obstruction", check_mod_d_adjacent_cyclic, 49, 2, True, 1)
-    # 7. Corrupt Theorem 4 adjacent cyclic tie at d=9, p=0, a odd
+    # 7. Corrupt Theorem 4 prime-power multiplicity at d=343=7^3 (radical 7 fails; 7^2=49 required)
+    reject("mod-d cyclic obstruction", check_mod_d_adjacent_cyclic, 343, 0, True, 7)
+    # 8. Corrupt Theorem 4 adjacent cyclic tie at d=9, p=0, a odd
     reject("mod-d cyclic obstruction", check_mod_d_adjacent_cyclic, 9, 0, True, 1)
-    print("[CHECK 07] Negative controls rejected 8/8")
+    # 9-10. Corrupt Theorem 4 adjacent cyclic tie at d=641^2 with p=4 (64 not dividing 32*641^2) and p=0 odd-a
+    reject("mod-d cyclic obstruction", check_mod_d_adjacent_cyclic, 641 * 641, 4, True, 1)
+    reject("mod-d cyclic obstruction", check_mod_d_adjacent_cyclic, 641 * 641, 0, True, 1)
+    print("[CHECK 07] Negative controls rejected 11/11")
 
 
 def main():
