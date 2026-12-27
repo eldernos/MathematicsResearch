@@ -1176,7 +1176,7 @@ Exact 16-digit binary Champernowne lower-limit enclosure below 1/3 (and kernel-v
 
 Binary Champernowne drift rigidity and 2^66068480 denominator bound, lossless N + o(N) sparse Collatz parity encoding (and all odd |a| ≥ 3 transducers), sharp (b − 1)/(b + 1) digit separation in the LS-82 field, exact base-3 equality region [0, 476/3159] ∪ {2} with separated global extrema, and kernel-verified bivariate rational-field normality plus exponent-two guards in Lean 4.
 
-[notes/phase91](../notes/phase91) · [reviews/phase91](../reviews/phase91)
+[notes/phase91](../notes/phase91) · [reviews/phase91](../reviews/phase91) · [receipt Verification.md](../reviews/phase91/Verification.md)
 
 **Results:** [CC-99](results.md#cc-99) · [GF-650](results.md#gf-650) · [GF-651](results.md#gf-651) · [GF-652](results.md#gf-652) · [GF-653](results.md#gf-653) · [GF-654](results.md#gf-654) · [GF-655](results.md#gf-655) · [GF-656](results.md#gf-656) · [LS-84](results.md#ls-84)
 

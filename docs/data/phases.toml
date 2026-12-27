@@ -2306,6 +2306,6 @@ title = "Phase 91"
 headline = "Binary Champernowne drift rigidity and 2^66068480 denominator bound, lossless N + o(N) sparse Collatz parity encoding (and all odd |a| ≥ 3 transducers), sharp (b − 1)/(b + 1) digit separation in the LS-82 field, exact base-3 equality region [0, 476/3159] ∪ {2} with separated global extrema, and kernel-verified bivariate rational-field normality plus exponent-two guards in Lean 4."
 review = "review/phases/91.html"
 folders = ["notes/phase91", "reviews/phase91"]
-receipts = []
+receipts = ["reviews/phase91/Verification.md"]
 lean_modules = ["Phase91CollatzCut", "Phase91FieldBridge", "Phase91FieldBudget", "Phase91FieldSpec", "Phase91FieldTheorem"]
 results = ["CC-99", "GF-650", "GF-651", "GF-652", "GF-653", "GF-654", "GF-655", "GF-656", "LS-84"]
