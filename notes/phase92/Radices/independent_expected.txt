@@ -1,0 +1,17 @@
+decimal pieces and negative cover 1584 2701
+star cover 4 325
+star cover 5 665
+star cover 6 1296
+star cover 7 2095
+width four comparisons 2 80
+base states live crossings 3 9 8 1
+width four comparisons 3 160
+base states live crossings 4 14 13 1
+width four comparisons 4 272
+base states live crossings 5 66 59 1
+width four comparisons 5 416
+base states live crossings 8 113 108 3
+width four comparisons 8 1040
+base states live crossings 10 50 49 1
+width four comparisons 10 1616
+corruptions rejected 3
