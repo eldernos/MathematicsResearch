@@ -1,0 +1,11 @@
+k=1 b=2 d=1 nonempty=166824 hole=126000 equal=2520
+k=2 b=1 d=0 nonempty=50 hole=36 equal=6
+k=2 b=2 d=0 nonempty=166824 hole=126000 equal=2520
+k=1 b=1 d=2 nonempty=6050 hole=5796 equal=70
+budget paid=641/2048 remaining=1407/2048
+jump drop=1/4 rejected=1 decreasing drop=1/2 rejected=1
+grid s=1 transitions=2 interior mass=1/8
+grid s=2 transitions=8 interior mass=3/16
+grid s=3 transitions=128 interior mass=7/32
+grid s=4 transitions=32768 interior mass=15/64
+dense tag depths=1..9 excluded=0^infinity peaks=[4, 16, 64, 256, 1024] resets=5
