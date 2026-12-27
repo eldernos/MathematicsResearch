@@ -1,0 +1,10 @@
+square schedules 8, first-block sources 16, zero cut 4
+jump exponents 15 127 1023 8191 65535 deadline cuts 262144
+delayed bits 4096 sources per test, zero cuts L(8)=8 L(12)=8
+greedy oracle triples 2048 menu 0000 0001
+original sources 2048 cuts each 12 zero flags 0 nonzero flags 0
+original protected sources 2048 cuts each 27 indices 0 1
+flag sources 8192 cuts each 14 zero flags 7168 nonzero flags 17408
+flag protected sources 2048 cuts each 30 indices 0 1
+spare index, invalid digit/slope and contradictory debt rejected
+valid substitution accepted
