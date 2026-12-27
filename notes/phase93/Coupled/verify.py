@@ -1,20 +1,29 @@
 """Exact zero-float finite verifier for Phase 93 Package F (coupled two-partner entropy).
 
 Standard library only; zero floating-point operations and zero assert statements.
+Writes pure LF-terminated ASCII lines via sys.stdout.buffer for identical bytewise replay
+on both Windows and Linux.
 Certifies:
   1. Independent reproduction of BA-358 controls (fair-bit character rebound at steps 6 -> 9
      and the alpha = 1/4 Gibbs-tilt two-sided counterexample).
   2. Exhaustive 1,024-state mod-8 three-step jump-law certificate for (3,1) & (5,1) (plus
      general distinct and disjoint-coset pairs) and exact rational constant verification for
      the Discrete Parabolic ABP -> L^2 -> 2r - 26 full-entropy proof at alpha = 1/2.
-  3. Exact rational verification of the 1-step test-function bound (3/2 r) and the matching
-     sharp linear-ramp travelling-wave obstruction (proving 1-step balance stops at 3/2 r).
-  4. Exact rational verification of the alpha < 1/2 inward-drifting obstructions (both 1-step
-     and 3-step at alpha = 1/3, plus exact drift polynomials in t = 1 - 2*alpha).
+  3. Exact rational verification of the 1-step test-function bound (3/2 r, exact ceiling K)
+     and the linear-ramp travelling-wave obstruction (including exact 2D grid checks through
+     M=64, 1D reduced recurrence at M=256, strict p1 > 1/12 at L=floor(sqrt(5M)), and the
+     statewise 3-step escape violation at M=64, L=16, y=61).
+  4. Exact rational verification of the alpha < 1/2 inward-drifting obstructions: exact
+     1-step balance (M in {8, 16, 32}) and the genuinely slope-residue-compatible 3-step
+     construction across all 16 odd mod-8 slope pairs (uniform drift polynomials, uniform
+     Foster-Lyapunov MGF contraction at alpha=1/3, full 2D stationary check at M=16 for
+     standard start (1,1), and deliberate rejection of both balance and slope-residue
+     corruptions).
   5. Exact rational verification of the Discrete Parabolic ABP + Gambler's Ruin bounds on a
-     finite box, plus FINITE-HORIZON / FINITE-MODULUS diagnostics (explicitly labeled finite
-     diagnostics only, never asymptotic proofs).
-  6. Corrupted-input rejection tests across every check.
+     finite box M=8, L=6 (matching Lemma 3.2/3.3 hypotheses M>=1, L>=2k_*), with full
+     potential-vector SHA-256 digest, plus FINITE-HORIZON / FINITE-MODULUS diagnostics
+     (explicitly labeled finite diagnostics only, never asymptotic proofs).
+  6. Corrupted-input rejection tests across every check (Checks 1 through 5).
 """
 
 from collections import Counter
@@ -22,10 +31,17 @@ from fractions import Fraction
 from hashlib import sha256
 from itertools import product
 from math import isqrt
+import sys
 
 
 THREE = (3, 1, 0, 1)
 FIVE = (5, 1, 0, 1)
+
+
+def emit(line):
+    """Write a single ASCII line terminated by a raw LF byte on every OS."""
+    sys.stdout.buffer.write((line + "\n").encode("ascii"))
+    sys.stdout.buffer.flush()
 
 
 def check(ok, label):
@@ -44,6 +60,16 @@ def reject(label, operation, *args):
 
 def words(size):
     return product((0, 1), repeat=size)
+
+
+def ceil_sqrt_div6(M):
+    """Exact zero-float ceiling of sqrt(M / 6): least integer K >= 1 with 6 * K^2 >= M."""
+    q = (M + 5) // 6
+    k = isqrt(q)
+    if k * k < q:
+        k += 1
+    check(k >= 1 and 6 * k * k >= M and 6 * (k - 1) * (k - 1) < M, "exact ceil sqrt(M/6)")
+    return k
 
 
 def run_counts(a, c, c0, m, bits):
@@ -99,7 +125,6 @@ def check_ba358_controls():
     def verify_gibbs_tilt(m, perturb_weight=0):
         n_bits = 3 * m + 1
         n_words = 1 << n_bits
-        # Compute Z = i^(J_{3m,1} + J_{3m,2}) on the prefix of length 3m
         re_vals = []
         im_vals = []
         for x in range(n_words):
@@ -109,7 +134,6 @@ def check_ba358_controls():
             ph = (j1 + j2) & 3
             re_vals.append(1 if ph == 0 else (-1 if ph == 2 else 0))
             im_vals.append(1 if ph == 1 else (-1 if ph == 3 else 0))
-        # Choose G in {+Re, -Re, +Im, -Im} with E_P[G^2] >= 1/2 and E_P[G] >= 0
         candidates = (
             re_vals,
             [-v for v in re_vals],
@@ -127,8 +151,6 @@ def check_ba358_controls():
         weights = [2 + v for v in chosen]
         if perturb_weight:
             weights[0] += perturb_weight
-        # Check two-sided bound P_Q(B_i = b | B_{-i}) >= 1/4 <=> w(x) / (w(x) + w(x^(1<<i))) >= 1/4
-        # <=> 3 * w(x) >= w(x ^ (1 << i)) for every x and i
         for x in range(n_words):
             wx = weights[x]
             for i in range(n_bits):
@@ -142,8 +164,8 @@ def check_ba358_controls():
     eq_m2 = verify_gibbs_tilt(2)
     eq_m3 = verify_gibbs_tilt(3)
     reject("Gibbs two-sided alpha=1/4 violated", verify_gibbs_tilt, 2, 10)
-    print(f"ba358_controls Z1=(1-i)/4 Z2=0 Z3=(1+3i)/128 |Z3|^2={mod_sq_z3} "
-          f"gibbs_m2={eq_m2} gibbs_m3={eq_m3} m256_int_bound=OK corrupt_tilt=rejected")
+    emit(f"ba358_controls Z1=(1-i)/4 Z2=0 Z3=(1+3i)/128 |Z3|^2={mod_sq_z3} "
+         f"gibbs_m2={eq_m2} gibbs_m3={eq_m3} m256_int_bound=OK corrupt_tilt=rejected")
 
 
 def certify_k_step_jumps(a1, c1, a2, c2, k, restrict_coset3=False):
@@ -170,7 +192,6 @@ def certify_k_step_jumps(a1, c1, a2, c2, k, restrict_coset3=False):
             states += 1
             jumps = [(j1, j1 - j2) for j1, j2 in zip(j1s, j2s)]
             distinct_laws.add(tuple(sorted(Counter(jumps).items())))
-            # Exact zero drift in z = x1 - x2 and constant drift k/2 in x1, x2
             check(sum(j1s) == k * (nw // 2) and sum(j2s) == k * (nw // 2), "nonzero z-drift")
             check(sum(dz for _, dz in jumps) == 0, "nonzero z-drift")
             p_dx = Fraction(sum(1 for dx, _ in jumps if dx >= 1), nw)
@@ -187,7 +208,6 @@ def certify_k_step_jumps(a1, c1, a2, c2, k, restrict_coset3=False):
                 min_p_dz_pos = p_pos
             if p_neg < min_p_dz_neg:
                 min_p_dz_neg = p_neg
-            # Exact covariance Cov(J1, J2) = E[J1 J2] - (k/2)^2
             cov = Fraction(sum(a * b for a, b in zip(j1s, j2s)), nw) - Fraction(k * k, 4)
             abs_cov = abs(cov)
             if abs_cov > max_abs_cov:
@@ -210,7 +230,7 @@ def check_jump_laws_and_constants():
     # Reject collinear scaled pair (5,1) x (5,-1)
     reject("degenerate dz=0 state", certify_k_step_jumps, 5, 1, 5, -1, 3)
 
-    # Exact rational constants in Theorem 2.4 (H(U_{r,1}, U_{r,2}) >= 2r - 26 for all r >= 4):
+    # Exact rational constants in Theorem 3.4 (H(U_{r,1}, U_{r,2}) >= 2r - 26 for all r >= 4):
     #   (1) 180 * sqrt(2) < 255 <=> 180^2 * 2 < 255^2, so 216 + 180*sqrt(2) < 471
     #   (2) sqrt(96/7) < 15/4 <=> 96 * 16 < 7 * 225
     #   (3) 471 * (15/4) < 2^11 = 2048 => C_3^2 < 2^22 => H_2 >= 2(r-2) - 22 = 2r - 26
@@ -221,7 +241,6 @@ def check_jump_laws_and_constants():
     # 4*sqrt(6) < 10 (96 < 100) and 12/sqrt(8) = 3*sqrt(2) < 5 (18 < 25) => 10 + 5 = 15
     check(16 * 6 < 100 and 9 * 2 < 25, "1-step constant < 15")
 
-    # Certify general distinct pairs and disjoint-coset equal-multiplier reflected pair
     gen_summary = []
     for (a1, c1), (a2, c2), k, coset3 in (
         ((3, 1), (-3, 1), 3, False),
@@ -234,10 +253,10 @@ def check_jump_laws_and_constants():
         check(g_dx == Fraction((1 << k) - 1, 1 << k) and g_pos >= Fraction(1, 1 << k) and g_det > 0, "general jump check")
         gen_summary.append(f"({a1},{c1})x({a2},{c2})@k={k}:{g_st}:laws={g_laws}:min_p+={g_pos}:det>={g_det}")
 
-    print(f"jumps_3x5_mod8 states={st} distinct_laws={n_laws} min_P(dx>=1)={min_dx} "
-          f"min_P(dz>=1)={min_pos} max|cov|={max_cov} min_det_cov={min_det} "
-          f"dz_pos_hist={dict(sorted(hist.items()))} C3<2048_2r-26=OK")
-    print("jumps_general " + " ".join(gen_summary))
+    emit(f"jumps_3x5_mod8 states={st} distinct_laws={n_laws} min_P(dx>=1)={min_dx} "
+         f"min_P(dz>=1)={min_pos} max|cov|={max_cov} min_det_cov={min_det} "
+         f"dz_pos_hist={dict(sorted(hist.items()))} C3<2048_2r-26=OK")
+    emit("jumps_general " + " ".join(gen_summary))
 
 
 def verify_1step_balance(M, q0, q1):
@@ -251,12 +270,16 @@ def verify_1step_balance(M, q0, q1):
 
 
 def check_1step_testfn_and_wave_obstruction():
-    """Check 3: Exact 1-step test function (3/2 r) and sharp linear-ramp travelling-wave obstruction."""
-    # (a) Verify phi(x, z) = w(z) * f(x) inequalities at EVERY (x, z) for M in (4, 8, 16, 32)
+    """Check 3: Exact 1-step test function (3/2 r) and linear-ramp travelling-wave obstruction."""
+    # (a) Verify phi(x, z) = w(z) * f(x) inequalities at EVERY (x, z) for M in (8, 16, 32, 64)
+    # using the exact proof choice K = ceil(sqrt(M / 6)).
     tf_checked = 0
-    for M in (4, 8, 16, 32):
-        K = max(1, isqrt(M // 6))
+    for M in (8, 16, 32, 64):
+        K = ceil_sqrt_div6(M)
         check(1 <= K <= M // 2 - 1, "valid K range")
+        # Also verify the exact Theorem 2.1 bound (12*K/M^2 + 2/(K*M))^2 * M^3 < 225
+        bound_val = Fraction(12 * K, M * M) + Fraction(2, K * M)
+        check(bound_val * bound_val * (M ** 3) < 225, "Theorem 2.1 constant < 15")
         f = [Fraction((x - 1) % M, M) for x in range(M)]
         w = [max(Fraction(0), Fraction(1) - Fraction(min(z, M - z), K)) for z in range(M)]
         check(sum(w) == Fraction(K), "tent sum == K")
@@ -274,10 +297,13 @@ def check_1step_testfn_and_wave_obstruction():
                 check(a0 >= rhs0, "testfn A0 lower bound")
                 check(a1 >= rhs1, "testfn A1 lower bound")
 
-    # (b) Construct exact closed-form linear-ramp travelling wave at M in (16, 64, 256)
+    # (b) Construct exact closed-form linear-ramp travelling wave at M in (16, 64, 256):
     #     q0(x, z) = V((x - L*z) % M) / M, q1(x, z) = U((x - L*z) % M) / M
-    #     with U(y) = s * (M - 1 - y), s = 1 / (M * (M + L^2 - 2*L))
+    #     with U(y) = s * (M - 1 - y), s = 1 / (M * (M + L^2 - 2*L)), P = U + V.
+    #     Direct 2D grid + all three uniform marginals are verified for M <= 64;
+    #     the exact reduced 1D recurrence is verified for all tested M including M = 256.
     wave_reports = []
+    escape_violation_ok = False
     for M, mult in ((16, 1), (64, 1), (64, 2), (256, 2)):
         L = mult * isqrt(M)
         s = Fraction(1, M * (M + L * L - 2 * L))
@@ -294,38 +320,50 @@ def check_1step_testfn_and_wave_obstruction():
         check(sum(P) == 1, "wave total mass")
         p1 = sum(U)
         check(p1 == Fraction(M - 1, 2 * (M + L * L - 2 * L)), "wave p1 closed form")
-        # Verify exact 1D balance V(y) - V(y-1) == U(y+L-1) + U(y-L) - 2*U(y)
+        # Verify exact 1D reduced balance V(y) - V(y-1) == U(y+L-1) + U(y-L) - 2*U(y)
         for y in range(M):
             check(V[y] - V[(y - 1) % M] == U[(y + L - 1) % M] + U[(y - L) % M] - 2 * U[y], "1D wave balance")
-        # For M <= 64, also materialize the full 2D (x, z) grid and verify 2D balance + all 3 uniform marginals
+        # For M <= 64, materialize full 2D (x, z) grid and verify 2D balance + all 3 uniform marginals
         if M <= 64:
             q0_2d = [[V[(x - L * z) % M] / M for z in range(M)] for x in range(M)]
             q1_2d = [[U[(x - L * z) % M] / M for z in range(M)] for x in range(M)]
             verify_1step_balance(M, q0_2d, q1_2d)
-            # Check uniform x1, x2, and z marginals
             for idx in range(M):
                 check(sum(q0_2d[idx][z] + q1_2d[idx][z] for z in range(M)) == Fraction(1, M), "x1 uniform")
                 check(sum(q0_2d[x][idx] + q1_2d[x][idx] for x in range(M)) == Fraction(1, M), "z uniform")
                 check(sum(q0_2d[x][(x - idx) % M] + q1_2d[x][(x - idx) % M] for x in range(M)) == Fraction(1, M), "x2 uniform")
             if M == 16:
-                # Deliberate corruption test: perturb q0[0][0]
                 bad_q0 = [row[:] for row in q0_2d]
                 bad_q0[0][0] += Fraction(1, 1000)
                 reject("1-step balance violated", verify_1step_balance, M, bad_q0, q1_2d)
-        # Concentration mass in the narrow strip I_L = {0..L-2} U {M-L+1..M-1} (size 2L-2)
+            if M == 64 and L == 16:
+                # Explicitly check the statewise 3-step escape violation at y = 61 (e.g. x=61, z=0):
+                # (1/4) p(61, 0) = 220 s / M  >  8 s / M = sum_{t=0}^2 sum_{j=0}^t q1(61 + j, 0)
+                lhs_esc = (q0_2d[61][0] + q1_2d[61][0]) / 4
+                rhs_esc = sum(q1_2d[(61 + j) % M][0] for t in range(3) for j in range(t + 1))
+                check(lhs_esc == Fraction(220, 1) * s / M and rhs_esc == Fraction(8, 1) * s / M,
+                      "statewise escape violation witness")
+                check(lhs_esc > rhs_esc, "statewise escape violated")
+                escape_violation_ok = True
         strip_mass = sum(P[y] for y in range(L - 1)) + sum(P[y] for y in range(M - L + 1, M))
-        # Scaled collision probability M * sum(P^2) = M^2 * ||p_2d||_2^2 (grows like Theta(sqrt(M))!)
         l2_factor = M * sum(v * v for v in P)
         wave_reports.append(f"M={M},L={L}:p1={p1}:strip={strip_mass}:M2*||p||2^2={l2_factor.numerator}/{l2_factor.denominator}")
 
-    # Confirm l2_factor grows strictly from M=64,L=16 to M=256,L=32 (exceeding 4 and 8 respectively)
-    # Quick exact check on the last two wave entries
+    check(escape_violation_ok, "statewise escape witness checked")
+    # Also verify L = floor(sqrt(5*M)) satisfies strict p1 > 1/12 for M in (16, 32, 64, 256)
+    for M_5 in (16, 32, 64, 256):
+        L_5 = isqrt(5 * M_5)
+        check(2 <= L_5 <= M_5 // 2, "valid L=floor(sqrt(5M))")
+        p1_5 = Fraction(M_5 - 1, 2 * (M_5 + L_5 * L_5 - 2 * L_5))
+        check(p1_5 > Fraction(1, 12), "p1 strictly above 1/12")
+
+    # Confirm l2_factor grows strictly from M=64,L=16 (719/324 > 2) to M=256,L=32 (5691/1444 > 3)
     l2_64 = Fraction(*map(int, wave_reports[2].split("M2*||p||2^2=")[1].split("/")))
     l2_256 = Fraction(*map(int, wave_reports[3].split("M2*||p||2^2=")[1].split("/")))
-    check(l2_256 > l2_64 > 2, "wave L2 blowup")
-    print(f"1step_testfn points_checked={tf_checked} all_OK corrupt_balance=rejected")
-    print("1step_wave_obstruction " + " ".join(wave_reports[:3]))
-    print(f"1step_wave_M256 {wave_reports[3]} l2_ratio_256_over_64>{int(l2_256 / l2_64)}")
+    check(l2_256 > 3 and l2_256 > l2_64 > 2, "wave L2 blowup")
+    emit(f"1step_testfn points_checked={tf_checked} all_OK corrupt_balance=rejected")
+    emit("1step_wave_obstruction " + " ".join(wave_reports[:3]) + " esc_viol_64_16_y61=220>8")
+    emit(f"1step_wave_M256 {wave_reports[3]} l2_ratio_256_over_64>{int(l2_256 / l2_64)} p1_sqrt5M>1/12=OK")
 
 
 def solve_linear_exact(A, b):
@@ -352,32 +390,60 @@ def solve_linear_exact(A, b):
 
 
 def check_biased_alpha_obstructions():
-    """Check 4: Exact alpha < 1/2 inward-drifting obstructions (1-step and 3-step at alpha=1/3)."""
-    # (a) Exact 3-step drift polynomials in t = 1 - 2*alpha for (0,5,5,5) and (7,7,0,3)
+    """Check 4: Exact alpha < 1/2 obstructions (1-step and slope-residue-compatible 3-step)."""
+    # (a) Exact 3-step drift polynomials in t = 1 - 2*alpha and Foster-Lyapunov MGF contractions
+    # across ALL 16 odd mod-8 slope pairs (m1, m2) in {1, 3, 5, 7}^2 for the universal intercept
+    # pairs (c1, c2) = (0, 1) (inward negative drift) and (c1, c2) = (7, 0) (inward positive drift).
     w3 = tuple(words(3))
-    poly_info = {}
-    for st in ((0, 5, 5, 5), (7, 7, 0, 3)):
+    p1 = Fraction(1, 3)
+    p0 = Fraction(2, 3)
+    w_probs = [(p1 ** sum(w)) * (p0 ** (3 - sum(w))) for w in w3]
+
+    def drift_poly_and_mgf(c1, m1, c2, m2, lam, sign):
         by_wt = [0, 0, 0, 0]
-        for w in w3:
-            dz = run_counts(3, 1, st[0], st[1], w)[0] - run_counts(5, 1, st[2], st[3], w)[0]
+        mgf = Fraction(0)
+        for w, pr in zip(w3, w_probs):
+            dz = run_counts(3, 1, c1, m1, w)[0] - run_counts(5, 1, c2, m2, w)[0]
             by_wt[sum(w)] += dz
+            mgf += pr * (lam ** (sign * dz))
         s0, s1, s2, s3 = by_wt
-        c1_t = 3 * s0 + s1 - s2 - 3 * s3
-        c2_t = 3 * s0 - s1 - s2 + 3 * s3
-        c3_t = s0 - s1 + s2 - s3
         check(s0 + s1 + s2 + s3 == 0, "t^0 term vanishes")
-        poly_info[st] = (c1_t, c2_t, c3_t)
-    check(poly_info[(0, 5, 5, 5)] == (-22, -4, 2), "neg state drift poly")
-    check(poly_info[(7, 7, 0, 3)] == (22, 0, 2), "pos state drift poly")
-    # Verify at alpha = 1/3 (t = 1/3): E[dz] = -26/27 and +25/27
-    t = Fraction(1, 3)
-    e_neg = (poly_info[(0, 5, 5, 5)][0] * t + poly_info[(0, 5, 5, 5)][1] * t * t + poly_info[(0, 5, 5, 5)][2] * t ** 3) / 8
-    e_pos = (poly_info[(7, 7, 0, 3)][0] * t + poly_info[(7, 7, 0, 3)][1] * t * t + poly_info[(7, 7, 0, 3)][2] * t ** 3) / 8
-    check(e_neg == Fraction(-26, 27) and e_pos == Fraction(25, 27), "alpha=1/3 3-step drifts")
+        poly = (3 * s0 + s1 - s2 - 3 * s3, 3 * s0 - s1 - s2 + 3 * s3, s0 - s1 + s2 - s3)
+        return poly, mgf
+
+    max_mgf65_neg = Fraction(0)
+    max_mgf65_pos = Fraction(0)
+    max_mgf54_neg = Fraction(0)
+    max_mgf54_pos = Fraction(0)
+    for m1 in (1, 3, 5, 7):
+        for m2 in (1, 3, 5, 7):
+            p_neg, m65_n = drift_poly_and_mgf(0, m1, 1, m2, Fraction(6, 5), 1)
+            _, m54_n = drift_poly_and_mgf(0, m1, 1, m2, Fraction(5, 4), 1)
+            # Uniformly <= -4*t < 0 for all t in (0, 1): a1 <= -6 and a1 + max(0, a2) + max(0, a3) <= -4
+            check(p_neg[0] <= -6 and p_neg[0] + max(0, p_neg[1]) + max(0, p_neg[2]) <= -4,
+                  "universal neg drift poly")
+            p_pos, m65_p = drift_poly_and_mgf(7, m1, 0, m2, Fraction(6, 5), -1)
+            _, m54_p = drift_poly_and_mgf(7, m1, 0, m2, Fraction(5, 4), -1)
+            # Uniformly >= +6*t > 0 for all t in (0, 1): b1 >= 6, b2 >= 0, b3 >= 0
+            check(p_pos[0] >= 6 and p_pos[1] >= 0 and p_pos[2] >= 0, "universal pos drift poly")
+            if m65_n > max_mgf65_neg:
+                max_mgf65_neg = m65_n
+            if m65_p > max_mgf65_pos:
+                max_mgf65_pos = m65_p
+            if m54_n > max_mgf54_neg:
+                max_mgf54_neg = m54_n
+            if m54_p > max_mgf54_pos:
+                max_mgf54_pos = m54_p
+
+    check(max_mgf65_neg == Fraction(9992, 10125) and max_mgf65_pos == Fraction(178931, 182250),
+          "uniform MGF(6/5) bounds")
+    check(max_mgf54_neg == Fraction(3599, 3600) and max_mgf54_pos == Fraction(17939, 18000),
+          "uniform MGF(5/4) bounds")
+    check(max_mgf65_neg < 1 and max_mgf65_pos < 1 and max_mgf54_neg < 1 and max_mgf54_pos < 1,
+          "uniform Foster-Lyapunov contraction")
 
     # (b) Exact rational 1-step inward-drifting stationary joining at alpha = 1/3 for M in (8, 16, 32)
-    ob1_summary = []
-    for M in (8, 16, 32):
+    def verify_1step_alpha13(M, perturb_a10=False):
         raw = [Fraction(0)] * M
         raw[0] = Fraction(1)
         for z in range(1, M // 2):
@@ -386,7 +452,6 @@ def check_biased_alpha_obstructions():
         raw[M // 2] = Fraction(2, 3) * raw[M // 2 - 1]
         tot = sum(raw)
         pi = [r / tot for r in raw]
-        # Verify exact 1-step balance a10(z) = a01((z+1)%M), single-partner fairness, and pi(0) > 1/4
         a10 = []
         a01 = []
         for z in range(M):
@@ -399,69 +464,115 @@ def check_biased_alpha_obstructions():
             else:
                 a10.append(pi[z] * 2 / 3)
                 a01.append(pi[z] / 3)
+        if perturb_a10:
+            a10[0] += Fraction(1, 100)
         for z in range(M):
             check(a10[z] == a01[(z + 1) % M], "1-step alpha=1/3 balance")
-        # Conditional single-partner fairness: sum_z a10(z) == 1/2 and sum_z a01(z) == 1/2 (since D=1 always here)
         check(sum(a10) == Fraction(1, 2) and sum(a01) == Fraction(1, 2), "single-partner marginal fairness")
         check(pi[0] > Fraction(1, 4), "localization pi(0) > 1/4")
-        ob1_summary.append(f"M={M}:pi(0)={pi[0]}")
+        return pi[0]
 
-    # (c) Exact rational 3-step inward-drifting stationary distribution at alpha = 1/3, M = 16
-    # using actual Omega_3 states (0,5,5,5) on 1 <= z <= 7, (7,7,0,3) on 9 <= z <= 15,
-    # and zero-drift mixture (25/51)*(0,5,5,5) + (26/51)*(7,7,0,3) at z in {0, 8}.
-    p1 = Fraction(1, 3)
-    p0 = Fraction(2, 3)
-    w_probs = [(p1 ** sum(w)) * (p0 ** (3 - sum(w))) for w in w3]
+    ob1_summary = []
+    for M in (8, 16, 32):
+        pi0 = verify_1step_alpha13(M)
+        ob1_summary.append(f"M={M}:pi(0)={pi0}")
+    reject("1-step alpha=1/3 balance", verify_1step_alpha13, 8, True)
 
-    def dz_law(st):
-        law = Counter()
-        for w, pr in zip(w3, w_probs):
-            dz = run_counts(3, 1, st[0], st[1], w)[0] - run_counts(5, 1, st[2], st[3], w)[0]
-            law[dz] = law.get(dz, Fraction(0)) + pr
-        return law
-
-    law_neg = dz_law((0, 5, 5, 5))
-    law_pos = dz_law((7, 7, 0, 3))
-    law_mid = {}
-    for dz in set(law_neg) | set(law_pos):
-        law_mid[dz] = Fraction(25, 51) * law_neg.get(dz, Fraction(0)) + Fraction(26, 51) * law_pos.get(dz, Fraction(0))
-    check(sum(dz * pr for dz, pr in law_mid.items()) == 0, "mid mixture zero drift")
-
+    # (c) Exact rational SLOPE-RESIDUE-COMPATIBLE 3-step stationary distribution at alpha = 1/3, M = 16
+    # for the standard start (m_inf_1, m_inf_2) = (1, 1):
+    # At every (x, z), (m1, m2) = (3^x mod 8, 5^(x - z) mod 8) in {1, 3} x {1, 5}.
+    # Assign (0, m1, 1, m2) on 1 <= z <= 7, (7, m1, 0, m2) on 9 <= z <= 15,
+    # and (1/2)*(0, m1, 1, m2) + (1/2)*(7, m1, 0, m2) on z in {0, 8} (same slope pair!).
     M = 16
-    # Transition matrix P[z][z'] on Z/16Z
-    P = [[Fraction(0)] * M for _ in range(M)]
-    for z in range(M):
-        law = law_mid if (z == 0 or z == M // 2) else (law_neg if z < M // 2 else law_pos)
-        for dz, pr in law.items():
-            P[z][(z + dz) % M] += pr
-    # Solve (P^T - I) pi = 0 with sum(pi) = 1
-    A = [[P[j][i] - (Fraction(1) if i == j else Fraction(0)) for j in range(M)] for i in range(M)]
-    A[M - 1] = [Fraction(1)] * M
-    b = [Fraction(0)] * (M - 1) + [Fraction(1)]
-    pi3 = solve_linear_exact(A, b)
-    check(all(v > 0 for v in pi3) and sum(pi3) == 1, "3-step obstruction valid dist")
-    for i in range(M):
-        check(sum(pi3[j] * P[j][i] for j in range(M)) == pi3[i], "3-step obstruction exact stationarity")
-    core_mass_2 = sum(pi3[z % M] for z in range(-2, 3))
-    check(core_mass_2 > Fraction(7, 10), "3-step localization in |z|<=2")
-    check(pi3[0] > 50 * pi3[M // 2], "3-step peak-to-trough > 50")
-    # Verify exact Foster-Lyapunov contraction at alpha=1/3 with lambda = 3/2:
-    # E[(3/2)^dz | (0,5,5,5)] = 2497/2916 < 1 and E[(3/2)^(-dz) | (7,7,0,3)] = 4985/5832 < 1
-    lam_fl = Fraction(3, 2)
-    mgf_neg = sum(pr * (lam_fl ** dz) for dz, pr in law_neg.items())
-    mgf_pos = sum(pr * (lam_fl ** (-dz)) for dz, pr in law_pos.items())
-    check(mgf_neg == Fraction(2497, 2916) and mgf_pos == Fraction(4985, 5832), "Foster-Lyapunov MGF contraction")
-    pi3_sig = sha256("|".join(f"{x.numerator}/{x.denominator}" for x in pi3).encode("ascii")).hexdigest()[:16]
+    m_inf_1, m_inf_2 = 1, 1
 
-    print(f"alpha13_drift neg={e_neg} pos={e_pos} mgf_3/2_neg={mgf_neg} mgf_3/2_pos={mgf_pos}")
-    print("alpha13_1step_obstruction " + " ".join(ob1_summary))
-    print(f"alpha13_3step_M16 pi(0)>1/6={pi3[0] > Fraction(1, 6)} mass_|z|<=2>7/10=True "
-          f"peak/trough>50=True sig={pi3_sig}")
+    def check_slope_compat(x, z, state):
+        _, m1, _, m2 = state
+        exp_m1 = (m_inf_1 * (3 if (x & 1) else 1)) % 8
+        exp_m2 = (m_inf_2 * (5 if ((x - z) & 1) else 1)) % 8
+        check(m1 == exp_m1 and m2 == exp_m2, "slope residue incompatible")
+
+    # Deliberate corruption test: the old incompatible witness (0, 5, 5, 5) is rejected at (0, 1)
+    reject("slope residue incompatible", check_slope_compat, 0, 1, (0, 5, 5, 5))
+
+    def site_mixture(x, z):
+        m1 = (m_inf_1 * (3 if (x & 1) else 1)) % 8
+        m2 = (m_inf_2 * (5 if ((x - z) & 1) else 1)) % 8
+        if 1 <= z < M // 2:
+            mix = ((Fraction(1), (0, m1, 1, m2)),)
+        elif M // 2 < z < M:
+            mix = ((Fraction(1), (7, m1, 0, m2)),)
+        else:
+            mix = ((Fraction(1, 2), (0, m1, 1, m2)), (Fraction(1, 2), (7, m1, 0, m2)))
+        for _, st in mix:
+            check_slope_compat(x, z, st)
+        return mix
+
+    # Build and solve the reduced 2M-state chain on (Z/2Z) x (Z/16Z)
+    N = 2 * M
+    P_red = [[Fraction(0)] * N for _ in range(N)]
+    for xp in (0, 1):
+        for z in range(M):
+            idx = xp * M + z
+            for wt, st in site_mixture(xp, z):
+                for w, pr in zip(w3, w_probs):
+                    j1 = run_counts(3, 1, st[0], st[1], w)[0]
+                    j2 = run_counts(5, 1, st[2], st[3], w)[0]
+                    xp_n = (xp + j1) & 1
+                    z_n = (z + j1 - j2) % M
+                    P_red[idx][xp_n * M + z_n] += wt * pr
+
+    A = [[P_red[j][i] - (Fraction(1) if i == j else Fraction(0)) for j in range(N)] for i in range(N)]
+    A[N - 1] = [Fraction(1)] * N
+    b = [Fraction(0)] * (N - 1) + [Fraction(1)]
+    pi2d = solve_linear_exact(A, b)
+    check(all(v > 0 for v in pi2d) and sum(pi2d) == 1, "3-step compat valid dist")
+
+    # Lift to the full 2D torus (Z/16Z)^2: p_full[x][z] = pi2d[(x%2)*M + z] / (M/2)
+    # and verify exact 2D 3-step stationarity + slope compatibility at ALL 256 sites!
+    p_full = [[pi2d[(x & 1) * M + z] / (M // 2) for z in range(M)] for x in range(M)]
+    check(sum(p_full[x][z] for x in range(M) for z in range(M)) == 1, "2D compat total mass")
+    next_p = [[Fraction(0)] * M for _ in range(M)]
+    for x in range(M):
+        for z in range(M):
+            pxz = p_full[x][z]
+            for wt, st in site_mixture(x, z):
+                for w, pr in zip(w3, w_probs):
+                    j1 = run_counts(3, 1, st[0], st[1], w)[0]
+                    j2 = run_counts(5, 1, st[2], st[3], w)[0]
+                    next_p[(x + j1) % M][(z + j1 - j2) % M] += pxz * wt * pr
+    for x in range(M):
+        for z in range(M):
+            check(next_p[x][z] == p_full[x][z], "3-step 2D compat exact stationarity")
+
+    # Check 2-periodic marginals bounded by 2/M (hence H(X_j) >= log2(M) - 1)
+    for x in range(M):
+        px1 = sum(p_full[x][z] for z in range(M))
+        px2 = sum(p_full[(x + z) % M][z] for z in range(M))
+        check(px1 <= Fraction(2, M) and px2 <= Fraction(2, M), "compat marginals <= 2/M")
+        check(px1 == sum(p_full[(x + 2) % M][z] for z in range(M)), "X1 2-periodic")
+        check(px2 == sum(p_full[(x + 2 + z) % M][z] for z in range(M)), "X2 2-periodic")
+
+    pi_z = [pi2d[z] + pi2d[M + z] for z in range(M)]
+    core_mass_2 = sum(pi_z[z % M] for z in range(-2, 3))
+    check(pi_z[0] > Fraction(1, 8), "3-step compat pi_z(0) > 1/8")
+    check(core_mass_2 > Fraction(3, 5), "3-step compat localization |z|<=2 > 3/5")
+    check(pi_z[0] > 6 * pi_z[M // 2], "3-step compat peak/trough > 6")
+    pi3_sig = sha256("|".join(f"{x.numerator}/{x.denominator}" for x in pi2d).encode("ascii")).hexdigest()[:16]
+
+    emit(f"alpha13_compat_16pairs neg_poly<=-4t pos_poly>=6t "
+         f"max_mgf65_neg={max_mgf65_neg} max_mgf65_pos={max_mgf65_pos} "
+         f"max_mgf54_neg={max_mgf54_neg} max_mgf54_pos={max_mgf54_pos}")
+    emit("alpha13_1step_obstruction " + " ".join(ob1_summary) + " corrupt_1step=rejected")
+    emit(f"alpha13_3step_compat_M16 all_256_sites=OK marginals<=2/M=OK "
+         f"pi_z(0)>1/8=True mass_|z|<=2>3/5=True peak/trough>6=True "
+         f"corrupt_slope=rejected sig={pi3_sig}")
 
 
 def check_abp_box_and_finite_diagnostics():
     """Check 5: Exact Fraction box ABP + Gambler's Ruin + finite-modulus / finite-horizon diagnostics."""
-    # (a) Exact Fraction verification of Discrete Parabolic ABP + Gambler's Ruin on M=8, L=6 (z_pad=18)
+    # (a) Exact Fraction verification of Discrete Parabolic ABP + Gambler's Ruin on M=8, L=6
+    # (satisfies Lemma 3.2/3.3 hypotheses M >= 1, L = 6 >= 2*k_* = 6, z_pad = 3*L = 18).
     w3 = tuple(words(3))
     sample_states = ((0, 1, 0, 1), (1, 3, 2, 5), (7, 7, 0, 3), (0, 5, 5, 5))
     sample_laws = []
@@ -475,7 +586,6 @@ def check_abp_box_and_finite_diagnostics():
         M_box, L_box = 8, 6
         z_min, z_max = 3, 3 * L_box - 4  # 3..14
         z_pad = 3 * L_box                # 0..17
-        # Nonnegative g supported on Q0 = [0..M_box-1] x [L_box..2*L_box-1]
         g = [[Fraction(0)] * z_pad for _ in range(M_box)]
         g[2][L_box + 2] = Fraction(1)
         g[5][L_box + 4] = Fraction(2)
@@ -505,9 +615,7 @@ def check_abp_box_and_finite_diagnostics():
                 u[x][z_min + idx] = val
         m_star = max(u[x][z] for x in range(M_box) for z in range(z_pad))
         g_l2_sq = sum(g[x][z] ** 2 for x in range(M_box) for z in range(z_pad))
-        # Exact ABP inequality: (M*)^2 <= (96/7) * L * ||g||_2^2
         check(m_star * m_star <= Fraction(96, 7) * L_box * g_l2_sq, "ABP inequality failed")
-        # Exact Gambler's Ruin on bottom (z in 0..2) and top (z in 15..17) faces: (Pu) <= (5/L) M*
         max_bot = Fraction(0)
         max_top = Fraction(0)
         for x in range(M_box):
@@ -523,9 +631,11 @@ def check_abp_box_and_finite_diagnostics():
                     max_top = pu
         check(max_bot <= Fraction(5, L_box) * m_star, "Gambler ruin bottom failed")
         check(max_top <= Fraction(5, L_box) * m_star, "Gambler ruin top failed")
-        return m_star, g_l2_sq, max_bot, max_top
+        # Full interior potential vector + face maxima for deterministic regression digest
+        u_entries = [u[x][z] for x in range(M_box) for z in range(z_min, z_max + 1)]
+        return m_star, g_l2_sq, max_bot, max_top, u_entries
 
-    m_star, g_l2_sq, max_bot, max_top = run_exact_abp_box()
+    m_star, g_l2_sq, max_bot, max_top, u_entries = run_exact_abp_box()
     reject("negative source g", run_exact_abp_box, True)
 
     # (b) FINITE DIAGNOSTIC ONLY (not an asymptotic proof):
@@ -542,8 +652,6 @@ def check_abp_box_and_finite_diagnostics():
                         avg_jumps[(j1, j2)] += 1
     tot_j = 1024 * 8
     check(sum(avg_jumps.values()) == tot_j, "avg jump count")
-    # Compute exact |lambda(k1, k2)|^2 in Q(sqrt(2)) for M in (2, 4) (exact Q!) and M=8 (exact Z[sqrt(2)]!)
-    # For M = 2, 4: e^{2 pi i t / M} in {1, i, -1, -i} => exact rational real & imag parts!
     spec_diag = []
     for M_s in (2, 4):
         max_ev_sq = Fraction(0)
@@ -568,8 +676,6 @@ def check_abp_box_and_finite_diagnostics():
                     max_ev_sq = ev_sq
         check(max_ev_sq < 1, "spectral gap vanished")
         spec_diag.append(f"M={M_s}:|lam2|^2={max_ev_sq}")
-    # Also exact Z[sqrt(2)] spectral check at M = 8 (r = 5):
-    # 2*e^{2*pi*i*m/8} = (c_rat, c_s2) + i*(s_rat, s_s2) with integer pairs
     cos8 = ((2, 0), (0, 1), (0, 0), (0, -1), (-2, 0), (0, -1), (0, 0), (0, 1))
     sin8 = ((0, 0), (0, 1), (2, 0), (0, 1), (0, 0), (0, -1), (-2, 0), (0, -1))
     denom8_sq = (2 * tot_j) ** 2
@@ -588,18 +694,14 @@ def check_abp_box_and_finite_diagnostics():
                 as2 += cnt * cs
                 br += cnt * sr
                 bs2 += cnt * ss
-            # |z|^2 = (ar^2 + 2*as2^2 + br^2 + 2*bs2^2) + 2*(ar*as2 + br*bs2)*sqrt(2)
             num_r = ar * ar + 2 * as2 * as2 + br * br + 2 * bs2 * bs2
             num_s2 = 2 * (ar * as2 + br * bs2)
-            # Compare num_r + num_s2*sqrt(2) > max_num8_rat + max_num8_s2*sqrt(2) in exact integers
             dr = num_r - max_num8_rat
             ds = num_s2 - max_num8_s2
-            # dr + ds*sqrt(2) > 0
             if (dr >= 0 and ds >= 0 and (dr > 0 or ds > 0)) or (
                 dr > 0 and ds < 0 and dr * dr > 2 * ds * ds
             ) or (dr < 0 and ds > 0 and 2 * ds * ds > dr * dr):
                 max_num8_rat, max_num8_s2 = num_r, num_s2
-    # Certify |lam2|^2 < 3/4 at M = 8 in exact integers: 4*(num_r + num_s2*sqrt(2)) < 3*denom8_sq
     lhs_r = 3 * denom8_sq - 4 * max_num8_rat
     lhs_s = -4 * max_num8_s2
     check(lhs_r > 0 and (lhs_s >= 0 or lhs_r * lhs_r > 2 * lhs_s * lhs_s), "M=8 spectral gap < 3/4")
@@ -624,12 +726,15 @@ def check_abp_box_and_finite_diagnostics():
         col_scaled = Fraction(M_d * M_d * sum(v * v for v in cnt_r[M_d].values()), n_tot * n_tot)
         fin_diag.append(f"M={M_d}:M2*||p_10||2^2={col_scaled}")
 
-    # Digest of the exact rational ABP potential vector for deterministic regression check
-    abp_sig = sha256(f"{m_star}|{max_bot}|{max_top}".encode("ascii")).hexdigest()[:16]
-    print(f"exact_abp_box M=8,L=6 g_l2^2={g_l2_sq} abp_ok=True gambler_ok=True "
-          f"sig={abp_sig} corrupt_g=rejected")
-    print("finite_diag_spectral_avg3step " + " ".join(spec_diag))
-    print("finite_diag_actual_n10 " + " ".join(fin_diag))
+    # Digest covering the full interior ABP potential vector (96 rationals) plus face maxima
+    digest_payload = "|".join(
+        f"{v.numerator}/{v.denominator}" for v in (u_entries + [m_star, max_bot, max_top])
+    )
+    abp_sig = sha256(digest_payload.encode("ascii")).hexdigest()[:16]
+    emit(f"exact_abp_box M=8,L=6 n_u={len(u_entries)} g_l2^2={g_l2_sq} abp_ok=True "
+         f"gambler_ok=True sig={abp_sig} corrupt_g=rejected")
+    emit("finite_diag_spectral_avg3step " + " ".join(spec_diag))
+    emit("finite_diag_actual_n10 " + " ".join(fin_diag))
 
 
 def main():
