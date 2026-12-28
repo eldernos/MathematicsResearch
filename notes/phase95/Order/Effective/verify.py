@@ -10,6 +10,16 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def reject(reason, action):
+    try:
+        action()
+    except ValueError as exc:
+        if str(exc) == reason:
+            return
+        raise
+    raise RuntimeError("accepted mutation: " + reason)
+
+
 def repair(raw):
     used = set()
     least = 2
@@ -37,12 +47,16 @@ def injection(values):
     return all(x >= 2 for x in values) and len(set(values)) == len(values)
 
 
+def check_output(values):
+    require(injection(values), "invalid result")
+
+
 def audit_repair():
     counts = [0] * 4
     cases = preserved = 0
     for raw in product((0, 1, 2, 3, 4, 5, 6, 1 << 90), repeat=5):
         out, costs = repair(raw)
-        require(injection(out), "invalid result")
+        check_output(out)
         for j, (x, y) in enumerate(zip(raw, out), 1):
             prefix = out[:j-1]
             expected = x if x >= 2 and x not in prefix else min(
@@ -54,7 +68,7 @@ def audit_repair():
         counts = [a+b for a, b in zip(counts, costs)]
         cases += 1
     require(preserved == 720 and cases == 8**5, "domain count")
-    require(not injection((2, 2)), "unrepaired duplicate accepted")
+    reject("invalid result", lambda: check_output((2, 2)))
     require(repair((1, 2, 3, 3))[0] == (2, 3, 4, 5), "repair cascade")
     return (f"repair prefixes={cases} genuine={preserved} replacements={counts[0]} "
             f"pointer-probes={counts[1]} bits-in={counts[2]} bits-out={counts[3]}")
@@ -65,13 +79,21 @@ def audit_budget():
     rows = 20
     scale = 1 << (rows+3)
     q = [scale >> (i+3) for i in range(1, rows+1)]
-    require(sum(q) + 1 == scale // 8, "geometric remainder")
+
+    def check_rows(schedule):
+        require(sum(schedule) + 1 == scale // 8, "geometric remainder")
+
+    check_rows(q)
+    reject("geometric remainder", lambda: check_rows([q[0]]*rows))
     # In units of one row times 2^(-rows-1), the first half is shared.
     shared = 1 << rows
     lists = sum(1 << (rows-e) for e in range(1, rows+1))
-    require(shared + lists + 1 == 2*shared, "shared budget")
-    require(rows*shared + lists > 2*shared, "unweighted repetitions")
-    require(sum([q[0]]*rows) > scale // 8, "constant schedule accepted")
+
+    def check_charge(charge):
+        require(charge + lists + 1 == 2*shared, "shared budget")
+
+    check_charge(shared)
+    reject("shared budget", lambda: check_charge(rows*shared))
     # Rational model of the analytic tail, with x=1/2 in the ratio bound.
     # T(L) = 2^(1-L) + S_L(1/2) + 1/(L-1).
     def tail(n):
@@ -151,13 +173,42 @@ def audit_trap():
     require(sorted(changed) == list(range(2, 10)), "transposition")
     require(changed[0] == winner and scores[0]*10 <= 9*21, "trial one")
     other = extreme([pow(winner, i, 13) for i in range(3)], 13)
-    require(10*other <= 9*39, "hard-coded success generalized")
+
+    def check_failure(score, scale):
+        require(10*score > 9*scale, "no extreme failure")
+
+    check_failure(scores[winner-2], 21)
+    reject("no extreme failure", lambda: check_failure(other, 39))
     return (f"finite trap natural-rank={winner-1} swapped-rank=1 "
             f"other-score={other}/39")
 
 
+def audit_precision():
+    n = 16
+    base = 1 << 32
+    old = 2*n + 5
+    bits = 2*n*(n-1) + 5
+    power = base**(n-1)
+    # An admissible input error 1/(2*power) gives a half turn modulo one.
+    denominator = 2*power
+    require(1 << old < denominator, "inadmissible witness")
+    residue = power % denominator
+    distance = min(residue, denominator-residue)
+
+    def check_error(num, den):
+        require(32*num <= den, "circular error")
+
+    reject("circular error", lambda: check_error(distance, denominator))
+    # Bound the unreduced error for every exponent, including equality at n-1.
+    for i in range(n):
+        check_error(base**i, 1 << bits)
+    require(32*power == 1 << bits, "precision boundary")
+    return (f"precision N={n} b={base} i={n-1} rejected={old} bits (error=1/2) "
+            f"passed={bits} bits (bound=1/32)")
+
+
 def main():
-    lines = [audit_repair(), audit_budget(), audit_orders(), audit_trap(),
+    lines = [audit_repair(), audit_budget(), audit_orders(), audit_trap(), audit_precision(),
              "rejected duplicate constant-budget repeated-shared-cost hard-coded-transfer"]
     data = ("\n".join(lines) + "\n").encode("ascii")
     if sys.argv[1:]:
