@@ -591,3 +591,17 @@ published_ref = ""
 doi = ""
 checked = 2026-12-23
 notes = "Theorem C supports only the conditional comparison CC-93. Lemma 2 and Theorem D are prior art. The direct argument in CC-90 and CC-91 uses neither as a premise. PDF SHA-256 8d6a6f9cd005288da5b3e27ea5eb41446e50399a5952e3277ccfef5095955a34."
+
+[[source]]
+key = "openai-strong-bsd-2026"
+authors = "OpenAI"
+title = "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q (25 Dec 2026, scope 387)"
+identifier = "commit 0364b3e06d1c3b91010358658966a9ae79491f15"
+url = "https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15"
+kind = "repository"
+arxiv = ""
+review_status = "unrefereed-claim"
+published_ref = ""
+doi = ""
+checked = 2026-12-28
+notes = "Theorem 1.1 (PDF SHA-256 c63f7ec6b9640ba064c35c20f07a91d25abeb2c61378a792e7b7571e34164a30) and StrongBSD Lean solution blob 49828b1e9871925bbe6e785fe4a1fbf4de720889 audited in notes/phase94/Periods/Sources.md. Andrew Sutherland's full-bsd verification report (27 Dec 2026 17:27 UTC) still showed checks running. Unrefereed repository claim; used only as a conditional input to GF-679 with no local replay claimed."

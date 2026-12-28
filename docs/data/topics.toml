@@ -161,6 +161,8 @@ modules = [
   "Phase92Converse",
   "Phase93RangeCore",
   "Phase93RangeTransfer",
+  "Phase94FourierLower",
+  "Phase94FourierRange",
 ]
 
 [certificates]

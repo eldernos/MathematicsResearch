@@ -4,13 +4,13 @@
 
 [Digest](README.md) · [Subjects](README.md#subjects) · [Phases](phases.md) · [Identifiers](README.md#identifiers) · [Full registry](../results.md)
 
-A short account of every registered result of this repository: 977 results, each with a permanent identifier, a plain-language summary of at most 280 characters, its kind of evidence and links to the full statement, the exact scope, the Lean declarations and the human-readable proof. The pages are generated from the registry and kept small enough to render on GitHub. The [full registry](../results.md) remains the canonical long reference.
+A short account of every registered result of this repository: 987 results, each with a permanent identifier, a plain-language summary of at most 280 characters, its kind of evidence and links to the full statement, the exact scope, the Lean declarations and the human-readable proof. The pages are generated from the registry and kept small enough to render on GitHub. The [full registry](../results.md) remains the canonical long reference.
 
 ## Reading an entry
 
 Each card gives the identifier and title, the summary, the kind of evidence, the phase whose record holds the first proof, and links. The summary is a reading aid written for a first-time reader; it never replaces the statement and its scope, which are authoritative. Identifiers are permanent and are never reused.
 
-**Kinds of evidence.** *Kernel-verified* (177): the stated conclusion is a kernel-checked Lean theorem. *Lean-supported paper proof* (224): a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Paper proof* (553): a human-readable proof in the repository without a Lean counterpart. *Finite certificate* (23): an exact finite computation; it establishes only the finite statement given. *Formalization in progress* (0): a formal proof is in progress; the entry names the intended declaration. *Withdrawn* (0): kept so that the identifier is never reused; it asserts nothing.
+**Kinds of evidence.** *Kernel-verified* (177): the stated conclusion is a kernel-checked Lean theorem. *Lean-supported paper proof* (226): a kernel-checked core plus a short written deduction, possibly from a named published theorem. *Paper proof* (561): a human-readable proof in the repository without a Lean counterpart. *Finite certificate* (23): an exact finite computation; it establishes only the finite statement given. *Formalization in progress* (0): a formal proof is in progress; the entry names the intended declaration. *Withdrawn* (0): kept so that the identifier is never reused; it asserts nothing.
 
 **What the digest does not claim.** A summary adds no mathematics, and a finite certificate establishes only its finite statement. Results marked *Provisional* on their full entry rest on an outside source not yet published after refereeing. Checks recorded in this repository are automated or cross-model reviews; cross-model review is not independent human peer review.
 
@@ -25,7 +25,7 @@ Each card gives the identifier and title, the summary, the kind of evidence, the
 | 3 | [The exceptional parameter, products and other radices](subjects/stoneham-products.md) | 55 | [1](subjects/stoneham-products.md) |
 | 4 | [Localized logarithms and weighted supports](subjects/localized-logarithms.md) | 21 | [1](subjects/localized-logarithms.md) |
 | 5 | [Signed expansions, cancellation and spectra](subjects/signed-resonance.md) | 39 | [1](subjects/signed-resonance.md) |
-| 6 | [Designing numbers with prescribed statistics](subjects/prescribed-statistics.md) | 45 | [1](subjects/prescribed-statistics.md) |
+| 6 | [Designing numbers with prescribed statistics](subjects/prescribed-statistics.md) | 46 | [1](subjects/prescribed-statistics.md) |
 | 7 | [Bounded partial quotients and absolute normality](subjects/bounded-quotients.md) | 18 | [1](subjects/bounded-quotients.md) |
 | 8 | [Sparse coefficients, carries and the translation kernel](subjects/sparse-carries.md) | 15 | [1](subjects/sparse-carries.md) |
 | 9 | [Euler’s product, its cube and the last missing word](subjects/euler-product.md) | 20 | [1](subjects/euler-product.md) |
@@ -34,13 +34,13 @@ Each card gives the identifier and title, the summary, the kind of evidence, the
 | 12 | [Erdős–Borwein and five dense Lambert laws](subjects/erdos-borwein-lambert.md) | 97 | [1](subjects/erdos-borwein-lambert.md) |
 | 13 | [Rational shifts, entropy and the word-length transition](subjects/rational-shifts.md) | 10 | [1](subjects/rational-shifts.md) |
 | 14 | [Divisibility chains and the reciprocal Fermat constant](subjects/divisibility-chains.md) | 20 | [1](subjects/divisibility-chains.md) |
-| 15 | [Extremal measures, memory and explicit normal examples](subjects/extremal-measures.md) | 47 | [1](subjects/extremal-measures.md) |
+| 15 | [Extremal measures, memory and explicit normal examples](subjects/extremal-measures.md) | 48 | [1](subjects/extremal-measures.md) |
 | 16 | [Euler’s number and first repetitions](subjects/euler-number.md) | 23 | [1](subjects/euler-number.md) |
 | 17 | [Binary digits of quadratic irrationals](subjects/binary-quadratic.md) | 31 | [1](subjects/binary-quadratic.md) |
 | 18 | [Ternary quadratic digits, Pell equations and the Cantor set](subjects/ternary-quadratic.md) | 38 | [1](subjects/ternary-quadratic.md) |
 | 19 | [π, log 2 and how slowly discrepancy can move](subjects/pi-log2-discrepancy.md) | 48 | [1](subjects/pi-log2-discrepancy.md) |
-| 20 | [Denominators and the limits of a good approximation](subjects/denominators.md) | 154 | [1](subjects/denominators.md) |
-| 21 | [Several bases and simultaneous digits](subjects/several-bases.md) | 30 | [1](subjects/several-bases.md) |
+| 20 | [Denominators and the limits of a good approximation](subjects/denominators.md) | 158 | [1](subjects/denominators.md) |
+| 21 | [Several bases and simultaneous digits](subjects/several-bases.md) | 34 | [1](subjects/several-bases.md) |
 | 22 | [Rational certificates and how much coverage is enough](subjects/certificates.md) | 48 | [1](subjects/certificates.md) |
 | 23 | [Computability and excluded methods](subjects/computability-barriers.md) | 24 | [1](subjects/computability-barriers.md) |
 | 24 | [Beyond the main families](subjects/beyond-families.md) | 42 | [1](subjects/beyond-families.md) |
@@ -48,7 +48,7 @@ Each card gives the identifier and title, the summary, the kind of evidence, the
 
 ## Phases
 
-[Results by phase](phases.md) lists all 94 research records in order; 86 of them hold the first proof of at least one registered result. Parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md).
+[Results by phase](phases.md) lists all 95 research records in order; 87 of them hold the first proof of at least one registered result. Parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md).
 
 <a id="identifiers"></a>
 
@@ -94,7 +94,7 @@ The full entry of an identifier is on the page of its block of 25 identifiers, w
 
 <a id="gf"></a>
 
-**GF · Arithmetic generating functions and transfer** (673): [01–25](id/gf-01-25.md) · [26–50](id/gf-26-50.md) · [51–75](id/gf-51-75.md) · [76–100](id/gf-76-100.md) · [101–125](id/gf-101-125.md) · [126–150](id/gf-126-150.md) · [151–175](id/gf-151-175.md) · [176–200](id/gf-176-200.md) · [201–225](id/gf-201-225.md) · [226–250](id/gf-226-250.md) · [251–275](id/gf-251-275.md) · [276–300](id/gf-276-300.md) · [301–325](id/gf-301-325.md) · [326–350](id/gf-326-350.md) · [351–375](id/gf-351-375.md) · [376–400](id/gf-376-400.md) · [401–425](id/gf-401-425.md) · [426–450](id/gf-426-450.md) · [451–475](id/gf-451-475.md) · [476–500](id/gf-476-500.md) · [501–525](id/gf-501-525.md) · [526–550](id/gf-526-550.md) · [551–575](id/gf-551-575.md) · [576–600](id/gf-576-600.md) · [601–625](id/gf-601-625.md) · [626–650](id/gf-626-650.md) · [651–675](id/gf-651-675.md)
+**GF · Arithmetic generating functions and transfer** (683): [01–25](id/gf-01-25.md) · [26–50](id/gf-26-50.md) · [51–75](id/gf-51-75.md) · [76–100](id/gf-76-100.md) · [101–125](id/gf-101-125.md) · [126–150](id/gf-126-150.md) · [151–175](id/gf-151-175.md) · [176–200](id/gf-176-200.md) · [201–225](id/gf-201-225.md) · [226–250](id/gf-226-250.md) · [251–275](id/gf-251-275.md) · [276–300](id/gf-276-300.md) · [301–325](id/gf-301-325.md) · [326–350](id/gf-326-350.md) · [351–375](id/gf-351-375.md) · [376–400](id/gf-376-400.md) · [401–425](id/gf-401-425.md) · [426–450](id/gf-426-450.md) · [451–475](id/gf-451-475.md) · [476–500](id/gf-476-500.md) · [501–525](id/gf-501-525.md) · [526–550](id/gf-526-550.md) · [551–575](id/gf-551-575.md) · [576–600](id/gf-576-600.md) · [601–625](id/gf-601-625.md) · [626–650](id/gf-626-650.md) · [651–675](id/gf-651-675.md) · [676–700](id/gf-676-700.md)
 
 ## How these pages are made
 

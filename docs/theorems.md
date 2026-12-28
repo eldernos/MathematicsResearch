@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 6799 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 6906 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 904 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1011 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -6092,6 +6092,127 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase93Range.one_ne_monomial_mul_const_add_sq_sub`](../NormalityChecker/Phase93RangeTransfer.lean#L1111) | Negative / Laurent powers `t^(-k)` (`k ≥ 1`) also avoid `ℚ + ℚ · (t^2 - t)` in `ℚ(t)`: cleared-denominator identity `1 ≠ X^k * (C a + C c * (X^2 - X))` in… |
 | [`Phase93Range.poly_not_in_span_inv`](../NormalityChecker/Phase93RangeTransfer.lean#L1121) | Every nonconstant polynomial `P ∈ ℚ[t] \ ℚ` (`1 ≤ P.natDegree`) avoids the reciprocal exception span `ℚ + ℚ · t⁻¹`: cleared-denominator identity `X * P ≠ C a… |
 | [`Phase93Range.powers_normal_not_jointUniform_of_sq_sub_span`](../NormalityChecker/Phase93RangeTransfer.lean#L1140) [GF-666](results.md#gf-666) | **Kernel-verified D2 separation bridge (`P_pow ⊊ J_pow`)**: For any real `X_*` satisfying Package C's classification for `f(t) = t^2 - t` (every polynomial… |
+
+### Phase94FourierLower
+
+[`NormalityChecker/Phase94FourierLower.lean`](../NormalityChecker/Phase94FourierLower.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase94Fourier.shiftedRadixFreq_zero`](../NormalityChecker/Phase94FourierLower.lean#L87) |  |
+| [`Phase94Fourier.shiftedRadixFreq_eq_pow_mul`](../NormalityChecker/Phase94FourierLower.lean#L91) |  |
+| [`Phase94Fourier.pow_dvd_shiftedRadixFreq`](../NormalityChecker/Phase94FourierLower.lean#L100) | Prefix-cut divisibility: for every block start `r ≥ s`, `(b : ℤ)^s` divides `shiftedRadixFreq r m b h`. |
+| [`Phase94Fourier.lowest_nonzero_digit_decomposition`](../NormalityChecker/Phase94FourierLower.lean#L109) | **Lowest-nonzero-digit decomposition** (A1 §4 Lemma 4): For any nonzero integer row `h : Fin m → ℤ`, its minimum nonzero index `j : Fin m` satisfies `h j ≠… |
+| [`Phase94Fourier.lowest_nonzero_digit_modEq`](../NormalityChecker/Phase94FourierLower.lean#L158) | Lowest-nonzero-digit congruence modulo `b`: when `1 ≤ b` and `h ≠ 0`, at the lowest nonzero index `j`, `b^(r + j)` divides `ξ = shiftedRadixFreq r m b h` and… |
+| [`Phase94Fourier.zero_row_of_shiftedRadixFreq_eq_zero`](../NormalityChecker/Phase94FourierLower.lean#L174) | **Zero-frequency uniqueness for shifted bounded integer rows** (A1 §4 Lemma 4): For integer base `b > K`, any `h : Fin m → ℤ` with `∀ i, \|h i\| ≤ K` and `∑_{i… |
+| [`Phase94Fourier.zero_row_of_bounded_radix_sum`](../NormalityChecker/Phase94FourierLower.lean#L195) [GF-674](results.md#gf-674) | Unshifted `r = 0` form of zero-frequency uniqueness: `b > K` and `∑_{i < m} h_i b^i = 0` with `\|h_i\| ≤ K` imply `h = 0`. |
+| [`Phase94Fourier.shiftedRadixFreq_nonzero_multiple_and_abs_ge`](../NormalityChecker/Phase94FourierLower.lean#L206) [GF-674](results.md#gf-674) | **Prefix-cut nonzero multiple and sharp minimum nonzero frequency** (A1 §4 Lemma 4): For `K < b`, `s ≤ r`, and any nonzero `h : Fin m → ℤ` with `∀ i, \|h i\| ≤… |
+| [`Phase94Fourier.shiftedRadixFreq_injective_of_two_mul_lt`](../NormalityChecker/Phase94FourierLower.lean#L236) | Full frequency injectivity on `freqBox m K` holds when `2 * K < b`. |
+| [`Phase94Fourier.sharp_threshold_zero_freq_failure`](../NormalityChecker/Phase94FourierLower.lean#L262) | **Control (a1) — Sharp threshold failure at `b = K`**: For every `K ≥ 1`, `m ≥ 2`, and shift `s`, the nonzero bounded row `h = (K, -1, 0, ..., 0) ∈ freqBox m… |
+| [`Phase94Fourier.exists_nonzero_collision_of_lt_le_two_mul`](../NormalityChecker/Phase94FourierLower.lean#L314) | **Control (a2) — Nonzero frequency collisions in the intermediate regime `K < b ≤ 2K`** (A1 §4): whenever `K < b ≤ 2K`, zero-frequency uniqueness holds, yet… |
+| [`Phase94Fourier.collision_without_zero_freq_K2_b3`](../NormalityChecker/Phase94FourierLower.lean#L358) | Exact A1 §4 collision witness at `K = 2, b = 3`: rows `(2, -1)` and `(-1, 0)` collide at nonzero frequency `-3^s`, while no nonzero row in `freqBox m 2` has… |
+| [`Phase94Fourier.mem_symFreqs_iff`](../NormalityChecker/Phase94FourierLower.lean#L457) |  |
+| [`Phase94Fourier.zero_mem_symFreqs`](../NormalityChecker/Phase94FourierLower.lean#L461) |  |
+| [`Phase94Fourier.symFreqs_mono`](../NormalityChecker/Phase94FourierLower.lean#L464) |  |
+| [`Phase94Fourier.trigL1Norm_nonneg`](../NormalityChecker/Phase94FourierLower.lean#L478) |  |
+| [`Phase94Fourier.norm_const_le_trigL1Norm`](../NormalityChecker/Phase94FourierLower.lean#L482) |  |
+| [`Phase94Fourier.norm_trigPoly_le`](../NormalityChecker/Phase94FourierLower.lean#L486) |  |
+| [`Phase94Fourier.trigPoly_add_int`](../NormalityChecker/Phase94FourierLower.lean#L505) |  |
+| [`Phase94Fourier.trigPoly_fract_eq`](../NormalityChecker/Phase94FourierLower.lean#L511) |  |
+| [`Phase94Fourier.trigPoly_shift_eq`](../NormalityChecker/Phase94FourierLower.lean#L517) | `Q({b^n x}) = Q(b^n x)` for every integer-frequency trigonometric polynomial `Q`. |
+| [`Phase94Fourier.continuous_trigPoly`](../NormalityChecker/Phase94FourierLower.lean#L526) |  |
+| [`Phase94Fourier.integral_trigPoly_unit`](../NormalityChecker/Phase94FourierLower.lean#L533) | The integral of `trigPoly K c` over `[0, 1]` wrt Lebesgue measure equals `c 0`. |
+| [`Phase94Fourier.const_eq_ofReal_integral_re`](../NormalityChecker/Phase94FourierLower.lean#L547) | If `trigPoly K c` is everywhere real-valued (`im = 0`), then `c 0` equals the coerced real integral `∫ x in 0..1, (trigPoly K c x).re`. |
+| [`Phase94Fourier.const_im_eq_zero_of_trigPoly_im_zero`](../NormalityChecker/Phase94FourierLower.lean#L557) |  |
+| [`Phase94Fourier.const_re_eq_integral_re`](../NormalityChecker/Phase94FourierLower.lean#L562) |  |
+| [`Phase94Fourier.padCoeffs_zero`](../NormalityChecker/Phase94FourierLower.lean#L572) |  |
+| [`Phase94Fourier.trigPoly_padCoeffs_eq`](../NormalityChecker/Phase94FourierLower.lean#L576) |  |
+| [`Phase94Fourier.trigPoly_symmetrizeCoeffs_eq_re`](../NormalityChecker/Phase94FourierLower.lean#L587) |  |
+| [`Phase94Fourier.trigBlockProd_eq_prod_shift`](../NormalityChecker/Phase94FourierLower.lean#L628) |  |
+| [`Phase94Fourier.blockRowCoeff_zero`](../NormalityChecker/Phase94FourierLower.lean#L637) |  |
+| [`Phase94Fourier.zero_mem_blockFreqSupport`](../NormalityChecker/Phase94FourierLower.lean#L645) |  |
+| [`Phase94Fourier.trigBlockProd_eq_sum_rows`](../NormalityChecker/Phase94FourierLower.lean#L659) | **Exact row-wise Fourier expansion of `trigBlockProd`** over `freqBox m K = [-K, K]^m`. |
+| [`Phase94Fourier.trigBlockProd_eq_sum_grouped`](../NormalityChecker/Phase94FourierLower.lean#L673) | **Exact grouped integer-frequency Fourier series of `trigBlockProd`**. |
+| [`Phase94Fourier.groupedBlockCoeff_zero_eq_pow`](../NormalityChecker/Phase94FourierLower.lean#L686) | **Constant Fourier term of `trigBlockProd`** (A1 §4 Lemma 4): Whenever `K < b`, zero-frequency uniqueness forces `groupedBlockCoeff K c r m b 0 = (c 0)^m`. |
+| [`Phase94Fourier.mem_erase_zero_blockFreqSupport`](../NormalityChecker/Phase94FourierLower.lean#L701) | For `K < b` and `s ≤ r`, every nonzero integer frequency in `blockFreqSupport r m K b` is a multiple of `b^s` of absolute value at least `b^s` (and at least… |
+| [`Phase94Fourier.sum_norm_blockRowCoeff_eq_pow`](../NormalityChecker/Phase94FourierLower.lean#L714) | Exact row-level `ℓ¹` multiplicativity: `∑_{h ∈ [-K, K]^m} ‖∏_i c(h_i)‖ = ‖Q‖_{ℓ¹}^m`. |
+| [`Phase94Fourier.sum_norm_erase_zero_blockRowCoeff_eq`](../NormalityChecker/Phase94FourierLower.lean#L723) |  |
+| [`Phase94Fourier.sum_norm_groupedBlockCoeff_le_pow`](../NormalityChecker/Phase94FourierLower.lean#L731) | Grouped `ℓ¹` Fourier norm submultiplicativity: `∑_{ξ ∈ support} ‖A(ξ)‖ ≤ ‖Q‖_{ℓ¹}^m`. |
+| [`Phase94Fourier.sum_norm_nonzero_groupedBlockCoeff_le`](../NormalityChecker/Phase94FourierLower.lean#L746) | **Sharp nonzero Fourier coefficient `ℓ¹` bound**: When `K < b`, the sum of norms of all nonzero grouped Fourier coefficients of `trigBlockProd` is at most… |
+| [`Phase94Fourier.sum_norm_nonzero_groupedBlockCoeff_le_pow`](../NormalityChecker/Phase94FourierLower.lean#L754) |  |
+| [`Phase94Fourier.integral_trigBlockProd_unit`](../NormalityChecker/Phase94FourierLower.lean#L761) | Lebesgue integral over `[0, 1]` of `trigBlockProd` equals `(c 0)^m` whenever `K < b`. |
+| [`Phase94Fourier.trigL1Norm_a1CertCoeffs`](../NormalityChecker/Phase94FourierLower.lean#L782) | Exact `ℓ¹` norm `118 / 45` of the A1 §8 degree-2 certificate polynomial. |
+| [`Phase94Fourier.a1CertCoeffs_two_copy_integral_contrast`](../NormalityChecker/Phase94FourierLower.lean#L804) | **A1 §8 small-base integral inflation control**: At `b = 2 = K`, two consecutive copies of `Q_1` have unit integral `(26/27)^2 + 2 * (224/405) * (112/405) >… |
+| [`Phase94Fourier.integrable_trigBlockProd`](../NormalityChecker/Phase94FourierLower.lean#L876) |  |
+| [`Phase94Fourier.fourierCoeff_zero`](../NormalityChecker/Phase94FourierLower.lean#L893) |  |
+| [`Phase94Fourier.integral_phase_eq_fourierCoeff_neg`](../NormalityChecker/Phase94FourierLower.lean#L897) |  |
+| [`Phase94Fourier.integral_trigBlockProd_eq`](../NormalityChecker/Phase94FourierLower.lean#L906) | Exact expansion of `∫ trigBlockProd dμ` against the grouped Fourier coefficients of `Q` and `μ̂`. |
+| [`Phase94Fourier.norm_integral_trigBlockProd_sub_const_le`](../NormalityChecker/Phase94FourierLower.lean#L920) | **Complex block-integral deviation bound** (A1 §4 Lemma 4): For any Borel probability measure `μ`, `K < b`, `s ≤ r`, and Fourier tail bound `T ≥ 0` on `\|h\| ≥… |
+| [`Phase94Fourier.norm_integral_trigBlockProd_le`](../NormalityChecker/Phase94FourierLower.lean#L949) | Complex norm upper bound `‖∫ ∏_{i < m} Q(b^(r+i) x) dμ‖ ≤ ‖c 0‖^m + ‖Q‖_{ℓ¹}^m * T`. |
+| [`Phase94Fourier.integral_real_trigBlockProd_le`](../NormalityChecker/Phase94FourierLower.lean#L967) [GF-674](results.md#gf-674) | **Real-valued trigonometric polynomial block integral inequality** (A1 §4 Lemma 4): For any real-valued degree-`≤ K` trigonometric polynomial `Q` (`∀ y, (Q… |
+| [`Phase94Fourier.measurableSet_inCircularArc`](../NormalityChecker/Phase94FourierLower.lean#L1010) |  |
+| [`Phase94Fourier.measurable_blockArcCount`](../NormalityChecker/Phase94FourierLower.lean#L1019) |  |
+| [`Phase94Fourier.measurableSet_blockExcessEvent`](../NormalityChecker/Phase94FourierLower.lean#L1039) |  |
+| [`Phase94Fourier.const_pow_le_exp_neg_mul`](../NormalityChecker/Phase94FourierLower.lean#L1046) | **Control (b) — Exponential mean bound and strict positive slack**: When `0 ≤ c₀ ≤ e^(-ρ)`, `c₀^m ≤ e^(-ρ m)`; when `0 ≤ c₀ < e^(-ρ)` and `1 ≤ m`, `c₀^m <… |
+| [`Phase94Fourier.const_pow_lt_exp_neg_mul`](../NormalityChecker/Phase94FourierLower.lean#L1053) |  |
+| [`Phase94Fourier.measure_le_integral_of_continuous_majorant`](../NormalityChecker/Phase94FourierLower.lean#L1064) | General Markov probability bound from a continuous nonnegative majorant `g ≥ 1` on `E`. |
+| [`Phase94Fourier.measure_blockExcessEvent_le`](../NormalityChecker/Phase94FourierLower.lean#L1093) [GF-674](results.md#gf-674) | **A1 Lemma 4 — Single-Block Arc-Excess Measure Bound**: If `K < b`, `s ≤ r`, `μ` has Fourier tail `≤ T` (`T ≥ 0`) on `\|h\| ≥ b^s`, and `Q = trigPoly K c` is a… |
+| [`Phase94Fourier.card_filter_range_split_prefix`](../NormalityChecker/Phase94FourierLower.lean#L1177) | Exact prefix-removal count identity: splitting `0, ..., N - 1` at `s ≤ N` decomposes visits into prefix visits (`< s`, at most `s`) plus shifted retained… |
+| [`Phase94Fourier.abs_frequency_sub_shifted_le`](../NormalityChecker/Phase94FourierLower.lean#L1193) | **Control (c) — Sharp prefix-removal empirical frequency shift** (factor `1`, no factor of `2`): For `s < N`, discarding the first `s` terms changes any `[a,… |
+| [`Phase94Fourier.abs_seqDiscrepancy_sub_shifted_le`](../NormalityChecker/Phase94FourierLower.lean#L1237) | Sharp prefix-removal `seqDiscrepancy` shift: `\|D_N(u) - D_{N-s}(u(s + ·))\| ≤ s / N`. |
+| [`Phase94Fourier.shift_add_eq_shift_pow_mul`](../NormalityChecker/Phase94FourierLower.lean#L1262) |  |
+| [`Phase94Fourier.abs_radixDiscrepancy_sub_shifted_le`](../NormalityChecker/Phase94FourierLower.lean#L1269) | Sharp prefix-removal `radixDiscrepancy` shift: `\|D_N(x; b) - D_{N-s}(b^s x; b)\| ≤ s / N`. |
+| [`Phase94Fourier.abs_starDiscrepancy_sub_shifted_le`](../NormalityChecker/Phase94FourierLower.lean#L1279) | Sharp prefix-removal `starDiscrepancy` shift: `\|D_N^\star(x; b) - D_{N-s}^\star(b^s x; b)\| ≤ s / N`. |
+| [`Phase94Fourier.exists_retained_gridArc_of_radixDiscrepancy_gt`](../NormalityChecker/Phase94FourierLower.lean#L1313) | **A1 Lemma 2 — Outward `1/g`-grid rounding and prefix-cut retained excess**: If `1 ≤ g`, `s < N`, `0 < d`, `0 ≤ δ`, `(s : ℝ) ≤ δ * N`, `2 / g < ε - δ - d`,… |
+| [`Phase94Fourier.bernoulli_tilt_mean_eq_exp_neg_kl`](../NormalityChecker/Phase94FourierLower.lean#L1405) | **A1 Lemma 3 — Exact Bernoulli exponential-tilt algebraic identity**: For `0 < p < q < 1`, setting `t = log((q(1 - p)) / (p(1 - q))) > 0`, `a = e^(-t q)`, and… |
+| [`Phase94Fourier.two_mul_sq_le_bernoulliKL`](../NormalityChecker/Phase94FourierLower.lean#L1474) | **Pinsker's inequality for Bernoulli relative entropy** (A1 §1): `2 * (q - p)^2 ≤ bernoulliKL q p` for all `p, q ∈ (0, 1)`. |
+| [`Phase94Fourier.two_mul_sq_le_bernoulliRateI`](../NormalityChecker/Phase94FourierLower.lean#L1594) [GF-674](results.md#gf-674) | **Pinsker lower bound on `I(r)`**: `2 * r^2 ≤ bernoulliRateI r` (hence `0 < bernoulliRateI r`) for every `r ∈ (0, 1)`. |
+| [`Phase94Fourier.bernoulliRateI_pos`](../NormalityChecker/Phase94FourierLower.lean#L1603) |  |
+| [`Phase94Fourier.bernoulliRateI_le_bernoulliKL`](../NormalityChecker/Phase94FourierLower.lean#L1607) |  |
+| [`Phase94Fourier.bernoulliKL_mono_first`](../NormalityChecker/Phase94FourierLower.lean#L1613) | Monotonicity of `bernoulliKL · p` on `[p, 1)`. |
+| [`Phase94Fourier.bernoulliRateI_mono`](../NormalityChecker/Phase94FourierLower.lean#L1667) | `bernoulliRateI` is monotone nondecreasing on `(0, 1)` (A1 §1). |
+| [`Phase94Fourier.bernoulliKL_joint_convex`](../NormalityChecker/Phase94FourierLower.lean#L1727) | Joint convexity of `bernoulliKL` on `(0, 1)^2` (A1 §1). |
+| [`Phase94Fourier.convexOn_bernoulliRateI`](../NormalityChecker/Phase94FourierLower.lean#L1743) | **`bernoulliRateI` is convex on `(0, 1)`** (A1 §1). |
+| [`Phase94Fourier.continuousOn_bernoulliRateI`](../NormalityChecker/Phase94FourierLower.lean#L1791) | **`bernoulliRateI` is continuous on `(0, 1)`** (A1 §1 secant-slope proof). |
+| [`Phase94Fourier.exists_trig_majorant_for_arc`](../NormalityChecker/Phase94FourierLower.lean#L1978) [GF-674](results.md#gf-674) | **A1 Lemma 3 — Existence of a real trigonometric majorant for a circular arc `(s_arc, p)`**: For `0 ≤ s_arc < 1`, `0 < d < 1`, `0 < p < 1 - d`, and `ρ <… |
+| [`Phase94Fourier.exists_uniform_grid_trig_majorants`](../NormalityChecker/Phase94FourierLower.lean#L2113) | **A1 Lemma 3 — Uniform trigonometric majorants across the entire `g × g` grid**: For `1 ≤ g`, `0 < d < 1`, and `ρ < bernoulliRateI d`, there exist uniform… |
+| [`Phase94Fourier.dyadic_cluster_starDiscrepancy_gt`](../NormalityChecker/Phase94FourierLower.lean#L2203) | **A1 §2 Small-Base Dyadic Clustering Control** (reproducing Phase 93 Prop. |
+
+### Phase94FourierRange
+
+[`NormalityChecker/Phase94FourierRange.lean`](../NormalityChecker/Phase94FourierRange.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase94Fourier.a1Blocks_of_le`](../NormalityChecker/Phase94FourierRange.lean#L85) |  |
+| [`Phase94Fourier.a1Blocks_eq_boundary`](../NormalityChecker/Phase94FourierRange.lean#L90) |  |
+| [`Phase94Fourier.a1Blocks_nonempty`](../NormalityChecker/Phase94FourierRange.lean#L94) |  |
+| [`Phase94Fourier.a1Blocks_length_le`](../NormalityChecker/Phase94FourierRange.lean#L99) |  |
+| [`Phase94Fourier.a1Blocks_mem_bounds`](../NormalityChecker/Phase94FourierRange.lean#L115) | **Exact block start and length bounds** (A1 §6): Every block `(r, m) ∈ a1Blocks s M m₀` (`1 ≤ M`, `1 ≤ m₀`) has `s ≤ r`, `1 ≤ m ≤ 2 * m₀`, and in the… |
+| [`Phase94Fourier.sum_a1Blocks_eq_range_sum`](../NormalityChecker/Phase94FourierRange.lean#L150) | **Exact interval-sum partition identity** across `a1Blocks s M m₀`. |
+| [`Phase94Fourier.sum_a1Blocks_len_eq`](../NormalityChecker/Phase94FourierRange.lean#L176) | Total length conservation: `∑_{(r, m) ∈ a1Blocks s M m₀} m = M`. |
+| [`Phase94Fourier.exists_a1Block_sum_gt`](../NormalityChecker/Phase94FourierRange.lean#L207) | **Weighted-mean pigeonhole excess inheritance** (A1 §6): If the total sum over `[s, s + M)` strictly exceeds `M * q`, at least one block `(r, m)` in `a1Blocks… |
+| [`Phase94Fourier.blockExcessEvent_subset_biUnion_a1Blocks`](../NormalityChecker/Phase94FourierRange.lean#L226) | Event-level inclusion: retained arc excess `> M * q` implies arc excess `> m * q` on at least one sub-block `(r, m) ∈ a1Blocks s M m₀`. |
+| [`Phase94Fourier.a1_split_controls_1754_1755_1756_4096`](../NormalityChecker/Phase94FourierRange.lean#L250) | **Concrete A1 §8 block-splitting boundary controls**: At target scale `m₀ = 1755`, remainder lengths `M = 1754, 1755, 1756` (giving `M - m₀ = -1, 0, 1`) all… |
+| [`Phase94Fourier.measure_radixDiscrepancy_gt_single_block`](../NormalityChecker/Phase94FourierRange.lean#L286) | **Single-block large-base discrepancy failure bound** (A1 §5 Theorem 1 core): Under the grid/prefix parameters of A1 §3 and uniform grid majorants `(K, C, c,… |
+| [`Phase94Fourier.measure_radixDiscrepancy_gt_a1Blocks`](../NormalityChecker/Phase94FourierRange.lean#L349) | **Multi-block split large-base discrepancy failure bound** (A1 §6 Theorem 2 core): At target block scale `m₀ ≥ 1` (`0 ≤ ρ`, `1 ≤ C`), splitting `[s, N)` via… |
+| [`Phase94Fourier.four_ranges_chain`](../NormalityChecker/Phase94FourierRange.lean#L460) | Complete dominance ordering among the four base ranges `P, B, P_star, B_star` (A1 §1): `P` (`persistentExtremeBaseRange`) is the smallest and `B_star`… |
+| [`Phase94Fourier.erealLogENat_mono`](../NormalityChecker/Phase94FourierRange.lean#L482) |  |
+| [`Phase94Fourier.scaledLogRange_mono`](../NormalityChecker/Phase94FourierRange.lean#L499) |  |
+| [`Phase94Fourier.liminf_scaledLogRange_ge_of_eventually_exp_floor`](../NormalityChecker/Phase94FourierRange.lean#L522) | **Asymptotic log-rate transfer** (A1 §4): If `0 < lam` and `(⌊e^(lam * N)⌋₊ : ℕ∞) ≤ R N` eventually, then `(lam : EReal) ≤ liminf N⁻¹ log R(N)` (handling both… |
+| [`Phase94Fourier.ae_four_ranges_of_summable_large_bases`](../NormalityChecker/Phase94FourierRange.lean#L638) | **Passage from summable large-base failure tails and fixed small-base convergence to persistence and all four range laws** (A1 §4 "From summable bounds to the… |
+| [`Phase94Fourier.ae_four_ranges_of_summable_all_bases`](../NormalityChecker/Phase94FourierRange.lean#L704) | Specialization of `ae_four_ranges_of_summable_large_bases` to `b₀ = 2` (when summable failure bounds already cover all bases `2 ≤ b ≤ ⌊e^(lam * N)⌋₊`, no… |
+| [`Phase94Fourier.ae_single_set_four_ranges_of_rat_squeezing`](../NormalityChecker/Phase94FourierRange.lean#L724) | **Countable rational squeezing to ONE Borel set `Ω` of full `μ`-measure** simultaneously valid for all real tolerances `ε ∈ (0, 1)`, all rates `0 < lam <… |
+| [`Phase94Fourier.integral_norm_sq_expSum_le`](../NormalityChecker/Phase94FourierRange.lean#L960) | **A1 Lemma 1 — `O(N)` exponential-sum second-moment bound**: If `∀ j ≥ 1, ∀ \|ξ\| ≥ 2^(j - 1), ‖μ̂(ξ)‖ ≤ W j` (`W j ≥ 0`, `∑ j W j < ∞`), then for every `b ≥… |
+| [`Phase94Fourier.ae_absoluteNormal_of_summable_dyadic_fourierTail`](../NormalityChecker/Phase94FourierRange.lean#L1114) [GF-674](results.md#gf-674) | **A1 Lemma 1 — Simultaneous `μ`-almost-everywhere `AbsoluteNormal` and `D_N(x; b) → 0`** under any dyadically weighted summable Fourier tail `∑_{j ≥ 1} j… |
+| [`Phase94Fourier.ae_polynomial_fourier_decay_lower_law`](../NormalityChecker/Phase94FourierRange.lean#L1336) [GF-674](results.md#gf-674) | **A1 Theorem 1 — Unconditional Polynomial Fourier-Decay Lower Base-Range Law**: For any Borel probability measure `μ` on `ℝ` with `‖μ̂(h)‖ ≤ L \|h\|^(-σ)` for… |
+| [`Phase94Fourier.ae_subexponential_fourier_decay_lower_law`](../NormalityChecker/Phase94FourierRange.lean#L2068) [GF-674](results.md#gf-674) | **A1 Theorem 2 — Unconditional Subexponential `exp(-A √(log H))` (`∀ A > 0`) Lower Law**: For any Borel probability measure `μ` on `ℝ` whose Fourier tail… |
+| [`Phase94Fourier.ae_fixed_const_subexp_positive_lower_rate`](../NormalityChecker/Phase94FourierRange.lean#L2228) [GF-674](results.md#gf-674) | **A1 Corollary 2.1 — Unconditional Positive Lower Base-Range Rate under ONE Fixed `c > 0`**: If `‖μ̂(h)‖ ≤ exp(-c √(log \|h\|))` for `\|h\| ≥ H₀` with **some**… |
+| [`Phase94Fourier.fracDigit_eq_floor_shift`](../NormalityChecker/Phase94FourierRange.lean#L2496) |  |
+| [`Phase94Fourier.fracDigit_bounds`](../NormalityChecker/Phase94FourierRange.lean#L2508) |  |
+| [`Phase94Fourier.two_matching_digits_diff_equal`](../NormalityChecker/Phase94FourierRange.lean#L2537) [GF-680](results.md#gf-680) | **E3 Elementary Two-Matching-Digits Signed-Difference & Borrow Dichotomy** (`notes/phase94/Periods/README.md` §E3): For any integer base `b ≥ 2`, position `k… |
+| [`Phase94Fourier.adjDigitChanges_diff_le_two_mul_hamming_sub_endpoints`](../NormalityChecker/Phase94FourierRange.lean#L2664) [GF-680](results.md#gf-680) | **E3 Exact Adjacent-Change vs. |
+| [`Phase94Fourier.e3_sharpness_and_unit_ratio_controls`](../NormalityChecker/Phase94FourierRange.lean#L2720) [GF-680](results.md#gf-680) | **E3 Sharpness & Unit-Ratio Controls**: (1) At `x = 1 / b^2, y = 0, N = 3`, `H_3(x, y; b) = 1`, `e_1 = e_3 = 0`, and `C_3(x - y; b) = 2 = 2 H_3(x, y; b) - e_1… |
 
 ### RepresentationSynthesis
 

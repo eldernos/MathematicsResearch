@@ -19,6 +19,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 11. [Ternary Champernowne star and extreme discrepancy separation](#ternary-champernowne-separation)
 12. [Champernowne discrepancy phase diagram and re-entry across radices](#champernowne-radix-phase-diagram)
 13. [Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)](#base-range-growth)
+14. [Fourier-decay threshold for the base-range law and exact finite first-failure data](#fourier-decay-phase-diagram)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -277,5 +278,25 @@ Results: [GF-663](results.md#gf-663) · [GF-664](results.md#gf-664) · Files: [l
 <summary>Text description</summary>
 
 A two-by-three grid of six logarithmic-scale panels for ln 2, LS-85 W0, pi, e, cyclic de Bruijn 23/255, and a 192-bit B1 prefix cylinder over lengths N = 4 to 24 at tolerance 1/4. Each panel shows an upward aqua dashed straight reference line exp(I(1/4) N) from 1.66 to 20.97, blue instantaneous extreme range points B_x(N, 1/4), and orange suffix-minimum upper bounds H_B(N). For ln 2 and LS-85 W0, B_x peaks at 8 while H_B drops to 4; for pi, B_x peaks at 3 with H_B = 2; for e, both reach 4; for de Bruijn and B1 prefix, B_x oscillates between 1 and 2.
+
+</details>
+
+<a id="fourier-decay-phase-diagram"></a>
+
+## Figure 14. Fourier-decay threshold for the base-range law and exact finite first-failure data
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/fourier-decay-phase-diagram-dark.svg">
+  <img src="../assets/figures/fourier-decay-phase-diagram-light.svg" alt="A two-panel scientific diagram. The left panel maps Fourier-decay exponent beta from 0 to 1 horizontally and constant A vertically: beta below 1/2 is shaded orange for proved zero lower rate with persistent limsup I(1/16); beta above 1/2 and large A at beta = 1/2 are shaded aqua for the proved exact base-range law I(eps); a hatched vertical band along beta = 1/2 marks the open fixed-tolerance threshold constant between proved failure at 5/(128 sqrt(2)) and universal forall A > 0. The right panel plots exact N = 8, eps = 1/2 first-failing bases F up to cap 96 on a log axis for nine inputs (grid0 through grid3, curve, sqrt(2), pi, ln 2, e) across extreme, star, and fixed-interval tests, distinguishing exact hits from right-censored entries above 96.">
+</picture>
+
+**Exact finite computation.** Left: sharp phase diagram for *T*(*H*) ≤ exp(−*A*(log *H*)^{*β*}) on ℝ/ℤ: all *β* > 1/2 (including polynomial decay *β* = 1) and universal ∀*A* > 0 at *β* = 1/2 force the exact two-sided base-range rate *I*(*ε*) across all four ranges (`GF-674`, aqua); every *β* < 1/2 admits singular a.s. absolutely normal measures with exact persistent separation liminf = 0 < limsup = *I*(1/16) (`GF-675`, orange); along *β* = 1/2, existential decay fails by *A* ≤ 5/(128√2) while every fixed *A* > 0 forces a positive lower rate, leaving the sharp fixed-tolerance constant *A*_*(ε) open (hatched). Right: exact certified instantaneous first-failing bases *F* ≤ 96 (filled) vs. right-censored > 96 (hollow arrows) at *N* = 8, *ε* = 1/2 from `notes/phase94/FirstFailure/expected.txt` (`GF-678`, 54 total searches, 0 unresolved), illustrating extreme ≤ star ≤ fixed-interval ordering (*−log N* < 0 < +½ log *N* asymptotically). Finite measurements neither predict nor prove any asymptotic limit for classical constants.
+
+Results: [GF-674](results.md#gf-674) · [GF-675](results.md#gf-675) · [GF-678](results.md#gf-678) · Files: [light SVG](../assets/figures/fourier-decay-phase-diagram-light.svg) · [dark SVG](../assets/figures/fourier-decay-phase-diagram-dark.svg) · [PDF](../assets/figures/pdf/fourier-decay-phase-diagram.pdf) · [generator](../scripts/figures/fig_fourier_decay_threshold.py) · [fourier-decay-phase-diagram.csv](../assets/figures/data/fourier-decay-phase-diagram.csv)
+
+<details>
+<summary>Text description</summary>
+
+A two-panel scientific diagram. The left panel maps Fourier-decay exponent beta from 0 to 1 horizontally and constant A vertically: beta below 1/2 is shaded orange for proved zero lower rate with persistent limsup I(1/16); beta above 1/2 and large A at beta = 1/2 are shaded aqua for the proved exact base-range law I(eps); a hatched vertical band along beta = 1/2 marks the open fixed-tolerance threshold constant between proved failure at 5/(128 sqrt(2)) and universal forall A > 0. The right panel plots exact N = 8, eps = 1/2 first-failing bases F up to cap 96 on a log axis for nine inputs (grid0 through grid3, curve, sqrt(2), pi, ln 2, e) across extreme, star, and fixed-interval tests, distinguishing exact hits from right-censored entries above 96.
 
 </details>

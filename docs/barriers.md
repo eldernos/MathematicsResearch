@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 363 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 93; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 367 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 94; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 125 |
-| [Limitations of the available information](#information-limitation) | 148 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 128 |
+| [Limitations of the available information](#information-limitation) | 149 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 37 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2366,6 +2366,61 @@ The 363 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proofs with exact zero-float verifiers notes/phase93/Coupled/verify.py and notes/phase93/Primes/verify.py)
 - **Results:** [GF-668](results.md#gf-668) · [GF-672](results.md#gf-672)
 - **Sources:** [README.md](../notes/phase93/Coupled/README.md) · [README.md](../notes/phase93/Primes/README.md)
+
+<a id="ba-364"></a>
+
+### BA-364 · Sharp square-root-logarithmic Fourier-decay boundary and active-shell instantaneous upper-rate obstruction
+
+**Evidence:** Paper proof · **Target:** Prove the exact Lebesgue exponential base-range law N⁻¹ log R_x(N, ε) → I(ε) from existential Fourier decay \|μ̂(h)\| ≤ exp(−c √(log \|h\|)) for a single constant c > 0, or from any sub-square-root decay exp(−A (log \|h\|)^α) with α < 1/2, or control instantaneous upper rates inside active frequency shells via monotone Fourier tails.
+
+**Blocked mechanism.** Deduce the full base-range rate I(ε) from fixed-constant exp(−c √(log \|h\|)) decay or α < 1/2 decay, or apply GF-674's monotone tail budget (6K)^{2N} T_ν(L_N) ≤ e^{−4rN} when the active shell overlaps [L_N, U_N].
+
+**Statement.** While universal ∀A > 0, T(H) ≤ exp(−A √(log H)) forces the exact two-sided base-range law I(ε) across all four ranges (GF-674), averaged cosine-product measures prove sharpness of both the exponent 1/2 and the universal quantifier: an explicit singular a.s. absolutely normal measure μ satisfies \|μ̂(h)\| ≤ exp(−(5/(128√2)) √(log \|h\|)) eventually yet has liminf N⁻¹ log R_x(N, 1/16) ≤ 1/256 < I(1/16) across all four ranges, and for every α ∈ (0, 1/2) a singular a.s. absolutely normal μ^(α) satisfies ∀A > 0, \|μ̂^(α)(h)\| ≤ exp(−A (log \|h\|)^α) eventually yet has exact persistent separation liminf = 0 < limsup = I(1/16), while monotone tail budgets fail inside active shells.
+
+**Witness or bound.** Averaged cosine-product measures μ and μ^(α) with dual-method exact verification of 5 controls and 14 live corruptions in notes/phase94/Fourier/Boundary/verify.py (1,044 B LF), plus independent blind construction in reviews/phase94/A0-boundary-blind.md.
+
+**To bypass.** Require ∀A > 0, T(H) ≤ exp(−A √(log H)) (including all polynomial Fourier decay) for the full two-sided rate law I(ε) (GF-674); determine the optimal fixed-tolerance constant A_*(ε) at β = 1/2 and non-monotone shell-decorrelation bounds for instantaneous upper rates.
+
+- **Lean scope:** none (paper proof with dual-method exact verifier notes/phase94/Fourier/Boundary/verify.py; the positive A1 lower law above the threshold is kernel-verified in Phase94FourierLower.lean and Phase94FourierRange.lean)
+- **Results:** [GF-674](results.md#gf-674) · [GF-675](results.md#gf-675)
+- **Sources:** [README.md](../notes/phase94/Fourier/Boundary/README.md) · [README.md](../notes/phase94/Fourier/Lower/README.md) · [README.md](../notes/phase94/Fourier/Upper/README.md)
+
+<a id="ba-365"></a>
+
+### BA-365 · Pair-divergence smuggling equivalence, bounded one-step potential impossibility on normal numbers and Artin finite-prefix interpolation closure
+
+**Evidence:** Paper proof · **Target:** Prove binary normality or positive transition density of initialized constants such as ln 2 from bounded one-step visit-reward potentials, depth-0 pair-divergence deficits without new arithmetic input, or finite-prefix Artin positive-interpolation matching.
+
+**Blocked mechanism.** Use uniformly bounded one-step visit-reward potentials (\|Φ(S_n)\| ≤ B), treat max_{0≤d<r} η_T(d) → 0 as a weaker source hypothesis than word normality, or constrain radix-power integer characters via finite-prefix Artin-zero positive interpolation.
+
+**Statement.** In deterministic digit orbits, max_{0≤d<r} η_T(d) → 0 is algebraically equivalent to word normality (already at d = 0 it is simple normality), and any uniformly bounded one-step visit-reward potential forces bounded gaps—holding on Fibonacci Sturmian GF-648 while failing on every disjunctive or normal number (hence unable to certify normality). Separately, auditing the December 25 Artin positive-interpolation preprint (`0364b3e0`) proves exact Fejér–Riesz duality (c_0 = 3/4), linear conditioning blowup 4T + 15 in discrete half-line positive Hermite interpolation, and prefix-factored two-history separation inside GF-633 (D_N → 0 vs D_N → 1), closing finite-prefix Artin interpolation methodologically.
+
+**Witness or bound.** Exact pair-divergence identity N_T(1, 2) = V(T − V) + (c_01 − c_10)(c_00 − c_11), Champernowne sublinear potential Φ_Ch = O(N/log N), Fejér–Riesz c_0 = 3/4, Hermite 4T + 15, and GF-633 two-history separation in notes/phase94/Structure/verify.py (1,754 B LF).
+
+**To bypass.** Use sublinearly growing potentials (limsup Φ(S_N)/N ≤ 0) coupled to genuine cross-scale arithmetic beyond finite-prefix matching, and establish the open CC-98 Taylor-residue visit condition for ln 2 directly.
+
+- **Lean scope:** none (paper proof with exact zero-float verifier notes/phase94/Structure/verify.py)
+- **Results:** [GF-677](results.md#gf-677)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-04](constants/bc-04.md) · [BC-08](constants/bc-08.md) · [BC-09](constants/bc-09.md) · [BC-16](constants/bc-16.md) · [BC-22](constants/bc-22.md)
+- **Sources:** [README.md](../notes/phase94/Structure/README.md) · [Interpolation.md](../notes/phase94/Structure/Interpolation.md)
+
+<a id="ba-367"></a>
+
+### BA-367 · Surviving purely periodic binary Champernowne R2/R4 weighted-score equality and global activity obligations
+
+**Evidence:** Paper proof · **Target:** Prove unconditional uniqueness and irrationality of the binary Champernowne minimizer from the p = 0, Q < 4P and R1/R3/R5 exclusions alone.
+
+**Blocked mechanism.** Deduce global uniqueness or irrationality solely from preperiod elimination (p = 0) and elimination of R1, R3 and R5 without resolving weighted score equality and global activity/minimization on surviving purely periodic R2 and R4 configurations.
+
+**Statement.** Although GF-682 proves every rational global minimizer must be purely periodic (p = 0) with Q < 4P and early cyclic visits, unconditionally excluding R3 and R5 alongside GF-673's R1 exclusion (and ruling out all 411,034 piece pairs through P ≤ 12 via four-power congruence), surviving purely periodic R2 configurations (under tightened period/denominator/carry constraints) and R4 configurations with early cyclic visits remain unexcluded, and eliminating rational ties alone does not resolve irrational-cut uniqueness or irrationality of the global minimum.
+
+**Witness or bound.** Exact P ≤ 12 structural scan (28 proper odd denominators, 2,998 pointed cycles, 411,034 piece pairs, 3 opposite-drift pairs failing four-power congruence) in notes/phase94/Binary/verify.py (1,079 B LF).
+
+**To bypass.** Prove weighted score inequality (or global non-activity/non-minimality) across surviving purely periodic R2 and R4 patterns, and separately establish uniqueness among irrational minimizing cuts.
+
+- **Lean scope:** none (paper proof with exact zero-float verifier notes/phase94/Binary/verify.py)
+- **Results:** [GF-682](results.md#gf-682)
+- **Sources:** [README.md](../notes/phase94/Binary/README.md)
 
 <a id="information-limitation"></a>
 
@@ -5134,6 +5189,25 @@ The 363 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** Finite descendant selection, destination discount and telescoping budget are kernel-verified in NormalityChecker.Phase92Converse; stream, Baire category, discontinuous graph-closure and nonmonotone counterexamples are Paper proofs.
 - **Results:** [GF-657](results.md#gf-657) · [GF-658](results.md#gf-658)
 - **Sources:** [Phase92Converse.lean](../NormalityChecker/Phase92Converse.lean) · [README.md](../notes/phase92/Converse/README.md) · [Nonmonotone.md](../notes/phase92/Converse/Nonmonotone.md) · [README.md](../notes/phase92/Rates/README.md)
+
+<a id="ba-366"></a>
+
+### BA-366 · Nonfair parity-driver gap in coupled transducers and 2^(k - o(k)) carry-phase approximation limitation on continuing binary primes
+
+**Evidence:** Paper proof · **Target:** Extend biased coupled slope entropy from the common digit driver B to nonfair parity drivers E^(1), E^(2), or approximate the genuine zero-offset continuing binary-prime carry phases with sub-exponentially many candidate sequences.
+
+**Blocked mechanism.** Transfer common-digit-driver carry corrections directly to nonfair parity-driven coupled streams, or compress the genuine slope-labelled continuing-prime carry phases into fewer than 2^{k - o(k)} candidate sequences with vanishing mean absolute error.
+
+**Statement.** While GF-681 proves full joint slope entropy 2r − O(1) (exact 2r − 4 for 3 and 5) under arbitrary uniformly floored two-sided common digit drivers B, the corresponding nonfair parity-driver regimes E^(1), E^(2) remain open and no individual integer Collatz orbit follows. Independently, on the genuine exact-zero-offset unreset continuing binary-prime trajectory at width k, achieving vanishing mean absolute error in approximating the slope-labelled carry phases requires at least 2^{k - o(k)} candidate sequences, and the signed carry-phase prime sums needed for R_H = o(n_k H) remain open beyond current BV/EH/GRH quantifier matching.
+
+**Witness or bound.** Multi-step carry correction controls (notes/phase94/Coupled/verify.py, 1,863 B LF) and genuine width-24 continuing-prime diagnostics plus 2^{k - o(k)} candidate lower bound (notes/phase94/Primes/verify.py).
+
+**To bypass.** Establish a direct parity-driven multi-step carry recursion for nonfair E^(1), E^(2) inputs; prove signed cancellation in the whole-prefix carry-phase weighted prime sums for genuine zero-offset continuing primes.
+
+- **Lean scope:** none (paper proofs with exact zero-float verifiers notes/phase94/Coupled/verify.py and notes/phase94/Primes/verify.py)
+- **Results:** [GF-681](results.md#gf-681) · [GF-683](results.md#gf-683)
+- **Benchmarks:** [BC-48](constants/bc-48.md)
+- **Sources:** [README.md](../notes/phase94/Coupled/README.md) · [README.md](../notes/phase94/Primes/README.md)
 
 <a id="actual-restriction"></a>
 

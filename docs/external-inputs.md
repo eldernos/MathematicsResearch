@@ -9,7 +9,7 @@ Some registered results combine a proof in this repository with a theorem from a
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
 | Preprints not yet published after refereeing | 21 | 54 |
-| Public claims without a paper | 4 | 5 |
+| Public claims without a paper | 5 | 6 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
 
@@ -259,7 +259,17 @@ Direct Lean 4 declaration AlgebraicIndependent ℚ ![Real.exp 1, Real.pi] (famil
 
 The pinned public repository commit of 12 December 2026 resolves. This check confirms provenance only.
 
-**Results resting on it:** [GF-555](results.md#gf-555) · [GF-560](results.md#gf-560)
+**Results resting on it:** [GF-555](results.md#gf-555) · [GF-560](results.md#gf-560) · [GF-679](results.md#gf-679)
+
+<a id="openai-strong-bsd-2026"></a>
+
+### OpenAI, *The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q (25 Dec 2026, scope 387)*
+
+**Source:** [commit 0364b3e06d1c3b91010358658966a9ae79491f15](https://github.com/openai/math/commit/0364b3e06d1c3b91010358658966a9ae79491f15) · **Last checked:** 2026-12-28
+
+Theorem 1.1 (PDF SHA-256 c63f7ec6b9640ba064c35c20f07a91d25abeb2c61378a792e7b7571e34164a30) and StrongBSD Lean solution blob 49828b1e9871925bbe6e785fe4a1fbf4de720889 audited in notes/phase94/Periods/Sources.md. Andrew Sutherland's full-bsd verification report (27 Dec 2026 17:27 UTC) still showed checks running. Unrefereed repository claim; used only as a conditional input to GF-679 with no local replay claimed.
+
+**Results resting on it:** [GF-679](results.md#gf-679)
 
 ## Published after refereeing
 

@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-154 registered results: Kernel-verified 18, Lean-supported paper proof 31, Paper proof 105. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+158 registered results: Kernel-verified 18, Lean-supported paper proof 32, Paper proof 108. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1239,3 +1239,35 @@ At sample length 2, every irrational fails some base at most the ceiling of 1 ov
 For unreset continuing binary primes, each incoming state residue admits at most 4 prime words, truncated conditional entropy stays near k precisely when m is o(k), and a continuous offset control forces covariance to 1 on the 01 test.
 
 **Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-672) · proof: [phase93/Primes](../../../notes/phase93/Primes/README.md), [reviews/phase93/H1-review.md](../../../reviews/phase93/H1-review.md)
+
+<a id="gf-677"></a>
+
+### GF-677 · Deterministic pair-divergence telescoping, signed-potential dichotomy, five-control diagnostic matrix and Artin interpolation closure
+
+Depth-by-depth pair-divergence deficits telescope to word discrepancy and Fourier modes yet algebraically coincide with the target at depth 0, bounded one-step potentials fail on every normal number, and finite-prefix Artin positive-interpolation matching is closed.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-677) · proof: [phase94/Structure](../../../notes/phase94/Structure/README.md), [phase94/Structure/Interpolation.md](../../../notes/phase94/Structure/Interpolation.md), [reviews/phase94/C-review.md](../../../reviews/phase94/C-review.md), [reviews/phase94/C-recheck.md](../../../reviews/phase94/C-recheck.md), [reviews/phase94/C-signoff.md](../../../reviews/phase94/C-signoff.md)
+
+<a id="gf-679"></a>
+
+### GF-679 · Conditional elliptic BSD period-quotient transcendence, approximation exponent and digit-complexity consequences
+
+Relying on unrefereed December 2026 strong BSD and curve-period claims, the elliptic leading-coefficient to regulator quotient equals a positive rational multiple of the real period Ω and inherits transcendence, irrationality exponent 2 and base-b complexity bounds.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-679) · proof: [phase94/Periods](../../../notes/phase94/Periods/README.md), [phase94/Periods/Sources.md](../../../notes/phase94/Periods/Sources.md), [reviews/phase94/E-review.md](../../../reviews/phase94/E-review.md)
+
+<a id="gf-680"></a>
+
+### GF-680 · Every-rank elliptic regulator membership in the curve-period field and uniform logarithmic digit disagreement
+
+For every rational elliptic curve, the regulator and period-regulator product lie in the curve-period field via one affine curve, and any rational ratio other than 1 forces (log N) to the 3/2 over log log N digit disagreements via a kernel-verified carry inequality.
+
+**Lean-supported paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-680) · proof: [phase94/Periods](../../../notes/phase94/Periods/README.md), [phase94/Periods/Sources.md](../../../notes/phase94/Periods/Sources.md), [phase94/Formal](../../../notes/phase94/Formal/README.md), [reviews/phase94/E-review.md](../../../reviews/phase94/E-review.md), [reviews/phase94/H-review.md](../../../reviews/phase94/H-review.md)
+
+<a id="gf-683"></a>
+
+### GF-683 · Whole-prefix signed carry-phase prime-sum criterion and exponential candidate-sequence limitation for continuing binary primes
+
+For unreset continuing binary primes at zero offset, growing-lag covariance reduces with explicit diagonal cost to whole-prefix signed carry-phase sums, and vanishing phase-approximation error requires at least 2 to the (k - o(k)) candidate sequences.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-683) · proof: [phase94/Primes](../../../notes/phase94/Primes/README.md), [reviews/phase94/G2-review.md](../../../reviews/phase94/G2-review.md)

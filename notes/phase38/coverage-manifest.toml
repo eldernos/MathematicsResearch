@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 977
-count_representation_synthesis = 247
-count_transfer_tool = 217
+total = 987
+count_representation_synthesis = 248
+count_transfer_tool = 220
 count_cancellation_rationalization = 72
-count_limitation = 143
-count_target_constant = 293
+count_limitation = 146
+count_target_constant = 296
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4902,3 +4902,53 @@ reason = "Continuing binary-prime 4-word state-fibre cap, m = o(k) truncation th
 id = "GF-673"
 category = "target_constant"
 reason = "Unconditional full elimination of binary Champernowne residual tie family R1 and active-endpoint bound P + 1."
+
+[[entry]]
+id = "GF-674"
+category = "transfer_tool"
+reason = "Sharp two-sided base-range law I(eps) under polynomial and universal exp(-A sqrt(log H)) Fourier decay, with Lean 4 lower-law core."
+
+[[entry]]
+id = "GF-675"
+category = "limitation"
+reason = "Sharpness of the sqrt(log H) Fourier-decay boundary via singular a.s. absolutely normal averaged cosine-product measures and persistent liminf 0 < limsup I(1/16) separation."
+
+[[entry]]
+id = "GF-676"
+category = "representation_synthesis"
+reason = "Oracle-free computable transcendental witnesses attaining exact scalar and multidimensional box rate I(eps) outside prescribed finite unions of rational failure spaces."
+
+[[entry]]
+id = "GF-677"
+category = "limitation"
+reason = "Deterministic pair-divergence telescoping, smuggling equivalence at depth 0, bounded one-step potential impossibility on normal numbers, and Artin finite-prefix interpolation closure."
+
+[[entry]]
+id = "GF-678"
+category = "transfer_tool"
+reason = "Restricted-base first-failure law I(eps)/theta under Lebesgue and Fourier decay, tight Lebesgue logarithmic first-failure windows, and exact bounded first-failure calculator."
+
+[[entry]]
+id = "GF-679"
+category = "target_constant"
+reason = "Conditional elliptic BSD period-quotient transcendence, approximation exponent 2, and digit-complexity consequences from December 25 external inputs."
+
+[[entry]]
+id = "GF-680"
+category = "target_constant"
+reason = "Unconditional every-rank elliptic regulator membership in the curve-period field via one affine curve and kernel-supported uniform logarithmic digit disagreement."
+
+[[entry]]
+id = "GF-681"
+category = "transfer_tool"
+reason = "Multi-step carry correction proving full coupled slope entropy 2r - O(1) for biased and uniformly floored two-sided common digit drivers."
+
+[[entry]]
+id = "GF-682"
+category = "target_constant"
+reason = "Purely periodic p = 0 and Q < 4P restriction for rational binary Champernowne global minimizers, eliminating residual tie families R3 and R5 unconditionally."
+
+[[entry]]
+id = "GF-683"
+category = "limitation"
+reason = "Whole-prefix signed carry-phase prime-sum criterion and 2^(k - o(k)) candidate-sequence phase-approximation limitation for unreset continuing binary primes."

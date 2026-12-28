@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-47 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 29, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+48 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 30, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -383,3 +383,11 @@ At any rational minimizing cut of the binary Champernowne profile, an unconditio
 At any rational minimizing cut of the binary Champernowne profile, every pair of distinct active endpoints encloses a cyclic doubling iterate, eliminating residual tie family R1 unconditionally and bounding active endpoints by P plus 1.
 
 **Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-673) · proof: [phase93/Binary](../../../notes/phase93/Binary/README.md), [reviews/phase93/H2-review.md](../../../reviews/phase93/H2-review.md)
+
+<a id="gf-682"></a>
+
+### GF-682 · Purely periodic cut restriction and full elimination of binary Champernowne residual tie families R3 and R5
+
+Every rational global minimizer of the binary Champernowne leading profile must be purely periodic (p = 0) with Q below 4P and an early cyclic visit between every distinct active pair, eliminating residual tie families R3 and R5 unconditionally.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-682) · proof: [phase94/Binary](../../../notes/phase94/Binary/README.md), [reviews/phase94/G1-review.md](../../../reviews/phase94/G1-review.md)

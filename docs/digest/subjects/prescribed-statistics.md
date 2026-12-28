@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-45 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 34. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+46 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 35. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -367,3 +367,11 @@ Three lossless normal-output constructions refute comeager individual-source ove
 A polynomial-time sparse continuing parity encoder using capacitated tile matching recovers any source prefix with worst-case overhead O(sqrt(n) log n), O(log n) lookahead, quadratic bit time and linear working memory.
 
 **Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-671) · proof: [phase93/Encoding/Sparse](../../../notes/phase93/Encoding/Sparse/README.md), [reviews/phase93/G1G3-review.md](../../../reviews/phase93/G1G3-review.md)
+
+<a id="gf-681"></a>
+
+### GF-681 · Full coupled joint slope entropy beyond fair bits under uniformly floored two-sided common digit drivers
+
+A multi-step carry correction proves joint slope entropy 2r - O(1) (exact 2r - 4 on fixed cosets for 3 and 5) for the common digit driver under arbitrary fixed bias including p = 1/4, independent nonidentical bits and uniformly floored two-sided conditional-bit laws.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-681) · proof: [phase94/Coupled](../../../notes/phase94/Coupled/README.md), [reviews/phase94/F-review.md](../../../reviews/phase94/F-review.md)

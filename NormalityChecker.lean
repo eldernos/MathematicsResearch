@@ -352,3 +352,5 @@ public import NormalityChecker.Phase92FieldSpec
 public import NormalityChecker.Phase92FieldTheorem
 public import NormalityChecker.Phase93RangeCore
 public import NormalityChecker.Phase93RangeTransfer
+public import NormalityChecker.Phase94FourierLower
+public import NormalityChecker.Phase94FourierRange

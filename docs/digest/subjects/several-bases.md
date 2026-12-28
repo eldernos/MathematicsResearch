@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-30 registered results: Kernel-verified 1, Lean-supported paper proof 10, Paper proof 19. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+34 registered results: Kernel-verified 1, Lean-supported paper proof 11, Paper proof 22. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -247,3 +247,35 @@ Nonconstant rational affine maps are the only rational universal preservers of a
 A nine-node hierarchy separates all-power normality from joint normality and computable normality from computable moduli, backed by 101 Lean 4 theorems formalizing range interfaces, arc gridding, tensor orthogonality, resonance inequalities and rational collapses.
 
 **Lean-supported paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-666) · proof: [phase93/Geometry](../../../notes/phase93/Geometry/README.md), [phase93/Geometry/LeanReplay.md](../../../notes/phase93/Geometry/LeanReplay.md), [reviews/phase93/D-review.md](../../../reviews/phase93/D-review.md), [reviews/phase93/D-recheck.md](../../../reviews/phase93/D-recheck.md), [reviews/phase93/D-signoff.md](../../../reviews/phase93/D-signoff.md)
+
+<a id="gf-674"></a>
+
+### GF-674 · Sharp exponential base-range law under polynomial and square-root-logarithmic Fourier decay, with Lean 4 lower-law core
+
+Every circle probability measure with Fourier tail at most exp(-A sqrt(log H)) for all positive A (including polynomial decay) obeys the exact base-range growth rate I(ε) almost everywhere, with the lower-law core kernel-verified in Lean 4.
+
+**Lean-supported paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-651-675.md#gf-674) · proof: [phase94/Fourier/Lower](../../../notes/phase94/Fourier/Lower/README.md), [phase94/Fourier/Upper](../../../notes/phase94/Fourier/Upper/README.md), [phase94/Formal](../../../notes/phase94/Formal/README.md), [phase94/Formal/Replay.md](../../../notes/phase94/Formal/Replay.md), [reviews/phase94/A0-lower-blind.md](../../../reviews/phase94/A0-lower-blind.md), [reviews/phase94/A0-boundary-blind.md](../../../reviews/phase94/A0-boundary-blind.md), [reviews/phase94/A1A2-review.md](../../../reviews/phase94/A1A2-review.md), [reviews/phase94/H-review.md](../../../reviews/phase94/H-review.md)
+
+<a id="gf-675"></a>
+
+### GF-675 · Sharpness of the square-root-logarithmic Fourier-decay threshold and upper-lower range rate separation
+
+Singular almost-surely absolutely normal measures with exp(-c sqrt(log H)) Fourier decay have lower range rate at most 1/256 below I(1/16), and for every α below 1/2 achieve persistent liminf 0 below limsup I(1/16) despite faster sub-half-power decay.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-651-675.md#gf-675) · proof: [phase94/Fourier/Boundary](../../../notes/phase94/Fourier/Boundary/README.md), [reviews/phase94/A0-boundary-blind.md](../../../reviews/phase94/A0-boundary-blind.md), [reviews/phase94/A3-review.md](../../../reviews/phase94/A3-review.md), [reviews/phase94/A3-recheck.md](../../../reviews/phase94/A3-recheck.md)
+
+<a id="gf-676"></a>
+
+### GF-676 · Computable quantitative typicality with prescribed rational failure spaces, finite unions and sharp box rates
+
+In every rational interval, an oracle-free computable transcendental witness attains the exact scalar and box exponential rate I(ε) outside any prescribed finite union of rational affine failure subspaces while failing base-3 normality on each prescribed function.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-676) · proof: [phase94/Typicality](../../../notes/phase94/Typicality/README.md), [phase94/Typicality/Selection.md](../../../notes/phase94/Typicality/Selection.md), [reviews/phase94/B-review.md](../../../reviews/phase94/B-review.md), [reviews/phase94/B-recheck.md](../../../reviews/phase94/B-recheck.md)
+
+<a id="gf-678"></a>
+
+### GF-678 · Restricted-base first-failure rates, sub-exponential logarithmic windows and certified bounded first-failure calculator
+
+Along base sets of dyadic shell size H to the θ, all four restricted ranges grow at rate I(ε)/θ (doubly exponentially for powers of one base), while Lebesgue first-failure logs separate at +(1/2) log N, O(1) and -log N across interval, star and extreme tests.
+
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-678) · proof: [phase94/FirstFailure](../../../notes/phase94/FirstFailure/README.md), [reviews/phase94/D-review.md](../../../reviews/phase94/D-review.md)

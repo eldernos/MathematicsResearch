@@ -12564,3 +12564,182 @@ inputs = []
 input_sources = []
 computation = ["notes/phase93/Binary/verify.py"]
 improves = ["GF-661"]
+
+[[result]]
+id = "GF-674"
+title = "Sharp exponential base-range law under polynomial and square-root-logarithmic Fourier decay, with Lean 4 lower-law core"
+blurb = "Every circle probability measure with Fourier tail at most exp(-A sqrt(log H)) for all positive A (including polynomial decay) obeys the exact base-range growth rate I(ε) almost everywhere, with the lower-law core kernel-verified in Lean 4."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "lean+paper"
+lean = [
+  "NormalityChecker.Phase94Fourier.zero_row_of_bounded_radix_sum",
+  "NormalityChecker.Phase94Fourier.shiftedRadixFreq_nonzero_multiple_and_abs_ge",
+  "NormalityChecker.Phase94Fourier.integral_real_trigBlockProd_le",
+  "NormalityChecker.Phase94Fourier.measure_blockExcessEvent_le",
+  "NormalityChecker.Phase94Fourier.exists_trig_majorant_for_arc",
+  "NormalityChecker.Phase94Fourier.two_mul_sq_le_bernoulliRateI",
+  "NormalityChecker.Phase94Fourier.ae_absoluteNormal_of_summable_dyadic_fourierTail",
+  "NormalityChecker.Phase94Fourier.ae_polynomial_fourier_decay_lower_law",
+  "NormalityChecker.Phase94Fourier.ae_subexponential_fourier_decay_lower_law",
+  "NormalityChecker.Phase94Fourier.ae_fixed_const_subexp_positive_lower_rate",
+]
+statement = "Let *μ* be a Borel probability measure on ℝ/ℤ with integer Fourier tail *T*(*H*) = sup_{|*h*|≥*H*} |*μ̂*(*h*)|. (1) Under polynomial Fourier decay *T*(*H*) ≪ *H*^{−*σ*} (any *σ* > 0), and more generally whenever ∀*A* > 0, *T*(*H*) ≤ exp(−*A* √(log *H*)) eventually, there is a single full-*μ*-measure set on which *N*^{−1} log *R*_*x*(*N*, *ε*) → *I*(*ε*) for all four ranges *R* ∈ {*B*, *B*_star, *P*, *P*_star} and every fixed *ε* ∈ (0, 1), closing Phase 93 Proposition 5.4's lower-bound gap without orbit-independence assumptions. (2) Under existential decay *T*(*H*) ≤ exp(−*c* √(log *H*)) for one fixed *c* > 0, every tolerance still has a strictly positive lower exponential rate *μ*-a.e. (3) `Phase94FourierLower.lean` and `Phase94FourierRange.lean` kernel-verify (131 public / 334 total declarations, standard axioms only) the entire end-to-end A1 lower law, block-integral and majorant machinery, persistence transfer, and countable rational squeezing; the matching upper law (A2) uses a fixed-fraction prefix cut *s* = ⌊*δN*⌋ and auxiliary coin trials preserving GF-663 Theorem 5.3."
+scope = "Lean-supported paper proof: 131 public declarations (334 total) kernel-verified in Phase94FourierLower.lean and Phase94FourierRange.lean (audited independently on Hail in H-review.md: 0 Blocker / 0 Major); A1/A2 paper proofs and exact zero-float verifiers (Lower/verify.py 356 B, Upper/verify.py 813 B) accepted in A1A2-review.md (0 Blocker / 0 Major) alongside blind derivations A0-lower-blind.md and A0-boundary-blind.md. Fixed tolerances only; shrinking tolerances remain outside this scope."
+proof = ["notes/phase94/Fourier/Lower/README.md", "notes/phase94/Fourier/Upper/README.md", "notes/phase94/Formal/README.md", "notes/phase94/Formal/Replay.md", "reviews/phase94/A0-lower-blind.md", "reviews/phase94/A0-boundary-blind.md", "reviews/phase94/A1A2-review.md", "reviews/phase94/H-review.md"]
+inputs = ["Zero external arithmetic inputs; end-to-end A1 lower laws kernel-verified in Phase94FourierLower and Phase94FourierRange; matching A2 upper law proved on paper."]
+input_sources = []
+computation = ["notes/phase94/Fourier/Lower/verify.py", "notes/phase94/Fourier/Upper/verify.py"]
+improves = ["GF-663"]
+
+[[result]]
+id = "GF-675"
+title = "Sharpness of the square-root-logarithmic Fourier-decay threshold and upper-lower range rate separation"
+blurb = "Singular almost-surely absolutely normal measures with exp(-c sqrt(log H)) Fourier decay have lower range rate at most 1/256 below I(1/16), and for every α below 1/2 achieve persistent liminf 0 below limsup I(1/16) despite faster sub-half-power decay."
+topic = "counterexamples"
+group = "several-bases"
+quantifiers = ["eventually", "infinitely-often", "almost-every"]
+status = "paper"
+statement = "Averaging shifted cosine products *P*_*j*(*x*) = *H*_*j*^{−1} ∑_{*H*_*j*≤*b*<2*H*_*j*} ∏_{*i*=*s*_*j*}^{*N*_*j*−1} (1 + cos(2*πb*^*i* *x*)) over rapidly separated stages yields: (1) a singular probability measure *μ* ⊥ Leb that is *μ*-a.s. absolutely normal and satisfies |*μ̂*(*h*)| ≤ exp(−(5/(128√2)) √(log |*h*|)) eventually (and globally with 1/1250), yet *μ*-a.e. obeys liminf *N*^{−1} log *R*_*x*(*N*, 1/16) ≤ 1/256 < *I*(1/16) across all four ranges *R*; (2) for every *α* ∈ (0, 1/2), a singular *μ*^((*α*))-a.s. absolutely normal measure satisfying ∀*A* > 0, |*μ̂*^((*α*))(*h*)| ≤ exp(−*A* (log |*h*|)^*α*) eventually, yet with liminf *N*^{−1} log *R*_*x*(*N*, 1/16) = 0; and (3) rapid stage spacing gives exact persistent rate separation liminf = 0 < limsup = *I*(1/16) across all *N* ∈ ℕ for *P*, *P*_star on *μ*^((*α*)) (and limsup ≥ *I*(1/16) > liminf across all four ranges on both *μ* and *μ*^((*α*))). Blind derivation A0-boundary-blind.md independently reaches the same exp(−*c* √(log *H*)) gauge and rate-zero exp(−*ψ*(*H*) √(log *H*)) construction."
+scope = "Paper proof backed by dual-method zero-float verifier notes/phase94/Fourier/Boundary/verify.py (1,044 B LF, sparse Fourier dictionaries + exact NTT/DFT quadrature + cyclotomic quotient, 14 live corruptions rejected; A3-review.md + A3-recheck.md: 0 Blocker / 0 Major). Optimal fixed-tolerance constant A_*(ε) at β = 1/2 and full-sequence instantaneous upper rates inside active shells remain Open."
+proof = ["notes/phase94/Fourier/Boundary/README.md", "reviews/phase94/A0-boundary-blind.md", "reviews/phase94/A3-review.md", "reviews/phase94/A3-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/Fourier/Boundary/verify.py"]
+depends_on = ["GF-674"]
+
+[[result]]
+id = "GF-676"
+title = "Computable quantitative typicality with prescribed rational failure spaces, finite unions and sharp box rates"
+blurb = "In every rational interval, an oracle-free computable transcendental witness attains the exact scalar and box exponential rate I(ε) outside any prescribed finite union of rational affine failure subspaces while failing base-3 normality on each prescribed function."
+topic = "counterexamples"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law"]
+status = "paper"
+statement = "For every non-affine rational function *f* ∈ ℚ(*t*) with failure subspace *E*_*f* = ℚ + ℚ*f* (and any finite list *f*_1, …, *f*_*m* with failure union ⋃_*j* *E*_{*f*_*j*}): (1) on a safe curved-Cantor inverse branch, every *R* ∈ ℚ(*t*) \\ *E*_*f* attains the exact four-range exponential rate *I*(*ε*) almost surely via polynomial Fourier decay (GF-674), while *f*(*X*) fails base-3 normality; (2) for *X* = (1 + √(1 + 4*Y*))/2 every nonzero integer power *X*^*m* attains exact scalar rate *I*(*ε*) while (*X*, *X*²) misses a base-3 box [0, 1/6) × [1/2, 2/3) of area 1/36 (star discrepancy ≥ 1/72), and a separate multidimensional Fourier argument proves the sharp box rate for every fixed eligible tuple; and (3) an oracle-free computable selection algorithm converts both lower and upper Fourier tests (carrying the full near-pair budget 4*QN*²*E*/(*Hμ*²)) into computable nonnegative budgets yielding one computable transcendental witness *x* in any prescribed rational interval with computable onsets for every eligible expression and tuple, extending to finite unions without modifying LS-82 or LS-85."
+scope = "Paper proof backed by exact zero-float verifier notes/phase94/Typicality/verify.py (416 B LF, 15 internal + 11 external corruptions rejected; B-review.md + B-recheck.md: ACCEPT 0 Blocker / 0 Major / 0 Minor). Explicit overlap audit credits Manai (2026), Temur (Zenodo DOI 10.5281/zenodo.23031283) and Banaji–Yu (2026); LS-82 and LS-85 retain their prior conclusions without an inferred exponential-rate upgrade."
+proof = ["notes/phase94/Typicality/README.md", "notes/phase94/Typicality/Selection.md", "reviews/phase94/B-review.md", "reviews/phase94/B-recheck.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/Typicality/verify.py"]
+improves = ["GF-665"]
+depends_on = ["GF-664", "GF-674"]
+
+[[result]]
+id = "GF-677"
+title = "Deterministic pair-divergence telescoping, signed-potential dichotomy, five-control diagnostic matrix and Artin interpolation closure"
+blurb = "Depth-by-depth pair-divergence deficits telescope to word discrepancy and Fourier modes yet algebraically coincide with the target at depth 0, bounded one-step potentials fail on every normal number, and finite-prefix Artin positive-interpolation matching is closed."
+topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix", "limit-law"]
+status = "paper"
+statement = "For deterministic base-*b* digit orbits from an actual initial state *S*_0: (1) the pair-divergence deficit *η*_*T*(*d*; *b*) = *E*_*T*^((*b*))(*d* + 1)/*E*_*T*^((*b*))(*d*) − 1/*b* telescopes multiplicatively to *ℓ*²- and *ℓ*¹-word discrepancy, extreme discrepancy and integer Fourier modes (and yields exact depth-1→2 identity *N*_*T*(1, 2) = *V*(*T* − *V*) + (*c*_01 − *c*_10)(*c*_00 − *c*_11)), while max_{0≤*d*<*r*} *η*_*T*(*d*) → 0 is algebraically equivalent to word normality and liminf *ρ*_*T*(1, 2) > 0 strictly strengthens CC-98; (2) a uniformly bounded one-step visit-reward potential forces bounded gaps—holding on Fibonacci Sturmian GF-648 while failing on every disjunctive or normal number—whereas sublinear potential growth is equivalent to positive lower visit density (verified on binary Champernowne with *Φ*_Ch = *O*(*N*/log *N*) and *η*_{*T*_*u*}(*d*) ~ 1/(2(log_2 *T*_*u*)²)); (3) a ten-implication diagnostic matrix across five controls plus operational hypothesis classification of π, ln 2, *e*, √2, φ and ζ(3) separates method barriers from open arithmetic; and (4) auditing the December 25 Artin positive-interpolation preprint (`0364b3e0`) proves exact Fejér–Riesz duality (*c*_0 = 3/4), discrete Hermite linear conditioning blowup 4*T* + 15, and prefix-factored two-history separation inside GF-633 (*D*_*N* → 0 vs 1), closing the finite-prefix interpolation route methodologically."
+scope = "Paper proof backed by exact zero-float verifier notes/phase94/Structure/verify.py (1,754 B LF, 8 corruption rejections; C-review.md + C-recheck.md + C-signoff.md: 0 Blocker / 0 Major). Changes zero benchmark statuses (BC-01, BC-04, BC-08, BC-09, BC-16, BC-22 unchanged); genuine ln 2 lower transition density remains Open."
+proof = ["notes/phase94/Structure/README.md", "notes/phase94/Structure/Interpolation.md", "reviews/phase94/C-review.md", "reviews/phase94/C-recheck.md", "reviews/phase94/C-signoff.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/Structure/verify.py"]
+depends_on = ["CC-98", "GF-633", "GF-648", "GF-664", "GF-665"]
+
+[[result]]
+id = "GF-678"
+title = "Restricted-base first-failure rates, sub-exponential logarithmic windows and certified bounded first-failure calculator"
+blurb = "Along base sets of dyadic shell size H to the θ, all four restricted ranges grow at rate I(ε)/θ (doubly exponentially for powers of one base), while Lebesgue first-failure logs separate at +(1/2) log N, O(1) and -log N across interval, star and extreme tests."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every", "finite-range"]
+status = "paper"
+statement = "For the first failing base *F*_*x*(*N*, *ε*) = *B*_*x*(*N*, *ε*) + 1 at fixed *ε* ∈ (0, 1): (1) along any deterministic base set ℬ ⊂ ℤ_{≥2} with |ℬ ∩ [*H*, 2*H*)| = *H*^{*θ*+*o*(1)} (0 < *θ* ≤ 1), all four ℬ-restricted ranges obey *N*^{−1} log *R*_{ℬ,*x*}(*N*, *ε*) → *I*(*ε*)/*θ* almost everywhere under Lebesgue measure and under both Fourier-decay classes of GF-674 (covering primes and progressions at *θ* = 1 and *k*-th powers at *θ* = 1/*k*), while powers of one fixed base (*θ* = 0) satisfy *N*^{−1} log log *F*_{ℬ,*x*}(*N*, *ε*) → *I*(*ε*); (2) under Lebesgue measure, the exact sub-exponential logarithmic windows separate sharply into *ND*_KL + (1/2) log *N* + *O*_Pr(1) for a fixed positive interval, *NI*(*ε*) + *O*_Pr(1) for star discrepancy, and *NI*(*ε*) − log *N* + *O*_Pr(1) for extreme discrepancy, with the first failure prime with probability *O*(*N*^{−1/2}) and eventually never a proper perfect power almost surely; and (3) an exact zero-float interval-enclosure calculator certifies 54 finite searches and 3,258 base comparisons (27 hits, 27 right-censored at cap 96, 0 unresolved) across rational grids, a curved-Cantor sample and √2, π, ln 2, *e*."
+scope = "Paper proof plus exact zero-float finite certificate notes/phase94/FirstFailure/verify.py & calculator.py (9,184 B LF, D-review.md: ACCEPT 0 Blocker / 0 Major / 0 Minor). Sub-exponential windows are proved under Lebesgue measure only (no limiting Gumbel law or Fourier transfer claimed); finite diagnostics make no asymptotic prediction or benchmark status change."
+proof = ["notes/phase94/FirstFailure/README.md", "reviews/phase94/D-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/FirstFailure/verify.py"]
+improves = ["GF-663", "GF-667"]
+depends_on = ["GF-674"]
+
+[[result]]
+id = "GF-679"
+title = "Conditional elliptic BSD period-quotient transcendence, approximation exponent and digit-complexity consequences"
+blurb = "Relying on unrefereed December 2026 strong BSD and curve-period claims, the elliptic leading-coefficient to regulator quotient equals a positive rational multiple of the real period Ω and inherits transcendence, irrationality exponent 2 and base-b complexity bounds."
+topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "Let *E*/ℚ be an elliptic curve of Mordell–Weil rank *r* ≥ 0 with leading *L*-coefficient *L*^* = *L*^((*r*))(*E*, 1)/*r*!, full real period *Ω*_*E* = ∫_{*E*(ℝ)} |*ω*_*E*| across all real connected components, and canonical Néron–Tate height regulator Reg_*E* (empty determinant 1 at *r* = 0). Conditional on the strong BSD leading-coefficient formula (`openai-strong-bsd-2026`, `unrefereed-claim` at commit `0364b3e0`), *L*^*/Reg_*E* = *q*_*E* *Ω*_*E* with *q*_*E* = |Sha(*E*/ℚ)| (∏_*p* *c*_*p*) / |*E*(ℚ)_tors|² ∈ ℚ_{>0}. Combining Schneider's 1937 transcendence theorem for *Ω*_*E* with the external curve-period approximation and subspace claims (`openai-math-2026`, `unrefereed-claim`, GF-555) yields transcendence, irrationality exponent 2, bounded block repetition, and GF-555 digit-complexity/discrepancy lower bounds for *L*^*/Reg_*E* in every rank (separating unconditional rank-0/modular-symbol cases from positive rank). Separately, auditing the December 25 release finds no uniform improvement for GF-56's Lambert windows."
+scope = "Conditional on unrefereed external inputs openai-strong-bsd-2026 (commit 0364b3e0, Sutherland full-bsd verification still running as of 27 Dec 17:27 UTC) and openai-math-2026 (commit 0a7d702b, Family 382); no local replay of external Lean projects is claimed. Audited in E-review.md (0 Blocker / 0 Major); makes no normality inference or benchmark status change."
+proof = ["notes/phase94/Periods/README.md", "notes/phase94/Periods/Sources.md", "reviews/phase94/E-review.md"]
+inputs = ["Strong BSD leading-coefficient formula for elliptic curves over Q (openai-strong-bsd-2026, unrefereed claim) and curve-period approximation/subspace theorems (openai-math-2026, Family 382, unrefereed claim), composed with Schneider (1937) and GF-555."]
+input_sources = ["openai-math-2026", "openai-strong-bsd-2026"]
+computation = ["notes/phase94/Periods/verify.py"]
+depends_on = ["GF-555", "GF-56"]
+
+[[result]]
+id = "GF-680"
+title = "Every-rank elliptic regulator membership in the curve-period field and uniform logarithmic digit disagreement"
+blurb = "For every rational elliptic curve, the regulator and period-regulator product lie in the curve-period field via one affine curve, and any rational ratio other than 1 forces (log N) to the 3/2 over log log N digit disagreements via a kernel-verified carry inequality."
+topic = "classical"
+group = "denominators"
+quantifiers = ["eventually"]
+status = "lean+paper"
+lean = [
+  "NormalityChecker.Phase94Fourier.two_matching_digits_diff_equal",
+  "NormalityChecker.Phase94Fourier.adjDigitChanges_diff_le_two_mul_hamming_sub_endpoints",
+  "NormalityChecker.Phase94Fourier.e3_sharpness_and_unit_ratio_controls",
+]
+statement = "Unconditionally for elliptic curves *E*/ℚ and rational logarithms: (1) using Bruin's archimedean local height normalization, quadraticity at 2*P* versus *P* in the real identity component, real half-period symmetry and translated-loop quasi-period integrals together with finite-place log *p* integrals on a common affine curve, every canonical height pairing entry ⟨*P*, *Q*⟩—and hence both Reg_*E* and *Ω*_*E* Reg_*E* as explicit bordered determinants of ordinary integrals on one affine curve—belongs to the curve-period field *F* of Family 382 in every rank *r* ≥ 0 (while irrationality of *Ω*_*E* Reg_*E* at positive rank remains Open); and (2) whenever *x* − *y* = log *q* for a fixed rational *q* ∈ ℚ_{>0} \\ {1} (in particular *x* = log *L*^*, *y* = log(*Ω*_*E* Reg_*E*) whenever *q*_*E* ≠ 1, certified for Cremona 11a1 with *q*_*E* = 1/5), the first *N* fractional base-*b* digits of *x* and *y* disagree in at least ≫_{*q*,*b*} (log *N*)^{3/2} / log log *N* positions, deduced from CC-90 and the kernel-verified signed floor-digit carry/borrow Hamming inequality *C*_*N*(*x* − *y*; *b*) + *e*_1 + *e*_*N* ≤ 2 *H*_*N*(*x*, *y*; *b*) in `Phase94FourierRange.lean` (failing at *q* = 1)."
+scope = "Lean-supported paper proof: signed floor-digit carry/borrow dichotomy, edge-to-Hamming bound and N = 3 / unit-ratio controls kernel-verified in NormalityChecker/Phase94FourierRange.lean (H-review.md: 0 Blocker / 0 Major); one-curve bordered-determinant regulator membership, CC-90 logarithmic composition and 11a1 certificate audited in E-review.md (0 Blocker / 0 Major, verify.py 389 B LF). Positive-rank irrationality of Omega_E Reg_E and individual normality remain Open."
+proof = ["notes/phase94/Periods/README.md", "notes/phase94/Periods/Sources.md", "notes/phase94/Formal/README.md", "reviews/phase94/E-review.md", "reviews/phase94/H-review.md"]
+inputs = ["Signed floor-digit carry/borrow Hamming inequality kernel-verified in Phase94FourierRange.lean; every-rank regulator membership and CC-90 logarithmic disagreement proved on paper using classical Bruin/Silverman height formulas and CC-90."]
+input_sources = []
+computation = ["notes/phase94/Periods/verify.py"]
+depends_on = ["CC-90", "GF-654"]
+
+[[result]]
+id = "GF-681"
+title = "Full coupled joint slope entropy beyond fair bits under uniformly floored two-sided common digit drivers"
+blurb = "A multi-step carry correction proves joint slope entropy 2r - O(1) (exact 2r - 4 on fixed cosets for 3 and 5) for the common digit driver under arbitrary fixed bias including p = 1/4, independent nonidentical bits and uniformly floored two-sided conditional-bit laws."
+topic = "discrepancy"
+group = "prescribed-statistics"
+quantifiers = ["eventually", "limit-law"]
+status = "paper"
+statement = "For coupled continuing 2-adic affine parity transducers (*a*_1, *c*_1) and (*a*_2, *c*_2) driven by a common binary input stream *B* satisfying a uniform two-sided conditional-bit probability floor *δ* > 0 (encompassing arbitrary fixed biased i.i.d. inputs including *p* = 1/4, independent nonidentical bits, and general uniformly floored two-sided conditional-bit laws): (1) a genuine multi-step carry correction—absent from Phase 93's intercept-relaxed 3-step biased collapse (`BA-362`)—proves joint slope entropy *H*(*U*_{*r*, 1}, *U*_{*r*, 2}) ≥ 2*r* − *O*(1) for all distinct odd |*a*_*j*| ≥ 3 (and exact 2*r* − 4 on fixed starting cosets for the (3, 1), (5, 1) pair); and (2) this discharges GF-659's joint slope-entropy premise across the entire uniformly floored common-digit-driver class, yielding the corresponding joint word laws and sparse continuing-parity editing conclusions while preserving GF-668's fair-input results."
+scope = "Paper proof backed by exact zero-float verifier notes/phase94/Coupled/verify.py (1,863 B LF; F-review.md: 0 Blocker / 0 Major). Applies to the common digit driver B; nonfair parity drivers E^(1), E^(2) remain Open, and no conclusion follows for individual integer Collatz orbits."
+proof = ["notes/phase94/Coupled/README.md", "reviews/phase94/F-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/Coupled/verify.py"]
+improves = ["GF-659", "GF-668"]
+
+[[result]]
+id = "GF-682"
+title = "Purely periodic cut restriction and full elimination of binary Champernowne residual tie families R3 and R5"
+blurb = "Every rational global minimizer of the binary Champernowne leading profile must be purely periodic (p = 0) with Q below 4P and an early cyclic visit between every distinct active pair, eliminating residual tie families R3 and R5 unconditionally."
+topic = "classical"
+group = "extremal-measures"
+quantifiers = ["limit-law"]
+status = "paper"
+statement = "For any rational global minimizer *t* = *a*/(2^*p* *d*) of the binary Champernowne leading profile *H*(*t*, *z*) with preperiod *p*, endpoint period *P*, and odd denominator *d*: (1) simultaneous carry, five-interval rotation, and drift analysis forces *p* = 0 (purely periodic) and *Q* < 4*P*, with every distinct pair of active endpoints enclosing an early cyclic doubling visit; (2) residual cross-piece tie families R3 and R5 are **excluded entirely** across all denominators *d* (not merely *d* = 2^*P* − 1), leaving R2 open only under the new period/denominator/carry restrictions and R4 open only for purely periodic cuts with at least one early cyclic visit; and (3) an exact structural scan through *P* ≤ 12 (28 proper odd denominators, 2,998 pointed cycles, 411,034 piece pairs) finds 3 correctly placed opposite-drift pairs, all failing the four-power congruence."
+scope = "Paper proof backed by exact zero-float verifier notes/phase94/Binary/verify.py (1,079 B LF, 13 deliberate corruptions rejected; G1-review.md: 0 Blocker / 0 Major). Weighted score equality for surviving R2/R4 patterns, global activity/minimization, uniqueness among irrational cuts, and irrationality of the minimum remain Open; Profile 2.0 requires no correction."
+proof = ["notes/phase94/Binary/README.md", "reviews/phase94/G1-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/Binary/verify.py"]
+improves = ["GF-661", "GF-673"]
+
+[[result]]
+id = "GF-683"
+title = "Whole-prefix signed carry-phase prime-sum criterion and exponential candidate-sequence limitation for continuing binary primes"
+blurb = "For unreset continuing binary primes at zero offset, growing-lag covariance reduces with explicit diagonal cost to whole-prefix signed carry-phase sums, and vanishing phase-approximation error requires at least 2 to the (k - o(k)) candidate sequences."
+topic = "classical"
+group = "denominators"
+quantifiers = ["eventually", "limit-law"]
+status = "paper"
+statement = "For the unreset continuing Collatz parity stream of increasing binary primes of width *k* starting from exact zero offset and unit slope: (1) for any growing lag *H* → ∞ with *H* < *n*_*k*, the short-shift sum *R*_*H* = ∑_{*d*=1}^*H* ∑_{*i*≤*n*_*k*−*d*} *a*_*i* *a*_{*i*+*d*} = *o*(*n*_*k* *H*) is equivalent (with explicit diagonal cost) to vanishing bad-slot fraction *ā* → 0; (2) expressing *a*_*i* from the genuine whole-prefix history yields the exact signed carry-phase weighted prime-sum criterion, whose modulus and phase-coupling quantifiers are compared directly against Bombieri–Vinogradov, Elliott–Halberstam and GRH without asserting those hypotheses cannot suffice; (3) any family of candidate sequences achieving vanishing mean absolute error in approximating the genuine slope-labelled carry phases requires at least 2^{*k*−*o*(*k*)} members; and (4) exact zero-float measurements through width *k* = 24 compare genuine, perturbed (−1/5 and +1, the latter provably coalescing after 6,186 bits) and truncated runs."
+scope = "Paper proof plus finite measurements through width 24 (verify.py default replay through width 21 in <5 s, G2-review.md: 0 Blocker / 0 Major). Finite counts certify only finite widths; genuine zero-offset signed cancellation and BC-48 remain Open with zero benchmark changes."
+proof = ["notes/phase94/Primes/README.md", "reviews/phase94/G2-review.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase94/Primes/verify.py"]
+improves = ["GF-672"]

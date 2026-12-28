@@ -100,6 +100,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 91](#phase-91) |  | 9 | 5 |
 | [Phase 92](#phase-92) |  | 7 | 5 |
 | [Phase 93](#phase-93) |  | 11 | 2 |
+| [Phase 94](#phase-94) |  | 10 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -1207,3 +1208,15 @@ Sharp exponential base-range law I(ε) across all four ranges and polynomial Fou
 **Results:** [GF-663](results.md#gf-663) · [GF-664](results.md#gf-664) · [GF-665](results.md#gf-665) · [GF-666](results.md#gf-666) · [GF-667](results.md#gf-667) · [GF-668](results.md#gf-668) · [GF-669](results.md#gf-669) · [GF-670](results.md#gf-670) · [GF-671](results.md#gf-671) · [GF-672](results.md#gf-672) · [GF-673](results.md#gf-673)
 
 **Lean modules first added:** [Phase93RangeCore](../NormalityChecker/Phase93RangeCore.lean) · [Phase93RangeTransfer](../NormalityChecker/Phase93RangeTransfer.lean)
+
+<a id="phase-94"></a>
+
+## Phase 94
+
+Sharp square-root-logarithmic Fourier-decay threshold for the base-range law (universal ∀A > 0 two-sided law with 131 kernel-verified Lean 4 declarations in Phase94FourierLower/Range vs. existential exp(−c √(log |h|)) and α < 1/2 singular boundary counterexamples with persistent liminf 0 < limsup I(1/16); Figure 14), oracle-free computable transcendental witnesses with sharp box rates and finite unions of prescribed rational failure spaces, deterministic pair-divergence telescoping and Artin finite-prefix interpolation closure, restricted-base I(ε)/θ and tight Lebesgue logarithmic first-failure windows, conditional BSD period composition alongside every-rank one-curve elliptic regulator membership and kernel-supported logarithmic digit disagreement, biased/two-sided floored coupled slope entropy 2r − O(1), purely periodic binary Champernowne R3/R5 full elimination, and continuing-prime 2^(k − o(k)) carry-phase approximation limitation.
+
+[notes/phase94](../notes/phase94) · [reviews/phase94](../reviews/phase94)
+
+**Results:** [GF-674](results.md#gf-674) · [GF-675](results.md#gf-675) · [GF-676](results.md#gf-676) · [GF-677](results.md#gf-677) · [GF-678](results.md#gf-678) · [GF-679](results.md#gf-679) · [GF-680](results.md#gf-680) · [GF-681](results.md#gf-681) · [GF-682](results.md#gf-682) · [GF-683](results.md#gf-683)
+
+**Lean modules first added:** [Phase94FourierLower](../NormalityChecker/Phase94FourierLower.lean) · [Phase94FourierRange](../NormalityChecker/Phase94FourierRange.lean)
