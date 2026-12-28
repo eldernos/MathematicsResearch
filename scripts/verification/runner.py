@@ -50,15 +50,15 @@ def validate_axiom_output(output: str, *, mode: str | None = None) -> None:
         raise ValueError("unparsed 'depends on' line in Lean audit output")
     if mode == "axioms-full":
         integrated = re.findall(
-            r"^Phases 73–93: (\d+) declarations including generated names\.$", messages, re.MULTILINE)
+            r"^Phases 73–94: (\d+) declarations including generated names\.$", messages, re.MULTILINE)
         modules = re.findall(
-            r"^Checked (\d+) declarations in (NormalityChecker\.Phase(?:7[3-9]|8[0-9]|9[0123])\w+)\.$",
+            r"^Checked (\d+) declarations in (NormalityChecker\.Phase(?:7[3-9]|8[0-9]|9[0-4])\w+)\.$",
             messages, re.MULTILINE)
-        if (len(integrated) != 1 or len(modules) != 119 or
-                len({name for _, name in modules}) != 119 or
+        if (len(integrated) != 1 or len(modules) != 121 or
+                len({name for _, name in modules}) != 121 or
                 any(int(count) == 0 for count, _ in modules) or
                 sum(int(count) for count, _ in modules) != int(integrated[0])):
-            raise ValueError("incomplete Phase 73–93 module audit")
+            raise ValueError("incomplete Phase 73–94 module audit")
         expected = (
             int(public[1]) + int(private[1]) + sum(int(count) for count in extra_private)
             if public and private and int(public[1])

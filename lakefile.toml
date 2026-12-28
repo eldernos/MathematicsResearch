@@ -293,6 +293,8 @@ roots = [
   "NormalityChecker.Phase92FieldTheorem",
   "NormalityChecker.Phase93RangeCore",
   "NormalityChecker.Phase93RangeTransfer",
+  "NormalityChecker.Phase94FourierLower",
+  "NormalityChecker.Phase94FourierRange",
 ]
 
 [[lean_lib]]

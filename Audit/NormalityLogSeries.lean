@@ -112,7 +112,9 @@ run_cmd do
     `NormalityChecker.Phase92FieldSpec,
     `NormalityChecker.Phase92FieldTheorem,
     `NormalityChecker.Phase93RangeCore,
-    `NormalityChecker.Phase93RangeTransfer]
+    `NormalityChecker.Phase93RangeTransfer,
+    `NormalityChecker.Phase94FourierLower,
+    `NormalityChecker.Phase94FourierRange]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

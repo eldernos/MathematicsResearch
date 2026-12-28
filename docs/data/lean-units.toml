@@ -132,6 +132,8 @@ modules = [
   "Phase92FieldTheorem",
   "Phase93RangeCore",
   "Phase93RangeTransfer",
+  "Phase94FourierLower",
+  "Phase94FourierRange",
 ]
 
 [[unit]]
