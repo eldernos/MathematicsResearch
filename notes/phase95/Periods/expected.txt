@@ -1,0 +1,8 @@
+37a1 Delta=37 c4=48 c6=-216 m=10 d=(4, 16264, 7911171596)
+43a1 Delta=-43 c4=16 c6=-280 m=14 d=(197, 37029252553, 1076685351255906765843999)
+37a1 product times 10000000000 in [3059997731,3059997746] excluded q=1..8000
+j=2 sqrt2 s=173 p=1049 hit=10 tested=9 coordinates=16 bits=29
+j=2 log2 s=2636 p=174110 hit=9 tested=8 coordinates=16 bits=332
+j=3 sqrt2 s=13481 p=188755 hit=4764 tested=4760 coordinates=7135 bits=189
+j=3 log2 s=244744 p=37690820 hit=1075 tested=1071 coordinates=1624 bits=1784
+borders=0,1,2 controls rejected: zero regulator, missing exponent, both digit claims
