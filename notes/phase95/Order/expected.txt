@@ -1,0 +1,8 @@
+single cases=2500 fresh=2544 reused=7456 fillers=38214
+sqrt2 1/2=2,3,5,10,10,10,217,27
+sqrt2 2/3=-,-,-,4517,449,2098,2098,2979
+multi d=1 jobs=32 last=9112 fresh=0 reused=32 fillers=9112
+multi d=2 jobs=32 last=240 fresh=5 reused=27 fillers=235
+multi d=3 jobs=32 last=240 fresh=5 reused=27 fillers=235
+concentration cases=16940 grid=4j stages=2..8 lengths=1..5
+rejected duplicate-output missing-filler missing-slot cap missed-request slot-collision omitted-zero weak-failure
