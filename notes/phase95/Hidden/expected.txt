@@ -1,0 +1,13 @@
+n=0 families=1 subsets=1 ranks=1
+n=1 families=1 subsets=2 ranks=2
+n=2 families=2 subsets=8 ranks=8
+n=3 families=9 subsets=72 ranks=112
+n=4 families=114 subsets=1824 ranks=5120
+triple: all pairs eligible, triple excluded, ranks=8
+overlap: n=5 allowed=20 excluded=12 ranks=96
+rejected: missing singleton
+rejected: affine exclusion
+rejected: not downward closed
+rejected: duplicate exponent
+rejected: zero exponent
+rejected: missing empty set
