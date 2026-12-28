@@ -1,0 +1,67 @@
+FINITE ONLY | instantaneous | y_i=frac(b^i*x), 0<=i<N | half-open
+N=(8, 12) eps=1/2 positive=[0,1/4) fail iff statistic>eps
+cap=96 scale=2^256 curve_depth=192 signed margin units=1/1000000000000
+bases=2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96
+grid0 numerator=[21191423109066206427801958019639715373037754728255531345639187526656864643513,21191423109066206427801958019639715373037754728255531345639187526656864643513] cf=1,5,11,71
+  8 extreme FAIL through=12 best=arc(y4,y5+) margin=[34749192341,34749192342] earlier_max_upper=-9014249563 F=12 prime=0 factors=2*2*3 cf(F,F-1)=0,1
+  8 star FAIL through=90 best=[0,y1+) margin=[28856829700,28856829701] earlier_max_upper=-51270189221 F=90 prime=0 factors=2*3*3*5 cf(F,F-1)=0,0
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-625000000000,-625000000000] earlier_max_upper=-125000000000 F=-
+  12 extreme FAIL through=77 best=arc(y6,y8+) margin=[26965865861,26965865862] earlier_max_upper=-6232338678 F=77 prime=0 factors=7*11 cf(F,F-1)=0,0
+  12 star CENSORED through=96 best=[y5,1) margin=[-214098391767,-214098391766] earlier_max_upper=-45780223140 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-666666666667,-666666666666] earlier_max_upper=-250000000000 F=-
+grid1 numerator=[35781723388511148928263063171375329196250653127332474941666743431503116552011,35781723388511148928263063171375329196250653127332474941666743431503116552011] cf=1,3,13,55
+  8 extreme FAIL through=11 best=arc(y3,y5+) margin=[180658433397,180658433398] earlier_max_upper=-18244311979 F=11 prime=1 factors=11 cf(F,F-1)=0,0
+  8 star FAIL through=11 best=[0,y5+) margin=[4038920342,4038920343] earlier_max_upper=-184016994374 F=11 prime=1 factors=11 cf(F,F-1)=0,0
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-500000000000,-500000000000] earlier_max_upper=-250000000000 F=-
+  12 extreme FAIL through=11 best=arc(y3,y5+) margin=[55658433397,55658433398] earlier_max_upper=-134031133099 F=11 prime=1 factors=11 cf(F,F-1)=0,0
+  12 star FAIL through=11 best=[0,y5+) margin=[4038920342,4038920343] earlier_max_upper=-168995881678 F=11 prime=1 factors=11 cf(F,F-1)=0,0
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-500000000000,-500000000000] earlier_max_upper=-166666666666 F=-
+grid2 numerator=[76589267977634348395674793268875496936861337477305718188052749816854846602827,76589267977634348395674793268875496936861337477305718188052749816854846602827] cf=1,2,3,62,65
+  8 extreme FAIL through=2 best=arc(y3,y7+) margin=[2460668062,2460668063] earlier_max_upper=- F=2 prime=1 factors=2 cf(F,F-1)=1,1
+  8 star CENSORED through=96 best=[0,y3+) margin=[-357986510406,-357986510405] earlier_max_upper=-50647943630 F=-
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-500000000000,-500000000000] earlier_max_upper=-125000000000 F=-
+  12 extreme FAIL through=2 best=arc(y3,y7+) margin=[44127334728,44127334729] earlier_max_upper=- F=2 prime=1 factors=2 cf(F,F-1)=1,1
+  12 star CENSORED through=96 best=[y1,1) margin=[-251968534450,-251968534449] earlier_max_upper=-101665870841 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-583333333334,-583333333333] earlier_max_upper=-166666666666 F=-
+grid3 numerator=[96009728422881894463486270481046353916241667643503906805646664025396177618843,96009728422881894463486270481046353916241667643503906805646664025396177618843] cf=1,5,6,35,41
+  8 extreme FAIL through=3 best=arc(y7,y1+) margin=[127135534048,127135534049] earlier_max_upper=-217315749491 F=3 prime=1 factors=3 cf(F,F-1)=0,0
+  8 star FAIL through=66 best=[y7,1) margin=[93017073253,93017073254] earlier_max_upper=-41876048223 F=66 prime=0 factors=2*3*11 cf(F,F-1)=0,0
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-750000000000,-750000000000] earlier_max_upper=-250000000000 F=-
+  12 extreme FAIL through=7 best=arc(y9,y0+) margin=[9958601370,9958601371] earlier_max_upper=-16314400502 F=7 prime=1 factors=7 cf(F,F-1)=0,1
+  12 star CENSORED through=96 best=[y8,1) margin=[-313702791717,-313702791716] earlier_max_upper=-72260731484 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-666666666667,-666666666666] earlier_max_upper=-250000000000 F=-
+curve numerator=[16481686461037487957419487555002186198933772656366751626067695986164159530893,16481686461037487957419487555002186198933772656366751626067695986164159530894] cf=1,7
+  8 extreme FAIL through=2 best=arc(y6,y1+) margin=[74994585683,74994585684] earlier_max_upper=- F=2 prime=1 factors=2 cf(F,F-1)=0,1
+  8 star FAIL through=7 best=[y4,1) margin=[5032261720,5032261721] earlier_max_upper=-34677244699 F=7 prime=1 factors=7 cf(F,F-1)=1,0
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-375000000000,-375000000000] earlier_max_upper=0 F=-
+  12 extreme FAIL through=7 best=arc(y4,y6+) margin=[8451437418,8451437419] earlier_max_upper=-126349325682 F=7 prime=1 factors=7 cf(F,F-1)=1,0
+  12 star FAIL through=7 best=[y4,1) margin=[5032261720,5032261721] earlier_max_upper=-203075994623 F=7 prime=1 factors=7 cf(F,F-1)=1,0
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-416666666667,-416666666666] earlier_max_upper=-166666666666 F=-
+sqrt2 numerator=[163754743014928255235102403085959256615014864942486474123643707201513509564970,163754743014928255235102403085959256615014864942486474123643707201513509564971] cf=1,2,5,12,29,70
+  8 extreme FAIL through=4 best=arc(y0,y1+) margin=[7359312880,7359312881] earlier_max_upper=-152020253553 F=4 prime=0 factors=2*2 cf(F,F-1)=0,0
+  8 star FAIL through=27 best=[y5,1) margin=[9630240157,9630240158] earlier_max_upper=-39213562373 F=27 prime=0 factors=3*3*3 cf(F,F-1)=0,0
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-750000000000,-750000000000] earlier_max_upper=-125000000000 F=-
+  12 extreme FAIL through=76 best=arc(y10,y6+) margin=[3544623438,3544623439] earlier_max_upper=-6475318978 F=76 prime=0 factors=2*2*19 cf(F,F-1)=0,0
+  12 star CENSORED through=96 best=[0,y4+) margin=[-264026704959,-264026704958] earlier_max_upper=-105322936497 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-666666666667,-666666666666] earlier_max_upper=-166666666666 F=-
+pi numerator=[363771576891766324280234942777729862653393377328392429958772151117938894466185,363771576891766324280234942777729862653393377328392429958772151117938894466186] cf=1,7
+  8 extreme FAIL through=2 best=arc(y6,y1+) margin=[28744522567,28744522568] earlier_max_upper=- F=2 prime=1 factors=2 cf(F,F-1)=0,1
+  8 star FAIL through=30 best=[0,y5+) margin=[17768024305,17768024306] earlier_max_upper=-33185307179 F=30 prime=0 factors=2*3*5 cf(F,F-1)=0,0
+  8 positive FAIL through=78 best=[0,1/4) margin=[125000000000,125000000000] earlier_max_upper=0 F=78 prime=0 factors=2*3*13 cf(F,F-1)=0,0
+  12 extreme FAIL through=26 best=arc(y4,y9+) margin=[21078786596,21078786597] earlier_max_upper=-51430755283 F=26 prime=0 factors=2*13 cf(F,F-1)=0,0
+  12 star CENSORED through=96 best=[0,y8+) margin=[-311832855508,-311832855507] earlier_max_upper=-65565309027 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-333333333334,-333333333333] earlier_max_upper=-166666666666 F=-
+ln2 numerator=[80260960185991308862233904206310070533990667611589946606122867505419956976171,80260960185991308862233904206310070533990667611589946606122867505419956976172] cf=1,3,10,13,88
+  8 extreme FAIL through=13 best=arc(y7,y2+) margin=[994283136,994283137] earlier_max_upper=-55807223287 F=13 prime=1 factors=13 cf(F,F-1)=1,0
+  8 star CENSORED through=96 best=[0,y1+) margin=[-167129333755,-167129333754] earlier_max_upper=-13613881370 F=-
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-375000000000,-375000000000] earlier_max_upper=-250000000000 F=-
+  12 extreme FAIL through=76 best=arc(y6,y0+) margin=[30756297273,30756297274] earlier_max_upper=-66477270110 F=76 prime=0 factors=2*2*19 cf(F,F-1)=0,0
+  12 star CENSORED through=96 best=[0,y0+) margin=[-276480513894,-276480513893] earlier_max_upper=-85701069624 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-500000000000,-500000000000] earlier_max_upper=-166666666666 F=-
+e numerator=[314755532053104800366792994148650327680839049479391720089470383831132767571951,314755532053104800366792994148650327680839049479391720089470383831132767571952] cf=1,3,4,7,32,39,71
+  8 extreme FAIL through=5 best=arc(y1,y2+) margin=[9363430819,9363430820] earlier_max_upper=-16736682230 F=5 prime=1 factors=5 cf(F,F-1)=0,1
+  8 star FAIL through=57 best=[y6,1) margin=[160911871438,160911871439] earlier_max_upper=-31718171540 F=57 prime=0 factors=3*19 cf(F,F-1)=0,0
+  8 positive CENSORED through=96 best=[0,1/4) margin=[-500000000000,-500000000000] earlier_max_upper=-125000000000 F=-
+  12 extreme CENSORED through=96 best=arc(y10,y3+) margin=[-159446129071,-159446129070] earlier_max_upper=-6539954920 F=-
+  12 star CENSORED through=96 best=[y10,1) margin=[-284329253892,-284329253891] earlier_max_upper=-69945110372 F=-
+  12 positive CENSORED through=96 best=[0,1/4) margin=[-583333333334,-583333333333] earlier_max_upper=-166666666666 F=-
