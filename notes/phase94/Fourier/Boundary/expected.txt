@@ -1,10 +1,11 @@
 Phase 94 A3 boundary certificate
-params_entropy 10^7*I(1/16) in (78192,78193)>78125>39062 N1_min=512 cos_lb=5/16 D*_lb=5/64>1/16 koksma_cases=494
+params_entropy 10^7*I(1/16) in (78192,78193)>78125>39062 onsets=512/9600/22528 subcrit_u1=2_ok cos_lb=5/16 D*_lb=5/64>1/16 koksma_cases=494
+window_scope T_crit=N_j/16 t1_below=ok t2_above=ok mid_hit=ok crit_squeeze>3*N_j kl_half<1/100
 dual_engine prime_bits=147 three_way_modes=33 deg=25=ok
-multistage_spreading dual_2stage_modes=1495 three_stage_modes=274625 max_bases_per_hi=2(h=72:[8, 9]) sup_P=1/16
+multistage_spreading dual_2stage_modes=1495 three_stage_modes=274625 placements=640 max_bases_per_hi=2(h=72:[8, 9]) sup_P=1/16
 ctrl1_unaveraged single_sup=1/2 averaged_sup=1/16
-ctrl2_undersep mass=55/48!=1 var_unnorm=9/64!=1/8 var_norm=81/664!=1/8
-ctrl3_small_bases b2:(mean=5/8,var=3/16) b3:(mean=1/2,var=5/32!=1/8) b4..6_modes=[25, 29, 31]<33 b7_8:(freqs=49/49,modes=33,var=1/8)
+ctrl2_undersep mass=55/48!=1 tilt9_mass=83/72 mean_norm=45/83 mse_unnorm=9/64 mse_norm=81/664 var_norm=6625/55112
+ctrl3_small_bases b2:(mean=5/8,mse=3/16,var=11/64) b3:(mean=1/2,var=5/32!=1/8) b4..6_modes=[25, 29, 31]<33 b7_8:(freqs=49/49,modes=33,var=1/8)
 ctrl4_tilt_vs_avg tilted:(mean=1/2,mse=1/8) b9_coupled_mse=9/16 avg_fixed:(mean=1/16,mse=59/128) opened_shell=1/8
 ctrl5_nonindep E[P1*P2]=1 Cov(P1^13,P2)>0(num_bits=34)
-self_audit ast_lines=976 zero_float=ok zero_assert=ok corruptions_rejected=12 verify_sha256_16=e528b5b0e7e27a75
+self_audit ast_lines=1197 zero_float_div=ok zero_assert=ok corruptions_rejected=14 verify_sha256_16=8f9f2c0c7d3d5466
