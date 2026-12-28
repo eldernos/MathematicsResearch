@@ -1,0 +1,21 @@
+Localization: entry, 60 quarter-turn distances, short-length bounds
+Period transfer 32..80 | odd moduli 3..799 | lost-five cases 59
+Controls: 7 full denominators, same piece, mesh, twins, 2 power collisions
+Deliberate corruptions rejected 13
+P 2 divisors 0 pointed 0 pure 0 pairs 0
+P 3 divisors 0 pointed 0 pure 0 pairs 0
+P 4 divisors 1 pointed 4 pure 0 pairs 144
+P 5 divisors 0 pointed 0 pure 0 pairs 0
+P 6 divisors 2 pointed 18 pure 2 pairs 1032
+P 7 divisors 0 pointed 0 pure 0 pairs 0
+P 8 divisors 3 pointed 112 pure 15 pairs 9276
+P 9 divisors 1 pointed 72 pure 10 pairs 7002
+opposite 109 341 pieces 5 6 pre/cyc 0 1 D 21 b 5450 c 8860 four-power 0
+P 10 divisors 4 pointed 390 pure 52 pairs 43810
+P 11 divisors 2 pointed 110 pure 15 pairs 14190
+opposite 187 585 pieces 6 7 pre/cyc 0 1 D 36 b 4200 c 27600 four-power 0
+opposite 262 819 pieces 6 7 pre/cyc 0 1 D 103 b 39630 c 15060 four-power 0
+P 12 divisors 15 pointed 2292 pure 306 pairs 335580
+cuts pairs integral four-power placed opposite joint balanced
+lift 2998 382284 82191 2998 87 0 0 0
+pure 400 28750 4953 400 14 3 0 0
