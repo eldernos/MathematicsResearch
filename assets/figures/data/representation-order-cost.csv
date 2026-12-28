@@ -1,0 +1,10 @@
+input,order,N,test,status,J,b_J,prev_max,bits_stop,bits_pow,bits_max_pow
+grid0,natural,8,extreme,FAIL,11,12,11,4,26,26
+grid0,powers,8,extreme,FAIL,5,25,16,5,33,33
+grid0,mixed,8,extreme,FAIL,10,92,96,7,46,47
+grid1,primes,8,extreme,FAIL,5,11,7,4,25,25
+grid1,mixed,8,extreme,FAIL,7,16,96,5,29,47
+sqrt2,natural,8,extreme,FAIL,3,4,3,3,15,15
+sqrt2,mixed,8,extreme,FAIL,3,4,96,3,15,47
+ln2,natural,8,extreme,FAIL,12,13,12,4,26,26
+ln2,mixed,8,extreme,FAIL,19,1024,512,11,71,71

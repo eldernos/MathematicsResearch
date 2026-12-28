@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 367 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 94; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 371 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 95; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 128 |
-| [Limitations of the available information](#information-limitation) | 149 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 130 |
+| [Limitations of the available information](#information-limitation) | 150 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 37 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 38 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -2421,6 +2421,42 @@ The 367 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proof with exact zero-float verifier notes/phase94/Binary/verify.py)
 - **Results:** [GF-682](results.md#gf-682)
 - **Sources:** [README.md](../notes/phase94/Binary/README.md)
+
+<a id="ba-370"></a>
+
+### BA-370 · Critical Fourier-envelope method ceilings: Wiener-algebra majorant divergence, single-cut blowup and open finite saturation
+
+**Evidence:** Paper proof · **Target:** Prove finite saturation c_sat(eps) < infinity for the critical square-root-logarithmic Fourier envelope T(H) <= O(exp(-c sqrt(log H))) via pointwise polynomial majorants or single-cut lower bounds, or force singularity of large-lambda bump products.
+
+**Blocked mechanism.** Bound max_J \|\|Q_J^hat\|\|_l1 uniformly across approaching step-function majorants (blocked by Fatou's lemma in the Wiener algebra), use GF-674's single-cut lowest-digit bound near I(eps) - eta, or assume large-lambda averaged bump products remain singular.
+
+**Statement.** Along the critical beta = 1/2 Fourier envelope, while GF-689 pins down the exact small-c limit lambda_{-,R}(c, eps)/c^2 -> eps, raises the saturation lower bound to sqrt(I(eps)/eps) globally, and achieves doubly-exponential large-c convergence via highest-occupied-index blocking, three sharp method ceilings persist: (1) any pointwise polynomial majorant sequence converging in L^1 to the optimal jump exponential has unbounded l^1 Fourier norm by Fatou's lemma; (2) GF-674's single-cut estimate forces Omega_eps(eta^(-1/2)) constant blowup near I(eps) - eta; (3) large-lambda bump products (lambda > kappa log L_phi) produce L^2 densities rather than singular measures; and (4) matched-excess subset bump constructions require i_*/N_j >= eps - o(1), leaving finiteness of c_{sat,R}^-(eps) in [sqrt(I(eps)/eps), infinity] open.
+
+**Witness or bound.** Exact zero-float certificate of 18 negative controls, degree-63 bump (c = 1/9 > 4 * 5/(128 sqrt(2))), top-row weight 2187/5000 vs 81/16, and lambda = 10 L^2-density control in notes/phase95/Critical/verify.py (689 B LF).
+
+**To bypass.** Bypass pointwise majorant triangle-inequality bounds using genuine cross-frequency cancellation or non-linearizable large-deviation estimates to decide whether c_{sat,R}^-(eps) is finite.
+
+- **Lean scope:** none (paper proof with exact zero-float verifier notes/phase95/Critical/verify.py)
+- **Results:** [GF-689](results.md#gf-689)
+- **Sources:** [README.md](../notes/phase95/Critical/README.md)
+
+<a id="ba-371"></a>
+
+### BA-371 · Exclusion of unmixed Gumbel first-failure limits, surviving non-3^e R2/R4 binary Champernowne ties and rank-1 elliptic period-regulator irrationality wall
+
+**Evidence:** Paper proof · **Target:** Fit an unmixed Gumbel limit to unrestricted first failures, eliminate all surviving R2/R4 binary Champernowne ties from denominator congruences alone, or deduce positive-rank irrationality of Omega_E Reg_E from curve-period field membership.
+
+**Blocked mechanism.** Ignore the shared zeroth sample x in first-failure limit laws, reduce global R2/R4 binary Champernowne activity/minimization to prime-power exclusions alone, or upgrade field membership and finite denominator exclusions (q <= 8,000 on 37a1) to positive-rank irrationality.
+
+**Statement.** Three distinct method boundaries are certified in Phase 95: (1) in Lebesgue first-failure limits, the shared zeroth sample x creates a non-degenerate two-component exponential mixture (and mixing function for star scans), refuting an unmixed Gumbel law (while arbitrary-order limit distributions and Fourier-decay transfers remain open); (2) in binary Champernowne, even after unconditionally excluding d = 3^e, forcing R2 denominators squarefree with gcd(P, d) = 1, restricting R4 prime powers to r > 2^(N-1), and reducing weighted score signs to two period residues, general non-3^e R2/R4 global activity, minimization, irrational-cut uniqueness, and irrationality remain open; and (3) for rank-1 elliptic curves (37a1, 43a1), curve-period field membership, the elementary Schneider transcendence alternative for {Reg_E, Omega_E Reg_E}, and denominator exclusion through q <= 8,000 leave positive-rank irrationality of Omega_E Reg_E open.
+
+**Witness or bound.** 219-search calculator (notes/phase95/Fluctuations/verify.py), 4,398 weighted score differences & 1,828 Fact (8) triples (notes/phase95/Binary/verify.py), and 37a1/43a1 rank-1 basis + q <= 8,000 enclosure (notes/phase95/Periods/verify.py).
+
+**To bypass.** Condition explicitly on the zeroth sample x for first-failure limits; prove global non-activity or weighted-score separation for surviving squarefree R2 and composite/large-prime R4 patterns; supply a genuine algebraic-independence theorem covering elliptic height pairings.
+
+- **Lean scope:** none (paper proofs with exact zero-float verifiers in Fluctuations/verify.py, Binary/verify.py, and Periods/verify.py)
+- **Results:** [GF-690](results.md#gf-690) · [GF-692](results.md#gf-692) · [GF-693](results.md#gf-693)
+- **Sources:** [README.md](../notes/phase95/Fluctuations/README.md) · [README.md](../notes/phase95/Binary/README.md) · [README.md](../notes/phase95/Periods/README.md)
 
 <a id="information-limitation"></a>
 
@@ -5209,6 +5245,25 @@ The 367 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Benchmarks:** [BC-48](constants/bc-48.md)
 - **Sources:** [README.md](../notes/phase94/Coupled/README.md) · [README.md](../notes/phase94/Primes/README.md)
 
+<a id="ba-368"></a>
+
+### BA-368 · Universal computable-permutation first-failure obstruction and primitive-recursive approximation impossibility
+
+**Evidence:** Lean-supported paper proof · **Target:** Construct one computable irrational obeying the almost-everywhere first-failure index law simultaneously across all computable base permutations, or approximate a primitive-recursive-order universal witness by a primitive-recursive algorithm.
+
+**Blocked mechanism.** Quantify over all computable base permutations (including target-dependent adaptive searches) on a single computable irrational, or infer ordinary fixed-base normality from the computational cost of a target-dependent base search.
+
+**Statement.** Every computable irrational x admits a computable base permutation forcing all four first-failure indices into O(log N) (and below any preassigned computable divergent nondecreasing schedule, with primitive-recursive polynomial-Weyl searches for sqrt(2) and ln 2), so no computable irrational lies in the full-measure intersection over all computable orderings. Conversely, while an oracle-free computable transcendental witness attains the exact law I(eps) across every uniformly total computable array (including all primitive-recursive and clocked polynomial-time orders), no such witness admits a primitive-recursive approximation algorithm (and polynomial-time approximations are defeatable in unary polynomial time); target-dependent permutations yield no implication for ordinary base-2 normality.
+
+**Witness or bound.** Stage-j polynomial-Weyl permutation with D_N^* >= 1 - 1/N - 1/j (Phase95Scheduler.lean, notes/phase95/Order/verify.py); bounded primitive-recursive GF-667 extreme-defeat diagonalization and 2N(N-1)+5 precision unary defeat (notes/phase95/Order/Effective/verify.py).
+
+**To bypass.** Restrict the base-order class to a uniformly total computable array (GF-686) or cap base magnitude by b_j <= C j^d (limiting worst lower rate to I(eps)/d, GF-685); for ordinary base-2 normality of unchanged classical constants, analyze fixed base 2 directly.
+
+- **Lean scope:** NormalityChecker/Phase95Scheduler.lean kernel-verifies the executable request-and-filler scheduler, injectivity/surjectivity, b_j <= 2 j^d caps, and concentrated-tail star-discrepancy transfer charging the zeroth observation; polynomial Weyl termination and diagonalization are paper proofs.
+- **Results:** [GF-685](results.md#gf-685) · [GF-686](results.md#gf-686) · [GF-693](results.md#gf-693)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-09](constants/bc-09.md)
+- **Sources:** [README.md](../notes/phase95/Order/README.md) · [README.md](../notes/phase95/Order/Effective/README.md) · [README.md](../notes/phase95/Periods/README.md) · [Phase95Scheduler.lean](../NormalityChecker/Phase95Scheduler.lean)
+
 <a id="actual-restriction"></a>
 
 ## Restrictions on the actual numbers
@@ -6758,6 +6813,24 @@ The 367 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proofs with exact verifiers notes/phase93/Encoding/Individual/verify.py and notes/phase93/Binary/verify.py)
 - **Results:** [GF-670](results.md#gf-670) · [GF-673](results.md#gf-673)
 - **Sources:** [README.md](../notes/phase93/Encoding/Individual/README.md) · [README.md](../notes/phase93/Binary/README.md)
+
+<a id="ba-369"></a>
+
+### BA-369 · Collective hidden power-tuple dependence, vanishing high-dimensional box floors and non-effective local finiteness
+
+**Evidence:** Lean-supported paper proof · **Target:** Deduce multidimensional joint normality or exact box rates from scalar or lower-order tuple rates, maintain a dimension-independent positive omitted-box floor for unbounded minimal exclusion sizes, or certify countable exclusions from mere local finiteness or scalar Fourier decay.
+
+**Blocked mechanism.** Lift fixed-projection scalar or lower-order box laws to higher-order tuples without controlling linear combinations, assert a uniform positive box-discrepancy floor as exclusion size r grows, or run effective countable selection without effective incidence completion or localized vector Fourier decay.
+
+**Statement.** For any finite downward-closed family K containing singletons, one computable transcendental witness attains exact box rate I(eps) precisely on K while failing base-3 joint normality outside K (e.g., all pairs of x, x^2, x^3 pass while the triple omits a 1/729 cube). For unbounded minimal exclusion sizes r, coordinatewise complementation forces limsup D_N <= 2^(1 - r), ruling out any dimension-independent positive box-discrepancy floor. For countable families, mere local finiteness without effective incidence completion is insufficient for computable eligibility and selection, and scalar input Fourier decay alone does not imply the arbitrary-order multidimensional box law.
+
+**Witness or bound.** All 127 labeled families through \|V\| <= 4 plus 5-exponent overlap (notes/phase95/Hidden/verify.py; Laurent-support equivalence in Phase95Scheduler.lean); omitted box volume (3r)^(-r) and 230,400 vector-row controls (notes/phase95/Hidden/Extensions/verify.py).
+
+**To bypass.** Require the localized vector Fourier hypothesis (GF-688) for arbitrary-order multidimensional box laws and effective incidence completion (computably locally finite or integer-weighted decidable antichains) for countable selection.
+
+- **Lean scope:** NormalityChecker/Phase95Scheduler.lean kernel-verifies the Finsupp/Finset Laurent-support equivalence and JointUniform obstruction bridge; curved-Cantor selection and countable/vector extensions are paper proofs.
+- **Results:** [GF-687](results.md#gf-687) · [GF-688](results.md#gf-688)
+- **Sources:** [README.md](../notes/phase95/Hidden/README.md) · [README.md](../notes/phase95/Hidden/Extensions/README.md) · [Phase95Scheduler.lean](../NormalityChecker/Phase95Scheduler.lean)
 
 <a id="equivalence-reformulation"></a>
 

@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-24 registered results: Lean-supported paper proof 7, Paper proof 17. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+26 registered results: Lean-supported paper proof 8, Paper proof 18. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -199,3 +199,19 @@ The same long prefix can precede a gradual loss of balance, rapidly growing gaps
 At an ordinary point an equation and a finite list of initial derivatives can fix the full Taylor series. Varying those data can still encode a long digit history and allow a permanently different tail.
 
 **Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-641) · proof: [phase89/Analytic](../../../notes/phase89/Analytic/README.md), [phase89/Analytic/Literature.md](../../../notes/phase89/Analytic/Literature.md)
+
+<a id="gf-685"></a>
+
+### GF-685 · Computable-permutation obstruction and sharp polynomial base-magnitude cap I(ε)/d, with Lean 4 scheduler core
+
+Every computable irrational admits a computable base permutation forcing all four first-failure indices into O(log N) and below any computable schedule, whereas degree-d polynomial base caps preserve exact rate I(ε)/d, with the scheduler in Lean 4.
+
+**Lean-supported paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-685) · proof: [phase95/Order](../../../notes/phase95/Order/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [phase95/Formal/Replay.md](../../../notes/phase95/Formal/Replay.md), [reviews/phase95/B0-order-blind.md](../../../reviews/phase95/B0-order-blind.md), [reviews/phase95/B-review.md](../../../reviews/phase95/B-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
+
+<a id="gf-686"></a>
+
+### GF-686 · Oracle-free computable transcendental witness for uniformly total base-order arrays and primitive-recursive impossibility
+
+In every rational interval, one oracle-free computable transcendental witness attains exact rate I(ε) across any uniformly total array of base lists (covering primitive-recursive and clocked poly-time orders), while resisting primitive-recursive approximation.
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-686) · proof: [phase95/Order/Effective](../../../notes/phase95/Order/Effective/README.md), [reviews/phase95/B-review.md](../../../reviews/phase95/B-review.md), [reviews/phase95/B-recheck.md](../../../reviews/phase95/B-recheck.md)

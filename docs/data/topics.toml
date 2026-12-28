@@ -163,6 +163,8 @@ modules = [
   "Phase93RangeTransfer",
   "Phase94FourierLower",
   "Phase94FourierRange",
+  "Phase95OrderIndex",
+  "Phase95Scheduler",
 ]
 
 [certificates]

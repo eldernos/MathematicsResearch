@@ -53,8 +53,8 @@ META = {
     "alt": (
         "A two-panel scientific diagram. The left panel maps Fourier-decay exponent beta "
         "from 0 to 1 horizontally and constant A vertically: beta below 1/2 is shaded orange "
-        "for proved zero lower rate with persistent limsup I(1/16); beta above 1/2 and large "
-        "A at beta = 1/2 are shaded aqua for the proved exact base-range law I(eps); a hatched "
+        "for proved zero lower rate with persistent limsup I(1/16); beta above 1/2 and universal "
+        "forall A > 0 at beta = 1/2 are shaded aqua for the proved exact base-range law I(eps); a hatched "
         "vertical band along beta = 1/2 marks the open fixed-tolerance threshold constant "
         "between proved failure at 5/(128 sqrt(2)) and universal forall A > 0. The right panel "
         "plots exact N = 8, eps = 1/2 first-failing bases F up to cap 96 on a log axis for "

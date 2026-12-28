@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-48 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 30, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+49 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 31, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -391,3 +391,11 @@ At any rational minimizing cut of the binary Champernowne profile, every pair of
 Every rational global minimizer of the binary Champernowne leading profile must be purely periodic (p = 0) with Q below 4P and an early cyclic visit between every distinct active pair, eliminating residual tie families R3 and R5 unconditionally.
 
 **Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-682) · proof: [phase94/Binary](../../../notes/phase94/Binary/README.md), [reviews/phase94/G1-review.md](../../../reviews/phase94/G1-review.md)
+
+<a id="gf-692"></a>
+
+### GF-692 · Unconditional 3^e denominator exclusion, R2 squarefree coprimality, R4 prime-power floor and two-residue score sign for binary Champernowne
+
+In binary Champernowne, powers of 3 are unconditionally excluded for R2 and R4, every surviving R2 denominator is squarefree and coprime to the period, R4 prime powers need r above 2 to the (N - 1), and two period residues decide the exact weighted score sign.
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-692) · proof: [phase95/Binary](../../../notes/phase95/Binary/README.md), [reviews/phase95/F2-review.md](../../../reviews/phase95/F2-review.md)

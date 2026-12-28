@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-34 registered results: Kernel-verified 1, Lean-supported paper proof 11, Paper proof 22. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+39 registered results: Kernel-verified 1, Lean-supported paper proof 13, Paper proof 25. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -279,3 +279,43 @@ In every rational interval, an oracle-free computable transcendental witness att
 Along base sets of dyadic shell size H to the θ, all four restricted ranges grow at rate I(ε)/θ (doubly exponentially for powers of one base), while Lebesgue first-failure logs separate at +(1/2) log N, O(1) and -log N across interval, star and extreme tests.
 
 **Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-678) · proof: [phase94/FirstFailure](../../../notes/phase94/FirstFailure/README.md), [reviews/phase94/D-review.md](../../../reviews/phase94/D-review.md)
+
+<a id="gf-684"></a>
+
+### GF-684 · Universal order-free trial-index law for predetermined injective base lists, with Lean 4 formalization
+
+For any predetermined injective list of integer bases, without ordering or shell-count hypotheses, the first-failure trial index grows at exact exponential rate I(ε) almost everywhere under Lebesgue and universal Fourier decay, with the core in Lean 4.
+
+**Lean-supported paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-684) · proof: [phase95/Index](../../../notes/phase95/Index/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [phase95/Formal/Replay.md](../../../notes/phase95/Formal/Replay.md), [reviews/phase95/A0-index-blind.md](../../../reviews/phase95/A0-index-blind.md), [reviews/phase95/B0-order-blind.md](../../../reviews/phase95/B0-order-blind.md), [reviews/phase95/A-review.md](../../../reviews/phase95/A-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
+
+<a id="gf-687"></a>
+
+### GF-687 · Exact finite downward-closed classification of hidden power-tuple dependence, with Lean 4 Laurent-support equivalence
+
+Any finite downward-closed family of exponent subsets containing singletons is realized by one computable transcendental witness with exact box rate I(ε) inside the family and base-3 failure outside, with Laurent-support equivalence verified in Lean 4.
+
+**Lean-supported paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-687) · proof: [phase95/Hidden](../../../notes/phase95/Hidden/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [reviews/phase95/C1-review.md](../../../reviews/phase95/C1-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
+
+<a id="gf-688"></a>
+
+### GF-688 · Quantitative omitted-box separation, fixed-exponent countable hidden exclusions and arbitrary-order multidimensional box laws
+
+An excluded r-power sum omits a base-3 box of volume (3r) to the minus r against a 2 to the (1-r) ceiling; countable locally finite or weighted antichains succeed at fixed Fourier exponent 1/16, and localized vector Fourier decay yields arbitrary-order box laws.
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-688) · proof: [phase95/Hidden/Extensions](../../../notes/phase95/Hidden/Extensions/README.md), [reviews/phase95/C2-review.md](../../../reviews/phase95/C2-review.md)
+
+<a id="gf-689"></a>
+
+### GF-689 · Quantitative critical square-root-logarithmic Fourier envelope: small-c asymptotic, saturation floor, large-c convergence and method ceilings
+
+Along the critical exp(-c sqrt(log H)) Fourier envelope, the lower base-range rate obeys small-c limit εc², raises the saturation floor to sqrt(I(ε)/ε), and converges doubly exponentially for large c, while Wiener and single-cut ceilings leave saturation open.
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-689) · proof: [phase95/Critical](../../../notes/phase95/Critical/README.md), [reviews/phase95/D-review.md](../../../reviews/phase95/D-review.md), [reviews/phase95/D-recheck.md](../../../reviews/phase95/D-recheck.md), [reviews/phase95/D-signoff.md](../../../reviews/phase95/D-signoff.md)
+
+<a id="gf-690"></a>
+
+### GF-690 · Subsequential two-component exponential first-failure mixtures, higher-moment Poisson/void laws, arbitrary-order log-rank windows and Θ(1/N) prime-winner probability
+
+In Lebesgue first-failure laws, the shared zeroth sample forces a two-component exponential mixture refuting unmixed Gumbel, bounded deletion gives Poisson and void laws, arbitrary orders keep tight windows, and prime winners have probability Θ(1/N).
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-690) · proof: [phase95/Fluctuations](../../../notes/phase95/Fluctuations/README.md), [reviews/phase95/E-review.md](../../../reviews/phase95/E-review.md)

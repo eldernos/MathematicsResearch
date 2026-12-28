@@ -373,7 +373,7 @@
     "summary": "Two-panel summary of Phase 94 base-range results: the sharp Fourier-decay threshold at exponent beta = 1/2 (GF-674, GF-675) alongside exact certified finite first-failing bases and right-censored searches at cap 96 (GF-678).",
     "title": "Fourier-decay threshold for the base-range law and exact finite first-failure data",
     "caption": "Left: sharp phase diagram for *T*(*H*) ≤ exp(−*A*(log *H*)^{*β*}) on ℝ/ℤ: all *β* > 1/2 (including polynomial decay *β* = 1) and universal ∀*A* > 0 at *β* = 1/2 force the exact two-sided base-range rate *I*(*ε*) across all four ranges (`GF-674`, aqua); every *β* < 1/2 admits singular a.s. absolutely normal measures with exact persistent separation liminf = 0 < limsup = *I*(1/16) (`GF-675`, orange); along *β* = 1/2, existential decay fails by *A* ≤ 5/(128√2) while every fixed *A* > 0 forces a positive lower rate, leaving the sharp fixed-tolerance constant *A*_*(ε) open (hatched). Right: exact certified instantaneous first-failing bases *F* ≤ 96 (filled) vs. right-censored > 96 (hollow arrows) at *N* = 8, *ε* = 1/2 from `notes/phase94/FirstFailure/expected.txt` (`GF-678`, 54 total searches, 0 unresolved), illustrating extreme ≤ star ≤ fixed-interval ordering (*−log N* < 0 < +½ log *N* asymptotically). Finite measurements neither predict nor prove any asymptotic limit for classical constants.",
-    "alt": "A two-panel scientific diagram. The left panel maps Fourier-decay exponent beta from 0 to 1 horizontally and constant A vertically: beta below 1/2 is shaded orange for proved zero lower rate with persistent limsup I(1/16); beta above 1/2 and large A at beta = 1/2 are shaded aqua for the proved exact base-range law I(eps); a hatched vertical band along beta = 1/2 marks the open fixed-tolerance threshold constant between proved failure at 5/(128 sqrt(2)) and universal forall A > 0. The right panel plots exact N = 8, eps = 1/2 first-failing bases F up to cap 96 on a log axis for nine inputs (grid0 through grid3, curve, sqrt(2), pi, ln 2, e) across extreme, star, and fixed-interval tests, distinguishing exact hits from right-censored entries above 96.",
+    "alt": "A two-panel scientific diagram. The left panel maps Fourier-decay exponent beta from 0 to 1 horizontally and constant A vertically: beta below 1/2 is shaded orange for proved zero lower rate with persistent limsup I(1/16); beta above 1/2 and universal forall A > 0 at beta = 1/2 are shaded aqua for the proved exact base-range law I(eps); a hatched vertical band along beta = 1/2 marks the open fixed-tolerance threshold constant between proved failure at 5/(128 sqrt(2)) and universal forall A > 0. The right panel plots exact N = 8, eps = 1/2 first-failing bases F up to cap 96 on a log axis for nine inputs (grid0 through grid3, curve, sqrt(2), pi, ln 2, e) across extreme, star, and fixed-interval tests, distinguishing exact hits from right-censored entries above 96.",
     "provenance": "exact",
     "results": [
       "GF-674",
@@ -394,6 +394,35 @@
     "script": "scripts/figures/fig_fourier_decay_threshold.py",
     "data": [
       "assets/figures/data/fourier-decay-phase-diagram.csv"
+    ]
+  },
+  {
+    "number": 15,
+    "title": "Representation order, trial index vs. base magnitude, and hidden triple dependence",
+    "caption": "Left: exact certified *N* = 8, *ε* = 1/2 instantaneous extreme-discrepancy first failures from `notes/phase95/Fluctuations/expected.txt` (`GF-690`) across four predetermined orders (natural, primes, powers, mixed; 219 total searches, 0 unresolved), comparing trial rank *J* against actual failing base *b*_*J* and peak power bit-length — illustrating that universal index growth obeys *I*(*ε*) while numerical base magnitude and bit cost vary sharply with order (`GF-684`, `GF-685`, `GF-686`). Right: hidden higher-order dependence for *V* = {1, 2, 3} with minimal exclusion *f*(*t*) = *t* + *t*² + *t*³ (`GF-687`, `GF-688`): every singleton and every pair achieves exact box rate *I*(*ε*) (aqua), while the triple omits a base-3 cube of volume 1/729 (star discrepancy ≥ 1/1458 at every length, orange). Finite measurements neither predict nor prove any asymptotic limit for classical constants.",
+    "alt": "A two-panel scientific diagram. The left panel plots exact N = 8, eps = 1/2 extreme first failures on a logarithmic horizontal axis for five inputs (grid0, grid1, sqrt(2), pi, ln 2) comparing trial rank J (filled circles) against actual failing base b_J (hollow squares) across natural, primes, powers, and mixed orders, with right-hand bit-cost labels for the peak power tried. The right panel shows the subset lattice of exponents {1, 2, 3} for f(t) = t + t^2 + t^3: all three singletons and all three pairs are shaded aqua for exact box rate I(eps), while the top triple {1, 2, 3} is shaded orange for the omitted base-3 box of volume 1/729 and star discrepancy at least 1/1458.",
+    "provenance": "exact",
+    "results": [
+      "GF-684",
+      "GF-685",
+      "GF-687",
+      "GF-688",
+      "GF-690"
+    ],
+    "sources": [
+      "notes/phase95/Index/README.md",
+      "notes/phase95/Order/README.md",
+      "notes/phase95/Hidden/README.md",
+      "notes/phase95/Hidden/Extensions/README.md",
+      "notes/phase95/Fluctuations/expected.txt"
+    ],
+    "slug": "representation-order-cost",
+    "light": "assets/figures/representation-order-cost-light.svg",
+    "dark": "assets/figures/representation-order-cost-dark.svg",
+    "pdf": "assets/figures/pdf/representation-order-cost.pdf",
+    "script": "scripts/figures/fig_representation_order_cost.py",
+    "data": [
+      "assets/figures/data/representation-order-cost.csv"
     ]
   }
 ]

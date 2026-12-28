@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1011 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1115 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -6213,6 +6213,124 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase94Fourier.two_matching_digits_diff_equal`](../NormalityChecker/Phase94FourierRange.lean#L2537) [GF-680](results.md#gf-680) | **E3 Elementary Two-Matching-Digits Signed-Difference & Borrow Dichotomy** (`notes/phase94/Periods/README.md` §E3): For any integer base `b ≥ 2`, position `k… |
 | [`Phase94Fourier.adjDigitChanges_diff_le_two_mul_hamming_sub_endpoints`](../NormalityChecker/Phase94FourierRange.lean#L2664) [GF-680](results.md#gf-680) | **E3 Exact Adjacent-Change vs. |
 | [`Phase94Fourier.e3_sharpness_and_unit_ratio_controls`](../NormalityChecker/Phase94FourierRange.lean#L2720) [GF-680](results.md#gf-680) | **E3 Sharpness & Unit-Ratio Controls**: (1) At `x = 1 / b^2, y = 0, N = 3`, `H_3(x, y; b) = 1`, `e_1 = e_3 = 0`, and `C_3(x - y; b) = 2 = 2 H_3(x, y; b) - e_1… |
+
+### Phase95OrderIndex
+
+[`NormalityChecker/Phase95OrderIndex.lean`](../NormalityChecker/Phase95OrderIndex.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase95Order.passingPrefixLen_one`](../NormalityChecker/Phase95OrderIndex.lean#L114) |  |
+| [`Phase95Order.passingPrefixLen_top`](../NormalityChecker/Phase95OrderIndex.lean#L116) |  |
+| [`Phase95Order.passingPrefixLen_natCast`](../NormalityChecker/Phase95OrderIndex.lean#L118) |  |
+| [`Phase95Order.one_le_trialIndex`](../NormalityChecker/Phase95OrderIndex.lean#L121) |  |
+| [`Phase95Order.one_le_persistentTrialIndex`](../NormalityChecker/Phase95OrderIndex.lean#L128) |  |
+| [`Phase95Order.natCast_lt_trialIndex_iff`](../NormalityChecker/Phase95OrderIndex.lean#L137) | Exact finite-prefix passage characterization: `(M : ℕ∞) < trialIndex D L N ε` iff all trials `1 ≤ j ≤ M` satisfy `D N (L j) ≤ ε`. |
+| [`Phase95Order.trialIndex_le_natCast_iff`](../NormalityChecker/Phase95OrderIndex.lean#L158) | Exact finite-prefix failure characterization: `trialIndex D L N ε ≤ (M : ℕ∞)` iff some trial `1 ≤ j ≤ M` strictly fails `ε < D N (L j)`. |
+| [`Phase95Order.natCast_lt_persistentTrialIndex_iff`](../NormalityChecker/Phase95OrderIndex.lean#L166) | Exact persistent prefix passage characterization: `(M : ℕ∞) < persistentTrialIndex D L N ε` iff every `1 ≤ j ≤ M` and every length `n ≥ N` satisfy `D n (L j)… |
+| [`Phase95Order.persistentTrialIndex_le_natCast_iff`](../NormalityChecker/Phase95OrderIndex.lean#L186) |  |
+| [`Phase95Order.trialIndex_mono_eps`](../NormalityChecker/Phase95OrderIndex.lean#L193) |  |
+| [`Phase95Order.persistentTrialIndex_mono_eps`](../NormalityChecker/Phase95OrderIndex.lean#L199) |  |
+| [`Phase95Order.persistentTrialIndex_mono_N`](../NormalityChecker/Phase95OrderIndex.lean#L206) |  |
+| [`Phase95Order.persistentTrialIndex_le_trialIndex`](../NormalityChecker/Phase95OrderIndex.lean#L213) |  |
+| [`Phase95Order.trialIndex_antitone_discrepancy`](../NormalityChecker/Phase95OrderIndex.lean#L219) |  |
+| [`Phase95Order.persistentTrialIndex_antitone_discrepancy`](../NormalityChecker/Phase95OrderIndex.lean#L226) |  |
+| [`Phase95Order.four_trialIndices_chain`](../NormalityChecker/Phase95OrderIndex.lean#L235) | Complete ordering among the four trial indices (A1 §1): `J_PE` (`persistentExtremeTrialIndex`) is the smallest and `J_S` (`starTrialIndex`) is the largest. |
+| [`Phase95Order.trialIndex_naturalBaseList_add_one`](../NormalityChecker/Phase95OrderIndex.lean#L249) | Exact natural-order bridge: for `naturalBaseList j = j + 1`, `trialIndex D naturalBaseList N ε + 1 = firstBadBase D N ε`. |
+| [`Phase95Order.persistentTrialIndex_naturalBaseList_add_one`](../NormalityChecker/Phase95OrderIndex.lean#L295) | Exact persistent natural-order bridge: `persistentTrialIndex D naturalBaseList N ε + 1 = persistentFirstBadBase D N ε`. |
+| [`Phase95Order.passingPrefixLen_naturalBaseList_add_one`](../NormalityChecker/Phase95OrderIndex.lean#L342) | In natural order, `passingPrefixLen J + 1 = baseRange D N ε` (including `J = 1 ↦ 0 + 1 = 1`). |
+| [`Phase95Order.index_vs_base_vs_running_max_control`](../NormalityChecker/Phase95OrderIndex.lean#L360) | **Control — Separating `J - 1`, `J`, winning base `L J`, and prefix maximum `max_{j ≤ J} L j`**: In an unordered injective list (`L 1 = 100, L 2 = 3, L j = j… |
+| [`Phase95Order.card_retained_large_bases_ge`](../NormalityChecker/Phase95OrderIndex.lean#L401) | **Prefix retention for arbitrary injective base lists** (A1 §3): Among the first `M` entries of any list `L` injective on `Icc 1 M` with `∀ j ∈ Icc 1 M, 2 ≤ L… |
+| [`Phase95Order.one_nonzero_row_abs_ge_pow`](../NormalityChecker/Phase95OrderIndex.lean#L447) | **One-row separation** (A1 §4): When `K < H ≤ b, c`, `2 ≤ H`, and `1 ≤ s`, if one of `h, l ∈ freqBox r K` is nonzero and the other is `0`, then… |
+| [`Phase95Order.mem_nearPairFinset_iff`](../NormalityChecker/Phase95OrderIndex.lean#L499) |  |
+| [`Phase95Order.isNearBasePair_iff`](../NormalityChecker/Phase95OrderIndex.lean#L503) |  |
+| [`Phase95Order.isNearBasePair_comm`](../NormalityChecker/Phase95OrderIndex.lean#L517) |  |
+| [`Phase95Order.isNearBasePair_self`](../NormalityChecker/Phase95OrderIndex.lean#L525) | Every diagonal pair `(b, b)` is near whenever `1 ≤ r`, `1 ≤ K`, and `1 ≤ H`, via opposite nonzero rows `(h, -h)` with zero sum `0 < H^(s - 1)`. |
+| [`Phase95Order.oriented_near_pair_leading_bounds`](../NormalityChecker/Phase95OrderIndex.lean#L637) [GF-684](results.md#gf-684) | **Order-free oriented near-pair leading inequality** (Package A §4 Equation (6)): Let `1 ≤ K`, `4 * K + 2 ≤ H`, `1 ≤ s`, `1 ≤ r`, and `H ≤ c ≤ b` (oriented… |
+| [`Phase95Order.partnerCenter_pos_and_pow`](../NormalityChecker/Phase95OrderIndex.lean#L855) |  |
+| [`Phase95Order.abs_width_of_ratio_bound`](../NormalityChecker/Phase95OrderIndex.lean#L897) [GF-684](results.md#gf-684) | **Sharp algebraic absolute-width bound from the cleared ratio inequality** (Package A §4 Eq. |
+| [`Phase95Order.oriented_partner_abs_width_le`](../NormalityChecker/Phase95OrderIndex.lean#L976) [GF-684](results.md#gf-684) | **Combined oriented near-pair absolute-width & cleared integer-power enclosure** (Package A §4 Equations (6)–(7)): For `1 ≤ K`, `4 K + 2 ≤ H ≤ c ≤ b`, `1 ≤… |
+| [`Phase95Order.oriented_partner_pair_diameter_le`](../NormalityChecker/Phase95OrderIndex.lean#L1046) | **Root-free fiber diameter bound** (A1 §4): If integers `c₁ ≤ c₂` both lie within `j \|z - c_m\| ≤ 16 K` of the same center `z : ℝ` (`1 ≤ j`), then `j * (c₂ -… |
+| [`Phase95Order.card_smallerNearPartners_le`](../NormalityChecker/Phase95OrderIndex.lean#L1083) | **Finite smaller-partner count per fixed larger base `b`** (Package A §4 Equation (8) part 1): For `1 ≤ K`, `4 K + 2 ≤ H`, `1 ≤ s`, any finite set `B : Finset… |
+| [`Phase95Order.card_nearPairFinset_eq_two_sum_sub`](../NormalityChecker/Phase95OrderIndex.lean#L1153) | **Exact symmetry-and-diagonal conversion from `∑_{b ∈ B} \|P_b\|` to total ordered near pairs `\|P\|`** (Package A §4 Equation (8) identity): Whenever `1 ≤ r`, `1… |
+| [`Phase95Order.card_nearPairFinset_le`](../NormalityChecker/Phase95OrderIndex.lean#L1232) [GF-684](results.md#gf-684) | **Total ordered near-pair upper bound** (Package A §4 Equation (8) part 2): For `1 ≤ K`, `4 K + 2 ≤ H`, `1 ≤ s`, `1 ≤ r`, `s + r ≤ N`, and any finite set `B :… |
+| [`Phase95Order.reverse_larger_partners_exponential`](../NormalityChecker/Phase95OrderIndex.lean#L1272) | **Substantive Reverse-Direction Asymmetry Theorem** (Package A §§4, 9): At fixed smaller base `c = 10` (`K = 1, s = 1, H = 10`) and any `j ≥ 2` (`N = j + 1`),… |
+| [`Phase95Order.reverse_larger_partners_j10_exceeds_cap`](../NormalityChecker/Phase95OrderIndex.lean#L1406) [GF-684](results.md#gf-684) | Concrete `j = 10` (`N = 11`) instantiation of `reverse_larger_partners_exponential`, matching `notes/phase95/Index/verify.py`: `3^9 = 19683 > 65 * 11^2 = 7865`. |
+| [`Phase95Order.concrete_near_pair_witness_controls`](../NormalityChecker/Phase95OrderIndex.lean#L1424) | **Concrete witness & negative-control suite** (matching `notes/phase95/Index/verify.py` §9): 1. |
+| [`Phase95Order.retainedUpperL1_nonneg`](../NormalityChecker/Phase95OrderIndex.lean#L1477) |  |
+| [`Phase95Order.norm_const_le_retainedUpperL1`](../NormalityChecker/Phase95OrderIndex.lean#L1481) |  |
+| [`Phase95Order.norm_retainedUpperPoly_le`](../NormalityChecker/Phase95OrderIndex.lean#L1485) |  |
+| [`Phase95Order.continuous_retainedUpperPoly`](../NormalityChecker/Phase95OrderIndex.lean#L1565) |  |
+| [`Phase95Order.integrable_retainedUpperPoly`](../NormalityChecker/Phase95OrderIndex.lean#L1571) |  |
+| [`Phase95Order.norm_integral_retainedUpperPoly_sub_const_le`](../NormalityChecker/Phase95OrderIndex.lean#L1580) | **Single-base expectation deviation at common threshold `L = H^(s - 1)`** (A1 §5): For `K < H ≤ b` and `1 ≤ s`, every nonzero row `h ∈ freqBox r K` has… |
+| [`Phase95Order.abs_covariance_retainedUpperPoly_far_le`](../NormalityChecker/Phase95OrderIndex.lean#L1639) | **Far-pair mixed moment & covariance bound at common threshold `L = H^(s - 1)`** (A1 §5): For any far pair `¬ IsNearBasePair s r K H b c` with `K < H ≤ b, c`… |
+| [`Phase95Order.covariance_retainedUpperPoly_near_le`](../NormalityChecker/Phase95OrderIndex.lean#L1802) | **Near-pair covariance bound (including diagonals)** (A1 §5): For `[0, 1]`-valued `W_b, W_c` with `\|𝔼 W_b - a\| ≤ E` and `E ≤ a / 4`, `Cov(W_b, W_c) = 𝔼(W_b… |
+| [`Phase95Order.normalized_variance_retainedUpperSum_le`](../NormalityChecker/Phase95OrderIndex.lean#L1827) [GF-684](results.md#gf-684) | **Finite Normalized Variance Bound (Equation (9)) and Chebyshev Tail Bound** (Package A §5): For `1 ≤ K`, `4 K + 2 ≤ H`, `1 ≤ s`, `1 ≤ r`, `s + r ≤ N`, any… |
+| [`Phase95Order.card_strict_star_failures_ge_of_sum_ge`](../NormalityChecker/Phase95OrderIndex.lean#L2049) | **Deterministic Passing-Leakage to Strict Star-Failure Count & Trial-Index Bound** (A1 §5): If `∀ b ∈ B, 0 ≤ W_b ≤ 1` and star passage `starDiscrepancy b x N… |
+| [`Phase95Order.ae_subexponential_orderFree_lower_trialIndex_law`](../NormalityChecker/Phase95OrderIndex.lean#L2380) [GF-684](results.md#gf-684) | **Unconditional Order-Free A1 Lower Trial-Index Law** (Package A §2): For **any** Borel probability measure `μ` satisfying subexponential Fourier decay `(1)`… |
+| [`Phase95Order.ae_subexponential_orderFree_twoSided_trialIndex_law`](../NormalityChecker/Phase95OrderIndex.lean#L2981) [GF-684](results.md#gf-684) | **Order-Free Two-Sided A1 Trial-Index Law from `(H-U1)–(H-U3)`** (Package A §§2–5): Under subexponential Fourier decay `(1)` (`∀ A > 0`) and… |
+
+### Phase95Scheduler
+
+[`NormalityChecker/Phase95Scheduler.lean`](../NormalityChecker/Phase95Scheduler.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase95Order.sdiff_icc_nonempty`](../NormalityChecker/Phase95Scheduler.lean#L82) |  |
+| [`Phase95Order.leastUnusedBase_spec`](../NormalityChecker/Phase95Scheduler.lean#L94) |  |
+| [`Phase95Order.schedStep_spec`](../NormalityChecker/Phase95Scheduler.lean#L143) |  |
+| [`Phase95Order.schedSet_zero`](../NormalityChecker/Phase95Scheduler.lean#L154) |  |
+| [`Phase95Order.schedOutput_succ`](../NormalityChecker/Phase95Scheduler.lean#L157) |  |
+| [`Phase95Order.schedSet_succ`](../NormalityChecker/Phase95Scheduler.lean#L161) |  |
+| [`Phase95Order.schedPrefix_length_and_nodup`](../NormalityChecker/Phase95Scheduler.lean#L170) |  |
+| [`Phase95Order.card_schedSet`](../NormalityChecker/Phase95Scheduler.lean#L186) |  |
+| [`Phase95Order.schedSet_mono`](../NormalityChecker/Phase95Scheduler.lean#L192) |  |
+| [`Phase95Order.two_le_schedOutput`](../NormalityChecker/Phase95Scheduler.lean#L200) |  |
+| [`Phase95Order.schedOutput_notMem_prev`](../NormalityChecker/Phase95Scheduler.lean#L206) |  |
+| [`Phase95Order.schedOutput_mem_schedSet`](../NormalityChecker/Phase95Scheduler.lean#L211) |  |
+| [`Phase95Order.mem_schedSet_iff_exists_pos`](../NormalityChecker/Phase95Scheduler.lean#L218) |  |
+| [`Phase95Order.schedOutput_injective`](../NormalityChecker/Phase95Scheduler.lean#L237) | **No duplicate outputs**: `schedOutput q` is strictly injective on `{j : ℕ \| 1 ≤ j}` for **every** optional request stream `q`. |
+| [`Phase95Order.schedOutput_fresh_and_reused_branches`](../NormalityChecker/Phase95Scheduler.lean#L259) | **Fresh request vs. |
+| [`Phase95Order.schedOutput_eq_leastUnusedBase_of_isFillerStep`](../NormalityChecker/Phase95Scheduler.lean#L301) |  |
+| [`Phase95Order.fillerCount_zero`](../NormalityChecker/Phase95Scheduler.lean#L318) |  |
+| [`Phase95Order.fillerCount_succ`](../NormalityChecker/Phase95Scheduler.lean#L322) |  |
+| [`Phase95Order.filler_coverage_icc`](../NormalityChecker/Phase95Scheduler.lean#L337) | **Inductive filler coverage** (Package B2 interface item 2): After `h = fillerCount q j` least-unused steps, every base in `[2, h + 1]` belongs to `schedSet q… |
+| [`Phase95Order.surjective_schedOutput_of_unbounded_fillers`](../NormalityChecker/Phase95Scheduler.lean#L370) | **Surjectivity onto `ℤ_{≥ 2}` whenever filler steps are unbounded**: Every integer base `b ≥ 2` is emitted at a unique 1-based slot `pos ≥ 1`. |
+| [`Phase95Order.odd_blank_fillerCount_and_inverse_bound`](../NormalityChecker/Phase95Scheduler.lean#L386) | **Odd-slots-blank filler density, bijection onto `ℤ_{≥ 2}`, and linear inverse bound `pos ≤ 2 (b - 1)`** (Package B2 interface item 2): Whenever all odd slots… |
+| [`Phase95Order.schedOutput_le_cap`](../NormalityChecker/Phase95Scheduler.lean#L421) | **General cap preservation** (Package B2 interface item 2): Any cap `g(j) ≥ j + 1` (`j ≥ 1`) bounding every present request `2 ≤ t ≤ g(j)` bounds every output… |
+| [`Phase95Order.cap_feasibility_lower_bound`](../NormalityChecker/Phase95Scheduler.lean#L445) | **Pigeonhole feasibility lower bound for output caps** (Package B2 "Distortions and more general caps"): In **any** injective sequence `L : ℕ → ℕ` of bases `≥… |
+| [`Phase95Order.intCeilRoot_spec`](../NormalityChecker/Phase95Scheduler.lean#L487) |  |
+| [`Phase95Order.singleDeadlines_properties`](../NormalityChecker/Phase95Scheduler.lean#L516) |  |
+| [`Phase95Order.singleDeadlines_strictMono`](../NormalityChecker/Phase95Scheduler.lean#L543) |  |
+| [`Phase95Order.singleDeadlines_eq_sup_and_running_max`](../NormalityChecker/Phase95Scheduler.lean#L552) | **Exact unrolled single-stream deadline formula** (Package B2 & `Order/verify.py` line 55): For `1 ≤ N`, `m_N = max_{1 ≤ i ≤ N} (2 R_d(t_i) + 2 (N - i))`, and… |
+| [`Phase95Order.singlePolySched_master`](../NormalityChecker/Phase95Scheduler.lean#L663) [GF-685](results.md#gf-685) | **B2 Single-Stream Constructive Permutation Master Theorem** (executable on **every** target sequence `∀ N ≥ 1, 2 ≤ targets N`, with **no** assumption that… |
+| [`Phase95Order.trialIndex_singlePolySched_le_deadline`](../NormalityChecker/Phase95Scheduler.lean#L720) | **Separate Discrepancy-Failure Predicate Transfer** (Package B2 interface item 3): Cleanly separates executable scheduling from the hypothesis that `targets… |
+| [`Phase95Order.twoVal_odd`](../NormalityChecker/Phase95Scheduler.lean#L738) |  |
+| [`Phase95Order.twoVal_pow_two_mul_odd`](../NormalityChecker/Phase95Scheduler.lean#L748) |  |
+| [`Phase95Order.nextStreamSlot_spec`](../NormalityChecker/Phase95Scheduler.lean#L775) |  |
+| [`Phase95Order.multiDeadlines_properties`](../NormalityChecker/Phase95Scheduler.lean#L809) |  |
+| [`Phase95Order.multiPolySched_master`](../NormalityChecker/Phase95Scheduler.lean#L906) [GF-685](results.md#gf-685) | **B2 Multi-Stream Simultaneous Permutation Master Theorem**: For `1 ≤ d` and any countable family `streams : ℕ → ℕ → ℕ` (`∀ k ≥ 1, ∀ N ≥ 1, 2 ≤ streams k N`),… |
+| [`Phase95Order.necessary_cost_comparison`](../NormalityChecker/Phase95Scheduler.lean#L1008) | **Necessary Cost Comparison (`F ≤ L J` and `J ≤ π(F)`)** (Package B2 "Necessary cost"): In **any** permutation `L` of `{b : ℕ \| 2 ≤ b}` (even noncomputable!),… |
+| [`Phase95Order.reused_target_17_17_d2_control`](../NormalityChecker/Phase95Scheduler.lean#L1062) | **Concrete Reused-Target Collision Control (`[17, 17]` at `d = 2`)** (matching `notes/phase95/Order/verify.py` `controls()` line 213): For `d = 2` and… |
+| [`Phase95Order.starDiscrepancy_ge_of_concentrated_tail`](../NormalityChecker/Phase95Scheduler.lean#L1081) [GF-685](results.md#gf-685) | **Concentrated-tail star-discrepancy lower bound** (Package B1 & interface item 4): If `1 ≤ N ≤ L`, `0 ≤ w ≤ 1`, and every **positive** time `1 ≤ i < L` has… |
+| [`Phase95Order.starDiscrepancy_ge_of_stage_concentration`](../NormalityChecker/Phase95Scheduler.lean#L1113) | Stage-`j` specialization (`w = 1 / j`, `2 ≤ j`): `shift b x i < 1 / j` for `1 ≤ i < L` (`1 ≤ N ≤ L`) implies `1 - 1 / N - 1 / j ≤ D_N^⋆(x; b)`. |
+| [`Phase95Order.rat_tol_lt_concentration_bound_iff`](../NormalityChecker/Phase95Scheduler.lean#L1128) | **Exact cleared-denominator integer criterion for strict rational-tolerance failure** (Package B2 interface item 4 & `Order/verify.py` line 204): For `1 ≤ N`,… |
+| [`Phase95Order.strict_star_failure_and_trialIndex_of_stage_concentration`](../NormalityChecker/Phase95Scheduler.lean#L1148) | Direct transfer from a stage-`j` concentration witness and the strict integer inequality `a * N * j < c * (j * (N - 1) - N)` to strict star failure and all… |
+| [`Phase95Order.b1StageSched_master`](../NormalityChecker/Phase95Scheduler.lean#L1183) [GF-685](results.md#gf-685) | **B1 Two-Slot-Per-Stage Permutation Master Theorem** (Package B1 "All lengths and all targets"): For any stage sequence `hits : ℕ → ℕ` (`∀ j ≥ 2, 2 ≤ hits… |
+| [`Phase95Order.zeroth_charge_19_div_24_and_equality_controls`](../NormalityChecker/Phase95Scheduler.lean#L1247) | **Sharp Zeroth-Observation Charge (`x = 19 / 24, b = 9, N = 4`) and Equality-Passes (`x = 1 / 4, b = 3, N = 2`) Negative Controls** (matching… |
+| [`Phase95Order.laurentSumVecℤ_apply`](../NormalityChecker/Phase95Scheduler.lean#L1374) |  |
+| [`Phase95Order.laurentSumVecℚ_apply`](../NormalityChecker/Phase95Scheduler.lean#L1390) |  |
+| [`Phase95Order.support_laurentSumVecℤ`](../NormalityChecker/Phase95Scheduler.lean#L1406) |  |
+| [`Phase95Order.laurent_support_equiv_int`](../NormalityChecker/Phase95Scheduler.lean#L1414) [GF-687](results.md#gf-687) | **Exact C1 Integer Laurent-Support Equivalence** (`notes/phase95/Hidden/README.md` "Interface for H"): For finite `S, T ⊂ ℤ \ {0}` with `T` nonempty (allowing… |
+| [`Phase95Order.laurent_support_equiv_rat`](../NormalityChecker/Phase95Scheduler.lean#L1452) [GF-687](results.md#gf-687) | **Exact C1 Rational `Finset`-Combination Laurent-Support Equivalence** (`notes/phase95/Hidden/README.md` "Laurent support lemma"): For finite `S, T ⊂ ℤ \ {0}`… |
+| [`Phase95Order.laurentSumVecℚ_not_affine_of_two_le_card`](../NormalityChecker/Phase95Scheduler.lean#L1510) | **Non-affineness of minimal exclusions** (Package C1 "Minimal exclusions"): Whenever `0 ∉ T` and `2 ≤ T.card`, `T` contains an exponent outside `{0, 1}`, so… |
+| [`Phase95Order.minimalExclusions_spec`](../NormalityChecker/Phase95Scheduler.lean#L1553) | **Antichain & Upward-Closure Reconstruction of `minimalExclusions`** (Package C1): For every `IsEligiblePowerFamily V K`: 1. |
+| [`Phase95Order.ineligible_iff_hits_prescribed_laurent_spaces`](../NormalityChecker/Phase95Scheduler.lean#L1610) [GF-687](results.md#gf-687) | **Combined Multi-Space Union Classification Theorem** (Package C1 main algebraic theorem): For any `IsEligiblePowerFamily V K` and any subset `S ⊆ V`, `S` is… |
+| [`Phase95Order.c1_triple_1_2_3_control`](../NormalityChecker/Phase95Scheduler.lean#L1659) | **Concrete C1 Hidden-Triple Control (`V = {1, 2, 3}`, `f(t) = t + t^2 + t^3`)**: Every pair `{1, 2}`, `{1, 3}`, `{2, 3}` avoids `ℤ · e_0 + ℤ · (e_1 + e_2 +… |
+| [`Phase95Order.c1_five_exponent_overlap_span_contrast`](../NormalityChecker/Phase95Scheduler.lean#L1684) | **Concrete C1 Five-Exponent Overlapping Minimal-Exclusions Control (Union vs. |
+| [`Phase95Order.not_jointUniform_zpow_of_excluded_subset`](../NormalityChecker/Phase95Scheduler.lean#L1734) [GF-687](results.md#gf-687) | **Real `zpow`-Tuple Joint-Normality Obstruction Bridge** (Package C1 "Realization", separated from GF-676 real-existence): If `2 ≤ b`, `e : Fin D → ℤ` is an… |
+| [`Phase95Order.not_jointUniform_zpow_of_zero_exp`](../NormalityChecker/Phase95Scheduler.lean#L1765) [GF-687](results.md#gf-687) | **Invalid-vertex control (1) — Exponent zero**: For any `x ≠ 0` (`x ^ (0 : ℤ) = 1 ∈ ℚ`) and any tuple `e : Fin D → ℤ` with `e i₀ = 0`, `(fun i => x ^ (e i))`… |
+| [`Phase95Order.not_jointUniform_zpow_of_duplicate_exp`](../NormalityChecker/Phase95Scheduler.lean#L1781) [GF-687](results.md#gf-687) | **Invalid-vertex control (2) — Duplicate exponent**: For any `x : ℝ` and any tuple `e : Fin D → ℤ` with `i₁ ≠ i₂` and `e i₁ = e i₂`, the difference… |
 
 ### RepresentationSynthesis
 

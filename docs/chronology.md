@@ -101,6 +101,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 92](#phase-92) |  | 7 | 5 |
 | [Phase 93](#phase-93) |  | 11 | 2 |
 | [Phase 94](#phase-94) |  | 10 | 2 |
+| [Phase 95](#phase-95) |  | 10 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -1220,3 +1221,15 @@ Sharp square-root-logarithmic Fourier-decay threshold for the base-range law (un
 **Results:** [GF-674](results.md#gf-674) · [GF-675](results.md#gf-675) · [GF-676](results.md#gf-676) · [GF-677](results.md#gf-677) · [GF-678](results.md#gf-678) · [GF-679](results.md#gf-679) · [GF-680](results.md#gf-680) · [GF-681](results.md#gf-681) · [GF-682](results.md#gf-682) · [GF-683](results.md#gf-683)
 
 **Lean modules first added:** [Phase94FourierLower](../NormalityChecker/Phase94FourierLower.lean) · [Phase94FourierRange](../NormalityChecker/Phase94FourierRange.lean)
+
+<a id="phase-95"></a>
+
+## Phase 95
+
+Universal order-free trial-index law I(ε) for predetermined injective base lists (with 156 public / 500 total kernel-verified Lean 4 declarations across Phase95OrderIndex and Phase95Scheduler; Figure 15), computable-permutation O(log N) obstruction vs. sharp polynomial base-magnitude cap I(ε)/d, oracle-free computable transcendental witnesses for uniformly total arrays (covering primitive-recursive and clocked polynomial-time orders) vs. primitive-recursive approximation impossibility, exact finite downward-closed hidden power-tuple classification (Typicality 1.0 unaffected) plus (3r)^(−r) box separation and fixed-1/16 countable/vector box extensions, critical β = 1/2 Fourier envelope exact small-c limit εc² and global saturation floor √(I(ε)/ε) (expanded BaseRange unaffected), subsequential two-component exponential first-failure mixtures refuting unmixed Gumbel with higher-moment Poisson/void laws and Θ(1/N) prime-winner probability, nonfair parity-driver full coupled slope entropy 2r − 4, binary Champernowne 3^e elimination and two-residue score test, rank-1 elliptic period-regulator audit (37a1/43a1, q ≤ 8,000, no stand-alone paper), and 20-preprint public reconciliation.
+
+[notes/phase95](../notes/phase95) · [reviews/phase95](../reviews/phase95)
+
+**Results:** [GF-684](results.md#gf-684) · [GF-685](results.md#gf-685) · [GF-686](results.md#gf-686) · [GF-687](results.md#gf-687) · [GF-688](results.md#gf-688) · [GF-689](results.md#gf-689) · [GF-690](results.md#gf-690) · [GF-691](results.md#gf-691) · [GF-692](results.md#gf-692) · [GF-693](results.md#gf-693)
+
+**Lean modules first added:** [Phase95OrderIndex](../NormalityChecker/Phase95OrderIndex.lean) · [Phase95Scheduler](../NormalityChecker/Phase95Scheduler.lean)

@@ -40,13 +40,15 @@ date = "2026-12-23"
 platform_license = "alphaXiv non-exclusive"
 sha256 = "fcbc544fe3293e003f08b51dfdac4ed84a35d68f784075c78fac8d71b9a4b176"
 
+# Previously posted as v1 on 2026-12-23 (CC BY 4.0, sha256 427fea8c9a54aa29ae7588bcb24ee1d0fabba14fada838ab6bd2eb16b0afafba);
+# same-ID v2 verified live 2026-12-28 (CC BY 4.0).
 [[record]]
 title = "A Signed Discrepancy Profile for Binary Champernowne"
 url = "https://www.alphaxiv.org/abs/2612.signed-discrepancy-binary-champernowne"
-version = "v1"
-date = "2026-12-23"
+version = "v2"
+date = "2026-12-28"
 platform_license = "CC BY 4.0"
-sha256 = "427fea8c9a54aa29ae7588bcb24ee1d0fabba14fada838ab6bd2eb16b0afafba"
+sha256 = "120fc335df5d49c93577f01ba37b2f0686f30c8044d770a8b0b1e14b5f66495e"
 
 [[record]]
 title = "Digit Changes, Binary Returns and Discrepancy of Radix Orbits"
@@ -71,3 +73,19 @@ version = "v1"
 date = "2026-12-23"
 platform_license = "alphaXiv non-exclusive"
 sha256 = "f7ec6719557a5484f4fdde5ff4bda9b7cb855e24c1886bffd0becedf2b7e031f"
+
+[[record]]
+title = "A Computable Field of Logarithm Subsums with Absolute Normality and Effective Irrationality Exponent Two"
+url = "https://www.alphaxiv.org/abs/2612.logarithm-subsums-normality-irrationality-exponent"
+version = "v1"
+date = "2026-12-28"
+platform_license = "CC BY 4.0"
+sha256 = "f53f0cd6b2200c25ff815e7bf915d5f6635e207d9f31d9b6b997c6a85ffde1fd"
+
+[[record]]
+title = "Normal Parity Records From Arbitrary Binary Sequences by Sparse Deterministic Editing"
+url = "https://www.alphaxiv.org/abs/2612.normal-parity-records-sparse-editing"
+version = "v1"
+date = "2026-12-28"
+platform_license = "CC BY 4.0"
+sha256 = "0ea22c8aaabea0bb9e4c3dd771a9cd8e0d3c8f7053277fb89bb170158bc65f5d"

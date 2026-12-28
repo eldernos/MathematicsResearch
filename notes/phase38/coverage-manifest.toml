@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 987
-count_representation_synthesis = 248
-count_transfer_tool = 220
+total = 997
+count_representation_synthesis = 251
+count_transfer_tool = 223
 count_cancellation_rationalization = 72
-count_limitation = 146
-count_target_constant = 296
+count_limitation = 148
+count_target_constant = 298
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -4952,3 +4952,53 @@ reason = "Purely periodic p = 0 and Q < 4P restriction for rational binary Champ
 id = "GF-683"
 category = "limitation"
 reason = "Whole-prefix signed carry-phase prime-sum criterion and 2^(k - o(k)) candidate-sequence phase-approximation limitation for unreset continuing binary primes."
+
+[[entry]]
+id = "GF-684"
+category = "transfer_tool"
+reason = "Universal order-free trial-index law I(eps) for predetermined injective base lists under Lebesgue and universal sqrt(log H) Fourier decay, with Lean 4 formalization."
+
+[[entry]]
+id = "GF-685"
+category = "limitation"
+reason = "Computable-permutation O(log N) first-failure obstruction vs. sharp polynomial base-magnitude cap I(eps)/d, with Lean 4 executable scheduler core."
+
+[[entry]]
+id = "GF-686"
+category = "representation_synthesis"
+reason = "Oracle-free computable transcendental witness attaining exact trial-index rate I(eps) across uniformly total base-order arrays vs. primitive-recursive approximation impossibility."
+
+[[entry]]
+id = "GF-687"
+category = "representation_synthesis"
+reason = "Exact finite downward-closed classification of hidden power-tuple dependence via GF-676, with Lean 4 Laurent-support equivalence and JointUniform obstruction."
+
+[[entry]]
+id = "GF-688"
+category = "representation_synthesis"
+reason = "Quantitative (3r)^(-r) omitted-box separation, fixed-exponent 1/16 countable hidden exclusions, and arbitrary-order multidimensional box law under localized vector Fourier decay."
+
+[[entry]]
+id = "GF-689"
+category = "limitation"
+reason = "Quantitative critical beta = 1/2 Fourier envelope small-c asymptotic, global saturation floor sqrt(I/eps), doubly-exponential large-c convergence, and Wiener/single-cut method ceilings."
+
+[[entry]]
+id = "GF-690"
+category = "transfer_tool"
+reason = "Subsequential two-component exponential first-failure mixtures refuting unmixed Gumbel, bounded-coefficient higher-moment Poisson/void laws, arbitrary-order log-rank windows, and Theta(1/N) prime-winner probability."
+
+[[entry]]
+id = "GF-691"
+category = "transfer_tool"
+reason = "Product-Haar coupled slopes and exact 2r - 4 joint slope entropy for nonfair two-sided floored parity drivers discharging GF-659."
+
+[[entry]]
+id = "GF-692"
+category = "target_constant"
+reason = "Unconditional 3^e denominator exclusion, R2 squarefree coprimality, R4 prime-power floor, and two-residue exact weighted score sign for binary Champernowne."
+
+[[entry]]
+id = "GF-693"
+category = "target_constant"
+reason = "Rank-1 elliptic period-regulator audit for 37a1 and 43a1 (q <= 8,000 finite exclusion, no stand-alone paper) and primitive-recursive adaptive base searches for sqrt(2) and ln 2."

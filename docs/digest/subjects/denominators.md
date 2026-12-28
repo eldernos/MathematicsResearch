@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-158 registered results: Kernel-verified 18, Lean-supported paper proof 32, Paper proof 108. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+159 registered results: Kernel-verified 18, Lean-supported paper proof 32, Paper proof 109. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1271,3 +1271,11 @@ For every rational elliptic curve, the regulator and period-regulator product li
 For unreset continuing binary primes at zero offset, growing-lag covariance reduces with explicit diagonal cost to whole-prefix signed carry-phase sums, and vanishing phase-approximation error requires at least 2 to the (k - o(k)) candidate sequences.
 
 **Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-683) · proof: [phase94/Primes](../../../notes/phase94/Primes/README.md), [reviews/phase94/G2-review.md](../../../reviews/phase94/G2-review.md)
+
+<a id="gf-693"></a>
+
+### GF-693 · Rank-1 elliptic period-regulator audit (37a1, 43a1) and primitive-recursive adaptive first-failure searches for algebraic and logarithmic constants
+
+Rank-1 basis proofs for 37a1 and 43a1 exclude period-regulator denominators through 8,000 while leaving irrationality open (no stand-alone paper), and primitive-recursive adaptive searches force O(log N) first failures for √2 and ln 2 without changing benchmarks.
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-693) · proof: [phase95/Periods](../../../notes/phase95/Periods/README.md), [reviews/phase95/G-review.md](../../../reviews/phase95/G-review.md)

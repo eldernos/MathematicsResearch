@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-46 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 35. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+47 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 36. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -375,3 +375,11 @@ A polynomial-time sparse continuing parity encoder using capacitated tile matchi
 A multi-step carry correction proves joint slope entropy 2r - O(1) (exact 2r - 4 on fixed cosets for 3 and 5) for the common digit driver under arbitrary fixed bias including p = 1/4, independent nonidentical bits and uniformly floored two-sided conditional-bit laws.
 
 **Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-681) · proof: [phase94/Coupled](../../../notes/phase94/Coupled/README.md), [reviews/phase94/F-review.md](../../../reviews/phase94/F-review.md)
+
+<a id="gf-691"></a>
+
+### GF-691 · Product-Haar coupled slopes and exact 2r − 4 joint entropy for nonfair two-sided floored parity drivers
+
+For either nonfair parity driver with a uniform two-sided conditional bit floor, every stationary cut limit of coupled 2-adic parity transducers has product-Haar slopes on fixed cosets with exact 2r minus 4 bits of joint entropy and independent fair remaining rows.
+
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-691) · proof: [phase95/Coupled](../../../notes/phase95/Coupled/README.md), [reviews/phase95/F1-review.md](../../../reviews/phase95/F1-review.md)

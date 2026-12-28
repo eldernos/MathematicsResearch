@@ -1,0 +1,29 @@
+# Phase 95 · Public editions and mathematical scope
+
+Anonymous read-only reconciliation on 28 December 2026 confirmed **20 distinct public preprints** on alphaXiv: the **9** records in the [tagged release ledger](../../papers/alphaxiv-records.toml) plus **11** records in the [additional public index](../../docs/data/public-preprints.toml). All 20 records returned HTTP 200 on both abstract pages and direct `.pdf` downloads, and the three newly confirmed public editions matched their exact expected SHA-256 digests byte for byte (all `CC BY 4.0`):
+
+| Public record | alphaXiv ID | Version | Live PDF bytes | Verified SHA-256 | License |
+| --- | --- | --- | ---: | --- | --- |
+| *A Computable Field of Logarithm Subsums with Absolute Normality and Effective Irrationality Exponent Two* (Field + Corollary C) | `2612.logarithm-subsums-normality-irrationality-exponent` | `v1` | 435,925 | `f53f0cd6b2200c25ff815e7bf915d5f6635e207d9f31d9b6b997c6a85ffde1fd` | `CC BY 4.0` |
+| *Normal Parity Records From Arbitrary Binary Sequences by Sparse Deterministic Editing* (Collatz) | `2612.normal-parity-records-sparse-editing` | `v1` | 439,627 | `0ea22c8aaabea0bb9e4c3dd771a9cd8e0d3c8f7053277fb89bb170158bc65f5d` | `CC BY 4.0` |
+| *A Signed Discrepancy Profile for Binary Champernowne* (Profile same-ID revision) | `2612.signed-discrepancy-binary-champernowne` | `v2` | 484,567 | `120fc335df5d49c93577f01ba37b2f0686f30c8044d770a8b0b1e14b5f66495e` | `CC BY 4.0` |
+
+*Profile v1 provenance preserved:* `2612.signed-discrepancy-binary-champernowne` was previously posted as `v1` on 2026-12-23 (`CC BY 4.0`, `sha256 427fea8c9a54aa29ae7588bcb24ee1d0fabba14fada838ab6bd2eb16b0afafba`, `v1.pdf` still live with HTTP 200). `2611.polynomial-images-of-stoneham-numbers` remains at `v2`, and the remaining 18 records remain at `v1`.
+
+**No upload, submission, revision post, release tag, pull-request operation, email, social post, or authenticated account action was performed during Phase 95.**
+
+## Early editorial decisions and separation from the independent release-preparation track
+
+A separate release-preparation session owns the release queue for **expanded *BaseRange* first** and ***Typicality 1.0* second**. Phase 95 never modifies, overwrites, or creates competing release copies of *BaseRange* or *Typicality 1.0*, and preserves all Phase 91–94 delivery folders intact. Both mandatory early editorial decisions were delivered during Wave 2/3:
+
+- **Typicality 1.0 (`GF-676`, audited by Package C1 `GF-687`):** **`GF-676` is unaffected — zero correction needed.** The finite downward-closed hidden power-tuple classification (`GF-687`, `Phase95Scheduler.lean`) is a clean optional corollary of `GF-676`'s finite-union box theorem; an optional short insertion note is supplied privately outside Git, leaving release timing to the separate release-prep track.
+- **Expanded *BaseRange* (`GF-663`, `GF-664`, `GF-674`, `GF-675`, audited by Package D `GF-689`):** **Zero D-driven release holds on expanded *BaseRange*.** All main theorems in `GF-674` and `GF-675` stand unchanged. The one editorial polish caught during `D-review.md` (Figure 14 alternative text reading `"large A at beta = 1/2"` instead of `"every positive A at beta = 1/2"`) was fixed immediately in `scripts/figures/fig_fourier_decay_threshold.py`. The new critical-envelope quantitative results (`GF-689`: exact small-$c$ limit $\varepsilon c^2$, global saturation floor $\sqrt{I(\varepsilon)/\varepsilon}$, doubly-exponential large-$c$ convergence, Wiener/single-cut method ceilings) belong to a later note or sequel rather than holding *BaseRange*.
+- **Profile v2 (`2612.signed-discrepancy-binary-champernowne`):** Audited by Package F2 (`GF-692`, unconditional $d = 3^e$ exclusion, R2 squarefree coprimality, R4 $r > 2^{N-1}$, two-residue exact score sign). **No correction required**; future updates remain optional.
+
+## Phase 95 private manuscript candidates (strictly outside Git)
+
+- **New Phase 95 monograph — *OrderCost 1.0*:** *Universal Trial-Index Laws, Computable Base Orderings, and the Cost of Finding Atypical Representations* — synthesizes the new order-free trial-index law (`GF-684`), computable-permutation obstruction and sharp polynomial base-magnitude cap $I(\varepsilon)/d$ (`GF-685`), oracle-free computable transcendental witnesses for uniformly total arrays vs. primitive-recursive approximation impossibility (`GF-686`), refined first-failure fluctuation mixtures, higher-moment Poisson/void laws, arbitrary-order windows, and $\Theta(1/N)$ prime-winner probability (`GF-678`, `GF-690`), Figure 15, and the 156 public / 500 total Lean 4 declarations in `Phase95OrderIndex.lean` and `Phase95Scheduler.lean`, with explicit scope separation from *BaseRange* and *Typicality 1.0*.
+- **Coupled-transducer sequel assessment (`GF-691` + `GF-681` + `GF-668`):** With Package F1 closing the nonfair two-sided floored parity drivers (`2r - 4` exact joint slope entropy and product-Haar slopes), the biased common-digit + nonfair parity-driver theorems are assessed privately as a clean future sequel candidate distinct from posted *Collatz 1.0*.
+- **Elliptic period-regulator audit (`GF-693`):** **No stand-alone publication.** Self-contained rank-1 basis proofs for `37a1` and `43a1` plus finite denominator exclusion through $q \le 8,000$ leave positive-rank irrationality of $\Omega_E \mathrm{Reg}_E$ open, and Families 382/387 retain their unrefereed conditional status.
+
+All private manuscript files, rendered PDFs, checklists, owner dashboards, and working proofs remain strictly outside Git. Finite checks certify only their stated finite inputs. Cross-model review and Lean kernel checking are not independent human peer review. AI Track screening is not peer review. Private review PDFs are never marked ready for upload.
