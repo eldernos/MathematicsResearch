@@ -1,0 +1,10 @@
+H=6 s=2 N=5 K=1 bases=12 L=6 rows^2=104976
+  witnesses exact/interior/boundary=332/12/4 pairs exact/near-only/far=22/6/116 tuples=44 max-smaller-incl-self=3 cap=585
+H=6 s=3 N=5 K=1 bases=8 L=36 rows^2=5184
+  witnesses exact/interior/boundary=76/4/0 pairs exact/near-only/far=14/2/48 tuples=20 max-smaller-incl-self=2 cap=260
+H=10 s=2 N=4 K=2 bases=10 L=10 rows^2=62500
+  witnesses exact/interior/boundary=260/8/4 pairs exact/near-only/far=16/4/80 tuples=47 max-smaller-incl-self=2 cap=2064
+H=6 s=1 N=2 K=1 bases=530 L=1 rows^2=2528100
+  witnesses exact/interior/boundary=1060/0/2116 pairs exact/near-only/far=530/0/280370 tuples=530 max-smaller-incl-self=1 cap=65
+reverse c=10 j=10 exact larger partners=19683 > 65*11^2
+rejected: reverse bound, missing diagonal, duplicate trials, omitted leakage, shared zero
