@@ -1202,7 +1202,7 @@ Sharp matching dyadic-summability converse and all-cutoff upper rates for lossle
 
 Sharp exponential base-range law I(ε) across all four ranges and polynomial Fourier-decay upper bound, oracle-free computable exponential and slow witnesses (Figure 13), exact nonlinear exception spans and self-contained 1/36 Cantor Fourier decay, tested 9-node hierarchy with 101 Lean 4 declarations in Phase93RangeCore/Transfer, sharp N = 2 and uniform real first-failure caps, unconditional fair-input full coupled slope entropy discharging GF-659, all-base lossless decoding threshold, comeager individual-overhead counterexamples, O(√n log n) polynomial-time sparse parity codec, 4-word continuing-prime fibre cap with continuous offset obstruction, and full R1 binary Champernowne tie elimination.
 
-[notes/phase93](../notes/phase93) · [reviews/phase93](../reviews/phase93)
+[notes/phase93](../notes/phase93) · [reviews/phase93](../reviews/phase93) · [receipt Verification.md](../reviews/phase93/Verification.md)
 
 **Results:** [GF-663](results.md#gf-663) · [GF-664](results.md#gf-664) · [GF-665](results.md#gf-665) · [GF-666](results.md#gf-666) · [GF-667](results.md#gf-667) · [GF-668](results.md#gf-668) · [GF-669](results.md#gf-669) · [GF-670](results.md#gf-670) · [GF-671](results.md#gf-671) · [GF-672](results.md#gf-672) · [GF-673](results.md#gf-673)
 
