@@ -1,0 +1,24 @@
+local states=1024 fair_min_sign=1/8 origin_2_p1/4=-1/8
+r=4 p=1/4 carry=4->1 words=8 sites=64 collision=1/16 H=4 bits
+r=4 p=1/2 carry=4->1 words=8 sites=64 collision=1/16 H=4 bits
+r=5 p=1/4 carry=4->2 words=4 sites=1024 collision=1/64 H=6 bits
+r=5 p=1/2 carry=4->2 words=4 sites=1024 collision=1/64 H=6 bits
+a=3 p=1/4 prediction_L2_squared=1/16,5/128,25/1024,125/8192,625/65536,3125/524288
+a=3 p=1/2 prediction_L2_squared=0,0,0,0,0,0
+a=5 p=1/4 prediction_L2_squared=1/16,5/128,25/1024,125/8192,625/65536,3125/524288
+a=5 p=1/2 prediction_L2_squared=0,0,0,0,0,0
+profile a=3 last_prediction_L2_squared=125/16384
+profile a=5 last_prediction_L2_squared=125/16384
+dependent a=3 last_prediction_L2_squared=1/256
+dependent a=5 last_prediction_L2_squared=1/256
+collapsed M=4 p=1/4 collision=23486185722730438240157/346434094460721293353800 pi_sha256=5e000b16f0ba1882792a47d559be9259a734cf41a8c73538945d2e9641ffae90
+collapsed M=4 p=1/2 collision=172997/2512225 pi_sha256=5a7ce315e151b7fae8b5483b0f9d5215a973d65ac42be9d89901e730ed07d2fb
+ABP origin fair box=144 hit_max=3883/235298 green_sha256=2ceb7e7e5000297a509614a6cf59bf50c662bc6a394daa1d12cf302dd2a4e944
+ABP Haar p=1/4 box=144 hit_max=65856407377027171293532/1892642377190146589368683 green_sha256=55b3d2b5fb7d08ce3ca06c3452f760a9fcc04802c4e8a0c855c508179ec67048
+ABP Haar p=1/2 box=144 hit_max=65856407377027171293532/1892642377190146589368683 green_sha256=55b3d2b5fb7d08ce3ca06c3452f760a9fcc04802c4e8a0c855c508179ec67048
+tilt n=6 forecast_cost=3222719081/9788083200
+tilt n=9 forecast_cost=452684403222145037161079545028913746669/1580457056741434065275957164777488000000
+rebound n=3,6,9: (1-i)/4,0,(1+3i)/128
+diagonal and post-selection words=64 disjoint_states=4096
+rejected: projected carry, carry balance, carry balance, centering, flux identity, barrier drift, two-sided tilt, two-sided tilt
+PASS finite checks only
