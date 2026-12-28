@@ -1,0 +1,13 @@
+k=1 width=1/6 volume=1/36 star>=1/72
+k=2 width=1/9 volume=1/729 star>=1/1458
+k=3 width=1/12 volume=1/20736 star>=1/41472
+k=4 width=1/15 volume=1/759375 star>=1/1518750
+zero-block d=22..200 triples star>1/573308928
+triples tested=4096 eligible=2401
+overlap tested=2048 eligible=1129
+late-support ambiguity checked at 4 finite horizons
+derivative controls=481+16 synthetic stages=8
+vectors scans=230400 exact=656 interior=8 mixed=524
+ordered near pairs=14 center groups=19
+strict boundary=10 interior=1 reverse partners=19683
+negative controls: growing dimension; scalar 1/2 versus box 3/4
