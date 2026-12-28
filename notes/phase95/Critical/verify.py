@@ -13,7 +13,7 @@ p_fast = 7 * 17 * 2^23 + 1 and p_big = 3^77 * 2^24 + 1).
 import ast
 from fractions import Fraction
 from itertools import product
-from math import factorial
+from math import factorial, isqrt
 from pathlib import Path
 import sys
 
@@ -358,37 +358,48 @@ def certify_entropy_and_thresholds():
     check(gain_deg63_sq == Fraction(32768, 2025) > 16, "c_deg63 > 4 * c_GF675")
 
     # Optimized finite-degree / blind A0 threshold lower bound: sqrt(I(1/16) / (1/16)) = 4 * sqrt(I(1/16)).
+    # Note exact equality (64/5) * (5 / (128 * sqrt(2))) == 1 / (2 * sqrt(2)), whose square is 1/8 = 4096/25 * c_GF675^2.
     c_crit16_sq_lo = Fraction(i16_lo, eps16)
     c_crit16_sq_hi = Fraction(i16_hi, eps16)
+    check(Fraction(64 * 64, 25) * c_gf675_sq == Fraction(1, 8), "(64/5)*c_GF675 == 1/(2*sqrt(2))")
     check(Fraction(1, 8) < c_crit16_sq_lo < c_crit16_sq_hi, "4*sqrt(I(1/16)) > 1/(2*sqrt(2))")
-    check(Fraction(c_crit16_sq_lo, c_gf675_sq) > Fraction(819, 5), "c_crit(1/16) > 12.8 * c_GF675")
+    check(Fraction(c_crit16_sq_lo, c_gf675_sq) > Fraction(4096, 25) > Fraction(819, 5),
+          "c_crit(1/16) > (64/5) * c_GF675")
 
-    # Certify global onset N_1 = 32768 = 2^15 for c = 1/9 in Proposition 3.3:
+    # Certify global onset N_1 = 32768 = 2^15 for c = 1/9 in Proposition 3.3 (N-divided monotone check):
     n1 = 32768
     _, log_pref_hi = rational_log_bounds(2729 * n1, 32)
     lhs_exp_lo = Fraction(31, 32) * lam_63 * n1 - log_pref_hi
     log_2d1_hi = Fraction(33, 16384) * n1 * n1 + Fraction(179, 512) * n1 + 2
+    check(log_2d1_hi == 2174146 and 81 * 167 * 167 == 2259009 > log_2d1_hi,
+          "Proposition 3.3 integer square margin at N_1=32768")
     check(lhs_exp_lo > 167 and lhs_exp_lo * lhs_exp_lo > c_deg63_sq * log_2d1_hi,
           "Proposition 3.3 global c=1/9 onset at N_1=32768")
 
-    # Multi-tolerance scan confirming I(eps)/eps -> infinity as eps -> 1:
+    # Certified 6-tolerance grid comparison using disjoint enclosures (current lower > previous upper)
+    # for BOTH I(eps) and I(eps)/eps on {1/16, 1/8, 1/4, 1/2, 3/4, 15/16}:
     tol_table = []
-    prev_i_lo = Fraction(0, 1)
+    prev_i_hi = Fraction(0, 1)
+    prev_c_sq_hi = Fraction(0, 1)
     for eps_q in (Fraction(1, 16), Fraction(1, 8), Fraction(1, 4),
                   Fraction(1, 2), Fraction(3, 4), Fraction(15, 16)):
         ilo, ihi = bracket_bernoulli_rate_I(eps_q, 34)
-        check(ilo > prev_i_lo, "I(eps) strictly increasing on grid")
-        prev_i_lo = ilo
         c_sq_lo = Fraction(ilo, eps_q)
-        tol_table.append((eps_q, c_sq_lo))
-    # At eps = 15/16, verify elementary lower bound I(eps) >= eps*log(1/(1-eps)) - 1/e and c_sat >= sqrt(I/eps) > 1:
+        c_sq_hi = Fraction(ihi, eps_q)
+        check(ilo > prev_i_hi, "disjoint enclosures for I(eps) on 6-point grid")
+        check(c_sq_lo > prev_c_sq_hi, "disjoint enclosures for I(eps)/eps on 6-point grid")
+        prev_i_hi = ihi
+        prev_c_sq_hi = c_sq_hi
+        tol_table.append((eps_q, c_sq_lo, c_sq_hi))
+    # At eps = 15/16, verify elementary lower bound eps*log(1/(1-eps)) - 1/e > 2 and I(15/16)/(15/16) > 2:
     log16_lo, _ = rational_log_bounds(16, 32)
     e1_lo, _ = rational_exp_positive_bounds(1, 20)
     elem_lb_15_16 = Fraction(15, 16) * log16_lo - Fraction(1, e1_lo)
     check(elem_lb_15_16 > 2 and tol_table[-1][1] > 2, "c_sat(15/16) > sqrt(2) > 1")
 
     return (f"thresholds 10^7*I(1/16) in ({scaled_lo},{scaled_hi}) "
-            f"c_GF675^2=25/32768 c_deg63^2=1/81(>16x) 16*I(1/16)>1/8(>163.8x) N1_glob=32768")
+            f"c_GF675^2=25/32768 c_deg63^2=1/81(>16x) 16*I(1/16)>1/8(>163.84x) "
+            f"N1_glob=32768 grid6_disjoint=True")
 
 
 # ---------------------------------------------------------------------------
@@ -399,7 +410,7 @@ def certify_fejer_and_degree63_bump(bad_bump_sign=False, bad_arc_width=False):
     certify_lucas_prime(PRIME_FAST, PRIMITIVE_ROOT_FAST, (2, 7, 17), 23)
     certify_lucas_prime(PRIME_BIG, PRIMITIVE_ROOT_BIG, (2, 3), 24)
 
-    # Check 2a: Dirichlet-squared == Fejer identity and grid nonnegativity for d in {1, 2, 4, 7, 15, 63}:
+    # Check 2a: Dirichlet-squared == Fejer identity for d in {1, 2, 4, 7, 15, 63}:
     for deg_d in (1, 2, 4, 7, 15, 63):
         dir_half = {r: Fraction(1, 1) for r in range(deg_d + 1)}
         dir_conj = {-r: Fraction(1, 1) for r in range(deg_d + 1)}
@@ -421,10 +432,8 @@ def certify_fejer_and_degree63_bump(bad_bump_sign=False, bad_arc_width=False):
     check(sin_pi_16_lo > Fraction(195, 1000) and sin_pi_16_lo * sin_pi_16_lo > Fraction(1, 27) > Fraction(1, 64),
           "sin^2(pi/16) > 1/27 > 1/64")
 
-    # Also test psi_63(t) <= 1_{[0, 1/8)}(t) directly at exact rational-cosine nodes via Chebyshev recurrence:
-    # Nodes t = m / 24 for m = 0..23: t - 1/16 = (2*m - 3) / 48; cos(2*pi*(1/48)) has cos(2*theta) = cos(pi/12),
-    # here we test all 16 sixteenth-nodes t = k / 16 (where t - 1/16 = (k - 1)/16):
-    # At k in {0, 1}: t in {0, 1/16} subset [0, 1/8); at k = 2..15: t in [1/8, 1), F_63((k-1)/16) = 0 < 1 => psi_63 = -1/63 < 0!
+    # Evaluate psi_63(t) <= 1_{[0, 1/8)}(t) at all 16 cyclotomic sixteenth-nodes t = k / 16 (k = 0..15)
+    # in Q[z]/(z^8 + 1): at k in {0, 1}, t in [0, 1/8); at k = 2..15, F_63((k-1)/16) = 0 => psi_63 = -1/63 < 0.
     f63_cyc = shifted_fejer_dict_cyc(63, 1)
     b63_cyc = {}
     psi63_cyc = {}
@@ -440,7 +449,6 @@ def certify_fejer_and_degree63_bump(bad_bump_sign=False, bad_arc_width=False):
             psi63_cyc[h] = p_coeff
 
     for k_node in range(16):
-        # Evaluate F_63(k_node / 16 - 1/16) in Q[z]/(z^8 + 1) using e(h * k_node / 16) = z^(h * k_node):
         ev = CYC_ZERO
         for h, c_val in f63_cyc.items():
             ev = cyc_add(ev, cyc_mul(c_val, cyc_z_pow(h * k_node)))
@@ -449,11 +457,13 @@ def certify_fejer_and_degree63_bump(bad_bump_sign=False, bad_arc_width=False):
         ind_val = 1 if k_node in (0, 1) else 0
         check(f_val >= 0 and psi_val <= ind_val, "psi_63 pointwise minorant failed at 16th node")
 
-    # Check 2c: Exact l1 norm, tilted mean mu_* = 2667/4096, and tilted variance sigma_*^2
-    # by BOTH Method 1 (cyclotomic Fourier dictionary convolution) AND Method 2 (pointwise grid modulo PRIME_BIG)!
+    # Check 2c: Exact l1 norm by Fourier coefficient formula (1 + 63^2/64 = 4033/64), and unit mass,
+    # tilted mean mu_* = 2667/4096, and tilted variance sigma_*^2 cross-checked by BOTH Method 1
+    # (cyclotomic Fourier dictionary convolution) AND Method 2 (256-node grid quadrature mod PRIME_BIG):
     b63_l1 = Fraction(1, 1) + sum(Fraction(63, 64) * Fraction(64 - abs(h), 64)
                                   for h in range(-63, 64) if h != 0)
-    check(b63_l1 == Fraction(4033, 64) < 64, "exact ||B_63||_l1 = 4033/64")
+    check(b63_l1 == Fraction(1, 1) + Fraction(63 * 63, 64) == Fraction(4033, 64) < 64,
+          "exact ||B_63||_l1 = 4033/64")
 
     prod_mean_cyc = dict_mul_cyc(psi63_cyc, b63_cyc)
     mu_star_m1 = cyc_to_rat(prod_mean_cyc.get(0, CYC_ZERO))
@@ -488,7 +498,6 @@ def certify_fejer_and_degree63_bump(bad_bump_sign=False, bad_arc_width=False):
     shift_step = 16  # t_0 = 1/16 = 16 / 256
     for k_idx in range(m_grid):
         delta_k = k_idx - shift_step
-        # Pointwise Dirichlet sum D^+_{63}((k - 16)/256) and conjugate D^-_{63}((k - 16)/256):
         z_step = pow(omega_256, delta_k % m_grid, PRIME_BIG)
         z_inv = pow(omega_256, (-delta_k) % m_grid, PRIME_BIG)
         s_pos = 0
@@ -513,10 +522,10 @@ def certify_fejer_and_degree63_bump(bad_bump_sign=False, bad_arc_width=False):
     mu_star_m2 = lift_modular_fraction((acc_mean * inv_m) % PRIME_BIG, 63 * 4096, 2, PRIME_BIG)
     sigma_sq_m2 = lift_modular_fraction((acc_var * inv_m) % PRIME_BIG, q_den_var, 2, PRIME_BIG)
     check(mass_m2 == 1 and mu_star_m2 == mu_star_m1 and sigma_sq_m2 == sigma_sq_m1,
-          "Method 1 vs Method 2 mismatch on degree-63 bump")
+          "Method 1 vs Method 2 moment mismatch on degree-63 bump")
 
     return (f"deg63_bump l1=4033/64 mu*=2667/4096 sigma^2={sigma_sq_m1.numerator}/{sigma_sq_m1.denominator} "
-            f"excess=13/160>1/16 dual_methods_agree=True")
+            f"excess=13/160>1/16 dual_moments_agree=True")
 
 
 # ---------------------------------------------------------------------------
@@ -544,7 +553,10 @@ def build_power_one_stage_q(h_start, h_count, m_len, b_bump_q, start_idx=1):
     return stage_avg, per_base
 
 
-def certify_power_one_multistage(underestimate_degree=False, underseparate_stage2=False, include_index_zero=False):
+def certify_power_one_multistage(underestimate_degree=False,
+                                 underseparate_mass=False,
+                                 underseparate_variance=False,
+                                 include_index_zero=False):
     # Degree d = d_0 = 2 centered bump B_2(t) = (2/3) F_2(t) + 1/3 > 0, psi_2(t) = (F_2(t) - 1) / 2.
     # Digit-uniqueness threshold: H >= 4*d_0 + 2*d + 2 = 14.
     f2_q = fejer_dict_q(2)
@@ -559,70 +571,105 @@ def certify_power_one_multistage(underestimate_degree=False, underseparate_stage
     check(mu2 == Fraction(10, 27) and sig2_sq == Fraction(421, 1458), "degree-2 single-site moments")
 
     start_i = 0 if include_index_zero else 1
-    # Stage 1: b in [14, 18) (4 bases, b >= 14 = 4*2 + 2*2 + 2), m_1 = 2 (powers {1, 2}).
+    # Stage 1 in two-stage product: 4 bases b in {14, 15, 16, 17}, m_1 = 2 (powers {1, 2}).
     p1_q, p1_bases = build_power_one_stage_q(14, 4, 2, b2_q, start_idx=start_i)
     if include_index_zero:
-        # When i = 0 is included, frequency h = 1 is shared by every base without 1/H dilution:
-        check(p1_q.get(1, Fraction(0, 1)) != b2_q[1], "shared index zero mode rejected")
+        # When i = 0 is included, highest bump harmonic h = 2 (and here h = 1) is shared without 1/H dilution:
+        check(p1_q.get(2, Fraction(0, 1)) != b2_q[2] and p1_q.get(1, Fraction(0, 1)) != b2_q[1],
+              "shared index zero mode rejected")
 
     nz_p1 = [abs(h) for h in p1_q if h != 0]
     max_p1 = max(nz_p1)
     min_p1 = min(nz_p1)
-    # Exact support check when first occupied power is 1: min_p1 == H_1 = 14, max_p1 == 2*(17 + 17^2) = 612.
     claimed_max = (17 + 17 * 17) if underestimate_degree else 2 * (17 + 17 * 17)
     check(max_p1 <= claimed_max, "underestimated frequency degree rejected")
-    check(min_p1 == 14 and max_p1 == 612, "Stage-1 power-one support [14, 612]")
+    check(min_p1 == 14 and max_p1 == 612, "Stage-1 4-base support [14, 612]")
 
-    # Check frequency-spreading bound on Stage 1 and on a full dyadic shell [14, 28):
-    # At d = 2, xi = 420 = 2*14^2 + 2*14 = 2*15^2 - 2*15 = 20^2 + 20 = 21^2 - 21 is hit by 4 bases (exceeding
-    # degree-1's 2-base cap and demonstrating why summing over a in {1, ..., d} in 2*d^2*m/H is required):
+    # Full first dyadic shell b in {14, ..., 27} (14 bases, max nonzero mode 2*(27 + 27^2) = 1512)
+    # used specifically for the frequency-spreading bound and 4-base collision at xi = 420:
     p1_dyadic, dyadic_bases = build_power_one_stage_q(14, 14, 2, b2_q, start_idx=1)
+    max_dyadic = max(abs(h) for h in p1_dyadic if h != 0)
     hits_420 = [b_val for b_val, poly_b in dyadic_bases.items() if 420 in poly_b]
     sup_nz_dyadic = max(abs(v) for h, v in p1_dyadic.items() if h != 0)
-    check(hits_420 == [14, 15, 20, 21] and sup_nz_dyadic == Fraction(20, 567) <= Fraction(2 * 4 * 2, 14),
-          "dyadic spreading bound")
+    check(max_dyadic == 1512 and hits_420 == [14, 15, 20, 21]
+          and sup_nz_dyadic == Fraction(20, 567) <= Fraction(2 * 4 * 2, 14),
+          "dyadic shell [14,28) spreading bound")
 
     # Stage 1 R_{1, b} top frequency for b = 17 has digit bound 2*d_0 + d = 6 => 6*(17 + 17^2) = 1836.
-    # Separation for Stage 2 with first occupied power i = 1 requires H_2 > 1836 (quadratic growth in log scale),
-    # whereas geometric H_2 = 28 < 1836 collides with Stage 1!
-    h2_start = 28 if underseparate_stage2 else 1900
+    # Stage 2 in two-stage product uses 4 bases: {1900, 1901, 1902, 1903} when separated, vs {28, 29, 30, 31}
+    # when testing geometric underseparation (H_2 = 28 < 1836).
+    h2_start = 28 if (underseparate_mass or underseparate_variance) else 1900
     p2_q, p2_bases = build_power_one_stage_q(h2_start, 4, 1, b2_q, start_idx=1)
     q2_q = dict_mul_q(p1_q, p2_q)
 
-    # Check exact mass preservation, low-frequency stabilization, and coupled Stage-1 tilted moments under Q_2:
+    # Separate checks (no short-circuiting) for total mass, matched probe mass, normalized mean,
+    # normalized raw second moment, and normalized variance at Stage-1 probe b = 15:
     b_probe = 15
     a1_b = {}
     for i_exp in (1, 2):
         for h, c_val in psi2_q.items():
             freq = h * (b_probe ** i_exp)
             a1_b[freq] = a1_b.get(freq, Fraction(0, 1)) + Fraction(1, 2) * c_val
-    a1_c = dict(a1_b)
-    a1_c[0] = -mu2
-    r1_b = dict_mul_q(dict_mul_q(a1_c, a1_c), p1_bases[b_probe])
-    coupled_r1_q2 = dict_mul_q(r1_b, p2_q)
-    expected_var = Fraction(sig2_sq, 2)
-    check(q2_q[0] == 1 and coupled_r1_q2.get(0, Fraction(0, 1)) == expected_var,
-          "underseparated power-one stage rejected")
+    matched_density_1 = dict_mul_q(p1_bases[b_probe], p2_q)
+    q2_mass = q2_q.get(0, Fraction(0, 1))
+    m1_mass = matched_density_1.get(0, Fraction(0, 1))
+    m1_mean_num = dict_mul_q(a1_b, matched_density_1).get(0, Fraction(0, 1))
+    m1_raw2_num = dict_mul_q(dict_mul_q(a1_b, a1_b), matched_density_1).get(0, Fraction(0, 1))
+    m1_mean_norm = Fraction(m1_mean_num, m1_mass)
+    m1_raw2_norm = Fraction(m1_raw2_num, m1_mass)
+    m1_var_norm = m1_raw2_norm - m1_mean_norm * m1_mean_norm
+    expected_var1 = Fraction(sig2_sq, 2)
+
+    if underseparate_mass:
+        check(q2_mass == Fraction(83, 81) and m1_mass == Fraction(85, 81),
+              "unexpected H2=28 mass values")
+        check(q2_mass == 1 and m1_mass == 1, "underseparated power-one mass rejected")
+
+    if underseparate_variance:
+        check(m1_mean_norm == Fraction(911, 2295)
+              and m1_raw2_norm == Fraction(2231, 7344)
+              and m1_var_norm == Fraction(12321989, 84272400),
+              "unexpected H2=28 normalized moments")
+        check(m1_var_norm == expected_var1, "underseparated power-one normalized variance rejected")
+
+    check(q2_mass == 1 and m1_mass == 1, "separated mass != 1")
+    check(m1_mean_norm == Fraction(10, 27) and m1_raw2_norm == Fraction(821, 2916),
+          "Stage-1 separated mean/raw2 mismatch")
+    check(m1_var_norm == expected_var1, "Stage-1 separated variance mismatch")
+
+    # Also verify Stage-2 matched moments at b2 = 1900 (and 1901):
+    for b2_chk in (1900, 1901):
+        a2_chk = {h * b2_chk: c_val for h, c_val in psi2_q.items()}
+        md2 = dict_mul_q(p1_q, p2_bases[b2_chk])
+        m2_mass = md2.get(0, Fraction(0, 1))
+        m2_mean = Fraction(dict_mul_q(a2_chk, md2).get(0, Fraction(0, 1)), m2_mass)
+        m2_raw2 = Fraction(dict_mul_q(dict_mul_q(a2_chk, a2_chk), md2).get(0, Fraction(0, 1)), m2_mass)
+        check(m2_mass == 1 and m2_mean == Fraction(10, 27)
+              and m2_raw2 == Fraction(23, 54) and m2_raw2 - m2_mean * m2_mean == sig2_sq,
+              "Stage-2 separated moments mismatch")
 
     for h_low in range(-900, 901):
         check(q2_q.get(h_low, Fraction(0, 1)) == p1_q.get(h_low, Fraction(0, 1)),
               "low-frequency stabilization failed")
 
+    # Note total keys in q2_q includes DC (h = 0): 1209 total keys = 1 DC + 1208 nonzero modes.
+    total_keys = len(q2_q)
+    nz_keys = sum(1 for h in q2_q if h != 0)
+    check(0 in q2_q and total_keys == 1209 and nz_keys == 1208, "Q_2 key count mismatch")
+
     # Cross-check Q_2 mass and Stage-2 tilted variance under Q_2 by Method 2 (pointwise grid M = 16384 mod PRIME_FAST):
-    # Max frequency of R_{2, 1901} * P_1 is 6*1901 + 612 = 12018 < 16384 = 2^14!
+    # Max frequency of R_{2, 1901} * P_1 is 6*1901 + 612 = 12018 < 16384 = 2^14.
     m_grid = 16384
     b2_probe = 1901
     check(6 * b2_probe + max_p1 < m_grid, "Method 2 aliasing guard")
     omega_m = modular_root_of_unity(PRIME_FAST, PRIMITIVE_ROOT_FAST, m_grid)
     inv_m = pow(m_grid, PRIME_FAST - 2, PRIME_FAST)
     inv_3 = pow(3, PRIME_FAST - 2, PRIME_FAST)
-    inv_9 = (inv_3 * inv_3) % PRIME_FAST
     inv_4 = pow(4, PRIME_FAST - 2, PRIME_FAST)
     inv_2 = pow(2, PRIME_FAST - 2, PRIME_FAST)
     mu2_mod = (10 * pow(27, PRIME_FAST - 2, PRIME_FAST)) % PRIME_FAST
 
     def eval_f2_mod(w_pow):
-        # F_2(z) = (1/3) * (1 + z + z^2) * (1 + z^-1 + z^-2)
         w2 = (w_pow * w_pow) % PRIME_FAST
         winv = pow(w_pow, PRIME_FAST - 2, PRIME_FAST)
         winv2 = (winv * winv) % PRIME_FAST
@@ -634,7 +681,6 @@ def certify_power_one_multistage(underestimate_degree=False, underseparate_stage
     acc_s2_var = 0
     for k_idx in range(m_grid):
         wk = pow(omega_m, k_idx, PRIME_FAST)
-        # Stage 1 average over b in [14, 18), i in {1, 2}:
         p1_sum = 0
         for b1 in range(14, 18):
             w_b1 = pow(wk, b1, PRIME_FAST)
@@ -646,7 +692,6 @@ def certify_power_one_multistage(underestimate_degree=False, underseparate_stage
             p1_sum = (p1_sum + b_i1 * b_i2) % PRIME_FAST
         p1_val = (p1_sum * inv_4) % PRIME_FAST
 
-        # Stage 2 average over b in [1900, 1904), i = 1, and probe at b2_probe = 1901:
         p2_sum = 0
         probe_b_val = 0
         probe_psi_val = 0
@@ -667,27 +712,28 @@ def certify_power_one_multistage(underestimate_degree=False, underseparate_stage
     s2_var_m2 = lift_modular_fraction((acc_s2_var * inv_m) % PRIME_FAST, 16 * 81 * 1458, 2, PRIME_FAST)
     check(q2_mass_m2 == 1 and s2_var_m2 == sig2_sq, "Method 2 2-stage power-one check failed")
 
-    return (f"power_one_2stage modes={len(q2_q)} s1_supp=[{min_p1},{max_p1}] "
-            f"hits420=4 dyadic_sup=20/567<=8/7 var1={expected_var} var2={sig2_sq}")
+    return (f"power_one_2stage keys={total_keys}(nz={nz_keys}) s1_4b_supp=[{min_p1},{max_p1}] "
+            f"dyad_max={max_dyadic} hits420=4 dyad_sup=20/567<=8/7 var1={expected_var1} var2={sig2_sq}")
 
 
 # ---------------------------------------------------------------------------
-# 4. Blind A0 audits, highest-index row blocking, and gap intervals
+# 4. Blind A0 audits, highest-index row blocking, gap brackets, and B1-B3 tests
 # ---------------------------------------------------------------------------
 
-def certify_gaps_and_blocking(claim_finite_saturation=False):
-    # Check 4a: Explicit all-c lower bound Lambda_low(c, eps) from Theorem 2.1 (A0 Theorem A made explicit)
-    # and small-c convergence Lambda_low(c, eps) / (c^2 * eps) -> 1 at eps = 1/16:
+def certify_gaps_and_blocking(cap_single_cut_budget=False,
+                              claim_unrestricted_singularity=False,
+                              unshifted_pole_domain=False,
+                              omit_subset_excess_hypothesis=False):
+    # Check 4a: Explicit Theorem 2.1 trials vs uniform analytic supremum cap 1/(e*A_*):
     eps = Fraction(1, 16)
-    i16_lo, i16_hi = bracket_bernoulli_rate_I(eps, 36)
-    pi_lo, _ = rational_pi_bounds(6)
+    i16_lo, _ = bracket_bernoulli_rate_I(eps, 36)
+    pi_lo, pi_hi = rational_pi_bounds(6)
     e_lo, e_hi = rational_exp_positive_bounds(1, 20)
 
     def explicit_theorem_a_constants(kap_prime):
         check(0 < kap_prime < eps, "kappa' domain")
         diff = eps - kap_prime
         nu = Fraction(diff, 2)
-        # Extended-plateau Fejer degree K = ceil(144 / (eps - kap')^2):
         inv_eta_sq = Fraction(144, diff * diff)
         k_deg = int(inv_eta_sq) + (0 if inv_eta_sq.denominator == 1 else 1)
         _, log_k_hi = rational_log_bounds(k_deg, 24)
@@ -698,36 +744,52 @@ def certify_gaps_and_blocking(claim_finite_saturation=False):
         _, log_b_hi = rational_log_bounds(b_const, 24)
         return a_star, log_b_hi
 
-    # Verify small-c ratio Lambda_low(c, 1/16) / (c^2 * (1/16)) exceeds 9/10 for small rational c:
+    # At c = 2^-3000, certify BOTH feasible trial ratio 114/125 > 9/10 AND strict-slack upward
+    # perturbation at the same kappa' (proving Lambda_low(c, 1/16)/(c^2*eps) > 114/125 strictly):
     kap_near = Fraction(96, 100) * eps
     a_star_near, log_b_near = explicit_theorem_a_constants(kap_near)
-    theta_near = Fraction(95, 100)
-    # We need ell = log(1 / (a_star * lam)) >= 1 and 1/sqrt(theta) > 1 + 6*log_B / ell.
-    # For theta = 95/100, (100/95) > (102/100)^2 => 1/sqrt(theta) > 51/50 = 1 + 1/50, so ell > 300 * log_B suffices!
-    check(Fraction(100, 95) > Fraction(51, 50) * Fraction(51, 50), "1/sqrt(0.95) > 51/50")
     c_small = Fraction(1, 1 << 3000)
-    lam_small = theta_near * c_small * c_small * kap_near
-    ell_lo, _ = rational_log_bounds(Fraction(1, a_star_near * lam_small), 24)
-    beta_hi = Fraction(6 * log_b_near, ell_lo)
-    check(ell_lo >= 1 and Fraction(1, 50) > beta_hi, "Theorem 2.1 small-c admissibility")
-    ratio_small = Fraction(lam_small, c_small * c_small * eps)
-    check(ratio_small == Fraction(95, 100) * Fraction(96, 100) > Fraction(9, 10),
-          "small-c ratio > 9/10 towards 1")
 
-    # Verify gap bracket 0 < Lambda_low(c, 1/16) < min(c^2 * (1/16), I(1/16)) at c = 1/4:
+    theta_trial = Fraction(95, 100)
+    lam_trial = theta_trial * c_small * c_small * kap_near
+    ell_trial_lo, _ = rational_log_bounds(Fraction(1, a_star_near * lam_trial), 24)
+    beta_trial_hi = Fraction(6 * log_b_near, ell_trial_lo)
+    check(ell_trial_lo >= 1 and Fraction(1, theta_trial) > (1 + beta_trial_hi) * (1 + beta_trial_hi),
+          "Theorem 2.1 small-c trial admissibility")
+    trial_ratio = Fraction(lam_trial, c_small * c_small * eps)
+    check(trial_ratio == Fraction(114, 125) > Fraction(9, 10), "small-c trial ratio 114/125 > 9/10")
+
+    theta_pert = Fraction(951, 1000)
+    lam_pert = theta_pert * c_small * c_small * kap_near
+    ell_pert_lo, _ = rational_log_bounds(Fraction(1, a_star_near * lam_pert), 24)
+    beta_pert_hi = Fraction(6 * log_b_near, ell_pert_lo)
+    pert_ratio = Fraction(lam_pert, c_small * c_small * eps)
+    check(lam_pert > lam_trial and ell_pert_lo >= 1
+          and Fraction(1, theta_pert) > (1 + beta_pert_hi) * (1 + beta_pert_hi)
+          and pert_ratio == Fraction(2853, 3125) > trial_ratio,
+          "strict-slack perturbation disproves trial equality to supremum")
+
+    # At c = 1/4, certify feasible lower trial 10^-18 AND uniform analytic upper cap 1/(e*A_*)
+    # across ALL kappa' in (0, 1/16) (since ell = log(1/(A_* * lam)) >= 1 forces lam <= 1/(e*A_*)):
     c_mid = Fraction(1, 4)
     kap_mid = Fraction(1, 32)
     a_star_mid, log_b_mid = explicit_theorem_a_constants(kap_mid)
-    # Pick explicit admissible lam_mid > 0 at c = 1/4:
     lam_mid = Fraction(1, 10 ** 18)
     ell_mid_lo, _ = rational_log_bounds(Fraction(1, a_star_mid * lam_mid), 24)
     beta_mid_hi = Fraction(6 * log_b_mid, ell_mid_lo)
-    # Check c_mid * sqrt(kap_mid / lam_mid) > 1 + beta_mid_hi via squares:
     lhs_rho_sq = Fraction(c_mid * c_mid * kap_mid, lam_mid)
     rhs_rho_sq = (1 + beta_mid_hi) * (1 + beta_mid_hi)
+    # Uniform lower bound on A_*(1/16, kappa') over all kappa' in (0, 1/16):
+    # diff < 1/16 => nu < 1/32, K = ceil(144/diff^2) >= 144*256 + 1 = 36865, 1 - kappa' < 1.
+    log_k_min_lo, _ = rational_log_bounds(144 * 256 + 1, 24)
+    l_min_lo = Fraction(2, pi_hi) * (1 + log_k_min_lo)
+    nu_max = Fraction(eps, 2)
+    a_star_uniform_lo = 8 * Fraction(8 * e_lo * l_min_lo * l_min_lo, nu_max * nu_max)
+    lambda_low_uniform_cap = Fraction(1, e_lo * a_star_uniform_lo)
     upper_mid = min(c_mid * c_mid * eps, i16_lo)
-    check(ell_mid_lo >= 1 and lhs_rho_sq > rhs_rho_sq and 0 < lam_mid < upper_mid,
-          "explicit lower-upper gap bracket at c=1/4")
+    check(ell_mid_lo >= 1 and lhs_rho_sq > rhs_rho_sq
+          and 0 < lam_mid <= lambda_low_uniform_cap < upper_mid,
+          "certified lower trial and uniform analytic supremum cap at c=1/4")
 
     # Check 4b: Highest-occupied-index row-blocking algebraic identity (Theorem 4.1):
     # Verify exact partition of [-K, K]^[s_1, N) by r = max{i : h_i != 0} on K=2, b=6 (>2K+1=5), s_1=1, N=5:
@@ -736,6 +798,7 @@ def certify_gaps_and_blocking(claim_finite_saturation=False):
     q0 = q_test[0]
     c_l1 = sum(abs(v) for v in q_test.values())
     c_nz = sum(abs(v) for h, v in q_test.items() if h != 0)
+    check(c_l1 == Fraction(3, 2) and c_nz == Fraction(3, 5), "row-test l1 norm C = 3/2")
     b_test = 6
     s1_idx, n_len = 1, 5
     m_block = n_len - s1_idx
@@ -753,7 +816,6 @@ def certify_gaps_and_blocking(claim_finite_saturation=False):
                 top_r = i_pos
         total_abs += w_prod
         if top_r >= s1_idx:
-            # Verify frequency lower bound |xi| > (1/2) * b^top_r (and |xi| >= b^s1 when top_r == s1):
             check(2 * abs(xi) > (b_test ** top_r), "highest-index frequency lower bound failed")
             by_top[top_r] += w_prod
         else:
@@ -763,47 +825,77 @@ def certify_gaps_and_blocking(claim_finite_saturation=False):
     for r_pos in range(s1_idx, n_len):
         exact_r = (c_l1 ** (r_pos - s1_idx)) * c_nz * (q0 ** (n_len - 1 - r_pos))
         check(by_top[r_pos] == exact_r, "highest-index row-partition weight mismatch")
-    # Strict saving at r = s1: q0^(M-1) * c_nz < c_l1^M because q0 = 9/10 < 1 < 17/10 = c_l1:
-    check(by_top[s1_idx] < (c_l1 ** m_block), "highest-index blocking strictly beats full C^M at r=s1")
+    # Strict saving at r = s1: q0^(M-1) * c_nz = 2187/5000 < (3/2)^4 = 81/16 because q0 = 9/10 < 1 < 3/2 = C:
+    check(by_top[s1_idx] == Fraction(2187, 5000) < Fraction(81, 16) == (c_l1 ** m_block),
+          "highest-index blocking strictly beats full C^M at r=s1")
 
-    # Check 4c: Choice (Z) explicit regularization tilde_g(s) = (1/s) * max_{1 <= u <= s} u * max(g0(u), 1/sqrt(u))
-    # tested on a non-monotone jumping profile psi_raw on s in {1, 2, ..., 36}:
-    raw_vals = {s: (Fraction(1, 2) if s in (3, 7) else Fraction(1, s * s)) for s in range(1, 37)}
-    g0_vals = {s: max(raw_vals[u] for u in range(s, 37)) for s in range(1, 37)}
-    # Upper rational step proxy 1 / isqrt(u) (monotone decreasing to 0):
-    def ceil_inv_sqrt(u_int):
-        r_int = 1
-        while r_int * r_int < u_int:
-            r_int += 1
-        return Fraction(1, r_int)
+    # Check 4c (Blocker B2 + Minor n10): Repaired Lemma 2.3 tail regularization on [s_0, 36]
+    # with initial spike > 1 on [1, s_0) (modeling psi(H) = 1/(H-e) on (e, e+1)) AND late spikes,
+    # verified BOTH by exact squared terms (u*h(u))^2 = max(u^2*g0(u)^2, u) AND by upper proxy 1/floor(sqrt(u)):
+    pole_samples = [1 << n_pow for n_pow in range(1, 13)]
+    check(max(pole_samples) == 4096 > 1, "B2 pole sample growth near H -> e+")
+    s0_tail = 4
+    raw_vals = {}
+    for s_idx in range(1, 37):
+        if s_idx < s0_tail:
+            raw_vals[s_idx] = Fraction(1000, 1)
+        elif s_idx in (7, 15):
+            raw_vals[s_idx] = Fraction(1, 2)
+        else:
+            raw_vals[s_idx] = Fraction(1, s_idx * s_idx)
 
-    h_vals = {s: max(g0_vals[s], ceil_inv_sqrt(s)) for s in range(1, 37)}
-    tilde_g = {s: Fraction(max(u * h_vals[u] for u in range(1, s + 1)), s) for s in range(1, 37)}
-    for s in range(1, 37):
-        check(tilde_g[s] >= raw_vals[s], "regularized envelope below raw psi")
-        if s < 36:
-            check(tilde_g[s + 1] <= tilde_g[s], "regularized tilde_g not nonincreasing")
-            check((s + 1) * tilde_g[s + 1] >= s * tilde_g[s], "s * tilde_g(s) not nondecreasing")
+    start_s = 1 if unshifted_pole_domain else s0_tail
+    check(all(raw_vals[u_idx] <= 1 for u_idx in range(start_s, 37)),
+          "unbounded initial spike before s0 rejected")
 
-    # Check 4d: Divergence of A1 sufficient constant c_suff(eps, I(eps) - eta) as eta -> 0
-    # confirms finite saturation cannot be inferred from diverging c_suff:
-    prev_csuff_sq = Fraction(0, 1)
+    g0_tail = {s_idx: max(raw_vals[u_idx] for u_idx in range(s_idx, 37))
+               for s_idx in range(s0_tail, 37)}
+    # Exact real formula via squares: (s * tilde_g_exact(s))^2 = max_{s0 <= u <= s} max(u^2 * g0(u)^2, u)
+    uh_sq_exact = {u_idx: max(u_idx * u_idx * g0_tail[u_idx] * g0_tail[u_idx], Fraction(u_idx, 1))
+                   for u_idx in range(s0_tail, 37)}
+    tilde_g_sq_exact = {s_idx: Fraction(max(uh_sq_exact[u_idx] for u_idx in range(s0_tail, s_idx + 1)),
+                                        s_idx * s_idx)
+                        for s_idx in range(s0_tail, 37)}
+    # Upper rational step proxy 1 / floor(sqrt(u)) >= 1 / sqrt(u):
+    h_upper_proxy = {u_idx: max(g0_tail[u_idx], Fraction(1, isqrt(u_idx)))
+                     for u_idx in range(s0_tail, 37)}
+    tilde_g_proxy = {s_idx: Fraction(max(u_idx * h_upper_proxy[u_idx] for u_idx in range(s0_tail, s_idx + 1)),
+                                     s_idx)
+                     for s_idx in range(s0_tail, 37)}
+    for s_idx in range(s0_tail, 37):
+        check(tilde_g_sq_exact[s_idx] >= raw_vals[s_idx] * raw_vals[s_idx]
+              and s_idx * tilde_g_sq_exact[s_idx] >= 1
+              and tilde_g_sq_exact[s_idx] <= 1,
+              "exact Lemma 2.3(i) domination/floor/cap failed")
+        check(tilde_g_proxy[s_idx] >= raw_vals[s_idx]
+              and s_idx * tilde_g_proxy[s_idx] * tilde_g_proxy[s_idx] >= 1,
+              "proxy Lemma 2.3(i) domination/floor failed")
+        if s_idx < 36:
+            check(tilde_g_sq_exact[s_idx + 1] <= tilde_g_sq_exact[s_idx]
+                  and (s_idx + 1) * (s_idx + 1) * tilde_g_sq_exact[s_idx + 1]
+                  >= s_idx * s_idx * tilde_g_sq_exact[s_idx],
+                  "exact Lemma 2.3(ii)-(iii) bi-monotonicity failed")
+            check(tilde_g_proxy[s_idx + 1] <= tilde_g_proxy[s_idx]
+                  and (s_idx + 1) * tilde_g_proxy[s_idx + 1] >= s_idx * tilde_g_proxy[s_idx],
+                  "proxy Lemma 2.3(ii)-(iii) bi-monotonicity failed")
+
+    # Check 4d (Major M5): Explicit single-cut budget lower bound lam/delta across 6 tested slacks
+    # eta = 2^-k (k in {8, 12, 16, 20, 24, 28}); rejects a false cap of 100 on this lower bound:
+    prev_budget_sq = Fraction(0, 1)
     for k_pow in (8, 12, 16, 20, 24, 28):
         eta_k = Fraction(1, 1 << k_pow)
-        # Single-cut lower bound c_suff^2 >= lam / delta with delta < eta / I(1/16) and lam = I(1/16) - eta:
         lam_k_lo = i16_lo - eta_k
         check(lam_k_lo > 0, "positive subcritical target rate")
         delta_k_hi = Fraction(eta_k, i16_lo)
-        csuff_sq_lb = Fraction(lam_k_lo, delta_k_hi)
-        check(csuff_sq_lb > prev_csuff_sq, "c_suff(I - eta) must diverge monotonically")
-        prev_csuff_sq = csuff_sq_lb
+        budget_sq_lb = Fraction(lam_k_lo, delta_k_hi)
+        check(budget_sq_lb > prev_budget_sq, "single-cut budget lower bound not increasing on 6-point grid")
+        prev_budget_sq = budget_sq_lb
 
-    check(prev_csuff_sq > 16000, "c_suff^2 exceeds 16000 at eta=2^-28")
-    if claim_finite_saturation:
-        check(prev_csuff_sq <= 100, "unproved saturation claim rejected")
+    check(prev_budget_sq > 16000, "single-cut budget square exceeds 16000 at eta=2^-28")
+    if cap_single_cut_budget:
+        check(prev_budget_sq <= 100, "capped single-cut budget rejected")
 
-    # Check 4e: Blind A0 Lemma 1.2 lacunary moment bound int_0^1 Z^(2m) dy <= (8 * e * L^2 * m * n)^m
-    # using our certified rational lower bound e_lo < e, plus A0 Lemma 4.1 base-count bound <= 5 * m * H0^2 <= 10 * m * H0^2:
+    # Check 4e: Blind A0 Lemmas 1.2 & 4.1 + Blocker B1 and B3 counterexample checks:
     z_coef = {-3: Fraction(-1, 11), -2: Fraction(1, 7), -1: Fraction(1, 3),
               1: Fraction(1, 3), 2: Fraction(1, 7), 3: Fraction(-1, 11)}
     l_sum = sum(abs(v) for v in z_coef.values())
@@ -839,9 +931,45 @@ def certify_gaps_and_blocking(claim_finite_saturation=False):
     check(max_a0_hits == 4 <= 5 * m_len_a0 * h0_a0 * h0_a0 <= 10 * m_len_a0 * h0_a0 * h0_a0,
           "A0 Lemma 4.1 base-count bound failed")
 
-    return (f"gaps_blocking small_c_ratio={ratio_small.numerator}/{ratio_small.denominator}>9/10 "
-            f"top_row_saving={by_top[s1_idx]}<{c_l1 ** m_block} psi_reg_ok=36 "
-            f"a0_hits={max_a0_hits}<=80 c_suff_diverges=True")
+    # Blocker B1 check: at eps_0 = p = 1/8, kappa = 1/2, lambda = 10, L_phi <= 1 + 32*pi*e^2/3 < 250,
+    # so kappa * log(L_phi) < 3 < 10 = lambda (giving exponential L^2 convergence to an L^2 density):
+    l_phi_hi = 1 + Fraction(32 * pi_hi * e_hi * e_hi, 3)
+    _, log_l_phi_hi = rational_log_bounds(l_phi_hi, 24)
+    kap_b1 = Fraction(1, 2)
+    lam_b1 = Fraction(10, 1)
+    check(l_phi_hi < 250 and kap_b1 * log_l_phi_hi < 3 and lam_b1 - kap_b1 * log_l_phi_hi > 7,
+          "B1 L^2 density threshold check failed")
+    if claim_unrestricted_singularity:
+        _, i8_hi = bracket_bernoulli_rate_I(Fraction(1, 8), 32)
+        check(lam_b1 < i8_hi, "unrestricted large-lambda singularity rejected")
+
+    # Blocker B3 checks: on B(t) = 1 + cos(2*pi*t), S = {1, 2} (i_* = 2), p = 1/4, b = 9 == 1 (mod 4),
+    # unmodified index i = 0 has [0, 1/4)-probability 1/4 + (1/(2*pi))*(1/9 + 1/81) = 1/4 + 5/(81*pi) > 1/4,
+    # while positions i > i_* (e.g. i = 3, 9^3 = 729 > 90 = deg(P_{j,9})) are exact p = 1/4, and without an
+    # excess hypothesis S_j = {1, 2} at N_j = 32 has i_*/N_j = 1/16 < eps = 1/8:
+    cos_b1 = {-1: Fraction(1, 2), 0: Fraction(1, 1), 1: Fraction(1, 2)}
+    p_b3 = dict_mul_q({9 * h: v for h, v in cos_b1.items()},
+                      {81 * h: v for h, v in cos_b1.items()})
+    check(max(abs(xi) for xi in p_b3) == 90 < 9 ** 3, "B3 degree below b^(i_*+1)")
+    sin_half_pi_mod4 = {0: 0, 1: 1, 2: 0, 3: -1}
+    pi_inv_coeff = sum(Fraction(2 * coeff * sin_half_pi_mod4[xi % 4], 2 * xi)
+                       for xi, coeff in p_b3.items() if xi > 0)
+    check(pi_inv_coeff == Fraction(5, 81) == Fraction(1, 2) * (Fraction(1, 9) + Fraction(1, 81)),
+          "B3 unmodified index-zero Fourier integral coefficient")
+    p0_prob_lo = Fraction(1, 4) + Fraction(pi_inv_coeff, pi_hi)
+    check(p0_prob_lo > Fraction(1, 4), "B3 unmodified index-zero strict bias")
+    check(all(xi % (9 ** 3) != 0 for xi in p_b3 if xi != 0), "B3 orthogonality above i_*")
+    n_b3, i_star_b3, eps_b3 = 32, 2, Fraction(1, 8)
+    max_excess_b3 = Fraction((i_star_b3 + 1) * (1 - Fraction(1, 4)), n_b3)
+    check(max_excess_b3 == Fraction(9, 128) < eps_b3 and Fraction(i_star_b3, n_b3) == Fraction(1, 16) < eps_b3,
+          "B3 top-index excess bound")
+    if omit_subset_excess_hypothesis:
+        check(Fraction(i_star_b3, n_b3) > eps_b3, "subset top-index claim without excess rejected")
+
+    return (f"gaps_blocking small_c_trial_lb={trial_ratio.numerator}/{trial_ratio.denominator}<"
+            f"{pert_ratio.numerator}/{pert_ratio.denominator} c_quarter_sup_cap=True "
+            f"top_row_saving={by_top[s1_idx]}<{c_l1 ** m_block} psi_tail_reg=33 "
+            f"a0_hits={max_a0_hits}<=80 single_cut_lb_grid=6 b1_b3_controls=True")
 
 
 # ---------------------------------------------------------------------------
@@ -863,13 +991,21 @@ def build_transcript():
     reject(rejection_log, "invalid arc width rejected",
            certify_fejer_and_degree63_bump, False, True)
     reject(rejection_log, "underestimated frequency degree rejected",
-           certify_power_one_multistage, True, False, False)
-    reject(rejection_log, "underseparated power-one stage rejected",
-           certify_power_one_multistage, False, True, False)
+           certify_power_one_multistage, True, False, False, False)
+    reject(rejection_log, "underseparated power-one mass rejected",
+           certify_power_one_multistage, False, True, False, False)
+    reject(rejection_log, "underseparated power-one normalized variance rejected",
+           certify_power_one_multistage, False, False, True, False)
     reject(rejection_log, "shared index zero mode rejected",
-           certify_power_one_multistage, False, False, True)
-    reject(rejection_log, "unproved saturation claim rejected",
-           certify_gaps_and_blocking, True)
+           certify_power_one_multistage, False, False, False, True)
+    reject(rejection_log, "capped single-cut budget rejected",
+           certify_gaps_and_blocking, True, False, False, False)
+    reject(rejection_log, "unrestricted large-lambda singularity rejected",
+           certify_gaps_and_blocking, False, True, False, False)
+    reject(rejection_log, "unbounded initial spike before s0 rejected",
+           certify_gaps_and_blocking, False, False, True, False)
+    reject(rejection_log, "subset top-index claim without excess rejected",
+           certify_gaps_and_blocking, False, False, False, True)
     reject(rejection_log, "unexpected CLI arguments",
            parse_expected_arg, ["--bad", "extra"])
 
