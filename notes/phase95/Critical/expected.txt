@@ -1,0 +1,7 @@
+Phase 95 Package D exact zero-float verifier
+ast_guard zero_float_complex_div_assert=True source_lines=914
+thresholds 10^7*I(1/16) in (78192,78193) c_GF675^2=25/32768 c_deg63^2=1/81(>16x) 16*I(1/16)>1/8(>163.8x) N1_glob=32768
+deg63_bump l1=4033/64 mu*=2667/4096 sigma^2=361724203/3170893824 excess=13/160>1/16 dual_methods_agree=True
+power_one_2stage modes=1209 s1_supp=[14,612] hits420=4 dyadic_sup=20/567<=8/7 var1=421/2916 var2=421/1458
+gaps_blocking small_c_ratio=114/125>9/10 top_row_saving=2187/5000<81/16 psi_reg_ok=36 a0_hits=4<=80 c_suff_diverges=True
+negative_controls_rejected=14
