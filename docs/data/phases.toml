@@ -2354,6 +2354,6 @@ title = "Phase 95"
 headline = "Universal order-free trial-index law I(ε) for predetermined injective base lists (with 156 public / 500 total kernel-verified Lean 4 declarations across Phase95OrderIndex and Phase95Scheduler; Figure 15), computable-permutation O(log N) obstruction vs. sharp polynomial base-magnitude cap I(ε)/d, oracle-free computable transcendental witnesses for uniformly total arrays (covering primitive-recursive and clocked polynomial-time orders) vs. primitive-recursive approximation impossibility, exact finite downward-closed hidden power-tuple classification (Typicality 1.0 unaffected) plus (3r)^(−r) box separation and fixed-1/16 countable/vector box extensions, critical β = 1/2 Fourier envelope exact small-c limit εc² and global saturation floor √(I(ε)/ε) (expanded BaseRange unaffected), subsequential two-component exponential first-failure mixtures refuting unmixed Gumbel with higher-moment Poisson/void laws and Θ(1/N) prime-winner probability, nonfair parity-driver full coupled slope entropy 2r − 4, binary Champernowne 3^e elimination and two-residue score test, rank-1 elliptic period-regulator audit (37a1/43a1, q ≤ 8,000, no stand-alone paper), and 20-preprint public reconciliation."
 review = "review/phases/95.html"
 folders = ["notes/phase95", "reviews/phase95"]
-receipts = []
+receipts = ["reviews/phase95/Verification.md"]
 lean_modules = ["Phase95OrderIndex", "Phase95Scheduler"]
 results = ["GF-684", "GF-685", "GF-686", "GF-687", "GF-688", "GF-689", "GF-690", "GF-691", "GF-692", "GF-693"]
