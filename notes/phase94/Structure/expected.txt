@@ -2,22 +2,22 @@ CHECK1_C1_CHAMPERNOWNE PASS
   complete_widths_u=1..8 Phi_Ch(T_u)=1/2 exact V_chg(T_8)=896/1793
   partial_widths_16<=N<=T_7 max_|Phi|/N=5/62 at N=31 (N=1:1/2)
   T_5=129 H=8 pair_divergence_and_signed_correlation_identities=EXACT
-  T_8=1793 eta_d=d=0:65025/6429698 d=1:2501/252298 d=2:3201/334490
+  T_8=1793 eta_d=d=0:65025/6429698 d=1:2501/252298 d=2:3201/334490 ternary_unif_eta=0_telescope=EXACT
   halfway_cut_T=1281 max_d2_err=317/5124 eta1=10049/1657090
-  c12_c13_tests sq_alt_T=400_V=361_rho12=7039/40000 dyadic_blocks_j=0..7_lb>1/8
+  c12_c13_tests sq_alt_T=400_V=361_rho12=7039/40000 dyadic_blocks_j=0..7_peak_j1=3/4_lb>1/8
 CHECK2_C1_LN2_STATE_DIAGNOSTIC PASS
   certified_bits_0..15=1011000101110010 direct_taylor_exact_n=1..60 lag1=1/n lcm_decay_2^60/L_60<10^-6
-  finite_prefix_T=60_ONLY V_chg=28 rho01=12/25 rho12=56/117 c14_term_wt=1/8
+  finite_prefix_T=60_ONLY V_chg=28 rho01=12/25 rho12=56/117 c14_term_wt=1/8 c14_short_and_atom=EXACT
 CHECK3_C2_FIVE_CONTROLS PASS
-  ctrl1_prefix_collapse T=512 V_chg=24 rho12=366/7577
-  ctrl2_osc_epochs rho12_ep1=1/2 rho12_ep2=31/962 rho12_ep3=16159/33218
+  ctrl1_toy_prefix_collapse T=512 V_chg=24 rho12=366/7577
+  ctrl2_toy_osc_epochs rho12_ep1=1/2 rho12_ep2=31/962 rho12_ep3=16159/33218
   ctrl3_sturmian T=377 p(k)=k+1(k<=12) c(11)=0 max_run_bits=2 V_chg=288 rho01=67104/142129 rho12=25632/75025 rho10_11=1428/14309
   ctrl4_slow_base64 N=16 hits=15/16 D*_lb=13/16 i3b_checks=EXACT
-  ctrl5_scalar_vs_joint nonzero_Wronskian_m=-6..6\{0} Y_ternary_digits=022020
+  ctrl5_scalar_vs_joint nonzero_Wronskian_m=-6..6\{0} Y_ternary_digits=022020 ba351_T=512_c11=0_V=190_rho12=30590/91457
 CHECK4_C3_INTERPOLATION PASS
-  fejer_riesz_opt c0*=3/4 dual_orbit={1/3,2/3} gap=0 toeplitz_pd_at_3/5 fejer_M10_shift=2/11
+  fejer_riesz_opt c0*=3/4 dual_orbit={1/3,2/3} gap=0 signed_cancel_A10_zero_mode=15/2 toeplitz_pd_at_3/5 fejer_M10_shift=2/11
   two_measure_deg2_match cyclotomic_mod_Phi12=0 disc_A=1/3 disc_B=1/12
   discrete_annihilator_q2 mass=1 jets_at_Gamma=0
-  halfline_hermite_LP_strong_duality T=4:mass=31 T=40:mass=175 T=100:mass=415 formula=4T+15 rescale_and_h=P0=EXACT
-  two_history_32bit_match prefix_obs=IDENTICAL char_T1k1_err_in_(0,2pi*2^-32) T=512_V_chg=256_vs_24
+  halfline_hermite_LP_strong_duality T=4:mass=31 T=40:mass=175 T=100:mass=415 formula=4T+15 rescale_and_h=P0_(4,168,0,0,0,0)=EXACT
+  two_history_32bit_match prefix_and_split_obs=IDENTICAL split_000_001=0_vs_2 char_T1k1_err_in_(0,2pi*2^-32) T=512_V_chg=256_vs_24
 ALL_CHECKS_PASSED

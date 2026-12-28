@@ -190,6 +190,51 @@ def debruijn_cycle(order: int) -> list[int]:
     return circuit
 
 
+def debruijn_cycle_base(base: int, order: int) -> list[int]:
+    """Deterministic base-b de Bruijn cycle of length base^order (Euler tour, least unused edge)."""
+    _require(base >= 2 and order >= 1, "db-base-args", f"base={base}, order={order}")
+    if order == 1:
+        return list(range(base))
+    n_verts = base ** (order - 1)
+    next_edge = [0] * n_verts
+    stack = [0]
+    edge_stack: list[int] = []
+    circuit: list[int] = []
+    while stack:
+        v = stack[-1]
+        if next_edge[v] < base:
+            d = next_edge[v]
+            next_edge[v] += 1
+            stack.append((v * base + d) % n_verts)
+            edge_stack.append(d)
+        else:
+            stack.pop()
+            if edge_stack:
+                circuit.append(edge_stack.pop())
+    circuit.reverse()
+    _require(len(circuit) == base**order, "db-base-len", "wrong base-b de Bruijn length")
+    return circuit
+
+
+def ba351_slow_gap_bits(length: int) -> tuple[list[int], list[int]]:
+    """Exact binary bits of BA-351 x_slow (1-indexed ones at s_1=2, s_{j+1}=s_j+omega(s_j)+1)."""
+    def omega(v: int) -> int:
+        # floor(log2(log2(v + 4))) + 2 via exact integer bit_length
+        m = v + 4
+        l1 = m.bit_length() - 1
+        l2 = l1.bit_length() - 1
+        return l2 + 2
+
+    bits = [0] * length
+    positions: list[int] = []
+    s = 2
+    while s <= length:
+        bits[s - 1] = 1
+        positions.append(s)
+        s = s + omega(s) + 1
+    return bits, positions
+
+
 def fibonacci_sturmian_bits(length: int) -> list[int]:
     """Fixed point of 0 -> 01, 1 -> 0 (w_1 w_2 ... = 01001010...)."""
     w = [0]
@@ -351,7 +396,31 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
     eta1_half = Fraction(1, 2) - Fraction(e1_half - e2_half, e1_half)
     _require(max_freq_err_d2 < Fraction(1, 12) and eta1_half < Fraction(1, 25), "ch-half-bound", f"err={max_freq_err_d2}, eta1={eta1_half}")
 
-    # 1f. Blocker 2 & Major 1 resolution tests:
+    # Base-3 (ternary) normalization & telescoping check for eta_T(d; b) = E_T^(b)(d+1)/E_T^(b)(d) - 1/b
+    db3 = debruijn_cycle_base(3, 3)  # length 27, uniform through depth 3
+    db3_ext = db3 + db3[:3]
+    for d in (0, 1, 2):
+        e_d3 = collision_energy(word_counts(db3_ext, 27, d))
+        e_d3_nxt = collision_energy(word_counts(db3_ext, 27, d + 1))
+        ratio_3 = Fraction(e_d3_nxt, e_d3)
+        eta_3 = ratio_3 - Fraction(1, 3)
+        _require(ratio_3 == Fraction(1, 3) and eta_3 == Fraction(0), "eta-b3-unif", f"d={d}: ratio={ratio_3}, eta3={eta_3}")
+        # Retaining binary constant 1/2 gives -1/6 < 0 on uniform ternary frequencies
+        _require(ratio_3 - Fraction(1, 2) == Fraction(-1, 6), "eta-b3-not-half", f"d={d}: ratio-1/2 mismatch")
+    # Non-uniform ternary string telescoping identity: E_T^(3)(3)/T^2 = 3^{-3} * prod_{d=0}^2 (1 + 3*eta_T(d;3))
+    tern_bias = [0, 0, 1, 2, 0, 1, 0, 0, 2, 2, 1, 0, 2, 0, 1, 1, 0, 2, 0, 0, 1, 2, 0]
+    T_tb = 20
+    prod_3 = Fraction(1)
+    for d in (0, 1, 2):
+        et_d = collision_energy(word_counts(tern_bias, T_tb, d))
+        et_d1 = collision_energy(word_counts(tern_bias, T_tb, d + 1))
+        eta_tb = Fraction(et_d1, et_d) - Fraction(1, 3)
+        _require(eta_tb >= 0, "eta-b3-nonneg", f"d={d}: eta={eta_tb}")
+        prod_3 *= Fraction(1) + 3 * eta_tb
+    e3_tb = collision_energy(word_counts(tern_bias, T_tb, 3))
+    _require(Fraction(e3_tb, T_tb * T_tb) == Fraction(1, 27) * prod_3, "eta-b3-telescope", "ternary telescoping failed")
+
+    # 1f. Blocker 2, Major 1, Minor 1 & Minor 4 resolution tests:
     # (i) Square-flipped alternating word (T = 400): simply normal, V/T -> 1, rho_T(1,2) -> 0
     T_sq = 400
     sq_set = {k * k for k in range(1, 25)}
@@ -362,22 +431,28 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
     _require(abs(Fraction(ones_sq, T_sq) - Fraction(1, 2)) <= Fraction(1, T_sq), "sq-alt-sn", f"ones={ones_sq}")
     _require(Fraction(v_sq, T_sq) > Fraction(9, 10) and rho12_sq < Fraction(1, 5), "sq-alt-sep", f"V/T={v_sq}/{T_sq}, rho12={rho12_sq}")
 
-    # (ii) Exhaustive 3-bit check for CC-90 on 3x: alternating prefixes 010, 101 force ||3*theta|| <= 1/4 < 1/3
+    # (ii) Exhaustive 3-bit check for CC-90 on 3x: alternating prefixes 010 and 101 map under 3*theta
+    # to [3/4, 9/8) subset [1-1/4, 1+1/4] and [15/8, 9/4) subset [2-1/4, 2+1/4], each within 1/4 of a single integer.
+    alt_centers = {0b010: 1, 0b101: 2}
+    seen_alt: set[int] = set()
     for code in range(8):
         b1, b2, b3 = (code >> 2) & 1, (code >> 1) & 1, code & 1
         has_repeat = (b1 == b2) or (b2 == b3)
         if not has_repeat:
-            # theta in [code/8, (code+1)/8) -> 3*theta in [3*code/8, 3*(code+1)/8)
+            seen_alt.add(code)
             lo3 = Fraction(3 * code, 8)
             hi3 = Fraction(3 * (code + 1), 8)
-            # Distance to nearest integer on [lo3, hi3] is bounded by max over endpoints (since 3/8 < 1/2)
-            def dist_z(q: Fraction) -> Fraction:
-                frac = q - (q.numerator // q.denominator)
-                return min(frac, Fraction(1) - frac)
-            _require(max(dist_z(lo3), dist_z(hi3)) <= Fraction(1, 4) and Fraction(1, 4) < Fraction(1, 3), "cc90-3x", f"code={code}")
+            m_int = alt_centers[code]
+            _require(
+                Fraction(m_int) - Fraction(1, 4) <= lo3 and hi3 <= Fraction(m_int) + Fraction(1, 4),
+                "cc90-3x",
+                f"code={code}: [{lo3},{hi3}] not within 1/4 of {m_int}",
+            )
+    _require(seen_alt == {0b010, 0b101} and Fraction(1, 4) < Fraction(1, 3), "cc90-3x-set", f"seen={seen_alt}")
 
     # (iii) Dyadic-block witness 1^{2^j} 0^{2^j} (j = 0..7) for (alpha, beta) = (2, 1):
-    # One-sided limsup Phi/N <= 0 holds (in fact Phi_cum <= 0), while no |Phi| = o(N) potential exists.
+    # One-sided limsup Phi/N <= 0 holds (Phi_cum <= 0), exact peak density at A_j = 3*2^j - 2 is (2*2^j - 1)/(3*2^j - 2) -> 2/3
+    # (3/4 at j = 1), rising on [B_{j-1}, A_j] and falling on [A_j, B_j] for j >= 1, while no |Phi| = o(N) potential exists.
     blk_visits: list[int] = []
     block_bounds: list[tuple[int, int, int]] = []
     pos = 0
@@ -387,6 +462,7 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
         A_j = pos + L_blk
         blk_visits.extend([0] * L_blk)
         B_j = A_j + L_blk
+        _require(A_j == 3 * L_blk - 2 and B_j == 4 * L_blk - 2, "blk-ab", f"j={j}: A={A_j}, B={B_j}")
         block_bounds.append((j, A_j, B_j))
         pos = B_j
     # Realize as binary transitions by flipping bit on V = 1
@@ -394,14 +470,27 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
     for v in blk_visits:
         blk_bits.append(blk_bits[-1] ^ v)
     _require(all((1 if blk_bits[n] != blk_bits[n + 1] else 0) == blk_visits[n] for n in range(len(blk_visits))), "blk-real", "transition realization failed")
+    cum_counts: list[int] = [0]
     cum_v = 0
     for N_idx, v in enumerate(blk_visits, start=1):
         cum_v += v
+        cum_counts.append(cum_v)
         _require(2 * cum_v >= N_idx, "blk-dens", f"N={N_idx}: 2*{cum_v} < {N_idx}")
         phi_cum = N_idx - 2 * cum_v
         _require(phi_cum <= 0, "blk-onesided", f"N={N_idx}: phi_cum={phi_cum} > 0")
     for j, A_j, B_j in block_bounds:
         L_blk = 1 << j
+        _require(cum_counts[A_j] == 2 * L_blk - 1, "blk-peak-cnt", f"j={j}: cnt={cum_counts[A_j]} != {2 * L_blk - 1}")
+        peak_dens = Fraction(cum_counts[A_j], A_j)
+        _require(peak_dens == Fraction(2 * L_blk - 1, 3 * L_blk - 2), "blk-peak-dens", f"j={j}: peak={peak_dens}")
+        if j == 1:
+            _require(peak_dens == Fraction(3, 4), "blk-j1-peak", f"j=1 peak={peak_dens} != 3/4")
+        if j >= 1:
+            B_prev = block_bounds[j - 1][2]
+            for N_cur in range(B_prev, A_j):
+                _require(Fraction(cum_counts[N_cur], N_cur) <= Fraction(cum_counts[N_cur + 1], N_cur + 1), "blk-rise", f"j={j}, N={N_cur}")
+            for N_cur in range(A_j, B_j):
+                _require(Fraction(cum_counts[N_cur], N_cur) >= Fraction(cum_counts[N_cur + 1], N_cur + 1), "blk-fall", f"j={j}, N={N_cur}")
         _require(sum(blk_visits[A_j:B_j]) == 0, "blk-miss", f"j={j} nonzero visit in miss block")
         # Any Phi obeying Phi(n+1)-Phi(n) >= 1 - 2V(n) satisfies Phi(B_j) - Phi(A_j) >= 2^j,
         # hence max(|Phi(A_j)|/A_j, |Phi(B_j)|/B_j) >= 2^{j-1}/B_j > 1/8.
@@ -412,9 +501,9 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
     lines.append(f"  complete_widths_u=1..8 Phi_Ch(T_u)=1/2 exact V_chg(T_8)={transition_count(bits, champernowne_Tu(8))}/{champernowne_Tu(8)}")
     lines.append(f"  partial_widths_16<=N<=T_7 max_|Phi|/N={max_ratio.numerator}/{max_ratio.denominator} at N={worst_N} (N=1:{ratio_N1})")
     lines.append(f"  T_5={T5} H={H} pair_divergence_and_signed_correlation_identities=EXACT")
-    lines.append(f"  T_8={champernowne_Tu(8)} eta_d={' '.join(eta_summary)}")
+    lines.append(f"  T_8={champernowne_Tu(8)} eta_d={' '.join(eta_summary)} ternary_unif_eta=0_telescope=EXACT")
     lines.append(f"  halfway_cut_T={T_half} max_d2_err={max_freq_err_d2} eta1={eta1_half}")
-    lines.append(f"  c12_c13_tests sq_alt_T={T_sq}_V={v_sq}_rho12={rho12_sq} dyadic_blocks_j=0..7_lb>1/8")
+    lines.append(f"  c12_c13_tests sq_alt_T={T_sq}_V={v_sq}_rho12={rho12_sq} dyadic_blocks_j=0..7_peak_j1=3/4_lb>1/8")
     return lines
 
 
@@ -460,6 +549,39 @@ def check_c1_ln2() -> list[str]:
     term_weight = Fraction(k_blk - 1, N_cut)
     _require(term_weight == Fraction(1, 8), "c14-term", f"terminal weight={term_weight}")
 
+    # Barrier C1.4 Major 1 retests:
+    # (i) Shorter-coupling two-dyadic ensemble on ln 2 (copy N-1 bits, flip bit N, bit N+1 in {0,1}, terminate):
+    #     no sample matches N bits, yet |y - ln 2| < 2^{-(N-1)} gives Weyl-sum error < 4*pi*|h|/N.
+    pi_hi = Fraction(355, 113)
+    for N_ens in (16, 32):
+        pref_int = 0
+        for b in bits[: N_ens - 1]:
+            pref_int = (pref_int << 1) | b
+        flipped_N = 1 - bits[N_ens - 1]
+        for b_next in (0, 1):
+            y_num = (((pref_int << 1) | flipped_N) << 1) | b_next
+            y_val = Fraction(y_num, 1 << (N_ens + 1))
+            # Verify bit N differs from ln 2 and distance < 2^{-(N-1)} over entire certified enclosure [lo, hi]
+            y_bit_N = (y_num >> 1) & 1
+            _require(y_bit_N != bits[N_ens - 1], "c14-short-flip", f"N={N_ens}: bit N not flipped")
+            dist_ub = max(abs(y_val - lo), abs(y_val - hi))
+            _require(dist_ub < Fraction(1, 1 << (N_ens - 1)), "c14-short-dist", f"N={N_ens}: dist_ub={dist_ub}")
+            for h_freq in (1, 2, 3):
+                chord_err_ub = Fraction(2 * h_freq * ((1 << N_ens) - 1), N_ens) * pi_hi * dist_ub
+                bound_4pi = Fraction(4 * h_freq, N_ens) * pi_hi
+                _require(chord_err_ub < bound_4pi, "c14-short-chord", f"N={N_ens}, h={h_freq}: {chord_err_ub} >= {bound_4pi}")
+
+    # (ii) Shrinking-atom exceptional-set ensemble nu_N = (1/N)*delta_0 + (1 - 1/N)*delta_{1/3} (even N):
+    #      atom {0} has positive weight 1/N -> 0 and carries the entire exceptional set for g_N(y) = c_N(0)/N - 1/2.
+    for N_atom in (4, 16, 64):
+        bits_zero = [0] * N_atom
+        bits_third = [n % 2 for n in range(N_atom)]  # 1/3 = 0.010101..._2
+        g_zero = Fraction(word_counts(bits_zero, N_atom, 1).get((0,), 0), N_atom) - Fraction(1, 2)
+        g_third = Fraction(word_counts(bits_third, N_atom, 1).get((0,), 0), N_atom) - Fraction(1, 2)
+        ens_mean = Fraction(1, N_atom) * abs(g_zero) + Fraction(N_atom - 1, N_atom) * abs(g_third)
+        _require(g_zero == Fraction(1, 2) and g_third == Fraction(0), "c14-atom-vals", f"N={N_atom}")
+        _require(ens_mean == Fraction(1, 2 * N_atom), "c14-atom-mean", f"N={N_atom}: mean={ens_mean}")
+
     # Verify exponential decay of 2^n / L_n at n = 60 (exact ratio ~ 1.19e-7 < 10^-6)
     ratio_60 = Fraction(1 << 60, L_list[60])
     _require(ratio_60 < Fraction(1, 10**6), "ln2-lcm-decay", f"2^60/L_60 = {ratio_60}")
@@ -472,7 +594,7 @@ def check_c1_ln2() -> list[str]:
     rho12 = Fraction(n12, e1)
     lines.append("CHECK2_C1_LN2_STATE_DIAGNOSTIC PASS")
     lines.append(f"  certified_bits_0..15={''.join(str(b) for b in bits[:16])} direct_taylor_exact_n=1..60 lag1=1/n lcm_decay_2^60/L_60<10^-6")
-    lines.append(f"  finite_prefix_T={T}_ONLY V_chg={v_chg} rho01={rho01} rho12={rho12} c14_term_wt={term_weight}")
+    lines.append(f"  finite_prefix_T={T}_ONLY V_chg={v_chg} rho01={rho01} rho12={rho12} c14_term_wt={term_weight} c14_short_and_atom=EXACT")
     return lines
 
 
@@ -483,7 +605,7 @@ def check_c1_ln2() -> list[str]:
 def check_c2_controls() -> list[str]:
     lines: list[str] = []
 
-    # Control 1: Prescribed-prefix collapse (32-bit de Bruijn prefix + sparse zero tail)
+    # Control 1 (illustrative finite prefix-collapse model): 32-bit de Bruijn prefix + sparse zero tail
     db5 = debruijn_cycle(5)  # length 32, balanced through depth 5
     T_match = 32
     T_late = 512
@@ -503,7 +625,7 @@ def check_c2_controls() -> list[str]:
     v_coll = transition_count(ctrl1_coll, T_late)
     _require(rho12_coll < Fraction(1, 10) and v_coll == 24, "ctrl1-collapse", f"rho12={rho12_coll}, v={v_coll}")
 
-    # Control 2: Stationary-law oscillating toy epochs (balanced epoch vs zero epoch)
+    # Control 2 (illustrative finite oscillating-epoch model): balanced epoch vs zero epoch
     ctrl2 = db5[:] + [0] * (512 - 32) + (db5 * 130)
     e1_ep1 = collision_energy(word_counts(ctrl2, 32, 1))
     e2_ep1 = collision_energy(word_counts(ctrl2, 32, 2))
@@ -590,12 +712,36 @@ def check_c2_controls() -> list[str]:
         seen_digits.append(dig)
     _require(seen_digits == cantor_digits and 1 not in seen_digits, "ctrl5-cantor", f"digits={seen_digits}")
 
+    # Auxiliary BA-351 (x_slow) finite orbit test (T = 512): omits '11', alternating gaps, D=1 bound at d=2, v=32
+    T_ba = 512
+    ba_bits, ba_pos = ba351_slow_gap_bits(T_ba + 16)
+    wc2_ba = word_counts(ba_bits, T_ba, 2)
+    _require(wc2_ba.get((1, 1), 0) == 0, "ba351-no11", "11 appeared in BA-351 orbit")
+    n12_ba, e1_ba, v_ba = verify_depth12_identity(ba_bits, T_ba, "ba351-T512")
+    rho12_ba = Fraction(n12_ba, e1_ba)
+    # Transition positions occur at s_j - 2 and s_j - 1 (0-indexed), so gaps alternate 1 and omega(s_j)
+    trans_idx = [n for n in range(T_ba) if ba_bits[n] != ba_bits[n + 1]]
+    _require(len(trans_idx) == v_ba, "ba351-v-cnt", "transition index count mismatch")
+    for i in range(len(trans_idx) // 2):
+        _require(trans_idx[2 * i + 1] - trans_idx[2 * i] == 1, "ba351-alt-gap1", f"i={i}")
+        if 2 * i + 2 < len(trans_idx):
+            s_cur = ba_pos[i]
+            om_cur = ((s_cur + 4).bit_length() - 1).bit_length() - 1 + 2
+            _require(trans_idx[2 * i + 2] - trans_idx[2 * i + 1] == om_cur, "ba351-alt-gap-om", f"i={i}")
+    # Post-onset D=1 bound at d=2, v=32: dyadic enclosure of {2^32 * x_slow} from bits 33..64 clears Z by > 2^{-16}
+    tail_32 = 0
+    for b in ba_bits[32:64]:
+        tail_32 = (tail_32 << 1) | b
+    x32_lo = Fraction(tail_32, 1 << 32)
+    x32_hi = Fraction(tail_32 + 1, 1 << 32)
+    _require(Fraction(1, 1 << 16) < x32_lo and x32_hi < Fraction(1) - Fraction(1, 1 << 16), "ba351-v32", f"[{x32_lo},{x32_hi}]")
+
     lines.append("CHECK3_C2_FIVE_CONTROLS PASS")
-    lines.append(f"  ctrl1_prefix_collapse T=512 V_chg={v_coll} rho12={rho12_coll}")
-    lines.append(f"  ctrl2_osc_epochs rho12_ep1={rho12_ep1} rho12_ep2={rho12_ep2} rho12_ep3={rho12_ep3}")
+    lines.append(f"  ctrl1_toy_prefix_collapse T=512 V_chg={v_coll} rho12={rho12_coll}")
+    lines.append(f"  ctrl2_toy_osc_epochs rho12_ep1={rho12_ep1} rho12_ep2={rho12_ep2} rho12_ep3={rho12_ep3}")
     lines.append(f"  ctrl3_sturmian T={T_fib} p(k)=k+1(k<=12) c(11)=0 max_run_bits={max_run+1} V_chg={v_fib} rho01={fib_rhos[0]} rho12={fib_rhos[1]} rho10_11={fib_rhos[-1]}")
     lines.append(f"  ctrl4_slow_base64 N={N_par} hits={hits_in_interval}/{N_par} D*_lb={star_disc_lb} i3b_checks=EXACT")
-    lines.append(f"  ctrl5_scalar_vs_joint nonzero_Wronskian_m=-6..6\\{{0}} Y_ternary_digits={''.join(str(x) for x in seen_digits)}")
+    lines.append(f"  ctrl5_scalar_vs_joint nonzero_Wronskian_m=-6..6\\{{0}} Y_ternary_digits={''.join(str(x) for x in seen_digits)} ba351_T={T_ba}_c11=0_V={v_ba}_rho12={rho12_ba}")
     return lines
 
 
@@ -624,6 +770,22 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
     h_at_third = cos1 + Fraction(1, 2) * cos2
     p_at_third = p_coeffs[0] + h_at_third
     _require(h_at_third == Fraction(-3, 4) and p_at_third == Fraction(0), "fejer-dual-orb", f"h={h_at_third}, P={p_at_third}")
+
+    # Major 4 signed-cancellation majorant witness: P_A(theta) = A*(cos(2*pi*theta) + 1/2)^2 on I = [0, 1/6) and {1/3, 2/3}
+    A_cancel = Fraction(10)
+    cos_at_0 = Fraction(1)
+    cos_at_sixth = Fraction(1, 2)
+    # On [0, 1/6], cos(2*pi*theta) decreases monotonically from 1 to 1/2, so (cos + 1/2)^2 >= 1 everywhere on I
+    pA_at_sixth = A_cancel * (cos_at_sixth + Fraction(1, 2)) ** 2
+    pA_at_0 = A_cancel * (cos_at_0 + Fraction(1, 2)) ** 2
+    pA_zero_mode = A_cancel * p_coeffs[0]
+    pA_nonzero_on_orb = A_cancel * h_at_third
+    _require(
+        pA_at_sixth == A_cancel and pA_at_0 > pA_at_sixth and pA_zero_mode == Fraction(15, 2)
+        and pA_nonzero_on_orb == Fraction(-15, 2) and pA_zero_mode + pA_nonzero_on_orb == Fraction(0),
+        "signed-cancel-maj",
+        f"pA_0={pA_zero_mode}, nz={pA_nonzero_on_orb}",
+    )
 
     # Minor 2: Exact Toeplitz determinant factorization det T_2(c, h) = (1/16)(4c - 1)(4c^2 + c - 2)
     # and strict PD at c = 3/5 > (sqrt(33)-1)/8 vs indefinite at c = 1/2
@@ -776,9 +938,11 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
             worst_err = sum(abs(v) * eps for v in P_scaled)
             _require(worst_err == abs(lam) * eps * Fraction(4 * T + 15), "hermite-rescale-err", f"k={k}, lam={lam}")
 
-    # Major 6 trivial compact nonnegative input h = P_0 on {T, ..., T+7} matches its own jets with compact support
+    # Major 6 & Minor 4 trivial compact nonnegative input h = P_0 on {40, ..., 47}:
+    # independently computed jets for P(40)=1, P(42)=2, P(44)=1 are (4, 168, 0, 0, 0, 0).
     P_triv = [Fraction(1), Fraction(0), Fraction(2), Fraction(0), Fraction(1), Fraction(0), Fraction(0), Fraction(0)]
-    _require(eval_jets(P_triv, 40) == eval_jets(P_triv, 40) and sum(P_triv) == Fraction(4), "hermite-triv", "h=P0 check failed")
+    expected_triv_jets = (Fraction(4), Fraction(168), Fraction(0), Fraction(0), Fraction(0), Fraction(0))
+    _require(eval_jets(P_triv, 40) == expected_triv_jets and sum(P_triv) == Fraction(4), "hermite-triv", f"got {eval_jets(P_triv, 40)}")
 
     # Verify adding positive annihilator q^(2) shifted to T preserves all 6 jets while increasing mass freely
     T_test = 40
@@ -796,10 +960,24 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
     for pos in (64, 128, 256, 512):
         h_minus[pos - 1] = 1
     _require(h_plus[:M_pref] == h_minus[:M_pref], "two-hist-pref", "32-bit prefix mismatch")
-    # Exact identity on prefix-factored word counts with T + d - 1 <= 32
+    # Exact identity on prefix-factored word counts with T + d - 1 <= 32, and depth-d splits with T + d <= 32
     for d in (1, 2, 3, 4):
         T_obs = M_pref - d + 1
         _require(word_counts(h_plus, T_obs, d) == word_counts(h_minus, T_obs, d), "two-hist-match", f"d={d}")
+    for d in (0, 1, 2, 3):
+        T_split = M_pref - d
+        e_p0 = collision_energy(word_counts(h_plus, T_split, d))
+        e_p1 = collision_energy(word_counts(h_plus, T_split, d + 1))
+        e_m0 = collision_energy(word_counts(h_minus, T_split, d))
+        e_m1 = collision_energy(word_counts(h_minus, T_split, d + 1))
+        _require(e_p0 == e_m0 and e_p1 == e_m1, "two-hist-split-match", f"d={d}, T={T_split}")
+    # Minor 2 counterexample: 000 vs 001 share M=2 bits and depth-1 counts at T=2, yet differ in depth-1 split (needs T+d=3)
+    s_000 = [0, 0, 0]
+    s_001 = [0, 0, 1]
+    _require(word_counts(s_000, 2, 1) == word_counts(s_001, 2, 1), "split-000-001-d1", "depth-1 counts differ")
+    n12_000 = collision_energy(word_counts(s_000, 2, 1)) - collision_energy(word_counts(s_000, 2, 2))
+    n12_001 = collision_energy(word_counts(s_001, 2, 1)) - collision_energy(word_counts(s_001, 2, 2))
+    _require(n12_000 == 0 and n12_001 == 2, "split-000-001-d12", f"got {n12_000} vs {n12_001}")
     for r in (0, 1, 2):
         m_plus = sum(h_plus[n] * ((n + 1) ** r) for n in range(M_pref))
         m_minus = sum(h_minus[n] * ((n + 1) ** r) for n in range(M_pref))
@@ -817,6 +995,8 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
     x_minus = dyadic_val(h_minus, 64)
     delta = abs(x_plus - x_minus)
     _require(Fraction(0) < delta < Fraction(1, 1 << M_pref), "two-hist-delta", f"delta={delta}")
+    # Zero character k = 0 has zero phase on both distinct dyadic reals x_plus != x_minus (always agrees identically)
+    _require(all(0 * (1 << n) * x_plus == Fraction(0) and 0 * (1 << n) * x_minus == Fraction(0) for n in range(5)), "two-hist-k0", "k=0 phase nonzero")
     # Jordan's inequality on (0, 1/2): 4*delta <= |e(x+) - e(x-)| = 2*sin(pi*delta) < 2*pi*delta < 2*pi*2^{-M}
     # Using exact rational bounds 314159/100000 < pi < 355/113:
     pi_lo = Fraction(314159, 100000)
@@ -831,11 +1011,11 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
     _require(v_plus_512 == 256 and v_minus_512 == 24, "two-hist-div", f"v+={v_plus_512}, v-={v_minus_512}")
 
     lines.append("CHECK4_C3_INTERPOLATION PASS")
-    lines.append(f"  fejer_riesz_opt c0*={p_coeffs[0]} dual_orbit={{1/3,2/3}} gap=0 toeplitz_pd_at_3/5 fejer_M10_shift={r_sup_ub}")
+    lines.append(f"  fejer_riesz_opt c0*={p_coeffs[0]} dual_orbit={{1/3,2/3}} gap=0 signed_cancel_A10_zero_mode={pA_zero_mode} toeplitz_pd_at_3/5 fejer_M10_shift={r_sup_ub}")
     lines.append(f"  two_measure_deg2_match cyclotomic_mod_Phi12=0 disc_A={disc_A} disc_B={disc_B}")
     lines.append(f"  discrete_annihilator_q2 mass={sum(q2)} jets_at_Gamma=0")
-    lines.append(f"  halfline_hermite_LP_strong_duality {' '.join(cond_records)} formula=4T+15 rescale_and_h=P0=EXACT")
-    lines.append(f"  two_history_32bit_match prefix_obs=IDENTICAL char_T1k1_err_in_(0,2pi*2^-32) T=512_V_chg={v_plus_512}_vs_{v_minus_512}")
+    lines.append(f"  halfline_hermite_LP_strong_duality {' '.join(cond_records)} formula=4T+15 rescale_and_h=P0_(4,168,0,0,0,0)=EXACT")
+    lines.append(f"  two_history_32bit_match prefix_and_split_obs=IDENTICAL split_000_001=0_vs_2 char_T1k1_err_in_(0,2pi*2^-32) T=512_V_chg={v_plus_512}_vs_{v_minus_512}")
     return lines
 
 
