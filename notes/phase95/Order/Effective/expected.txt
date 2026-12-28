@@ -1,0 +1,5 @@
+repair prefixes=32768 genuine=720 replacements=81920 pointer-probes=301399 bits-in=2150400 bits-out=1831272
+budget rows=20 scale=8388608 sum=1048575 remainder=1 shared=1048576 lists=1048575 starts=18,34,66,130,258,514
+finite-state orders=3 positions=4096 inverse-checks=8192
+finite trap natural-rank=7 swapped-rank=1 other-score=21/39
+rejected duplicate constant-budget repeated-shared-cost hard-coded-transfer
