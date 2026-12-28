@@ -1,0 +1,21 @@
+CHECK1_C1_CHAMPERNOWNE PASS
+  complete_widths_u=1..8 Phi_Ch(T_u)=1/2 exact V_chg(T_8)=896/1793
+  partial_widths_N<=T_7 max_|Phi|/N=5/62 at N=31
+  T_5=129 H=8 pair_divergence_and_signed_correlation_identities=EXACT
+  T_8=1793 eta_d=d=0:65025/6429698 d=1:2501/252298 d=2:3201/334490
+CHECK2_C1_LN2_STATE_DIAGNOSTIC PASS
+  certified_bits_0..15=1011000101110010 lcm_decay_2^60/L_60<10^-6
+  finite_prefix_T=60_ONLY V_chg=28 rho01=12/25 rho12=56/117
+CHECK3_C2_FIVE_CONTROLS PASS
+  ctrl1_prefix_collapse T=512 V_chg=24 rho12=366/7577
+  ctrl2_osc_epochs rho12_ep1=1/2 rho12_ep2=31/962 rho12_ep3=16159/33218
+  ctrl3_sturmian T=377 p(k)=k+1(k<=12) max_run_bits=2 V_chg=288 rho01=67104/142129 rho12=25632/75025 rho10_11=1428/14309
+  ctrl4_slow_base64 N=16 hits=15/16 D*_lb=13/16
+  ctrl5_scalar_vs_joint nonzero_Wronskian_m=-6..6\{0} Y_ternary_digits=022020
+CHECK4_C3_INTERPOLATION PASS
+  fejer_riesz_opt c0*=3/4 dual_orbit={1/3,2/3} gap=0
+  two_measure_deg2_match disc_A=1/3 disc_B=1/12
+  discrete_annihilator_q2 mass=1 jets_at_Gamma=0
+  halfline_hermite_LP_strong_duality T=4:mass=31 T=40:mass=175 T=100:mass=415 formula=4T+15
+  two_history_32bit_match T=28_obs=IDENTICAL T=512_V_chg=256_vs_24
+ALL_CHECKS_PASSED
