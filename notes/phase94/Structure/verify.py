@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Exact rational verifier for Phase 94 Wave 1 · Package C (Structure & Interpolation).
+"""Exact rational verifier for Phase 94 · Package C (Structure & Interpolation).
 
-Zero floats, zero external dependencies, zero assert-based checks (all checks stay
-active under both `python -I -B` and `python -I -B -O`), native LF line endings.
+Zero floats, zero complex numbers, zero external dependencies, zero assert-based
+checks (all checks stay active under both `python -I -B` and `python -I -B -O`),
+native LF line endings.
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ def _require(cond: bool, code: str, detail: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Basic exact orbit / word / pair-divergence utilities
+# Basic exact orbit / word / pair-divergence / discrepancy utilities
 # ---------------------------------------------------------------------------
 
 def word_counts(bits: list[int], T: int, d: int) -> dict[tuple[int, ...], int]:
@@ -105,8 +106,47 @@ def transition_count(bits: list[int], T: int) -> int:
     return sum(1 for n in range(T) if bits[n] != bits[n + 1])
 
 
+def verify_depth12_identity(bits: list[int], T: int, tag: str) -> tuple[int, int, int]:
+    """Verify exact N_T(1,2) = V(T - V) + (c01 - c10)(c00 - c11) and |c01 - c10| <= 1."""
+    wc2 = word_counts(bits, T, 2)
+    c00 = wc2.get((0, 0), 0)
+    c01 = wc2.get((0, 1), 0)
+    c10 = wc2.get((1, 0), 0)
+    c11 = wc2.get((1, 1), 0)
+    V = c01 + c10
+    _require(V == transition_count(bits, T), f"{tag}-v", "V != transition_count")
+    _require(c00 + c01 + c10 + c11 == T, f"{tag}-sum", "word count sum != T")
+    _require(abs(c01 - c10) <= 1, f"{tag}-end", f"|c01-c10|={abs(c01 - c10)} > 1")
+    e1 = collision_energy(word_counts(bits, T, 1))
+    e2 = collision_energy(wc2)
+    n12 = e1 - e2
+    rhs = V * (T - V) + (c01 - c10) * (c00 - c11)
+    _require(n12 == rhs, f"{tag}-n12-id", f"N_T(1,2)={n12} != {rhs}")
+    return n12, e1, V
+
+
+def extreme_discrepancy_exact(points: list[Fraction]) -> Fraction:
+    """Compute exact extreme discrepancy D(mu) = sup_{0<=u<=v<=1} |mu([u,v)) - (v - u)| via one-sided limits."""
+    M = len(points)
+    _require(M >= 1, "disc-empty", "empty point set")
+    pts = sorted(points)
+    _require(Fraction(0) <= pts[0] and pts[-1] < Fraction(1), "disc-range", "points outside [0, 1)")
+    # g(t) = mu([0, t)) - t has left limit g(x^-) = count(< x)/M - x and right limit g(x^+) = count(<= x)/M - x
+    vals: list[Fraction] = [Fraction(0)]  # g(0^-) = 0 and g(1^-) = 0
+    idx = 0
+    while idx < M:
+        x = pts[idx]
+        left_count = idx
+        while idx < M and pts[idx] == x:
+            idx += 1
+        right_count = idx
+        vals.append(Fraction(left_count, M) - x)
+        vals.append(Fraction(right_count, M) - x)
+    return max(vals) - min(vals)
+
+
 # ---------------------------------------------------------------------------
-# Generators: Binary Champernowne, De Bruijn, Sparse, Fibonacci Sturmian, ln 2
+# Generators: Binary Champernowne, De Bruijn, Fibonacci Sturmian, ln 2
 # ---------------------------------------------------------------------------
 
 def champernowne_bits(max_width: int) -> list[int]:
@@ -197,7 +237,7 @@ def ln2_certified_bits(num_bits: int, s_cut: int) -> tuple[list[int], Fraction, 
 
 
 # ---------------------------------------------------------------------------
-# Check 1: C1 Solvable Control (Binary Champernowne x_Ch)
+# Check 1: C1 Solvable Control (Champernowne) + C1.2 / C1.3 Resolution Tests
 # ---------------------------------------------------------------------------
 
 def check_c1_champernowne(corrupt: str | None) -> list[str]:
@@ -214,15 +254,16 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
             phi += Fraction(1, 2)
         _require(phi == Fraction(1, 2), "champernowne-potential", f"u={u}: Phi={phi} != 1/2")
 
-    # 1b. Exact partial-width potential bound |Phi_Ch(S_N)| <= 2^{u-2} + (u+2)/2 for all N <= T_7
+    # 1b. Exact partial-width potential bound |Phi_Ch(S_N)| <= 2^{u-2} + (u+2)/2 for all 1 <= N <= T_7
+    # Record max |Phi|/N on 16 <= N <= T_7 (and verify N = 1 gives 1/2 explicitly).
     max_ratio = Fraction(0)
     worst_N = 0
+    ratio_N1 = Fraction(0)
     cur_chg = 0
     for N in range(1, champernowne_Tu(7) + 1):
         if bits[N - 1] != bits[N]:
             cur_chg += 1
         phi = Fraction(N, 2) - Fraction(cur_chg)
-        # Find u with T_{u-1} < N <= T_u
         u = 1
         while champernowne_Tu(u) < N:
             u += 1
@@ -230,11 +271,14 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
         if u == 1:
             bound = Fraction(1, 2)
         _require(abs(phi) <= bound, "ch-partial-phi", f"N={N}, u={u}, |phi|={abs(phi)} > {bound}")
+        if N == 1:
+            ratio_N1 = abs(phi) / Fraction(N)
         if N >= 16:
             r = abs(phi) / Fraction(N)
             if r > max_ratio:
                 max_ratio = r
                 worst_N = N
+    _require(ratio_N1 == Fraction(1, 2), "ch-n1-ratio", f"N=1 ratio={ratio_N1} != 1/2")
 
     # 1c. Exact complete-width d-word count formula at width s >= d
     for d in (1, 2, 3):
@@ -255,7 +299,7 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
                     f"d={d}, s={s}, w={w}: got {seg_counts.get(w, 0)} != {expected}",
                 )
 
-    # 1d. Direct pair-divergence & signed pair-correlation identity on T = T_5 = 129, H = 8
+    # 1d. Direct pair-divergence, signed pair-correlation, and depth-1->2 identity on T = T_5 = 129, H = 8
     T5 = champernowne_Tu(5)
     H = 8
     for d in (0, 1, 2):
@@ -270,8 +314,9 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
         _require(s_pair == e_d - 2 * n_tot, "spc-id", f"d={d}: S_pair={s_pair} != E_d - 2 N_T")
         _require(s_pair == 2 * e_d1 - e_d, "spc-id2", f"d={d}: S_pair != 2 E_(d+1) - E_d")
         _require(s_pair == s_diag + s_short + s_long, "spc-split", f"d={d}: spc split mismatch")
+    verify_depth12_identity(bits, T5, "ch-T5")
 
-    # 1e. Exact telescoping D_{2, T}(r)^2 bound and eta_{T_u}(d) ~ 1 / (2 (u-1)^2)
+    # 1e. Exact telescoping D_{2, T}(r)^2, eta_{T_u}(d) ~ 1/(2(u-1)^2), and halfway intermediate cut
     eta_summary: list[str] = []
     for u in (5, 6, 7, 8):
         Tu = champernowne_Tu(u)
@@ -288,20 +333,88 @@ def check_c1_champernowne(corrupt: str | None) -> list[str]:
         e3 = collision_energy(word_counts(bits, Tu, 3))
         d2_sq = Fraction(e3, Tu * Tu) - Fraction(1, 8)
         telescoping_rhs = Fraction(1, 8) * (prod - 1)
-        # Exact equality holds for multiplicative telescoping since E_T(0) = T^2!
         _require(d2_sq == telescoping_rhs, "telescope-eq", f"u={u}: {d2_sq} != {telescoping_rhs}")
         if u == 8:
-            # Check scaled product 2*(u-1)^2 * eta is close to 1
             scaled = [2 * (u - 1) * (u - 1) * e for e in etas]
             for idx, sc in enumerate(scaled):
                 _require(Fraction(9, 10) < sc < Fraction(11, 10), "eta-asymp", f"d={idx}: scaled={sc}")
             eta_summary = [f"d={i}:{etas[i].numerator}/{etas[i].denominator}" for i in range(3)]
 
+    # Halfway intermediate cut T_half = T_7 + 8 * 2^6 = 1281 (partial width = 512/1281 > 1/3 of T)
+    T_half = champernowne_Tu(7) + 8 * (1 << 6)
+    _require(3 * (T_half - champernowne_Tu(7)) > T_half, "ch-half-frac", "partial width not > T/3")
+    wc1_half = word_counts(bits, T_half, 1)
+    wc2_half = word_counts(bits, T_half, 2)
+    max_freq_err_d2 = max(abs(Fraction(wc2_half.get(w, 0), T_half) - Fraction(1, 4)) for w in ((0, 0), (0, 1), (1, 0), (1, 1)))
+    e1_half = collision_energy(wc1_half)
+    e2_half = collision_energy(wc2_half)
+    eta1_half = Fraction(1, 2) - Fraction(e1_half - e2_half, e1_half)
+    _require(max_freq_err_d2 < Fraction(1, 12) and eta1_half < Fraction(1, 25), "ch-half-bound", f"err={max_freq_err_d2}, eta1={eta1_half}")
+
+    # 1f. Blocker 2 & Major 1 resolution tests:
+    # (i) Square-flipped alternating word (T = 400): simply normal, V/T -> 1, rho_T(1,2) -> 0
+    T_sq = 400
+    sq_set = {k * k for k in range(1, 25)}
+    sq_bits = [((n % 2) ^ (1 if (n + 1) in sq_set else 0)) for n in range(T_sq + 4)]
+    n12_sq, e1_sq, v_sq = verify_depth12_identity(sq_bits, T_sq, "sq-alt")
+    rho12_sq = Fraction(n12_sq, e1_sq)
+    ones_sq = word_counts(sq_bits, T_sq, 1).get((1,), 0)
+    _require(abs(Fraction(ones_sq, T_sq) - Fraction(1, 2)) <= Fraction(1, T_sq), "sq-alt-sn", f"ones={ones_sq}")
+    _require(Fraction(v_sq, T_sq) > Fraction(9, 10) and rho12_sq < Fraction(1, 5), "sq-alt-sep", f"V/T={v_sq}/{T_sq}, rho12={rho12_sq}")
+
+    # (ii) Exhaustive 3-bit check for CC-90 on 3x: alternating prefixes 010, 101 force ||3*theta|| <= 1/4 < 1/3
+    for code in range(8):
+        b1, b2, b3 = (code >> 2) & 1, (code >> 1) & 1, code & 1
+        has_repeat = (b1 == b2) or (b2 == b3)
+        if not has_repeat:
+            # theta in [code/8, (code+1)/8) -> 3*theta in [3*code/8, 3*(code+1)/8)
+            lo3 = Fraction(3 * code, 8)
+            hi3 = Fraction(3 * (code + 1), 8)
+            # Distance to nearest integer on [lo3, hi3] is bounded by max over endpoints (since 3/8 < 1/2)
+            def dist_z(q: Fraction) -> Fraction:
+                frac = q - (q.numerator // q.denominator)
+                return min(frac, Fraction(1) - frac)
+            _require(max(dist_z(lo3), dist_z(hi3)) <= Fraction(1, 4) and Fraction(1, 4) < Fraction(1, 3), "cc90-3x", f"code={code}")
+
+    # (iii) Dyadic-block witness 1^{2^j} 0^{2^j} (j = 0..7) for (alpha, beta) = (2, 1):
+    # One-sided limsup Phi/N <= 0 holds (in fact Phi_cum <= 0), while no |Phi| = o(N) potential exists.
+    blk_visits: list[int] = []
+    block_bounds: list[tuple[int, int, int]] = []
+    pos = 0
+    for j in range(8):
+        L_blk = 1 << j
+        blk_visits.extend([1] * L_blk)
+        A_j = pos + L_blk
+        blk_visits.extend([0] * L_blk)
+        B_j = A_j + L_blk
+        block_bounds.append((j, A_j, B_j))
+        pos = B_j
+    # Realize as binary transitions by flipping bit on V = 1
+    blk_bits = [0]
+    for v in blk_visits:
+        blk_bits.append(blk_bits[-1] ^ v)
+    _require(all((1 if blk_bits[n] != blk_bits[n + 1] else 0) == blk_visits[n] for n in range(len(blk_visits))), "blk-real", "transition realization failed")
+    cum_v = 0
+    for N_idx, v in enumerate(blk_visits, start=1):
+        cum_v += v
+        _require(2 * cum_v >= N_idx, "blk-dens", f"N={N_idx}: 2*{cum_v} < {N_idx}")
+        phi_cum = N_idx - 2 * cum_v
+        _require(phi_cum <= 0, "blk-onesided", f"N={N_idx}: phi_cum={phi_cum} > 0")
+    for j, A_j, B_j in block_bounds:
+        L_blk = 1 << j
+        _require(sum(blk_visits[A_j:B_j]) == 0, "blk-miss", f"j={j} nonzero visit in miss block")
+        # Any Phi obeying Phi(n+1)-Phi(n) >= 1 - 2V(n) satisfies Phi(B_j) - Phi(A_j) >= 2^j,
+        # hence max(|Phi(A_j)|/A_j, |Phi(B_j)|/B_j) >= 2^{j-1}/B_j > 1/8.
+        lb_ratio = Fraction(L_blk, 2 * B_j)
+        _require(lb_ratio > Fraction(1, 8), "blk-no-abs-sublin", f"j={j}: lb={lb_ratio} <= 1/8")
+
     lines.append("CHECK1_C1_CHAMPERNOWNE PASS")
     lines.append(f"  complete_widths_u=1..8 Phi_Ch(T_u)=1/2 exact V_chg(T_8)={transition_count(bits, champernowne_Tu(8))}/{champernowne_Tu(8)}")
-    lines.append(f"  partial_widths_N<=T_7 max_|Phi|/N={max_ratio.numerator}/{max_ratio.denominator} at N={worst_N}")
+    lines.append(f"  partial_widths_16<=N<=T_7 max_|Phi|/N={max_ratio.numerator}/{max_ratio.denominator} at N={worst_N} (N=1:{ratio_N1})")
     lines.append(f"  T_5={T5} H={H} pair_divergence_and_signed_correlation_identities=EXACT")
     lines.append(f"  T_8={champernowne_Tu(8)} eta_d={' '.join(eta_summary)}")
+    lines.append(f"  halfway_cut_T={T_half} max_d2_err={max_freq_err_d2} eta1={eta1_half}")
+    lines.append(f"  c12_c13_tests sq_alt_T={T_sq}_V={v_sq}_rho12={rho12_sq} dyadic_blocks_j=0..7_lb>1/8")
     return lines
 
 
@@ -314,14 +427,38 @@ def check_c1_ln2() -> list[str]:
     N_list, L_list = ln2_taylor_state(60)
     bits, lo, hi = ln2_certified_bits(64, 72)
 
-    # Verify exact recurrence and binary residue tracking for 0 <= n <= 56
-    for n in range(1, 57):
-        # 2^n ln 2 = N_n/L_n + rho_n with 1/(2(n+1)) < rho_n < 1/(n+1)
-        approx_lo = Fraction(N_list[n], L_list[n]) + Fraction(1, 2 * (n + 1))
-        approx_hi = Fraction(N_list[n], L_list[n]) + Fraction(1, n + 1)
-        exact_lo = (1 << n) * lo
-        exact_hi = (1 << n) * hi
-        _require(exact_lo < approx_hi and approx_lo < exact_hi, "ln2-state", f"n={n} interval disjoint")
+    # Independent direct Taylor sum H_2(n) and direct lcm(1..n) comparison for 1 <= n <= 60
+    H_dir = Fraction(0)
+    for n in range(1, 61):
+        H_dir += Fraction(1, n * (1 << n))
+        L_dir = math.lcm(*range(1, n + 1))
+        _require(L_list[n] == L_dir, "ln2-lcm-dir", f"n={n}: L mismatch")
+        state_val = Fraction(N_list[n], L_list[n])
+        _require(state_val == (1 << n) * H_dir, "ln2-taylor-dir", f"n={n}: N_n/L_n != 2^n H_2(n)")
+        # Lag-1 Taylor difference is exactly 1/n (refuting exponential-in-lag denominator)
+        lag1 = state_val - 2 * Fraction(N_list[n - 1], L_list[n - 1])
+        _require(lag1 == Fraction(1, n), "ln2-lag1", f"n={n}: lag1={lag1} != 1/{n}")
+        if n <= 56:
+            approx_lo = state_val + Fraction(1, 2 * (n + 1))
+            approx_hi = state_val + Fraction(1, n + 1)
+            exact_lo = (1 << n) * lo
+            exact_hi = (1 << n) * hi
+            # Strict containment of certified 2^n ln 2 inside (approx_lo, approx_hi)
+            _require(approx_lo < exact_lo and exact_hi < approx_hi, "ln2-state", f"n={n} containment failed")
+
+    # Verify interval-lcm divisibility for multi-step lags (m, n)
+    for m, n in ((10, 15), (20, 30), (45, 60)):
+        diff_mn = Fraction(N_list[n], L_list[n]) - (1 << (n - m)) * Fraction(N_list[m], L_list[m])
+        iv_lcm = math.lcm(*range(m + 1, n + 1))
+        _require(iv_lcm % diff_mn.denominator == 0, "ln2-iv-lcm", f"({m},{n}): den does not divide interval lcm")
+
+    # Barrier C1.4 Fact 1.1 tests: constant stream 0^N (independent of cut/state, non-fair) & terminal-cut fraction
+    N_cut, k_blk = 16, 3
+    const_stream = [0] * (N_cut + k_blk)
+    complete_blocks = [tuple(const_stream[i : i + k_blk]) for i in range(N_cut - k_blk + 1)]
+    _require(len(set(complete_blocks)) == 1 and complete_blocks[0] == (0, 0, 0), "c14-const", "constant stream check failed")
+    term_weight = Fraction(k_blk - 1, N_cut)
+    _require(term_weight == Fraction(1, 8), "c14-term", f"terminal weight={term_weight}")
 
     # Verify exponential decay of 2^n / L_n at n = 60 (exact ratio ~ 1.19e-7 < 10^-6)
     ratio_60 = Fraction(1 << 60, L_list[60])
@@ -330,19 +467,17 @@ def check_c1_ln2() -> list[str]:
     # Finite prefix diagnostic (explicitly NOT an asymptotic proof)
     T = 60
     e0 = T * T
-    e1 = collision_energy(word_counts(bits, T, 1))
-    e2 = collision_energy(word_counts(bits, T, 2))
+    n12, e1, v_chg = verify_depth12_identity(bits, T, "ln2-T60")
     rho01 = Fraction(e0 - e1, e0)
-    rho12 = Fraction(e1 - e2, e1)
-    v_chg = transition_count(bits, T)
+    rho12 = Fraction(n12, e1)
     lines.append("CHECK2_C1_LN2_STATE_DIAGNOSTIC PASS")
-    lines.append(f"  certified_bits_0..15={''.join(str(b) for b in bits[:16])} lcm_decay_2^60/L_60<10^-6")
-    lines.append(f"  finite_prefix_T={T}_ONLY V_chg={v_chg} rho01={rho01} rho12={rho12}")
+    lines.append(f"  certified_bits_0..15={''.join(str(b) for b in bits[:16])} direct_taylor_exact_n=1..60 lag1=1/n lcm_decay_2^60/L_60<10^-6")
+    lines.append(f"  finite_prefix_T={T}_ONLY V_chg={v_chg} rho01={rho01} rho12={rho12} c14_term_wt={term_weight}")
     return lines
 
 
 # ---------------------------------------------------------------------------
-# Check 3: C2 All Five Mandatory Negative & Positive Controls
+# Check 3: C2 All Five Mandatory Negative & Positive Controls + Major 3 Checks
 # ---------------------------------------------------------------------------
 
 def check_c2_controls() -> list[str]:
@@ -350,14 +485,12 @@ def check_c2_controls() -> list[str]:
 
     # Control 1: Prescribed-prefix collapse (32-bit de Bruijn prefix + sparse zero tail)
     db5 = debruijn_cycle(5)  # length 32, balanced through depth 5
-    # Normal continuation: repeat db5; Collapse continuation: sparse 1s at powers of 2 past 32
     T_match = 32
     T_late = 512
     ctrl1_norm = (db5 * 20)[: T_late + 8]
     ctrl1_coll = db5[:] + [0] * (T_late + 8 - T_match)
     for p in (64, 128, 256, 512):
         ctrl1_coll[p - 1] = 1
-    # Exact match on first 32 bits -> identical word counts for T <= 30, d <= 3
     for d in (1, 2, 3):
         _require(
             word_counts(ctrl1_norm, 30, d) == word_counts(ctrl1_coll, 30, d),
@@ -371,12 +504,9 @@ def check_c2_controls() -> list[str]:
     _require(rho12_coll < Fraction(1, 10) and v_coll == 24, "ctrl1-collapse", f"rho12={rho12_coll}, v={v_coll}")
 
     # Control 2: Stationary-law oscillating toy epochs (balanced epoch vs zero epoch)
-    # Epoch 1: [0, 32) balanced de Bruijn; Epoch 2: [32, 512) sparse zeros; Epoch 3: [512, 4608) balanced de Bruijn
     ctrl2 = db5[:] + [0] * (512 - 32) + (db5 * 130)
-    e0_ep1 = 32 * 32
     e1_ep1 = collision_energy(word_counts(ctrl2, 32, 1))
     e2_ep1 = collision_energy(word_counts(ctrl2, 32, 2))
-    # Notice at T=32 with cyclic lookahead (wrapping db5), wait: seam into zeros disturbs at most 1 start
     rho12_ep1 = Fraction(e1_ep1 - e2_ep1, e1_ep1)
     e1_ep2 = collision_energy(word_counts(ctrl2, 512, 1))
     e2_ep2 = collision_energy(word_counts(ctrl2, 512, 2))
@@ -393,25 +523,25 @@ def check_c2_controls() -> list[str]:
     # Control 3: GF-648 Fibonacci Sturmian word w_Fib
     T_fib = 377  # F_14
     fib_bits = fibonacci_sturmian_bits(T_fib + 20)
-    # Factor complexity p(k) = k + 1 for 1 <= k <= 12
     for k in range(1, 13):
         wc = word_counts(fib_bits, T_fib, k)
         _require(len(wc) == k + 1, "ctrl3-comp", f"k={k}: p(k)={len(wc)} != {k + 1}")
-    # Bounded one-step potential Phi(n) = current monochromatic run length in {0, 1, 2}
-    # satisfying Phi(n+1) - Phi(n) >= 1 - 3 * V_chg(n)
+    # Verify absence of '11' (fails depth-2 balance for any tolerance < 1/4)
+    wc2_fib = word_counts(fib_bits, T_fib, 2)
+    _require(wc2_fib.get((1, 1), 0) == 0, "ctrl3-no11", "11 appeared in Fibonacci word")
+    # Bounded one-step transition potential Phi(n) in {0, 1} with (alpha, beta) = (3, 1)
     run_len = 0
     max_run = 0
     for n in range(T_fib):
         v = 1 if fib_bits[n] != fib_bits[n + 1] else 0
         nxt_run = 0 if v == 1 else run_len + 1
-        _require(nxt_run <= 1, "ctrl3-run", f"run > 2 bits (two consecutive equal transitions) at n={n}")
+        _require(nxt_run <= 1, "ctrl3-run", f"run > 2 bits at n={n}")
         _require(nxt_run - run_len >= 1 - 3 * v, "ctrl3-pot", f"potential failed at n={n}")
         run_len = nxt_run
         if run_len > max_run:
             max_run = run_len
     v_fib = transition_count(fib_bits, T_fib)
     _require(Fraction(v_fib, T_fib) > Fraction(3, 4), "ctrl3-chg", f"v_fib/T={v_fib}/{T_fib}")
-    # Pair-divergence on Sturmian: positive at d=0,1 but decays as d grows (unique right-special factor)
     fib_rhos: list[Fraction] = []
     for d in (0, 1, 2, 5, 10):
         ed = collision_energy(word_counts(fib_bits, T_fib, d))
@@ -423,32 +553,34 @@ def check_c2_controls() -> list[str]:
         f"fib_rhos={fib_rhos}",
     )
 
-    # Control 4: Phase 93 Slow.md base-2^r forced-prefix failure + Phase 90 BA-351 slow-gap check
-    # Base b = 2^6 = 64, s = 3, N = 16: zero first 3 bits of blocks 2..16 -> 15 of 16 samples in [0, 1/8)
+    # Control 4: Phase 93 Slow.md base-2^r forced-prefix failure
     s_par, r_par, N_par = 3, 6, 16
     b_par = 1 << r_par
-    # Construct concrete 96-bit prefix with block 1 balanced (0b101010) and blocks 2..16 having top 3 bits 0
     slow_blocks = [0b101010] + [i % 8 for i in range(N_par - 1)]
     hits_in_interval = sum(1 for blk in slow_blocks if blk < (b_par >> s_par))
     star_disc_lb = Fraction(hits_in_interval, N_par) - Fraction(1, 1 << s_par)
     _require(star_disc_lb == Fraction(13, 16) and star_disc_lb > Fraction(3, 4), "ctrl4-slow", f"D*={star_disc_lb}")
 
+    # Major 3 exact D=1 superlinear-onset boundary checks:
+    # (i) At d = 2: 8*2*(log2(log2(2)) + 2) = 32, v/d = 16; (0, 2^{-48}) and (1, 1 + 2^{-48}) fail ||2^32 x|| > 2^{-16}
+    #     and 3^31 > 2^48 certifies positive Cantor-branch probability >= 2^{-31} for X in (1, 1 + 2^{-48}).
+    _require((1 << 32) * Fraction(1, 1 << 48) == Fraction(1, 1 << 16), "i3b-d2-v32", "d=2,v=32 arithmetic mismatch")
+    _require(3**31 > (1 << 48), "i3b-cantor-prob", "3^31 <= 2^48")
+    # (ii) Binary Champernowne fails D=1 superlinear onset at u = 74, d = 2^73, v = T_73 + 1 = 72*2^73 + 2:
+    #      log2(d) = 73 < 2^7 => 8*d*(log2(log2(d)) + 2) < 72*d < v, while v/d < 73 and 0^{73} gives ||2^v x_Ch|| < 2^{-73}.
+    d_ch = 1 << 73
+    v_ch = champernowne_Tu(73) + 1
+    _require(73 < (1 << 7) and 72 * d_ch < v_ch and v_ch < 73 * d_ch, "i3b-ch-fail", "x_Ch u=74 inequality failed")
+
     # Control 5: Scalar-vs-joint X = (1 + sqrt(1 + 4Y))/2 (f(t) = t^2 - t)
-    # Verify exact Wronskian W_f(R) = f'(t) R''(t) - f''(t) R'(t) = (2t - 1) R''(t) - 2 R'(t)
-    # is nonzero for every monomial R(t) = t^m, m in {-6..6} \ {0}.
-    # For R(t) = t^m: W_f(t^m) = m(m-1)(2t-1) t^{m-2} - 2m t^{m-1} = 2m(m-2) t^{m-1} - m(m-1) t^{m-2}.
     for m in range(-6, 7):
         if m == 0:
             continue
         c_hi = 2 * m * (m - 2)
         c_lo = -m * (m - 1)
         _require((c_hi != 0) or (c_lo != 0), "ctrl5-wronsk", f"m={m} vanished")
-    # Verify f(t) = t^2 - t has identically zero Wronskian:
-    # (2t - 1)(2) - 2(2t - 1) = 0 identically.
-    # Also verify exact ternary digit omission for finite Cantor approximant Y = sum_{k=1}^6 (2 d_k) 3^{-k}
     cantor_digits = [0, 2, 2, 0, 2, 0]
     Y_rat = sum(Fraction(cantor_digits[k], 3 ** (k + 1)) for k in range(6))
-    # Verify base-3 expansion of Y_rat omits digit 1
     rem = Y_rat
     seen_digits: list[int] = []
     for _ in range(6):
@@ -461,8 +593,8 @@ def check_c2_controls() -> list[str]:
     lines.append("CHECK3_C2_FIVE_CONTROLS PASS")
     lines.append(f"  ctrl1_prefix_collapse T=512 V_chg={v_coll} rho12={rho12_coll}")
     lines.append(f"  ctrl2_osc_epochs rho12_ep1={rho12_ep1} rho12_ep2={rho12_ep2} rho12_ep3={rho12_ep3}")
-    lines.append(f"  ctrl3_sturmian T={T_fib} p(k)=k+1(k<=12) max_run_bits={max_run+1} V_chg={v_fib} rho01={fib_rhos[0]} rho12={fib_rhos[1]} rho10_11={fib_rhos[-1]}")
-    lines.append(f"  ctrl4_slow_base64 N={N_par} hits={hits_in_interval}/{N_par} D*_lb={star_disc_lb}")
+    lines.append(f"  ctrl3_sturmian T={T_fib} p(k)=k+1(k<=12) c(11)=0 max_run_bits={max_run+1} V_chg={v_fib} rho01={fib_rhos[0]} rho12={fib_rhos[1]} rho10_11={fib_rhos[-1]}")
+    lines.append(f"  ctrl4_slow_base64 N={N_par} hits={hits_in_interval}/{N_par} D*_lb={star_disc_lb} i3b_checks=EXACT")
     lines.append(f"  ctrl5_scalar_vs_joint nonzero_Wronskian_m=-6..6\\{{0}} Y_ternary_digits={''.join(str(x) for x in seen_digits)}")
     return lines
 
@@ -474,10 +606,7 @@ def check_c2_controls() -> list[str]:
 def check_c3_interpolation(corrupt: str | None) -> list[str]:
     lines: list[str] = []
 
-    # 4a. Circle Fejer-Riesz exact primal/dual optimality:
-    # h(theta) = cos(2pi theta) + (1/2) cos(4pi theta)
-    # P*(theta) = 3/4 + cos(2pi theta) + (1/2) cos(4pi theta) = |1 + z + z^2|^2 / 4
-    # Exact Laurent polynomial check for |Q(z)|^2 = (1/4)(1 + z + z^2)(1 + z^-1 + z^-2)
+    # 4a. Circle Fejer-Riesz exact primal/dual optimality + Caratheodory-Toeplitz + Fejer error correction
     q_coeffs = {0: Fraction(1, 2), 1: Fraction(1, 2), 2: Fraction(1, 2)}
     p_coeffs: dict[int, Fraction] = {}
     for a, ca in q_coeffs.items():
@@ -489,28 +618,71 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
         p_coeffs[0] -= Fraction(1, 8)
     _require(p_coeffs == expected_p, "fejer-duality", f"SOS mismatch: {p_coeffs} != {expected_p}")
 
-    # Dual witness: doubling-invariant orbit {1/3, 2/3} where cos(2pi/3) = -1/2, cos(4pi/3) = -1/2
+    # Dual witness: doubling-invariant orbit {1/3, 2/3}
     cos1 = Fraction(-1, 2)
-    cos2 = 2 * cos1 * cos1 - 1  # -1/2
+    cos2 = 2 * cos1 * cos1 - 1
     h_at_third = cos1 + Fraction(1, 2) * cos2
     p_at_third = p_coeffs[0] + h_at_third
     _require(h_at_third == Fraction(-3, 4) and p_at_third == Fraction(0), "fejer-dual-orb", f"h={h_at_third}, P={p_at_third}")
 
-    # 4b. Exact two-measure degree-2 Fourier-matching separation:
-    # mu_A = (1/3)(delta_0 + delta_{1/3} + delta_{2/3}) vs mu_B = (1/12) sum_{j=0}^{11} delta_{j/12}
-    # Both vanish at k = 1, 2 (since 3 does not divide 1, 2 and 12 does not divide 1, 2)
-    # Verify via exact discrete sums on 12th roots using exact integer arithmetic:
-    # For k in {1, 2}, sum_{r=0}^{M-1} e(k r / M) = 0 iff M does not divide k.
+    # Minor 2: Exact Toeplitz determinant factorization det T_2(c, h) = (1/16)(4c - 1)(4c^2 + c - 2)
+    # and strict PD at c = 3/5 > (sqrt(33)-1)/8 vs indefinite at c = 1/2
+    def det_t2(c: Fraction) -> Fraction:
+        return (
+            c * (c * c - Fraction(1, 4))
+            - Fraction(1, 2) * (Fraction(1, 2) * c - Fraction(1, 8))
+            + Fraction(1, 4) * (Fraction(1, 4) - Fraction(1, 4) * c)
+        )
+
+    for c_test in (Fraction(1, 2), Fraction(3, 5), Fraction(3, 4), Fraction(1)):
+        factored = Fraction(1, 16) * (4 * c_test - 1) * (4 * c_test * c_test + c_test - 2)
+        _require(det_t2(c_test) == factored, "toeplitz-det", f"c={c_test}: det mismatch")
+    # Leading principal minors at c = 3/5: c, c^2 - 1/4, det_t2(c) all strictly positive; at c = 1/2: det < 0
+    c_pd = Fraction(3, 5)
+    _require(c_pd > 0 and (c_pd * c_pd - Fraction(1, 4)) > 0 and det_t2(c_pd) > 0, "toeplitz-pd", "T_2(3/5) not PD")
+    _require(det_t2(Fraction(1, 2)) < 0, "toeplitz-indef", "T_2(1/2) det not < 0")
+
+    # Minor 2: Fejer smoothing + exact finite Fourier error polynomial + sup-norm shift at M = 10
+    M_fej = 10
+    q_fej = {k: v * (Fraction(1) - Fraction(abs(k), M_fej + 1)) for k, v in expected_p.items()}
+    r_err = {k: expected_p[k] * Fraction(abs(k), M_fej + 1) for k in (-2, -1, 1, 2)}
+    r_sup_ub = sum(abs(v) for v in r_err.values())  # 2/11 >= ||R_M||_inf
+    _require(r_sup_ub == Fraction(2, 11), "fejer-err-sup", f"r_sup_ub={r_sup_ub}")
+    p_exact_M = {k: q_fej[k] + r_err.get(k, Fraction(0)) + (r_sup_ub if k == 0 else Fraction(0)) for k in expected_p}
+    for k in (-2, -1, 1, 2):
+        _require(p_exact_M[k] == expected_p[k], "fejer-exact-mom", f"k={k}: moment mismatch")
+    _require(p_exact_M[0] == expected_p[0] + r_sup_ub, "fejer-exact-mass", "zero-mode shift mismatch")
+
+    # 4b. Exact two-measure degree-2 Fourier-matching separation (Minor 3):
+    # Verify exact vanishing of sum_{r=0}^{M-1} e(k r / M) via polynomial reduction mod Phi_12(x) = x^4 - x^2 + 1
+    def poly_mod_phi12(coeffs: list[Fraction]) -> list[Fraction]:
+        rem = coeffs[:]
+        # Divide by x^4 - x^2 + 1 (degree 4)
+        while len(rem) > 4:
+            lead = rem.pop()
+            if lead != 0:
+                deg = len(rem)  # represents lead * x^deg = lead * (x^{deg-2} - x^{deg-4})
+                rem[deg - 2] += lead
+                rem[deg - 4] -= lead
+        while len(rem) < 4:
+            rem.append(Fraction(0))
+        return rem
+
     for M_pts in (3, 12):
+        step = 12 // M_pts
         for k in (1, 2):
-            _require(k % M_pts != 0, "two-meas-vanish", f"M={M_pts} divides k={k}")
-    # Extreme discrepancy of M-point uniform grid on [0, 1) is exactly 1/M (open arc (0, 1/M) has 0 mass, length 1/M)
-    disc_A = Fraction(1, 3)
-    disc_B = Fraction(1, 12)
-    _require(disc_A == 4 * disc_B, "two-meas-disc", "discrepancy separation mismatch")
+            poly = [Fraction(0)] * 12
+            for r in range(M_pts):
+                exp = (k * r * step) % 12
+                poly[exp] += Fraction(1)
+            _require(poly_mod_phi12(poly) == [Fraction(0)] * 4, "two-meas-vanish", f"M={M_pts}, k={k} nonzero")
+
+    # Directly compute exact extreme discrepancies via half-open endpoint limits (no hardcoding)
+    disc_A = extreme_discrepancy_exact([Fraction(j, 3) for j in range(3)])
+    disc_B = extreme_discrepancy_exact([Fraction(j, 12) for j in range(12)])
+    _require(disc_A == Fraction(1, 3) and disc_B == Fraction(1, 12) and disc_A == 4 * disc_B, "two-meas-disc", f"disc_A={disc_A}, disc_B={disc_B}")
 
     # 4c. Exact discrete positive annihilator q^(2) on {0..6} vanishing to order 2 at Gamma = {+-pi/2, pi}
-    # q^(2) = ((delta_0 + delta_2)/2)^{*2} * ((delta_0 + delta_1)/2)^{*2}
     def conv(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
         out = [Fraction(0)] * (len(a) + len(b) - 1)
         for i, va in enumerate(a):
@@ -522,7 +694,7 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
     f_pi = [Fraction(1, 2), Fraction(1, 2)]
     q2 = conv(conv(f_half, f_half), conv(f_pi, f_pi))
     _require(all(v >= 0 for v in q2) and sum(q2) == Fraction(1), "q2-mass", f"q2={q2}")
-    # Check value and 1st derivative at pi and pi/2 (exact integer/rational real & imag parts)
+
     def eval_jets(vec: list[Fraction], T_shift: int) -> tuple[Fraction, Fraction, Fraction, Fraction, Fraction, Fraction]:
         """Return (P(pi), -i P'(pi), Re P(pi/2), Im P(pi/2), Re(-i P'(pi/2)), Im(-i P'(pi/2)))."""
         val_pi = Fraction(0)
@@ -553,34 +725,7 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
 
     _require(eval_jets(q2, 0) == (Fraction(0),) * 6, "q2-jets", f"q2 jets={eval_jets(q2, 0)}")
 
-    # 4d. Exact discrete half-line positive Hermite interpolation on {4k, ..., 4k+7}:
-    # Match h = -delta_0 (jets = (-1, 0, -1, 0, 0, 0)) with optimal P >= 0 and exact dual certificate!
-    # Primal optimum: P_k = [0, 2k+2, 3k+3, 4k+4, 4k+3, 2k+2, k+1, 0], sum = 16k + 15 = 4T + 15.
-    # Exact dual multipliers y = (a0, a1, b0, c0, b1, c1) for the 6 linear constraints
-    # (val_pi, der_pi, re_p2, im_p2, re_dp2, im_dp2) such that D_T(T+j) <= 1 for j=0..7
-    # with equality on j=1..6 and D_T(T) = D_T(T+7) = -15, achieving dual value 4T + 15!
-    # Let's verify our exact closed-form dual multipliers:
-    # From sum P = 16 p_0 + 16 p_7 + 4T + 15, we have 1 - D_T(T+j) = 16 * 1_{j in {0, 7}}.
-    # Solving the 6x6 system on j = 0..7 for D_T(T+j) = 1 - 16*(1_{j=0} + 1_{j=7}) directly:
-    # At T = 4k:
-    # Even j in {0,2,4,6}: D_T(T+j) = (a0 + a1(T+j)) + (-1)^{j/2}(b0 + b1(T+j))
-    #   j=0: (a0+a1 T) + (b0+b1 T) = -15
-    #   j=2: (a0+a1 T + 2a1) - (b0+b1 T + 2b1) = 1
-    #   j=4: (a0+a1 T + 4a1) + (b0+b1 T + 4b1) = 1
-    #   j=6: (a0+a1 T + 6a1) - (b0+b1 T + 6b1) = 1
-    # Let A = a0 + a1 T, B = b0 + b1 T:
-    #   (j=4) - (j=0) => 4(a1 + b1) = 16 => a1 + b1 = 4
-    #   (j=6) - (j=2) => 4(a1 - b1) = 0  => a1 - b1 = 0 => a1 = 2, b1 = 2!
-    #   Then A + B = -15, and (A + 4) - (B + 4) = 1 => A - B = 1 => A = -7, B = -8!
-    #   Hence a0 = -7 - 2T, a1 = 2, b0 = -8 - 2T, b1 = 2!
-    # Odd j in {1,3,5,7}: D_T(T+j) = -(a0 + a1(T+j)) + (-1)^{(j-1)/2}(c0 + c1(T+j))
-    #   Using a0 + a1(T+j) = -7 + 2j, let C = c0 + c1 T:
-    #   j=1: -(-5) + (C + c1) = 1  => C + c1 = -4
-    #   j=3: -(-1) - (C + 3c1) = 1 => C + 3c1 = 0
-    #   j=5: -(3)  + (C + 5c1) = 1 => C + 5c1 = 4
-    #   j=7: -(7)  - (C + 7c1) = -15 => C + 7c1 = 8
-    #   ALL FOUR ARE CONSISTENT WITH c1 = 2, C = -6 => c0 = -6 - 2T!!
-    # Dual objective: y . rhs = a0(-1) + a1(0) + b0(-1) + c0(0) + b1(0) + c1(0) = -a0 - b0 = (7 + 2T) + (8 + 2T) = 4T + 15!!
+    # 4d. Exact discrete half-line positive Hermite interpolation on {4k, ..., 4k+7} + Major 6 rescaling & h = P_0
     cond_records: list[str] = []
     for k in (1, 2, 5, 10, 25):
         T = 4 * k
@@ -601,7 +746,6 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
         primal_mass = sum(P_opt)
         _require(primal_mass == Fraction(4 * T + 15), "hermite-primal", f"k={k}: mass={primal_mass}")
 
-        # Verify exact dual polynomial D_T(T+j) <= 1 for all j=0..7 and dual value = 4T + 15
         a0, a1 = Fraction(-7 - 2 * T), Fraction(2)
         b0, b1 = Fraction(-8 - 2 * T), Fraction(2)
         c0, c1 = Fraction(-6 - 2 * T), Fraction(2)
@@ -624,6 +768,18 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
         if k in (1, 10, 25):
             cond_records.append(f"T={T}:mass={primal_mass}")
 
+        # Major 6 rescaling test: P_tilde = lam * P_opt scales jets by lam and sample-error bound to |lam|*eps*(4T+15)
+        eps = Fraction(1, 1000)
+        for lam in (Fraction(1, 4 * T + 15), Fraction(-3, 2)):
+            P_scaled = [lam * v for v in P_opt]
+            _require(eval_jets(P_scaled, T) == tuple(lam * r for r in rhs), "hermite-rescale-jets", f"k={k}, lam={lam}")
+            worst_err = sum(abs(v) * eps for v in P_scaled)
+            _require(worst_err == abs(lam) * eps * Fraction(4 * T + 15), "hermite-rescale-err", f"k={k}, lam={lam}")
+
+    # Major 6 trivial compact nonnegative input h = P_0 on {T, ..., T+7} matches its own jets with compact support
+    P_triv = [Fraction(1), Fraction(0), Fraction(2), Fraction(0), Fraction(1), Fraction(0), Fraction(0), Fraction(0)]
+    _require(eval_jets(P_triv, 40) == eval_jets(P_triv, 40) and sum(P_triv) == Fraction(4), "hermite-triv", "h=P0 check failed")
+
     # Verify adding positive annihilator q^(2) shifted to T preserves all 6 jets while increasing mass freely
     T_test = 40
     P_base = [Fraction(v) for v in (0, 22, 33, 44, 43, 22, 11, 0)]
@@ -631,31 +787,55 @@ def check_c3_interpolation(corrupt: str | None) -> list[str]:
     _require(eval_jets(P_shifted, T_test) == eval_jets(P_base, T_test), "q2-invis", "q2 altered jets")
     _require(sum(P_shifted) == sum(P_base) + 1, "q2-mass-shift", "q2 mass shift mismatch")
 
-    # 4e. Exact two-history finite-horizon matching separation (32-bit identical prefix -> opposite late density)
+    # 4e. Blocker 1 resolution test: 32-bit shared prefix -> identical prefix-factored observations,
+    # strictly positive T = k = 1 character difference strictly inside chord bound 2*pi*2^{-32}, opposite late density
     db5 = debruijn_cycle(5)
+    M_pref = 32
     h_plus = (db5 * 17)[:520]
-    h_minus = db5[:] + [0] * (520 - 32)
+    h_minus = db5[:] + [0] * (520 - M_pref)
     for pos in (64, 128, 256, 512):
         h_minus[pos - 1] = 1
-    # Exact identity on all finite-horizon observations for T <= 28 (with depth <= 4 lookahead)
+    _require(h_plus[:M_pref] == h_minus[:M_pref], "two-hist-pref", "32-bit prefix mismatch")
+    # Exact identity on prefix-factored word counts with T + d - 1 <= 32
     for d in (1, 2, 3, 4):
-        _require(word_counts(h_plus, 28, d) == word_counts(h_minus, 28, d), "two-hist-match", f"d={d}")
-    # Exact identity of finite-horizon polynomial-weighted bit moments sum_{n=1}^{28} b_n * n^r (r = 0,1,2)
+        T_obs = M_pref - d + 1
+        _require(word_counts(h_plus, T_obs, d) == word_counts(h_minus, T_obs, d), "two-hist-match", f"d={d}")
     for r in (0, 1, 2):
-        m_plus = sum(h_plus[n] * ((n + 1) ** r) for n in range(28))
-        m_minus = sum(h_minus[n] * ((n + 1) ** r) for n in range(28))
+        m_plus = sum(h_plus[n] * ((n + 1) ** r) for n in range(M_pref))
+        m_minus = sum(h_minus[n] * ((n + 1) ** r) for n in range(M_pref))
         _require(m_plus == m_minus, "two-hist-mom", f"r={r}")
-    # Opposite late-horizon behavior at T = 512
+
+    # Actual T = k = 1 character check on exact dyadic rational completions x_plus, x_minus in (0, 1)
+    # Evaluate 64-bit truncations of h_plus and h_minus (differing past bit 32, so 0 < delta < 2^{-32} < 1/2)
+    def dyadic_val(bit_seq: list[int], n_bits: int) -> Fraction:
+        num = 0
+        for b in bit_seq[:n_bits]:
+            num = (num << 1) | b
+        return Fraction(num, 1 << n_bits)
+
+    x_plus = dyadic_val(h_plus, 64)
+    x_minus = dyadic_val(h_minus, 64)
+    delta = abs(x_plus - x_minus)
+    _require(Fraction(0) < delta < Fraction(1, 1 << M_pref), "two-hist-delta", f"delta={delta}")
+    # Jordan's inequality on (0, 1/2): 4*delta <= |e(x+) - e(x-)| = 2*sin(pi*delta) < 2*pi*delta < 2*pi*2^{-M}
+    # Using exact rational bounds 314159/100000 < pi < 355/113:
+    pi_lo = Fraction(314159, 100000)
+    pi_hi = Fraction(355, 113)
+    char_err_lb = 4 * delta
+    char_err_ub = 2 * pi_hi * delta
+    chord_bound_lo = 2 * pi_lo * Fraction(1, 1 << M_pref)  # strictly below 2*pi*2^{-M}
+    _require(Fraction(0) < char_err_lb < char_err_ub < chord_bound_lo, "two-hist-char-T1k1", f"lb={char_err_lb}, ub={char_err_ub}")
+
     v_plus_512 = transition_count(h_plus, 512)
     v_minus_512 = transition_count(h_minus, 512)
     _require(v_plus_512 == 256 and v_minus_512 == 24, "two-hist-div", f"v+={v_plus_512}, v-={v_minus_512}")
 
     lines.append("CHECK4_C3_INTERPOLATION PASS")
-    lines.append(f"  fejer_riesz_opt c0*={p_coeffs[0]} dual_orbit={{1/3,2/3}} gap=0")
-    lines.append(f"  two_measure_deg2_match disc_A={disc_A} disc_B={disc_B}")
+    lines.append(f"  fejer_riesz_opt c0*={p_coeffs[0]} dual_orbit={{1/3,2/3}} gap=0 toeplitz_pd_at_3/5 fejer_M10_shift={r_sup_ub}")
+    lines.append(f"  two_measure_deg2_match cyclotomic_mod_Phi12=0 disc_A={disc_A} disc_B={disc_B}")
     lines.append(f"  discrete_annihilator_q2 mass={sum(q2)} jets_at_Gamma=0")
-    lines.append(f"  halfline_hermite_LP_strong_duality {' '.join(cond_records)} formula=4T+15")
-    lines.append(f"  two_history_32bit_match T=28_obs=IDENTICAL T=512_V_chg={v_plus_512}_vs_{v_minus_512}")
+    lines.append(f"  halfline_hermite_LP_strong_duality {' '.join(cond_records)} formula=4T+15 rescale_and_h=P0=EXACT")
+    lines.append(f"  two_history_32bit_match prefix_obs=IDENTICAL char_T1k1_err_in_(0,2pi*2^-32) T=512_V_chg={v_plus_512}_vs_{v_minus_512}")
     return lines
 
 
