@@ -231,6 +231,36 @@ def near_count(limit):
     return len(near), cases
 
 
+def shell_and_tail(start, alpha):
+    # Synthetic (4) and (5) with J=C_0=1, K_+=1, A=3, a=2, R=4.
+    require(start >= 2 and 0 < alpha < 1, "non-geometric tail")
+    A, Q = 3, 1 + 16 * 3
+    t, beta = F(2, 4), F(1, 8)
+    growth = (1 + F(1, start)) ** 2
+    require(growth * t < 1 and growth * beta < 1, "tail ratio")
+    near = 8 * Q * start**2 * t**start
+    remainder = 4 * A * Q * start**2 * beta**start
+    far = 4 * A * F(1, 2**start)
+    tail = ((1 + A) * alpha**start * (1 - alpha)**-1
+            + near * (1 - growth * t)**-1
+            + remainder * (1 - growth * beta)**-1
+            + 2 * far + F(1, start - 1))
+    return near + remainder + far, tail
+
+
+def check_budget(shell, tail):
+    # Reconstruct the charges before simplifying (4), at N=L=3, alpha=1/2.
+    # Here Q*N^2 > H. These are arithmetic inputs only, not an onset.
+    H, mu, error = 4**3, F(1, 2**3), F(3, 8**3)
+    scale = F(4, H**2) * mu**-2
+    pairs = H * 49 * 3**2
+    require(shell == scale * (pairs * (2 * mu + error) + H**2 * error),
+            "ordered-pair budget")
+    # Successive ratios at 3 are 8/9 and 2/9. The other tails are 1, 3, 1/2.
+    require(tail == 1 + scale * pairs * (2 * mu * 9 + error * F(9, 7)) + 3 + F(1, 2),
+            "five-term tail")
+
+
 def budgets(alpha):
     # One Bernoulli tilt and a rational upper shell example, separate finite controls.
     p, d, gamma = F(1, 2), F(1, 4), F(1, 64)
@@ -246,23 +276,13 @@ def budgets(alpha):
     require(F(5, 8) * F(16, 15) < F(3, 4) - F(1, 16), "passage margin")
     require(2**m * F(1, 2**64) ** 4 < F(1, 4**m) <= mass * F(1, 2), "leakage")
 
-    # Synthetic positive constants in (5). Test both the ratios and the row grouping.
-    require(0 < alpha < 1, "non-geometric tail")
-    t = F(1, 2)
-
-    def tail(start):
-        ratio = (1 + F(1, start)) ** 2 * t
-        require(ratio < 1, "tail ratio")
-        return (4 * alpha**start * (1 - alpha)**-1
-                + 8 * start**2 * t**start * (1 - ratio)**-1
-                + 8 * F(1, 2**start) + F(1, start - 1))
-
     groups = 0
     for i in range(1, 5):
         last = 0
         for j in range(1, 5):
             start = 2 ** (i + 7) * j**2
-            require(last < start and tail(start) * 2 ** (i + 5) <= F(1, j**2), "column")
+            _, tail = shell_and_tail(start, alpha)
+            require(last < start and tail * 2 ** (i + 5) <= F(1, j**2), "column")
             require(F(1, 2 ** (i + 2)) * 2 ** (i + 5) * F(1, 2) > 2, "cutoff")
             last = start
             groups += 1
@@ -286,6 +306,9 @@ def transcript():
     require(dirs == 24, "directions")
     joint(96)
     pairs, cases = near_count(10)
+    shell, tail = shell_and_tail(3, F(1, 2))
+    check_budget(shell, tail)
+    omitted_charge = F(4 * 3 * 49 * 3**2, 8**3)
     groups = budgets(F(1, 2))
     bad = sum((
         rejects(audit, "assert False"),
@@ -299,6 +322,9 @@ def transcript():
         rejects(directions, F(1, 2)),
         rejects(omitted, F(1, 3), 1),
         rejects(near_count, 0),
+        rejects(check_budget, shell - omitted_charge, tail),
+        rejects(check_budget, shell, tail - omitted_charge * F(9, 7)),
+        rejects(shell_and_tail, 2, F(1, 2)),
         rejects(budgets, F(1)),
     ))
     return (
@@ -306,8 +332,8 @@ def transcript():
         f"curvature: {powers} powers, 10 rational images, 8 affine controls, {zeros} zero\n"
         f"localization: word 2, c=2/9, upper=4/9, A={prefactor}; word 22, {dirs} directions\n"
         "ternary: 128 prefixes, 96 radical pairs, missed box area 1/36\n"
-        f"shell: {pairs}/64 near base pairs, {cases} ordered near rows\n"
-        f"selection: tilt, square interpolation, binomial tail, {groups} column budgets\n"
+        f"shell: {pairs}/64 near base pairs, {cases} ordered near rows, three charges\n"
+        f"selection: tilt, square interpolation, binomial tail, five-term tail, {groups} column budgets\n"
         f"corruption: {bad} rejected\n"
     ).encode("ascii")
 

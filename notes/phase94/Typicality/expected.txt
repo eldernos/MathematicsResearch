@@ -2,6 +2,6 @@ Phase 94 B | exact finite controls
 curvature: 20 powers, 10 rational images, 8 affine controls, 9 zero
 localization: word 2, c=2/9, upper=4/9, A=25576; word 22, 24 directions
 ternary: 128 prefixes, 96 radical pairs, missed box area 1/36
-shell: 10/64 near base pairs, 644 ordered near rows
-selection: tilt, square interpolation, binomial tail, 16 column budgets
-corruption: 12 rejected
+shell: 10/64 near base pairs, 644 ordered near rows, three charges
+selection: tilt, square interpolation, binomial tail, five-term tail, 16 column budgets
+corruption: 15 rejected

@@ -138,10 +138,18 @@ For nonzero rows write $i,j\in[s,N-1]$ for the highest indices and $U=u_1 b^i,V=
 
 ~~~math
  |U-V|\le\lambda(U+V),\qquad
- |\log(U/V)|\le\log((1+\lambda)/(1-\lambda))\le4\lambda .
+ |\log(U/V)|\le\log((1+\lambda)/(1-\lambda)).
 ~~~
 
-For fixed $b,i,j,u_1,u_2$ this confines $\log c$ to width at most $8\lambda/j$, hence $c$ in the shell to width at most $16H\lambda$. Thus there are at most $Q N^2$ near partners per $b$, counting the diagonal, with
+Indeed both $U/V$ and $V/U$ are at most $(1+\lambda)/(1-\lambda)$. Integrating the derivative gives
+
+~~~math
+ \log\frac{1+\lambda}{1-\lambda}
+ =\int_0^\lambda\frac{2\,dx}{1-x^2}
+ \le\frac{2\lambda}{1-\lambda^2}\le\frac{8\lambda}{3}\le4\lambda .
+~~~
+
+For fixed $b,i,j,u_1,u_2$ this confines $\log c$ to width at most $8\lambda/j$, hence $c$ in the shell to width at most $16H\lambda$ since the derivative of the exponential there is at most $2H$. Thus there are at most $Q N^2$ near partners per $b$, counting the diagonal, with
 
 ~~~math
  Q=K_+^2(1+16(2K_++1)).
@@ -160,18 +168,32 @@ Indeed the coefficient sums multiply and all frequencies have magnitude at least
           \left(\sum_{H\le b<2H}(W_b-\mu)\right)^2
 ~~~
 
-is at least one if **all** shell bases pass star. Require $C_+^2 H^{-\sigma\delta_+/2}\le1/(2a^2)$, which holds eventually with a computable threshold since $H$ grows. Then $E\le A(2a^2)^{-N}$ and $\mu\ge a^{-N}$. Summing over ordered pairs gives
+is at least one if **all** shell bases pass star. There are at most $HQN^2$ ordered near pairs and at most $H^2$ ordered far pairs. Charging $2\mu+E$ for each near pair and $E$ for each far pair gives
 
 ~~~math
- \int U_N\,d\nu\le \frac{8QN^2}{H\mu}+\frac{4E}{\mu^2}
- \le 8Q N^2(a/R)^N+4A\,2^{-N}.                           \tag{4}
+ \int U_N\,d\nu\le\frac{4}{H^2\mu^2}
+       \left(HQN^2(2\mu+E)+H^2E\right)
+ =\frac{8QN^2}{H\mu}+\frac{4QN^2 E}{H\mu^2}+\frac{4E}{\mu^2}.
+~~~
+
+Require $C_+^2 H^{-\sigma\delta_+/2}\le1/(2a^2)$, which holds eventually with a computable threshold since $H$ grows. Then $E\le A(2a^2)^{-N}$ and $\mu\ge a^{-N}$. Thus $E/\mu^2\le A\,2^{-N}$ and $H\ge R^N$ gives
+
+~~~math
+ \int U_N\,d\nu\le 8Q N^2(a/R)^N+4AQ N^2(2R)^{-N}+4A\,2^{-N}. \tag{4}
 ~~~
 
 For $s-1\ge\delta_+N/2$ it suffices to take $N\ge 4/\delta_+$, and $m=\lceil(1-\delta_+)N\rceil$ is nondecreasing. The entire estimate works for mass below one, with no need to compute or divide by the mass of a local restriction.
 
 ## 5. Tails, persistence and metric conclusion
 
-For integer $L\ge2$ beyond all thresholds in (2)–(4), including $j_0$, put $t=a/R$ and require $(1+1/L)^2t<1$. The integral of
+For integer $L\ge2$ beyond all thresholds in (2)–(4), including $j_0$, put $t=a/R$, $\beta=1/(2R)$ and require $(1+1/L)^2t<1$. For $x=t$ or $\beta$ the successive ratios of $N^2x^N$ from $N=L$ on are bounded by $(1+1/L)^2x<1$, since $0<\beta<t$. Hence
+
+~~~math
+ \sum_{N\ge L}N^2x^N\le S_L(x),\qquad
+ S_L(x)=\frac{L^2 x^L}{1-(1+1/L)^2x}.
+~~~
+
+The integral of
 
 ~~~math
  \sum_{N\ge L}(L_N+U_N)+\sum_{j\ge L}Z_j
@@ -181,11 +203,11 @@ is at most the computable rational
 
 ~~~math
  T(L)=\frac{J(1+A)\alpha^L}{1-\alpha}
- +\frac{8Q L^2 t^L}{1-(1+1/L)^2t}
+ +8Q S_L(t)+4AQ S_L(\beta)
  +8A\,2^{-L}+\frac{C_0}{L-1}.                             \tag{5}
 ~~~
 
-Use successive ratios for the second term and integral comparison for the last. Each term tends effectively to zero. Require also $L>4/\eta$. Except on a null set, at most finitely many individual tests are at least one by integrability. If they are all below one from $L$ on, then for $N\ge L^2$ **every** range $\mathcal R$ obeys
+The two $S_L$ terms cover both near-pair contributions in (4). The last term uses integral comparison in (3). Each term tends effectively to zero. Require also $L>4/\eta$. Except on a null set, at most finitely many individual tests are at least one by integrability. If they are all below one from $L$ on, then for $N\ge L^2$ **every** range $\mathcal R$ obeys
 
 ~~~math
  \lfloor r^N\rfloor\le P\le\mathcal R\le B_{\rm star}<2\lceil R^N\rceil .
@@ -228,14 +250,14 @@ For each ordinary row compute strictly increasing integers $L(i,l)$, $l\ge1$, sa
  T_i(L(i,l))\le 2^{-i-5}/l^2 .
 ~~~
 
-Search above the previous integer using (5). In column $l$ take the continuous nonnegative function
+For scalar and box rows alike, search above the previous integer using all five terms of (5) with the row's constants, including $4AQ S_L(1/(2R))$. Use the restricted law of §6 or the weighted limit law of §8 as appropriate. In column $l$ take the continuous nonnegative function
 
 ~~~math
  F_{il}=2^{i+5}\sum_{k=L(i,l)}^{L(i,l+1)-1}
        (L_k^{(i)}+U_k^{(i)}+Z_k^{(i)}) .
 ~~~
 
-Then $\int F_{il}\,d\lambda\le1/l^2$. This grouping uses square **indices** for $Z_k$ and actual lengths for the other two terms. It places every required index into a finite group. In particular it supplies an effective onset, whereas convergence of a sum of unscaled tests at the point alone would not locate its last large term.
+By nonnegativity $\int F_{il}\,d\lambda\le 2^{i+5}T_i(L(i,l))\le1/l^2$. This grouping uses square **indices** for $Z_k$ and actual lengths for the other two terms. It places every required index into a finite group. In particular it supplies an effective onset, whereas convergence of a sum of unscaled tests at the point alone would not locate its last large term.
 
 For clarity we give the [GF-665 selection](../../phase93/Images/Selection.md) in this normalization. Enumerate the real algebraic numbers $\alpha_i$ with repetitions by isolating the real roots of the nonzero nonconstant integer polynomials. One can first remove repeated factors by gcd, recursively isolate derivative roots within a rational root bound, certify the signs at those distinct critical points by refinement, and bisect on the monotonic pieces, handling rational hits exactly. Use continuous tents $V_i$ centered at $\alpha_i$, of height four, searching dyadic radii and precision in parallel until $\int V_i\,d\lambda<2^{-i-2}$. Atomlessness gives termination even at the boundary. Put
 
@@ -320,7 +342,7 @@ The [main note](README.md) gives the complete prior-art comparison, including pr
 | --- | --- |
 | [GF-663](../../phase93/Resonance/README.md) and [GF-664](../../phase93/Effective/Selection.md) | Auxiliary trials and rational searches. Equations (2)–(5) give the continuous integrable tests needed on singular laws. |
 | [GF-665](../../phase93/Images/Selection.md) and [its several-map construction](../../phase93/Images/Several.md) | The conditional integral selector and changing densities. The new grouping gives rate onsets, and (6) includes the perturbed directions. |
-| [Manai §4.1](https://arxiv.org/pdf/2609.24665v1) and [Temur §§3–4](https://www.academia.edu/176092865/COMPUTABLE_CONSTRUCTION_OF_ABSOLUTELY_NORMAL_NUMBERS_WITH_NON_NORMAL_RECIPROCALS) | Prior inverse-branch and computable reciprocal separations, respectively. Neither is an input to the estimates. |
+| [Manai §4.1](https://arxiv.org/pdf/2609.24665v1) and [Temur, Theorem 1 and §§2–4](https://doi.org/10.5281/zenodo.23031283) | Prior inverse-branch and computable reciprocal separations, respectively. Neither is an input to the estimates. |
 
 For a decisive control, on the second branch $S=t^3$ has curvature numerator $6(t^2-t)=6y$ and hence no positive lower bound on the full hull. On cylinder 22 the verifier checks a neighborhood of every nonzero integer direction of sup norm at most two for $(t,t^3)$. This illustrates the order of quantifiers in §6.
 
