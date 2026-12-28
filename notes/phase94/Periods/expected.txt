@@ -1,0 +1,10 @@
+pair grid 98802, matches 1386, boundary totals H,C [70896, 38092]
+quadratic model 2401 pairs, 27 bordered determinants
+11a1 Delta=-161051 split I5 torsion=5 Sha=1 Reg=1 q=1/5
+11a1 0.25384186085591 < L(E,1) < 0.25384186085592
+ten certified fractional log digits, q=1/5 and 5, q=1 control H=0
+b=2 H=4 changes=3
+b=3 H=7 changes=5
+b=10 H=8 changes=9
+b=16 H=9 changes=9
+10 corruptions rejected
