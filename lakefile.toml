@@ -295,6 +295,8 @@ roots = [
   "NormalityChecker.Phase93RangeTransfer",
   "NormalityChecker.Phase94FourierLower",
   "NormalityChecker.Phase94FourierRange",
+  "NormalityChecker.Phase95OrderIndex",
+  "NormalityChecker.Phase95Scheduler",
 ]
 
 [[lean_lib]]

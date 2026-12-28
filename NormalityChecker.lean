@@ -354,3 +354,5 @@ public import NormalityChecker.Phase93RangeCore
 public import NormalityChecker.Phase93RangeTransfer
 public import NormalityChecker.Phase94FourierLower
 public import NormalityChecker.Phase94FourierRange
+public import NormalityChecker.Phase95OrderIndex
+public import NormalityChecker.Phase95Scheduler

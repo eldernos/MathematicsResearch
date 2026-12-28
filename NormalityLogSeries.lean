@@ -82,3 +82,5 @@ import NormalityChecker.Phase93RangeCore
 import NormalityChecker.Phase93RangeTransfer
 import NormalityChecker.Phase94FourierLower
 import NormalityChecker.Phase94FourierRange
+import NormalityChecker.Phase95OrderIndex
+import NormalityChecker.Phase95Scheduler
