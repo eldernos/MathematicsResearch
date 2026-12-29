@@ -2,15 +2,15 @@
 
 # Barrier atlas
 
-The 380 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 97; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 382 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 98; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 137 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 138 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
-| [Equivalent reformulations](#equivalence-reformulation) | 7 |
+| [Equivalent reformulations](#equivalence-reformulation) | 8 |
 
 <a id="proof-mechanism-limitation"></a>
 
@@ -2584,6 +2584,25 @@ The 380 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proof with exact zero-float verifier notes/phase97/Structural/verify.py)
 - **Results:** [GF-711](results.md#gf-711)
 - **Sources:** [README.md](../notes/phase97/Structural/README.md)
+
+<a id="ba-381"></a>
+
+### BA-381 · Paired mixed-norm three-quarter ceiling, norm-minus-one restriction, and changing-base to fixed-base discrepancy gap
+
+**Evidence:** Paper proof · **Target:** Exceed changing-base extreme discrepancy 3/4 via paired mixed-norm quadratic traces, extend mixed-norm 3/4 bounds to norm-+1-only fields such as Q(sqrt(3)), or transfer horizon-dependent trace discrepancy to any fixed-base orbit.
+
+**Blocked mechanism.** Use paired mixed-norm Laurent polynomials f(Z) = Z - Z^-1 + Z^m + Z^-m (or single-scale symmetric trace combinations on norm-+1-only fields), or deduce fixed-base digit bounds from sequences of changing bases b_N growing as 2^(Theta(N log N)) or 2^(Theta(N^2 log N)).
+
+**Statement.** Although GF-714 pushes changing-base star discrepancy strictly above 1/2 (1/2 + Theta(1/N), O(N log N) bits) for every real quadratic irrational and GF-715 pushes changing-base extreme discrepancy strictly above 3/4 (3/4 + 1/(8N), O(N^2 log N) bits) whenever the field admits a norm-(-1) unit, four structural limits persist: (1) in fields with only norm-+1 units such as Q(sqrt(3)), every integral combination of unit-power traces is formally symmetric in the unit variable, capping formal constant-term cancellation at odd times (density 1/2); (2) on paired mixed-norm families Z - Z^-1 + Z^m + Z^-m, formal vanishing occurs only for 4 not dividing i, capping formal density at 3/4 (with coupled attempts failing at i = 12) and leaving general higher-density stretch (E4) and universal star > 3/4 open; (3) both steered constructions exceed the 2^N height cap and yield only shrinking O(1/N) margins above 1/2 or 3/4 rather than any fixed larger tolerance; and (4) because b_N varies with N and diverges superexponentially, comparison with Phase 88 SharedFibre.md confirms zero fixed-base orbit or normality consequence.
+
+**Witness or bound.** Exact zero-float verifiers notes/phase98/HalfThreshold/verify.py (3,621 B LF) and notes/phase98/MixedTraces/verify.py (2,506 B LF, including explicit Q(sqrt(3)), even-k, odd-m, small-frequency, and i = 12 failure controls).
+
+**To bypass.** Construct multi-scale or non-paired algebraic cancellation identities breaking the 4-divides-i constant term (with controlled bit growth) for E4, or supply an independent fixed-base arithmetic mechanism bridging distinct horizons at one constant base b_0.
+
+- **Lean scope:** none (paper proofs with exact zero-float verifiers in HalfThreshold/verify.py and MixedTraces/verify.py; changing-base < 1/2 core separately formalized in Phase98QuadraticTrace.lean)
+- **Results:** [GF-714](results.md#gf-714) · [GF-715](results.md#gf-715)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-04](constants/bc-04.md)
+- **Sources:** [README.md](../notes/phase98/HalfThreshold/README.md) · [README.md](../notes/phase98/MixedTraces/README.md) · [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md)
 
 <a id="information-limitation"></a>
 
@@ -7131,3 +7150,22 @@ The 380 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-101](results.md#gf-101) · [GF-428](results.md#gf-428)
 - **Benchmarks:** [BC-01](constants/bc-01.md) · BF-22
 - **Sources:** [w1-o-external-problems-sol.md](../notes/phase46/w1-o-external-problems-sol.md) · [w1-p1-manuscripts-sonnet.md](../notes/phase46/w1-p1-manuscripts-sonnet.md) · [r7-review-p1-manuscripts-sol.md](../notes/phase46/r7-review-p1-manuscripts-sol.md)
+
+<a id="ba-382"></a>
+
+### BA-382 · Sparse-set and TFNP reduction boundaries for two-gap changing-base search and trace-miss obstruction for general prefix completion
+
+**Evidence:** Paper proof · **Target:** Establish unconditional NP-hardness or P vs. NP separation from two-gap changing-base search, or decide general variable-prefix completion for the golden ratio from Lucas traces alone.
+
+**Blocked mechanism.** Reduce NP-complete languages to the sparse unary existence projection 1^N, treat a TFNP search relation as FNP-complete, infer hardness of unrestricted search from a single-bit prefix constraint, or certify negative prefix completion from absence of a Lucas trace.
+
+**Statement.** Separating all seven bounded formulations of GF-705's height-capped (b <= 2^N) two-gap extreme-discrepancy search establishes three structural boundaries: (1) Mahaney (1982) rules out deterministic many-one NP-hardness of the sparse unary existence projection unless P = NP, whereas Megiddo-Papadimitriou (1991) rules out FNP-completeness of the totalized TFNP relation under search reductions unless NP = coNP; (2) an explicit directed-Hamiltonian-circuit total-relation control has a trivial all-zero total solver yet NP-complete single-bit prefix completion (paired with the x = 1/7 arithmetic control), proving GF-705's resistance hypotheses remain strictly necessary for conditional P != NP or TFNP \ FP conclusions; and (3) while all-norm Lucas traces decide every high golden-ratio dyadic shell 16(floor(log_2 L_k) - 8) > 15N in polynomial time, trace absence cannot certify non-existence on general wide prefixes (witnessed by N = 8, b = 6 where the surrogate accepts despite 6 not being a Lucas number).
+
+**Witness or bound.** Exact zero-float verifier notes/phase98/ComplexityClass/verify.py (333 B LF, verifying directed triangle/path and malformed-graph controls, x = 1/7 base-2 vs base-3 control, boundary N = 3 b = 8 x = 21/64, and golden-ratio Lucas-branch vs N = 8 b = 6 trace-miss control).
+
+**To bypass.** Prove an unconditional lower bound exhibiting a resistant polynomial-time real (for conditional complexity separations), or develop a general non-Lucas prefix-completion solver or exclusion certificate for arbitrary variable prefixes.
+
+- **Lean scope:** none (paper proof with exact zero-float verifier notes/phase98/ComplexityClass/verify.py; finite two-gap perturbation and prefix-query core separately formalized in Phase97Complexity.lean)
+- **Results:** [GF-716](results.md#gf-716)
+- **Benchmarks:** [BC-04](constants/bc-04.md)
+- **Sources:** [README.md](../notes/phase98/ComplexityClass/README.md) · [README.md](../notes/phase97/Complexity/README.md) · `Mahaney 1982` · `Megiddo-Papadimitriou 1991` · `Karp 1972`

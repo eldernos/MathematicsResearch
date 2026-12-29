@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-32 registered results: Lean-supported paper proof 12, Paper proof 20. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+33 registered results: Lean-supported paper proof 7, Paper proof 26. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -206,7 +206,7 @@ At an ordinary point an equation and a finite list of initial derivatives can fi
 
 Every computable irrational admits a computable base permutation forcing all four first-failure indices into O(log N) and below any computable schedule, whereas degree-d polynomial base caps preserve exact rate I(ε)/d, with the scheduler in Lean 4.
 
-**Lean-supported paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-685) · proof: [phase95/Order](../../../notes/phase95/Order/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [phase95/Formal/Replay.md](../../../notes/phase95/Formal/Replay.md), [reviews/phase95/B0-order-blind.md](../../../reviews/phase95/B0-order-blind.md), [reviews/phase95/B-review.md](../../../reviews/phase95/B-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-685) · proof: [phase95/Order](../../../notes/phase95/Order/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [phase95/Formal/Replay.md](../../../notes/phase95/Formal/Replay.md), [reviews/phase95/B0-order-blind.md](../../../reviews/phase95/B0-order-blind.md), [reviews/phase95/B-review.md](../../../reviews/phase95/B-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
 
 <a id="gf-686"></a>
 
@@ -222,15 +222,15 @@ In every rational interval, one oracle-free computable transcendental witness at
 
 One computable transcendental real has bounded unclocked description cost yet needs rate at least I(ε)/ln 2 under every primitive-recursive clock, backed by a Lean slot codec and repair bijection; one computable witness also covers any uniformly total clock array.
 
-**Lean-supported paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-695) · proof: [phase96/Resources](../../../notes/phase96/Resources/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/B-review.md](../../../reviews/phase96/B-review.md)
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-695) · proof: [phase96/Resources](../../../notes/phase96/Resources/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/B-review.md](../../../reviews/phase96/B-review.md)
 
 <a id="gf-697"></a>
 
 ### GF-697 · Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier
 
-Every binary polynomial-time list generator yields a binary polynomial-time base permutation with inverse at most 2(b - 1), backed by a stateless Lean sparse-swap bijection; proving a polynomial-time real resists all such permutations would imply P ≠ NP.
+Every unary polynomial-time list generator yields a binary polynomial-time base permutation with inverse at most 2(b - 1), backed by a stateless Lean sparse-swap bijection; proving a polynomial-time real resists all such permutations would imply P ≠ NP.
 
-**Lean-supported paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-697) · proof: [phase96/BinarySearch](../../../notes/phase96/BinarySearch/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/C1-review.md](../../../reviews/phase96/C1-review.md)
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-697) · proof: [phase96/BinarySearch](../../../notes/phase96/BinarySearch/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/C1-review.md](../../../reviews/phase96/C1-review.md)
 
 <a id="gf-699"></a>
 
@@ -244,9 +244,9 @@ At tolerance 1/2 on the critical square-root-logarithmic Fourier envelope, a con
 
 ### GF-704 · Equal output-cap clock separation, countable polynomial-cap rate hierarchy, and relative digit information
 
-Separating output caps from computation time yields linear-cap primitive-recursive clock separations, a countable rate hierarchy under one common polynomial cap, and rate-1 prefix-complexity normal reals with cheap failure, supported in Lean.
+Separating output bit caps from computation time yields linear-cap primitive-recursive clock separations, a countable rate hierarchy under one common polynomial cap, and rate-1 prefix-complexity normal reals with cheap failure, supported in Lean.
 
-**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-704) · proof: [phase97/Depth](../../../notes/phase97/Depth/README.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/B-review.md](../../../reviews/phase97/B-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-704) · proof: [phase97/Depth](../../../notes/phase97/Depth/README.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/B-review.md](../../../reviews/phase97/B-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
 
 <a id="gf-705"></a>
 
@@ -254,7 +254,7 @@ Separating output caps from computation time yields linear-cap primitive-recursi
 
 A two-gap extreme-discrepancy check at quadratic precision eliminates Diophantine separation in the conditional P versus NP base-search reduction, with a Lean perturbation and prefix-search core, refined entropy bounds, and a plain guide.
 
-**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-705) · proof: [phase97/Complexity](../../../notes/phase97/Complexity/README.md), [phase97/Complexity/PlainExplainer.md](../../../notes/phase97/Complexity/PlainExplainer.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/C0-blind.md](../../../reviews/phase97/C0-blind.md), [reviews/phase97/C-review.md](../../../reviews/phase97/C-review.md), [reviews/phase97/C-recheck.md](../../../reviews/phase97/C-recheck.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-705) · proof: [phase97/Complexity](../../../notes/phase97/Complexity/README.md), [phase97/Complexity/PlainExplainer.md](../../../notes/phase97/Complexity/PlainExplainer.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/C0-blind.md](../../../reviews/phase97/C0-blind.md), [reviews/phase97/C-review.md](../../../reviews/phase97/C-review.md), [reviews/phase97/C-recheck.md](../../../reviews/phase97/C-recheck.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
 
 <a id="gf-711"></a>
 
@@ -263,3 +263,11 @@ A two-gap extreme-discrepancy check at quadratic precision eliminates Diophantin
 An explicit singular Jackson-bump measure strictly past c = 1 attains critical Fourier rate below I(1/2) across all four base ranges, while a full-cube variational obstruction blocks multiscale constructions past √(2I(1/2)) without settling saturation.
 
 **Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-711) · proof: [phase97/Structural](../../../notes/phase97/Structural/README.md), [reviews/phase97/H-review.md](../../../reviews/phase97/H-review.md), [reviews/phase97/H-recheck.md](../../../reviews/phase97/H-recheck.md)
+
+<a id="gf-716"></a>
+
+### GF-716 · Bounded complexity classification of two-gap changing-base search and restricted golden-ratio prefix completion
+
+Seven two-gap changing-base search formulations separate sparse tally, TFNP, and variable-prefix NP complexity, with a polynomial-time Lucas solver for high golden-ratio dyadic shells; general completion and P vs. NP stay open.
+
+**Paper proof** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-716) · proof: [phase98/ComplexityClass](../../../notes/phase98/ComplexityClass/README.md), [reviews/phase98/H-review.md](../../../reviews/phase98/H-review.md), [reviews/phase98/H-recheck.md](../../../reviews/phase98/H-recheck.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md)

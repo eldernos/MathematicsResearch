@@ -25,7 +25,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Among the first N binary digits at least a constant times √N are ones; this lower bound gives no positive density. The Phase 89 binary envelope retains the first 40 shifts and adds a growing term from explicit run deadlines (CC-94 and CC-95). It gives no fixed gap from one."
-registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-527", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-562", "GF-565", "GF-567", "GF-570", "GF-571", "GF-572", "GF-576", "GF-579", "GF-582", "GF-583", "GF-588", "GF-592", "LS-35", "CC-83", "CC-84", "CC-94", "CC-95", "GF-630", "GF-708"]
+registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-527", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-562", "GF-565", "GF-567", "GF-570", "GF-571", "GF-572", "GF-576", "GF-579", "GF-582", "GF-583", "GF-588", "GF-592", "LS-35", "CC-83", "CC-84", "CC-94", "CC-95", "GF-630", "GF-708", "GF-713", "GF-714", "GF-715"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: an algebraic irrational of degree d has at least a constant times N^{1/d} ones among its first N binary digits",
   "Adamczewski–Bugeaud 2007: the subword complexity p(n) of an algebraic irrational in an integer base satisfies p(n)/n → ∞",
@@ -52,7 +52,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. At least a constant times √N ones occur among the first N binary digits."
-registry_ids = ["GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-470", "GF-474", "GF-478", "GF-501", "GF-506", "GF-512", "GF-513", "GF-554"]
+registry_ids = ["GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-470", "GF-474", "GF-478", "GF-501", "GF-506", "GF-512", "GF-513", "GF-554", "GF-714", "GF-715"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -104,7 +104,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Binary D⁺(φ) < 1 holds exactly when, for some K, a positive lower density of n have least Zeckendorf index k(2ⁿ) ≤ K (CC-07). The Phase 89 binary envelope retains the first 40 shifts and adds a growing term from explicit run deadlines (CC-94 and CC-95). It gives no fixed gap from one."
-registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598", "GF-603", "GF-608", "GF-613", "CC-94", "CC-95", "GF-708"]
+registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598", "GF-603", "GF-608", "GF-613", "CC-94", "CC-95", "GF-708", "GF-713", "GF-714", "GF-715", "GF-716"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",

@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-159 registered results: Kernel-verified 18, Lean-supported paper proof 32, Paper proof 109. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+162 registered results: Kernel-verified 19, Lean-supported paper proof 31, Paper proof 112. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1260,9 +1260,9 @@ Relying on unrefereed December 2026 strong BSD and curve-period claims, the elli
 
 ### GF-680 · Every-rank elliptic regulator membership in the curve-period field and uniform logarithmic digit disagreement
 
-For every rational elliptic curve, the regulator and period-regulator product lie in the curve-period field via one affine curve, and any rational ratio other than 1 forces (log N) to the 3/2 over log log N digit disagreements via a kernel-verified carry inequality.
+For every rational elliptic curve, the regulator and period-regulator product lie in the curve-period field via one affine curve, and any rational ratio other than 1 forces (log N) to the 3/2 over log log N digit disagreements via a carry inequality (Lean carry core).
 
-**Lean-supported paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-680) · proof: [phase94/Periods](../../../notes/phase94/Periods/README.md), [phase94/Periods/Sources.md](../../../notes/phase94/Periods/Sources.md), [phase94/Formal](../../../notes/phase94/Formal/README.md), [reviews/phase94/E-review.md](../../../reviews/phase94/E-review.md), [reviews/phase94/H-review.md](../../../reviews/phase94/H-review.md)
+**Paper proof** · [Phase 94](../phases-3.md#phase-94) · [statement, scope and proofs](../id/gf-676-700.md#gf-680) · proof: [phase94/Periods](../../../notes/phase94/Periods/README.md), [phase94/Periods/Sources.md](../../../notes/phase94/Periods/Sources.md), [phase94/Formal](../../../notes/phase94/Formal/README.md), [reviews/phase94/E-review.md](../../../reviews/phase94/E-review.md), [reviews/phase94/H-review.md](../../../reviews/phase94/H-review.md)
 
 <a id="gf-683"></a>
 
@@ -1279,3 +1279,27 @@ For unreset continuing binary primes at zero offset, growing-lag covariance redu
 Rank-1 basis proofs for 37a1 and 43a1 exclude period-regulator denominators through 8,000 while leaving irrationality open (no stand-alone paper), and primitive-recursive adaptive searches force O(log N) first failures for √2 and ln 2 without changing benchmarks.
 
 **Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-693) · proof: [phase95/Periods](../../../notes/phase95/Periods/README.md), [reviews/phase95/G-review.md](../../../reviews/phase95/G-review.md)
+
+<a id="gf-713"></a>
+
+### GF-713 · Unconditional Lean 4 formalization of quadratic conjugate-trace changing-base discrepancy below one half and height-capped surrogate acceptance
+
+Lean 4 unconditionally proves changing-base quadratic conjugate-trace discrepancy below 1/2 for every real quadratic irrational via Pell units, plus height-capped surrogate acceptance above 7/16 for sqrt(2) and phi; fixed bases remain open.
+
+**Kernel-verified** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-713) · proof: [phase98/QuadraticLean](../../../notes/phase98/QuadraticLean/README.md), [phase98/UpperTest/OwnerReplay.lean](../../../notes/phase98/UpperTest/OwnerReplay.lean), [reviews/phase98/C-review.md](../../../reviews/phase98/C-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-714"></a>
+
+### GF-714 · Strictly above one-half changing-base star discrepancy for every real quadratic irrational via Weyl steering
+
+For every real quadratic irrational and every horizon N ≥ 3, polynomial-time Weyl-steered trace bases of O(N log N) bits achieve changing-base star discrepancy strictly above 1/2 and zero index rate at 1/2; fixed bases stay open.
+
+**Paper proof** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-714) · proof: [phase98/HalfThreshold](../../../notes/phase98/HalfThreshold/README.md), [reviews/phase98/D0-blind.md](../../../reviews/phase98/D0-blind.md), [reviews/phase98/D-review.md](../../../reviews/phase98/D-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-715"></a>
+
+### GF-715 · Mixed-norm quadratic changing-base extreme discrepancy above three quarters and paired-family ceiling
+
+For every real quadratic irrational whose field has a norm minus-one unit (such as sqrt(2) and phi), polynomial-time mixed-trace bases achieve changing-base extreme discrepancy strictly above 3/4 for N ≥ 5 against a paired 3/4 ceiling.
+
+**Paper proof** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-715) · proof: [phase98/MixedTraces](../../../notes/phase98/MixedTraces/README.md), [reviews/phase98/E0-blind.md](../../../reviews/phase98/E0-blind.md), [reviews/phase98/E-review.md](../../../reviews/phase98/E-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)

@@ -104,6 +104,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 95](#phase-95) |  | 10 | 2 |
 | [Phase 96](#phase-96) |  | 9 | 2 |
 | [Phase 97](#phase-97) |  | 9 | 2 |
+| [Phase 98](#phase-98) |  | 5 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1259,3 +1260,15 @@ Computational depth and arithmetic representation (1,015 registered statements a
 **Results:** [GF-703](results.md#gf-703) · [GF-704](results.md#gf-704) · [GF-705](results.md#gf-705) · [GF-706](results.md#gf-706) · [GF-707](results.md#gf-707) · [GF-708](results.md#gf-708) · [GF-709](results.md#gf-709) · [GF-710](results.md#gf-710) · [GF-711](results.md#gf-711)
 
 **Lean modules first added:** [Phase97Complexity](../NormalityChecker/Phase97Complexity.lean) · [Phase97DepthBounds](../NormalityChecker/Phase97DepthBounds.lean)
+
+<a id="phase-98"></a>
+
+## Phase 98
+
+Formal foundations and arithmetic synchronization (1,020 registered statements across the repository; 152 public / 397 total audited Lean 4 declarations across Phase98UpperTaper, Phase98BinomialTensor, Phase98UpperTest, Phase98HeadlineClosures, and Phase98QuadraticTrace, bringing the library to 7,328 declarations across 481 modules in 7 acyclic units): end-to-end Lean 4 closure of the unmodified Phase 95 UpperTaperTestHypothesis removing htaper from the two-sided order-free trial-index, natural-order four-range, polynomial Fourier-decay, and abstract description-cost laws—including a zero-hypothesis Lebesgue four-range law and fail-closed OwnerReplay.lean; unconditional Lean 4 formalization of quadratic conjugate-trace changing-base discrepancy below 1/2 for every real quadratic irrational via Mathlib Pell units plus height-capped 2^N surrogate acceptance (> 7/16) on √2 and φ; Weyl-steered O(N log N)-bit bases reaching changing-base star discrepancy strictly above 1/2 for all real quadratic irrationals (N ≥ 3) and mixed-norm O(N^2 log N)-bit bases reaching changing-base extreme discrepancy strictly above 3/4 (N ≥ 5, norm-(-1) units) against a paired 3/4 ceiling and fixed-base gap; bounded complexity classification of seven two-gap search formulations with a polynomial-time golden-ratio high-shell Lucas solver; two-reader evidence-integrity reconciliation of all 1,015 prior records (11 recent lean+paper records moved to paper preserving every Lean link, 2 retained after A+B closure, 7 wording bugs fixed in ChangeLedger.md); zero benchmark status changes; and private post-Phase-100 publication audits kept strictly outside Git.
+
+[notes/phase98](../notes/phase98) · [reviews/phase98](../reviews/phase98)
+
+**Results:** [GF-712](results.md#gf-712) · [GF-713](results.md#gf-713) · [GF-714](results.md#gf-714) · [GF-715](results.md#gf-715) · [GF-716](results.md#gf-716)
+
+**Lean modules first added:** [Phase98UpperTaper](../NormalityChecker/Phase98UpperTaper.lean) · [Phase98BinomialTensor](../NormalityChecker/Phase98BinomialTensor.lean) · [Phase98UpperTest](../NormalityChecker/Phase98UpperTest.lean) · [Phase98HeadlineClosures](../NormalityChecker/Phase98HeadlineClosures.lean) · [Phase98QuadraticTrace](../NormalityChecker/Phase98QuadraticTrace.lean)

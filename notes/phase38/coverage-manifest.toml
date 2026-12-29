@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1015
+total = 1020
 count_representation_synthesis = 253
-count_transfer_tool = 228
+count_transfer_tool = 229
 count_cancellation_rationalization = 72
-count_limitation = 155
-count_target_constant = 302
+count_limitation = 156
+count_target_constant = 305
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5092,3 +5092,28 @@ reason = "Binary Champernowne general geometric gap bounds and unconditional two
 id = "GF-711"
 category = "limitation"
 reason = "Critical beta = 1/2 Fourier saturation at eps = 1/2: constructive global c = 1.01 singular Jackson witness (< I(1/2)) and full-cube sqrt(2I(1/2)) variational obstruction (expanded BaseRange unaffected)."
+
+[[entry]]
+id = "GF-712"
+category = "transfer_tool"
+reason = "Unconditional Lean 4 closure of the unmodified Phase 95 UpperTaperTestHypothesis removing htaper from two-sided order-free trial-index, natural-order four-range, polynomial Fourier-decay, and abstract description-cost laws (including zero-hypothesis Lebesgue four-range law)."
+
+[[entry]]
+id = "GF-713"
+category = "target_constant"
+reason = "Unconditional Lean 4 formalization of quadratic conjugate-trace changing-base discrepancy below 1/2 for every real quadratic irrational via Pell units plus height-capped 2^N surrogate acceptance (> 7/16) on sqrt(2) and phi (zero fixed-base or benchmark changes)."
+
+[[entry]]
+id = "GF-714"
+category = "target_constant"
+reason = "Polynomial-time Weyl-steered O(N log N)-bit trace bases achieving changing-base star discrepancy strictly above 1/2 for every real quadratic irrational and N >= 3 with zero index rate at 1/2 (fixed bases open, zero benchmark changes)."
+
+[[entry]]
+id = "GF-715"
+category = "target_constant"
+reason = "Polynomial-time mixed-norm O(N^2 log N)-bit quadratic trace bases achieving changing-base extreme discrepancy strictly above 3/4 for N >= 5 under norm-(-1) units against a paired 3/4 ceiling and fixed-base gap (zero benchmark changes)."
+
+[[entry]]
+id = "GF-716"
+category = "limitation"
+reason = "Seven-formulation bounded complexity classification of height-capped two-gap changing-base search reconciling Mahaney and Megiddo-Papadimitriou with a golden-ratio high-shell Lucas solver (general completion and P vs. NP open)."

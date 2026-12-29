@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-45 registered results: Kernel-verified 1, Lean-supported paper proof 15, Paper proof 29. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+46 registered results: Kernel-verified 2, Lean-supported paper proof 11, Paper proof 33. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -246,7 +246,7 @@ Nonconstant rational affine maps are the only rational universal preservers of a
 
 A nine-node hierarchy separates all-power normality from joint normality and computable normality from computable moduli, backed by 101 Lean 4 theorems formalizing range interfaces, arc gridding, tensor orthogonality, resonance inequalities and rational collapses.
 
-**Lean-supported paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-666) · proof: [phase93/Geometry](../../../notes/phase93/Geometry/README.md), [phase93/Geometry/LeanReplay.md](../../../notes/phase93/Geometry/LeanReplay.md), [reviews/phase93/D-review.md](../../../reviews/phase93/D-review.md), [reviews/phase93/D-recheck.md](../../../reviews/phase93/D-recheck.md), [reviews/phase93/D-signoff.md](../../../reviews/phase93/D-signoff.md)
+**Paper proof** · [Phase 93](../phases-3.md#phase-93) · [statement, scope and proofs](../id/gf-651-675.md#gf-666) · proof: [phase93/Geometry](../../../notes/phase93/Geometry/README.md), [phase93/Geometry/LeanReplay.md](../../../notes/phase93/Geometry/LeanReplay.md), [reviews/phase93/D-review.md](../../../reviews/phase93/D-review.md), [reviews/phase93/D-recheck.md](../../../reviews/phase93/D-recheck.md), [reviews/phase93/D-signoff.md](../../../reviews/phase93/D-signoff.md)
 
 <a id="gf-674"></a>
 
@@ -292,9 +292,9 @@ For any predetermined injective list of integer bases, without ordering or shell
 
 ### GF-687 · Exact finite downward-closed classification of hidden power-tuple dependence, with Lean 4 Laurent-support equivalence
 
-Any finite downward-closed family of exponent subsets containing singletons is realized by one computable transcendental witness with exact box rate I(ε) inside the family and base-3 failure outside, with Laurent-support equivalence verified in Lean 4.
+Any finite downward-closed family of exponent subsets containing singletons is realized by one computable transcendental witness with exact box rate I(ε) inside the family and base-3 failure outside, with a Lean 4 Laurent-support core.
 
-**Lean-supported paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-687) · proof: [phase95/Hidden](../../../notes/phase95/Hidden/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [reviews/phase95/C1-review.md](../../../reviews/phase95/C1-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
+**Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-687) · proof: [phase95/Hidden](../../../notes/phase95/Hidden/README.md), [phase95/Formal](../../../notes/phase95/Formal/README.md), [reviews/phase95/C1-review.md](../../../reviews/phase95/C1-review.md), [reviews/phase95/H-review.md](../../../reviews/phase95/H-review.md)
 
 <a id="gf-688"></a>
 
@@ -326,7 +326,7 @@ In Lebesgue first-failure laws, the shared zeroth sample forces a two-component 
 
 Under Lebesgue measure or universal square-root-logarithmic Fourier decay, naming any failing base requires plain description rate I(ε)/ln 2 almost surely, with tight Lebesgue windows and certification bounds, while every computable real needs bounded bits.
 
-**Lean-supported paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-694) · proof: [phase96/Description](../../../notes/phase96/Description/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/A-review.md](../../../reviews/phase96/A-review.md)
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-694) · proof: [phase96/Description](../../../notes/phase96/Description/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/A-review.md](../../../reviews/phase96/A-review.md)
 
 <a id="gf-698"></a>
 
@@ -350,7 +350,7 @@ All six natural-order first-failure distribution laws, mixed-Poisson limits, pri
 
 Online base-search strategies reading binary prefixes face a sharp quadratic threshold a(ε)N² across all four scans with a variational list-versus-prefix tradeoff and Lean KL contraction; the Berkeley set-theory audit shows no direct dependencies.
 
-**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-706) · proof: [phase97/PrefixGame](../../../notes/phase97/PrefixGame/README.md), [phase97/PrefixGame/BerkeleyAudit.md](../../../notes/phase97/PrefixGame/BerkeleyAudit.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/D0-blind.md](../../../reviews/phase97/D0-blind.md), [reviews/phase97/D-review.md](../../../reviews/phase97/D-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-706) · proof: [phase97/PrefixGame](../../../notes/phase97/PrefixGame/README.md), [phase97/PrefixGame/BerkeleyAudit.md](../../../notes/phase97/PrefixGame/BerkeleyAudit.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/D0-blind.md](../../../reviews/phase97/D0-blind.md), [reviews/phase97/D-review.md](../../../reviews/phase97/D-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
 
 <a id="gf-707"></a>
 
@@ -367,3 +367,11 @@ An adaptive triangular-hat refinement transfers all six natural-order first-fail
 Single Lucas-trace bases give unconditional binary polynomial-time permutation defeat below one half for every real quadratic irrational and solve the two-gap search on √2 and φ, contrasted with parity, Hermite–Padé, and local-head barriers.
 
 **Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-708) · proof: [phase97/NativeSearch](../../../notes/phase97/NativeSearch/README.md), [reviews/phase97/F-review.md](../../../reviews/phase97/F-review.md), [reviews/phase97/F-recheck.md](../../../reviews/phase97/F-recheck.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md)
+
+<a id="gf-712"></a>
+
+### GF-712 · Unconditional Lean 4 closure of the upper taper test and two-sided base-range, trial-index, and abstract description-cost laws
+
+Lean 4 unconditionally proves the upper taper test and removes it from the two-sided order-free trial-index, natural-order four-range, and abstract description-cost laws, including a hypothesis-free Lebesgue four-range law.
+
+**Kernel-verified** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-712) · proof: [phase98/UpperTest](../../../notes/phase98/UpperTest/README.md), [phase98/UpperTest/Replay.md](../../../notes/phase98/UpperTest/Replay.md), [phase98/UpperTest/OwnerReplay.lean](../../../notes/phase98/UpperTest/OwnerReplay.lean), [reviews/phase98/A0-blind.md](../../../reviews/phase98/A0-blind.md), [reviews/phase98/AB-review.md](../../../reviews/phase98/AB-review.md)

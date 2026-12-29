@@ -169,6 +169,10 @@ modules = [
   "Phase96DescriptionCost",
   "Phase97Complexity",
   "Phase97DepthBounds",
+  "Phase98UpperTaper",
+  "Phase98BinomialTensor",
+  "Phase98UpperTest",
+  "Phase98HeadlineClosures",
 ]
 
 [certificates]
@@ -248,6 +252,7 @@ modules = [
   "Phase89SparseControls",
   "Phase89SparseDistance",
   "Phase89SparseParity",
+  "Phase98QuadraticTrace",
   "Phase90Profile",
   "Phase88DiscrepancyTransfer", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase63QuadraticOvershoot", "Phase64DecimalEuler", "Phase64MonicQuadraticAndWindows", "Phase65DecimalEulerEffective", "Phase65HigherDegreeCarry", "Phase65EulerVariableLags", "Phase65JointDigits",
 ]

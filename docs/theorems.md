@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7176 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7328 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,10 +11,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1281 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1353 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2438 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -6526,6 +6526,106 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase97Depth.meshHits_bound`](../NormalityChecker/Phase97DepthBounds.lean#L370) [GF-706](results.md#gf-706) | Record a block number relative to the left endpoint and the absolute residue. |
 | [`Phase97Depth.meshHits_density`](../NormalityChecker/Phase97DepthBounds.lean#L409) [GF-706](results.md#gf-706) |  |
 
+### Phase98BinomialTensor
+
+[`NormalityChecker/Phase98BinomialTensor.lean`](../NormalityChecker/Phase98BinomialTensor.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase98Upper.sum_powerset_filter_card_eq`](../NormalityChecker/Phase98BinomialTensor.lean#L61) | Exact slice sum over subsets `S ⊆ Fin r` of fixed cardinality `j`. |
+| [`Phase98Upper.sum_powerset_binom_eq_one`](../NormalityChecker/Phase98BinomialTensor.lean#L81) | Full subset sum over `(Finset.univ : Finset (Fin r)).powerset` equals `1` for every `p : ℝ`. |
+| [`Phase98Upper.binomTail_zero`](../NormalityChecker/Phase98BinomialTensor.lean#L97) |  |
+| [`Phase98Upper.binomTail_self`](../NormalityChecker/Phase98BinomialTensor.lean#L108) | Boundary evaluation at `k = r`: only `S = Finset.univ` satisfies `r ≤ S.card`. |
+| [`Phase98Upper.binomTail_eq_sum_Ico`](../NormalityChecker/Phase98BinomialTensor.lean#L126) | Grouped `Ico k (r + 1)` binomial-coefficient representation of `binomTail`. |
+| [`Phase98Upper.binomTail_nonneg`](../NormalityChecker/Phase98BinomialTensor.lean#L151) | Nonnegativity of `binomTail r k p` for `p ∈ [0, 1]`. |
+| [`Phase98Upper.binomTail_le_one`](../NormalityChecker/Phase98BinomialTensor.lean#L158) | Upper bound `binomTail r k p ≤ 1` for `p ∈ [0, 1]`. |
+| [`Phase98Upper.binomTail_ge_single_term`](../NormalityChecker/Phase98BinomialTensor.lean#L172) | Keeping only the `S.card = k` slice bounds `binomTail r k p` below by the `k`-th binomial atom. |
+| [`Phase98Upper.binomModeParam_mem_Ioo`](../NormalityChecker/Phase98BinomialTensor.lean#L205) | For `1 ≤ r`, `1 ≤ k`, and `k < r`, the mode parameter `v = k / r` lies strictly in `(0, 1)`. |
+| [`Phase98Upper.binomAtom_adjacent_cmp`](../NormalityChecker/Phase98BinomialTensor.lean#L272) | Adjacent binomial-atom monotonicity below and above the mode `k` at parameter `v = k / r`. |
+| [`Phase98Upper.binomAtom_le_mode`](../NormalityChecker/Phase98BinomialTensor.lean#L315) | **Exact binomial mode maximality**: for `1 ≤ r`, `1 ≤ k`, `k < r` (and indeed all `k ≤ r` when `1 ≤ r`), setting `v = k / r`, the `k`-th binomial atom at… |
+| [`Phase98Upper.inv_succ_le_binomAtom_mode`](../NormalityChecker/Phase98BinomialTensor.lean#L362) | **Mode lower bound `1 / (r + 1)`**: since the `r + 1` binomial atoms sum to `1` (`add_pow`) and the `k`-th atom at `v = k / r` is maximal, its mass is at… |
+| [`Phase98Upper.binom_kl_likelihood_ratio`](../NormalityChecker/Phase98BinomialTensor.lean#L388) | **Exact KL likelihood-ratio identity**: for `1 ≤ r`, `1 ≤ k < r`, `p₀ ∈ (0, 1)`, and `v = k / r ∈ (0, 1)`, changing binomial parameter from `v` to `p₀`… |
+| [`Phase98Upper.binom_kl_likelihood_ratio_div`](../NormalityChecker/Phase98BinomialTensor.lean#L418) | Direct `v = k / r` specialization of `binom_kl_likelihood_ratio`. |
+| [`Phase98Upper.binomTail_ge_inv_succ_mul_exp_neg_kl`](../NormalityChecker/Phase98BinomialTensor.lean#L429) [GF-712](results.md#gf-712) | **A3a Master Binomial Tail Lower Bound**: For `1 ≤ r`, `1 ≤ k < r`, and `0 < p₀ < 1`, `(1 / (r + 1)) * exp(-r * D_KL(k / r ‖ p₀)) ≤ binomTail r k p₀`. |
+| [`Phase98Upper.ceil_mul_interior_of_gt`](../NormalityChecker/Phase98BinomialTensor.lean#L459) | Explicit threshold ruling out `k = 0` and `k = r` for `k = ⌈τ * r⌉₊` when `0 < τ < 1`. |
+| [`Phase98Upper.eventually_exp_neg_mul_le_binomTail`](../NormalityChecker/Phase98BinomialTensor.lean#L530) | **Eventual `(H-U3)` Constant-Coefficient Lower-Bound Transfer**: Given `0 < δ < 1`, `0 < τ < 1`, `0 < p₀ < 1`, and strict rate slack `(1 - δ) * bernoulliKL τ… |
+| [`Phase98Upper.complementCoeff_zero`](../NormalityChecker/Phase98BinomialTensor.lean#L689) |  |
+| [`Phase98Upper.complementCoeff_of_ne_zero`](../NormalityChecker/Phase98BinomialTensor.lean#L693) |  |
+| [`Phase98Upper.norm_complementCoeff_of_ne_zero`](../NormalityChecker/Phase98BinomialTensor.lean#L697) |  |
+| [`Phase98Upper.trigPoly_complementCoeff`](../NormalityChecker/Phase98BinomialTensor.lean#L702) | Exact complement evaluation: `trigPoly K (complementCoeff c) y = 1 - trigPoly K c y`. |
+| [`Phase98Upper.phase_shiftedRadixFreq_mul`](../NormalityChecker/Phase98BinomialTensor.lean#L726) | Phase factorization along a shifted radix frequency `shiftedRadixFreq s r b h`. |
+| [`Phase98Upper.retainedUpperPoly_tailTensorCoeffs_eq`](../NormalityChecker/Phase98BinomialTensor.lean#L738) | **Exact Base-Independent Tensor Expansion on `freqBox`** (holds for **every** `b : ℕ` without requiring frequency injectivity or `K < b`). |
+| [`Phase98Upper.retainedUpperPoly_tailTensorCoeffs_eq_shift`](../NormalityChecker/Phase98BinomialTensor.lean#L764) | Shift-form evaluation of `retainedUpperPoly_tailTensorCoeffs_eq` using `shift b x (s + i)`. |
+| [`Phase98Upper.retainedUpperPoly_tailTensorCoeffs_im_zero_and_mem_Icc`](../NormalityChecker/Phase98BinomialTensor.lean#L776) | When `trigPoly K c` is real and `[0, 1]`-valued, `retainedUpperPoly` at `tailTensorCoeffs` is everywhere real (`im = 0`) and `[0, 1]`-valued (`0 ≤ re ≤ 1`)… |
+| [`Phase98Upper.tailTensorCoeffs_zero`](../NormalityChecker/Phase98BinomialTensor.lean#L835) | **Exact Zero-Vector Coefficient `tailTensorCoeffs r k c 0`**. |
+| [`Phase98Upper.tailTensorCoeffs_zero_eq_ofReal_binomTail`](../NormalityChecker/Phase98BinomialTensor.lean#L852) | Coerced real `binomTail` form of `tailTensorCoeffs r k c 0` whenever `(c 0).im = 0`. |
+| [`Phase98Upper.tailTensorCoeffs_zero_im`](../NormalityChecker/Phase98BinomialTensor.lean#L863) | When `(c 0).im = 0`, the zero-vector coefficient has imaginary part `0`. |
+| [`Phase98Upper.tailTensorCoeffs_zero_re`](../NormalityChecker/Phase98BinomialTensor.lean#L868) | When `(c 0).im = 0`, the zero-vector coefficient's real part equals `binomTail r k (c 0).re`. |
+| [`Phase98Upper.tailTensorCoeffs_zero_im_and_re`](../NormalityChecker/Phase98BinomialTensor.lean#L873) | Combined real-valuedness and `binomTail` identification of `tailTensorCoeffs r k c 0`. |
+| [`Phase98Upper.retainedUpperL1_tailTensorCoeffs_le_two_mul_pow`](../NormalityChecker/Phase98BinomialTensor.lean#L909) | Row-level `ℓ¹` bound `retainedUpperL1 r K (tailTensorCoeffs r k c) ≤ (2 * (2 * K + 1))^r` valid for all `r, K, k : ℕ` whenever `‖c j‖ ≤ 1` and… |
+| [`Phase98Upper.retainedUpperL1_tailTensorCoeffs_le`](../NormalityChecker/Phase98BinomialTensor.lean#L950) [GF-712](results.md#gf-712) | **A3b Master `ℓ¹` Coefficient Bound**: For `1 ≤ K`, `r ≤ N`, and unit-bounded harmonics `\|j\| ≤ K → ‖c j‖ ≤ 1 ∧ ‖complementCoeff c j‖ ≤ 1`, `retainedUpperL1 r… |
+| [`Phase98Upper.coeff_eq_integral_trigPoly_mul_phase`](../NormalityChecker/Phase98BinomialTensor.lean#L1001) | Fourier orthogonality formula extracting `c j` (`\|j\| ≤ K`) from `trigPoly K c`. |
+| [`Phase98Upper.norm_coeff_le_one_of_norm_trigPoly_le_one`](../NormalityChecker/Phase98BinomialTensor.lean#L1038) | Orthogonality unit-modulus bound: whenever `‖trigPoly K c x‖ ≤ 1` on `[0, 1]`, every Fourier coefficient `c j` (`\|j\| ≤ K`) satisfies `‖c j‖ ≤ 1`. |
+| [`Phase98Upper.norm_coeff_and_complementCoeff_le_one_of_unit_bound`](../NormalityChecker/Phase98BinomialTensor.lean#L1062) | Automatic `‖c j‖ ≤ 1 ∧ ‖complementCoeff c j‖ ≤ 1` hypothesis discharge from real `[0, 1]`-valued `trigPoly K c`. |
+| [`Phase98Upper.grouped_freq_l1_le_retainedUpperL1_and_const_eq`](../NormalityChecker/Phase98BinomialTensor.lean#L1093) | **Row-collision `ℓ¹` non-inflation & zero-frequency uniqueness control**: Grouping `retainedUpperPoly s r K b α` by integer frequencies `ξ ∈ blockFreqSupport… |
+| [`Phase98Upper.retainedUpperL1_K_zero_control`](../NormalityChecker/Phase98BinomialTensor.lean#L1146) | **Sharpness control for `1 ≤ K` in `(6 * K)^N`**: At `K = 0, r = 1, N = 1, k = 0` and constant real coefficient `c 0 = 1 / 2`, every harmonic in `\|j\| ≤ 0` has… |
+| [`Phase98Upper.pre_onset_N5_binomTail_control`](../NormalityChecker/Phase98BinomialTensor.lean#L1182) | **Pre-onset `N = 5` control (`notes/phase94/Fourier/Upper/README.md` § 8)**: At `N = 5, δ = 1/4, s = 1, r = 4, τ = 2/3, k = 3, p₀ = 1/3`, the exact binomial… |
+
+### Phase98HeadlineClosures
+
+[`NormalityChecker/Phase98HeadlineClosures.lean`](../NormalityChecker/Phase98HeadlineClosures.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase98Headlines.ae_subexponential_orderFree_twoSided_trialIndex_law_uncond`](../NormalityChecker/Phase98HeadlineClosures.lean#L41) [GF-684](results.md#gf-684) [GF-712](results.md#gf-712) | **Two-sided order-free trial-index law.** The probability measure `μ` has Fourier decay beating `exp (-A √(log \|h\|))` for every `A > 0`. |
+| [`Phase98Headlines.ae_subexponential_plain_and_timed_descCost_twoSided_law_uncond`](../NormalityChecker/Phase98HeadlineClosures.lean#L68) [GF-694](results.md#gf-694) [GF-712](results.md#gf-712) | **Two-sided plain and timed description-cost law.** `U` is any abstract `DescriptionMachine` with a `LiteralBranch`; no Turing machine or running-time theorem… |
+| [`Phase98Headlines.baseRange_eq_trialIndex_naturalBaseList`](../NormalityChecker/Phase98HeadlineClosures.lean#L109) | The first failing index in the order `2, 3, 4, …` is the largest passing base, or `1` when base `2` fails, or `⊤` when no base fails. |
+| [`Phase98Headlines.persistentBaseRange_eq_persistentTrialIndex_naturalBaseList`](../NormalityChecker/Phase98HeadlineClosures.lean#L114) | The persistent form, with failure at some length `M ≥ N`. |
+| [`Phase98Headlines.four_baseRanges_eq_naturalOrder_trialIndices`](../NormalityChecker/Phase98HeadlineClosures.lean#L120) [GF-674](results.md#gf-674) [GF-712](results.md#gf-712) | All four conversions, exact for every `x`, `N` and `ε`. |
+| [`Phase98Headlines.naturalOrder_endpoints`](../NormalityChecker/Phase98HeadlineClosures.lean#L132) | The two extreme values of the conversion: `1` exactly when base `2` fails, and `⊤` exactly when every base passes. |
+| [`Phase98Headlines.ae_subexponential_naturalOrder_fourRanges_twoSided_law_uncond`](../NormalityChecker/Phase98HeadlineClosures.lean#L160) [GF-674](results.md#gf-674) [GF-712](results.md#gf-712) | **Two-sided law for the four contiguous base ranges.** Under the same decay hypothesis, `N⁻¹ log R_x(N, ε) → I(ε)` on one set of full measure for each of the… |
+| [`Phase98Headlines.subexponential_fourier_of_eventual_poly_decay`](../NormalityChecker/Phase98HeadlineClosures.lean#L185) | Polynomial decay beyond some frequency `H₀` beats `exp (-A √(log \|h\|))` for every `A > 0`. |
+| [`Phase98Headlines.subexponential_fourier_of_poly_decay`](../NormalityChecker/Phase98HeadlineClosures.lean#L223) | Polynomial decay at every nonzero integer frequency implies the subexponential hypothesis. |
+| [`Phase98Headlines.ae_polyDecay_twoSided_laws`](../NormalityChecker/Phase98HeadlineClosures.lean#L238) [GF-674](results.md#gf-674) [GF-712](results.md#gf-712) | **Polynomial-decay corollary.** Every probability measure with polynomial Fourier decay satisfies the order-free law for each admissible list, the… |
+| [`Phase98Headlines.lebesgue_unitInterval_fourier_zero`](../NormalityChecker/Phase98HeadlineClosures.lean#L302) | Lebesgue measure restricted to `[0, 1)` is a probability measure whose nonzero integer Fourier coefficients vanish. |
+| [`Phase98Headlines.ae_lebesgue_orderFree_twoSided_law`](../NormalityChecker/Phase98HeadlineClosures.lean#L314) [GF-684](results.md#gf-684) [GF-712](results.md#gf-712) | **Lebesgue order-free law.** For each fixed injective list of bases at least `2`, almost every `x ∈ [0, 1)` satisfies the two-sided law for all four trial… |
+| [`Phase98Headlines.ae_lebesgue_naturalOrder_twoSided_law`](../NormalityChecker/Phase98HeadlineClosures.lean#L334) [GF-712](results.md#gf-712) | **Lebesgue natural-order law.** For almost every `x ∈ [0, 1)` and all `ε ∈ (0, 1)`, each of the four contiguous base ranges satisfies `N⁻¹ log R_x(N, ε) →… |
+| [`Phase98Headlines.ae_lebesgue_descCost_twoSided_law`](../NormalityChecker/Phase98HeadlineClosures.lean#L351) [GF-694](results.md#gf-694) [GF-712](results.md#gf-712) | **Lebesgue description-cost law**, for each abstract machine with a literal branch. |
+| [`Phase98Headlines.ae_lebesgue_referenceLiteralMachine_starCost_law`](../NormalityChecker/Phase98HeadlineClosures.lean#L382) | The machine premises are inhabited. |
+| [`Phase98Headlines.constant_list_fails`](../NormalityChecker/Phase98HeadlineClosures.lean#L425) | **Injectivity is needed.** Along a constant list the star index is eventually `⊤` at every absolutely normal point, so the two-sided limit fails there for… |
+| [`Phase98Headlines.constant_list_law_false`](../NormalityChecker/Phase98HeadlineClosures.lean#L439) | No probability measure satisfies the order-free star law along a constant list. |
+| [`Phase98Headlines.half_le_starDiscrepancy_base_one`](../NormalityChecker/Phase98HeadlineClosures.lean#L452) | In base `1` all observations equal `{x}`, so the star discrepancy is at least `1 / 2`. |
+| [`Phase98Headlines.base_one_list_fails`](../NormalityChecker/Phase98HeadlineClosures.lean#L472) | **Entries at least `2` are needed.** The list `L j = j` is injective, but its first entry is base `1`. |
+| [`Phase98Headlines.tolerance_one_fails`](../NormalityChecker/Phase98HeadlineClosures.lean#L491) | **`ε < 1` is needed.** For `1 ≤ ε` every trial passes, so the star index is `⊤` for every list, while the formal value of the rate is `0`. |
+
+### Phase98UpperTaper
+
+[`NormalityChecker/Phase98UpperTaper.lean`](../NormalityChecker/Phase98UpperTaper.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase98Upper.exists_real_trig_taper`](../NormalityChecker/Phase98UpperTaper.lean#L123) [GF-712](results.md#gf-712) | Real Fourier taper with bounded coefficients for both possible Bernoulli factors. |
+| [`Phase98Upper.bernoulli_mass_one`](../NormalityChecker/Phase98UpperTaper.lean#L196) | Sum over all choices of the two complementary factors. |
+| [`Phase98Upper.bernoulliTail_real_bounds`](../NormalityChecker/Phase98UpperTaper.lean#L222) | Range of the tail, including the empty product and empty tail cases. |
+| [`Phase98Upper.passing_outside_card`](../NormalityChecker/Phase98UpperTaper.lean#L240) | Counting the inside successes by injection into all N observations avoids a prefix correction. |
+| [`Phase98Upper.bernoulliTail_real_bounds_and_passing_leakage`](../NormalityChecker/Phase98UpperTaper.lean#L269) [GF-712](results.md#gf-712) | Bound a passing orbit by charging each successful pattern for all its outside successes. |
+| [`Phase98Upper.exists_upper_taper_params`](../NormalityChecker/Phase98UpperTaper.lean#L406) | Strict parameters for the upper test. |
+
+### Phase98UpperTest
+
+[`NormalityChecker/Phase98UpperTest.lean`](../NormalityChecker/Phase98UpperTest.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase98Upper.retainedUpperPoly_eq_bernoulliTailEval`](../NormalityChecker/Phase98UpperTest.lean#L35) | The retained polynomial of the tensor coefficients is the Bernoulli success tail of the one-coordinate polynomial, at every base. |
+| [`Phase98Upper.upperTaperTestHypothesis_of_lt`](../NormalityChecker/Phase98UpperTest.lean#L42) [GF-712](results.md#gf-712) | **The upper test exists.** For `0 < ε < 1` and `I(ε) < lam' < lam` the Phase 95 structure holds as originally defined. |
+| [`Phase98Upper.upperTaperTestHypothesis_rat`](../NormalityChecker/Phase98UpperTest.lean#L79) [GF-712](results.md#gf-712) | The form requested by the Phase 95 and Phase 96 two-sided laws. |
+| [`Phase98Upper.isProbabilityMeasure_volume_Ico`](../NormalityChecker/Phase98UpperTest.lean#L87) | Lebesgue measure on `[0, 1)` has total mass one. |
+| [`Phase98Upper.fourierCoeff_volume_Ico_eq_zero`](../NormalityChecker/Phase98UpperTest.lean#L92) | Every nonzero integer frequency integrates to zero over `[0, 1)`. |
+| [`Phase98Upper.bernoulliRateI_eq_zero_of_one_le`](../NormalityChecker/Phase98UpperTest.lean#L101) | The index set of the infimum is empty once `1 ≤ ε`, and the real infimum of the empty set is `0`. |
+| [`Phase98Upper.not_upperTaperTestHypothesis_of_one_le`](../NormalityChecker/Phase98UpperTest.lean#L109) [GF-712](results.md#gf-712) | **Negative control.** For `1 ≤ ε` every point passes, so the test would have to be uniformly small, whereas its mean is the constant coefficient. |
+| [`Phase98Upper.rate_inequalities_alone_insufficient`](../NormalityChecker/Phase98UpperTest.lean#L129) | The strict inequalities `I(ε) < lam' < lam` alone do not imply the upper test. |
+
 ### RepresentationSynthesis
 
 [`NormalityChecker/RepresentationSynthesis.lean`](../NormalityChecker/RepresentationSynthesis.lean)
@@ -10291,6 +10391,93 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase90Profile.cell_range`](../NormalityChecker/Phase90Profile.lean#L222) |  |
 | [`Phase90Profile.upper`](../NormalityChecker/Phase90Profile.lean#L357) |  |
 | [`Phase90Profile.enclosure`](../NormalityChecker/Phase90Profile.lean#L362) [GF-646](results.md#gf-646) |  |
+
+### Phase98QuadraticTrace
+
+[`NormalityChecker/Phase98QuadraticTrace.lean`](../NormalityChecker/Phase98QuadraticTrace.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase98Quadratic.traceSeq_zero`](../NormalityChecker/Phase98QuadraticTrace.lean#L46) |  |
+| [`Phase98Quadratic.traceSeq_one`](../NormalityChecker/Phase98QuadraticTrace.lean#L48) |  |
+| [`Phase98Quadratic.traceSeq_add_two`](../NormalityChecker/Phase98QuadraticTrace.lean#L50) |  |
+| [`Phase98Quadratic.traceStep_iterate`](../NormalityChecker/Phase98QuadraticTrace.lean#L58) | The trace at index `k` takes `k` pair steps. |
+| [`Phase98Quadratic.pairSeq_closed`](../NormalityChecker/Phase98QuadraticTrace.lean#L65) | Closed form of the recurrence, for arbitrary real weights `p`, `q`. |
+| [`Phase98Quadratic.traceSeq_eq_pairSeq`](../NormalityChecker/Phase98QuadraticTrace.lean#L79) |  |
+| [`Phase98Quadratic.traceSeq_closed`](../NormalityChecker/Phase98QuadraticTrace.lean#L85) |  |
+| [`Phase98Quadratic.traceSeq_growth`](../NormalityChecker/Phase98QuadraticTrace.lean#L90) |  |
+| [`Phase98Quadratic.traceSeq_strictMono`](../NormalityChecker/Phase98QuadraticTrace.lean#L99) |  |
+| [`Phase98Quadratic.two_pow_lt_traceSeq`](../NormalityChecker/Phase98QuadraticTrace.lean#L103) | Each trace dominates a power of two, so searches for a large trace take logarithmic time. |
+| [`Phase98Quadratic.unit_pow_unbounded`](../NormalityChecker/Phase98QuadraticTrace.lean#L112) |  |
+| [`Phase98Quadratic.traceSeq_unbounded`](../NormalityChecker/Phase98QuadraticTrace.lean#L115) |  |
+| [`Phase98Quadratic.traceBase_cast`](../NormalityChecker/Phase98QuadraticTrace.lean#L125) |  |
+| [`Phase98Quadratic.two_le_traceBase`](../NormalityChecker/Phase98QuadraticTrace.lean#L133) |  |
+| [`Phase98Quadratic.exists_index`](../NormalityChecker/Phase98QuadraticTrace.lean#L140) |  |
+| [`Phase98Quadratic.traceIndex_spec`](../NormalityChecker/Phase98QuadraticTrace.lean#L151) |  |
+| [`Phase98Quadratic.traceIndex_le`](../NormalityChecker/Phase98QuadraticTrace.lean#L156) | The search stops after at most `max 1 ⌈log₂ B⌉` steps. |
+| [`Phase98Quadratic.traceSeq_traceIndex_le`](../NormalityChecker/Phase98QuadraticTrace.lean#L165) | Minimality keeps the selected trace within a factor `t₁` of the threshold. |
+| [`Phase98Quadratic.odd_binomial_pairing`](../NormalityChecker/Phase98QuadraticTrace.lean#L220) | Pairing the terms `j` and `2m + 1 - j` of an odd binomial expansion when `U V = 1`. |
+| [`Phase98Quadratic.QuadraticUnitData.base_eq`](../NormalityChecker/Phase98QuadraticTrace.lean#L244) |  |
+| [`Phase98Quadratic.QuadraticUnitData.two_le_base`](../NormalityChecker/Phase98QuadraticTrace.lean#L246) |  |
+| [`Phase98Quadratic.QuadraticUnitData.base_cast`](../NormalityChecker/Phase98QuadraticTrace.lean#L249) |  |
+| [`Phase98Quadratic.QuadraticUnitData.inv_pow_pos`](../NormalityChecker/Phase98QuadraticTrace.lean#L252) |  |
+| [`Phase98Quadratic.QuadraticUnitData.inv_pow_le_one`](../NormalityChecker/Phase98QuadraticTrace.lean#L255) |  |
+| [`Phase98Quadratic.QuadraticUnitData.trace_sub_one_le`](../NormalityChecker/Phase98QuadraticTrace.lean#L258) |  |
+| [`Phase98Quadratic.QuadraticUnitData.trace_sub_one_lt`](../NormalityChecker/Phase98QuadraticTrace.lean#L262) |  |
+| [`Phase98Quadratic.QuadraticUnitData.odd_pairing`](../NormalityChecker/Phase98QuadraticTrace.lean#L282) [GF-713](results.md#gf-713) | **Exact odd pairing.** No term survives at the centre of an odd binomial expansion. |
+| [`Phase98Quadratic.QuadraticUnitData.oddSum_pos`](../NormalityChecker/Phase98QuadraticTrace.lean#L293) |  |
+| [`Phase98Quadratic.QuadraticUnitData.oddSum_le`](../NormalityChecker/Phase98QuadraticTrace.lean#L298) | The binomial weights below the centre add to `4 ^ m`. |
+| [`Phase98Quadratic.QuadraticUnitData.sign_oddError`](../NormalityChecker/Phase98QuadraticTrace.lean#L307) | Every odd error has the sign of `x - x̄`. |
+| [`Phase98Quadratic.QuadraticUnitData.abs_oddError_le_half`](../NormalityChecker/Phase98QuadraticTrace.lean#L314) | The sharp constant. |
+| [`Phase98Quadratic.QuadraticUnitData.abs_oddError_zero`](../NormalityChecker/Phase98QuadraticTrace.lean#L326) |  |
+| [`Phase98Quadratic.QuadraticUnitData.abs_oddError_le`](../NormalityChecker/Phase98QuadraticTrace.lean#L334) |  |
+| [`Phase98Quadratic.QuadraticUnitData.abs_oddError_le_last`](../NormalityChecker/Phase98QuadraticTrace.lean#L340) | A bound uniform over the odd exponents below `L + 1`, including the last one. |
+| [`Phase98Quadratic.shift_eq_of_nonneg`](../NormalityChecker/Phase98QuadraticTrace.lean#L352) |  |
+| [`Phase98Quadratic.shift_eq_of_neg`](../NormalityChecker/Phase98QuadraticTrace.lean#L356) |  |
+| [`Phase98Quadratic.starDiscrepancy_ge_of_right`](../NormalityChecker/Phase98QuadraticTrace.lean#L362) | Samples in `[0, δ)` give an excess on that interval. |
+| [`Phase98Quadratic.starDiscrepancy_ge_of_left`](../NormalityChecker/Phase98QuadraticTrace.lean#L374) | Samples in `[1 - δ, 1)` give a deficit on the complement `[0, 1 - δ)`. |
+| [`Phase98Quadratic.card_oddIndices`](../NormalityChecker/Phase98QuadraticTrace.lean#L400) |  |
+| [`Phase98Quadratic.oddIndices_subset`](../NormalityChecker/Phase98QuadraticTrace.lean#L403) |  |
+| [`Phase98Quadratic.mem_oddIndices_half`](../NormalityChecker/Phase98QuadraticTrace.lean#L410) | All odd positions below `N` are the first `⌊N / 2⌋` of them. |
+| [`Phase98Quadratic.QuadraticUnitData.shift_odd_right`](../NormalityChecker/Phase98QuadraticTrace.lean#L423) | If `x ≥ x̄` the small odd samples lie in `[0, δ)`. |
+| [`Phase98Quadratic.QuadraticUnitData.shift_odd_left`](../NormalityChecker/Phase98QuadraticTrace.lean#L431) | If `x < x̄` the small odd samples lie in `(1 - δ, 1)`. |
+| [`Phase98Quadratic.QuadraticUnitData.discrepancy_ge_of_errors`](../NormalityChecker/Phase98QuadraticTrace.lean#L443) | **Count conversion.** If the first `n` odd errors are below `δ`, both discrepancies are at least `n / N - δ`. |
+| [`Phase98Quadratic.QuadraticUnitData.abs_oddError_lt_of_threshold`](../NormalityChecker/Phase98QuadraticTrace.lean#L463) | An integer threshold that forces every odd error below `N` under `δ`. |
+| [`Phase98Quadratic.QuadraticUnitData.all_odd_errors_lt`](../NormalityChecker/Phase98QuadraticTrace.lean#L477) | **Terminating choice for any `δ > 0`.** The first trace above an explicit integer threshold puts every odd observation below `N` on one side of zero within `δ`. |
+| [`Phase98Quadratic.QuadraticUnitData.odd_samples_one_sided`](../NormalityChecker/Phase98QuadraticTrace.lean#L489) | The same choice stated for the samples. |
+| [`Phase98Quadratic.QuadraticUnitData.horizon_error`](../NormalityChecker/Phase98QuadraticTrace.lean#L509) |  |
+| [`Phase98Quadratic.QuadraticUnitData.horizon_discrepancy`](../NormalityChecker/Phase98QuadraticTrace.lean#L522) [GF-713](results.md#gf-713) | **Quantitative theorem at every horizon.** The base is `A T_k` at the first `k ≥ 1` with `T_k ≥ 2 N (2A)^(N-1) g + 1`. |
+| [`Phase98Quadratic.QuadraticUnitData.half_count_ge`](../NormalityChecker/Phase98QuadraticTrace.lean#L540) | Parity of `N` and the unrestricted observation at exponent zero cost at most `1 / (2 N)`. |
+| [`Phase98Quadratic.QuadraticUnitData.horizon_gt`](../NormalityChecker/Phase98QuadraticTrace.lean#L549) |  |
+| [`Phase98Quadratic.QuadraticUnitData.eventually_discrepancy_gt`](../NormalityChecker/Phase98QuadraticTrace.lean#L561) | **Affirmative theorem from unit data.** For each fixed `ε < 1 / 2`, every sufficiently large horizon has an explicit trace base with both discrepancies above… |
+| [`Phase98Quadratic.exists_unitData_of_quadratic`](../NormalityChecker/Phase98QuadraticTrace.lean#L584) [GF-713](results.md#gf-713) | **Existence of unit data.** A root of `A x² + B x + C` that is irrational has unit data with the same multiplier `A`. |
+| [`Phase98Quadratic.quadratic_irrational_discrepancy`](../NormalityChecker/Phase98QuadraticTrace.lean#L659) [GF-713](results.md#gf-713) | **Unconditional field-general theorem.** Every irrational root of an integer quadratic with leading coefficient `A ≥ 1` has one integer `t₁ ≥ 3` such that,… |
+| [`Phase98Quadratic.silver_unit_inv`](../NormalityChecker/Phase98QuadraticTrace.lean#L684) |  |
+| [`Phase98Quadratic.golden_unit_inv`](../NormalityChecker/Phase98QuadraticTrace.lean#L687) |  |
+| [`Phase98Quadratic.phi_sq_eq_unit`](../NormalityChecker/Phase98QuadraticTrace.lean#L693) |  |
+| [`Phase98Quadratic.sqrt_two_horizon`](../NormalityChecker/Phase98QuadraticTrace.lean#L744) [GF-713](results.md#gf-713) | **Unconditional theorem for `√2`.** At every horizon the base is an explicit integer found by a terminating integer search. |
+| [`Phase98Quadratic.phi_horizon`](../NormalityChecker/Phase98QuadraticTrace.lean#L762) [GF-713](results.md#gf-713) | **Unconditional theorem for `φ`.** |
+| [`Phase98Quadratic.sqrt_two_eventually`](../NormalityChecker/Phase98QuadraticTrace.lean#L779) [GF-713](results.md#gf-713) |  |
+| [`Phase98Quadratic.phi_eventually`](../NormalityChecker/Phase98QuadraticTrace.lean#L790) [GF-713](results.md#gf-713) |  |
+| [`Phase98Quadratic.neg_sqrt_two_control`](../NormalityChecker/Phase98QuadraticTrace.lean#L804) | For `-√2` the odd samples lie in `(1 - δ, 1)`, so the discrepancy comes from a deficit. |
+| [`Phase98Quadratic.neg_sqrt_two_eventually`](../NormalityChecker/Phase98QuadraticTrace.lean#L818) |  |
+| [`Phase98Quadratic.half_sqrt_two_eventually`](../NormalityChecker/Phase98QuadraticTrace.lean#L827) |  |
+| [`Phase98Quadratic.half_phi_needs_multiplier`](../NormalityChecker/Phase98QuadraticTrace.lean#L837) [GF-713](results.md#gf-713) | The multiplier cannot be dropped at `φ / 2`: its trace is one half. |
+| [`Phase98Quadratic.square_central_term`](../NormalityChecker/Phase98QuadraticTrace.lean#L845) | The missing central term. |
+| [`Phase98Quadratic.norm_neg_one_sign_split`](../NormalityChecker/Phase98QuadraticTrace.lean#L857) | Changing the norm to `-1` breaks the common sign. |
+| [`Phase98Quadratic.cappedIndex_spec`](../NormalityChecker/Phase98QuadraticTrace.lean#L869) | `cappedIndex` selects the largest trace in the full sequence that is at most `2 ^ N`. |
+| [`Phase98Quadratic.acceptsTwoGap_of_gt`](../NormalityChecker/Phase98QuadraticTrace.lean#L885) | A true value above `7 / 16` passes the surrogate test for every sufficiently accurate input. |
+| [`Phase98Quadratic.surrogate_accepts_below_half`](../NormalityChecker/Phase98QuadraticTrace.lean#L893) [GF-713](results.md#gf-713) | The surrogate decision does not certify a true value above one half. |
+| [`Phase98Quadratic.QuadraticUnitData.capped_surrogate`](../NormalityChecker/Phase98QuadraticTrace.lean#L935) | **Height-capped theorem for monic data.** Let `\|x - x̄\| u < 2 ^ r / 8` and `N > 16 (r + 1)`. |
+| [`Phase98Quadratic.QuadraticUnitData.capped_surrogate_eventually`](../NormalityChecker/Phase98QuadraticTrace.lean#L978) [GF-713](results.md#gf-713) |  |
+| [`Phase98Quadratic.sqrt_two_capped`](../NormalityChecker/Phase98QuadraticTrace.lean#L993) [GF-713](results.md#gf-713) |  |
+| [`Phase98Quadratic.phi_capped`](../NormalityChecker/Phase98QuadraticTrace.lean#L1012) [GF-713](results.md#gf-713) |  |
+| [`Phase98Quadratic.traceSeq_six_values`](../NormalityChecker/Phase98QuadraticTrace.lean#L1033) |  |
+| [`Phase98Quadratic.traceSeq_three_values`](../NormalityChecker/Phase98QuadraticTrace.lean#L1037) |  |
+| [`Phase98Quadratic.sqrt_two_hundred`](../NormalityChecker/Phase98QuadraticTrace.lean#L1068) [GF-713](results.md#gf-713) | **`√2` at `N = 100`.** The selected index is `39`, and the test accepts every input of the prescribed precision. |
+| [`Phase98Quadratic.phi_hundred`](../NormalityChecker/Phase98QuadraticTrace.lean#L1091) [GF-713](results.md#gf-713) | **`φ` at `N = 100`.** The selected index is `72`. |
+| [`Phase98Quadratic.sqrt_two_schedule`](../NormalityChecker/Phase98QuadraticTrace.lean#L1116) | What the finite schedule of Phase 97 adds. |
+| [`Phase98Quadratic.phi_schedule`](../NormalityChecker/Phase98QuadraticTrace.lean#L1128) | The same schedule statement for `φ`. |
 
 ### PositivePowerRadix
 

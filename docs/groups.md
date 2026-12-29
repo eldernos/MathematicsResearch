@@ -15,7 +15,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 13 | 31 | 0 |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | 19 | 0 | 2 | 0 |
 | [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 9 | 14 | 0 |
-| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 51 | 4 | 8 | 39 | 0 |
+| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 51 | 4 | 7 | 40 | 0 |
 | [07 · Bounded partial quotients and absolute normality](#bounded-quotients) | 18 | 1 | 2 | 15 | 0 |
 | [08 · Sparse coefficients, carries and the translation kernel](#sparse-carries) | 15 | 3 | 5 | 7 | 0 |
 | [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 7 | 12 | 0 |
@@ -29,10 +29,10 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 9 | 29 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 159 | 18 | 32 | 109 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 45 | 1 | 15 | 29 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 162 | 19 | 31 | 112 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 46 | 2 | 11 | 33 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 7 | 11 | 11 |
-| [23 · Computability and excluded methods](#computability-barriers) | 32 | 0 | 12 | 20 | 0 |
+| [23 · Computability and excluded methods](#computability-barriers) | 33 | 0 | 7 | 26 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
 | [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 87 | 24 | 14 | 49 | 0 |
 
@@ -285,7 +285,7 @@ An explicit positive series can be programmed to have any limiting discrepancy, 
 | [GF-691](results.md#gf-691) | Product-Haar coupled slopes and exact 2r − 4 joint entropy for nonfair two-sided floored parity drivers | Written proof | eventually, limit law |
 | [GF-696](results.md#gf-696) | Computable absolutely normal witness with strictly intermediate clocked description rate 1/16 and continuum bounded-cost normal points | Written proof | eventually, limit law |
 | [GF-701](results.md#gf-701) | Coupled 2-adic transformations: shared-power nonzero drift, three-partner product-Haar slopes, and causal feedback entropy collapse | Written proof | eventually, limit law |
-| [GF-703](results.md#gf-703) | Single computable absolutely normal real realizing three computational scales, subexponential fast regime, and tunable intermediate rates | Lean + written deduction | eventually, limit law |
+| [GF-703](results.md#gf-703) | Single computable absolutely normal real realizing three computational scales, subexponential fast regime, and tunable intermediate rates | Written proof | eventually, limit law |
 | [GF-709](results.md#gf-709) | Coupled 2-adic transformations: selected-carry resonance at bias 1/4 and general multi-partner subgroup entropy criterion | Written proof | eventually, limit law, almost every number |
 
 <a id="bounded-quotients"></a>
@@ -973,9 +973,12 @@ A rational approximation can determine many digits and still say little about th
 | [GF-672](results.md#gf-672) | Four-word prime state-fibre cap, truncation entropy threshold and continuous offset covariance obstruction | Written proof | eventually, limit law |
 | [GF-677](results.md#gf-677) | Deterministic pair-divergence telescoping, signed-potential dichotomy, five-control diagnostic matrix and Artin interpolation closure | Written proof | every prefix, limit law |
 | [GF-679](results.md#gf-679) † | Conditional elliptic BSD period-quotient transcendence, approximation exponent and digit-complexity consequences | Written proof | eventually |
-| [GF-680](results.md#gf-680) | Every-rank elliptic regulator membership in the curve-period field and uniform logarithmic digit disagreement | Lean + written deduction | eventually |
+| [GF-680](results.md#gf-680) | Every-rank elliptic regulator membership in the curve-period field and uniform logarithmic digit disagreement | Written proof | eventually |
 | [GF-683](results.md#gf-683) | Whole-prefix signed carry-phase prime-sum criterion and exponential candidate-sequence limitation for continuing binary primes | Written proof | eventually, limit law |
 | [GF-693](results.md#gf-693) | Rank-1 elliptic period-regulator audit (37a1, 43a1) and primitive-recursive adaptive first-failure searches for algebraic and logarithmic constants | Written proof | eventually, finite range |
+| [GF-713](results.md#gf-713) | Unconditional Lean 4 formalization of quadratic conjugate-trace changing-base discrepancy below one half and height-capped surrogate acceptance | Lean | every prefix, eventually, finite range |
+| [GF-714](results.md#gf-714) | Strictly above one-half changing-base star discrepancy for every real quadratic irrational via Weyl steering | Written proof | every prefix, eventually, limit law |
+| [GF-715](results.md#gf-715) | Mixed-norm quadratic changing-base extreme discrepancy above three quarters and paired-family ceiling | Written proof | every prefix, eventually, limit law |
 
 <a id="several-bases"></a>
 
@@ -1014,22 +1017,23 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-663](results.md#gf-663) | Sharp exponential base-range law across all tolerances and certified Fourier-decay upper bound | Written proof | eventually, almost every number |
 | [GF-664](results.md#gf-664) | Oracle-free computable exponential and slow base-range witnesses with exact range calculator | Written proof | eventually, infinitely often, limit law |
 | [GF-665](results.md#gf-665) | Exact algebraic exception subspaces, finite unions and self-contained Cantor Fourier decay for nonlinear transformations | Written proof | limit law, almost every number |
-| [GF-666](results.md#gf-666) | Absolute-normality implication hierarchy, modulus duality and kernel-verified Lean 4 range and transfer core | Lean + written deduction | every prefix, eventually, limit law, almost every number |
+| [GF-666](results.md#gf-666) | Absolute-normality implication hierarchy, modulus duality and kernel-verified Lean 4 range and transfer core | Written proof | every prefix, eventually, limit law, almost every number |
 | [GF-674](results.md#gf-674) | Sharp exponential base-range law under polynomial and square-root-logarithmic Fourier decay, with Lean 4 lower-law core | Lean + written deduction | eventually, limit law, almost every number |
 | [GF-675](results.md#gf-675) | Sharpness of the square-root-logarithmic Fourier-decay threshold and upper-lower range rate separation | Written proof | eventually, infinitely often, almost every number |
 | [GF-676](results.md#gf-676) | Computable quantitative typicality with prescribed rational failure spaces, finite unions and sharp box rates | Written proof | eventually, limit law |
 | [GF-678](results.md#gf-678) | Restricted-base first-failure rates, sub-exponential logarithmic windows and certified bounded first-failure calculator | Written proof | eventually, limit law, almost every number, finite range |
 | [GF-684](results.md#gf-684) | Universal order-free trial-index law for predetermined injective base lists, with Lean 4 formalization | Lean + written deduction | eventually, limit law, almost every number |
-| [GF-687](results.md#gf-687) | Exact finite downward-closed classification of hidden power-tuple dependence, with Lean 4 Laurent-support equivalence | Lean + written deduction | eventually, limit law |
+| [GF-687](results.md#gf-687) | Exact finite downward-closed classification of hidden power-tuple dependence, with Lean 4 Laurent-support equivalence | Written proof | eventually, limit law |
 | [GF-688](results.md#gf-688) | Quantitative omitted-box separation, fixed-exponent countable hidden exclusions and arbitrary-order multidimensional box laws | Written proof | every prefix, eventually, limit law, almost every number |
 | [GF-689](results.md#gf-689) | Quantitative critical square-root-logarithmic Fourier envelope: small-c asymptotic, saturation floor, large-c convergence and method ceilings | Written proof | eventually, limit law, almost every number |
 | [GF-690](results.md#gf-690) | Subsequential two-component exponential first-failure mixtures, higher-moment Poisson/void laws, arbitrary-order log-rank windows and Θ(1/N) prime-winner probability | Written proof | eventually, limit law, almost every number, finite range |
-| [GF-694](results.md#gf-694) | Information cost of naming a failing base: metric rates, unbounded-base Lebesgue windows, and certification bounds | Lean + written deduction | eventually, limit law, almost every number |
+| [GF-694](results.md#gf-694) | Information cost of naming a failing base: metric rates, unbounded-base Lebesgue windows, and certification bounds | Written proof | eventually, limit law, almost every number |
 | [GF-698](results.md#gf-698) | Shared primitive-recursive logarithmic base permutation for finite families and dual-enclosure finite search certificates | Written proof | every prefix, eventually, finite range |
 | [GF-700](results.md#gf-700) | Prefactor-level first-failure fluctuation laws under polynomial Fourier decay and sharp sub-polynomial barriers | Written proof | eventually, limit law, almost every number |
-| [GF-706](results.md#gf-706) | Sharp quadratic prefix-information game threshold, variational list-versus-prefix tradeoff, and Berkeley set-theory audit | Lean + written deduction | eventually, limit law, almost every number |
+| [GF-706](results.md#gf-706) | Sharp quadratic prefix-information game threshold, variational list-versus-prefix tradeoff, and Berkeley set-theory audit | Written proof | eventually, limit law, almost every number |
 | [GF-707](results.md#gf-707) | Universal square-root-log Fourier-decay transfer of all six first-failure fluctuation laws, persistent small-base cones, and very-late bounds | Written proof | eventually, limit law, almost every number |
 | [GF-708](results.md#gf-708) | Quadratic conjugate-trace polynomial-time permutation defeat below one half, two-gap solver on √2 and φ, and transcendental search obstructions | Written proof | eventually, limit law, finite range |
+| [GF-712](results.md#gf-712) | Unconditional Lean 4 closure of the upper taper test and two-sided base-range, trial-index, and abstract description-cost laws | Lean | eventually, limit law, almost every number |
 
 <a id="certificates"></a>
 
@@ -1120,14 +1124,15 @@ Even a promise that the answer is either perfect uniformity or maximal discrepan
 | [GF-462](results.md#gf-462) ★ | Exact sharp orbit-collapsed low-frequency Fourier digit-occurrence thresholds across bases 3, 4 and 10 and universal frequency-necessity barrier | Lean + written deduction | eventually |
 | [GF-630](results.md#gf-630) | Delayed changes of digit statistics and finite-state horizons | Written proof | every prefix, limit law |
 | [GF-641](results.md#gf-641) | Rigidity of Taylor coefficients and freedom of evaluated digits | Written proof | every prefix |
-| [GF-685](results.md#gf-685) | Computable-permutation obstruction and sharp polynomial base-magnitude cap I(ε)/d, with Lean 4 scheduler core | Lean + written deduction | eventually, limit law, almost every number |
+| [GF-685](results.md#gf-685) | Computable-permutation obstruction and sharp polynomial base-magnitude cap I(ε)/d, with Lean 4 scheduler core | Written proof | eventually, limit law, almost every number |
 | [GF-686](results.md#gf-686) | Oracle-free computable transcendental witness for uniformly total base-order arrays and primitive-recursive impossibility | Written proof | eventually, limit law |
-| [GF-695](results.md#gf-695) | Simultaneous primitive-recursive clock separation of description cost and uniformly total clock-array witnesses | Lean + written deduction | eventually, limit law |
-| [GF-697](results.md#gf-697) | Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier | Lean + written deduction | every prefix, eventually |
+| [GF-695](results.md#gf-695) | Simultaneous primitive-recursive clock separation of description cost and uniformly total clock-array witnesses | Written proof | eventually, limit law |
+| [GF-697](results.md#gf-697) | Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier | Written proof | every prefix, eventually |
 | [GF-699](results.md#gf-699) | Critical square-root-logarithmic Fourier saturation audit at tolerance 1/2: concrete unit-c Jackson witness and method barriers | Written proof | eventually, infinitely often |
-| [GF-704](results.md#gf-704) | Equal output-cap clock separation, countable polynomial-cap rate hierarchy, and relative digit information | Lean + written deduction | eventually, limit law |
-| [GF-705](results.md#gf-705) | Two-gap extreme-discrepancy search reduction eliminating Diophantine separation and complexity audit of GF-697 | Lean + written deduction | eventually, finite range |
+| [GF-704](results.md#gf-704) | Equal output-cap clock separation, countable polynomial-cap rate hierarchy, and relative digit information | Written proof | eventually, limit law |
+| [GF-705](results.md#gf-705) | Two-gap extreme-discrepancy search reduction eliminating Diophantine separation and complexity audit of GF-697 | Written proof | eventually, finite range |
 | [GF-711](results.md#gf-711) | Critical Fourier saturation at ε = 1/2: constructive global c = 1.01 singular witness and full-cube √(2I(1/2)) variational obstruction | Written proof | eventually, limit law, almost every number |
+| [GF-716](results.md#gf-716) | Bounded complexity classification of two-gap changing-base search and restricted golden-ratio prefix completion | Written proof | every prefix, eventually, finite range |
 
 <a id="beyond-families"></a>
 
