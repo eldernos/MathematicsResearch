@@ -1,0 +1,21 @@
+{
+  "dispatch": "ab7ea7a007bdc2f157a0f92597a3821cef00c7a8",
+  "rosters": {
+    "classical-constants": {
+      "count": 50,
+      "sha256": "15af0a97c99889d26c8a7904436d433da00897c5ca2ae956c802d81f5378b7a1"
+    },
+    "arithmetic-families": {
+      "count": 27,
+      "sha256": "a110eaa3d07f1e2804cd1e7549cdd18c0dafe9a3fffd713cf876f59aca182eb5"
+    },
+    "open-problems": {
+      "count": 15,
+      "sha256": "e237e744dfcc95d419ea39e981fb0598a9c2b4d4a61d5ff49c2d9266f7eb185d"
+    },
+    "occurrence-benchmarks": {
+      "count": 28,
+      "sha256": "6af566e66916d94d7b718b5a8f2dda4814dc3df0391bcc49fdc707fa6e643194"
+    }
+  }
+}
