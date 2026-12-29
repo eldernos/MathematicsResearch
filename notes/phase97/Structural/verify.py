@@ -6,10 +6,12 @@ this file's own source bytes, together with a zero-CR byte check).
 
 Covers:
   H1.1: Squarefree proper-subgroup one-visit R2 exact offset-shift, barycenter defect,
-        coset-rank / quadratic-residue character-sum, and span-vs-kink constraints.
+        coset-rank / quadratic-residue character-sum, exercised rank-only directional-gap
+        control (with branch-coverage enforcement), and span-vs-kink constraints.
   H1.2: Repeated prime-power R4 exact nonzero even invariant M0 = J*k*2^L - (r-1)*5*W0,
-        Omega - 5*W0 = (s0 - 1)*M0, Gap Theorem D=2 span bound, quadratic-reciprocity
-        index exclusion (r = 1 mod 8 => 2 | J), and localization thresholds.
+        Omega - 5*W0 = (s0 - 1)*M0, general D >= 2 Gap Theorem span bound 3*Delta >= Q - P - 5,
+        quadratic-reciprocity index exclusion (r = 1 mod 8 => 2 | J), geometric/algebraic
+        dominance thresholds, and e >= 3 / even-parity e = 2 localization thresholds.
   H2:   Exact eps = 1/2 constants (p_*, I(1/2), M'(1/2), sqrt(2*I(1/2))), unit-c witness
         reproduction, dual-method certification of the c = 101/100 global singular Jackson
         witness (Fourier convolution over Q + 4096-node modular quadrature mod p_big), and
@@ -312,6 +314,38 @@ def legendre_symbol(m, r):
     return 1 if val == 1 else -1
 
 
+def verify_directional_drift_and_gaps(p, d, ordered, left, right, z_l, z_s, mutation=""):
+    x = ordered[left]
+    R_x = left
+    rho = p * x - d * R_x
+    Al = x - d * z_l
+    As = d * z_s - x
+    check(Al > 0 and As > 0, "placed distances")
+    dr = p * z_l - left
+    ds = p * z_s - right
+    opp = (dr * ds) < 0
+    left_neg_right_pos = (dr < 0) and (ds > 0)
+    left_pos_right_neg = (dr > 0) and (ds < 0)
+    check((d - p * As < rho < p * Al) == left_neg_right_pos, "neg-left pos-right criterion")
+    check((p * Al < rho < d - p * As) == left_pos_right_neg, "pos-left neg-right criterion")
+    check((min(p * Al, d - p * As) < rho < max(p * Al, d - p * As)) == opp, "opposite drift criterion")
+    g_l = x - (ordered[left - 1] if left > 0 else 0)
+    g_s = (ordered[right] if right < p else d) - x
+    check(Al < g_l and As < g_s, "placed inside coset gap")
+    if left_neg_right_pos:
+        rho_test = rho + int(mutation == "directional_gap_bounds") * p * g_l
+        check(p * g_l > rho_test and p * g_s > d - rho, "directional gap bounds")
+        w = z_s - z_l
+        theta = qdiv(Al, Al + As)
+        check(p * w > 1, "singleton width > 1/P")
+        check(abs(Fraction(rho, d) - Fraction(1, 2)) < p * w - Fraction(1, 2), "discrepancy margin")
+        lo_trap = max(Fraction(0, 1), qdiv(Fraction(rho, d), p * w))
+        hi_trap = min(Fraction(1, 1), 1 - qdiv(1 - Fraction(rho, d), p * w))
+        check(lo_trap < theta < hi_trap, "barycenter trapping interval")
+        return True
+    return False
+
+
 def check_r2_model(a, d, left, right, mutation=""):
     check(right == left + 1, "singleton pair")
     xs = orbit(a, d)
@@ -387,17 +421,11 @@ def check_r2_model(a, d, left, right, mutation=""):
     dr = p * Nr - left * E
     ds = p * Ns - right * E
     opp = (dr * ds) < 0
+    dir_gap_hit = False
     if pr and ps:
-        check(Al > 0 and As > 0, "placed distances")
-        left_neg_right_pos = (dr < 0) and (ds > 0)
-        left_pos_right_neg = (dr > 0) and (ds < 0)
-        check((d - p * As < rho < p * Al) == left_neg_right_pos, "neg-left pos-right criterion")
-        check((p * Al < rho < d - p * As) == left_pos_right_neg, "pos-left neg-right criterion")
-        check((min(p * Al, d - p * As) < rho < max(p * Al, d - p * As)) == opp, "opposite drift criterion")
-        g_l = x - (ordered[left - 1] if left > 0 else 0)
-        g_s = (ordered[right] if right < p else d) - x
-        if left_neg_right_pos:
-            check(p * g_l > rho and p * g_s > d - rho, "directional gap bounds")
+        dir_gap_hit = verify_directional_drift_and_gaps(
+            p, d, ordered, left, right, Fraction(Nr, E), Fraction(Ns, E), mutation=mutation
+        )
 
     # 4. Quadratic-residue character-sum identity when d is prime and J = 2
     if is_prime(d) and (d - 1) == 2 * p:
@@ -408,7 +436,31 @@ def check_r2_model(a, d, left, right, mutation=""):
             rho_char += 1
         check(Fraction(rho, 1) == rho_char, "character_sum")
 
-    return (p, q, D, i0, int(pr and ps), int(opp), (exact_F > 0) - (exact_F < 0))
+    return (p, q, D, i0, int(pr and ps), int(opp), (exact_F > 0) - (exact_F < 0)), int(dir_gap_hit)
+
+
+def check_r2_rank_only_gap_control(mutation=""):
+    # Explicit rank-only drift/gap control (NOT an active pair; no score tie claimed):
+    # d = 17, a = 1, P = 8, x = 8, neighbors 4 and 9, R_x = 3, z_l = 83/272, z_s = 35/68.
+    # Gives negative left drift (-19/34) and positive right drift (+2/17), exercising
+    # the directional-gap and barycenter-trapping assertions directly.
+    a, d = 1, 17
+    xs = orbit(a, d)
+    p = len(xs)
+    ordered = sorted(xs)
+    left, right = 3, 4
+    x = ordered[left]
+    check(p == 8 and x == 8 and ordered[left - 1] == 4 and ordered[right] == 9, "rank-only setup")
+    z_l = Fraction(83, 272)
+    z_s = Fraction(35, 68)
+    executed = verify_directional_drift_and_gaps(p, d, ordered, left, right, z_l, z_s, mutation=mutation)
+    check(executed, "directional_gap_branch_coverage")
+    # Also verify Legendre character-sum identity on this J = 2 prime coset
+    rho = p * x - d * left
+    sigma = legendre_symbol(a, d)
+    char_sum = sum(legendre_symbol(m, d) for m in range(1, x))
+    check(Fraction(rho, 1) == Fraction(d - x, 2) - Fraction(sigma * d * char_sum, 2), "rank-only character sum")
+    return (a, d, p, x, left, z_l, z_s, int(executed))
 
 
 def is_prime(n):
@@ -441,10 +493,17 @@ def check_r2_visit_index_cap(d_bits, p_val, i0_val, mutation=""):
 
 def certify_h1_r2(rejection_log):
     rows = []
+    directional_gap_executed = 0
     # Prime J=2 (15/47), prime J=3 placed opposite-drift (35/109), two-prime J=2 (11/35)
     for args in ((15, 47, 9, 10), (35, 109, 20, 21), (11, 35, 8, 9)):
-        res = check_r2_model(*args)
+        res, dir_hit = check_r2_model(*args)
+        directional_gap_executed += dir_hit
         rows.append((args, res))
+
+    # Rank-only drift/gap control exercising the negative-left / positive-right directional-gap branch
+    rank_ctrl = check_r2_rank_only_gap_control()
+    directional_gap_executed += rank_ctrl[-1]
+    check(directional_gap_executed >= 1, "directional_gap_branch_coverage")
 
     # Visit-index upper bound i0 <= b - 2 (at representative scale b = 60, P = 100)
     check_r2_visit_index_cap(60, 100, 59)
@@ -462,7 +521,8 @@ def certify_h1_r2(rejection_log):
     reject(rejection_log, "barycenter", check_r2_model, 35, 109, 20, 21, "barycenter")
     reject(rejection_log, "character_sum", check_r2_model, 15, 47, 9, 10, "character_sum")
     reject(rejection_log, "visit_index_cap", check_r2_visit_index_cap, 60, 100, 59, "visit_index_cap")
-    return rows
+    reject(rejection_log, "directional gap bounds", check_r2_rank_only_gap_control, "directional_gap_bounds")
+    return rows, rank_ctrl, directional_gap_executed
 
 
 # ---------------------------------------------------------------------------
@@ -547,31 +607,55 @@ def check_r4_quadratic_reciprocity_index(r, claimed_J=None):
     return idx
 
 
-def check_r4_gap_theorem_D2(Q, P, n):
-    # Verify directly that if all 4 circular gaps of {0, n, 2n, 3n} mod Q are <= P + 5,
-    # then t0 = min(n, Q - n) satisfies 3 * t0 >= Q - P - 5.
-    pts = sorted([(k * n) % Q for k in range(4)])
-    gaps = [pts[1] - pts[0], pts[2] - pts[1], pts[3] - pts[2], Q + pts[0] - pts[3]]
-    t0 = min(n, Q - n)
-    if max(gaps) <= P + 5:
-        check(3 * t0 >= Q - P - 5, "gap theorem D=2")
-        return True
-    return False
+def check_r4_gap_theorem_general(Q, P, n, D, mutation=""):
+    # Verify directly for general D >= 2 that if all 4 circular gaps of
+    # {0, n, n*D, n*(D+1)} mod Q are <= P + 5, then the minimum span Delta over
+    # all translations of D consecutive kink times y_i = (-n*i mod Q) satisfies
+    # 3 * Delta >= Q - P - 5 (and whenever 3 * Delta < Q, the intermediate step
+    # (D - 1) * t0 <= Delta and wrap bound Q - (D + 1) * t0 <= P + 5 both hold).
+    check(D >= 2 and gcd(n, Q) == 1, "general gap params")
+    pts4 = sorted([0, n % Q, (n * D) % Q, (n * (D + 1)) % Q])
+    gaps4 = [pts4[1] - pts4[0], pts4[2] - pts4[1], pts4[3] - pts4[2], Q + pts4[0] - pts4[3]]
+    if max(gaps4) <= P + 5:
+        ys = sorted([(-n * i) % Q for i in range(1, D + 1)])
+        ygaps = [ys[idx + 1] - ys[idx] for idx in range(D - 1)] + [Q + ys[0] - ys[-1]]
+        min_span = Q - max(ygaps)
+        step_hit = False
+        if 3 * min_span < Q:
+            step_hit = True
+            t0 = min(n, Q - n)
+            check((D - 1) * t0 <= min_span, "gap_theorem_step_bound")
+            check((D + 1) * t0 <= 3 * min_span and Q - (D + 1) * t0 <= P + 5, "gap_theorem_wrap_bound")
+        check(
+            3 * min_span >= Q - P - 5 + int(mutation == "gap_theorem_general") * 1000,
+            "gap_theorem_general",
+        )
+        return True, step_hit
+    return False, False
 
 
 def check_r4_e3_threshold(r_bits, mutation=""):
     # For e = 3, prime r >= 2^(r_bits - 1) with r_bits = 67_108_864:
-    # Verify: (r - 5)/3 > r_bits + 5, and error sum < 7/16 < 1 in Theorem 2.2
-    # Term 1: 5*(r-1)*S < 5/16 (since S < 1/(16*r) when m2 - m1 >= r_bits + 5)
-    # Term 3: 22 * r_bits / sqrt(r) < 1/16 <=> (352 * r_bits)^2 < r
-    # Since r > 2^(r_bits - 1), check (352 * r_bits)^2 < 2^60 < 2^(r_bits - 1)
+    # Verify: (r - 5)/3 > r_bits + 5, geometric domination (H - 5)/3 > 4*log2(H),
+    # independent e >= 3 algebraic constant 4*5.006 < 5*4.005 < 21, and Theorem 2.2
+    # error bounds: < 7/16 < 1 (e >= 3 or 352-threshold) and < 11/8 < 2 (even-parity e = 2).
     lhs_sq = (352 * r_bits) * (352 * r_bits)
     if mutation == "r4_gap_threshold":
         # Corrupt: drop r_bits below required bound (say r_bits = 12, r = 2^11 = 2048)
         check(lhs_sq < (1 << (r_bits - 1)), "r4_gap_threshold")
         return
     check(lhs_sq < (1 << 70) and 70 < r_bits - 1, "r4_gap_threshold")
-    # Also check D = 2 gap floor: (r - 5)/3 > r_bits + 5 holds for all r >= 41 (r_bits >= 6)
+    # Exact parity-threshold sums for Theorem 2.2(1): 7/16 < 1 and 11/8 < 2 (even integer difference)
+    check(Fraction(5, 16) + Fraction(1, 16) + Fraction(1, 16) == Fraction(7, 16) < 1, "e>=3 sum < 1")
+    check(Fraction(5, 16) + Fraction(1, 16) + 1 == Fraction(11, 8) < 2, "e=2 even-parity sum < 2")
+    # Geometric domination (H - 5)/3 > 4*log2(H) for all H >= 128:
+    # derivative 1/3 - 4/(x*ln 2) > 0 for x >= 18 since 18*ln(2) > 12, and at H = 128: (128-5)/3 = 41 > 28 = 4*7
+    ln2_lo, _ = rational_log_bounds(2, 32)
+    check(18 * ln2_lo > 12, "geometric floor derivative positive")
+    check(128 - 5 > 3 * 4 * 7, "geometric floor at H=128")
+    # Independent algebraic e >= 3 constant check: 4 * 5.006 < 5 * 4.005 < 21
+    check(4 * 5006 < 5 * 4005 < 21 * 1000, "algebraic superlinear constant")
+    # Small-r D = 2 gap floor: (r - 5)/3 > r_bits + 5 holds for all r >= 41 (r_bits >= 6)
     check(41 - 5 > 3 * (6 + 5), "small r gap floor")
 
 
@@ -580,27 +664,42 @@ def certify_h1_r4(rejection_log):
     for args in ((6, 25, 5, 2, 10, 15), (25, 121, 11, 2, 46, 68), (41, 125, 5, 3, 33, 58)):
         models.append((args, check_r4_model(*args)))
 
-    # Exhaustive Gap Theorem D=2 check on Q = 25, 49, 121, 125 (all valid n coprime to Q)
-    gap_checked = 0
+    # Exhaustive general D >= 2 Gap Theorem check on Q = 25, 49, 121, 125 for 2 <= D <= 11
+    gap_d2_checked = 0
+    gap_general_checked = 0
+    gap_step_checked = 0
+    sample_d3_triple = None
     for Q, P in ((25, 20), (49, 21), (121, 110), (125, 100)):
         for n in range(1, Q):
             if gcd(n, Q) == 1:
-                if check_r4_gap_theorem_D2(Q, P, n):
-                    gap_checked += 1
-    check(gap_checked > 0, "gap theorem nonempty")
+                for D in range(2, 12):
+                    hit, step_hit = check_r4_gap_theorem_general(Q, P, n, D)
+                    if hit:
+                        gap_general_checked += 1
+                        gap_step_checked += int(step_hit)
+                        if D == 2:
+                            gap_d2_checked += 1
+                        elif sample_d3_triple is None:
+                            sample_d3_triple = (Q, P, n, D)
+    check(
+        gap_d2_checked > 0
+        and gap_general_checked > gap_d2_checked
+        and gap_step_checked > 0
+        and sample_d3_triple is not None,
+        "gap theorem nonempty",
+    )
 
     # Quadratic reciprocity index check on all primes r = 1 mod 8 up to 200
     qr_primes = [r for r in range(5, 200) if is_prime(r) and r % 8 == 1]
     for r in qr_primes:
         check_r4_quadratic_reciprocity_index(r, 2)
 
-    # Synthetic zero-M0 verification (r = 7, J = 2, L = 5, W0 = 7*8? No, W0 odd: r=7, W0=7, (r-1)*5*W0 = 6*35 = 210?
-    # Need 2^L | (r-1)*5*W0 => take r = 17, r-1 = 16, J = 2, L = 3, W0 = 17 => (r-1)*5*W0 = 16*85 = 1360 = 2 * 85 * 2^3, k = 85 = 5*17!)
+    # Synthetic zero-M0 verification (note r | W0 alone forces r | M0 and hence r | k, impossible for 1 <= k < r)
     check_r4_zero_M0_contradiction(17, 2, 85, 3, 17)
 
     # Exact D = 2 surviving subcase identity: J*k*2^(5+m1) = 5*(r-1) => M0 = -5*(r-1) and Omega = 5*(2^Delta + 2 - r)
-    # Example with r = 17 (r = 1 mod 8, ord_17(2) = 8, J = 2), k = 5, m1 = 0? No, 2*5*2^3 = 80 = 5*16!
-    # Take s0 = 2, Delta = 5 (2^4 = 16 = -1 mod 17!), L = 3 + 5 = 8, W0 = 2^5 + 1 = 33
+    # Example with r = 17 (r = 1 mod 8, ord_17(2) = 8, J = 2), k = 5, 2*5*2^3 = 80 = 5*16:
+    # Take s0 = 2, Delta = 5 (2^4 = 16 = -1 mod 17), L = 3 + 5 = 8, W0 = 2^5 + 1 = 33
     r_syn, J_syn, k_syn, s0_syn, Delta_syn = 17, 2, 5, 2, 5
     L_syn = 3 + Delta_syn
     W0_syn = (1 << Delta_syn) + 1
@@ -610,7 +709,7 @@ def certify_h1_r4(rejection_log):
     check(Omega_syn == 5 * ((1 << Delta_syn) + 2 - r_syn) and Omega_syn % r_syn == 0, "D=2 forced Omega")
     check(pow(2, Delta_syn - 1, r_syn) == r_syn - 1, "D=2 forced 2^(Delta-1) = -1 mod r")
 
-    # Localization threshold at r_bits = 67_108_864
+    # Localization and geometric-domination thresholds at r_bits = 67_108_864
     check_r4_e3_threshold(67108864)
 
     # Negative controls for H1.2
@@ -619,7 +718,8 @@ def certify_h1_r4(rejection_log):
     reject(rejection_log, "r4_quadratic_reciprocity_index", check_r4_quadratic_reciprocity_index, 17, 1)
     reject(rejection_log, "r4_quadratic_reciprocity_index", check_r4_quadratic_reciprocity_index, 17, 3)
     reject(rejection_log, "r4_gap_threshold", check_r4_e3_threshold, 12, "r4_gap_threshold")
-    return models, gap_checked, len(qr_primes)
+    reject(rejection_log, "gap_theorem_general", check_r4_gap_theorem_general, *sample_d3_triple, "gap_theorem_general")
+    return models, gap_d2_checked, gap_general_checked, len(qr_primes)
 
 
 # ---------------------------------------------------------------------------
@@ -939,11 +1039,12 @@ def parse_args(argv):
 def build_report():
     rejection_log = []
     src_lines = check_self_ast(rejection_log)
-    r2_rows = certify_h1_r2(rejection_log)
-    r4_models, gap_checked, qr_count = certify_h1_r4(rejection_log)
+    r2_rows, rank_ctrl, dir_gap_exec = certify_h1_r2(rejection_log)
+    r4_models, gap_d2_checked, gap_general_checked, qr_count = certify_h1_r4(rejection_log)
     mu_c101, LB_c101, excess_101, var_count = certify_h2(rejection_log)
     reject(rejection_log, "unexpected_cli_args", parse_args, ["--bad"])
 
+    a_c, d_c, p_c, x_c, rx_c, zl_c, zs_c, _ = rank_ctrl
     lines = [
         "PHASE97_PACKAGE_H_STRUCTURAL_VERIFICATION",
         f"self_ast_audit=PASS lines={src_lines} cr_bytes=0",
@@ -951,12 +1052,17 @@ def build_report():
     ]
     for (a, d, left, right), res in r2_rows:
         lines.append(f"  {a}/{d} {left}..{right} | " + " ".join(str(x) for x in res))
+    lines.append(
+        f"h1_r2_rank_only_gap_control=PASS a/d={a_c}/{d_c} P={p_c} x={x_c} R_x={rx_c} "
+        f"z_l={zl_c.numerator}/{zl_c.denominator} z_s={zs_c.numerator}/{zs_c.denominator} "
+        f"directional_gap_executed={dir_gap_exec}"
+    )
     lines.append("h1_r4_models: a/d r^e left..right | P Q D k J s0 bits(W0)")
     for (a, d, r, e_exp, left, right), res in r4_models:
         _, _, p, q, D, k_val, J, s0, wbits = res
         lines.append(f"  {a}/{d} {r}^{e_exp} {left}..{right} | {p} {q} {D} {k_val} {J} {s0} {wbits}")
     lines.extend([
-        f"h1_r4_gap_D2_checked={gap_checked} qr_primes_1mod8_checked={qr_count}",
+        f"h1_r4_gap_D2_checked={gap_d2_checked} h1_r4_gap_general_D2_to_11_checked={gap_general_checked} qr_primes_1mod8_checked={qr_count}",
         "h1_r4_D2_forced_identity=PASS r=17 J=2 k=5 Delta=5 M0=-80",
         "h2_eps_half_enclosures=PASS p_star=0.324619762202819..20 I_half=0.532297908891999..00 floor=1.031792526520714..15",
         "h2_unit_c_reproduced=PASS mu_star=77442867631060319/80294198096097280 lam=133/250",

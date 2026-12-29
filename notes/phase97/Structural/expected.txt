@@ -1,18 +1,19 @@
 PHASE97_PACKAGE_H_STRUCTURAL_VERIFICATION
-self_ast_audit=PASS lines=982 cr_bytes=0
+self_ast_audit=PASS lines=1088 cr_bytes=0
 h1_r2_models: a/d left..right | P Q D i0 placed opp sign
   15/47 9..10 | 23 47 3 3 1 0 -1
   35/109 20..21 | 36 109 6 3 1 1 -1
   11/35 8..9 | 12 35 9 1 0 0 1
+h1_r2_rank_only_gap_control=PASS a/d=1/17 P=8 x=8 R_x=3 z_l=83/272 z_s=35/68 directional_gap_executed=1
 h1_r4_models: a/d r^e left..right | P Q D k J s0 bits(W0)
   6/25 5^2 10..15 | 20 50 1 1 1 4 1
   25/121 11^2 46..68 | 110 121 2 2 1 2 64
   41/125 5^3 33..58 | 100 125 2 1 1 2 4
-h1_r4_gap_D2_checked=248 qr_primes_1mod8_checked=8
+h1_r4_gap_D2_checked=248 h1_r4_gap_general_D2_to_11_checked=2484 qr_primes_1mod8_checked=8
 h1_r4_D2_forced_identity=PASS r=17 J=2 k=5 Delta=5 M0=-80
 h2_eps_half_enclosures=PASS p_star=0.324619762202819..20 I_half=0.532297908891999..00 floor=1.031792526520714..15
 h2_unit_c_reproduced=PASS mu_star=77442867631060319/80294198096097280 lam=133/250
 h2_c101_jackson_dual_method=PASS mu_star=3481860473101517/3514925668270080 L_B=2197950212779/1431656448 excess=200419/400000 N1=10000 grid=4096
 h2_variational_concavity_ceiling=PASS h1_q>1/10 h2_q>1/10 w_half<1 cases=5
-negative_controls_rejected=21
+negative_controls_rejected=23
 verdict=ALL_CHECKS_PASSED
