@@ -1,0 +1,59 @@
+transport (3, 5) transitions=384
+residue (3, 5) D=0 cut=256 end=510 be2db35bb658042fbe773414c130efc83f3bd83b935d0e9f0b0f05a8504b131b
+residue (3, 5) D=1 cut=256 end=510 d229d0a6c0e4ca2f0ed728f890d5ab7c06881c0ab301111f166fd6f09953d32b
+residue (3, 5) D=2 cut=256 end=510 7add111f4355ac1e9a9c8b4958cc7d95be80bd938b63821f0a94d5f196772ea5
+pair (3, 5) r=7 full=1024 common=32 rank=2 deficit=0/5
+returns (3, 5) r=3..16 [2, 2, 4, 6, 6, 6, 12, 22, 22, 44, 82, 82, 82, 164]
+transport (3, -81) transitions=384
+residue (3, -81) D=0 cut=245 end=486 a1f2af81e34fbf58be4e027e0f2477c4c0e543ba0fbae3fd4635cb2c657a1c0a
+residue (3, -81) D=1 cut=245 end=486 dd3fa224fbae7c0434c4b91196ca2e9ace0bb38b26340fe2ee29f4cc33e16d2b
+residue (3, -81) D=2 cut=245 end=486 033167e317e9145191517437f2d4ae7fc8c2c85af5ae1cdf548044fe616f0a72
+pair (3, -81) r=7 full=256 common=32 rank=2 deficit=0/3
+returns (3, -81) r=3..16 [2, 2, 2, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+transport (3, 9) transitions=384
+residue (3, 9) D=0 cut=255 end=508 f91621056f0ea3afa98d4fd6b6d619f38c949305f706b95fda0d8a6da28db771
+residue (3, 9) D=1 cut=255 end=508 8ed3443d9fe9a95f0a3e172442a3fca87674832d74f7625f15adea8e575963f5
+residue (3, 9) D=2 cut=255 end=508 f39d553a4b4875191a816abb07952e267054063462979cebcd1fac4d61c56746
+pair (3, 9) r=7 full=512 common=32 rank=2 deficit=0/4
+returns (3, 9) r=3..16 [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+transport (-3, -5) transitions=384
+residue (-3, -5) D=0 cut=253 end=501 1716cdcaab3ab84dd5f7a350ca5d502486b68969ec2200d318f1c93b3f6a6364
+residue (-3, -5) D=1 cut=253 end=501 5aeb23c1647f251c6c7b331b2faae0d61528ef4d6a943eabbbf2208dc185a063
+residue (-3, -5) D=2 cut=253 end=501 9213b7e070ee8ee740ab82c26f0e0374e2014167bda2c096eb593f11f98215a7
+pair (-3, -5) r=7 full=1024 common=32 rank=2 deficit=0/5
+returns (-3, -5) r=3..16 [2, 2, 4, 6, 6, 6, 12, 22, 22, 44, 82, 82, 82, 164]
+transport (3, -3) transitions=384
+residue (3, -3) D=0 cut=242 end=462 ff22382bbf4d06310204104dd07856267a19c4b12747ffa634aa8745999f6848
+residue (3, -3) D=1 cut=242 end=462 be38375b3577378edf92a44c58ec51986283498bc02bb8297db16dc962331c3b
+residue (3, -3) D=2 cut=242 end=462 624893b95a20118d479ef9a29ba78a78daf592cc43abf3ba66a711fe588a109d
+pair (3, -3) r=7 full=1024 common=32 rank=2 deficit=0/5
+returns (3, -3) r=3..16 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+transport (3, 5, 7) transitions=4096
+residue (3, 5, 7) D=0 cut=256 end=511 f8a9ff490aebf569013c407d453e7025fd8c8f7454ebe78f50d949c2be2dd8ce
+residue (3, 5, 7) D=1 cut=256 end=511 e3c04491a483a087196f9484fe057304e5116c1193bfb91cb032bf81367ffb12
+residue (3, 5, 7) D=2 cut=256 end=511 3255ebebefa3bd582b9ccd95ee2cc7dbe6b5463e36414e101b81aadde6b76d3b
+residue (3, 5, 7) D=3 cut=256 end=511 e80ae3e6110315ae9f4712fa86335c5a31fbe7d8ecdc2acb0795d51e91e8a21b
+transport (3, 5, 15) transitions=4096
+residue (3, 5, 15) D=0 cut=256 end=512 72e32e8c48f0243af651571bee2bbca5d30f348560eb8bd370c0ac4c9dea1d08
+residue (3, 5, 15) D=1 cut=256 end=512 8286cae90edcbd659c43b2456d100d2a347bbf588c52564a74f43d3629bb74d5
+residue (3, 5, 15) D=2 cut=256 end=512 30743554ad3d92ffd32f49faf5eb0ef27e13df3c63d771f8ef95aa57251546e2
+residue (3, 5, 15) D=3 cut=256 end=512 436454512df7d4d1c4376acfba337190e580b5adcf8c1818feb08ec183d09b96
+triple (3, 5, 7) r=5 orders=(8, 8, 4) full=256 kernel=64 ranks=3/2 deficit=0/2
+triple (3, 5, 7) r=6 orders=(16, 16, 8) full=2048 kernel=256 ranks=3/2 deficit=0/3
+triple (3, 5, 7) r=7 orders=(32, 32, 16) full=16384 kernel=1024 ranks=3/2 deficit=0/4
+triple (3, 5, 15) r=5 orders=(8, 8, 2) full=128 kernel=64 ranks=3/2 deficit=0/1
+triple (3, 5, 15) r=6 orders=(16, 16, 4) full=1024 kernel=256 ranks=3/2 deficit=0/2
+triple (3, 5, 15) r=7 orders=(32, 32, 8) full=8192 kernel=1024 ranks=3/2 deficit=0/3
+rescaled translations=16384
+relative prediction 3->5 t=0..4 last=625/65536
+relative prediction 5->3 t=0..4 last=625/65536
+escape states=1024 nonzero jumps=[(2, 96), (4, 96), (5, 320), (6, 224), (7, 192), (8, 96)]
+feedback n=12 mass=16777216 levels=19 disagreement=5973635/12582912 f07df01acdaabbfb52e88e288c0354e08260cb5b434dbd2cc4fd666ec1c57699
+inverse floor n=16 chance=1/6562 scaled rows=512 coalescence=001
+rejected finite residues
+rejected pair projections
+rejected mixed character
+rejected edge balance
+rejected long return
+rejected closed carry
+OK
