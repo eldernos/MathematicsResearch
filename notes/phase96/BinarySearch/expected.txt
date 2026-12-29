@@ -1,0 +1,6 @@
+lists tickets=80 active=16 permutation=2560 codes=2560 large-output-bits=257
+ladders colors=2 two-sided=8192 active-edges=3277
+precision N=16 b=4294967296 rejected=37 error=1/2 certified=485 bound=1/32
+separation q=2..33 signs=2 extreme>1/2
+unary L=16,17,31 m=6..12 horizons=448
+rejected wrong-rank header duplicate inverse deadline ladder-inverse half-turn one-bit-loss
