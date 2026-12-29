@@ -1,5 +1,6 @@
 """Replay the finite checks for the two-gap prefix classification."""
 
+import sys
 from fractions import Fraction
 from itertools import permutations
 from math import isqrt
@@ -107,6 +108,7 @@ def least_from_prefix(n, query):
 
 
 def total_relation(instance, word, cutoff, name):
+    require(cutoff >= 1, "cutoff")
     n = len(instance)
     if n >= cutoff and instance == "1" * n:
         return accepts_word(n, word, name(precision(n)))
@@ -144,6 +146,8 @@ def graph_word(order):
 
 
 def graph_verifier(n, edges, word):
+    if n < 1 or any(not (0 <= start < n and 0 <= end < n) for start, end in edges):
+        return word == "0"
     width = n.bit_length()
     if len(word) != 1 + n * width or set(word) - {"0", "1"}:
         return False
@@ -203,7 +207,7 @@ def check_two_thresholds():
     require(abs(extreme(before, 192) - extreme(after, 192)) == Fraction(1, 64), "extreme wrap")
     require(Fraction(max(jumps(before, 192)), 3 * 192) == Fraction(1, 3), "star before wrap")
     require(Fraction(max(jumps(after, 192)), 3 * 192) == Fraction(2, 3), "star after wrap")
-    print(f"two-gap arithmetic: {tested} exact comparisons, strict tie and wrap verified")
+    return f"two-gap arithmetic: {tested} exact comparisons, strict tie and wrap verified"
 
 
 def check_prefix_queries():
@@ -237,7 +241,7 @@ def check_prefix_queries():
     require(log == ["111111110"], "one query on no-hit")
     for invalid in ("", "111", "011", "1101111", "110x"):
         require(not enumerated_query(invalid, phi_floor), "malformed query rejection")
-    print("prefix search: 8 arithmetic horizons, least witness and one-query no-hit verified")
+    return "prefix search: 8 arithmetic horizons, least witness and one-query no-hit verified"
 
 
 def check_controls():
@@ -247,7 +251,14 @@ def check_controls():
         require(graph_verifier(3, edges, "0000000"), "unconditional graph witness")
         completion = any(graph_verifier(3, edges, graph_word(order)) for order in permutations(range(3)))
         require(completion == possible, "tag-one graph completion")
-        require(not graph_verifier(3, edges, "1000101"), "repeated graph vertex")
+
+    two_cycle = {(0, 1), (1, 0)}
+    require(not graph_verifier(4, two_cycle, graph_word((0, 1, 0, 1))), "repeated graph vertex")
+
+    malformed_edges = cycle | {(2, 3)}
+    require(graph_verifier(3, malformed_edges, "0"), "malformed graph fallback")
+    for invalid in ("", "1", "0000000", graph_word((0, 1, 2))):
+        require(not graph_verifier(3, malformed_edges, invalid), "malformed graph requires one-bit zero")
 
     def seventh_floor(p):
         return rational_floor(1, 7, p)
@@ -264,7 +275,7 @@ def check_controls():
         require(not total_relation(off_domain, "00", 2, seventh_floor), "fallback must be empty")
     require(total_relation("111111", padded(6, 2), 2, seventh_floor), "active total witness")
     require(not total_relation("111111", "", 2, seventh_floor), "no dummy on active branch")
-    print("controls: easy witness, constrained completion and disjoint total fallback verified")
+    return "controls: easy witness, constrained completion, arithmetic and malformed graph fallbacks verified"
 
 
 def check_restricted_solver():
@@ -306,14 +317,13 @@ def check_restricted_solver():
         else:
             raise ValueError("failed to stop outside the proved range")
 
-    print(f"restricted phi solver: {shells} wide shells, narrow outcomes and scope stops verified")
+    return f"restricted phi solver: {shells} wide shells, narrow outcomes and scope stops verified"
 
 
 def main():
-    check_two_thresholds()
-    check_prefix_queries()
-    check_controls()
-    check_restricted_solver()
+    for check in (check_two_thresholds, check_prefix_queries, check_controls, check_restricted_solver):
+        line = check()
+        sys.stdout.buffer.write((line + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
