@@ -1,0 +1,51 @@
+PHASE98_HALFTHRESHOLD_VERIFIER v1
+[1] D1_INEQUALITIES irrat_checks=1000 status=PASS
+D1 d=2 c=16 N=16 K=2097152 M_over_C_bits=72
+D1 d=4 c=32 N=16 K=8388608 M_over_C_bits=343
+[2] D2_CANDIDATE_18
+HALF D=2 A=1 s=+1 N=5 q=13 k=14 bits=40 hits=3 theo=23/40 Dstar_ppm=678670..678671
+HALF D=2 A=1 s=+1 N=8 q=13 k=20 bits=55 hits=5 theo=39/64 Dstar_ppm=753670..753671
+HALF D=2 A=1 s=+1 N=9 q=13 k=22 bits=60 hits=5 theo=13/24 Dstar_ppm=656448..656449
+HALF D=2 A=1 s=+1 N=16 q=121 k=55 bits=147 hits=9 theo=71/128 Dstar_ppm=584505..584506
+HALF D=2 A=1 s=+1 N=25 q=121 k=83 bits=218 hits=13 theo=103/200 Dstar_ppm=519505..519506
+HALF D=2 A=1 s=+1 N=32 q=121 k=105 bits=274 hits=17 theo=135/256 Dstar_ppm=535554..535555
+HALF D=3 A=1 s=+1 N=5 q=31 k=22 bits=47 hits=3 theo=23/40 Dstar_ppm=598347..598348
+HALF D=3 A=1 s=+1 N=8 q=31 k=32 bits=66 hits=5 theo=39/64 Dstar_ppm=623347..623348
+HALF D=3 A=1 s=+1 N=9 q=31 k=35 bits=72 hits=5 theo=13/24 Dstar_ppm=553903..553904
+HALF D=3 A=1 s=+1 N=16 q=31 k=57 bits=114 hits=9 theo=71/128 Dstar_ppm=560847..560848
+HALF D=3 A=1 s=+1 N=25 q=31 k=86 bits=169 hits=13 theo=103/200 Dstar_ppm=518347..518348
+HALF D=3 A=1 s=+1 N=32 q=31 k=108 bits=211 hits=17 theo=135/256 Dstar_ppm=529597..529598
+HALF D=3 A=2 s=-1 N=5 q=31 k=25 bits=54 hits=3 theo=23/40 Dstar_ppm=694872..694873
+HALF D=3 A=2 s=-1 N=8 q=31 k=36 bits=75 hits=5 theo=39/64 Dstar_ppm=644872..644873
+HALF D=3 A=2 s=-1 N=9 q=31 k=40 bits=82 hits=5 theo=13/24 Dstar_ppm=561539..561540
+HALF D=3 A=2 s=-1 N=16 q=31 k=66 bits=132 hits=9 theo=71/128 Dstar_ppm=559195..559196
+HALF D=3 A=2 s=-1 N=25 q=44 k=106 bits=208 hits=13 theo=103/200 Dstar_ppm=518546..518547
+HALF D=3 A=2 s=-1 N=32 q=44 k=133 bits=260 hits=17 theo=135/256 Dstar_ppm=545595..545596
+[3] D2_GENERAL_SHORT_HORIZONS
+GEN x=sqrt(2) N=3 q=8 k=8 bits=24 hits=2 theo=5/8 Dstar_ppm=647330..647331
+GEN x=sqrt(2) N=4 q=13 k=11 bits=32 hits=3 theo=23/32 Dstar_ppm=745815..745816
+GEN x=-sqrt(2) N=3 q=8 k=8 bits=24 hits=2 theo=5/8 Dstar_ppm=647330..647331
+GEN x=-sqrt(2) N=4 q=13 k=11 bits=32 hits=3 theo=23/32 Dstar_ppm=745815..745816
+GEN x=sqrt(2)/2 N=3 q=13 k=10 bits=31 hits=2 theo=5/8 Dstar_ppm=658298..658299
+GEN x=sqrt(2)/2 N=4 q=13 k=12 bits=36 hits=3 theo=23/32 Dstar_ppm=741631..741632
+GEN x=-sqrt(2)/2 N=3 q=13 k=10 bits=31 hits=2 theo=5/8 Dstar_ppm=658298..658299
+GEN x=-sqrt(2)/2 N=4 q=13 k=12 bits=36 hits=3 theo=23/32 Dstar_ppm=741631..741632
+GEN x=phi N=3 q=51 k=20 bits=34 hits=2 theo=5/8 Dstar_ppm=653857..653858
+GEN x=phi N=4 q=51 k=25 bits=41 hits=3 theo=23/32 Dstar_ppm=737190..737191
+GEN x=bar(phi) N=3 q=51 k=20 bits=34 hits=2 theo=5/8 Dstar_ppm=653857..653858
+GEN x=bar(phi) N=4 q=51 k=25 bits=41 hits=3 theo=23/32 Dstar_ppm=737190..737191
+GEN x=(1-sqrt(3))/2 N=3 q=23 k=14 bits=33 hits=2 theo=5/8 Dstar_ppm=647157..647158
+GEN x=(1-sqrt(3))/2 N=4 q=31 k=19 bits=43 hits=3 theo=23/32 Dstar_ppm=746695..746696
+[4] D0_BLIND_COMPARISON
+D0 eq=x^2-2 N=15 m=2 k=43 bits=1862 hits_per_root=8
+D0 eq=x^2-2 N=16 m=2 k=46 bits=1992 hits_per_root=9
+D0 eq=x^2-x-1 N=15 m=2 k=36 bits=1656 hits_per_root=8
+D0 eq=x^2-x-1 N=16 m=2 k=39 bits=1794 hits_per_root=9
+D0 eq=3x^2-2 N=15 m=3 k=64 bits=10380 hits_per_root=8
+D0 eq=3x^2-2 N=16 m=3 k=68 bits=11029 hits_per_root=9
+[5] GF697_SCHEDULE requests=6 max_slot=96 window=512 status=PASS
+[6] GF708_N100_SURROGATES
+GF708 name=sqrt2 N=100 b=718626877583933638536009393798 sur_1e8=49931112 true_D_ppm=499311..499312 true_Dstar_ppm=476436..476437
+GF708 name=phi N=100 b=1242282009792667284144565908482 sur_1e8=49684819 true_D_ppm=496848..496849 true_Dstar_ppm=484208..484209
+[7] NEGATIVE_CONTROLS count=7 status=PASS
+ALL_CHECKS_PASSED
