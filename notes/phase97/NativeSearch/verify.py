@@ -304,7 +304,7 @@ def cf_denominators(interval, cap):
 
 
 def norm_plus_trace_base(key, cap):
-    # Norm +1 trace recurrence u_{k+1} = m * u_k - u_{k-1} (m=6 for sqrt(2), m=3 for phi).
+    # Linear-k Lucas trace iteration u_{k+1} = m * u_k - u_{k-1} <= cap (m=6 for sqrt(2), m=3 for phi).
     require(key in ("BC-01", "BC-04") and cap >= 6, "trace domain")
     mult = 6 if key == "BC-01" else 3
     u0, u1 = 2, mult
@@ -313,6 +313,19 @@ def norm_plus_trace_base(key, cap):
         u0, u1 = u1, mult * u1 - u0
         steps += 1
     return u1, steps
+
+
+def uncapped_trace_base(a_lead, disc, u1_init, n):
+    # Exact M1 threshold T = 2 * N * Delta * (2A)^(N-1); stop at first linear-k step with u_k >= T + 1.
+    require(a_lead >= 1 and disc >= 5 and u1_init >= 3 and n >= 3, "uncapped trace domain")
+    threshold = 2 * n * disc * pow(2 * a_lead, n - 1)
+    u0, u_cur = 2, u1_init
+    steps = 1
+    while u_cur < threshold + 1:
+        u0, u_cur = u_cur, u1_init * u_cur - u0
+        steps += 1
+    require(u_cur >= threshold + 1 and u_cur < u1_init * (threshold + 1), "uncapped trace bracket")
+    return a_lead * u_cur, steps, threshold
 
 
 def verify_trace_identity(key, k, n, ref):
@@ -530,43 +543,68 @@ def section_source_separation(refs):
 
 def section_bridges_and_barriers(refs):
     lines = ["[3] finite-to-asymptotic onset bridges & barrier audits"]
-    # Bridge BC-01 up to analytic cutoff 137, and BC-04 up to analytic cutoff 90
+    # Verify repaired M1 uncapped rule T = 2 * N * Delta * (2A)^(N-1), first u_k >= T + 1 at N = 1000
+    b1000_s2, k1000_s2, _ = uncapped_trace_base(1, 8, 6, 1000)
+    b1000_phi, k1000_phi, _ = uncapped_trace_base(1, 5, 3, 1000)
+    b200_nm, k200_nm, t200_nm = uncapped_trace_base(5, 45, 7, 200)
+    require((k1000_s2, b1000_s2.bit_length()) == (399, 1015), "M1 sqrt2 N=1000 slope")
+    require((k1000_phi, b1000_phi.bit_length()) == (730, 1014), "M1 phi N=1000 slope")
+    require(5 * t200_nm < b200_nm < 35 * (t200_nm + 1) and k200_nm > 1, "M1 non-monic A=5 Delta=45")
+    # Integer-root onset bridge: BC-01 up to analytic cutoff 137, and BC-04 up to analytic cutoff 90
     specs = (
-        ("BC-01", 2, 137, [6, 7, 10, 14, 15, 17], 44),
-        ("BC-04", 5, 90, [6, 8, 11, 12], 14),
+        ("BC-01", 2, 137, [6, 7, 10, 14, 15, 17], 44, 18),
+        ("BC-04", 5, 90, [6, 8, 11, 12], 14, 13),
     )
-    for key, disc, analytic_n, expected_canon_misses, expected_true_onset in specs:
+    for key, disc, analytic_n, expected_canon_misses, expected_gt716_onset, expected_all_oracle_onset in specs:
         canon_misses = []
-        true_misses = []
+        p_floor_misses = []
+        gt716_misses = []
+        all_oracle_misses = []
         for n in range(4, analytic_n):
             b, _ = norm_plus_trace_base(key, 1 << n)
             p = n * (n - 1) + 5
-            sp = 1 << (p + 1)
-            rp = isqrt(disc * (1 << (2 * p)))
-            # Canonical dyadic-floor oracle on 2^{-(p+1)} grid
-            num_p = (2 * rp) if disc == 2 else ((1 << p) + rp)
+            # Unified canonical dyadic-floor oracle floor(2^(p+1) * x) / 2^(p+1) on 2^{-(p+1)} grid
+            if disc == 2:
+                num_p = isqrt(2 * (1 << (2 * (p + 1))))
+                num_p_even = 2 * isqrt(2 * (1 << (2 * p)))
+            else:
+                rp = isqrt(5 * (1 << (2 * p)))
+                num_p = (1 << p) + rp
+                num_p_even = 2 * (((1 << p) + rp) >> 1)
             ok, _, _, _ = two_gap_eval(num_p, p + 1, p, b, n)
             if not ok:
                 canon_misses.append(n)
-            # High-precision enclosure width <= 2^{-(p+15)} so circular move <= 2^{-20}, discrepancy error <= 2^{-19}
-            p_hi = p + 15
+            ok_even, _, _, _ = two_gap_eval(num_p_even, p + 1, p, b, n)
+            if not ok_even:
+                p_floor_misses.append(n)
+            # High-precision dyadic floor z = floor(2^(p+32) * x) / 2^(p+32) with |z - x| <= 2^{-(p+32)}
+            p_hi = p + 31
             s_hi = 1 << (p_hi + 1)
-            r_hi = isqrt(disc * (1 << (2 * p_hi)))
-            num_hi = (2 * r_hi) if disc == 2 else ((1 << p_hi) + r_hi)
+            if disc == 2:
+                num_hi = isqrt(2 * (1 << (2 * (p_hi + 1))))
+            else:
+                num_hi = (1 << p_hi) + isqrt(5 * (1 << (2 * p_hi)))
             d_hi = extreme_grid_num(num_hi, p_hi + 1, b, n)
-            # Certify true D_N > 7/16 (guaranteeing EVERY valid 2^{-p} oracle exceeds 3/8):
-            # d_hi / (n * s_hi) - 2^{-18} > 7/16 <=> 16 * d_hi > 7 * n * s_hi + (n * s_hi >> 14)
-            if not (16 * d_hi > 7 * n * s_hi + (n * s_hi >> 14)):
-                true_misses.append(n)
-        require(canon_misses == expected_canon_misses, "canonical onset mismatch")
-        require(max(true_misses) + 1 == expected_true_onset, "oracle-independent onset mismatch")
+            amp_hi = pow(b, n - 1)
+            # Sufficient D_N(x; b) > 7/16 test: D_N(z; b) - 2 * b^(N-1) * 2^{-(p+32)} > 7/16
+            if not (16 * d_hi - 32 * n * amp_hi > 7 * n * s_hi):
+                gt716_misses.append(n)
+            # Sharper base-specific triangle-inequality test covering EVERY 2^{-p}-accurate oracle:
+            # D_N(z; b) - 2 * b^(N-1) * (2^{-p} + 2^{-(p+32)}) > 3/8
+            if not (8 * d_hi - 16 * n * amp_hi * ((1 << 32) + 1) > 3 * n * s_hi):
+                all_oracle_misses.append(n)
+        require(canon_misses == expected_canon_misses and p_floor_misses == expected_canon_misses,
+                "canonical onset mismatch")
+        require(max(gt716_misses) + 1 == expected_gt716_onset, "sufficient 7/16 onset mismatch")
+        require(max(all_oracle_misses) + 1 == expected_all_oracle_onset, "all-oracle triangle onset mismatch")
         lines.append(
             f"bridge {key} analyticN={analytic_n} canonicalOnset={max(canon_misses) + 1} "
             f"canonExceptions={','.join(map(str, canon_misses))} "
-            f"allOracleOnset={expected_true_onset}"
+            f"suffAllOracleOnset={expected_all_oracle_onset} suffGt716Onset={expected_gt716_onset}"
         )
-    # Parity / Cauchy-integral barrier audit: [z^0](f(z)^{2s}) >= 1 for symmetric integer Laurent polynomials
-    checked_polys = 0
+    # Parity / Cauchy-integral barrier audit: symmetric f(z)=f(z^{-1}) and antisymmetric g(z)=-g(z^{-1})
+    checked_sym = 0
+    checked_anti = 0
     for c0 in range(-2, 3):
         for c1 in range(1, 3):
             for c2 in range(-2, 3):
@@ -580,8 +618,35 @@ def section_bridges_and_barriers(refs):
                     cur = nxt
                     if power % 2 == 0:
                         require(cur.get(0, 0) >= 1, "symmetric constant term")
-                checked_polys += 1
-    # Hermite-Pade closed-form vs 3-term recurrence, Wronskian +-2, and all-denominator ||q*e|| > 2^{-12} q^{-2}
+                checked_sym += 1
+                anti = {1: c1, -1: -c1, 2: c0, -2: -c0, 3: c2, -3: -c2}
+                anti = {k: v for k, v in anti.items() if v != 0}
+                cur_a = {0: 1}
+                for power in range(1, 9):
+                    nxt_a = {}
+                    for k1, v1 in cur_a.items():
+                        for k2, v2 in anti.items():
+                            nxt_a[k1 + k2] = nxt_a.get(k1 + k2, 0) + v1 * v2
+                    cur_a = nxt_a
+                    if power % 2 == 1:
+                        require(cur_a.get(0, 0) == 0, "antisymmetric odd constant term")
+                    else:
+                        s_half = power // 2
+                        require(((-1) ** s_half) * cur_a.get(0, 0) >= 1, "antisymmetric even constant term")
+                checked_anti += 1
+    # Mixed h(-z^{-1}) = h(z) example z - z^{-1} + z^4 + z^{-4} has [z^0](h^r) = 0 for r = 1, 2, 3
+    mixed = {1: 1, -1: -1, 4: 1, -4: 1}
+    cur_m = {0: 1}
+    mixed_zeros = []
+    for power in range(1, 5):
+        nxt_m = {}
+        for k1, v1 in cur_m.items():
+            for k2, v2 in mixed.items():
+                nxt_m[k1 + k2] = nxt_m.get(k1 + k2, 0) + v1 * v2
+        cur_m = nxt_m
+        mixed_zeros.append(cur_m.get(0, 0))
+    require(mixed_zeros[:3] == [0, 0, 0] and mixed_zeros[3] != 0, "mixed symmetry example")
+    # Hermite-Pade closed-form (1..20) vs 3-term recurrence, Wronskian +-2, and all-denominator ||q*e|| > 2^{-12} q^{-2}
     a0, b0, a1, b1 = 1, 1, -1, -3
     for n in range(1, 21):
         terms = [comb(n, k) * (factorial(n + k) // factorial(n)) for k in range(n + 1)]
@@ -600,15 +665,45 @@ def section_bridges_and_barriers(refs):
         ell = q.bit_length()
         require(dist_lo > F(1, 192 * (ell + 2) * (ell + 3) * q), "e linear form bound")
         require(dist_lo > F(1, 4096 * q * q), "e quadratic lower bound")
-    # Factorial local-head prime obstruction on (n!)^2 e for n=2..12
+    # Finite full-fractional-part check on {(n!)^2 e} for n=2..12 plus M4/M5 head boundary checks
     for n in range(2, 13):
         b_fac = factorial(n)
-        # At i=2, (n!)^2 e has non-vanishing fractional part bounded away from 0 and 1
-        a_lo, a_hi = b_fac * b_fac * ref_e[0], b_fac * b_fac * ref_e[1]
+        sq = b_fac * b_fac
+        m2 = n
+        while factorial(m2 + 1) <= sq:
+            m2 += 1
+        head_m2 = sum(F(sq, factorial(k)) for k in range(n + 1, m2 + 1))
+        if n == 7:
+            require(m2 == 10 and head_m2 == F(707, 1), "M4 n=7 integral M2 head")
+        if n == 11:
+            require(m2 == 17 and head_m2 == F(61231500, 17), "M4 n=11 prime-13 cancellation")
+        full_prefix = sum(F(sq, factorial(k)) for k in range(0, m2 + 2))
+        tail_lo = sq * ref_e[0] - full_prefix
+        tail_hi = sq * ref_e[1] - full_prefix
+        require(F(0) < tail_lo and tail_hi < F(1, m2 + 1), "M4 (M2+1)! tail bound")
+        a_lo, a_hi = sq * ref_e[0], sq * ref_e[1]
         require(floor_frac(a_lo) == floor_frac(a_hi), "unresolved factorial wrap")
         f_lo, f_hi = frac_mod1(a_lo), frac_mod1(a_hi)
-        require(F(1, 2 * n * n) < f_lo and f_hi < F(1) - F(1, 2 * n * n), "factorial local head")
-    lines.append(f"barriers symmetricPolys={checked_polys} padeWronskian=20 eAllDenomQ=128 eFactorialHead=2..12: OK")
+        require(F(1, 2 * n * n) < f_lo and f_hi < F(1) - F(1, 2 * n * n), "factorial full fractional part")
+    # M5 single-series rational heads for ln 2: dyadic K>=3 non-integral; ternary K=4 is 56, K>=5 non-integral
+    for k_cut in range(3, 31):
+        h2 = sum(F(1 << (k_cut - k), k) for k in range(1, k_cut + 1))
+        require(h2.denominator > 1, "dyadic ln2 head integrality")
+    h3_4 = sum(F(2 * pow(3, 4 - odd), odd) for odd in range(1, 5, 2))
+    require(h3_4 == F(56, 1), "M5 ternary K=4 integral head")
+    for k_cut in range(5, 31):
+        h3 = sum(F(2 * pow(3, k_cut - odd), odd) for odd in range(1, k_cut + 1, 2))
+        require(h3.denominator > 1, "ternary ln2 head integrality")
+    # M5 Machin finite prime-dodge check on 239 <= K_5 <= 477 using primes 233 and 241
+    for p_cand in (233, 241):
+        require(all(p_cand % d != 0 for d in range(2, isqrt(p_cand) + 1)), "machin dodge prime")
+    for k_cut in range(239, 478):
+        p_pick = 233 if k_cut <= 465 else 241
+        require(k_cut < 2 * p_pick and p_pick <= k_cut and p_pick not in (2, 5, 239), "machin dodge window")
+    lines.append(
+        f"barriers symPolys={checked_sym} antiPolys={checked_anti} padeClosedForm=20 "
+        f"eAllDenomQ=128 eFactFullFrac=2..12: OK"
+    )
     return lines
 
 
@@ -725,7 +820,7 @@ def section_family_uniformity(refs):
     # Dense fixture exercising the full 4*j forward window (preventing 4*j -> 2*j shrinkage)
     dense = lambda n: (3, 5, 7, 9, 11, 13) if n == 1 else ()
     require(poly_order(7, dense) == 11 and poly_inverse(11, dense) == 7, "dense 4j window")
-    # Uniformity beyond finite hard-coded index: freezing N_max=12 base b_12(BC-01)=1154 fails at N=24
+    # Single-table finite-index control: freezing N_max=12 base b_12(BC-01)=1154 misses >3/8 at N=24
     b12, _ = norm_plus_trace_base("BC-01", 1 << 12)
     require(b12 == 1154, "b12 value")
     p24 = 24 * 23 + 5
@@ -734,7 +829,7 @@ def section_family_uniformity(refs):
     frozen_ok, frozen_hat, _, _ = two_gap_eval(num24, shift24, p24, b12, 24)
     live_b24, _ = norm_plus_trace_base("BC-01", 1 << 24)
     live_ok, live_hat, _, _ = two_gap_eval(num24, shift24, p24, live_b24, 24)
-    require((not frozen_ok) and live_ok, "finite table must fail at N=24")
+    require((not frozen_ok) and live_ok, "frozen b12 control at N=24")
     # Least-unused repair control on duplicate raw stream
     repaired = repair_prefix([198, 198, 198, 1154, 1154])
     require(repaired == [198, 2, 3, 1154, 4], "repair sequence")
@@ -759,12 +854,15 @@ def section_controls(refs):
     num_phi, shift_phi = dyadic_oracle(nat_phi, p16)
     ok_nm, d_hat_nm, _, _ = two_gap_eval(num_phi, shift_phi, p16, b_norm_minus, 16)
     star_nm, ext_nm = direct_enclosure(refs["BC-04"], b_norm_minus, 16)
-    # Verify mod-4 wrap-around split across 0 on BC-04: i = 1,5,9,13 near 1-, i = 3,7,11,15 near 0+
-    mid_phi = midpoint(refs["BC-04"])
-    mod1_pts = [frac_mod1(mid_phi * pow(b_norm_minus, i)) for i in range(16)]
-    require(all(mod1_pts[i] > F(9, 10) for i in (1, 5, 9, 13)), "norm -1 left of zero")
-    require(all(mod1_pts[i] < F(1, 4) for i in (3, 7, 11, 15)), "norm -1 right of zero")
-    require(mod1_pts[1] > F(9999, 10000) and mod1_pts[3] < F(1, 1000), "norm -1 tight wrap")
+    # Verify mod-4 wrap-around split across 0 on BC-04 using both interval endpoints: i = 1,5,9,13 near 1-, i = 3,7,11,15 near 0+
+    lo_phi, hi_phi = refs["BC-04"]
+    scaled_phi = [(lo_phi * pow(b_norm_minus, i), hi_phi * pow(b_norm_minus, i)) for i in range(16)]
+    require(all(floor_frac(a) == floor_frac(c) for a, c in scaled_phi), "norm -1 endpoint wrap")
+    lo_mod1 = [frac_mod1(a) for a, _ in scaled_phi]
+    hi_mod1 = [frac_mod1(c) for _, c in scaled_phi]
+    require(all(lo_mod1[i] > F(9, 10) for i in (1, 5, 9, 13)), "norm -1 left of zero")
+    require(all(hi_mod1[i] < F(1, 4) for i in (3, 7, 11, 15)), "norm -1 right of zero")
+    require(lo_mod1[1] > F(9999, 10000) and hi_mod1[3] < F(1, 1000), "norm -1 tight wrap")
     # Extreme passes >3/8 (certified >1/4), whereas Star is strictly < 1/4!
     require(ok_nm and ext_nm[0] > F(2, 5) and star_nm[1] < F(11, 50), "norm -1 star vs extreme split")
     # Interval straddling integer triggers CENSORED star wrap while circular extreme succeeds

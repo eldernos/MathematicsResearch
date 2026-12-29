@@ -43,9 +43,9 @@ cross48 162614600673847 BC-04 BC-08 False 253191 UNDEC14 GT14
 cross48 162614600673847 BC-04 BC-09 False 167044 LE14 LE14
 cross48 162614600673847 BC-04 BC-16 False 151831 LE14 LE14
 [3] finite-to-asymptotic onset bridges & barrier audits
-bridge BC-01 analyticN=137 canonicalOnset=18 canonExceptions=6,7,10,14,15,17 allOracleOnset=44
-bridge BC-04 analyticN=90 canonicalOnset=13 canonExceptions=6,8,11,12 allOracleOnset=14
-barriers symmetricPolys=50 padeWronskian=20 eAllDenomQ=128 eFactorialHead=2..12: OK
+bridge BC-01 analyticN=137 canonicalOnset=18 canonExceptions=6,7,10,14,15,17 suffAllOracleOnset=18 suffGt716Onset=44
+bridge BC-04 analyticN=90 canonicalOnset=13 canonExceptions=6,8,11,12 suffAllOracleOnset=13 suffGt716Onset=14
+barriers symPolys=50 antiPolys=50 padeClosedForm=20 eAllDenomQ=128 eFactFullFrac=2..12: OK
 [4] shared quadratic-family permutation, natural multi-horizon collisions & finite-index test
 schedule requests=44 distinct=25 collisions=19 prefixChecked=2048 deadlinesChecked=44 frozenB12At24=168837PPM(FAIL) liveB24=431546PPM(PASS)
 [5] mandatory edge and negative controls
