@@ -1,0 +1,5 @@
+KL minima 63 on denominator 64, ordered pairs 2016
+Density transfers 12192, minimal cuts 130, wrap tests passed
+List witness in thousandths of a nat: h=80, rate=40, shell=154
+Rejected impossible displacements, corrupt KL, false independence,
+broken seams, insufficient precision, visible cost, list cap and shell
