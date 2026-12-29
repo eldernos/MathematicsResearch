@@ -1,8 +1,12 @@
 """Exact zero-float finite certificate for Phase 97 Package C (GF-697 audit and two-gap search)."""
 
-import sys
 from fractions import Fraction
+import hashlib
 from math import isqrt
+from pathlib import Path
+import sys
+
+EXPECTED_SHA256 = "71c6c77cfefcf508b1e0f05a46b65d9da8a933af858d6d4920eb587eea014e6b"
 
 
 def require(condition, reason):
@@ -104,8 +108,8 @@ def certify_star_stability(shift):
 
 
 def check_twogap_and_boundaries():
-    # 1. Exhaustive precision and two-gap sandwich across N=1..5 and all 2 <= b <= 2^N,
-    #    including zeroth observation i=0 (attaining 1/32 sharply at N=1, p=5).
+    # 1. Exhaustive precision, four-regime brute interval identity, and two-gap sandwich across
+    #    all 456 (N, b, x, x_hat) cases for N=1..5 and 2 <= b <= 2^N (including i=0 at N=1, p=5).
     pairs_checked = 0
     true_hi_hits = 0
     accepted_hits = 0
@@ -125,8 +129,7 @@ def check_twogap_and_boundaries():
             a_floor = (x.numerator * scale) // x.denominator
             for a_num in (a_floor, a_floor + 1):
                 x_hat = Fraction(a_num, scale)
-                if abs(x - x_hat) > Fraction(1, scale):
-                    continue
+                require(abs(x - x_hat) <= Fraction(1, scale), "dyadic-approx-bound")
                 for b in range(2, top_base + 1):
                     true_pts = [(x * (b ** i)) % 1 for i in range(n)]
                     approx_pts = [(x_hat * (b ** i)) % 1 for i in range(n)]
@@ -134,9 +137,8 @@ def check_twogap_and_boundaries():
                         certify_sample_movement(circle_dist(u_pt, v_pt))
                     d_true = extreme_discrepancy(true_pts)
                     d_approx = extreme_discrepancy(approx_pts)
-                    if n <= 4 and b <= 6:
-                        require(d_true == extreme_bruteforce_intervals(true_pts), "interval-formula")
-                        require(d_approx == extreme_bruteforce_intervals(approx_pts), "interval-formula")
+                    require(d_true == extreme_bruteforce_intervals(true_pts), "interval-formula")
+                    require(d_approx == extreme_bruteforce_intervals(approx_pts), "interval-formula")
                     require(abs(d_true - d_approx) <= Fraction(1, 16), "extreme-perturbation")
                     accepted = exec_twogap_accept_int(n, b, a_num)
                     require(accepted == (d_approx > Fraction(3, 8)), "int-frac-equivalence")
@@ -147,12 +149,13 @@ def check_twogap_and_boundaries():
                         accepted_hits += 1
                         require(d_true > Fraction(5, 16) and d_true > Fraction(1, 4), "soundness-quarter")
                     pairs_checked += 1
+    require(pairs_checked == 456, "all-pairs-covered")
 
     # 2. Base range rejections at N=4 (valid 2..16).
     for bad_b in (0, 1, 17):
         reject("base-range", lambda b_val=bad_b: exec_twogap_accept_int(4, b_val, 0))
 
-    # 3. Marginal rounding & ties around 3/8 (N=8): exact tie 3/8 rejected; +/- 2^(-p) straddles 3/8.
+    # 3. Marginal rounding & ties around 3/8 (N=8 point configurations + executable orbit N=4, b=2, x=3/8).
     tie_pts = [Fraction(k, 8) for k in (0, 0, 0, 2, 3, 4, 5, 6)]
     require(extreme_discrepancy(tie_pts) == Fraction(3, 8), "tie-value")
     require(extreme_bruteforce_intervals(tie_pts) == Fraction(3, 8), "tie-bruteforce")
@@ -169,21 +172,18 @@ def check_twogap_and_boundaries():
     require(extreme_discrepancy(marginal_equal) == Fraction(3, 8), "marginal-equal")
     require(extreme_discrepancy(marginal_above) == Fraction(3, 8) + eps8, "marginal-above")
 
-    def accept_weak_equality():
-        # Accepting equality 3/8 violates the strict > 3/8 rule.
-        if not (extreme_discrepancy(tie_pts) > Fraction(3, 8)):
-            return
-        raise ValueError("unreachable")
-
-    def corrupt_non_strict():
-        if extreme_discrepancy(tie_pts) >= Fraction(3, 8):
-            raise ValueError("strict-threshold")
-
-    accept_weak_equality()
-    reject("strict-threshold", corrupt_non_strict)
+    p4 = two_gap_precision(4)
+    a_tie4 = (3 << p4) // 8
+    tie_orbit_pts = [(Fraction(3, 8) * (2 ** i)) % 1 for i in range(4)]
+    require(extreme_discrepancy(tie_orbit_pts) == Fraction(3, 8), "tie-orbit-value")
+    require(not exec_twogap_accept_int(4, 2, a_tie4), "tie-orbit-rejected")
+    require(exec_twogap_accept_int(4, 2, a_tie4 - 1), "tie-orbit-minus-ulp")
+    require(not exec_twogap_accept_int(4, 2, a_tie4 + 1), "tie-orbit-plus-ulp")
+    reject("strict-threshold",
+           lambda: require(not exec_twogap_accept_int(4, 2, a_tie4, strict=False), "strict-threshold"))
 
     # 4. Wrap-around-zero sharpness: max circular movement 1/32 shifts extreme discrepancy by exact 1/16,
-    #    while star discrepancy jumps by 1/3 > 1/16 across the 0 == 1 cut.
+    #    while star discrepancy jumps by 1/3 > 1/16 across the 0 == 1 cut on matched (1/3, 1/3, 63/64) -> (1/3, 1/3, 1/64).
     u_wrap = [Fraction(1, 64), Fraction(1, 8), Fraction(1, 4), Fraction(23, 64)]
     v_wrap = [Fraction(63, 64), Fraction(1, 8), Fraction(1, 4), Fraction(25, 64)]
     for u_pt, v_pt in zip(u_wrap, v_wrap):
@@ -194,15 +194,17 @@ def check_twogap_and_boundaries():
             "wrap-extreme-sharp")
 
     star_before = [Fraction(1, 3), Fraction(1, 3), Fraction(63, 64)]
-    star_after = [Fraction(1, 64), Fraction(1, 3), Fraction(1, 3)]
-    for u_pt, v_pt in zip(sorted(star_before), [Fraction(1, 3), Fraction(1, 3), Fraction(1, 64)]):
-        pass
-    require(circle_dist(Fraction(63, 64), Fraction(1, 64)) == Fraction(1, 32), "star-wrap-step")
+    star_after = [Fraction(1, 3), Fraction(1, 3), Fraction(1, 64)]
+    for u_pt, v_pt in zip(star_before, star_after):
+        certify_sample_movement(circle_dist(u_pt, v_pt))
+    require(circle_dist(star_before[2], star_after[2]) == Fraction(1, 32), "star-wrap-step")
     d_star_before = star_discrepancy(star_before)
     d_star_after = star_discrepancy(star_after)
     require(d_star_before == Fraction(1, 3) and d_star_after == Fraction(2, 3), "star-cut-values")
-    require(abs(extreme_discrepancy(star_before) - extreme_discrepancy(star_after)) == Fraction(1, 64),
-            "extreme-cut-stable")
+    d_ext_before = extreme_discrepancy(star_before)
+    d_ext_after = extreme_discrepancy(star_after)
+    require(d_ext_before == Fraction(2, 3) and d_ext_after == Fraction(131, 192), "extreme-cut-values")
+    require(d_ext_after - d_ext_before == Fraction(1, 64), "extreme-cut-stable")
     reject("star-cut-instability", lambda: certify_star_stability(abs(d_star_after - d_star_before)))
 
     # 5. Distinct star vs. extreme arithmetic orbit: x = 3/8, b = 7, N = 4 gives D_4* = 3/8 < 1/2
@@ -210,8 +212,7 @@ def check_twogap_and_boundaries():
     orbit_pts = [(Fraction(3, 8) * (7 ** i)) % 1 for i in range(4)]
     require(star_discrepancy(orbit_pts) == Fraction(3, 8), "orbit-star")
     require(extreme_discrepancy(orbit_pts) == Fraction(3, 4), "orbit-extreme")
-    p4 = two_gap_precision(4)
-    require(exec_twogap_accept_int(4, 7, (3 << p4) // 8), "orbit-twogap-accepted")
+    require(exec_twogap_accept_int(4, 7, a_tie4), "orbit-twogap-accepted")
 
     return (f"twogap checks={pairs_checked} hi-hits={true_hi_hits} accepted={accepted_hits} "
             f"wrap-shift=1/16 star-jump=1/3 orbit=3/8-vs-3/4")
@@ -315,6 +316,24 @@ def prefix_search_from_oracle(n, oracle):
     return [decoded], queries
 
 
+def counted_prefix_search(n, raw_oracle, extra_unlogged_call=False):
+    actual_calls = []
+
+    def tracked_oracle(prefix):
+        require(len(prefix) <= n + 1, "query-width")
+        actual_calls.append(prefix)
+        require(len(actual_calls) <= n + 2, "query-budget")
+        return raw_oracle(prefix)
+
+    if extra_unlogged_call:
+        tracked_oracle("")
+    out, reported_log = prefix_search_from_oracle(n, tracked_oracle)
+    require(reported_log == actual_calls, "unlogged-oracle-call")
+    expected_calls = 1 if out == [] else n + 2
+    require(len(actual_calls) == expected_calls, "query-budget")
+    return out, actual_calls
+
+
 def requests_stream(limit, source):
     serial = 0
     for n in range(1, limit.bit_length() ** 2 + 1):
@@ -327,11 +346,13 @@ def requests_stream(limit, source):
             yield slot, target
 
 
-def local_active(limit, source):
+def local_active(limit, source, suppress_dups=True, strict_halfslot=True):
     active = {}
     seen = set()
     for slot, target in requests_stream(limit, source):
-        if 2 * target > slot and target not in seen:
+        cond_slot = (2 * target > slot) if strict_halfslot else (2 * target >= slot)
+        cond_dup = (target not in seen) if suppress_dups else True
+        if cond_slot and cond_dup:
             active[slot] = target
         seen.add(target)
     return active
@@ -386,14 +407,14 @@ def check_prefix_search_and_compiler():
                 "pad-filter-exact")
         reject("missing-top-base", lambda n_cur=n: pad_bits(n_cur, 1 << n_cur))
 
-    # 2. Hit trace at N=5 (m=6 bits, N+2=7 queries) on x = 3/31: least hit is b = 5 ("000101"),
+    # 2. Hit trace at N=5 (m=6 bits, N+2=7 live oracle calls) on x = 3/31: least hit is b = 5 ("000101"),
     #    exercising both 0- and 1-extensions and rejecting dead prefix "0000" (bases 0..3).
     def approx_3_31(n_val):
         return (3 << two_gap_precision(n_val)) // 31
 
     oracle_hit = lambda z: decide_twogap_tuple_total(("1" * 5) + "0" + z, approx_3_31)
     require(not oracle_hit("0000"), "dead-prefix")
-    out_hit, log_hit = prefix_search_from_oracle(5, oracle_hit)
+    out_hit, log_hit = counted_prefix_search(5, oracle_hit)
     brute_5 = [
         b for b in range(2, 33)
         if exec_twogap_accept_int(5, b, approx_3_31(5))
@@ -401,32 +422,29 @@ def check_prefix_search_and_compiler():
     require(brute_5[0] == 5 and out_hit == [5] and len(log_hit) == 7, "hit-search-trace")
     require(log_hit == ["", "0", "00", "000", "0000", "00010", "000100"], "hit-query-sequence")
 
-    # 3. Top-endpoint witness b = 2^N ("1" + "0"*N) trace requiring bit N+1.
+    # 3. Synthetic top-endpoint witness b = 2^N ("1" + "0"*N) trace requiring bit N+1 (6 live calls at N=4).
     n_top = 4
     oracle_top = lambda z: len(z) <= n_top + 1 and ("1" + ("0" * n_top)).startswith(z)
-    out_top, log_top = prefix_search_from_oracle(n_top, oracle_top)
+    out_top, log_top = counted_prefix_search(n_top, oracle_top)
     require(out_top == [1 << n_top] and len(log_top) == n_top + 2, "top-endpoint-search")
 
     # 4. Genuine arithmetic no-hit trace: x = 985/1393 at N=5 under parameterized two-gap
-    #    threshold 11/16 (separating > 3/4 from > 5/8) has zero hits in [2, 32] -> 1 query, [].
+    #    threshold 11/16 (separating > 3/4 from > 5/8) has zero hits in [2, 32] -> 1 live call, [].
     def approx_985_1393(n_val):
         return (985 << two_gap_precision(n_val)) // 1393
 
     oracle_nohit = lambda z: decide_twogap_tuple_total(
         ("1" * 5) + "0" + z, approx_985_1393, num_thr=11, den_thr=16
     )
-    out_nohit, log_nohit = prefix_search_from_oracle(5, oracle_nohit)
+    out_nohit, log_nohit = counted_prefix_search(5, oracle_nohit)
     require(out_nohit == [] and log_nohit == [""], "nohit-search-trace")
 
-    # Also test an empty oracle at default 3/8 interface directly -> 1 query, [].
-    out_empty, log_empty = prefix_search_from_oracle(6, lambda _z: False)
+    # Synthetic empty oracle at default 3/8 interface directly -> 1 live call, [].
+    out_empty, log_empty = counted_prefix_search(6, lambda _z: False)
     require(out_empty == [] and log_empty == [""], "empty-oracle-trace")
 
-    def over_query_corrupt():
-        bad_queries = [""] * 8
-        require(len(bad_queries) <= 5 + 2, "query-budget")
-
-    reject("query-budget", over_query_corrupt)
+    reject("query-budget", lambda: counted_prefix_search(5, oracle_hit, extra_unlogged_call=True))
+    reject("unlogged-oracle-call", lambda: counted_prefix_search(5, oracle_nohit, extra_unlogged_call=True))
 
     # 5. Malformed tuple rejections (empty, missing 0 delimiter, N=0 leading 0, overlong prefix, non-binary).
     malformed = ("", "1", "1111", "0", "010", "111000000", "1101a")
@@ -438,7 +456,7 @@ def check_prefix_search_and_compiler():
     def gen_targets(n_val):
         if n_val > 5:
             return ()
-        res, _ = prefix_search_from_oracle(
+        res, _ = counted_prefix_search(
             n_val, lambda z, nh=n_val: decide_twogap_tuple_total(("1" * nh) + "0" + z, approx_3_31)
         )
         return tuple(b - 1 for b in res)
@@ -453,7 +471,33 @@ def check_prefix_search_and_compiler():
     require(pos_5 <= 80 and exec_twogap_accept_int(5, compiled_order(pos_5, gen_targets), approx_3_31(5)),
             "compiled-hit-deadline")
 
-    # C1-m1 regression control: dense(1) = (3, 5, 7, 9, 11, 13) requires 4*j forward cutoff at j=7.
+    # 7. Active-table duplicate suppression & exact half-slot boundary (2 * target == slot):
+    #    targets (9, 9, 6, 10) at N=1 get slots (4, 8, 12, 16) -> active table is precisely {(4, 9), (16, 10)}.
+    def boundary_dup_source(n_val):
+        return (9, 9, 6, 10) if n_val == 1 else ()
+
+    active_bd = tuple(sorted(local_active(64, boundary_dup_source).items()))
+    require(active_bd == ((4, 9), (16, 10)), "active-dup-halfslot")
+    bd_prefix = [compiled_order(j, boundary_dup_source) for j in range(1, 33)]
+    require(sorted(bd_prefix) == list(range(2, 34)), "bd-bijection")
+    for j_idx, b_val in enumerate(bd_prefix, 1):
+        require(compiled_inverse(b_val, boundary_dup_source) == j_idx, "bd-inverse")
+    require(compiled_inverse(10, boundary_dup_source) == 4, "bd-active-first")
+    require(compiled_inverse(7, boundary_dup_source) == 7 and 7 <= 12, "bd-halfslot-deadline")
+    require(compiled_inverse(11, boundary_dup_source) == 16, "bd-active-last")
+
+    def dup_unsuppressed_corrupt():
+        bad_act = local_active(64, boundary_dup_source, suppress_dups=False)
+        require(len(set(bad_act.values())) == len(bad_act), "duplicate-target")
+
+    def halfslot_weak_corrupt():
+        bad_act = local_active(64, boundary_dup_source, strict_halfslot=False)
+        require(all(2 * t_val > s_val for s_val, t_val in bad_act.items()), "halfslot-boundary")
+
+    reject("duplicate-target", dup_unsuppressed_corrupt)
+    reject("halfslot-boundary", halfslot_weak_corrupt)
+
+    # 8. C1-m1 regression control: dense(1) = (3, 5, 7, 9, 11, 13) requires 4*j forward cutoff at j=7.
     def dense_source(n_val):
         return (3, 5, 7, 9, 11, 13) if n_val == 1 else ()
 
@@ -477,44 +521,85 @@ def check_prefix_search_and_compiler():
     reject("window-cutoff", half_window_corrupt)
 
     return (f"prefix hit-base={out_hit[0]} queries={len(log_hit)} nohit-queries={len(log_nohit)} "
-            f"malformed={len(malformed)} compiled-pos5={pos_5} dense7=11")
+            f"malformed={len(malformed)} compiled-pos5={pos_5} active=((4,9),(16,10)) dense7=11")
 
 
 def check_kl_entropy_bounds():
     # Exact rational brackets via (1/2) ln((1+t)/(1-t)) = sum_{k>=0} t^(2k+1)/(2k+1):
-    #   t = 1/2 -> (1/2) ln 3 = D_KL(3/4 || 1/4) >= I(1/2) >= 1/2;
+    #   t = 1/2 -> (1/2) ln 3 = D_KL(3/4 || 1/4) (midpoint upper bound at eps=1/2, NOT the minimizer!);
     #   t = 1/3 -> (1/2) ln 2, so ln 2 = 2 * sum_{k>=0} 1/((2k+1)*3^(2k+1)).
-    kl_lower = sum(Fraction(1, (2 * k + 1) * (1 << (2 * k + 1))) for k in range(6))
+    half_ln3_lower = sum(Fraction(1, (2 * k + 1) * (1 << (2 * k + 1))) for k in range(6))
     # Geometric remainder k >= 6: <= (1 / (13 * 2^13)) * (1 / (1 - 1/4)) = 4 / (39 * 2^13).
-    kl_upper = kl_lower + Fraction(4, 39 * (1 << 13))
+    half_ln3_upper = half_ln3_lower + Fraction(4, 39 * (1 << 13))
 
     ln2_lower = 2 * sum(Fraction(1, (2 * k + 1) * (3 ** (2 * k + 1))) for k in range(5))
-    # Geometric remainder k >= 5: <= 2 * (1 / (11 * 3^11)) * (1 / (1 - 1/9)) = 9 / (44 * 3^9).
-    ln2_upper = ln2_lower + Fraction(9, 44 * (3 ** 9))
+    # Exact geometric remainder k >= 5: <= 2 * (1 / (11 * 3^11)) * (9 / 8) = 9 / (44 * 3^11) = 1 / (44 * 3^9).
+    ln2_rem = Fraction(9, 44 * (3 ** 11))
+    require(ln2_rem == Fraction(1, 44 * (3 ** 9)), "ln2-remainder-exact")
+    ln2_upper = ln2_lower + ln2_rem
 
-    require(Fraction(1, 2) < kl_lower < kl_upper < ln2_lower < ln2_upper, "kl-separation")
-    # Exact integer exponential equivalence: exp(2 * (1/2) ln 3) = 3 < 4 = exp(2 * ln 2).
-    require(3 < (1 << 2), "exp-kl-half")
-    # Parameterized tolerance epsilon_hi = 3/4: I(3/4) = (3/4) ln 7;
-    # 7^3 = 343 > 256 = 2^8 (so linear cap 2^N and quadratic 2^(2N) fail: I(3/4) > 2 ln 2),
-    # whereas 7^3 = 343 < 512 = 2^9 < 2^12 (so cubic cap 2^(3N) succeeds: I(3/4) < (9/4) ln 2 < 3 ln 2).
-    require((1 << 8) < (7 ** 3) < (1 << 9), "cubic-cap-threshold")
-    reject("cap-too-small", lambda: require((7 ** 3) < (1 << 4), "cap-too-small"))
+    require(Fraction(1, 2) < half_ln3_lower < half_ln3_upper < ln2_lower < ln2_upper, "kl-separation")
+    # Midpoint p = (1 - eps)/2 = 1/4 is NOT the minimizer of f(p) = D_KL(p + 1/2 || p):
+    # f'(1/4) = 2 ln 3 - 8/3 < 0.
+    require(4 * half_ln3_upper < Fraction(8, 3), "midpoint-deriv-negative")
+    # Witness p = 1/3 gives 6 f(1/3) = ln(5^5 / 2^7) < ln 27 = 6 * (1/2) ln 3 < 6 ln 2:
+    # 5^5 = 3125 < 3456 = 27 * 2^7, and 3 < 2^2 = 4.
+    require((5 ** 5) < (3 ** 3) * (1 << 7) and 3 < (1 << 2), "witness-third-below-half-ln3")
+    # Rigorous rate-ratio bracket a(1/2) = I(1/2) / ln 2 in (72/100, 79/100):
+    # lower bound I(1/2) >= 1/2 and 36 * ln 2 < 25 => (1/2)/ln 2 > 72/100;
+    # upper bound I(1/2) <= f(1/3) and 5^500 < 2^1174 => f(1/3)/ln 2 < 79/100 < 1.
+    require(36 * ln2_upper < 25, "rate-a-half-lower-72")
+    require((5 ** 500) < (1 << 1174), "rate-a-half-upper-79")
 
-    # Rational rate ratio a(1/2) = I(1/2) / ln 2 bracketed strictly inside (79/100, 80/100) < 1.
-    require(kl_upper < ln2_lower, "rate-below-one")
-    require(100 * kl_lower > 79 * ln2_upper and 100 * kl_upper < 80 * ln2_lower, "rate-a-half-bracket")
+    # Parameterized eps = 1/4: 1/8 <= I(1/4) <= f(3/8) = (1/4) ln(5/3) < ln 2 since 5 < 3 * 2^4.
+    require(5 < 3 * (1 << 4), "quarter-midpoint-below-ln2")
 
-    return "entropy 1/2<I(1/2)=(1/2)ln3<ln2 a(1/2)in(79/100,80/100) 2^8<7^3<2^9"
+    # Parameterized eps = 3/4:
+    #   Pinsker lower bound I(3/4) >= 2*(3/4)^2 = 9/8 > ln 2 (linear cap 2^N fails eventually);
+    #   asymmetric witness p = 1/5 gives 20 f(1/5) = ln(19^19 / 2^42) < 40 ln 2 since 19^19 < 2^82
+    #   (so I(3/4) <= f(1/5) < 2 ln 2: quadratic cap 2^(2N) and cubic cap 2^(3N) succeed eventually,
+    #    whereas midpoint p = 1/8 had f(1/8) = (3/4) ln 7 > 2 ln 2 via 2^8 < 7^3 < 2^9).
+    require(ln2_upper < Fraction(9, 8), "three-quarters-above-ln2")
+    require((19 ** 19) < (1 << 82), "quadratic-cap-succeeds")
+    require((1 << 8) < (7 ** 3) < (1 << 9), "midpoint-seventh-between-2-and-3")
+    reject("cap-too-small", lambda: require(Fraction(9, 8) <= ln2_lower, "cap-too-small"))
+
+    return ("entropy 1/2<=I(1/2)<=f(1/3)<(1/2)ln3<ln2 a(1/2)in(72/100,79/100) "
+            "ln2<9/8<=I(3/4)<=f(1/5)<2ln2")
 
 
-if __name__ == "__main__":
+def build_transcript():
     summary = [
         check_twogap_and_boundaries(),
         check_precision_regressions(),
         check_prefix_search_and_compiler(),
         check_kl_entropy_bounds(),
         ("rejected sample-movement base-range strict-threshold star-cut-instability "
-         "half-turn missing-top-base malformed-tuple query-budget window-cutoff cap-too-small"),
+         "half-turn missing-top-base malformed-tuple query-budget unlogged-oracle-call "
+         "duplicate-target halfslot-boundary window-cutoff cap-too-small"),
     ]
-    sys.stdout.buffer.write(("\n".join(summary) + "\n").encode("ascii"))
+    return ("\n".join(summary) + "\n").encode("ascii")
+
+
+def main(argv_list):
+    output = build_transcript()
+    require(b"\r" not in output, "cr-byte")
+    if argv_list:
+        if argv_list == ["--check"]:
+            require(hashlib.sha256(output).hexdigest() == EXPECTED_SHA256, "transcript-mismatch")
+            sibling = Path(__file__).with_name("expected.txt")
+            if sibling.is_file():
+                require(sibling.read_bytes() == output, "transcript-mismatch")
+        elif len(argv_list) == 2 and argv_list[0] == "--check":
+            require(Path(argv_list[1]).read_bytes() == output, "transcript-mismatch")
+            require(hashlib.sha256(output).hexdigest() == EXPECTED_SHA256, "transcript-mismatch")
+        elif len(argv_list) == 1 and not argv_list[0].startswith("-"):
+            require(Path(argv_list[0]).read_bytes() == output, "transcript-mismatch")
+            require(hashlib.sha256(output).hexdigest() == EXPECTED_SHA256, "transcript-mismatch")
+        else:
+            raise ValueError("cli-arguments")
+    sys.stdout.buffer.write(output)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
