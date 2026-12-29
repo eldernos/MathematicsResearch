@@ -1,0 +1,12 @@
+d=81 both parities: 54 folded shifts rejected
+spacing 1..19 and three prefix differences checked
+a d left right | P Q D placed opposite sign omitted
+17 53 29 30 | 52 53 4 1 0 -1 1
+15 47 9 10 | 23 47 3 1 0 -1 1
+35 109 20 21 | 36 109 6 1 1 -1 1
+35 109 19 21 | 36 109 7 1 1 -1 1
+54 169 85 89 | 156 338 21 1 0 -1 1
+6 25 10 15 | 20 50 1 0 1 1 1
+25 121 46 68 | 110 121 2 0 1 1 1
+8 27 11 14 | 18 54 2 0 0 1 1
+15 corruptions rejected
