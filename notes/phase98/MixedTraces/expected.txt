@@ -1,0 +1,60 @@
+Mixed traces | E and S in ppm | all times start at zero
+16 mixed circular searches
+sqrt2 N=5 q=46 side=- k=111 bits=853 forced=4 E=798454..798455 S=598454..598455
+phi N=5 q=72 side=- k=121 bits=511 forced=4 E=798756..798757 S=598756..598757
+sqrt2 N=8 q=46 side=- k=161 bits=1644 forced=7 E=873454..873455 S=498454..498455
+phi N=8 q=72 side=- k=177 bits=990 forced=7 E=873756..873757 S=498756..498757
+sqrt2 N=9 q=46 side=- k=177 bits=2257 forced=7 E=776232..776233 S=442898..442899
+phi N=9 q=72 side=- k=195 bits=1360 forced=7 E=776534..776535 S=443200..443201
+sqrt2 N=12 q=46 side=- k=225 bits=3439 forced=10 E=831787..831788 S=498454..498455
+phi N=12 q=72 side=- k=249 bits=2081 forced=10 E=832089..832090 S=498756..498757
+sqrt2 N=16 q=46 side=- k=291 bits=5926 forced=13 E=810954..810955 S=435954..435955
+phi N=16 q=72 side=- k=323 bits=3595 forced=13 E=811256..811257 S=436256..436257
+sqrt2 N=17 q=46 side=- k=307 bits=7033 forced=13 E=763160..763161 S=410219..410220
+phi N=17 q=72 side=- k=341 bits=4268 forced=13 E=763462..763463 S=410521..410522
+sqrt2 N=24 q=627 side=+ k=611 bits=18656 forced=19 E=791341..791342 S=416341..416342
+phi N=24 q=72 side=- k=467 bits=7788 forced=19 E=790423..790424 S=415423..415424
+sqrt2 N=32 q=627 side=+ k=805 bits=32765 forced=25 E=780924..780925 S=405924..405925
+phi N=32 q=1496 side=- k=869 bits=19317 forced=25 E=781101..781102 S=406101..406102
+4 signed D1 searches
+-sqrt2/2 N=5 q=23 side=+ k=111 bits=853 forced=4 E=799227..799228 S=599227..599228
+-sqrt2/2 N=6 q=23 side=+ k=127 bits=975 forced=5 E=832560..832561 S=499227..499228
+-sqrt2/2 N=7 q=23 side=+ k=143 bits=1461 forced=6 E=856370..856371 S=570655..570656
+-sqrt2/2 N=8 q=23 side=+ k=161 bits=1644 forced=7 E=874227..874228 S=499227..499228
+18 D2 one-sided searches
+sqrt2 N=5 q=13 k=14 bits=40 forced=3 S=678670..678671
+sqrt2 N=8 q=13 k=20 bits=55 forced=5 S=753670..753671
+sqrt2 N=9 q=13 k=22 bits=60 forced=5 S=656448..656449
+sqrt2 N=16 q=121 k=55 bits=147 forced=9 S=584505..584506
+sqrt2 N=25 q=121 k=83 bits=218 forced=13 S=519505..519506
+sqrt2 N=32 q=121 k=105 bits=274 forced=17 S=535554..535555
+sqrt3 N=5 q=31 k=22 bits=47 forced=3 S=598347..598348
+sqrt3 N=8 q=31 k=32 bits=66 forced=5 S=623347..623348
+sqrt3 N=9 q=31 k=35 bits=72 forced=5 S=553903..553904
+sqrt3 N=16 q=31 k=57 bits=114 forced=9 S=560847..560848
+sqrt3 N=25 q=31 k=86 bits=169 forced=13 S=518347..518348
+sqrt3 N=32 q=31 k=108 bits=211 forced=17 S=529597..529598
+-sqrt3/2 N=5 q=31 k=25 bits=54 forced=3 S=694872..694873
+-sqrt3/2 N=8 q=31 k=36 bits=75 forced=5 S=644872..644873
+-sqrt3/2 N=9 q=31 k=40 bits=82 forced=5 S=561539..561540
+-sqrt3/2 N=16 q=31 k=66 bits=132 forced=9 S=559195..559196
+-sqrt3/2 N=25 q=44 k=106 bits=208 forced=13 S=518546..518547
+-sqrt3/2 N=32 q=44 k=133 bits=260 forced=17 S=545595..545596
+2 GF-708 capped searches
+sqrt2 N=100 b=718626877583933638536009393798 surrogate_1e8=49931112 E=499311..499312
+phi N=100 b=1242282009792667284144565908482 surrogate_1e8=49684819 E=496848..496849
+8 E0 C3 splits (+ initial, - terminal, . interior)
+sqrt2 N=8 k=19 bits=242 edges=.-+-.+-+ E=845562..845563 S=470562..470563
+phi N=8 k=33 bits=230 edges=.-+-.+-+ E=749969..749970 S=374999..375000
+sqrt2 N=16 k=33 bits=756 edges=.-+-.+-+.-+-.+-+ E=815258..815259 S=408062..408063
+phi N=16 k=57 bits=713 edges=.-+-.+-+.-+-.+-+ E=749999..750000 S=374999..375000
+sqrt2 N=24 k=45 bits=1488 edges=.-+-.+-+.-+-.+-+--+-.+-+ E=815258..815259 S=428029..428030
+phi N=24 k=81 bits=1463 edges=.-+-.+-+.-+-.+-+.-+-.+-+ E=749999..750000 S=374999..375000
+sqrt2 N=32 k=59 bits=2551 edges=.-+-.+-+.-+-.+-+--+-.+-+.-+-.+-+ E=784008..784009 S=407196..407197
+phi N=32 k=105 bits=2479 edges=.-+-.+-+.-+-.+-+.-+-.+-+.-+-.+-+ E=749999..750000 S=374999..375000
+q=1 minimal m N=2..17 count=32 period=.-+-.+-+ phi_N2_star>1/2
+orbit floors sha256=10094d33f8875d6bbb8a84ea3a72ef92165b2a96d704dceea0d834642bac4b29
+coupled i=4,8,12 moments=0,-604800,22046048640 nonzero=0,8,12,16,20,24,28,32
+cubic k=60 b=21252274 fractional_ppm_floors=[85, 781304]
+reject: small m, alias, odd m, involution, even k, norm, two t=2 misses, onset, floor, side, q=1 at t=4, t=0
+PASS
