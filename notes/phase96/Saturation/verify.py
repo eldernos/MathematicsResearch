@@ -806,7 +806,7 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
 
     # M3 resolution test: D = 20, M = 760, delta_1 = 1/20, p_+ = 1/2, q = 99/100, rho = 3/250, P(u) = (u/q)^20.
     # Floor step floor(delta_1 * M / D) = 1 loses 2^D and violates (2*e/delta_1)^D = (40*e)^20;
-    # ceiling step ceil(delta_1 * M / D) = 2 from k_start = ceil(M*(p_+ - delta_1)) = 342 stays <= 398
+    # ceiling step ceil(delta_1 * M / D) = 2 from k_start = ceil(M*(p_+ - delta_1)) = 342 reaches 382 <= 418 = M*(p_+ + delta_1)
     # and satisfies (h^20 * (10!)^2)^(-1) = 380^20 / (10!)^2 < (40*e)^20:
     d_m3 = 20
     m_m3 = 760
@@ -819,7 +819,7 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
           "M3 feasible binomial expectation < 10^-4 < exp(-rho*M)")
     k_start_m3 = 342
     step_m3 = 1 if use_lagrange_floor_step else 2
-    check(k_start_m3 + d_m3 * step_m3 <= 398, "M3 ceiling-step span exceeded M*(p_+ + delta_1)")
+    check(k_start_m3 + d_m3 * step_m3 <= 418, "M3 ceiling-step span exceeded M*(p_+ + delta_1)")
     f10_sq = factorial(10) ** 2
     inv_h_m3 = m_m3 // step_m3
     cap_bound_m3 = ((40 * (e_hi_m3 if use_lagrange_floor_step else e_lo_m3)) ** d_m3) * f10_sq
