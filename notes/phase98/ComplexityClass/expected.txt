@@ -1,0 +1,4 @@
+two-gap arithmetic: 1559 exact comparisons, strict tie and wrap verified
+prefix search: 8 arithmetic horizons, least witness and one-query no-hit verified
+controls: easy witness, constrained completion and disjoint total fallback verified
+restricted phi solver: 13 wide shells, narrow outcomes and scope stops verified
