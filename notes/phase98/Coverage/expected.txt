@@ -1,0 +1,1042 @@
+dispatch 41e913791ff21c9ea9ff67cb8a41439a82d9032d
+input fingerprint 4aa99099e89dfc9a109f5653dfc657f9c062e5ced9c3331cca4b95d699f97205
+registry bd485325fc921178805622b0d5d672fc6d172234fbd3fe21af8efcab1fc218ad
+docs/data/phases.toml cb5d71a986db7233feb932e16a196fd1adb64cf88de67967d1ad4c49c66406e8
+docs/data/declarations.json 620b24e6ea59c3da2772696d685c47b67b0d6813fad6217570f3ddb7d7672eca
+Audit.lean fda70ddcffc5d19d7eada788b93a705610d3baf4462a577eb2bdf80e84349a6b
+referenced sources 336 ee2a58f5f0ead51d97ab26d3cf1f7e04efce4de80bde519dbff70c398c0381f6
+records 1015 manifest 7176 integrated modules 127
+status rows with_lean references distinct integrated_references principal
+lean 177 177 935 927 200 40
+lean+paper 236 236 1442 1416 264 100
+paper 579 32 153 152 0 103
+computation 23 1 1 1 0 0
+93 0 1 10 0
+94 0 2 8 0
+95 0 3 7 0
+96 0 3 6 0
+97 0 4 5 0
+mixed rows with inputs 180
+paper support CC-23 CC-28 GF-245 GF-247 GF-248 GF-252 GF-253 GF-258 GF-266 GF-267 GF-269 GF-270 GF-272 GF-273 GF-274 GF-277 GF-278 GF-283 GF-284 GF-285 GF-286 GF-287 GF-288 GF-289 GF-290 GF-292 GF-293 GF-294 GF-295 GF-296 GF-297 GF-298
+rejected missing hypothesis
+rejected wrong source revision
+rejected missing declaration
+rejected finite-only overclaim
+rejected unconditional promotion
+mixed route counts construction=47 finite=158 limit=107 other=19 premise=108 statement=13
+id | phase | status | registry | proof entry | first Lean locator | references | route
+AC-01 | checkpoint-8 | lean | docs/registry/AC.toml:8 | notes/polynomial-certificates.md#approximate-blocks-and-quantitative-control | NormalityChecker/ArithmeticCertificate.lean:62 NormalityChecker.normal_of_approximate_arithmetic_certificate | 6 | -
+AC-02 | checkpoint-10 | lean | docs/registry/AC.toml:49 | notes/intermittent-coverage.md#fixed-quality-and-unfinished-blocks | NormalityChecker/QualityCoverage.lean:13 NormalityChecker.Coverage.fixed_quality_cover | 4 | -
+AC-03 | checkpoint-9 | lean | docs/registry/AC.toml:84 | notes/overlapping-certificates.md#rigidity-on-shared-samples | NormalityChecker/OrbitRigidity.lean:83 NormalityChecker.smooth_overlap_rigidity | 3 | -
+AC-04 | checkpoint-8 | lean | docs/registry/AC.toml:113 | notes/arithmetic-certificates.md#the-fixed-prime-set-estimate | NormalityChecker/SmoothOrbit.lean:207 NormalityChecker.fixed_support_orbit_estimate | 1 | -
+AC-05 | checkpoint-8 | lean | docs/registry/AC.toml:135 | notes/finite-support-discrepancy.md#partial-certificates-and-unfinished-scales | NormalityChecker/DiscrepancyChecker.lean:146 NormalityChecker.LocalizedSupport.discrepancy_le_certificate | 7 | -
+AC-06 | checkpoint-9 | lean | docs/registry/AC.toml:177 | notes/overlapping-certificates.md#combining-several-denominator-primes | NormalityChecker/DiscrepancyChecker.lean:113 NormalityChecker.LocalizedSupport.discrepancy_of_joint_failures | 6 | -
+AC-07 | checkpoint-9 | lean | docs/registry/AC.toml:208 | notes/overlapping-certificates.md#an-interval-as-a-bound-between-endpoints | NormalityChecker/IntervalCoverage.lean:67 NormalityChecker.Coverage.discrepancy_of_paths | 5 | -
+AC-08 | checkpoint-2 | lean | docs/registry/AC.toml:232 | notes/finite-sums.md#cells-with-nonzero-coefficients | NormalityChecker/OrbitSum.lean:188 NormalityChecker.incomplete_orbit_interval | 2 | -
+AC-09 | checkpoint-2 | lean | docs/registry/AC.toml:260 | notes/finite-sums.md#a-cell-with-zero-coefficient | NormalityChecker/Concentration.lean:20 NormalityChecker.not_normal_of_concentration | 3 | -
+AC-10 | checkpoint-8 | lean+paper | docs/registry/AC.toml:287 | notes/finite-support-discrepancy.md#how-far-polynomial-denominator-models-can-reach | NormalityChecker/ModelCounting.lean:14 NormalityChecker.few_symbol_words | 1 | structural/finite
+AC-11 | phase-17 | lean+paper | docs/registry/AC.toml:310 | notes/phase17/limitations-and-undecidability.md | NormalityChecker/ComputableNormalityUndecidability.lean:468 NormalityChecker.ComputableNormalityUndecidability.no_computable_normality_decider_on_names | 8 | structural/construction+finite
+CC-01 | checkpoint-10 | lean | docs/registry/CC.toml:8 | notes/strided-logarithm.md | NormalityChecker/StrideDenominatorRate.lean:199 NormalityChecker.StrideDenominatorRate.log_denominator_rate | 6 | -
+CC-02 | checkpoint-10 | lean+paper | docs/registry/CC.toml:54 | notes/strided-logarithm.md#why-half-is-optimal-in-this-class | NormalityChecker/DyadicRelations.lean:94 NormalityChecker.DyadicRelations.optimal_rate | 4 | structural/premise+finite
+CC-03 | checkpoint-9 | lean | docs/registry/CC.toml:88 | notes/results.md#the-two-arithmetic-milestones | NormalityChecker/PrimeCancellation.lean:164 NormalityChecker.prime_cancellation | 5 | -
+CC-04 | checkpoint-4 | lean | docs/registry/CC.toml:122 | notes/transition-discrepancy.md#the-general-theorem | NormalityChecker/BinaryDiscrepancy.lean:229 NormalityChecker.discrepancy_lt_one_iff_transitions | 3 | -
+CC-05 | checkpoint-4 | lean | docs/registry/CC.toml:153 | notes/transition-discrepancy.md#what-this-proves-for-ln-2 | NormalityChecker/LogTwoTransitions.lean:208 NormalityChecker.logTwo_logarithmic_count | 6 | -
+CC-06 | checkpoint-11 | lean | docs/registry/CC.toml:187 | notes/classical-approximants.md#dyadic-logarithms-and-arctangents | NormalityChecker/DyadicLogRates.lean:40 NormalityChecker.dyadicLogPrefix_rate | 3 | -
+CC-07 | checkpoint-8 | lean | docs/registry/CC.toml:215 | notes/classical-discrepancy.md#quadratic-irrationals-and-fibonacci-indices | NormalityChecker/GoldenOrbit.lean:190 NormalityChecker.golden_discrepancy_iff_small_index | 3 | -
+CC-08 | checkpoint-8 | lean | docs/registry/CC.toml:243 | notes/classical-discrepancy.md#hexadecimal-shifts-of-π | NormalityChecker/BBPShadow.lean:112 NormalityChecker.BBP.shadow_error_after_shifts | 5 | -
+CC-09 | checkpoint-11 | lean | docs/registry/CC.toml:273 | notes/classical-approximants.md#factorial-truncations-of-e | NormalityChecker/FactorialNumerators.lean:55 NormalityChecker.FactorialNumerators.paired_zeros | 3 | -
+CC-10 | checkpoint-9 | lean | docs/registry/CC.toml:301 | notes/results.md#polylogarithms-and-separated-positions | NormalityChecker/FourierTest.lean:167 NormalityChecker.logTwo_normal_iff_odd_prefix_fourier | 8 | -
+CC-11 | checkpoint-8 | lean | docs/registry/CC.toml:338 | notes/log-shadow-primes.md | NormalityChecker/WindowShadow.lean:67 NormalityChecker.ShadowCancellations.small_denominators_uniformly_sparse | 5 | -
+CC-12 | checkpoint-11 | paper | docs/registry/CC.toml:373 | notes/gaussian-arctangent-denominators.md | - | 0 | -
+CC-13 | checkpoint-11 | lean | docs/registry/CC.toml:397 | notes/corrected-strides.md | NormalityChecker/CorrectedStrides.lean:139 NormalityChecker.CorrectedStrides.model_error | 3 | -
+CC-14 | phase-13 | lean+paper | docs/registry/CC.toml:430 | notes/phase13/complementary-characters.md | NormalityChecker/GaussianLogarithmCharacters.lean:213 NormalityChecker.GaussianLogarithmCharacters.eventually_below | 4 | structural/finite
+CC-15 | phase-13 | lean | docs/registry/CC.toml:469 | notes/phase13/raw-logarithm-residues.md | NormalityChecker/StrideResidueReturns.lean:260 NormalityChecker.StrideResidueReturns.logarithm_window | 3 | -
+CC-16 | phase-13 | lean+paper | docs/registry/CC.toml:498 | notes/phase13/complementary-characters.md#a-uniform-modular-joint-character-deficit | NormalityChecker/GaussianLogarithmCharacters.lean:268 NormalityChecker.GaussianLogarithmCharacters.forcing_sum | 2 | structural/premise+finite
+CC-17 | phase-13 | lean+paper | docs/registry/CC.toml:524 | notes/phase13/corrected-numerators.md | NormalityChecker/CorrectedNumeratorIncidence.lean:142 NormalityChecker.PhaseThirteen.diagonal_three | 4 | structural/construction
+CC-18 | phase-13 | computation | docs/registry/CC.toml:557 | notes/phase13/corrected-numerators.md#what-overlapping-crt-grids-determine | - | 0 | -
+CC-19 | phase-13 | lean | docs/registry/CC.toml:579 | notes/phase13/logarithm-transitions.md | NormalityChecker/LogarithmTransitionBounds.lean:184 NormalityChecker.Phase13.logTwo_all_prefix_gap | 3 | -
+CC-20 | phase-13 | lean | docs/registry/CC.toml:605 | notes/phase13/erdos-borwein.md#a-checked-transfer-from-one-word-to-a-fourier-deficit | NormalityChecker/ErdosBorweinFourier.lean:89 NormalityChecker.ErdosBorweinAudit.erdosBorwein_window_fourier | 2 | -
+CC-21 | phase-13 | paper | docs/registry/CC.toml:631 | notes/phase13/reviews/erdos-local-limit.md | - | 0 | -
+CC-22 | phase-13 | paper | docs/registry/CC.toml:649 | notes/phase13/erdos-borwein.md#an-unconditional-localization-of-the-divisor-fourier-statistic | - | 0 | -
+CC-23 | phase-14 | paper | docs/registry/CC.toml:673 | notes/phase14/gaussian-relations.md | NormalityChecker/GaussianLogarithmRelations.lean:122 NormalityChecker.GaussianLogarithmRelations.norm_valuation_system | 4 | -
+CC-24 | phase-14 | lean+paper | docs/registry/CC.toml:698 | notes/phase14/primary-components.md | NormalityChecker/LogarithmPrimaryCharacters.lean:17 NormalityChecker.LogarithmPrimaryCharacters.primary_correct | 4 | structural/limit
+CC-25 | phase-14 | lean+paper | docs/registry/CC.toml:729 | notes/phase14/reviews/primary-characters.md#what-follows-for-the-complementary-factors | NormalityChecker/LogarithmPrimaryCharacters.lean:145 NormalityChecker.LogarithmPrimaryCharacters.aligned_means | 3 | structural/construction
+CC-26 | phase-14 | lean | docs/registry/CC.toml:758 | notes/phase14/transition-windows.md | NormalityChecker/TransitionWindows.lean:23 NormalityChecker.TransitionWindows.logTwo_one_change_blocks | 3 | -
+CC-27 | phase-14 | computation | docs/registry/CC.toml:782 | notes/phase14/transition-windows.md#exact-finite-checks | NormalityChecker/TransitionWindows.lean:70 NormalityChecker.TransitionWindows.logTwo_hit_of_crt_cells | 1 | -
+CC-28 | phase-14 | paper | docs/registry/CC.toml:802 | notes/phase14/erdos-borwein-frequencies.md#counting-each-source-at-its-remaining-denominator | NormalityChecker/ErdosBorweinArrivals.lean:41 NormalityChecker.ErdosBorweinArrivals.arrival_sum | 2 | -
+CC-29 | phase-14 | lean+paper | docs/registry/CC.toml:830 | notes/phase14/erdos-borwein-frequencies.md#a-narrower-raw-offset-band-on-every-power-window | NormalityChecker/ErdosBorweinArrivals.lean:56 NormalityChecker.ErdosBorweinArrivals.tail_phase_bound | 2 | structural/finite
+CC-30 | phase-14 | lean+paper | docs/registry/CC.toml:859 | notes/phase14/erdos-borwein-frequencies.md#a-test-for-independence-and-a-conditional-word-law | NormalityChecker/ErdosBorweinArrivals.lean:86 NormalityChecker.ErdosBorweinArrivals.one_bit_carry | 1 | structural/finite
+CC-31 | phase-15 | lean | docs/registry/CC.toml:884 | notes/phase15/fredholm-and-products.md#a-uniform-radial-comparison | NormalityChecker/FredholmOrbit.lean:147 NormalityChecker.FredholmOrbit.discrepancy_lt_one_iff_radial | 3 | -
+CC-32 | phase-15 | paper | docs/registry/CC.toml:898 | notes/phase15/fredholm-and-products.md#a-moving-parameter-still-cannot-recover-a-fixed-interior-deficit | - | 0 | -
+CC-33 | phase-15 | paper | docs/registry/CC.toml:911 | notes/phase15/pooled-prime-variance.md | - | 0 | -
+CC-34 | phase-15 | lean | docs/registry/CC.toml:926 | notes/phase15/affine-experiment.md | NormalityChecker/AffineDenominator.lean:47 NormalityChecker.AffineDenominator.feasible_iff_gcd | 2 | -
+CC-35 | phase-13 | lean+paper | docs/registry/CC.toml:940 | notes/phase15/README.md#an-external-comparison-on-the-actual-real-orbit | NormalityChecker/FredholmOrbit.lean:136 NormalityChecker.FredholmOrbit.fredholm_radial_deficit | 1 | structural/limit
+CC-36 | phase-15 | paper | docs/registry/CC.toml:956 | notes/phase15/multiplier-height.md | - | 0 | -
+CC-37 | phase-15 | paper | docs/registry/CC.toml:969 | notes/phase15/projection-and-returns.md | - | 0 | -
+CC-38 | phase-15 | paper | docs/registry/CC.toml:983 | notes/phase15/projection-and-returns.md | - | 0 | -
+CC-39 | phase-15 | paper | docs/registry/CC.toml:996 | notes/phase15/conditional-variation.md | - | 0 | -
+CC-40 | phase-15 | paper | docs/registry/CC.toml:1009 | notes/phase15/nearby-taylor.md | - | 0 | -
+CC-41 | phase-15 | paper | docs/registry/CC.toml:1024 | notes/phase15/arithmetic-lifts.md | - | 0 | -
+CC-42 | phase-16 | lean+paper | docs/registry/CC.toml:1040 | notes/phase16/adaptive-logarithms.md | NormalityChecker/AdaptiveLogarithmBounds.lean:1158 NormalityChecker.AdaptiveLogarithmBounds.global_cell_mass_bound | 3 | structural/construction+limit+finite
+CC-43 | phase-16 | paper | docs/registry/CC.toml:1067 | notes/phase16/nonflat-approximants.md | - | 0 | -
+CC-44 | phase-16 | lean+paper | docs/registry/CC.toml:1089 | notes/phase16/nonflat-approximants.md | NormalityChecker/ChebyshevPoleApproximation.lean:73 NormalityChecker.ChebyshevPoleApproximation.shifted_poly_integral_den_dvd | 4 | structural/construction
+CC-45 | phase-16 | lean+paper | docs/registry/CC.toml:1116 | notes/phase16/weighted-lambert.md | NormalityChecker/WeightedLambertIdentities.lean:21 NormalityChecker.WeightedLambertIdentities.lambert_head_eq_taylor | 4 | structural/other
+CC-46 | phase-16 | lean+paper | docs/registry/CC.toml:1143 | notes/phase16/weighted-lambert.md | NormalityChecker/WeightedLambertIdentities.lean:166 NormalityChecker.WeightedLambertIdentities.nonneg_one_bit_count_le | 2 | structural/limit
+CC-47 | phase-16 | paper | docs/registry/CC.toml:1166 | notes/phase16/erdos-borwein-correlations.md | - | 0 | -
+CC-48 | phase-17 | lean+paper | docs/registry/CC.toml:1185 | notes/phase17/multiplicative-lambert.md | NormalityChecker/Phase17DiscrepancyBounds.lean:98 NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits | 4 | structural/construction+limit+finite
+CC-49 | phase-17 | lean+paper | docs/registry/CC.toml:1228 | notes/phase17/erdos-borwein-bias.md | NormalityChecker/Phase17DiscrepancyBounds.lean:375 NormalityChecker.Phase17DiscrepancyBounds.carry_knapsack_le | 2 | structural/finite
+CC-50 | phase-17 | paper | docs/registry/CC.toml:1252 | notes/phase17/classical-approximants.md | - | 0 | -
+CC-51 | phase-69 | paper | docs/registry/CC.toml:1280 | notes/phase69/README.md | - | 0 | -
+CC-52 | phase-69 | paper | docs/registry/CC.toml:1295 | notes/phase69/README.md | - | 0 | -
+CC-53 | phase-69 | paper | docs/registry/CC.toml:1312 | notes/phase69/README.md | - | 0 | -
+CC-54 | phase-69 | paper | docs/registry/CC.toml:1329 | notes/phase69/README.md | - | 0 | -
+CC-55 | phase-69 | paper | docs/registry/CC.toml:1345 | notes/phase69/README.md | - | 0 | -
+CC-56 | phase-69 | paper | docs/registry/CC.toml:1360 | notes/phase69/entropy/README.md | - | 0 | -
+CC-57 | phase-69 | paper | docs/registry/CC.toml:1377 | notes/phase69/Families.md | - | 0 | -
+CC-58 | phase-69 | paper | docs/registry/CC.toml:1392 | notes/phase69/Fourth.md | - | 0 | -
+CC-59 | phase-70 | paper | docs/registry/CC.toml:1408 | notes/phase70/Laws.md | - | 0 | -
+CC-60 | phase-70 | paper | docs/registry/CC.toml:1425 | notes/phase70/Laws.md | - | 0 | -
+CC-61 | phase-70 | paper | docs/registry/CC.toml:1440 | notes/phase70/Shifts.md | - | 0 | -
+CC-62 | phase-70 | paper | docs/registry/CC.toml:1455 | notes/phase70/Parity.md | - | 0 | -
+CC-63 | phase-71 | lean | docs/registry/CC.toml:1471 | notes/phase71/Rates.md | NormalityChecker/Phase71Averages.lean:422 NormalityChecker.Phase71Averages.orbit_mean_cos_le | 5 | -
+CC-64 | phase-71 | paper | docs/registry/CC.toml:1485 | notes/phase71/Rates.md | - | 0 | -
+CC-65 | phase-71 | paper | docs/registry/CC.toml:1500 | notes/phase71/Rates.md | - | 0 | -
+CC-66 | phase-71 | paper | docs/registry/CC.toml:1516 | notes/phase71/Words.md | - | 0 | -
+CC-67 | phase-72 | lean | docs/registry/CC.toml:1531 | notes/phase72/Mixture.md | NormalityChecker/Phase72Mixture.lean:142 NormalityChecker.Phase72Mixture.tv_conv_le | 7 | -
+CC-68 | phase-72 | paper | docs/registry/CC.toml:1545 | notes/phase72/Crossing.md | - | 0 | -
+CC-69 | phase-74 | paper | docs/registry/CC.toml:1562 | notes/phase74/Results.md | - | 0 | -
+CC-70 | phase-76 | paper | docs/registry/CC.toml:1578 | notes/phase76/Results.md | - | 0 | -
+CC-71 | phase-79 | lean | docs/registry/CC.toml:1594 | notes/phase79/Lambert/README.md | NormalityChecker/Phase79LambertTransfer.lean:35 NormalityChecker.Phase79LambertTransfer.alignedLaw_of_all_cells | 6 | -
+CC-72 | phase-80 | lean+paper | docs/registry/CC.toml:1609 | notes/phase80/Lambert/README.md | NormalityChecker/Phase80LambertObservables.lean:117 NormalityChecker.Phase80LambertObservables.strided_complete_blocks | 5 | structural/premise+limit+finite
+CC-73 | phase-81 | lean+paper | docs/registry/CC.toml:1627 | notes/phase81/Rates/README.md | NormalityChecker/Phase81RatesTransfer.lean:117 NormalityChecker.Phase81RatesTransfer.pushed_cc71_tv_transfer | 4 | structural/premise+limit+finite
+CC-74 | phase-82 | paper | docs/registry/CC.toml:1646 | notes/phase82/Sources/README.md | - | 0 | -
+CC-75 | phase-83 | paper | docs/registry/CC.toml:1663 | notes/phase83/Sources/README.md | - | 0 | -
+CC-76 | phase-86 | paper | docs/registry/CC.toml:1680 | notes/phase86/Logarithm/Literal.md | - | 0 | -
+CC-77 | phase-86 | paper | docs/registry/CC.toml:1696 | notes/phase86/Logarithm/Literal.md | - | 0 | -
+CC-78 | phase-87 | paper | docs/registry/CC.toml:1712 | notes/phase87/Visits/README.md | - | 0 | -
+CC-79 | phase-87 | paper | docs/registry/CC.toml:1728 | notes/phase87/Visits/Frequency.md | - | 0 | -
+CC-80 | phase-87 | paper | docs/registry/CC.toml:1745 | notes/phase87/Visits/RationalLogs.md | - | 0 | -
+CC-81 | phase-87 | paper | docs/registry/CC.toml:1761 | notes/phase87/Transfer/README.md | - | 0 | -
+CC-82 | phase-87 | lean | docs/registry/CC.toml:1777 | notes/phase87/Transfer/Boundary.md | NormalityChecker/Phase87Visits.lean:503 NormalityChecker.Phase87Visits.power_wait | 7 | -
+CC-83 | phase-87 | lean | docs/registry/CC.toml:1794 | notes/phase87/Transfer/Boundary.md | NormalityChecker/Phase87Visits.lean:721 NormalityChecker.Phase87Visits.sqrt_two_moving | 3 | -
+CC-84 | phase-87 | paper | docs/registry/CC.toml:1811 | notes/phase87/Transfer/ShortDenominator.md | - | 0 | -
+CC-85 | phase-87 | paper | docs/registry/CC.toml:1827 | notes/phase87/Transfer/ShortDenominator.md | - | 0 | -
+CC-86 | phase-87 | paper | docs/registry/CC.toml:1843 | notes/phase87/Visits/Frequency.md | - | 0 | -
+CC-87 | phase-88 | lean | docs/registry/CC.toml:1859 | notes/phase88/Discrepancy/README.md | NormalityChecker/Phase88Discrepancy.lean:173 NormalityChecker.Phase88Discrepancy.radix_deficit_of_spaced_hits | 3 | -
+CC-88 | phase-88 | lean+paper | docs/registry/CC.toml:1875 | notes/phase88/Discrepancy/README.md | NormalityChecker/Phase88DiscrepancyRate.lean:20 NormalityChecker.Phase88Discrepancy.eventually_radix_deficit_log_squared | 1 | structural/limit
+CC-89 | phase-88 | paper | docs/registry/CC.toml:1892 | notes/phase88/Interpolation/Spread.md | - | 0 | -
+CC-90 | phase-88 | paper | docs/registry/CC.toml:1908 | notes/phase88/Radices/SharedFibre.md | - | 0 | -
+CC-91 | phase-88 | paper | docs/registry/CC.toml:1924 | notes/phase88/Radices/SharedFibre.md | - | 0 | -
+CC-92 | phase-88 | paper | docs/registry/CC.toml:1941 | notes/phase88/Radices/SharedFibre.md | - | 0 | -
+CC-93 | phase-88 | paper | docs/registry/CC.toml:1958 | notes/phase88/Radices/Angles.md | - | 0 | -
+CC-94 | phase-89 | paper | docs/registry/CC.toml:1974 | notes/phase89/Applications/README.md | - | 0 | -
+CC-95 | phase-89 | paper | docs/registry/CC.toml:1989 | notes/phase89/Applications/Deadlines.md | - | 0 | -
+CC-96 | phase-89 | paper | docs/registry/CC.toml:2005 | notes/phase89/Applications/README.md | - | 0 | -
+CC-97 | phase-89 | paper | docs/registry/CC.toml:2021 | notes/phase89/History/README.md | - | 0 | -
+CC-98 | phase-90 | paper | docs/registry/CC.toml:2038 | notes/phase90/Logarithms/README.md | - | 0 | -
+CC-99 | phase-91 | paper | docs/registry/CC.toml:2054 | notes/phase91/Logs/README.md | - | 0 | -
+CR-01 | checkpoint-3 | lean | docs/registry/CR.toml:5 | notes/reviewers.md#finite-combinations-of-stoneham-type-components | NormalityChecker/CyclotomicClassification.lean:99 NormalityChecker.cyclotomic_normal_iff | 4 | -
+CR-02 | checkpoint-2 | lean | docs/registry/CR.toml:44 | notes/finite-sums.md#consequences-and-scope | NormalityChecker/FiniteClassification.lean:166 NormalityChecker.two_component_normal_iff | 5 | -
+CR-03 | checkpoint-2 | lean | docs/registry/CR.toml:77 | notes/normal-summands.md | NormalityChecker/StonehamComponents.lean:138 NormalityChecker.severe_normal_summands | 8 | -
+CR-04 | checkpoint-3 | lean | docs/registry/CR.toml:128 | notes/reviewers.md#exact-statistical-prediction | NormalityChecker/CyclotomicDistribution.lean:74 NormalityChecker.cyclotomic_distribution | 6 | -
+CR-05 | checkpoint-3 | lean | docs/registry/CR.toml:168 | notes/reviewers.md#exact-statistical-prediction | NormalityChecker/CyclotomicExamples.lean:28 NormalityChecker.positive_sum_of_order_one | 2 | -
+CR-06 | checkpoint-2 | lean | docs/registry/CR.toml:192 | notes/finite-sums.md | NormalityChecker/FiniteClassification.lean:117 NormalityChecker.finite_normal_iff | 8 | -
+CR-07 | checkpoint-2 | lean | docs/registry/CR.toml:229 | notes/finite-sums.md#consequences-and-scope | NormalityChecker/FiniteClassification.lean:147 NormalityChecker.ordered_sum_binary_normal | 3 | -
+DS-01 | checkpoint-10 | lean | docs/registry/DS.toml:9 | notes/signed-shell-discrepancy.md | NormalityChecker/SignedShellDiscrepancy.lean:144 NormalityChecker.SignedPhases.discrepancy_sub_zeroDensity_tendsto | 6 | -
+DS-02 | checkpoint-10 | lean | docs/registry/DS.toml:47 | notes/signed-shell-discrepancy.md#periodic-phases-and-cutoffs-within-shells | NormalityChecker/SignedShellDiscrepancy.lean:335 NormalityChecker.SignedPhases.periodic_discrepancy | 2 | -
+DS-03 | checkpoint-11 | lean | docs/registry/DS.toml:83 | notes/translated-shells.md | NormalityChecker/TranslatedShells.lean:221 NormalityChecker.SignedPhases.translated_limsup | 6 | -
+DS-04 | checkpoint-11 | lean | docs/registry/DS.toml:126 | notes/attainable-shell-histories.md | NormalityChecker/ShellHistories.lean:388 NormalityChecker.SignedPhases.attainable_discrepancy_iff | 7 | -
+DS-05 | checkpoint-11 | lean | docs/registry/DS.toml:164 | notes/attainable-shell-histories.md#periodic-approximation-and-isolated-points | NormalityChecker/ShellHistories.lean:418 NormalityChecker.SignedPhases.isCompact_historySpectrum | 5 | -
+DS-06 | checkpoint-10 | lean | docs/registry/DS.toml:194 | notes/signed-shell-discrepancy.md | NormalityChecker/SignedPhases.lean:123 NormalityChecker.SignedPhases.normal_iff_eventually_nonzero | 1 | -
+DS-07 | checkpoint-10 | lean+paper | docs/registry/DS.toml:212 | notes/signed-shell-discrepancy.md#irrationality-lean-and-transcendence-paper-corollaries | NormalityChecker/SignedShellDiscrepancy.lean:448 NormalityChecker.SignedPhases.irrational_iff_frequently_nonzero | 1 | structural/other
+DS-08 | checkpoint-11 | lean | docs/registry/DS.toml:231 | notes/translated-shells.md#periodic-examples-and-small-positive-discrepancies | NormalityChecker/TranslatedShellExamples.lean:129 NormalityChecker.SignedPhases.arbitrarily_small_translations | 5 | -
+DS-09 | checkpoint-11 | lean | docs/registry/DS.toml:264 | notes/attainable-shell-histories.md#changing-the-geometric-schedule | NormalityChecker/ChangingShellSchedules.lean:19 NormalityChecker.SignedPhases.alternating_ratio_discrepancies | 1 | -
+DS-10 | checkpoint-11 | lean | docs/registry/DS.toml:282 | notes/translated-shells.md#several-periodic-orbits-and-rational-division-paper | NormalityChecker/TranslatedShellExamples.lean:182 NormalityChecker.SignedPhases.division_by_nine_example | 1 | -
+DS-11 | checkpoint-11 | paper | docs/registry/DS.toml:300 | notes/attainable-shell-histories.md#hausdorff-dimension-and-measure-paper-proof | - | 0 | -
+GF-01 | phase-20 | lean | docs/registry/GF.toml:2 | notes/phase20/coefficient-transfer.md | NormalityChecker/CoefficientTransfer.lean:392 NormalityChecker.CoefficientTransfer.finite_sparse_mass_transfer | 7 | -
+GF-02 | phase-20 | paper | docs/registry/GF.toml:26 | notes/phase20/coefficient-transfer.md | - | 0 | -
+GF-03 | phase-20 | lean+paper | docs/registry/GF.toml:42 | notes/phase20/euler-product.md | NormalityChecker/EulerPentagonal.lean:301 NormalityChecker.EulerPentagonal.eulerPentagonal_discrepancy_tendsto_one | 4 | structural/limit+finite
+GF-04 | phase-20 | lean+paper | docs/registry/GF.toml:64 | notes/phase20/euler-product.md | NormalityChecker/EulerPentagonal.lean:464 NormalityChecker.EulerPentagonal.eulerCube_discrepancy_tendsto_one | 5 | structural/other
+GF-05 | phase-20 | lean+paper | docs/registry/GF.toml:87 | notes/phase20/lambert-leading-constant.md | NormalityChecker/CoefficientTransfer.lean:686 NormalityChecker.CoefficientTransfer.one_sub_discrepancy_ge_of_bulk_and_far | 3 | structural/premise+limit+finite
+GF-06 | phase-20 | lean+paper | docs/registry/GF.toml:108 | notes/phase20/theta-and-modular.md | NormalityChecker/CoefficientTransfer.lean:434 NormalityChecker.CoefficientTransfer.linear_mass_sparse_tendsto_one | 2 | structural/premise+limit
+GF-07 | phase-20 | lean+paper | docs/registry/GF.toml:129 | notes/phase20/classical-transfers.md | NormalityChecker/CharacterLambertTransfer.lean:299 NormalityChecker.CharacterLambertTransfer.mod8_character_identities | 5 | structural/limit+finite
+GF-08 | phase-20 | paper | docs/registry/GF.toml:151 | notes/phase20/dense-and-partitions.md | - | 0 | -
+GF-09 | phase-20 | paper | docs/registry/GF.toml:165 | notes/phase20/classical-transfers.md | - | 0 | -
+GF-10 | phase-20 | lean+paper | docs/registry/GF.toml:180 | notes/phase20/all-prime-polynomials.md | NormalityChecker/ProtectedPole.lean:347 NormalityChecker.ProtectedPole.truncated_poly_pole_dvd_den | 4 | structural/other
+GF-11 | phase-20 | paper | docs/registry/GF.toml:203 | notes/phase20/cubic-power-schedule.md | - | 0 | -
+GF-12 | phase-21 | lean+paper | docs/registry/GF.toml:220 | notes/phase21/radix-lambert.md | NormalityChecker/RadixWidthLaw.lean:69 NormalityChecker.RadixWidthLaw.dist0_div_pow_ge | 6 | structural/premise+limit+finite
+GF-13 | phase-21 | lean+paper | docs/registry/GF.toml:245 | notes/phase21/character-q-digamma.md | NormalityChecker/GeneralMassTransfer.lean:253 NormalityChecker.GeneralMassTransfer.finite_poly_mass_transfer | 8 | structural/premise+limit
+GF-14 | phase-21 | lean+paper | docs/registry/GF.toml:272 | notes/phase21/nonlinear-boundary.md | NormalityChecker/PowerSumPeeling.lean:79 NormalityChecker.PowerSumPeeling.card_pow_diff_eq_le_divisors | 7 | structural/construction+limit+finite
+GF-15 | phase-21 | paper | docs/registry/GF.toml:297 | notes/phase21/multivariate-and-dense-allprime.md | - | 0 | -
+GF-16 | phase-21 | lean+paper | docs/registry/GF.toml:314 | notes/phase21/euler-scalings-and-reciprocals.md | NormalityChecker/NormalReciprocalCore.lean:74 NormalityChecker.NormalReciprocalCore.band_identity | 5 | structural/limit
+GF-17 | phase-21 | lean+paper | docs/registry/GF.toml:337 | notes/phase21/partitions-and-higher-modular.md | NormalityChecker/DerivativeTransfer.lean:96 NormalityChecker.DerivativeTransfer.derivCoeff_tendsto_one | 8 | structural/limit
+GF-18 | phase-21 | lean+paper | docs/registry/GF.toml:363 | notes/phase21/classical-barriers.md | NormalityChecker/ClassicalBarriers.lean:58 NormalityChecker.ClassicalBarriers.complementary_cover | 6 | structural/other
+GF-19 | phase-22 | lean+paper | docs/registry/GF.toml:387 | notes/phase22/simple-normality-and-signed-transfer.md | NormalityChecker/SimpleNormalityKernel.lean:640 NormalityChecker.SimpleNormalityKernel.exists_fixed_center_of_deficit_le | 12 | structural/limit+finite
+GF-20 | phase-22 | lean+paper | docs/registry/GF.toml:417 | notes/phase22/flagship-digit-laws.md | NormalityChecker/Phase22Cores.lean:228 NormalityChecker.Phase22Cores.dirichletOneConv_nonneg_of_realMul | 9 | structural/other
+GF-21 | phase-22 | paper | docs/registry/GF.toml:445 | notes/phase22/radix-thresholds-and-class-groups.md | - | 0 | -
+GF-22 | phase-22 | paper | docs/registry/GF.toml:461 | notes/phase22/odd-characters-and-kernel-quotient.md | - | 0 | -
+GF-23 | phase-22 | lean+paper | docs/registry/GF.toml:477 | notes/phase22/odd-characters-and-kernel-quotient.md | NormalityChecker/RadixPowerTower.lean:347 NormalityChecker.RadixPowerTower.strict_kernel_inclusion | 7 | structural/limit
+GF-24 | phase-22 | lean+paper | docs/registry/GF.toml:503 | notes/phase22/nonlinear-equality-boundary.md | NormalityChecker/Phase22Cores.lean:888 NormalityChecker.Phase22Cores.one_sub_radixDiscrepancy_natMul_le | 4 | structural/finite
+GF-25 | phase-22 | paper | docs/registry/GF.toml:525 | notes/phase22/short-orbits-and-irrationality.md | - | 0 | -
+GF-26 | phase-22 | lean+paper | docs/registry/GF.toml:542 | notes/phase22/normal-reciprocals-and-signs.md | NormalityChecker/RadixPowerTower.lean:1209 NormalityChecker.RadixPowerTower.mul_pow_sub_one_dvd_pow_sub_one_iff | 5 | structural/other
+GF-27 | phase-22 | paper | docs/registry/GF.toml:566 | notes/phase22/partitions-carry-and-lemma-s.md | - | 0 | -
+GF-28 | phase-22 | lean+paper | docs/registry/GF.toml:583 | notes/phase22/classical-targets-and-recon.md | NormalityChecker/Phase22Cores.lean:1052 NormalityChecker.Phase22Cores.erdosBorweinPlusCoeff_eq | 7 | structural/premise+finite
+GF-29 | phase-23 | lean+paper | docs/registry/GF.toml:610 | notes/phase23/euler-square-and-higher-order-tower.md | NormalityChecker/HigherOrderTower.lean:522 NormalityChecker.HigherOrderTower.kernel_eq_fixedPoint_add_zeroOrbit | 8 | structural/limit+finite
+GF-30 | phase-23 | lean+paper | docs/registry/GF.toml:638 | notes/phase23/rational-scalings-and-signed-special.md | NormalityChecker/Phase23Cores.lean:921 NormalityChecker.Phase23Cores.three_dvd_triNum_pow_mul_odd | 1 | structural/premise+limit
+GF-31 | phase-23 | lean+paper | docs/registry/GF.toml:657 | notes/phase23/dense-characters-and-nonfundamental-forms.md | NormalityChecker/Phase23Cores.lean:387 NormalityChecker.Phase23Cores.sum_digit_cylinder_min_even_nat | 4 | structural/limit+finite
+GF-32 | phase-23 | lean+paper | docs/registry/GF.toml:679 | notes/phase23/binary-partition-and-carry-complexity.md | NormalityChecker/Phase23Cores.lean:520 NormalityChecker.Phase23Cores.binPart_even | 7 | structural/construction+finite
+GF-33 | phase-23 | lean+paper | docs/registry/GF.toml:704 | notes/phase23/nonlinear-multivariate-and-denser-mu.md | NormalityChecker/Phase23Cores.lean:220 NormalityChecker.Phase23Cores.rat_det_folding_step | 2 | structural/construction+limit
+GF-34 | phase-23 | paper | docs/registry/GF.toml:724 | notes/phase23/convergent-reciprocals-and-schedules.md | - | 0 | -
+GF-35 | phase-23 | lean+paper | docs/registry/GF.toml:740 | notes/phase23/classical-correlations-and-log2.md | NormalityChecker/Phase23Cores.lean:845 NormalityChecker.Phase23Cores.erdosBorweinPlusCoeff_mul_add_odd_nonpos | 6 | structural/premise+construction
+GF-36 | phase-24 | lean+paper | docs/registry/GF.toml:764 | notes/phase24/dense-digit-mass-and-lambert.md | NormalityChecker/DigitMassTransfer.lean:191 NormalityChecker.DigitMassTransfer.digitSum_add_add_carries | 12 | structural/premise+limit+finite
+GF-37 | phase-24 | lean+paper | docs/registry/GF.toml:794 | notes/phase24/simple-normality-and-word-laws.md | NormalityChecker/Phase24Cores.lean:142 NormalityChecker.Phase24Cores.binToBaseM_gap | 9 | structural/premise+finite
+GF-38 | phase-24 | paper | docs/registry/GF.toml:822 | notes/phase24/partitions-and-reciprocal-spectra.md | - | 0 | -
+GF-39 | phase-24 | lean+paper | docs/registry/GF.toml:839 | notes/phase24/nonlinear-boundaries-and-approximation.md | NormalityChecker/Phase24Cores.lean:1266 NormalityChecker.Phase24Cores.cf_badly_approx_bound | 2 | structural/premise+construction+limit
+GF-40 | phase-24 | paper | docs/registry/GF.toml:859 | notes/phase24/classical-constants-and-joint-numerators.md | - | 0 | -
+GF-41 | phase-25 | paper | docs/registry/GF.toml:875 | notes/phase25/e4-carry-correlations.md | - | 0 | -
+GF-42 | phase-25 | paper | docs/registry/GF.toml:891 | notes/phase25/generalized-lambert-and-eplus.md | - | 0 | -
+GF-43 | phase-25 | paper | docs/registry/GF.toml:908 | notes/phase25/euler-square-and-theta-powers.md | - | 0 | -
+GF-44 | phase-25 | lean+paper | docs/registry/GF.toml:927 | notes/phase25/digit-complexity-and-lp-witnesses.md | NormalityChecker/NafGeometricTransfer.lean:367 NormalityChecker.NafGeometricTransfer.exists_naf | 19 | structural/premise+construction+finite
+GF-45 | phase-25 | paper | docs/registry/GF.toml:971 | notes/phase25/partitions-and-reciprocals.md | - | 0 | -
+GF-46 | phase-25 | paper | docs/registry/GF.toml:989 | notes/phase25/nonlinear-and-badly-approx.md | - | 0 | -
+GF-47 | phase-25 | paper | docs/registry/GF.toml:1005 | notes/phase25/classical-constants-frontier.md | - | 0 | -
+GF-48 | phase-25 | lean+paper | docs/registry/GF.toml:1023 | notes/phase25/grh-lambert-windows.md | NormalityChecker/Phase17DiscrepancyBounds.lean:98 NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits | 3 | structural/premise+finite
+GF-49 | phase-26 | lean+paper | docs/registry/GF.toml:1046 | notes/phase26/toeplitz-determinants-and-uniformity.md | NormalityChecker/ToeplitzDeterminants.lean:529 NormalityChecker.ToeplitzDeterminants.orbitGram_det_le_pow | 11 | structural/premise+construction+limit+finite
+GF-50 | phase-26 | lean+paper | docs/registry/GF.toml:1076 | notes/phase26/arithmetic-hankel-determinants.md | NormalityChecker/HankelDeterminants.lean:371 NormalityChecker.HankelLogTwo.bbpHankel_det_ne_zero | 10 | structural/premise+limit+finite
+GF-51 | phase-26 | paper | docs/registry/GF.toml:1105 | notes/phase26/mesoscopic-carry-correlations.md | - | 0 | -
+GF-52 | phase-26 | paper | docs/registry/GF.toml:1122 | notes/phase26/mesoscopic-carry-correlations.md | - | 0 | -
+GF-53 | phase-26 | paper | docs/registry/GF.toml:1140 | notes/phase26/euler-square-and-modular-determinants.md | - | 0 | -
+GF-54 | phase-26 | paper | docs/registry/GF.toml:1158 | notes/phase26/constructive-normality-and-reciprocal-spectra.md | - | 0 | -
+GF-55 | phase-26 | paper | docs/registry/GF.toml:1176 | notes/phase26/classical-constants-and-nonlinear-boundaries.md | - | 0 | -
+GF-56 | phase-26 | lean+paper | docs/registry/GF.toml:1194 | notes/phase26/external-grh-and-lambert-windows.md | NormalityChecker/Phase17DiscrepancyBounds.lean:98 NormalityChecker.Phase17DiscrepancyBounds.one_sub_discrepancy_le_one_bits | 3 | structural/premise+finite
+GF-57 | phase-27 | lean | docs/registry/GF.toml:1217 | notes/phase27/reviews/audit-1-gf52.md | NormalityChecker/LambertDisjunctivity.lean:1907 NormalityChecker.LambertDisjunctivity.erdosBorweinPow_disjunctive_base2 | 16 | -
+GF-58 | phase-27 | lean | docs/registry/GF.toml:1253 | notes/phase27/reviews/audit-2-gf51.md | NormalityChecker/ExpansionArchitecture.lean:169 NormalityChecker.ExpansionArchitecture.nine_mul_blockWeightSum | 18 | -
+GF-59 | phase-27 | lean+paper | docs/registry/GF.toml:1295 | notes/phase27/expansion-atlas-and-equivalence.md | NormalityChecker/ExpansionArchitecture.lean:873 NormalityChecker.ExpansionArchitecture.carry_gauge_iff | 4 | structural/construction
+GF-60 | phase-27 | paper | docs/registry/GF.toml:1319 | notes/phase27/classical-expansion-discovery.md | - | 0 | -
+GF-61 | phase-27 | lean+paper | docs/registry/GF.toml:1337 | notes/phase27/reciprocal-stoneham-and-algebras.md | NormalityChecker/ExpansionArchitecture.lean:621 NormalityChecker.ExpansionArchitecture.stonehamA_mul_G | 6 | structural/construction
+GF-62 | phase-27 | lean+paper | docs/registry/GF.toml:1362 | notes/phase27/algebraic-quadratic-representations.md | NormalityChecker/ExpansionArchitecture.lean:1009 NormalityChecker.ExpansionArchitecture.normal_mul_rat_iff | 5 | structural/construction
+GF-63 | phase-27 | paper | docs/registry/GF.toml:1387 | notes/phase27/constructive-modular-boundaries.md | - | 0 | -
+GF-64 | phase-27 | paper | docs/registry/GF.toml:1406 | notes/phase27/determinants-and-external-analytic.md | - | 0 | -
+GF-65 | phase-27 | paper | docs/registry/GF.toml:1423 | notes/phase27/lambert-frontier-continuation.md | - | 0 | -
+GF-66 | phase-26 | lean | docs/registry/GF.toml:1441 | notes/phase26/mesoscopic-carry-correlations.md | NormalityChecker/Base256Lambert.lean:36 NormalityChecker.Base256Lambert.erdosBorweinPlusPow_not_normalIn_two_pow | 6 | -
+GF-67 | phase-28 | lean | docs/registry/GF.toml:1467 | notes/phase28/reciprocal-stoneham-periodicity.md | NormalityChecker/ReciprocalPeriodicity.lean:329 NormalityChecker.ReciprocalPeriodicity.finiteA_root_exists_unique | 15 | -
+GF-68 | phase-28 | lean | docs/registry/GF.toml:1502 | notes/phase28/algebraic-pell-dynamics.md | NormalityChecker/PellOstrowskiOrbit.lean:299 NormalityChecker.PellOstrowski.pellRep_exists | 16 | -
+GF-69 | phase-28 | paper | docs/registry/GF.toml:1538 | notes/phase28/lambert-intrinsic-classifications.md | - | 0 | -
+GF-70 | phase-28 | paper | docs/registry/GF.toml:1556 | notes/phase28/effective-algebraic-normality.md | - | 0 | -
+GF-71 | phase-28 | lean+paper | docs/registry/GF.toml:1573 | notes/phase28/reciprocal-stoneham-periodicity.md | NormalityChecker/ReciprocalPeriodicity.lean:2134 NormalityChecker.ReciprocalPeriodicity.recipCoeff_composite_minimalPeriod_and_onset | 3 | structural/premise
+GF-72 | phase-28 | paper | docs/registry/GF.toml:1596 | notes/phase28/classical-expansion-exploitation.md | - | 0 | -
+GF-73 | phase-28 | lean+paper | docs/registry/GF.toml:1613 | notes/phase28/algebraic-pell-dynamics.md | NormalityChecker/PellOstrowskiOrbit.lean:884 NormalityChecker.PellOstrowski.pell_bit_readout | 4 | structural/premise+limit
+GF-74 | phase-28 | paper | docs/registry/GF.toml:1636 | notes/phase28/modular-reciprocal-boundaries.md | - | 0 | -
+GF-75 | phase-28 | paper | docs/registry/GF.toml:1656 | notes/phase28/applications-and-demonstrations.md | - | 0 | -
+GF-76 | phase-29 | lean | docs/registry/GF.toml:1672 | notes/phase29/distributional-constraint-synthesis.md | NormalityChecker/ConstraintSynthesis.lean:323 NormalityChecker.ConstraintSynthesis.farkas_lower_bound_rat | 4 | -
+GF-77 | phase-29 | lean | docs/registry/GF.toml:1688 | notes/phase29/distributional-constraint-synthesis.md | NormalityChecker/ConstraintSynthesis.lean:1053 NormalityChecker.ConstraintSynthesis.liminf_wordFreq_1111_ge_of_naf_and_digitOne | 5 | -
+GF-78 | phase-27 | lean | docs/registry/GF.toml:1704 | notes/phase29/paper16-end-to-end-audit.md | NormalityChecker/ModularHyperbolaBijection.lean:240 NormalityChecker.ModularHyperbolaBijection.hyperbolaStripCount_le | 6 | -
+GF-79 | phase-29 | lean | docs/registry/GF.toml:1720 | notes/phase29/reviews/audit-e-star-4.md | NormalityChecker/ConstraintSynthesis.lean:2814 NormalityChecker.ConstraintSynthesis.eStarFour_not_simplyNormal_of_averagedCollision | 2 | -
+GF-80 | phase-29 | paper | docs/registry/GF.toml:1736 | notes/phase29/classical-targeted-frontiers.md | - | 0 | -
+GF-81 | phase-29 | paper | docs/registry/GF.toml:1751 | notes/phase29/classical-targeted-frontiers.md | - | 0 | -
+GF-82 | phase-29 | lean+paper | docs/registry/GF.toml:1766 | notes/phase29/classical-targeted-frontiers.md | NormalityChecker/PellOstrowskiOrbit.lean:1259 NormalityChecker.PellOstrowski.sqrtTwo_discrepancy_iff_ground_density | 1 | structural/limit+finite
+GF-83 | phase-29 | lean | docs/registry/GF.toml:1784 | notes/phase29/cryptographic-distinguisher-scope.md | NormalityChecker/ConstraintSynthesis.lean:2938 NormalityChecker.ConstraintSynthesis.wordBias_gives_distAdv | 3 | -
+GF-84 | phase-30 | lean | docs/registry/GF.toml:1800 | notes/phase30/convergence-dynamics.md | NormalityChecker/ConvergenceDynamics.lean:455 NormalityChecker.ConvergenceDynamics.Calibrated.count_sandwich | 6 | -
+GF-85 | phase-30 | lean+paper | docs/registry/GF.toml:1816 | notes/phase30/binary-low-innovations.md | NormalityChecker/ConvergenceRuns.lean:177 NormalityChecker.ConvergenceRuns.transition_count_le_twice_low_add_two | 5 | structural/construction+limit+finite
+GF-86 | phase-30 | paper | docs/registry/GF.toml:1834 | notes/phase30/binary-low-innovations.md | - | 0 | -
+GF-87 | phase-30 | lean | docs/registry/GF.toml:1849 | notes/phase30/convergence-dynamics.md | NormalityChecker/CoupledInnovationCertificate.lean:264 NormalityChecker.CoupledInnovationCertificate.frequencies_of_calibrated_frontiers | 3 | -
+GF-88 | phase-30 | paper | docs/registry/GF.toml:1865 | notes/phase30/log-two-innovations.md | - | 0 | -
+GF-89 | phase-30 | paper | docs/registry/GF.toml:1880 | notes/phase30/coupled-frontiers.md | - | 0 | -
+GF-90 | phase-30 | paper | docs/registry/GF.toml:1895 | notes/phase30/pi-factorial-algebraic.md | - | 0 | -
+GF-91 | phase-30 | paper | docs/registry/GF.toml:1910 | notes/phase30/pi-factorial-algebraic.md | - | 0 | -
+GF-92 | phase-30 | paper | docs/registry/GF.toml:1925 | notes/phase30/probe-and-controls.md | - | 0 | -
+GF-93 | phase-30 | lean+paper | docs/registry/GF.toml:1940 | notes/phase30/arithmetic-applications.md | NormalityChecker/ConstraintSynthesis.lean:1079 NormalityChecker.ConstraintSynthesis.liminf_wordFreq_1111_ge_of_nafDensityLE | 1 | structural/premise+limit
+GF-94 | phase-30 | paper | docs/registry/GF.toml:1957 | notes/phase30/arithmetic-applications.md | - | 0 | -
+GF-95 | phase-31 | lean | docs/registry/GF.toml:1974 | notes/phase31/entropy-transfer.md | NormalityChecker/InnovationInformation.lean:266 NormalityChecker.InnovationInformation.cylinder_volume | 8 | -
+GF-96 | phase-31 | lean+paper | docs/registry/GF.toml:1990 | notes/phase31/entropy-transfer.md | NormalityChecker/InnovationInformation.lean:1072 NormalityChecker.InnovationInformation.empirical_pooled_collision_bound | 3 | structural/finite
+GF-97 | phase-31 | paper | docs/registry/GF.toml:2008 | notes/phase31/entropy-transfer.md | - | 0 | -
+GF-98 | phase-31 | lean | docs/registry/GF.toml:2023 | notes/phase31/log-two-arithmetic.md | NormalityChecker/TaylorInnovationTails.lean:164 NormalityChecker.TaylorInnovationTails.scaled_tail_expansion | 4 | -
+GF-99 | phase-31 | paper | docs/registry/GF.toml:2039 | notes/phase31/log-two-arithmetic.md | - | 0 | -
+GF-100 | phase-31 | paper | docs/registry/GF.toml:2055 | notes/phase31/marked-coupling.md | - | 0 | -
+GF-101 | phase-31 | paper | docs/registry/GF.toml:2070 | notes/phase31/cap-two-fields.md | - | 0 | -
+GF-102 | phase-31 | lean+paper | docs/registry/GF.toml:2087 | notes/phase31/cap-two-fields.md | NormalityChecker/CapTwoJointWeyl.lean:32 NormalityChecker.CapTwoJointWeyl.jointUniform_of_independentModAlgebraic | 3 | structural/premise+limit
+GF-103 | phase-31 | lean+paper | docs/registry/GF.toml:2105 | notes/phase31/guarded-translations.md | NormalityChecker/GuardedTranslations.lean:160 NormalityChecker.GuardedTranslations.add_guarded_word_count | 3 | structural/premise+finite
+GF-104 | phase-31 | paper | docs/registry/GF.toml:2123 | notes/phase31/classical-innovation-frontiers.md | - | 0 | -
+GF-105 | phase-31 | paper | docs/registry/GF.toml:2139 | notes/phase31/classical-innovation-frontiers.md | - | 0 | -
+GF-106 | phase-31 | lean+paper | docs/registry/GF.toml:2155 | notes/phase31/lambert-reciprocal.md | NormalityChecker/LambertTransitionWindows.lean:574 NormalityChecker.LambertTransitionWindows.erdosBorwein_four_discrepancy_lt_one | 2 | structural/premise+limit+finite
+GF-107 | phase-31 | paper | docs/registry/GF.toml:2173 | notes/phase31/lambert-reciprocal.md | - | 0 | -
+GF-108 | phase-31 | paper | docs/registry/GF.toml:2189 | notes/phase31/lambert-reciprocal.md | - | 0 | -
+GF-109 | phase-31 | paper | docs/registry/GF.toml:2204 | notes/phase31/lambert-reciprocal.md | - | 0 | -
+GF-110 | phase-32 | lean+paper | docs/registry/GF.toml:2219 | notes/phase32/factorial-information.md | NormalityChecker/InnovationInformation.lean:1111 NormalityChecker.InnovationInformation.shannon_two_word_split | 2 | structural/finite
+GF-111 | phase-32 | paper | docs/registry/GF.toml:2237 | notes/phase32/coupled-information.md#finite-common-information | - | 0 | -
+GF-112 | phase-32 | lean+paper | docs/registry/GF.toml:2252 | notes/phase32/coupled-information.md#sharp-two-letter-collision-certificate | NormalityChecker/InnovationInformation.lean:1135 NormalityChecker.InnovationInformation.stationary_binary_pair_collision_small | 3 | structural/premise+finite
+GF-113 | phase-32 | lean+paper | docs/registry/GF.toml:2268 | notes/phase32/lambert-power-radices.md#ordinary-e4 | NormalityChecker/LambertTransitionWindows.lean:598 NormalityChecker.LambertTransitionWindows.erdosBorweinPow_transitionDensity_of_budget | 3 | structural/limit
+GF-114 | phase-32 | paper | docs/registry/GF.toml:2286 | notes/phase32/lambert-power-radices.md#a-word-absent-from-the-periodic-blocks | - | 0 | -
+GF-115 | phase-32 | paper | docs/registry/GF.toml:2301 | notes/phase32/lambert-power-radices.md#exact-midpoint-terms-in-the-signed-series | - | 0 | -
+GF-116 | phase-33 | lean+paper | docs/registry/GF.toml:2318 | notes/phase33/e-star.md | NormalityChecker/LambertTransitionWindows.lean:656 NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry | 1 | structural/limit+finite
+GF-117 | phase-33 | lean+paper | docs/registry/GF.toml:2336 | notes/phase33/e-star.md | NormalityChecker/LambertTransitionWindows.lean:656 NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry | 1 | structural/finite
+GF-118 | phase-33 | lean+paper | docs/registry/GF.toml:2353 | notes/phase33/ordinary-lambert.md#a-sharper-binary-bound-for-e4 | NormalityChecker/BinaryDiscrepancy.lean:340 NormalityChecker.radix_short_arc_lift_bound | 1 | structural/finite
+GF-119 | phase-33 | paper | docs/registry/GF.toml:2371 | notes/phase33/ordinary-lambert.md#two-words-can-exclude-the-same-periodic-cycle | - | 0 | -
+GF-120 | phase-33 | paper | docs/registry/GF.toml:2387 | notes/phase33/log-two.md | - | 0 | -
+GF-121 | phase-33 | paper | docs/registry/GF.toml:2404 | notes/phase33/factorial.md | - | 0 | -
+GF-122 | phase-33 | lean+paper | docs/registry/GF.toml:2421 | notes/phase33/collision-tail.md | NormalityChecker/InnovationInformation.lean:1153 NormalityChecker.InnovationInformation.collision_sqrt_add_exception | 1 | structural/premise+finite
+GF-123 | phase-33 | paper | docs/registry/GF.toml:2436 | notes/phase33/marked-survivor.md | - | 0 | -
+GF-124 | phase-33 | paper | docs/registry/GF.toml:2450 | notes/phase33/signed-isolation.md#an-unconditional-sixteen-column-bound | - | 0 | -
+GF-125 | phase-33 | paper | docs/registry/GF.toml:2466 | notes/phase33/reciprocal.md | - | 0 | -
+GF-126 | phase-33 | paper | docs/registry/GF.toml:2481 | notes/phase33/cap-two.md | - | 0 | -
+GF-127 | phase-33 | paper | docs/registry/GF.toml:2499 | notes/phase33/mira-audit.md | - | 0 | -
+GF-128 | phase-33 | paper | docs/registry/GF.toml:2517 | notes/phase33/signed-isolation.md | - | 0 | -
+GF-129 | phase-33 | paper | docs/registry/GF.toml:2534 | notes/phase33/pi-quadratics.md | - | 0 | -
+GF-130 | phase-33 | paper | docs/registry/GF.toml:2551 | notes/phase33/pi-quadratics.md | - | 0 | -
+GF-131 | phase-34 | lean+paper | docs/registry/GF.toml:2566 | notes/phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows | NormalityChecker/PositivePowerRadix.lean:52 NormalityChecker.PositivePowerRadix.completeWordCount_spacer_le | 4 | structural/premise+construction+finite
+GF-132 | phase-34 | lean+paper | docs/registry/GF.toml:2584 | notes/phase34/spacer-and-carry.md#mean-digits-of-the-weighted-squarefree-lambert-family | NormalityChecker/LambertTransitionWindows.lean:656 NormalityChecker.LambertTransitionWindows.grouped_arrivals_add_digits_le_raw_add_carry | 1 | structural/other
+GF-133 | phase-34 | paper | docs/registry/GF.toml:2602 | notes/phase34/word-frequency-control.md | - | 0 | -
+GF-134 | phase-34 | lean+paper | docs/registry/GF.toml:2618 | notes/phase34/marked-lambert.md | NormalityChecker/PositivePowerRadix.lean:52 NormalityChecker.PositivePowerRadix.completeWordCount_spacer_le | 1 | structural/construction+finite
+GF-135 | phase-34 | paper | docs/registry/GF.toml:2636 | notes/phase34/marked-lambert.md | - | 0 | -
+GF-136 | phase-34 | paper | docs/registry/GF.toml:2653 | notes/phase34/many-source.md | - | 0 | -
+GF-137 | phase-34 | paper | docs/registry/GF.toml:2669 | notes/phase34/many-source.md | - | 0 | -
+GF-138 | phase-34 | paper | docs/registry/GF.toml:2685 | notes/phase34/log-two.md | - | 0 | -
+GF-139 | phase-34 | paper | docs/registry/GF.toml:2702 | notes/phase34/factorial-coupling.md | - | 0 | -
+GF-140 | phase-34 | lean+paper | docs/registry/GF.toml:2719 | notes/phase34/information-transfer.md#an-exact-envelope-for-heterogeneous-lists | NormalityChecker/MarkedListCapacity.lean:74 NormalityChecker.MarkedListCapacity.selectedRowMass_le_exception_add_min | 3 | structural/construction+finite
+GF-141 | phase-34 | paper | docs/registry/GF.toml:2736 | notes/phase34/information-transfer.md#e2-signed-rational-stages-and-information-rates | - | 0 | -
+GF-142 | phase-34 | paper | docs/registry/GF.toml:2753 | notes/phase34/information-transfer.md#e5-long-zero-runs-in-the-actual-squarefree-arrival-series | - | 0 | -
+GF-143 | phase-34 | paper | docs/registry/GF.toml:2770 | notes/phase34/information-transfer.md#e6-entropy-and-finite-guards-for-normal-translates | - | 0 | -
+GF-144 | phase-34 | paper | docs/registry/GF.toml:2787 | notes/phase34/lambert-discrepancy.md | - | 0 | -
+GF-145 | phase-34 | paper | docs/registry/GF.toml:2804 | notes/phase34/lambert-discrepancy.md#an-exact-signed-arithmetic-test | - | 0 | -
+GF-146 | phase-34 | paper | docs/registry/GF.toml:2819 | notes/phase34/classical.md#3-reduced-denominators-of-the-markovapéry-frontier | - | 0 | -
+GF-147 | phase-34 | paper | docs/registry/GF.toml:2836 | notes/phase34/classical.md#2-quadratic-defects-from-complete-signed-return-blocks | - | 0 | -
+GF-148 | phase-34 | paper | docs/registry/GF.toml:2852 | notes/phase34/classical.md#1-π-at-native-hexadecimal-shifts | - | 0 | -
+GF-149 | phase-34 | paper | docs/registry/GF.toml:2869 | notes/phase34/external-inputs.md#2-deductions-whose-inputs-are-published | - | 0 | -
+GF-150 | phase-34 | paper | docs/registry/GF.toml:2885 | notes/phase34/constructive-normality.md | - | 0 | -
+GF-151 | phase-34 | paper | docs/registry/GF.toml:2902 | notes/phase34/constructive-normality.md#5-an-all-prime-schedule-below-the-complete-period-scale | - | 0 | -
+GF-152 | phase-34 | paper | docs/registry/GF.toml:2919 | notes/phase34/rectangle-followup.md | - | 0 | -
+GF-153 | phase-34 | paper | docs/registry/GF.toml:2936 | notes/phase34/factorial-residue-followup.md | - | 0 | -
+GF-154 | phase-34 | paper | docs/registry/GF.toml:2953 | notes/phase34/reciprocal-modular.md | - | 0 | -
+GF-155 | phase-34 | paper | docs/registry/GF.toml:2970 | notes/phase34/reciprocal-modular.md | - | 0 | -
+GF-156 | phase-34 | paper | docs/registry/GF.toml:2985 | notes/phase34/information-transfer.md#crossing-at-entropy-above-the-clock-threshold | - | 0 | -
+GF-157 | phase-35 | lean+paper | docs/registry/GF.toml:3002 | notes/phase35/affine-transfer.md | NormalityChecker/Phase35AffineCertificate.lean:186 NormalityChecker.Phase35AffineCertificate.completeWordCount_le_of_affine_certificate | 5 | structural/construction+finite
+GF-158 | phase-35 | paper | docs/registry/GF.toml:3020 | notes/phase35/affine-transfer.md#squarefree-index-lambert-values-and-discrepancy | - | 0 | -
+GF-159 | phase-35 | paper | docs/registry/GF.toml:3036 | notes/phase35/affine-transfer.md#synchronized-laws-on-the-exact-joint-orbit | - | 0 | -
+GF-160 | phase-35 | lean+paper | docs/registry/GF.toml:3052 | notes/phase35/resonance-and-information.md#exact-all-prefix-word-laws-for-the-resonant-triple | NormalityChecker/Phase35Resonance.lean:107 NormalityChecker.Phase35Resonance.prefixCount_bounds | 4 | structural/finite
+GF-161 | phase-35 | paper | docs/registry/GF.toml:3068 | notes/phase35/resonance-and-information.md#translations-by-eulers-product | - | 0 | -
+GF-162 | phase-35 | paper | docs/registry/GF.toml:3083 | notes/phase35/resonance-and-information.md#the-sharp-normalized-word-floor | - | 0 | -
+GF-163 | phase-35 | paper | docs/registry/GF.toml:3096 | notes/phase35/rational-grid-translation.md | - | 0 | -
+GF-164 | phase-35 | paper | docs/registry/GF.toml:3111 | notes/phase35/lambert-aggregation.md#3-ordinary-carry-aggregation-and-discrepancy | - | 0 | -
+GF-165 | phase-35 | paper | docs/registry/GF.toml:3129 | notes/phase35/lambert-aggregation.md#1-long-window-concentration-of-actual-raw-arrivals | - | 0 | -
+GF-166 | phase-35 | paper | docs/registry/GF.toml:3145 | notes/phase35/lambert-aggregation.md#2-zero-run-tails-multiple-one-extensions-and-true-carry-means | - | 0 | -
+GF-167 | phase-35 | paper | docs/registry/GF.toml:3161 | notes/phase35/lambert-aggregation.md#5-joint-bounded-width-many-source-constellations | - | 0 | -
+GF-168 | phase-35 | paper | docs/registry/GF.toml:3177 | notes/phase35/lambert-aggregation.md#4-signed-rational-tests-and-the-ordinary-series-borrow | - | 0 | -
+GF-169 | phase-35 | paper | docs/registry/GF.toml:3193 | notes/phase35/constructions-and-reciprocals.md#j-rectangle-discrepancy-in-moving-windows | - | 0 | -
+GF-170 | phase-35 | paper | docs/registry/GF.toml:3210 | notes/phase35/constructions-and-reciprocals.md#k-exact-geometric-contact-at-powers-of-three | - | 0 | -
+GF-171 | phase-35 | paper | docs/registry/GF.toml:3227 | notes/phase35/classical-intersections.md#1-a-growing-denominator-approximation-bound-for-ln-2 | - | 0 | -
+GF-172 | phase-35 | paper | docs/registry/GF.toml:3243 | notes/phase35/classical-intersections.md#2-the-full-tayloratanh-comparison-restricts-successive-packets | - | 0 | -
+GF-173 | phase-35 | paper | docs/registry/GF.toml:3260 | notes/phase35/classical-intersections.md#3-the-euler-denominators-and-factorial-blocks-of-e | - | 0 | -
+GF-174 | phase-35 | paper | docs/registry/GF.toml:3276 | notes/phase35/classical-intersections.md#4-exact-binary-valuations-of-the-bbp-prefixes-of-π | - | 0 | -
+GF-175 | phase-35 | paper | docs/registry/GF.toml:3292 | notes/phase35/classical-intersections.md#5-two-exact-refinements-for-quadratic-and-apéry-numerators | - | 0 | -
+GF-176 | phase-36 | lean+paper | docs/registry/GF.toml:3308 | notes/phase36/w1-eplus-simple-nonnormality-gemini.md | NormalityChecker/SignedLambertAsymmetry.lean:44 NormalityChecker.SignedLambertAsymmetry.coefficient_valuation | 8 | structural/other
+GF-177 | phase-36 | lean+paper | docs/registry/GF.toml:3327 | notes/phase36/w1-spectra-transfer-sonnet.md | NormalityChecker/CyclotomicSpectra.lean:77 NormalityChecker.CyclotomicSpectra.cutoff_odds | 1 | structural/construction
+GF-178 | phase-36 | paper | docs/registry/GF.toml:3347 | notes/phase36/w2-lambert-stretch-discrepancy-sol.md | - | 0 | -
+GF-179 | phase-36 | paper | docs/registry/GF.toml:3366 | notes/phase36/w1-cap2-reciprocal-sol.md#j-moving-windows-of-every-length | - | 0 | -
+GF-180 | phase-36 | lean | docs/registry/GF.toml:3385 | notes/phase36/constraint-closure.md | NormalityChecker/CarryClosure.lean:15 NormalityChecker.CarryClosure.split_cap | 8 | -
+GF-181 | phase-36 | lean+paper | docs/registry/GF.toml:3400 | notes/phase36/w1-spectra-transfer-sonnet.md#3-track-i-quantitative-transfer-deterministic-remainders-and-floors | NormalityChecker/CyclotomicSpectra.lean:211 NormalityChecker.CyclotomicSpectra.completeWordCount_div_three_001_length13 | 1 | structural/premise
+GF-182 | phase-36 | paper | docs/registry/GF.toml:3419 | notes/phase36/w1-log2-analytic-sol.md | - | 0 | -
+GF-183 | phase-36 | paper | docs/registry/GF.toml:3437 | notes/phase36/w1-classical-efg-sol.md | - | 0 | -
+GF-184 | phase-36 | paper | docs/registry/GF.toml:3454 | notes/phase36/w1-classical-efg-sol.md#g1-bbp-crossing-placements-with-additional-prime-precision | - | 0 | -
+GF-185 | phase-36 | paper | docs/registry/GF.toml:3469 | notes/phase36/w1-lambert-ordinary-sol.md | - | 0 | -
+GF-186 | phase-36 | paper | docs/registry/GF.toml:3485 | notes/phase36/w1-squarefree-signed-sol.md | - | 0 | -
+GF-187 | phase-36 | paper | docs/registry/GF.toml:3502 | notes/phase36/w1-cap2-reciprocal-sol.md | - | 0 | -
+GF-188 | phase-37 | lean+paper | docs/registry/GF.toml:3518 | notes/phase37/w1-signed-descent-sol-gemini.md | NormalityChecker/SignedBorrowClosure.lean:25 NormalityChecker.SignedBorrowClosure.floor_sub_bounds | 11 | structural/premise+limit+finite
+GF-189 | phase-37 | paper | docs/registry/GF.toml:3537 | notes/phase37/w1-ordinary-squarefree-sol.md | - | 0 | -
+GF-190 | phase-37 | lean+paper | docs/registry/GF.toml:3556 | notes/phase37/w1-cyclotomic-transfer-sonnet.md | NormalityChecker/CyclotomicSpectra.lean:77 NormalityChecker.CyclotomicSpectra.cutoff_odds | 1 | structural/premise+finite
+GF-191 | phase-37 | paper | docs/registry/GF.toml:3574 | notes/phase37/w1-pointprocess-reciprocal-sol.md | - | 0 | -
+GF-192 | phase-37 | lean+paper | docs/registry/GF.toml:3591 | notes/phase37/w1-cyclotomic-transfer-sonnet.md | NormalityChecker/SignedBorrowClosure.lean:171 NormalityChecker.SignedBorrowClosure.carry_window_identity | 2 | structural/limit+finite
+GF-193 | phase-37 | lean+paper | docs/registry/GF.toml:3610 | notes/phase37/w1-gamma-cahen-sonnet.md | NormalityChecker/SignedBorrowClosure.lean:412 NormalityChecker.SignedBorrowClosure.vacca_dyadic | 2 | structural/other
+GF-194 | phase-37 | paper | docs/registry/GF.toml:3627 | notes/phase37/w1-log2-classical-sol.md | - | 0 | -
+GF-195 | phase-37 | paper | docs/registry/GF.toml:3643 | notes/phase37/w1-gamma-cahen-sonnet.md | - | 0 | -
+GF-196 | phase-37 | paper | docs/registry/GF.toml:3659 | notes/phase37/w1-signed-transducer-sonnet.md | - | 0 | -
+GF-197 | phase-38 | paper | docs/registry/GF.toml:3677 | notes/phase38/w1-collective-remainder-sonnet.md | - | 0 | -
+GF-198 | phase-38 | lean+paper | docs/registry/GF.toml:3693 | notes/phase38/w1-collective-remainder-sonnet.md | NormalityChecker/RepresentationSynthesis.lean:140 NormalityChecker.RepresentationSynthesis.information_dist_comm | 6 | structural/finite
+GF-199 | phase-38 | lean+paper | docs/registry/GF.toml:3710 | notes/phase38/w1-discrepancy-remainder-sol.md | NormalityChecker/RepresentationSynthesis.lean:194 NormalityChecker.RepresentationSynthesis.separated_heads_tail_cost | 7 | structural/premise+limit+finite
+GF-200 | phase-38 | lean+paper | docs/registry/GF.toml:3728 | notes/phase38/w1-discrepancy-remainder-sol.md | NormalityChecker/RepresentationSynthesis.lean:23 NormalityChecker.RepresentationSynthesis.translation_deficit_add_le | 8 | structural/premise+finite
+GF-201 | phase-38 | paper | docs/registry/GF.toml:3746 | notes/phase38/w1-collective-remainder-sonnet.md | - | 0 | -
+GF-202 | phase-38 | paper | docs/registry/GF.toml:3761 | notes/phase38/w1-discrepancy-remainder-sol.md | - | 0 | -
+GF-203 | phase-38 | lean+paper | docs/registry/GF.toml:3777 | notes/phase38/w1-shell-regrouping-sonnet.md | NormalityChecker/RepresentationSynthesis.lean:231 NormalityChecker.RepresentationSynthesis.open_state_conservation | 4 | structural/construction+limit+finite
+GF-204 | phase-38 | paper | docs/registry/GF.toml:3794 | notes/phase38/w1-partitions-sol.md | - | 0 | -
+GF-205 | phase-38 | lean+paper | docs/registry/GF.toml:3809 | notes/phase38/w1-shell-regrouping-sonnet.md | NormalityChecker/RepresentationSynthesis.lean:320 NormalityChecker.RepresentationSynthesis.oddPart_dvd_last_factorial_coeff | 2 | structural/finite
+GF-206 | phase-38 | paper | docs/registry/GF.toml:3826 | notes/phase38/w1-rewrite-log2-sonnet.md | - | 0 | -
+GF-207 | phase-38 | paper | docs/registry/GF.toml:3841 | notes/phase38/w1-search-log-pi-sol.md | - | 0 | -
+GF-208 | phase-38 | lean+paper | docs/registry/GF.toml:3857 | notes/phase38/w1-classical-scan-sonnet.md | NormalityChecker/RepresentationSynthesis.lean:717 NormalityChecker.RepresentationSynthesis.vaccaAddison_harmonic_sub_one | 2 | structural/limit
+GF-209 | phase-38 | lean+paper | docs/registry/GF.toml:3873 | notes/phase38/w3-lambert-exploitation-sol.md | NormalityChecker/SignedBorrowClosure.lean:122 NormalityChecker.SignedBorrowClosure.signed_prefix_conservation | 2 | structural/limit+finite
+GF-210 | phase-38 | paper | docs/registry/GF.toml:3893 | notes/phase38/w3-lambert-exploitation-sol.md | - | 0 | -
+GF-211 | phase-38 | paper | docs/registry/GF.toml:3912 | notes/phase38/w1-cyclotomic-pointprocess-sol.md | - | 0 | -
+GF-212 | phase-38 | paper | docs/registry/GF.toml:3930 | notes/phase38/w1-cyclotomic-pointprocess-sol.md | - | 0 | -
+GF-213 | phase-38 | computation | docs/registry/GF.toml:3946 | notes/phase38/w1-inventory-graph-sonnet.md | - | 0 | -
+GF-214 | phase-39 | lean+paper | docs/registry/GF.toml:3961 | notes/phase39/w1-moment-logs-sol.md | NormalityChecker/FrontierEscape.lean:1194 NormalityChecker.FrontierEscape.fermat_prime_band | 2 | structural/premise+limit
+GF-215 | phase-39 | paper | docs/registry/GF.toml:3978 | notes/phase39/w1-moment-logs-sol.md | - | 0 | -
+GF-216 | phase-39 | lean+paper | docs/registry/GF.toml:3994 | notes/phase39/w1-frontier-escape-sonnet.md | NormalityChecker/FrontierEscape.lean:705 NormalityChecker.FrontierEscape.protected_prime_unique_minimum | 8 | structural/finite
+GF-217 | phase-39 | lean+paper | docs/registry/GF.toml:4012 | notes/phase39/w1-entropy-rank-sonnet.md | NormalityChecker/FrontierEscape.lean:273 NormalityChecker.FrontierEscape.carry_step_mem | 10 | structural/premise+finite
+GF-218 | phase-39 | paper | docs/registry/GF.toml:4029 | notes/phase39/w1-entropy-rank-sonnet.md | - | 0 | -
+GF-219 | phase-39 | paper | docs/registry/GF.toml:4045 | notes/phase39/w1-partitions-states-sol.md | - | 0 | -
+GF-220 | phase-39 | lean+paper | docs/registry/GF.toml:4062 | notes/phase39/w1-partitions-states-sol.md | NormalityChecker/FrontierEscape.lean:767 NormalityChecker.FrontierEscape.protected_ray_term_valuation | 2 | structural/construction+finite
+GF-221 | phase-39 | paper | docs/registry/GF.toml:4079 | notes/phase39/w1-partitions-states-sol.md | - | 0 | -
+GF-222 | phase-39 | lean+paper | docs/registry/GF.toml:4096 | notes/phase39/w3-lambert-exploitation-sol.md | NormalityChecker/FrontierEscape.lean:33 NormalityChecker.FrontierEscape.short_arc_binary_lifts | 6 | structural/limit+finite
+GF-223 | phase-39 | paper | docs/registry/GF.toml:4114 | notes/phase39/w3-lambert-exploitation-sol.md | - | 0 | -
+GF-224 | phase-39 | lean+paper | docs/registry/GF.toml:4132 | notes/phase39/w3-lambert-exploitation-sol.md | NormalityChecker/FrontierEscape.lean:1259 NormalityChecker.FrontierEscape.weighted_signed_normalization | 7 | structural/premise+finite
+GF-225 | phase-39 | paper | docs/registry/GF.toml:4150 | notes/phase39/w1-classical-general-sol.md | - | 0 | -
+GF-226 | phase-39 | paper | docs/registry/GF.toml:4166 | notes/phase39/w1-classical-general-sol.md | - | 0 | -
+GF-227 | phase-39 | computation | docs/registry/GF.toml:4184 | notes/phase39/w2-synthesis-utility-sol.md | - | 0 | -
+GF-228 | phase-40 | paper | docs/registry/GF.toml:4202 | notes/phase40/w3-cross-track-exploitation-astra.md | - | 0 | -
+GF-229 | phase-40 | lean+paper | docs/registry/GF.toml:4220 | notes/phase40/w1-critical-squarefree-sonnet.md | NormalityChecker/JointArithmeticFrontiers.lean:312 NormalityChecker.JointArithmeticFrontiers.zero_run_carry_recovery | 4 | structural/finite
+GF-230 | phase-40 | paper | docs/registry/GF.toml:4236 | notes/phase40/w1-ordinary-lambert-sol.md | - | 0 | -
+GF-231 | phase-40 | lean+paper | docs/registry/GF.toml:4254 | notes/phase40/w1-signed-lambert-astra.md | NormalityChecker/JointArithmeticFrontiers.lean:87 NormalityChecker.JointArithmeticFrontiers.periodic_asymmetric_signed_normalization | 7 | structural/finite
+GF-232 | phase-40 | lean+paper | docs/registry/GF.toml:4272 | notes/phase40/w1-packets-partitions-astra.md | NormalityChecker/JointArithmeticFrontiers.lean:1390 NormalityChecker.JointArithmeticFrontiers.quadratic_dyadic_partition | 5 | structural/premise+finite
+GF-233 | phase-40 | lean+paper | docs/registry/GF.toml:4291 | notes/phase40/w1-packets-information-sonnet.md | NormalityChecker/JointArithmeticFrontiers.lean:407 NormalityChecker.JointArithmeticFrontiers.defect_phase_recursion | 6 | structural/finite
+GF-234 | phase-40 | paper | docs/registry/GF.toml:4309 | notes/phase40/w1-packets-information-sonnet.md | - | 0 | -
+GF-235 | phase-40 | lean+paper | docs/registry/GF.toml:4325 | notes/phase40/w1-joint-log-rays-astra.md | NormalityChecker/JointArithmeticFrontiers.lean:245 NormalityChecker.JointArithmeticFrontiers.fermat_prime_band_multicutoff | 5 | structural/premise+limit+finite
+GF-236 | phase-40 | lean+paper | docs/registry/GF.toml:4342 | notes/phase40/w1-joint-log-rays-astra.md | NormalityChecker/JointArithmeticFrontiers.lean:706 NormalityChecker.JointArithmeticFrontiers.two_adic_window_witness | 4 | structural/limit+finite
+GF-237 | phase-40 | paper | docs/registry/GF.toml:4361 | notes/phase40/w1-euler-modular-astra.md | - | 0 | -
+GF-238 | phase-40 | paper | docs/registry/GF.toml:4377 | notes/phase40/w1-euler-modular-astra.md | - | 0 | -
+GF-239 | phase-40 | paper | docs/registry/GF.toml:4393 | notes/phase40/w1-euler-modular-sonnet.md | - | 0 | -
+GF-240 | phase-40 | paper | docs/registry/GF.toml:4409 | notes/phase40/w1-cyclotomic-classical-sol.md | - | 0 | -
+GF-241 | phase-40 | paper | docs/registry/GF.toml:4426 | notes/phase40/w1-cyclotomic-classical-sol.md | - | 0 | -
+GF-242 | phase-40 | paper | docs/registry/GF.toml:4443 | notes/phase40/w1-cyclotomic-classical-sol.md | - | 0 | -
+GF-243 | phase-40 | paper | docs/registry/GF.toml:4460 | notes/phase40/w1-cyclotomic-classical-sol.md | - | 0 | -
+GF-244 | phase-40 | computation | docs/registry/GF.toml:4476 | notes/phase40/w2-synthesis-utility-sol.md | - | 0 | -
+GF-245 | phase-41 | paper | docs/registry/GF.toml:4492 | notes/phase41/w1-partitions-astra.md | NormalityChecker/ArithmeticSynthesis.lean:78 NormalityChecker.ArithmeticSynthesis.dyadic_fermat_self_similarity | 4 | -
+GF-246 | phase-41 | paper | docs/registry/GF.toml:4519 | notes/phase41/w1-partitions-sonnet.md | - | 0 | -
+GF-247 | phase-41 | paper | docs/registry/GF.toml:4539 | notes/phase41/w1-partitions-sonnet.md | NormalityChecker/ArithmeticSynthesis.lean:245 NormalityChecker.ArithmeticSynthesis.factorial_consecutive_prime_support | 3 | -
+GF-248 | phase-41 | paper | docs/registry/GF.toml:4563 | notes/phase41/w1-partitions-sonnet.md | NormalityChecker/ArithmeticSynthesis.lean:48 NormalityChecker.ArithmeticSynthesis.unfinished_odd_denominator | 3 | -
+GF-249 | phase-41 | lean | docs/registry/GF.toml:4586 | notes/phase41/w2-lean-sol.md | NormalityChecker/ArithmeticSynthesis.lean:951 NormalityChecker.ArithmeticSynthesis.twelve_node_log_identity | 11 | -
+GF-250 | phase-41 | paper | docs/registry/GF.toml:4616 | notes/phase41/w1-log-frontiers-rays-astra.md | - | 0 | -
+GF-251 | phase-41 | paper | docs/registry/GF.toml:4636 | notes/phase41/w3-cross-track-exploitation-astra.md | - | 0 | -
+GF-252 | phase-41 | paper | docs/registry/GF.toml:4655 | notes/phase41/w1-signed-octal-binary-astra.md | NormalityChecker/ArithmeticSynthesis.lean:1249 NormalityChecker.ArithmeticSynthesis.source_disjoint_matching_bound | 8 | -
+GF-253 | phase-41 | paper | docs/registry/GF.toml:4685 | notes/phase41/w3-cross-track-exploitation-astra.md | NormalityChecker/ArithmeticSynthesis.lean:1174 NormalityChecker.ArithmeticSynthesis.packed_carry_decomposition | 2 | -
+GF-254 | phase-41 | lean | docs/registry/GF.toml:4709 | notes/phase41/w2-lean-sol.md | NormalityChecker/ArithmeticSynthesis.lean:287 NormalityChecker.ArithmeticSynthesis.oriented_residue_word_ceiling | 17 | -
+GF-255 | phase-41 | paper | docs/registry/GF.toml:4746 | notes/phase41/w1-qseries-automata-wildcard-astra.md | - | 0 | -
+GF-256 | phase-41 | paper | docs/registry/GF.toml:4765 | notes/phase41/w1-euler-automata-astra.md | - | 0 | -
+GF-257 | phase-41 | paper | docs/registry/GF.toml:4784 | notes/phase41/w1-qseries-automata-wildcard-astra.md | - | 0 | -
+GF-258 | phase-41 | paper | docs/registry/GF.toml:4802 | notes/phase41/w1-joint-cell-packets-sol.md | NormalityChecker/ArithmeticSynthesis.lean:789 NormalityChecker.ArithmeticSynthesis.cell_two_ray_binary_digit_identity | 14 | -
+GF-259 | phase-41 | paper | docs/registry/GF.toml:4839 | notes/phase41/w1-joint-cell-packets-sonnet.md | - | 0 | -
+GF-260 | phase-41 | paper | docs/registry/GF.toml:4857 | notes/phase41/w1-stoneham-classical-sol.md | - | 0 | -
+GF-261 | phase-41 | paper | docs/registry/GF.toml:4876 | notes/phase41/w1-stoneham-classical-sol.md | - | 0 | -
+GF-262 | phase-41 | paper | docs/registry/GF.toml:4897 | notes/phase41/s0-captwo-audit-sol.md | - | 0 | -
+GF-263 | phase-41 | computation | docs/registry/GF.toml:4917 | notes/phase41/w2-utility-sol.md | - | 0 | -
+GF-264 | phase-42 | lean | docs/registry/GF.toml:4935 | notes/phase42/w1-rep-search-sol.md | NormalityChecker/ArithmeticOptimization.lean:65 NormalityChecker.ArithmeticOptimization.log_twenty_four_product | 21 | -
+GF-265 | phase-42 | paper | docs/registry/GF.toml:4977 | notes/phase42/w1-rep-search-sol.md | - | 0 | -
+GF-266 | phase-42 | paper | docs/registry/GF.toml:4998 | notes/phase42/w1-intrinsic-transfer-gemini.md | NormalityChecker/ArithmeticOptimization.lean:417 NormalityChecker.ArithmeticOptimization.adelic_masking | 12 | -
+GF-267 | phase-42 | paper | docs/registry/GF.toml:5031 | notes/phase42/w1-intrinsic-transfer-gemini.md | NormalityChecker/ArithmeticOptimization.lean:681 NormalityChecker.ArithmeticOptimization.binary_full_head_zero_valuation | 3 | -
+GF-268 | phase-42 | paper | docs/registry/GF.toml:5062 | notes/phase42/w1-intrinsic-transfer-gemini.md | - | 0 | -
+GF-269 | phase-42 | paper | docs/registry/GF.toml:5084 | notes/phase42/w1-partitions-astra.md | NormalityChecker/ArithmeticOptimization.lean:907 NormalityChecker.ArithmeticOptimization.twice_factorization_le | 4 | -
+GF-270 | phase-42 | paper | docs/registry/GF.toml:5116 | notes/phase42/w1-partitions-gemini.md | NormalityChecker/ArithmeticOptimization.lean:757 NormalityChecker.ArithmeticOptimization.group91_denominator_drop | 6 | -
+GF-271 | phase-42 | paper | docs/registry/GF.toml:5148 | notes/phase42/w1-partitions-gemini.md | - | 0 | -
+GF-272 | phase-42 | paper | docs/registry/GF.toml:5172 | notes/phase42/w1-automata-astra.md | NormalityChecker/ArithmeticOptimization.lean:1275 NormalityChecker.ArithmeticOptimization.theta_seven_order_two_exclusion | 3 | -
+GF-273 | phase-42 | paper | docs/registry/GF.toml:5201 | notes/phase42/w1-lambert-astra.md | NormalityChecker/ArithmeticOptimization.lean:1366 NormalityChecker.ArithmeticOptimization.block_count_boundary_flux | 3 | -
+GF-274 | phase-42 | paper | docs/registry/GF.toml:5229 | notes/phase42/w1-lambert-astra.md | NormalityChecker/ArithmeticOptimization.lean:1302 NormalityChecker.ArithmeticOptimization.mark_one_clamp_exact | 5 | -
+GF-275 | phase-42 | paper | docs/registry/GF.toml:5261 | notes/phase42/w1-joint-crossapp-sol.md | - | 0 | -
+GF-276 | phase-42 | paper | docs/registry/GF.toml:5284 | notes/phase42/w1-joint-crossapp-sol.md | - | 0 | -
+GF-277 | phase-42 | paper | docs/registry/GF.toml:5309 | notes/phase42/w1-wildcard-astra.md | NormalityChecker/ArithmeticOptimization.lean:1013 NormalityChecker.ArithmeticOptimization.stern_even | 7 | -
+GF-278 | phase-42 | paper | docs/registry/GF.toml:5336 | notes/phase42/w1-wildcard-sonnet.md | NormalityChecker/ArithmeticOptimization.lean:1140 NormalityChecker.ArithmeticOptimization.primitive_root_odd_base_mod_four | 3 | -
+GF-279 | phase-42 | paper | docs/registry/GF.toml:5365 | notes/phase42/w1-wildcard-gemini.md | - | 0 | -
+GF-280 | phase-42 | paper | docs/registry/GF.toml:5390 | notes/phase42/w1-wildcard-gemini.md | - | 0 | -
+GF-281 | phase-42 | computation | docs/registry/GF.toml:5411 | notes/phase42/w2-synthesis-literature-registry-gemini.md | - | 0 | -
+GF-282 | phase-43 | paper | docs/registry/GF.toml:5430 | notes/phase43/s0-audit-banks-automata-cm-sol.md | - | 0 | -
+GF-283 | phase-43 | paper | docs/registry/GF.toml:5453 | notes/phase43/w1-intrinsic-transfer-sol.md | NormalityChecker/IntrinsicDiscovery.lean:317 NormalityChecker.IntrinsicDiscovery.numerator_rescale | 3 | -
+GF-284 | phase-43 | paper | docs/registry/GF.toml:5477 | notes/phase43/w1-intrinsic-transfer-sol.md | NormalityChecker/IntrinsicDiscovery.lean:358 NormalityChecker.IntrinsicDiscovery.rational_grid_spacing | 4 | -
+GF-285 | phase-43 | paper | docs/registry/GF.toml:5507 | notes/phase43/w1-rays-remainders-gemini.md | NormalityChecker/IntrinsicDiscovery.lean:450 NormalityChecker.IntrinsicDiscovery.binary_active_head_unit | 4 | -
+GF-286 | phase-43 | paper | docs/registry/GF.toml:5536 | notes/phase43/w1-rays-remainders-gemini.md | NormalityChecker/IntrinsicDiscovery.lean:480 NormalityChecker.IntrinsicDiscovery.mersenne_synchronization_compatible | 3 | -
+GF-287 | phase-43 | paper | docs/registry/GF.toml:5564 | notes/phase43/w1-partitions-sol.md | NormalityChecker/IntrinsicDiscovery.lean:549 NormalityChecker.IntrinsicDiscovery.cap_record_spacing | 3 | -
+GF-288 | phase-43 | paper | docs/registry/GF.toml:5592 | notes/phase43/w1-partitions-sol.md | NormalityChecker/IntrinsicDiscovery.lean:533 NormalityChecker.IntrinsicDiscovery.partition_packet_atoms | 3 | -
+GF-289 | phase-43 | paper | docs/registry/GF.toml:5619 | notes/phase43/w1-automata-discrepancy-gemini.md | NormalityChecker/IntrinsicDiscovery.lean:765 NormalityChecker.IntrinsicDiscovery.clock_eisenstein | 3 | -
+GF-290 | phase-43 | paper | docs/registry/GF.toml:5647 | notes/phase43/w1-automata-discrepancy-gemini.md | NormalityChecker/IntrinsicDiscovery.lean:627 NormalityChecker.IntrinsicDiscovery.theta_factorization | 7 | -
+GF-291 | phase-43 | paper | docs/registry/GF.toml:5674 | notes/phase43/w1-automata-discrepancy-gemini.md | - | 0 | -
+GF-292 | phase-43 | paper | docs/registry/GF.toml:5697 | notes/phase43/w1-automata-discrepancy-gemini.md | NormalityChecker/IntrinsicDiscovery.lean:1036 NormalityChecker.IntrinsicDiscovery.rudin_shapiro_constant_run_carry | 2 | -
+GF-293 | phase-43 | paper | docs/registry/GF.toml:5722 | notes/phase43/w1-automata-discrepancy-gemini.md | NormalityChecker/IntrinsicDiscovery.lean:668 NormalityChecker.IntrinsicDiscovery.gould_even_step | 5 | -
+GF-294 | phase-43 | paper | docs/registry/GF.toml:5751 | notes/phase43/w1-lambert-frontiers-sol.md | NormalityChecker/IntrinsicDiscovery.lean:1097 NormalityChecker.IntrinsicDiscovery.collision_slice_bound | 1 | -
+GF-295 | phase-43 | paper | docs/registry/GF.toml:5772 | notes/phase43/w1-lambert-frontiers-sol.md | NormalityChecker/IntrinsicDiscovery.lean:879 NormalityChecker.IntrinsicDiscovery.octal_cost_residue | 8 | -
+GF-296 | phase-43 | paper | docs/registry/GF.toml:5800 | notes/phase43/w1-wildcard-sol.md | NormalityChecker/IntrinsicDiscovery.lean:205 NormalityChecker.IntrinsicDiscovery.rearranged_shell_bounds | 7 | -
+GF-297 | phase-43 | paper | docs/registry/GF.toml:5827 | notes/phase43/w1-wildcard-sonnet.md | NormalityChecker/IntrinsicDiscovery.lean:50 NormalityChecker.IntrinsicDiscovery.prefix_numerator | 8 | -
+GF-298 | phase-43 | paper | docs/registry/GF.toml:5855 | notes/phase43/w3-cross-track-exploitation-sol.md | NormalityChecker/IntrinsicDiscovery.lean:171 NormalityChecker.IntrinsicDiscovery.fermat_reciprocal_finite | 6 | -
+GF-299 | phase-43 | computation | docs/registry/GF.toml:5883 | notes/phase43/w1-engine-integration-sol.md | - | 0 | -
+GF-300 | phase-44 | lean | docs/registry/GF.toml:5901 | notes/phase44/w1-arithmetic-balance-sol.md | NormalityChecker/ArithmeticBalance.lean:30 NormalityChecker.ArithmeticBalance.greedy_digit_step | 4 | -
+GF-301 | phase-44 | lean | docs/registry/GF.toml:5916 | notes/phase44/w1-arithmetic-balance-sol.md | NormalityChecker/ArithmeticBalance.lean:187 NormalityChecker.ArithmeticBalance.log_prefix_sum | 8 | -
+GF-302 | phase-44 | lean | docs/registry/GF.toml:5930 | notes/phase44/w1-arithmetic-balance-sol.md | NormalityChecker/ArithmeticBalance.lean:1546 NormalityChecker.ArithmeticBalance.positive_wrap_starts_separated | 3 | -
+GF-303 | phase-44 | paper | docs/registry/GF.toml:5944 | notes/phase44/w1-arithmetic-balance-sol.md | - | 0 | -
+GF-304 | phase-44 | lean+paper | docs/registry/GF.toml:5958 | notes/phase44/w1-arithmetic-balance-sol.md | NormalityChecker/ArithmeticBalance.lean:878 NormalityChecker.ArithmeticBalance.complemented_digit_counts | 3 | structural/premise+construction+limit+finite
+GF-305 | phase-44 | lean+paper | docs/registry/GF.toml:5972 | notes/phase44/w1-arithmetic-balance-sol.md | NormalityChecker/ArithmeticBalance.lean:541 NormalityChecker.ArithmeticBalance.block_coverage | 3 | structural/premise+limit+finite
+GF-306 | phase-44 | lean+paper | docs/registry/GF.toml:5987 | notes/phase44/w1-finite-family-sol.md | NormalityChecker/ArithmeticBalance.lean:442 NormalityChecker.ArithmeticBalance.prime_ray_unique | 5 | structural/premise+construction+limit+finite
+GF-307 | phase-44 | lean+paper | docs/registry/GF.toml:6002 | notes/phase44/w1-finite-family-sol.md | NormalityChecker/ArithmeticBalance.lean:329 NormalityChecker.ArithmeticBalance.collective_carry_state | 8 | structural/premise+limit+finite
+GF-308 | phase-44 | lean+paper | docs/registry/GF.toml:6016 | notes/phase44/w1-finite-family-sol.md | NormalityChecker/ArithmeticBalance.lean:477 NormalityChecker.ArithmeticBalance.large_prime_seed_obstruction | 1 | structural/premise
+GF-309 | phase-44 | lean+paper | docs/registry/GF.toml:6031 | notes/phase44/w1-balance-families-sonnet.md | NormalityChecker/ArithmeticBalance.lean:947 NormalityChecker.ArithmeticBalance.odd_period_bias | 3 | structural/premise+limit+finite
+GF-310 | phase-44 | lean+paper | docs/registry/GF.toml:6046 | notes/phase44/w1-balance-families-sonnet.md | NormalityChecker/ArithmeticBalance.lean:1110 NormalityChecker.ArithmeticBalance.naf_orbit_set | 4 | structural/premise+limit+finite
+GF-311 | phase-44 | lean+paper | docs/registry/GF.toml:6061 | notes/phase44/w1-balance-families-sonnet.md | NormalityChecker/ArithmeticBalance.lean:902 NormalityChecker.ArithmeticBalance.complement_bias_direction_barrier | 1 | structural/premise+limit+finite
+GF-312 | phase-44 | lean+paper | docs/registry/GF.toml:6075 | notes/phase44/w1-order-extension-sol.md | NormalityChecker/ArithmeticBalance.lean:598 NormalityChecker.ArithmeticBalance.sliding_marginal_identity | 7 | structural/finite
+GF-313 | phase-44 | lean | docs/registry/GF.toml:6089 | notes/phase44/w1-order-extension-sol.md | NormalityChecker/ArithmeticBalance.lean:745 NormalityChecker.ArithmeticBalance.walsh_duality | 6 | -
+GF-314 | phase-44 | lean+paper | docs/registry/GF.toml:6103 | notes/phase44/w1-order-extension-sol.md | NormalityChecker/ArithmeticBalance.lean:823 NormalityChecker.ArithmeticBalance.digit_contrast_zero_mean | 3 | structural/premise+construction+limit+finite
+GF-315 | phase-44 | paper | docs/registry/GF.toml:6119 | notes/phase44/w1-order-extension-sol.md | - | 0 | -
+GF-316 | phase-44 | lean+paper | docs/registry/GF.toml:6133 | notes/phase44/w1-order-extension-sol.md | NormalityChecker/ArithmeticBalance.lean:1413 NormalityChecker.ArithmeticBalance.multiplier_thirteen_block | 2 | structural/premise+limit+finite
+GF-317 | phase-44 | paper | docs/registry/GF.toml:6147 | notes/phase44/w1-order-extension-sol.md | - | 0 | -
+GF-318 | phase-44 | lean+paper | docs/registry/GF.toml:6160 | notes/phase44/w1-classical-intrinsic-sol.md | NormalityChecker/ArithmeticBalance.lean:1473 NormalityChecker.ArithmeticBalance.protected_grid_word_step | 2 | structural/premise+limit+finite
+GF-319 | phase-44 | lean+paper | docs/registry/GF.toml:6176 | notes/phase44/w1-classical-intrinsic-sol.md | NormalityChecker/ArithmeticBalance.lean:1430 NormalityChecker.ArithmeticBalance.odd_taylor_residue_update | 2 | structural/premise+limit+finite
+GF-320 | phase-44 | paper | docs/registry/GF.toml:6192 | notes/phase44/w1-classical-intrinsic-sol.md | - | 0 | -
+GF-321 | phase-44 | paper | docs/registry/GF.toml:6207 | notes/phase44/w1-classical-intrinsic-sol.md | - | 0 | -
+GF-322 | phase-44 | lean+paper | docs/registry/GF.toml:6222 | notes/phase44/w1-classical-intrinsic-sol.md | NormalityChecker/DigitRecurrenceConsolidation.lean:172 NormalityChecker.DigitRecurrenceConsolidation.binary_positive_lower_transition_iff_strict_upper_discrepancy | 2 | structural/limit
+GF-323 | phase-44 | paper | docs/registry/GF.toml:6237 | notes/phase44/w1-partitions-lambert-sol.md | - | 0 | -
+GF-324 | phase-44 | lean+paper | docs/registry/GF.toml:6251 | notes/phase44/w1-partitions-lambert-sol.md | NormalityChecker/ArithmeticBalance.lean:1087 NormalityChecker.ArithmeticBalance.variable_overlap_record_bound | 1 | structural/premise+limit+finite
+GF-325 | phase-44 | lean+paper | docs/registry/GF.toml:6266 | notes/phase44/w1-partitions-lambert-sol.md | NormalityChecker/ArithmeticBalance.lean:1040 NormalityChecker.ArithmeticBalance.four_tied_atoms_depth_drop | 2 | structural/premise+construction+limit+finite
+GF-326 | phase-44 | lean+paper | docs/registry/GF.toml:6281 | notes/phase44/w1-partitions-lambert-sol.md | NormalityChecker/ArithmeticBalance.lean:1077 NormalityChecker.ArithmeticBalance.cap_two_popcounts_insufficient | 1 | structural/premise+limit+finite
+GF-327 | phase-43 | paper | docs/registry/GF.toml:6296 | notes/phase44/w1-partitions-lambert-sol.md | - | 0 | -
+GF-328 | phase-44 | paper | docs/registry/GF.toml:6310 | notes/phase44/w1-partitions-lambert-sol.md | - | 0 | -
+GF-329 | phase-44 | paper | docs/registry/GF.toml:6324 | notes/phase44/w1-partitions-lambert-sol.md | - | 0 | -
+GF-330 | phase-44 | paper | docs/registry/GF.toml:6338 | notes/phase44/w1-partitions-lambert-sol.md | - | 0 | -
+GF-331 | phase-44 | paper | docs/registry/GF.toml:6352 | notes/phase44/w1-partitions-lambert-sol.md | - | 0 | -
+GF-332 | phase-44 | paper | docs/registry/GF.toml:6367 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-333 | phase-44 | paper | docs/registry/GF.toml:6381 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-334 | phase-44 | paper | docs/registry/GF.toml:6395 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-335 | phase-44 | paper | docs/registry/GF.toml:6409 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-336 | phase-44 | paper | docs/registry/GF.toml:6423 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-337 | phase-44 | lean+paper | docs/registry/GF.toml:6437 | notes/phase44/w1-general-discovery-sol.md | NormalityChecker/ArithmeticBalance.lean:1384 NormalityChecker.ArithmeticBalance.gould_height_divisibility | 2 | structural/premise+limit+finite
+GF-338 | phase-44 | paper | docs/registry/GF.toml:6452 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-339 | phase-44 | paper | docs/registry/GF.toml:6467 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-340 | phase-44 | paper | docs/registry/GF.toml:6481 | notes/phase44/w1-general-discovery-sol.md | - | 0 | -
+GF-341 | phase-44 | lean+paper | docs/registry/GF.toml:6495 | notes/phase44/w1-wildcard-sol.md | NormalityChecker/ArithmeticBalance.lean:1216 NormalityChecker.ArithmeticBalance.polynomial_phase_relation | 3 | structural/premise+construction+limit+finite
+GF-342 | phase-44 | lean+paper | docs/registry/GF.toml:6510 | notes/phase44/w1-wildcard-sonnet.md | NormalityChecker/ArithmeticBalance.lean:1280 NormalityChecker.ArithmeticBalance.lambert_chain_reflection | 3 | structural/premise+limit+finite
+GF-343 | phase-44 | computation | docs/registry/GF.toml:6525 | notes/phase44/w1-wildcard-sonnet.md | - | 0 | -
+GF-344 | phase-44 | computation | docs/registry/GF.toml:6540 | notes/phase44/w1-engine-proof-accessibility-sol.md | - | 0 | -
+GF-345 | phase-44 | computation | docs/registry/GF.toml:6554 | notes/phase44/computational-research-handoff.md | - | 0 | -
+GF-346 | phase-44 | computation | docs/registry/GF.toml:6569 | notes/phase44/dependency-aware-verification.md | - | 0 | -
+GF-347 | phase-45 | lean+paper | docs/registry/GF.toml:6583 | notes/phase45/w1-ab-wrap-recurrence-sol.md | NormalityChecker/DiscoveryIntegration.lean:26 NormalityChecker.DiscoveryIntegration.floor_with_tail | 2 | structural/other
+GF-348 | phase-45 | lean+paper | docs/registry/GF.toml:6598 | notes/phase45/w1-ab-wrap-recurrence-sol.md | NormalityChecker/DiscoveryIntegration.lean:101 NormalityChecker.DiscoveryIntegration.wrap_run_lower_bound | 1 | structural/finite
+GF-349 | phase-45 | lean | docs/registry/GF.toml:6615 | notes/phase45/w1-ab-wrap-recurrence-sol.md | NormalityChecker/DiscoveryIntegration.lean:45 NormalityChecker.DiscoveryIntegration.forced_digit_sum | 1 | -
+GF-350 | phase-45 | paper | docs/registry/GF.toml:6630 | notes/phase45/w1-abc-alternative-sonnet.md | - | 0 | -
+GF-351 | phase-45 | lean+paper | docs/registry/GF.toml:6644 | notes/phase45/w1-ab-wrap-recurrence-sol.md | NormalityChecker/DiscoveryIntegration.lean:179 NormalityChecker.DiscoveryIntegration.odd_cutoff_step | 7 | structural/other
+GF-352 | phase-45 | paper | docs/registry/GF.toml:6659 | notes/phase45/w1-ab-wrap-recurrence-sol.md | - | 0 | -
+GF-353 | phase-45 | lean+paper | docs/registry/GF.toml:6673 | notes/phase45/w1-c-collective-carry-sol.md | NormalityChecker/DiscoveryIntegration.lean:402 NormalityChecker.DiscoveryIntegration.collective_threshold | 5 | structural/limit+finite
+GF-354 | phase-45 | paper | docs/registry/GF.toml:6688 | notes/phase45/w1-c-collective-carry-sol.md | - | 0 | -
+GF-355 | phase-45 | paper | docs/registry/GF.toml:6702 | notes/phase45/w1-c-collective-carry-sol.md | - | 0 | -
+GF-356 | phase-45 | paper | docs/registry/GF.toml:6716 | notes/phase45/w1-c-collective-carry-sol.md | - | 0 | -
+GF-357 | phase-45 | lean+paper | docs/registry/GF.toml:6731 | notes/phase45/w1-de-order-classical-sol.md | NormalityChecker/DiscoveryIntegration.lean:622 NormalityChecker.DiscoveryIntegration.endpoint_order_extension | 3 | structural/other
+GF-358 | phase-45 | lean | docs/registry/GF.toml:6746 | notes/phase45/w1-de-order-classical-sol.md | NormalityChecker/DiscoveryIntegration.lean:673 NormalityChecker.DiscoveryIntegration.binary_multiplier_five_witness | 1 | -
+GF-359 | phase-45 | paper | docs/registry/GF.toml:6761 | notes/phase45/w1-de-order-classical-sol.md | - | 0 | -
+GF-360 | phase-45 | lean | docs/registry/GF.toml:6776 | notes/phase45/w1-de-order-classical-sol.md | NormalityChecker/DiscoveryIntegration.lean:1442 NormalityChecker.DiscoveryIntegration.narrow_enclosure_transition_count | 3 | -
+GF-361 | phase-45 | computation | docs/registry/GF.toml:6791 | notes/phase45/w1-de-order-classical-sol.md | - | 0 | -
+GF-362 | phase-45 | paper | docs/registry/GF.toml:6806 | notes/phase45/w1-de-order-classical-sol.md | - | 0 | -
+GF-363 | phase-45 | lean | docs/registry/GF.toml:6820 | notes/phase45/w1-o1-open-problems-sol.md | NormalityChecker/DiscoveryIntegration.lean:1629 NormalityChecker.DiscoveryIntegration.stoneham_23_actual_ternary_split | 7 | -
+GF-364 | phase-45 | lean+paper | docs/registry/GF.toml:6835 | notes/phase45/w3-escalation-named-targets-sol.md | NormalityChecker/DigitRecurrenceConsolidation.lean:1062 NormalityChecker.DigitRecurrenceConsolidation.ternary_strict_upper_discrepancy_iff_pairs | 10 | structural/premise+limit
+GF-365 | phase-45 | lean+paper | docs/registry/GF.toml:6852 | notes/phase45/w3-escalation-named-targets-sol.md | NormalityChecker/CrossRadixStoneham.lean:897 NormalityChecker.CrossRadixStoneham.classical_of_coprime_divisor | 16 | structural/limit
+GF-366 | phase-45 | lean+paper | docs/registry/GF.toml:6868 | notes/phase45/w1-o1-open-problems-sol.md | NormalityChecker/DiscoveryIntegration.lean:1328 NormalityChecker.DiscoveryIntegration.factorial_tail_budget | 6 | structural/finite
+GF-367 | phase-45 | paper | docs/registry/GF.toml:6883 | notes/phase45/w3-escalation-named-targets-sol.md | - | 0 | -
+GF-368 | phase-45 | paper | docs/registry/GF.toml:6897 | notes/phase45/w3-escalation-named-targets-sol.md | - | 0 | -
+GF-369 | phase-45 | paper | docs/registry/GF.toml:6911 | notes/phase45/w1-o1-open-problems-sol.md | - | 0 | -
+GF-370 | phase-45 | lean+paper | docs/registry/GF.toml:6925 | notes/phase45/w1-o1-open-problems-sol.md | NormalityChecker/DiscoveryIntegration.lean:1493 NormalityChecker.DiscoveryIntegration.erdos406_ternary_lag | 4 | structural/premise+finite
+GF-371 | phase-45 | computation | docs/registry/GF.toml:6939 | notes/phase45/w1-o1-open-problems-sol.md | - | 0 | -
+GF-372 | phase-45 | paper | docs/registry/GF.toml:6953 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-373 | phase-45 | paper | docs/registry/GF.toml:6967 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-374 | phase-45 | paper | docs/registry/GF.toml:6981 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-375 | phase-45 | paper | docs/registry/GF.toml:6995 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-376 | phase-45 | paper | docs/registry/GF.toml:7009 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-377 | phase-45 | paper | docs/registry/GF.toml:7023 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-378 | phase-45 | paper | docs/registry/GF.toml:7037 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-379 | phase-45 | lean+paper | docs/registry/GF.toml:7051 | notes/phase45/w1-hj-phases-chains-sol.md | NormalityChecker/DiscoveryIntegration.lean:1103 NormalityChecker.DiscoveryIntegration.quadratic_phase_difference | 8 | structural/other
+GF-380 | phase-45 | paper | docs/registry/GF.toml:7066 | notes/phase45/w3-escalation-named-targets-sol.md | - | 0 | -
+GF-381 | phase-45 | paper | docs/registry/GF.toml:7080 | notes/phase45/w1-hj-phases-chains-sol.md | - | 0 | -
+GF-382 | phase-45 | paper | docs/registry/GF.toml:7094 | notes/phase45/w1-hj-phases-chains-sol.md | - | 0 | -
+GF-383 | phase-45 | paper | docs/registry/GF.toml:7109 | notes/phase45/w1-hj-phases-chains-sol.md | - | 0 | -
+GF-384 | phase-45 | lean | docs/registry/GF.toml:7123 | notes/phase45/w1-hj-phases-chains-sol.md | NormalityChecker/DigitRecurrenceConsolidation.lean:581 NormalityChecker.DigitRecurrenceConsolidation.lambert_chain_simply_nonnormal | 7 | -
+GF-385 | phase-45 | lean+paper | docs/registry/GF.toml:7138 | notes/phase45/w1-hj-phases-chains-sol.md | NormalityChecker/DiscoveryIntegration.lean:1075 NormalityChecker.DiscoveryIntegration.lambert_chain_digit_recursion | 1 | structural/construction+finite
+GF-386 | phase-45 | paper | docs/registry/GF.toml:7155 | notes/phase45/w1-hj-phases-chains-sol.md | - | 0 | -
+GF-387 | phase-45 | computation | docs/registry/GF.toml:7169 | notes/phase45/w1-hj-phases-chains-sol.md | - | 0 | -
+GF-388 | phase-45 | paper | docs/registry/GF.toml:7183 | notes/phase45/w1-hj-phases-chains-sol.md | - | 0 | -
+GF-389 | phase-45 | lean+paper | docs/registry/GF.toml:7197 | notes/phase45/w1-wildcard-sol.md | NormalityChecker/DiscoveryIntegration.lean:1646 NormalityChecker.DiscoveryIntegration.finite_markov_policy_rational | 4 | structural/finite
+GF-390 | phase-45 | paper | docs/registry/GF.toml:7211 | notes/phase45/w1-wildcard-sol.md | - | 0 | -
+GF-391 | phase-45 | paper | docs/registry/GF.toml:7225 | notes/phase45/w1-wildcard-sonnet.md | - | 0 | -
+GF-392 | phase-45 | paper | docs/registry/GF.toml:7240 | notes/phase45/w1-wildcard-sonnet.md | - | 0 | -
+GF-393 | phase-45 | computation | docs/registry/GF.toml:7255 | notes/phase45/w1-t-engine-skill-api-sol.md | - | 0 | -
+GF-394 | phase-45 | computation | docs/registry/GF.toml:7269 | notes/phase45/w2-t6-agent-workflow-demo-sonnet.md | - | 0 | -
+GF-395 | phase-45 | paper | docs/registry/GF.toml:7283 | notes/phase45/w1-de-order-classical-sol.md | - | 0 | -
+GF-396 | phase-45 | paper | docs/registry/GF.toml:7297 | notes/phase45/w1-o1-open-problems-sol.md | - | 0 | -
+GF-397 | phase-45 | paper | docs/registry/GF.toml:7311 | notes/phase45/w1-c-collective-carry-sol.md | - | 0 | -
+GF-398 | phase-45 | paper | docs/registry/GF.toml:7325 | notes/phase45/w1-fg-partitions-lambert-sol.md | - | 0 | -
+GF-399 | phase-45 | paper | docs/registry/GF.toml:7339 | notes/phase45/w1-abc-alternative-sonnet.md | - | 0 | -
+GF-400 | phase-45 | paper | docs/registry/GF.toml:7353 | notes/phase45/w1-abc-alternative-sonnet.md | - | 0 | -
+GF-401 | phase-45 | paper | docs/registry/GF.toml:7367 | notes/phase45/w1-abc-alternative-sonnet.md | - | 0 | -
+GF-402 | phase-46 | paper | docs/registry/GF.toml:7381 | notes/phase46/s0-hexagon-preprints-audit-sol.md | - | 0 | -
+GF-403 | phase-46 | paper | docs/registry/GF.toml:7398 | notes/phase46/w1-a-digit-recurrence-sol.md | - | 0 | -
+GF-404 | phase-46 | lean | docs/registry/GF.toml:7412 | notes/phase46/w1-l2-lean-consolidation-sol.md | NormalityChecker/DigitRecurrenceConsolidation.lean:145 NormalityChecker.DigitRecurrenceConsolidation.wordFreq_liminf_ge_of_partial_coverage | 4 | -
+GF-405 | phase-46 | lean | docs/registry/GF.toml:7426 | notes/phase46/w1-l2-lean-consolidation-sol.md | NormalityChecker/DigitRecurrenceConsolidation.lean:236 NormalityChecker.DigitRecurrenceConsolidation.digitFreq_liminf_of_certificate | 3 | -
+GF-406 | phase-46 | paper | docs/registry/GF.toml:7440 | notes/phase46/w1-a-digit-recurrence-sol.md | - | 0 | -
+GF-407 | phase-46 | paper | docs/registry/GF.toml:7455 | notes/phase46/w1-a-digit-recurrence-sol.md | - | 0 | -
+GF-408 | phase-46 | paper | docs/registry/GF.toml:7470 | notes/phase46/w1-a-digit-recurrence-sol.md | - | 0 | -
+GF-409 | phase-46 | paper | docs/registry/GF.toml:7484 | notes/phase46/w1-a-alternative-sonnet.md | - | 0 | -
+GF-410 | phase-46 | paper | docs/registry/GF.toml:7498 | notes/phase46/w1-a-alternative-sonnet.md | - | 0 | -
+GF-411 | phase-46 | computation | docs/registry/GF.toml:7512 | notes/phase46/w1-a-alternative-sonnet.md | - | 0 | -
+GF-412 | phase-46 | paper | docs/registry/GF.toml:7526 | notes/phase46/w1-a-alternative-sonnet.md | - | 0 | -
+GF-413 | phase-46 | paper | docs/registry/GF.toml:7540 | notes/phase46/w1-bc-stoneham-transfer-sol.md | - | 0 | -
+GF-414 | phase-46 | paper | docs/registry/GF.toml:7554 | notes/phase46/w1-bc-stoneham-transfer-sol.md | - | 0 | -
+GF-415 | phase-46 | paper | docs/registry/GF.toml:7568 | notes/phase46/w1-bc-stoneham-transfer-sol.md | - | 0 | -
+GF-416 | phase-46 | paper | docs/registry/GF.toml:7582 | notes/phase46/w1-bc-stoneham-transfer-sol.md | - | 0 | -
+GF-417 | phase-46 | paper | docs/registry/GF.toml:7599 | notes/phase46/w3-escalation-sol.md | - | 0 | -
+GF-418 | phase-46 | paper | docs/registry/GF.toml:7614 | notes/phase46/w3-escalation-sol.md | - | 0 | -
+GF-419 | phase-46 | paper | docs/registry/GF.toml:7628 | notes/phase46/w1-de-log-order-sol.md | - | 0 | -
+GF-420 | phase-46 | paper | docs/registry/GF.toml:7642 | notes/phase46/w1-de-log-order-sol.md | - | 0 | -
+GF-421 | phase-46 | paper | docs/registry/GF.toml:7656 | notes/phase46/w1-de-log-order-sol.md | - | 0 | -
+GF-422 | phase-46 | paper | docs/registry/GF.toml:7670 | notes/phase46/w1-de-log-order-sol.md | - | 0 | -
+GF-423 | phase-46 | paper | docs/registry/GF.toml:7684 | notes/phase46/w1-o-external-problems-sol.md | - | 0 | -
+GF-424 | phase-46 | paper | docs/registry/GF.toml:7700 | notes/phase46/w1-o-external-problems-sol.md | - | 0 | -
+GF-425 | phase-46 | paper | docs/registry/GF.toml:7714 | notes/phase46/w1-o-external-problems-sol.md | - | 0 | -
+GF-426 | phase-46 | paper | docs/registry/GF.toml:7729 | notes/phase46/w1-o-external-problems-sol.md | - | 0 | -
+GF-427 | phase-46 | paper | docs/registry/GF.toml:7743 | notes/phase46/w1-o-external-problems-sol.md | - | 0 | -
+GF-428 | phase-46 | paper | docs/registry/GF.toml:7758 | notes/phase46/w1-o-external-problems-sol.md | - | 0 | -
+GF-429 | phase-46 | paper | docs/registry/GF.toml:7772 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-430 | phase-46 | paper | docs/registry/GF.toml:7786 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-431 | phase-46 | paper | docs/registry/GF.toml:7800 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-432 | phase-46 | paper | docs/registry/GF.toml:7814 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-433 | phase-46 | computation | docs/registry/GF.toml:7828 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-434 | phase-46 | paper | docs/registry/GF.toml:7843 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-435 | phase-46 | computation | docs/registry/GF.toml:7857 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-436 | phase-46 | paper | docs/registry/GF.toml:7871 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-437 | phase-46 | paper | docs/registry/GF.toml:7884 | notes/phase46/w1-wildcard-sol.md | - | 0 | -
+GF-438 | phase-46 | paper | docs/registry/GF.toml:7898 | notes/phase46/w1-wildcard-sonnet.md | - | 0 | -
+GF-439 | phase-46 | paper | docs/registry/GF.toml:7914 | notes/phase46/w1-wildcard-sonnet.md | - | 0 | -
+GF-440 | phase-46 | paper | docs/registry/GF.toml:7930 | notes/phase46/w1-fg-partitions-lambert-general-sol.md | - | 0 | -
+GF-441 | phase-46 | paper | docs/registry/GF.toml:7945 | notes/phase46/s0-hexagon-preprints-audit-sol.md | - | 0 | -
+GF-442 | phase-47 | lean+paper | docs/registry/GF.toml:7961 | notes/phase47/w1-c-euler-cube-coverage-sonnet.md | NormalityChecker/EulerCubeCoverage.lean:1369 NormalityChecker.EulerCubeCoverage.eulerCube2_coverage_exact | 14 | structural/premise+limit
+GF-443 | phase-47 | paper | docs/registry/GF.toml:7992 | notes/phase47/w2-c-euler-general-audit-sol.md | - | 0 | -
+GF-444 | phase-47 | paper | docs/registry/GF.toml:8007 | notes/phase47/w2-a-stoneham-escalation-opus.md | - | 0 | -
+GF-445 | phase-47 | paper | docs/registry/GF.toml:8023 | notes/phase47/w1-a1-stoneham-residues-sol.md | - | 0 | -
+GF-446 | phase-47 | paper | docs/registry/GF.toml:8037 | notes/phase47/w1-a1-stoneham-residues-sol.md | - | 0 | -
+GF-447 | phase-47 | paper | docs/registry/GF.toml:8051 | notes/phase47/w1-b-log2-base4-sol.md | - | 0 | -
+GF-448 | phase-47 | lean+paper | docs/registry/GF.toml:8066 | notes/phase47/w1-d-transfer-wildcard-neon.md | NormalityChecker/CrossRadixStoneham.lean:930 NormalityChecker.CrossRadixStoneham.stoneham_35_radix6 | 1 | structural/other
+GF-449 | phase-47 | lean+paper | docs/registry/GF.toml:8081 | notes/phase47/w1-d-transfer-wildcard-neon.md | NormalityChecker/LambertDivisibilitySpectrum.lean:462 NormalityChecker.LambertDivisibilitySpectrum.trailingOnes_ruler | 12 | structural/construction+limit+finite
+GF-450 | phase-48 | lean | docs/registry/GF.toml:8111 | notes/phase48/r-jacobi-review-opus.md | NormalityChecker/JacobiTripleProduct.lean:2441 NormalityChecker.JacobiTripleProduct.jacobi_triple_product | 7 | -
+GF-451 | phase-48 | lean+paper | docs/registry/GF.toml:8134 | notes/phase48/w1-b2-lambert-constructions-sol.md | NormalityChecker/LambertDivisibilitySpectrum.lean:1648 NormalityChecker.LambertDivisibilitySpectrum.universal_fixed_iff | 7 | structural/other
+GF-452 | phase-48 | lean+paper | docs/registry/GF.toml:8159 | notes/phase48/w1-b1-lambert-exclusions-opus.md | NormalityChecker/LambertDivisibilitySpectrum.lean:870 NormalityChecker.LambertDivisibilitySpectrum.blockTail_four_bounds | 6 | structural/limit+finite
+GF-453 | phase-48 | paper | docs/registry/GF.toml:8184 | notes/phase48/w1-c-stoneham-crossing-astra.md | - | 0 | -
+GF-454 | phase-48 | paper | docs/registry/GF.toml:8199 | notes/phase48/w1-d-log2-location-sonnet.md | - | 0 | -
+GF-455 | phase-49 | lean | docs/registry/GF.toml:8214 | notes/phase49/w1-b-lambert-actual-digits-sol.md | NormalityChecker/LambertActualDigits.lean:95 NormalityChecker.LambertActualDigits.lambertReal_summable | 20 | -
+GF-456 | phase-49 | lean | docs/registry/GF.toml:8251 | notes/phase49/w1-a1-pair-separation-opus.md | NormalityChecker/LambertPairSeparation.lean:144 NormalityChecker.LambertPairSeparation.cyclicPairCount_step_add | 21 | -
+GF-457 | phase-49 | lean+paper | docs/registry/GF.toml:8289 | notes/phase49/w2-a-infinite-pair-fiber-opus.md | NormalityChecker/LambertPairSeparation.lean:144 NormalityChecker.LambertPairSeparation.cyclicPairCount_step_add | 4 | structural/limit+finite
+GF-458 | phase-49 | lean+paper | docs/registry/GF.toml:8311 | notes/phase49/w1-c-bounded-depth-referee-sonnet.md | NormalityChecker/LambertActualDigits.lean:846 NormalityChecker.LambertActualDigits.actualLambertSpectrum_eq_lambertSpectrum | 4 | structural/limit+finite
+GF-459 | phase-49 | paper | docs/registry/GF.toml:8333 | notes/phase49/w1-d-stoneham-twogap-neon.md | - | 0 | -
+GF-460 | phase-49 | paper | docs/registry/GF.toml:8348 | notes/phase49/w2-wildcard-astra.md | - | 0 | -
+GF-461 | phase-50 | lean+paper | docs/registry/GF.toml:8363 | notes/phase50/w1-b-quadratics-astra.md | NormalityChecker/ClassicalDigitBounds.lean:3089 NormalityChecker.ClassicalDigitBounds.sqrt_two_binary_zeros_of_dyadic | 9 | structural/premise+limit
+GF-462 | phase-50 | lean+paper | docs/registry/GF.toml:8390 | notes/phase50/w1-a1-log2-numerator-sol.md | NormalityChecker/ClassicalDigitBounds.lean:512 NormalityChecker.ClassicalDigitBounds.quaternary_zero_of_limsup | 15 | structural/limit+finite
+GF-463 | phase-50 | paper | docs/registry/GF.toml:8422 | notes/phase50/w1-a1-log2-numerator-sol.md | - | 0 | -
+GF-464 | phase-50 | paper | docs/registry/GF.toml:8437 | notes/phase50/w1-d-e-factorial-pade-opus.md | - | 0 | -
+GF-465 | phase-50 | paper | docs/registry/GF.toml:8453 | notes/phase50/w1-c-pi-numerators-sonnet.md | - | 0 | -
+GF-466 | phase-51 | lean+paper | docs/registry/GF.toml:8469 | notes/phase51/w1-a1-quadratics-extremal-sol.md | NormalityChecker/GlobalArithmeticBounds.lean:743 NormalityChecker.GlobalArithmeticBounds.quadraticCosineTest_nonneg | 14 | structural/premise+finite
+GF-467 | phase-51 | paper | docs/registry/GF.toml:8502 | notes/phase51/w1-a2-quadratics-words-deg-astra.md | - | 0 | -
+GF-468 | phase-51 | paper | docs/registry/GF.toml:8519 | notes/phase51/w1-de-classical-labs-astra.md | - | 0 | -
+GF-469 | phase-51 | lean+paper | docs/registry/GF.toml:8534 | notes/phase51/w1-de-classical-labs-astra.md | NormalityChecker/GlobalArithmeticBounds.lean:989 NormalityChecker.GlobalArithmeticBounds.pade_polynomial_mod8192 | 7 | structural/premise+limit+finite
+GF-470 | phase-51 | lean+paper | docs/registry/GF.toml:8560 | notes/phase51/w1-f-synthesis-obligations-neon.md | NormalityChecker/GlobalArithmeticBounds.lean:155 NormalityChecker.GlobalArithmeticBounds.digit_partition_at | 5 | structural/premise+limit+finite
+GF-471 | phase-51 | paper | docs/registry/GF.toml:8584 | notes/phase51/w1-c1-log2-numerator-fourier-sol.md | - | 0 | -
+GF-472 | phase-51 | paper | docs/registry/GF.toml:8601 | notes/phase51/w1-w1-wildcard-opus.md | - | 0 | -
+GF-473 | phase-51 | paper | docs/registry/GF.toml:8617 | notes/phase51/w1-b-ostrowski-automata-sonnet.md | - | 0 | -
+GF-474 | phase-52 | lean+paper | docs/registry/GF.toml:8634 | notes/phase52/w1-q2-extremal-bases-astra.md | NormalityChecker/ClassicalDigitObstructions.lean:2511 NormalityChecker.ClassicalDigitObstructions.atomic_approx_dominating_111 | 9 | structural/premise+finite
+GF-475 | phase-52 | paper | docs/registry/GF.toml:8662 | notes/phase52/w1-de-e-pi-stoneham-astra.md | - | 0 | -
+GF-476 | phase-52 | lean+paper | docs/registry/GF.toml:8678 | notes/phase52/w1-de-e-pi-stoneham-astra.md | NormalityChecker/ClassicalDigitObstructions.lean:36 NormalityChecker.ClassicalDigitObstructions.pade_determinant | 5 | structural/premise+limit+finite
+GF-477 | phase-52 | lean+paper | docs/registry/GF.toml:8702 | notes/phase52/w1-l1-log2-taylor-sol.md | NormalityChecker/ClassicalDigitObstructions.lean:768 NormalityChecker.ClassicalDigitObstructions.base4DecrementAugmented_card | 6 | structural/premise+limit+finite
+GF-478 | phase-52 | lean+paper | docs/registry/GF.toml:8726 | notes/phase52/w1-w2-wildcard-neon.md | NormalityChecker/ClassicalDigitObstructions.lean:1261 NormalityChecker.ClassicalDigitObstructions.coprime_overlapping_word_partition | 6 | structural/premise+finite
+GF-479 | phase-52 | paper | docs/registry/GF.toml:8751 | notes/phase52/w1-q1-quadratic-rigidity-sol.md | - | 0 | -
+GF-480 | phase-52 | paper | docs/registry/GF.toml:8766 | notes/phase52/w1-t-ternary-phi-opus.md | - | 0 | -
+GF-481 | phase-52 | paper | docs/registry/GF.toml:8783 | notes/phase52/w1-w1-wildcard-sonnet.md | - | 0 | -
+GF-482 | phase-53 | lean+paper | docs/registry/GF.toml:8798 | notes/phase53/w1-e-limit-transitions-astra.md | NormalityChecker/ComplementaryRadixBounds.lean:773 NormalityChecker.ComplementaryRadixBounds.pade_ratio_distance_two_even | 16 | structural/premise+finite
+GF-483 | phase-53 | lean+paper | docs/registry/GF.toml:8833 | notes/phase53/w1-w-wildcard-neon.md | NormalityChecker/ComplementaryRadixBounds.lean:116 NormalityChecker.ComplementaryRadixBounds.run_top_le_shifted_zero | 8 | structural/premise+limit+finite
+GF-484 | phase-53 | paper | docs/registry/GF.toml:8859 | notes/phase53/w1-pi-radix-bbp-astra.md | - | 0 | -
+GF-485 | phase-53 | paper | docs/registry/GF.toml:8877 | notes/phase53/w1-l1-log2-engine-sol.md | - | 0 | -
+GF-486 | phase-53 | paper | docs/registry/GF.toml:8894 | notes/phase53/w1-q-sqrt2-phi-sol.md | - | 0 | -
+GF-487 | phase-53 | paper | docs/registry/GF.toml:8911 | notes/phase53/w1-pub-additive-bases-audit-sonnet.md | - | 0 | -
+GF-488 | phase-54 | lean+paper | docs/registry/GF.toml:8928 | notes/phase54/w1-q-quadratic-sol.md | NormalityChecker/Phase54ArithmeticCertificates.lean:370 NormalityChecker.Phase54ArithmeticCertificates.atomic_approx_dominating_1118609 | 5 | structural/premise+finite
+GF-489 | phase-54 | lean+paper | docs/registry/GF.toml:8952 | notes/phase54/w1-e-euler-astra.md | NormalityChecker/Phase54ArithmeticCertificates.lean:960 NormalityChecker.Phase54ArithmeticCertificates.euler_ternary_upper_floor_seven_halves | 3 | structural/premise+finite
+GF-490 | phase-54 | lean+paper | docs/registry/GF.toml:8974 | notes/phase54/w1-pi-linked-bbp-astra.md | NormalityChecker/Phase54ArithmeticCertificates.lean:817 NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_or_nine_mul | 5 | structural/premise+finite
+GF-491 | phase-54 | paper | docs/registry/GF.toml:8997 | notes/phase54/w1-log-paired-opus.md | - | 0 | -
+GF-492 | phase-54 | paper | docs/registry/GF.toml:9013 | notes/phase54/w1-w-wildcard-neon.md | - | 0 | -
+GF-493 | phase-54 | paper | docs/registry/GF.toml:9029 | notes/phase54/search-runs.md | - | 0 | -
+GF-494 | phase-55 | lean+paper | docs/registry/GF.toml:9044 | notes/phase55/w1-e-euler-sol.md | NormalityChecker/Phase55ClassicalRecurrence.lean:176 NormalityChecker.Phase55ClassicalRecurrence.ternary_run_frequency_deviation_ge | 5 | structural/premise+limit+finite
+GF-495 | phase-55 | lean+paper | docs/registry/GF.toml:9068 | notes/phase55/w1-pi-discrepancy-astra.md | NormalityChecker/Phase55ClassicalRecurrence.lean:88 NormalityChecker.Phase55ClassicalRecurrence.sampleDisc_add_laggedDisplacementAvg_le | 4 | structural/premise+limit+finite
+GF-496 | phase-55 | lean+paper | docs/registry/GF.toml:9090 | notes/phase55/w1-q-allbase-priority-astra.md | NormalityChecker/Phase55ClassicalRecurrence.lean:770 NormalityChecker.Phase55ClassicalRecurrence.binaryOnes_eventually_strict_23_20_of_interval_of_atomic | 11 | structural/premise+finite
+GF-497 | phase-55 | lean+paper | docs/registry/GF.toml:9121 | notes/phase55/w1-q-allbase-priority-astra.md | NormalityChecker/Phase55ClassicalRecurrence.lean:593 NormalityChecker.Phase55ClassicalRecurrence.exists_mul_word_recurrent_farey | 2 | structural/premise+finite
+GF-498 | phase-55 | paper | docs/registry/GF.toml:9141 | notes/phase55/w1-log-numerators-sol.md | - | 0 | -
+GF-499 | phase-55 | paper | docs/registry/GF.toml:9156 | notes/phase55/w1-w-wildcard-neon.md | - | 0 | -
+GF-500 | phase-56 | lean+paper | docs/registry/GF.toml:9174 | notes/phase56/w1-quad-formal-2320-sol.md | NormalityChecker/Phase56Quadratic2320.lean:179 NormalityChecker.Phase56Quadratic2320.compact_selector_23_20 | 19 | structural/premise+finite
+GF-501 | phase-56 | lean+paper | docs/registry/GF.toml:9212 | notes/phase56/w1-allbase-discrepancy-astra.md | NormalityChecker/Phase56ClassicalRecurrence.lean:917 NormalityChecker.Phase56ClassicalRecurrence.radix_gap_mass_of_wait | 3 | structural/premise+finite
+GF-502 | phase-56 | lean+paper | docs/registry/GF.toml:9233 | notes/phase56/w1-ternary-quadratics-astra.md | NormalityChecker/Phase56ClassicalRecurrence.lean:42 NormalityChecker.Phase56ClassicalRecurrence.ternaryDoubleCarry_bounds | 12 | structural/premise+limit+finite
+GF-503 | phase-56 | paper | docs/registry/GF.toml:9263 | notes/phase56/w1-hail-engine-sol.md | - | 0 | -
+GF-504 | phase-56 | paper | docs/registry/GF.toml:9280 | notes/phase56/w1-log-pi-paired-sol.md | - | 0 | -
+GF-505 | phase-56 | lean+paper | docs/registry/GF.toml:9295 | notes/phase56/w1-w-wildcard-neon.md | NormalityChecker/Phase56ClassicalRecurrence.lean:742 NormalityChecker.Phase56ClassicalRecurrence.wordAt_base_mul | 2 | structural/premise+finite
+GF-506 | phase-57 | lean+paper | docs/registry/GF.toml:9316 | notes/phase57/w1-b-quad-family-sol.md | NormalityChecker/Phase57QuadraticFamily.lean:70 NormalityChecker.Phase57QuadraticFamily.root_translate_positive | 37 | structural/premise+limit+finite
+GF-507 | phase-57 | lean+paper | docs/registry/GF.toml:9372 | notes/phase57/w1-a1-ternary-language-sol.md | NormalityChecker/Phase57TernaryCarry.lean:624 NormalityChecker.Phase57TernaryCarry.ternary_sqrt_five_square_residue | 2 | structural/premise+finite
+GF-508 | phase-57 | paper | docs/registry/GF.toml:9392 | notes/phase57/w1-c1-log2-dyadic-astra.md | - | 0 | -
+GF-509 | phase-57 | paper | docs/registry/GF.toml:9409 | notes/phase57/w1-d2-pi-cofactors-astra.md | - | 0 | -
+GF-510 | phase-57 | paper | docs/registry/GF.toml:9427 | notes/phase57/w1-d1-euler-starts-astra.md | - | 0 | -
+GF-511 | phase-57 | lean+paper | docs/registry/GF.toml:9444 | notes/phase57/w1-w-wildcard-neon.md | NormalityChecker/Phase57TernaryCarry.lean:53 NormalityChecker.Phase57TernaryCarry.ternary_double_102_forces_perm | 24 | structural/premise+finite
+GF-512 | phase-58 | lean+paper | docs/registry/GF.toml:9487 | notes/phase58/w1-c-allradix-quad-sol.md | NormalityChecker/Phase58AllRadixQuadratic.lean:241 NormalityChecker.Phase58AllRadixQuadratic.radixCarry_bounds | 41 | structural/premise
+GF-513 | phase-54 | lean | docs/registry/GF.toml:9547 | notes/phase58/w3-lean-saturation-sol.md | NormalityChecker/Phase58SaturationEndpoint.lean:468 NormalityChecker.Phase58SaturationEndpoint.finite_endpoint_of_column_estimates | 29 | -
+GF-514 | phase-58 | paper | docs/registry/GF.toml:9595 | notes/phase58/w1-a1-ternary-union-sol.md | - | 0 | -
+GF-515 | phase-58 | paper | docs/registry/GF.toml:9613 | notes/phase58/w1-b1-log-filter-sol.md | - | 0 | -
+GF-516 | phase-58 | paper | docs/registry/GF.toml:9630 | notes/phase58/w1-d-euler-pi-astra.md | - | 0 | -
+GF-517 | phase-58 | paper | docs/registry/GF.toml:9648 | notes/phase58/w1-w-wildcard-neon.md | - | 0 | -
+GF-518 | phase-59 | lean+paper | docs/registry/GF.toml:9666 | notes/phase59/w1-d-quad-nonmonic-sol.md | NormalityChecker/Phase59NonMonicQuadratic.lean:622 NormalityChecker.Phase59NonMonicQuadratic.irreducible_nonmonic_allRadix_minWeight | 41 | structural/premise+limit+finite
+GF-519 | phase-59 | lean+paper | docs/registry/GF.toml:9725 | notes/phase59/w1-c-subspace-abc-sol.md | NormalityChecker/Phase59AbcRadicals.lean:540 Phase59C1.abc_sqrt_radical_tendsto | 19 | structural/premise
+GF-520 | phase-59 | paper | docs/registry/GF.toml:9762 | notes/phase59/w1-a1-ternary-multicut-sol.md | - | 0 | -
+GF-521 | phase-59 | paper | docs/registry/GF.toml:9779 | notes/phase59/w1-b1-log-short-hits-sol.md | - | 0 | -
+GF-522 | phase-59 | paper | docs/registry/GF.toml:9797 | notes/phase59/w1-e-direct-pie-astra.md | - | 0 | -
+GF-523 | phase-59 | paper | docs/registry/GF.toml:9814 | notes/phase59/w1-w-wildcard-neon.md | - | 0 | -
+GF-524 | phase-60 | lean+paper | docs/registry/GF.toml:9831 | notes/phase60/w1-a-allradix-logpi-sol.md | NormalityChecker/Phase60AllRadixDiscrepancy.lean:44 NormalityChecker.Phase60AllRadixDiscrepancy.exists_radix_approx_of_nonhits | 34 | structural/premise
+GF-525 | phase-60 | lean+paper | docs/registry/GF.toml:9884 | notes/phase60/w1-b1-log-clock-astra.md | NormalityChecker/Phase60Bridges.lean:418 NormalityChecker.Phase60Bridges.nine_shift_covering | 6 | structural/premise+limit+finite
+GF-526 | phase-60 | lean+paper | docs/registry/GF.toml:9909 | notes/phase60/w1-c-phi-ternary-astra.md | NormalityChecker/Phase60Bridges.lean:50 NormalityChecker.Phase60Bridges.companion_floor_carry | 11 | structural/premise
+GF-527 | phase-60 | paper | docs/registry/GF.toml:9938 | notes/phase60/w1-d-gcd-lit-neon.md | - | 0 | -
+GF-528 | phase-60 | paper | docs/registry/GF.toml:9955 | notes/phase60/w1-e-direct-pie-astra.md | - | 0 | -
+GF-529 | phase-60 | lean+paper | docs/registry/GF.toml:9974 | notes/phase60/w1-w-wildcard-neon.md | NormalityChecker/Phase60Bridges.lean:796 NormalityChecker.Phase60Bridges.multiplier_log_contraction_below_threshold | 7 | structural/premise+limit+finite
+GF-530 | phase-61 | lean+paper | docs/registry/GF.toml:9999 | notes/phase61/w1-p1-sharpness-twosided-astra.md | NormalityChecker/Phase61DiscrepancySharpness.lean:223 NormalityChecker.Phase61DiscrepancySharpness.sparseValue_discrepancy_sharpness | 2 | structural/premise+finite
+GF-531 | phase-61 | paper | docs/registry/GF.toml:10021 | notes/phase61/w1-a1-ln2-taylor-sol.md | - | 0 | -
+GF-532 | phase-61 | paper | docs/registry/GF.toml:10039 | notes/phase61/w1-b-phi-ternary-astra.md | - | 0 | -
+GF-533 | phase-61 | paper | docs/registry/GF.toml:10057 | notes/phase61/w1-c-pi-machin-sol.md | - | 0 | -
+GF-534 | phase-61 | paper | docs/registry/GF.toml:10075 | notes/phase61/w1-d1-euler-quad-astra.md | - | 0 | -
+GF-535 | phase-61 | paper | docs/registry/GF.toml:10092 | notes/phase61/w1-w-wildcard-neon.md | - | 0 | -
+GF-536 | phase-62 | lean+paper | docs/registry/GF.toml:10110 | notes/phase62/w1-c1-multibase-limsup-astra.md | NormalityChecker/Phase62MultiBaseDiscrepancy.lean:48 NormalityChecker.Phase62MultiBaseDiscrepancy.radix_gap_mass_of_packed_hits | 25 | structural/premise+limit+finite
+GF-537 | phase-62 | paper | docs/registry/GF.toml:10155 | notes/phase62/w1-a1-ternary-shallow-sol.md | - | 0 | -
+GF-538 | phase-62 | paper | docs/registry/GF.toml:10172 | notes/phase62/w1-b1-ln2-pairs-sol.md | - | 0 | -
+GF-539 | phase-62 | paper | docs/registry/GF.toml:10190 | notes/phase62/w1-d2-quad-gate-astra.md | - | 0 | -
+GF-540 | phase-62 | paper | docs/registry/GF.toml:10207 | notes/phase62/w1-d1-pi-euler-sol.md | - | 0 | -
+GF-541 | phase-62 | paper | docs/registry/GF.toml:10224 | notes/phase62/w1-e-wildcard-neon.md | - | 0 | -
+GF-542 | phase-63 | lean+paper | docs/registry/GF.toml:10242 | notes/phase63/w1-a1-quad-transport-sol.md | NormalityChecker/Phase63QuadraticOvershoot.lean:298 NormalityChecker.Phase63QuadraticOvershoot.reciprocal_transposition | 14 | structural/premise+finite
+GF-543 | phase-63 | lean+paper | docs/registry/GF.toml:10275 | notes/phase63/w1-g-doubling-window-sol.md | NormalityChecker/Phase63DoublingWindowDiscrepancy.lean:42 NormalityChecker.Phase63DoublingWindowDiscrepancy.windowDisc_eq_sampleDisc | 41 | structural/finite
+GF-544 | phase-63 | paper | docs/registry/GF.toml:10334 | notes/phase63/w1-f-multibase-rate-astra.md | - | 0 | -
+GF-545 | phase-63 | paper | docs/registry/GF.toml:10353 | notes/phase63/w1-b1-ln2-heads-sol.md | - | 0 | -
+GF-546 | phase-63 | paper | docs/registry/GF.toml:10370 | notes/phase63/w1-w-wildcard-neon.md | - | 0 | -
+GF-547 | phase-64 | lean | docs/registry/GF.toml:10388 | notes/phase64/w1-e1-decimal-e-opus.md | NormalityChecker/Phase64DecimalEuler.lean:1365 NormalityChecker.Phase64DecimalEuler.euler_decimal_window_has_transition | 13 | -
+GF-548 | phase-64 | lean | docs/registry/GF.toml:10419 | notes/phase64/w1-q2-ordinary-quad-sol.md | NormalityChecker/Phase64MonicQuadraticAndWindows.lean:63 NormalityChecker.Phase64MonicQuadraticAndWindows.monic_quadratic_binaryOnes_overshoot_quarter | 13 | -
+GF-549 | phase-64 | lean+paper | docs/registry/GF.toml:10452 | notes/phase64/w1-w-parity-opus.md | NormalityChecker/Phase64ParityThreshold.lean:520 NormalityChecker.Phase64ParityThreshold.parity_threshold_upper | 18 | structural/construction+limit+finite
+GF-550 | phase-64 | paper | docs/registry/GF.toml:10488 | notes/phase64/w1-e2-euler-allbases-astra.md | - | 0 | -
+GF-551 | phase-64 | paper | docs/registry/GF.toml:10505 | notes/phase64/w1-q1-reflected-quad-astra.md | - | 0 | -
+GF-552 | phase-64 | paper | docs/registry/GF.toml:10522 | notes/phase64/w1-lp-ln2-pi-opus.md | - | 0 | -
+GF-553 | phase-64 | paper | docs/registry/GF.toml:10540 | notes/phase64/w1-m-multibase-neon.md | - | 0 | -
+GF-554 | phase-64 | paper | docs/registry/GF.toml:10559 | notes/phase64/w1-wc-wildcard-neon.md | - | 0 | -
+GF-555 | phase-64 | paper | docs/registry/GF.toml:10576 | notes/phase64/add1-abc-composition-opus.md | - | 0 | -
+GF-556 | phase-65 | lean | docs/registry/GF.toml:10594 | notes/phase65/w1-e1-decimal-effective-opus.md | NormalityChecker/Phase65DecimalEulerEffective.lean:87 NormalityChecker.Phase65DecimalEulerEffective.pade_lattice_half_integer_sharp | 7 | -
+GF-557 | phase-65 | lean+paper | docs/registry/GF.toml:10620 | notes/phase65/w1-h-higher-degree-sol.md | NormalityChecker/Phase65HigherDegreeCarry.lean:147 NormalityChecker.Phase65HigherDegreeCarry.reduced_excess_interval | 8 | structural/premise+finite
+GF-558 | phase-65 | lean+paper | docs/registry/GF.toml:10646 | notes/phase65/w1-w-sharp-parity-opus.md | NormalityChecker/Phase65SharpParity.lean:203 NormalityChecker.Phase65SharpParity.excess_pos_and_lower | 7 | structural/premise+limit+finite
+GF-559 | phase-65 | lean+paper | docs/registry/GF.toml:10672 | notes/phase65/w1-e2-euler-lags-astra.md | NormalityChecker/Phase65EulerVariableLags.lean:50 NormalityChecker.Phase65EulerVariableLags.evenDen_linear | 8 | structural/premise+finite
+GF-560 | phase-65 | lean | docs/registry/GF.toml:10699 | notes/phase65/w1-add-schanuel-joint-opus.md | NormalityChecker/Phase65JointDigits.lean:568 NormalityChecker.Phase65JointDigits.recurrent_affFull | 14 | -
+GF-561 | phase-65 | paper | docs/registry/GF.toml:10732 | notes/phase65/w1-e2-euler-lags-astra.md | - | 0 | -
+GF-562 | phase-65 | paper | docs/registry/GF.toml:10749 | notes/phase65/w1-q1-reflected-quad-opus.md | - | 0 | -
+GF-563 | phase-65 | paper | docs/registry/GF.toml:10766 | notes/phase65/w1-lp-ln2-pi-neon.md | - | 0 | -
+GF-564 | phase-65 | paper | docs/registry/GF.toml:10784 | notes/phase65/w1-x-wildcard-opus.md | - | 0 | -
+GF-565 | phase-69 | paper | docs/registry/GF.toml:10801 | reviews/phase69/Windows/README.md | - | 0 | -
+GF-566 | phase-69 | paper | docs/registry/GF.toml:10815 | reviews/phase69/Euler/README.md | - | 0 | -
+GF-567 | phase-70 | lean | docs/registry/GF.toml:10830 | notes/phase70/README.md | NormalityChecker/Phase70Pairs.lean:636 NormalityChecker.Phase70Pairs.pair_bound | 9 | -
+GF-568 | phase-70 | lean | docs/registry/GF.toml:10844 | notes/phase70/README.md | NormalityChecker/Phase70Odd.lean:454 NormalityChecker.Phase70Odd.odd_core | 2 | -
+GF-569 | phase-70 | lean | docs/registry/GF.toml:10858 | notes/phase70/README.md | NormalityChecker/Phase70Cosine.lean:60 NormalityChecker.Phase70Cosine.trit_eq_floor_sub | 5 | -
+GF-570 | phase-70 | paper | docs/registry/GF.toml:10872 | notes/phase70/Quadratic.md | - | 0 | -
+GF-571 | phase-71 | lean | docs/registry/GF.toml:10887 | notes/phase71/Pell/README.md | NormalityChecker/Phase71Pell.lean:610 NormalityChecker.Phase71Pell.pell_trit_reader | 7 | -
+GF-572 | phase-71 | lean | docs/registry/GF.toml:10902 | notes/phase71/Blocks.md | NormalityChecker/Phase71Blocks.lean:540 NormalityChecker.Phase71Blocks.rows_count | 8 | -
+GF-573 | phase-71 | paper | docs/registry/GF.toml:10917 | notes/phase71/Projection.md | - | 0 | -
+GF-574 | phase-71 | paper | docs/registry/GF.toml:10932 | notes/phase71/Pell/Separation.md | - | 0 | -
+GF-575 | phase-71 | paper | docs/registry/GF.toml:10948 | notes/phase71/Euler/README.md | - | 0 | -
+GF-576 | phase-72 | lean | docs/registry/GF.toml:10963 | notes/phase72/Quadratic.md | NormalityChecker/Phase72Parity.lean:195 NormalityChecker.Phase72Parity.earlier_floor | 9 | -
+GF-577 | phase-72 | lean | docs/registry/GF.toml:10977 | notes/phase72/Quadratic.md | NormalityChecker/Phase72Sine.lean:329 NormalityChecker.Phase72Sine.sine_block | 7 | -
+GF-578 | phase-72 | paper | docs/registry/GF.toml:10991 | notes/phase72/Defect.md | - | 0 | -
+GF-579 | phase-72 | paper | docs/registry/GF.toml:11005 | notes/phase72/Quadratic.md | - | 0 | -
+GF-580 | phase-73 | lean | docs/registry/GF.toml:11019 | notes/phase73/Results.md | NormalityChecker/Phase73Transfer.lean:78 NormalityChecker.Phase73Transfer.transfer | 3 | -
+GF-581 | phase-73 | lean+paper | docs/registry/GF.toml:11033 | notes/phase73/Results.md | NormalityChecker/Phase73Finite.lean:166 NormalityChecker.Phase73Transfer.rational_graph_bound | 4 | structural/finite
+GF-582 | phase-74 | lean | docs/registry/GF.toml:11049 | notes/phase74/Results.md | NormalityChecker/Phase74Blind.lean:326 NormalityChecker.Phase74Blind.main | 4 | -
+GF-583 | phase-74 | lean | docs/registry/GF.toml:11064 | notes/phase74/Results.md | NormalityChecker/Phase74Pair.lean:421 NormalityChecker.Phase74Pair.recurrence | 6 | -
+GF-584 | phase-74 | lean | docs/registry/GF.toml:11078 | notes/phase74/Results.md | NormalityChecker/Phase74Allocation.lean:509 NormalityChecker.Phase74Allocation.recurrent_iff | 4 | -
+GF-585 | phase-75 | lean | docs/registry/GF.toml:11092 | notes/phase75/Products.md | NormalityChecker/Phase75Product.lean:364 NormalityChecker.Phase75Product.ratio_test | 5 | -
+GF-586 | phase-77 | lean | docs/registry/GF.toml:11106 | notes/phase77/Results.md | NormalityChecker/Phase77Tag.lean:666 NormalityChecker.Phase77Tag.switch_half_iff | 4 | -
+GF-587 | phase-77 | lean | docs/registry/GF.toml:11120 | notes/phase77/Results.md | NormalityChecker/Phase77Original.lean:57 NormalityChecker.Phase77Original.direct | 7 | -
+GF-588 | phase-78 | paper | docs/registry/GF.toml:11134 | notes/phase78/Pell/README.md | - | 0 | -
+GF-589 | phase-78 | lean+paper | docs/registry/GF.toml:11151 | notes/phase78/Multipliers/README.md | NormalityChecker/Phase78Multipliers.lean:63 NormalityChecker.Phase78Multipliers.common_cut | 8 | structural/construction+finite
+GF-590 | phase-78 | lean+paper | docs/registry/GF.toml:11168 | notes/phase78/Primes/README.md | NormalityChecker/Phase78PrimeBlocks.lean:99 NormalityChecker.Phase78PrimeBlocks.blockVal_dichotomy | 5 | structural/limit+finite
+GF-591 | phase-78 | lean+paper | docs/registry/GF.toml:11185 | notes/phase78/Primes/README.md | NormalityChecker/Phase78PrimeBlocks.lean:455 NormalityChecker.Phase78PrimeBlocks.finite_shifted_carry_lt_inv_base | 3 | structural/limit+finite
+GF-592 | phase-79 | paper | docs/registry/GF.toml:11202 | notes/phase79/Pell/README.md | - | 0 | -
+GF-593 | phase-79 | lean+paper | docs/registry/GF.toml:11217 | notes/phase79/Tails/README.md | NormalityChecker/Phase79TailsTransfer.lean:31 NormalityChecker.Phase79TailsTransfer.boundary_telescope | 12 | structural/premise+limit+finite
+GF-594 | phase-79 | paper | docs/registry/GF.toml:11235 | notes/phase79/Bases/README.md | - | 0 | -
+GF-595 | phase-80 | lean+paper | docs/registry/GF.toml:11251 | notes/phase80/Primes/README.md | NormalityChecker/Phase80PrimeOrder.lean:64 NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime | 5 | structural/finite
+GF-596 | phase-80 | lean+paper | docs/registry/GF.toml:11269 | notes/phase80/Primes/README.md | NormalityChecker/Phase80PrimeOrder.lean:268 NormalityChecker.Phase80PrimeOrder.monotone_intervals_uncovered_card_eq | 1 | structural/premise+limit
+GF-597 | phase-80 | paper | docs/registry/GF.toml:11287 | notes/phase80/Bases/README.md | - | 0 | -
+GF-598 | phase-80 | paper | docs/registry/GF.toml:11304 | notes/phase80/Bases/README.md | - | 0 | -
+GF-599 | phase-80 | paper | docs/registry/GF.toml:11321 | notes/phase80/Analytic/README.md | - | 0 | -
+GF-600 | phase-81 | lean+paper | docs/registry/GF.toml:11337 | notes/phase81/Primes/README.md | NormalityChecker/Phase80PrimeOrder.lean:64 NormalityChecker.Phase80PrimeOrder.shiftedContinuingSum_den_eq_prod_coprime | 5 | structural/finite
+GF-601 | phase-81 | lean+paper | docs/registry/GF.toml:11355 | notes/phase81/Joint/README.md | NormalityChecker/Phase81JointTails.lean:26 NormalityChecker.Phase81JointTails.finite_projection_of_scaled_constant | 1 | structural/finite
+GF-602 | phase-81 | lean+paper | docs/registry/GF.toml:11373 | notes/phase81/Joint/README.md | NormalityChecker/Phase81JointTails.lean:39 NormalityChecker.Phase81JointTails.ternary_loss_telescope | 3 | structural/limit+finite
+GF-603 | phase-81 | paper | docs/registry/GF.toml:11391 | notes/phase81/Bases/README.md | - | 0 | -
+GF-604 | phase-81 | lean+paper | docs/registry/GF.toml:11408 | notes/phase81/Analytic/README.md | NormalityChecker/Phase81AnalyticDeform.lean:48 NormalityChecker.Phase81AnalyticDeform.oddDoubleFactorial_pos | 9 | structural/construction+limit+finite
+GF-605 | phase-82 | paper | docs/registry/GF.toml:11427 | notes/phase82/Joint/README.md | - | 0 | -
+GF-606 | phase-82 | paper | docs/registry/GF.toml:11444 | notes/phase82/Joint/README.md | - | 0 | -
+GF-607 | phase-82 | paper | docs/registry/GF.toml:11461 | notes/phase82/Primes/README.md | - | 0 | -
+GF-608 | phase-82 | paper | docs/registry/GF.toml:11478 | notes/phase82/Bases/README.md | - | 0 | -
+GF-609 | phase-82 | paper | docs/registry/GF.toml:11495 | notes/phase82/Analytic/README.md | - | 0 | -
+GF-610 | phase-83 | paper | docs/registry/GF.toml:11512 | notes/phase83/Joint/README.md | - | 0 | -
+GF-611 | phase-83 | paper | docs/registry/GF.toml:11529 | notes/phase83/Joint/README.md | - | 0 | -
+GF-612 | phase-83 | paper | docs/registry/GF.toml:11546 | notes/phase83/Primes/README.md | - | 0 | -
+GF-613 | phase-83 | paper | docs/registry/GF.toml:11563 | notes/phase83/Arithmetic/README.md | - | 0 | -
+GF-614 | phase-84 | paper | docs/registry/GF.toml:11580 | notes/phase84/Stoneham/README.md | - | 0 | -
+GF-615 | phase-84 | paper | docs/registry/GF.toml:11597 | notes/phase84/Primes/README.md | - | 0 | -
+GF-616 | phase-87 | paper | docs/registry/GF.toml:11614 | notes/phase87/Natural/README.md | - | 0 | -
+GF-617 | phase-87 | lean | docs/registry/GF.toml:11630 | notes/phase87/Reciprocal/Lean.md | NormalityChecker/Phase87ReciprocalFinite.lean:104 NormalityChecker.Phase87Reciprocal.nonwrapping | 3 | -
+GF-618 | phase-87 | computation | docs/registry/GF.toml:11647 | notes/phase87/Natural/README.md | - | 0 | -
+GF-619 | phase-87 | paper | docs/registry/GF.toml:11663 | notes/phase87/Natural/Arcs.md | - | 0 | -
+GF-620 | phase-87 | paper | docs/registry/GF.toml:11679 | notes/phase87/Reciprocal/README.md | - | 0 | -
+GF-621 | phase-87 | lean | docs/registry/GF.toml:11695 | notes/phase87/Reciprocal/Lean.md | NormalityChecker/Phase87ReciprocalPools.lean:112 NormalityChecker.Phase87Reciprocal.Pools.noAtoms_iff | 7 | -
+GF-622 | phase-87 | lean+paper | docs/registry/GF.toml:11711 | notes/phase87/Reciprocal/README.md | NormalityChecker/Phase87ReciprocalPrimes.lean:125 NormalityChecker.Phase87Reciprocal.decimal_six | 5 | structural/other
+GF-623 | phase-87 | paper | docs/registry/GF.toml:11728 | notes/phase87/Reciprocal/Construction.md | - | 0 | -
+GF-624 | phase-87 | paper | docs/registry/GF.toml:11744 | notes/phase87/Reciprocal/Perfect.md | - | 0 | -
+GF-625 | phase-88 | paper | docs/registry/GF.toml:11760 | notes/phase88/Interpolation/README.md | - | 0 | -
+GF-626 | phase-88 | paper | docs/registry/GF.toml:11776 | notes/phase88/Interpolation/Packing.md | - | 0 | -
+GF-627 | phase-88 | computation | docs/registry/GF.toml:11792 | notes/phase88/Natural/README.md | - | 0 | -
+GF-628 | phase-88 | paper | docs/registry/GF.toml:11808 | notes/phase88/Natural/Stabilization.md | - | 0 | -
+GF-629 | phase-88 | paper | docs/registry/GF.toml:11824 | notes/phase88/Natural/Avoidance.md | - | 0 | -
+GF-630 | phase-89 | paper | docs/registry/GF.toml:11840 | notes/phase89/Transitions/README.md | - | 0 | -
+GF-631 | phase-89 | lean | docs/registry/GF.toml:11855 | notes/phase89/Sparse/Lean.md | NormalityChecker/Phase89SparseDistance.lean:229 NormalityChecker.Phase89Sparse.not_near_of_sparse_window | 4 | -
+GF-632 | phase-89 | lean+paper | docs/registry/GF.toml:11871 | notes/phase89/Sparse/README.md | NormalityChecker/Phase89SparseDistance.lean:229 NormalityChecker.Phase89Sparse.not_near_of_sparse_window | 1 | structural/construction
+GF-633 | phase-89 | paper | docs/registry/GF.toml:11889 | notes/phase89/Sparse/Backgrounds.md | - | 0 | -
+GF-634 | phase-89 | paper | docs/registry/GF.toml:11905 | notes/phase89/Sparse/Backgrounds.md | - | 0 | -
+GF-635 | phase-89 | paper | docs/registry/GF.toml:11921 | notes/phase89/Persistence/README.md | - | 0 | -
+GF-636 | phase-89 | lean | docs/registry/GF.toml:11936 | notes/phase89/Certificates/Lean.md | NormalityChecker/Phase89Persistence.lean:170 NormalityChecker.Phase89Persistence.all_prefix_persistence | 6 | -
+GF-637 | phase-89 | lean | docs/registry/GF.toml:11952 | notes/phase89/Certificates/Lean.md | NormalityChecker/Phase89Certificate.lean:117 NormalityChecker.Phase89Persistence.excess_slope_from_171 | 4 | -
+GF-638 | phase-89 | paper | docs/registry/GF.toml:11969 | notes/phase89/Persistence/Champernowne.md | - | 0 | -
+GF-639 | phase-89 | paper | docs/registry/GF.toml:11985 | notes/phase89/Persistence/Profile.md | - | 0 | -
+GF-640 | phase-89 | paper | docs/registry/GF.toml:12001 | notes/phase89/Persistence/Profile.md | - | 0 | -
+GF-641 | phase-89 | paper | docs/registry/GF.toml:12017 | notes/phase89/Analytic/README.md | - | 0 | -
+GF-642 | phase-89 | paper | docs/registry/GF.toml:12033 | notes/phase89/CrossBase/README.md | - | 0 | -
+GF-643 | phase-89 | paper | docs/registry/GF.toml:12048 | notes/phase89/Natural/README.md | - | 0 | -
+GF-644 | phase-89 | computation | docs/registry/GF.toml:12064 | notes/phase89/Certificates/README.md | - | 0 | -
+GF-645 | phase-90 | paper | docs/registry/GF.toml:12079 | notes/phase90/Profile/README.md | - | 0 | -
+GF-646 | phase-90 | lean | docs/registry/GF.toml:12097 | notes/phase90/Extremizers/README.md | NormalityChecker/Phase90Profile.lean:362 NormalityChecker.Phase90Profile.enclosure | 5 | -
+GF-647 | phase-90 | paper | docs/registry/GF.toml:12115 | notes/phase90/Extremizers/README.md | - | 0 | -
+GF-648 | phase-90 | paper | docs/registry/GF.toml:12132 | notes/phase90/Logarithms/README.md | - | 0 | -
+GF-649 | phase-90 | paper | docs/registry/GF.toml:12148 | notes/phase90/Natural/README.md | - | 0 | -
+GF-650 | phase-91 | paper | docs/registry/GF.toml:12165 | notes/phase91/Binary/README.md | - | 0 | -
+GF-651 | phase-91 | lean+paper | docs/registry/GF.toml:12181 | notes/phase91/Collatz/Core/README.md | NormalityChecker/Phase91CollatzCut.lean:134 NormalityChecker.Phase91CollatzCut.shortcutTIter_lift | 6 | structural/premise+construction+limit+finite
+GF-652 | phase-91 | paper | docs/registry/GF.toml:12197 | notes/phase91/Collatz/Primes/README.md | - | 0 | -
+GF-653 | phase-91 | paper | docs/registry/GF.toml:12214 | notes/phase91/Collatz/Edits/README.md | - | 0 | -
+GF-654 | phase-91 | paper | docs/registry/GF.toml:12231 | notes/phase91/Distance/README.md | - | 0 | -
+GF-655 | phase-91 | paper | docs/registry/GF.toml:12248 | notes/phase91/Transducers/README.md | - | 0 | -
+GF-656 | phase-91 | paper | docs/registry/GF.toml:12264 | notes/phase91/Ternary/README.md | - | 0 | -
+GF-657 | phase-92 | lean+paper | docs/registry/GF.toml:12282 | notes/phase92/Converse/README.md | NormalityChecker/Phase92Converse.lean:27 NormalityChecker.Phase92Converse.select_descendant | 3 | structural/construction+finite
+GF-658 | phase-92 | paper | docs/registry/GF.toml:12299 | notes/phase92/Rates/README.md | - | 0 | -
+GF-659 | phase-92 | paper | docs/registry/GF.toml:12316 | notes/phase92/Partners/README.md | - | 0 | -
+GF-660 | phase-92 | paper | docs/registry/GF.toml:12332 | notes/phase92/Radices/README.md | - | 0 | -
+GF-661 | phase-92 | paper | docs/registry/GF.toml:12349 | notes/phase92/Binary/README.md | - | 0 | -
+GF-662 | phase-92 | paper | docs/registry/GF.toml:12365 | notes/phase92/Continuing/README.md | - | 0 | -
+GF-663 | phase-93 | paper | docs/registry/GF.toml:12381 | notes/phase93/Frontier/README.md | - | 0 | -
+GF-664 | phase-93 | paper | docs/registry/GF.toml:12397 | notes/phase93/Effective/README.md | - | 0 | -
+GF-665 | phase-93 | paper | docs/registry/GF.toml:12414 | notes/phase93/Images/README.md | - | 0 | -
+GF-666 | phase-93 | lean+paper | docs/registry/GF.toml:12429 | notes/phase93/Geometry/README.md | NormalityChecker/Phase93RangeCore.lean:1518 NormalityChecker.Phase93Range.absoluteNormal_iff_persistentExtremeBaseRange | 10 | statement
+GF-667 | phase-93 | paper | docs/registry/GF.toml:12457 | notes/phase93/Applications/README.md | - | 0 | -
+GF-668 | phase-93 | paper | docs/registry/GF.toml:12472 | notes/phase93/Coupled/README.md | - | 0 | -
+GF-669 | phase-93 | paper | docs/registry/GF.toml:12488 | notes/phase93/Encoding/AllBase/README.md | - | 0 | -
+GF-670 | phase-93 | paper | docs/registry/GF.toml:12505 | notes/phase93/Encoding/Individual/README.md | - | 0 | -
+GF-671 | phase-93 | paper | docs/registry/GF.toml:12521 | notes/phase93/Encoding/Sparse/README.md | - | 0 | -
+GF-672 | phase-93 | paper | docs/registry/GF.toml:12537 | notes/phase93/Primes/README.md | - | 0 | -
+GF-673 | phase-93 | paper | docs/registry/GF.toml:12553 | notes/phase93/Binary/README.md | - | 0 | -
+GF-674 | phase-94 | lean+paper | docs/registry/GF.toml:12569 | notes/phase94/Fourier/Lower/README.md | NormalityChecker/Phase94FourierLower.lean:195 NormalityChecker.Phase94Fourier.zero_row_of_bounded_radix_sum | 10 | statement
+GF-675 | phase-94 | paper | docs/registry/GF.toml:12597 | notes/phase94/Fourier/Boundary/README.md | - | 0 | -
+GF-676 | phase-94 | paper | docs/registry/GF.toml:12613 | notes/phase94/Typicality/README.md | - | 0 | -
+GF-677 | phase-94 | paper | docs/registry/GF.toml:12630 | notes/phase94/Structure/README.md | - | 0 | -
+GF-678 | phase-94 | paper | docs/registry/GF.toml:12646 | notes/phase94/FirstFailure/README.md | - | 0 | -
+GF-679 | phase-94 | paper | docs/registry/GF.toml:12663 | notes/phase94/Periods/README.md | - | 0 | -
+GF-680 | phase-94 | lean+paper | docs/registry/GF.toml:12679 | notes/phase94/Periods/README.md | NormalityChecker/Phase94FourierRange.lean:2537 NormalityChecker.Phase94Fourier.two_matching_digits_diff_equal | 3 | statement
+GF-681 | phase-94 | paper | docs/registry/GF.toml:12700 | notes/phase94/Coupled/README.md | - | 0 | -
+GF-682 | phase-94 | paper | docs/registry/GF.toml:12716 | notes/phase94/Binary/README.md | - | 0 | -
+GF-683 | phase-94 | paper | docs/registry/GF.toml:12732 | notes/phase94/Primes/README.md | - | 0 | -
+GF-684 | phase-95 | lean+paper | docs/registry/GF.toml:12748 | notes/phase95/Index/README.md | NormalityChecker/Phase95OrderIndex.lean:637 NormalityChecker.Phase95Order.oriented_near_pair_leading_bounds | 8 | statement
+GF-685 | phase-95 | lean+paper | docs/registry/GF.toml:12774 | notes/phase95/Order/README.md | NormalityChecker/Phase95Scheduler.lean:663 NormalityChecker.Phase95Order.singlePolySched_master | 4 | statement
+GF-686 | phase-95 | paper | docs/registry/GF.toml:12796 | notes/phase95/Order/Effective/README.md | - | 0 | -
+GF-687 | phase-95 | lean+paper | docs/registry/GF.toml:12812 | notes/phase95/Hidden/README.md | NormalityChecker/Phase95Scheduler.lean:1414 NormalityChecker.Phase95Order.laurent_support_equiv_int | 6 | statement
+GF-688 | phase-95 | paper | docs/registry/GF.toml:12836 | notes/phase95/Hidden/Extensions/README.md | - | 0 | -
+GF-689 | phase-95 | paper | docs/registry/GF.toml:12853 | notes/phase95/Critical/README.md | - | 0 | -
+GF-690 | phase-95 | paper | docs/registry/GF.toml:12869 | notes/phase95/Fluctuations/README.md | - | 0 | -
+GF-691 | phase-95 | paper | docs/registry/GF.toml:12886 | notes/phase95/Coupled/README.md | - | 0 | -
+GF-692 | phase-95 | paper | docs/registry/GF.toml:12902 | notes/phase95/Binary/README.md | - | 0 | -
+GF-693 | phase-95 | paper | docs/registry/GF.toml:12918 | notes/phase95/Periods/README.md | - | 0 | -
+GF-694 | phase-96 | lean+paper | docs/registry/GF.toml:12934 | notes/phase96/Description/README.md | NormalityChecker/Phase96DescriptionCost.lean:1481 NormalityChecker.Phase96Cost.ae_subexponential_plain_and_timed_descCost_lower_law | 4 | statement
+GF-695 | phase-96 | lean+paper | docs/registry/GF.toml:12953 | notes/phase96/Resources/README.md | NormalityChecker/Phase96SlotScheduler.lean:880 NormalityChecker.Phase96Cost.slotRepairedOrder_master | 4 | statement
+GF-696 | phase-96 | paper | docs/registry/GF.toml:12972 | notes/phase96/Resources/README.md | - | 0 | -
+GF-697 | phase-96 | lean+paper | docs/registry/GF.toml:12989 | notes/phase96/BinarySearch/README.md | NormalityChecker/Phase96SlotScheduler.lean:1965 NormalityChecker.Phase96Cost.streamLocalPerm_master | 3 | statement
+GF-698 | phase-96 | paper | docs/registry/GF.toml:13007 | notes/phase96/NativeSources/README.md | - | 0 | -
+GF-699 | phase-96 | paper | docs/registry/GF.toml:13025 | notes/phase96/Saturation/README.md | - | 0 | -
+GF-700 | phase-96 | paper | docs/registry/GF.toml:13042 | notes/phase96/Fluctuations/README.md | - | 0 | -
+GF-701 | phase-96 | paper | docs/registry/GF.toml:13059 | notes/phase96/Coupled/README.md | - | 0 | -
+GF-702 | phase-96 | paper | docs/registry/GF.toml:13076 | notes/phase96/BinaryProfile/README.md | - | 0 | -
+GF-703 | phase-97 | lean+paper | docs/registry/GF.toml:13093 | notes/phase97/ThreeRates/README.md | NormalityChecker/Phase97DepthBounds.lean:51 NormalityChecker.Phase97Depth.constrained_sandwich | 7 | statement
+GF-704 | phase-97 | lean+paper | docs/registry/GF.toml:13112 | notes/phase97/Depth/README.md | NormalityChecker/Phase97DepthBounds.lean:63 NormalityChecker.Phase97Depth.antitone_cap | 8 | statement
+GF-705 | phase-97 | lean+paper | docs/registry/GF.toml:13131 | notes/phase97/Complexity/README.md | NormalityChecker/Phase97Complexity.lean:98 NormalityChecker.Phase97Complexity.abs_seqDiscrepancy_sub_le_two_mul_of_circleDist | 10 | statement
+GF-706 | phase-97 | lean+paper | docs/registry/GF.toml:13150 | notes/phase97/PrefixGame/README.md | NormalityChecker/Phase97DepthBounds.lean:252 NormalityChecker.Phase97Depth.kl_integral | 7 | statement
+GF-707 | phase-97 | paper | docs/registry/GF.toml:13167 | notes/phase97/Fluctuations/README.md | - | 0 | -
+GF-708 | phase-97 | paper | docs/registry/GF.toml:13184 | notes/phase97/NativeSearch/README.md | - | 0 | -
+GF-709 | phase-97 | paper | docs/registry/GF.toml:13201 | notes/phase97/Coupled/README.md | - | 0 | -
+GF-710 | phase-97 | paper | docs/registry/GF.toml:13218 | notes/phase97/Structural/README.md | - | 0 | -
+GF-711 | phase-97 | paper | docs/registry/GF.toml:13235 | notes/phase97/Structural/README.md | - | 0 | -
+LS-01 | checkpoint-11 | lean | docs/registry/LS.toml:14 | notes/unsigned-finite-support.md | NormalityChecker/UnsignedNormality.lean:198 NormalityChecker.LocalizedSupport.unsigned_discrepancy_limit | 4 | -
+LS-02 | checkpoint-11 | lean | docs/registry/LS.toml:52 | notes/higher-order-joint.md | NormalityChecker/HigherOrderPrefix.lean:370 NormalityChecker.LocalizedSupport.jointOrder_density_tendsTo_discrepancy | 7 | -
+LS-03 | checkpoint-11 | lean | docs/registry/LS.toml:107 | notes/unsigned-finite-support.md#from-prime-residues-to-a-measurable-function | NormalityChecker/UnsignedNormality.lean:120 NormalityChecker.LocalizedSupport.unsigned_persistent_null | 3 | -
+LS-04 | checkpoint-6 | lean | docs/registry/LS.toml:142 | notes/mixed-localized-logarithms.md | NormalityChecker/LocalizedDiscrepancy.lean:266 NormalityChecker.Localized.discrepancy_rate | 5 | -
+LS-05 | checkpoint-8 | lean | docs/registry/LS.toml:185 | notes/polynomial-certificates.md#why-signed-orders-survive-together | NormalityChecker/RationalWeights.lean:72 NormalityChecker.Localized.Composite.Generators.mixed_rational_normal | 5 | -
+LS-06 | checkpoint-11 | paper | docs/registry/LS.toml:224 | notes/fixed-depth-question.md#one-cofactor-prime-and-all-periodic-weights | - | 0 | -
+LS-07 | checkpoint-11 | paper | docs/registry/LS.toml:246 | notes/fixed-depth-question.md#arbitrarily-many-cofactor-primes-at-large-order | - | 0 | -
+LS-08 | checkpoint-10 | lean | docs/registry/LS.toml:265 | notes/joint-persistent.md#higher-orders-and-the-lower-order-residues-paper-proof | NormalityChecker/JointPersistent.lean:378 NormalityChecker.LocalizedSupport.order_two_deep_counterexample | 1 | -
+LS-09 | phase-13 | lean | docs/registry/LS.toml:289 | notes/phase13/localized-joint.md | NormalityChecker/LocalizedJoint.lean:167 NormalityChecker.LocalizedSupport.distinct_orders_checked | 3 | -
+LS-10 | phase-13 | lean | docs/registry/LS.toml:318 | notes/phase13/localized-joint.md#what-can-be-computed-in-certificate-depth | NormalityChecker/LocalizedCertificateModulus.lean:44 NormalityChecker.LocalizedSupport.certificateModulus_spec | 2 | -
+LS-11 | phase-74 | lean | docs/registry/LS.toml:346 | notes/phase74/Results.md | NormalityChecker/Phase74Bessel.lean:595 NormalityChecker.Phase74Bessel.B2 | 2 | -
+LS-12 | phase-75 | lean | docs/registry/LS.toml:361 | notes/phase75/Results.md | NormalityChecker/Phase75Normal.lean:27 NormalityChecker.Phase75Normal.all_words | 4 | -
+LS-13 | phase-75 | lean | docs/registry/LS.toml:375 | notes/phase75/Results.md | NormalityChecker/Phase75Diagonal.lean:60 NormalityChecker.Phase75Diagonal.exact_split | 3 | -
+LS-14 | phase-75 | paper | docs/registry/LS.toml:389 | notes/phase75/Results.md | - | 0 | -
+LS-15 | phase-76 | lean | docs/registry/LS.toml:402 | notes/phase76/Results.md | NormalityChecker/Phase76Union.lean:64 NormalityChecker.Phase76Union.all_unions | 4 | -
+LS-16 | phase-76 | lean | docs/registry/LS.toml:417 | notes/phase76/Results.md | NormalityChecker/Phase76Thin.lean:20 NormalityChecker.Phase76Thin.finite_forms | 2 | -
+LS-17 | phase-76 | lean | docs/registry/LS.toml:431 | notes/phase76/Results.md | NormalityChecker/Phase76Avoid.lean:83 NormalityChecker.Phase76Avoid.avoid | 3 | -
+LS-18 | phase-76 | lean | docs/registry/LS.toml:445 | notes/phase76/Results.md | NormalityChecker/Phase76Adversary.lean:345 NormalityChecker.Phase76Adversary.bounded_gap_refutes_goalA | 3 | -
+LS-19 | phase-77 | lean | docs/registry/LS.toml:459 | notes/phase77/Results.md | NormalityChecker/Phase77Repair.lean:389 NormalityChecker.Phase77Repair.repair | 4 | -
+LS-20 | phase-77 | lean | docs/registry/LS.toml:474 | notes/phase77/Results.md | NormalityChecker/Phase77Exchange.lean:293 NormalityChecker.Phase77Exchange.conditional_allMatch | 4 | -
+LS-21 | phase-78 | paper | docs/registry/LS.toml:488 | notes/phase78/Partitions/README.md | - | 0 | -
+LS-22 | phase-78 | paper | docs/registry/LS.toml:503 | notes/phase78/Partitions/README.md | - | 0 | -
+LS-23 | phase-79 | lean+paper | docs/registry/LS.toml:518 | notes/phase79/Selection/README.md | NormalityChecker/Phase79GridRuns.lean:44 NormalityChecker.Phase79GridRuns.digit_zero_of_grid | 8 | structural/construction+limit+finite
+LS-24 | phase-79 | lean+paper | docs/registry/LS.toml:536 | notes/phase79/Selection/README.md | NormalityChecker/Phase79GridRuns.lean:129 NormalityChecker.Phase79GridRuns.phase_add_bound | 8 | structural/construction+limit+finite
+LS-25 | phase-80 | lean+paper | docs/registry/LS.toml:554 | notes/phase80/Selector/README.md | NormalityChecker/Phase80SelectorWindow.lean:48 NormalityChecker.Phase80SelectorWindow.upperCut_sub_three_mul | 8 | structural/construction+limit+finite
+LS-26 | phase-80 | lean+paper | docs/registry/LS.toml:572 | notes/phase80/Selector/README.md | NormalityChecker/Phase80SelectorWindow.lean:422 NormalityChecker.Phase80SelectorWindow.windowBase_step | 5 | structural/construction+finite
+LS-27 | phase-80 | paper | docs/registry/LS.toml:590 | notes/phase80/Costs/README.md | - | 0 | -
+LS-28 | phase-81 | lean+paper | docs/registry/LS.toml:607 | notes/phase81/Selector/README.md | NormalityChecker/Phase81BlockPartitions.lean:451 NormalityChecker.Phase81BlockPartitions.slot_partition | 4 | structural/premise+finite
+LS-29 | phase-81 | lean+paper | docs/registry/LS.toml:625 | notes/phase81/Partitions/README.md | NormalityChecker/Phase81BlockPartitions.lean:54 NormalityChecker.Phase81BlockPartitions.normSq_sum_eq_sum_sum | 11 | structural/premise+construction+finite
+LS-30 | phase-82 | lean+paper | docs/registry/LS.toml:644 | notes/phase82/Independence/README.md | NormalityChecker/Phase82Extensions.lean:76 NormalityChecker.Phase82Extensions.odd_tail_le | 5 | structural/premise+construction+limit+finite
+LS-31 | phase-82 | lean+paper | docs/registry/LS.toml:662 | notes/phase82/Nonlinear/README.md | NormalityChecker/Phase82MovingWindow.lean:832 NormalityChecker.Phase82MovingWindow.moving_lacunary_le | 9 | structural/construction+finite
+LS-32 | phase-82 | lean+paper | docs/registry/LS.toml:680 | notes/phase82/Costs/README.md | NormalityChecker/Phase82Extensions.lean:308 NormalityChecker.Phase82Extensions.sampling_loss_sharp_le | 6 | structural/construction
+LS-33 | phase-83 | lean+paper | docs/registry/LS.toml:698 | notes/phase83/Fields/README.md | NormalityChecker/Phase83FieldReduction.lean:45 NormalityChecker.Phase83FieldReduction.finite_fraction | 15 | structural/premise+construction+finite
+LS-34 | phase-83 | lean+paper | docs/registry/LS.toml:716 | notes/phase83/AnalyticImages/README.md | NormalityChecker/Phase83ShellAssembly.lean:377 NormalityChecker.Phase83ShellAssembly.shell_total_le | 8 | structural/premise+construction+limit
+LS-35 | phase-83 | lean+paper | docs/registry/LS.toml:734 | notes/phase83/RealClosure/README.md | NormalityChecker/Phase83AnalyticAlgebraic.lean:42 NormalityChecker.Phase83AnalyticAlgebraic.partialT_natDegree_lt | 8 | structural/limit
+LS-36 | phase-83 | paper | docs/registry/LS.toml:752 | notes/phase83/Parameters/README.md | - | 0 | -
+LS-37 | phase-83 | paper | docs/registry/LS.toml:769 | notes/phase83/SlowWidths/README.md | - | 0 | -
+LS-38 | phase-83 | lean+paper | docs/registry/LS.toml:786 | notes/phase83/Factors/README.md | NormalityChecker/Phase83FieldReduction.lean:418 NormalityChecker.Phase83FieldReduction.product_character | 4 | structural/other
+LS-39 | phase-84 | paper | docs/registry/LS.toml:804 | notes/phase84/Computable/README.md | - | 0 | -
+LS-40 | phase-84 | lean | docs/registry/LS.toml:821 | notes/phase84/Formal/README.md | NormalityChecker/Phase84ConcreteMean.lean:1167 NormalityChecker.Phase84ConcreteMean.concrete_real_prefix_average | 6 | -
+LS-41 | phase-84 | paper | docs/registry/LS.toml:839 | notes/phase84/Logarithm/README.md | - | 0 | -
+LS-42 | phase-84 | paper | docs/registry/LS.toml:856 | notes/phase84/Transfer/README.md | - | 0 | -
+LS-43 | phase-84 | paper | docs/registry/LS.toml:873 | notes/phase84/Thin/README.md | - | 0 | -
+LS-44 | phase-85 | paper | docs/registry/LS.toml:890 | notes/phase85/Efficient/README.md | - | 0 | -
+LS-45 | phase-85 | lean | docs/registry/LS.toml:907 | notes/phase85/Formal/README.md | NormalityChecker/Phase85Patterns.lean:653 NormalityChecker.Phase85Patterns.ae_patterns | 5 | -
+LS-46 | phase-85 | paper | docs/registry/LS.toml:925 | notes/phase85/Recombination/README.md | - | 0 | -
+LS-47 | phase-85 | paper | docs/registry/LS.toml:942 | notes/phase85/Mixed/README.md | - | 0 | -
+LS-48 | phase-85 | lean | docs/registry/LS.toml:959 | notes/phase85/Formal/Deterministic.md | NormalityChecker/Phase85Deterministic.lean:276 NormalityChecker.Phase85Deterministic.normal_of_truncated | 2 | -
+LS-49 | phase-85 | paper | docs/registry/LS.toml:977 | notes/phase85/Field/README.md | - | 0 | -
+LS-50 | phase-85 | paper | docs/registry/LS.toml:993 | notes/phase85/Common/README.md | - | 0 | -
+LS-51 | phase-86 | lean | docs/registry/LS.toml:1010 | notes/phase86/Deterministic/README.md | NormalityChecker/Phase86DetNormal.lean:118 NormalityChecker.Phase86Det.normal_patterns | 6 | -
+LS-52 | phase-86 | paper | docs/registry/LS.toml:1028 | notes/phase86/Selection/Early/README.md | - | 0 | -
+LS-53 | phase-86 | paper | docs/registry/LS.toml:1045 | notes/phase86/Selection/Wide/README.md | - | 0 | -
+LS-54 | phase-86 | paper | docs/registry/LS.toml:1061 | notes/phase86/Separation/README.md | - | 0 | -
+LS-55 | phase-86 | paper | docs/registry/LS.toml:1078 | notes/phase86/Mixed/README.md | - | 0 | -
+LS-56 | phase-86 | lean | docs/registry/LS.toml:1094 | notes/phase86/Mixed/Checks.md | NormalityChecker/Phase86EqualRate.lean:46 NormalityChecker.Phase86EqualRate.freeze_prefactor | 4 | -
+LS-57 | phase-86 | paper | docs/registry/LS.toml:1111 | notes/phase86/Logarithm/README.md | - | 0 | -
+LS-58 | phase-86 | paper | docs/registry/LS.toml:1127 | notes/phase86/Logarithm/README.md | - | 0 | -
+LS-59 | phase-86 | paper | docs/registry/LS.toml:1144 | notes/phase86/Logarithm/README.md | - | 0 | -
+LS-60 | phase-86 | paper | docs/registry/LS.toml:1160 | notes/phase86/Separation/Transfers.md | - | 0 | -
+LS-61 | phase-86 | paper | docs/registry/LS.toml:1176 | notes/phase86/Endpoints/README.md | - | 0 | -
+LS-62 | phase-86 | paper | docs/registry/LS.toml:1192 | notes/phase86/Endpoints/README.md | - | 0 | -
+LS-63 | phase-86 | paper | docs/registry/LS.toml:1208 | notes/phase86/Endpoints/README.md | - | 0 | -
+LS-64 | phase-86 | paper | docs/registry/LS.toml:1224 | notes/phase86/Endpoints/Harmonic.md | - | 0 | -
+LS-65 | phase-87 | paper | docs/registry/LS.toml:1240 | notes/phase87/Separation/README.md | - | 0 | -
+LS-66 | phase-87 | paper | docs/registry/LS.toml:1256 | notes/phase87/Separation/Dominance.md | - | 0 | -
+LS-67 | phase-87 | paper | docs/registry/LS.toml:1272 | notes/phase87/Reconstruction/README.md | - | 0 | -
+LS-68 | phase-87 | lean | docs/registry/LS.toml:1288 | notes/phase87/Reconstruction/Lean.md | NormalityChecker/Phase87Reconstruction.lean:402 NormalityChecker.Phase87Reconstruction.recovery_equality | 8 | -
+LS-69 | phase-87 | paper | docs/registry/LS.toml:1305 | notes/phase87/Reconstruction/README.md | - | 0 | -
+LS-70 | phase-87 | lean | docs/registry/LS.toml:1322 | notes/phase87/Nonlinear/Arithmetic.md | NormalityChecker/Phase87Nonlinear.lean:248 NormalityChecker.Phase87Nonlinear.prefix_vanish | 7 | -
+LS-71 | phase-87 | lean | docs/registry/LS.toml:1339 | notes/phase87/Nonlinear/Square.md | NormalityChecker/Phase87SquareNormal.lean:112 NormalityChecker.Phase87Square.square_normal | 8 | -
+LS-72 | phase-87 | paper | docs/registry/LS.toml:1356 | notes/phase87/Nonlinear/Harmonic.md | - | 0 | -
+LS-73 | phase-87 | paper | docs/registry/LS.toml:1372 | notes/phase87/Nonlinear/Harmonic.md | - | 0 | -
+LS-74 | phase-88 | lean | docs/registry/LS.toml:1388 | notes/phase88/Joint/README.md | NormalityChecker/Phase88JointNormal.lean:279 NormalityChecker.Phase88Joint.triple_fourier | 4 | -
+LS-75 | phase-88 | lean | docs/registry/LS.toml:1405 | notes/phase88/Joint/Assembly.md | NormalityChecker/Phase88JointWords.lean:100 NormalityChecker.Phase88Joint.triple_words | 5 | -
+LS-76 | phase-88 | paper | docs/registry/LS.toml:1422 | notes/phase88/Measures/README.md | - | 0 | -
+LS-77 | phase-88 | paper | docs/registry/LS.toml:1438 | notes/phase88/Measures/Fixed.md | - | 0 | -
+LS-78 | phase-89 | lean | docs/registry/LS.toml:1454 | notes/phase89/Joint/README.md | NormalityChecker/Phase89JointWords.lean:31 NormalityChecker.Phase89Joint.powers_words | 5 | -
+LS-79 | phase-89 | lean | docs/registry/LS.toml:1471 | notes/phase89/Joint/README.md | NormalityChecker/Phase89JointPolynomial.lean:53 NormalityChecker.Phase89Joint.polynomial_normal_iff | 4 | -
+LS-80 | phase-89 | paper | docs/registry/LS.toml:1488 | notes/phase89/Guarded/README.md | - | 0 | -
+LS-81 | phase-89 | paper | docs/registry/LS.toml:1506 | notes/phase89/Guarded/Fixed.md | - | 0 | -
+LS-82 | phase-90 | paper | docs/registry/LS.toml:1523 | notes/phase90/Field/README.md | - | 0 | -
+LS-83 | phase-90 | lean | docs/registry/LS.toml:1541 | notes/phase90/Formal/README.md | NormalityChecker/Phase90GuardTheorem.lean:430 NormalityChecker.Phase90Guard.guard_main_theorem | 7 | -
+LS-84 | phase-91 | lean | docs/registry/LS.toml:1560 | notes/phase91/FieldLean/README.md | NormalityChecker/Phase91FieldTheorem.lean:756 NormalityChecker.Phase91Field.field_main_theorem | 9 | -
+LS-85 | phase-92 | lean | docs/registry/LS.toml:1578 | notes/phase92/FieldLean/README.md | NormalityChecker/Phase92FieldTheorem.lean:819 NormalityChecker.Phase92Field.mvField_main_theorem | 10 | -
+MW-01 | checkpoint-10 | lean | docs/registry/MW.toml:11 | notes/polynomial-masks.md | NormalityChecker/FullPolynomialNormality.lean:15 NormalityChecker.PolynomialMasks.full_rational_normal_iff | 3 | -
+MW-02 | checkpoint-10 | lean | docs/registry/MW.toml:50 | notes/polynomial-masks.md#periodic-and-bounded-gap-masks | NormalityChecker/MaskRational.lean:38 NormalityChecker.PolynomialMasks.rational_pole_bound | 5 | -
+MW-03 | checkpoint-10 | lean | docs/registry/MW.toml:90 | notes/polynomial-masks.md#periodic-and-bounded-gap-masks | NormalityChecker/MaskAxis.lean:138 NormalityChecker.PolynomialMasks.axis_normal_iff | 3 | -
+MW-04 | checkpoint-8 | lean | docs/registry/MW.toml:118 | notes/polynomial-certificates.md#from-every-digit-to-the-power-boundaries | NormalityChecker/DensePolynomial.lean:118 NormalityChecker.dense_polynomial_normal | 5 | -
+MW-05 | checkpoint-8 | lean | docs/registry/MW.toml:154 | notes/polynomial-certificates.md#a-finite-test-for-periodic-weights | NormalityChecker/PeriodicClassification.lean:57 NormalityChecker.periodic_normal_iff_phases | 3 | -
+MW-06 | checkpoint-8 | lean | docs/registry/MW.toml:199 | notes/polynomial-certificates.md#a-finite-test-for-periodic-weights | NormalityChecker/PeriodicClassification.lean:117 NormalityChecker.signed_four_nonnormal | 2 | -
+MW-07 | checkpoint-10 | lean | docs/registry/MW.toml:229 | notes/polynomial-masks.md#rational-coefficients | NormalityChecker/MaskThirds.lean:107 NormalityChecker.PolynomialMasks.ternary_linear_thirds | 3 | -
+MW-08 | phase-13 | lean | docs/registry/MW.toml:257 | notes/phase13/localized-joint.md#common-masks | NormalityChecker/LocalizedJoint.lean:107 NormalityChecker.LocalizedSupport.joint_axis_orders_iff | 2 | -
+MW-09 | phase-13 | lean | docs/registry/MW.toml:282 | notes/phase13/localized-joint.md#rational-functions-with-controlled-denominator-primes | NormalityChecker/LocalizedDenominatorPrimes.lean:157 NormalityChecker.LocalizedSupport.finite_denominator_primes_iff | 2 | -
+MW-10 | phase-13 | lean | docs/registry/MW.toml:310 | notes/phase13/localized-joint.md#signed-periodic-weights-on-one-axis | NormalityChecker/LocalizedSignedAxis.lean:32 NormalityChecker.LocalizedSupport.periodic_axis_normal_iff | 2 | -
+OP-01 | phase-19 | lean | docs/registry/OP.toml:2 | notes/phase19/addition.md | NormalityChecker/AdditionSpectrum.lean:1486 NormalityChecker.AdditionSpectrum.exact_addition_spectrum | 4 | -
+OP-02 | phase-19 | paper | docs/registry/OP.toml:17 | notes/phase19/addition.md | - | 0 | -
+OP-03 | phase-19 | paper | docs/registry/OP.toml:31 | notes/phase19/addition.md | - | 0 | -
+OP-04 | phase-19 | paper | docs/registry/OP.toml:44 | notes/phase19/addition.md | - | 0 | -
+OP-05 | phase-19 | lean | docs/registry/OP.toml:58 | notes/phase19/geometry.md | NormalityChecker/DiscrepancyGeometry.lean:243 NormalityChecker.DiscrepancyGeometry.discDist_eq_zero_iff | 4 | -
+OP-06 | phase-19 | paper | docs/registry/OP.toml:73 | notes/phase19/geometry.md | - | 0 | -
+OP-07 | phase-19 | paper | docs/registry/OP.toml:86 | notes/phase19/geometry.md | - | 0 | -
+OP-08 | phase-19 | lean+paper | docs/registry/OP.toml:99 | notes/phase19/grids.md | NormalityChecker/SurvivingGrid.lean:43 NormalityChecker.SurvivingGrid.stride_order | 4 | structural/other
+OP-09 | phase-19 | paper | docs/registry/OP.toml:114 | notes/phase19/grids.md | - | 0 | -
+OP-10 | phase-19 | paper | docs/registry/OP.toml:129 | notes/phase19/grids.md | - | 0 | -
+OP-11 | phase-19 | paper | docs/registry/OP.toml:143 | notes/phase19/taylor-periods.md | - | 0 | -
+OP-12 | phase-19 | paper | docs/registry/OP.toml:158 | notes/phase19/products-of-remainders.md | - | 0 | -
+OP-13 | phase-19 | paper | docs/registry/OP.toml:171 | notes/phase19/logarithm-rays.md | - | 0 | -
+OP-14 | phase-19 | paper | docs/registry/OP.toml:184 | notes/phase19/nonlinear.md | - | 0 | -
+OP-15 | phase-19 | paper | docs/registry/OP.toml:202 | notes/phase19/nonlinear.md | - | 0 | -
+OP-16 | phase-19 | paper | docs/registry/OP.toml:215 | notes/phase19/nonlinear.md | - | 0 | -
+OP-17 | phase-19 | paper | docs/registry/OP.toml:228 | notes/phase19/independent-axes.md | - | 0 | -
+OP-18 | phase-19 | paper | docs/registry/OP.toml:242 | notes/phase19/joint-rate.md | - | 0 | -
+OP-19 | phase-19 | paper | docs/registry/OP.toml:256 | notes/phase19/classical.md | - | 0 | -
+OP-20 | phase-19 | paper | docs/registry/OP.toml:272 | notes/phase19/classical.md | - | 0 | -
+OP-21 | phase-19 | paper | docs/registry/OP.toml:286 | notes/phase19/classical.md | - | 0 | -
+OP-22 | phase-19 | paper | docs/registry/OP.toml:301 | notes/phase19/taylor-periods.md#an-infinite-signed-mahler-transform-of-the-logarithm | - | 0 | -
+ST-01 | checkpoint-11 | lean | docs/registry/ST.toml:5 | notes/stoneham-powers-products.md | NormalityChecker/StonehamPolynomial.lean:154 NormalityChecker.StonehamPolynomial.prime_power_polynomial_normal | 4 | -
+ST-02 | checkpoint-11 | lean | docs/registry/ST.toml:41 | notes/stoneham-powers-products.md#related-parameters-and-the-limit-of-the-argument | NormalityChecker/StonehamPolynomial.lean:116 NormalityChecker.StonehamPolynomial.prime_power_product_normal | 3 | -
+ST-03 | checkpoint-11 | lean | docs/registry/ST.toml:77 | notes/stoneham-square.md | NormalityChecker/StonehamSquare.lean:251 NormalityChecker.StonehamSquare.exact_profile | 5 | -
+ST-04 | checkpoint-11 | lean | docs/registry/ST.toml:117 | notes/stoneham-powers-products.md#related-parameters-and-the-limit-of-the-argument | NormalityChecker/StonehamPolynomial.lean:107 NormalityChecker.StonehamPolynomial.same_prime_sum_normal | 3 | -
+ST-05 | checkpoint-11 | lean | docs/registry/ST.toml:144 | notes/stoneham-powers-products.md | NormalityChecker/StonehamJoint.lean:39 NormalityChecker.StonehamPolynomial.joint_uniform_powers | 1 | -
+ST-06 | checkpoint-11 | lean | docs/registry/ST.toml:170 | notes/stoneham-powers-products.md#a-product-on-different-prime-axes | NormalityChecker/ProductThreeFive.lean:77 NormalityChecker.ProductThreeFive.discrepancy | 3 | -
+ST-07 | checkpoint-11 | paper | docs/registry/ST.toml:196 | notes/stoneham-powers-products.md#a-product-on-different-prime-axes | - | 0 | -
+ST-08 | checkpoint-2 | lean | docs/registry/ST.toml:220 | notes/normal-summands.md#normality-of-an-individual-summand | NormalityChecker/StonehamComponents.lean:124 NormalityChecker.radixComponent_normal | 2 | -
+ST-09 | checkpoint-8 | lean | docs/registry/ST.toml:247 | notes/arithmetic-certificates.md#insertions-at-squares-cubes-and-every-digit | NormalityChecker/PolynomialInsertions.lean:182 NormalityChecker.PolynomialInsertions.normal_of_positive_degree | 3 | -
+ST-10 | checkpoint-11 | paper | docs/registry/ST.toml:275 | notes/ternary-stoneham-complexity.md | - | 0 | -
+ST-11 | phase-13 | lean | docs/registry/ST.toml:293 | notes/phase13/composite-polynomials.md | NormalityChecker/PeriodicPolynomialNormal.lean:166 NormalityChecker.StonehamPolynomial.coprime_polynomial_statement_checked | 6 | -
+ST-12 | phase-13 | lean | docs/registry/ST.toml:326 | notes/phase13/parameter-two-square.md | NormalityChecker/ParameterTwoSquare.lean:20 NormalityChecker.ParameterTwoSquare.square_normal | 3 | -
+ST-13 | phase-13 | lean | docs/registry/ST.toml:354 | notes/phase13/reviews/symmetric-degree.md | NormalityChecker/StonehamOddDegree.lean:63 NormalityChecker.StonehamPolynomial.odd_prime_power_degree_polynomial_normal | 3 | -
+ST-14 | phase-13 | lean | docs/registry/ST.toml:377 | notes/phase13/independent-axes.md#counting-all-surviving-columns | NormalityChecker/ProductThreeFiveCoverage.lean:184 NormalityChecker.ProductThreeFive.independent_product_discrepancy | 2 | -
+ST-15 | phase-13 | lean | docs/registry/ST.toml:406 | notes/phase13/independent-axes.md#exact-residues-of-a-prefix | NormalityChecker/ProductThreeFiveRectangles.lean:147 NormalityChecker.ProductThreeFive.mixed_prefix_persistent_loss | 3 | -
+ST-16 | phase-13 | lean | docs/registry/ST.toml:435 | notes/phase13/independent-axes.md#tied-highest-degree-monomials | NormalityChecker/StonehamTiedCoefficients.lean:121 NormalityChecker.StonehamPolynomial.tied_coefficient_statement | 3 | -
+ST-17 | phase-13 | lean | docs/registry/ST.toml:461 | notes/phase13/alternate-bases.md | NormalityChecker/AlternateBaseStoneham.lean:335 NormalityChecker.AlternateBase.polynomial_nonnormal | 6 | -
+ST-18 | phase-13 | lean+paper | docs/registry/ST.toml:494 | notes/phase13/quantitative-normality.md | NormalityChecker/QuantitativeStonehamDiscrepancy.lean:204 NormalityChecker.QuantitativeStoneham.discrepancy_of_vandehey | 4 | structural/premise+limit+finite
+ST-19 | phase-14 | lean | docs/registry/ST.toml:526 | notes/phase14/quadratic-denominators.md | NormalityChecker/ParameterTwoQuadratic.lean:187 NormalityChecker.ParameterTwoQuadratic.upper_denominator_valuation | 7 | -
+ST-20 | phase-14 | lean | docs/registry/ST.toml:558 | notes/phase14/quadratic-orbits.md | NormalityChecker/ParameterTwoQuadraticOrbits.lean:16 NormalityChecker.ParameterTwoQuadratic.normal_iff_upper_denominator | 5 | -
+ST-21 | phase-14 | lean+paper | docs/registry/ST.toml:592 | notes/phase14/plateau-spectrum.md | NormalityChecker/QuadraticPlateauSpectrum.lean:167 NormalityChecker.QuadraticOrbit.quadratic_exact_limsup | 2 | structural/finite
+ST-22 | phase-14 | lean | docs/registry/ST.toml:616 | notes/phase14/resonant-radices.md | NormalityChecker/ResonantRadixClasses.lean:114 NormalityChecker.ResonantRadix.resonant_residue | 4 | -
+ST-23 | phase-14 | lean | docs/registry/ST.toml:641 | notes/phase14/higher-degrees.md#complete-quartic-calculation | NormalityChecker/DyadicQuartic.lean:109 NormalityChecker.StonehamPolynomial.quartic_polynomial_normal | 3 | -
+ST-24 | phase-14 | lean+paper | docs/registry/ST.toml:664 | notes/phase14/higher-degrees.md | NormalityChecker/DyadicQuartic.lean:42 NormalityChecker.StonehamPolynomial.retention_of_binary_grid | 2 | structural/finite
+ST-25 | phase-14 | lean | docs/registry/ST.toml:686 | notes/phase14/mixed-flow.md#kernel-bound-for-the-actual-product | NormalityChecker/ProductThreeFiveOrdinary.lean:268 NormalityChecker.ProductThreeFive.Ordinary.mixed_product_discrepancy | 2 | -
+ST-26 | phase-14 | paper | docs/registry/ST.toml:714 | notes/phase14/mixed-flow.md | - | 0 | -
+ST-27 | phase-14 | lean+paper | docs/registry/ST.toml:739 | notes/phase14/mixed-interpolation.md | NormalityChecker/ProductThreeFiveInterpolation.lean:168 NormalityChecker.ProductThreeFive.ternary_endpoint_num | 5 | structural/premise+limit
+ST-28 | phase-14 | lean+paper | docs/registry/ST.toml:777 | notes/phase14/quantitative-composites.md | NormalityChecker/QuantitativeStonehamSupport.lean:49 NormalityChecker.QuantitativeStoneham.discrepancy_of_denominator_range | 4 | structural/premise+limit+finite
+ST-29 | phase-14 | lean+paper | docs/registry/ST.toml:810 | notes/phase14/nonrectangular-coverage.md | NormalityChecker/ProductThreeFiveNonrectangularOrdinary.lean:246 NormalityChecker.ProductThreeFive.NonrectangularOrdinary.mixed_product_discrepancy | 3 | structural/limit
+ST-30 | phase-16 | lean+paper | docs/registry/ST.toml:834 | notes/phase16/dyadic-stoneham.md | NormalityChecker/Phase16StonehamBounds.lean:126 NormalityChecker.Phase16StonehamBounds.quadratic_upper_den_eq_quadZ | 3 | structural/premise
+ST-31 | phase-16 | lean+paper | docs/registry/ST.toml:859 | notes/phase16/dyadic-stoneham.md | NormalityChecker/DyadicQuartic.lean:42 NormalityChecker.StonehamPolynomial.retention_of_binary_grid | 2 | structural/finite
+ST-32 | phase-16 | lean+paper | docs/registry/ST.toml:885 | notes/phase16/mixed-product-precision.md | NormalityChecker/Phase16StonehamBounds.lean:232 NormalityChecker.Phase16StonehamBounds.single_shape_one_one_max | 3 | structural/limit+finite
+ST-33 | phase-17 | lean+paper | docs/registry/ST.toml:915 | notes/phase17/dyadic-stoneham-classification.md | NormalityChecker/Phase17DiscrepancyBounds.lean:311 NormalityChecker.Phase17DiscrepancyBounds.jointUniform_of_echelon_degrees | 4 | structural/finite
+ST-34 | phase-17 | paper | docs/registry/ST.toml:943 | notes/phase17/dyadic-stoneham-classification.md#part-a2-resonant-quadratics | - | 0 | -
+ST-35 | phase-17 | lean+paper | docs/registry/ST.toml:968 | notes/phase17/mixed-product-orbits.md | NormalityChecker/Phase17DiscrepancyBounds.lean:184 NormalityChecker.Phase17DiscrepancyBounds.general_single_shape_one_one_max | 2 | structural/limit+finite
+SY-01 | phase-18 | lean | docs/registry/SY.toml:2 | notes/phase18/principal.md | NormalityChecker/RetirementDenominator.lean:157 NormalityChecker.RetirementDenominator.fullPrefix_den | 3 | -
+SY-02 | phase-18 | lean | docs/registry/SY.toml:16 | notes/phase18/principal.md | NormalityChecker/RetirementDenominator.lean:436 NormalityChecker.RetirementDenominator.discrepancy_switch | 3 | -
+SY-03 | phase-18 | paper | docs/registry/SY.toml:31 | notes/phase18/programming.md | - | 0 | -
+SY-04 | phase-18 | lean | docs/registry/SY.toml:45 | notes/phase18/translations.md#the-exact-worst-case-change | NormalityChecker/SharpTranslation.lean:386 NormalityChecker.SharpTranslation.sharp_translation_isGreatest | 2 | -
+SY-05 | phase-18 | paper | docs/registry/SY.toml:60 | notes/phase18/liouville-realization.md | - | 0 | -
+SY-06 | phase-18 | paper | docs/registry/SY.toml:73 | notes/phase18/summation.md#a-normal-positive-sum-on-infinitely-many-denominator-primes | - | 0 | -
+SY-07 | phase-18 | lean | docs/registry/SY.toml:87 | notes/phase18/summation.md#positive-controls-and-counterexamples | NormalityChecker/PositiveSummation.lean:15 NormalityChecker.hasSum_positive_rational_multiples | 1 | -
+SY-08 | phase-18 | paper | docs/registry/SY.toml:100 | notes/phase18/summation.md | - | 0 | -
+SY-09 | phase-18 | lean | docs/registry/SY.toml:116 | notes/phase18/summation.md#partitioning-the-logarithm | NormalityChecker/OrderedComponents.lean:32 NormalityChecker.hasSum_prime_rays_logTwo | 1 | -
+SY-10 | phase-18 | paper | docs/registry/SY.toml:129 | notes/phase18/prime-delay.md | - | 0 | -
+SY-11 | phase-18 | lean | docs/registry/SY.toml:142 | notes/phase18/principal.md | NormalityChecker/Phase18Synthetic.lean:76 NormalityChecker.Phase18Synthetic.geometric_retirement_weight | 4 | -
+SY-12 | phase-18 | lean | docs/registry/SY.toml:155 | notes/phase18/translations.md | NormalityChecker/Phase18Synthetic.lean:583 NormalityChecker.Phase18Synthetic.discrepancy_transfer | 3 | -
+SY-13 | phase-18 | paper | docs/registry/SY.toml:169 | notes/phase18/programming.md | - | 0 | -
+SY-14 | phase-18 | paper | docs/registry/SY.toml:182 | notes/phase18/functional-obstruction.md | - | 0 | -
+SY-15 | phase-18 | paper | docs/registry/SY.toml:194 | notes/phase18/classical.md | - | 0 | -
+SY-16 | phase-18 | paper | docs/registry/SY.toml:208 | notes/phase18/principal.md | - | 0 | -
+SY-17 | phase-18 | paper | docs/registry/SY.toml:224 | notes/phase18/algebra.md | - | 0 | -
+SY-18 | phase-18 | paper | docs/registry/SY.toml:238 | notes/phase18/algebra.md | - | 0 | -
+SY-19 | phase-18 | paper | docs/registry/SY.toml:251 | notes/phase18/principal.md | - | 0 | -
+SY-20 | phase-18 | paper | docs/registry/SY.toml:265 | notes/phase18/algebra.md#refining-the-failed-cells-at-smaller-orders | - | 0 | -
+SY-21 | phase-18 | paper | docs/registry/SY.toml:279 | notes/phase18/reviews/classical-sources.md#the-bbp-and-bellard-denominators-f5 | - | 0 | -
+SY-22 | phase-18 | paper | docs/registry/SY.toml:293 | notes/phase18/classical.md | - | 0 | -
+SY-23 | phase-18 | paper | docs/registry/SY.toml:306 | notes/phase18/phase17-transfer.md#linear-windows-for-pi | - | 0 | -
+SY-24 | phase-18 | paper | docs/registry/SY.toml:322 | notes/phase18/phase17-transfer.md#an-exact-translation-rate-for-every-lambert-support-density | - | 0 | -
