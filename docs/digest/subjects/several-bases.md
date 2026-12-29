@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-42 registered results: Kernel-verified 1, Lean-supported paper proof 14, Paper proof 27. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+45 registered results: Kernel-verified 1, Lean-supported paper proof 15, Paper proof 29. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -343,3 +343,27 @@ Any finite family of reals with primitive-recursive rational enclosures shares o
 All six natural-order first-failure distribution laws, mixed-Poisson limits, prime-winner asymptotics, and arbitrary-order tight log-rank windows transfer to every polynomial Fourier-decay measure including curved Cantor images, against sharp sub-polynomial barriers.
 
 **Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-700) · proof: [phase96/Fluctuations](../../../notes/phase96/Fluctuations/README.md), [reviews/phase96/E-review.md](../../../reviews/phase96/E-review.md), [reviews/phase96/E-recheck.md](../../../reviews/phase96/E-recheck.md)
+
+<a id="gf-706"></a>
+
+### GF-706 · Sharp quadratic prefix-information game threshold, variational list-versus-prefix tradeoff, and Berkeley set-theory audit
+
+Online base-search strategies reading binary prefixes face a sharp quadratic threshold a(ε)N² across all four scans with a variational list-versus-prefix tradeoff and Lean KL contraction; the Berkeley set-theory audit shows no direct dependencies.
+
+**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-706) · proof: [phase97/PrefixGame](../../../notes/phase97/PrefixGame/README.md), [phase97/PrefixGame/BerkeleyAudit.md](../../../notes/phase97/PrefixGame/BerkeleyAudit.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/D0-blind.md](../../../reviews/phase97/D0-blind.md), [reviews/phase97/D-review.md](../../../reviews/phase97/D-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+
+<a id="gf-707"></a>
+
+### GF-707 · Universal square-root-log Fourier-decay transfer of all six first-failure fluctuation laws, persistent small-base cones, and very-late bounds
+
+An adaptive triangular-hat refinement transfers all six natural-order first-failure fluctuation laws all the way to the universal square-root-logarithmic Fourier-decay class, alongside polynomial small-base cone and very-late bounds.
+
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-707) · proof: [phase97/Fluctuations](../../../notes/phase97/Fluctuations/README.md), [reviews/phase97/E0-blind.md](../../../reviews/phase97/E0-blind.md), [reviews/phase97/E-review.md](../../../reviews/phase97/E-review.md)
+
+<a id="gf-708"></a>
+
+### GF-708 · Quadratic conjugate-trace polynomial-time permutation defeat below one half, two-gap solver on √2 and φ, and transcendental search obstructions
+
+Single Lucas-trace bases give unconditional binary polynomial-time permutation defeat below one half for every real quadratic irrational and solve the two-gap search on √2 and φ, contrasted with parity, Hermite–Padé, and local-head barriers.
+
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-708) · proof: [phase97/NativeSearch](../../../notes/phase97/NativeSearch/README.md), [reviews/phase97/F-review.md](../../../reviews/phase97/F-review.md), [reviews/phase97/F-recheck.md](../../../reviews/phase97/F-recheck.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md)

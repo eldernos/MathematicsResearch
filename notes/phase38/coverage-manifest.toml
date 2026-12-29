@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1006
-count_representation_synthesis = 252
-count_transfer_tool = 226
+total = 1015
+count_representation_synthesis = 253
+count_transfer_tool = 228
 count_cancellation_rationalization = 72
-count_limitation = 151
-count_target_constant = 300
+count_limitation = 155
+count_target_constant = 302
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5047,3 +5047,48 @@ reason = "Coupled 2-adic transformations: shared-power nonzero drift, 3-partner 
 id = "GF-702"
 category = "target_constant"
 reason = "Binary Champernowne whole-family active-hull exclusions for squarefree R2 (Pw + nu_* > bits(d)/500) and multi-kink R4 prime powers (Profile v2 unaffected)."
+
+[[entry]]
+id = "GF-703"
+category = "representation_synthesis"
+reason = "Single computable absolutely normal witness simultaneously realizing three computational scales (a(1/2) fast, 1/16 at 2^N, bounded unclocked) across all four scans plus tunable intermediate slopes and Lean 4 depth bounds."
+
+[[entry]]
+id = "GF-704"
+category = "limitation"
+reason = "Equal output-cap clock separation, countable polynomial-cap rate hierarchy across all four scans, and rate-1 prefix-complexity normal reals with cheap failure, with Lean 4 cap/clock sandwich."
+
+[[entry]]
+id = "GF-705"
+category = "limitation"
+reason = "Two-gap extreme-discrepancy search reduction eliminating Diophantine separation in GF-697's conditional P vs. NP framework, with Lean 4 perturbation/prefix-search core, asymmetric KL bounds, and plain owner guide."
+
+[[entry]]
+id = "GF-706"
+category = "limitation"
+reason = "Sharp quadratic prefix-information threshold a(eps)N^2, variational list-versus-prefix tradeoff H_eps(lambda), Lean 4 KL contraction and finite mesh density transfer, and zero-dependency Berkeley set-theory audit."
+
+[[entry]]
+id = "GF-707"
+category = "transfer_tool"
+reason = "Adaptive triangular-hat refinement transferring all six GF-690 first-failure fluctuation laws to the full universal square-root-log Fourier-decay class alongside polynomial small-base cone and very-late bounds."
+
+[[entry]]
+id = "GF-708"
+category = "target_constant"
+reason = "Unconditional Lucas-trace binary polynomial-time permutation defeat below 1/2 for all real quadratic irrationals and two-gap solver on sqrt(2) and phi, contrasted with parity, Hermite-Pade, and series-head obstructions (zero benchmark changes)."
+
+[[entry]]
+id = "GF-709"
+category = "transfer_tool"
+reason = "Coupled 2-adic selected-carry resonance (parity 9 driving parity 3 at bias 1/4, joint entropy 2r - 5) and general multi-partner projection-kernel subgroup entropy criterion (Coupled sequel unaffected)."
+
+[[entry]]
+id = "GF-710"
+category = "target_constant"
+reason = "Binary Champernowne general geometric gap bounds and unconditional two-kink R4 prime-power exclusions alongside proper-subgroup R2 coupling reduction (Profile v2 unaffected)."
+
+[[entry]]
+id = "GF-711"
+category = "limitation"
+reason = "Critical beta = 1/2 Fourier saturation at eps = 1/2: constructive global c = 1.01 singular Jackson witness (< I(1/2)) and full-cube sqrt(2I(1/2)) variational obstruction (expanded BaseRange unaffected)."

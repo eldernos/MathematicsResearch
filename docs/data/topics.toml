@@ -167,6 +167,8 @@ modules = [
   "Phase95Scheduler",
   "Phase96SlotScheduler",
   "Phase96DescriptionCost",
+  "Phase97Complexity",
+  "Phase97DepthBounds",
 ]
 
 [certificates]

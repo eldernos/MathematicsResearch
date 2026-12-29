@@ -15,7 +15,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 13 | 31 | 0 |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | 19 | 0 | 2 | 0 |
 | [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 9 | 14 | 0 |
-| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 49 | 4 | 7 | 38 | 0 |
+| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 51 | 4 | 8 | 39 | 0 |
 | [07 · Bounded partial quotients and absolute normality](#bounded-quotients) | 18 | 1 | 2 | 15 | 0 |
 | [08 · Sparse coefficients, carries and the translation kernel](#sparse-carries) | 15 | 3 | 5 | 7 | 0 |
 | [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 7 | 12 | 0 |
@@ -24,15 +24,15 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 27 | 65 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
 | [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 50 | 5 | 10 | 32 | 3 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 51 | 5 | 10 | 33 | 3 |
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 9 | 29 | 2 |
 | [20 · Denominators and the limits of a good approximation](#denominators) | 159 | 18 | 32 | 109 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 42 | 1 | 14 | 27 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 45 | 1 | 15 | 29 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 7 | 11 | 11 |
-| [23 · Computability and excluded methods](#computability-barriers) | 29 | 0 | 10 | 19 | 0 |
+| [23 · Computability and excluded methods](#computability-barriers) | 32 | 0 | 12 | 20 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
 | [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 87 | 24 | 14 | 49 | 0 |
 
@@ -285,6 +285,8 @@ An explicit positive series can be programmed to have any limiting discrepancy, 
 | [GF-691](results.md#gf-691) | Product-Haar coupled slopes and exact 2r − 4 joint entropy for nonfair two-sided floored parity drivers | Written proof | eventually, limit law |
 | [GF-696](results.md#gf-696) | Computable absolutely normal witness with strictly intermediate clocked description rate 1/16 and continuum bounded-cost normal points | Written proof | eventually, limit law |
 | [GF-701](results.md#gf-701) | Coupled 2-adic transformations: shared-power nonzero drift, three-partner product-Haar slopes, and causal feedback entropy collapse | Written proof | eventually, limit law |
+| [GF-703](results.md#gf-703) | Single computable absolutely normal real realizing three computational scales, subexponential fast regime, and tunable intermediate rates | Lean + written deduction | eventually, limit law |
+| [GF-709](results.md#gf-709) | Coupled 2-adic transformations: selected-carry resonance at bias 1/4 and general multi-partner subgroup entropy criterion | Written proof | eventually, limit law, almost every number |
 
 <a id="bounded-quotients"></a>
 
@@ -629,6 +631,7 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-682](results.md#gf-682) | Purely periodic cut restriction and full elimination of binary Champernowne residual tie families R3 and R5 | Written proof | limit law |
 | [GF-692](results.md#gf-692) | Unconditional 3^e denominator exclusion, R2 squarefree coprimality, R4 prime-power floor and two-residue score sign for binary Champernowne | Written proof | limit law |
 | [GF-702](results.md#gf-702) | Binary Champernowne whole-family active-hull exclusions for squarefree R2 and multi-kink R4 prime powers | Written proof | limit law |
+| [GF-710](results.md#gf-710) | Binary Champernowne multi-kink R4 prime-power exclusions via general gap bounds and proper-subgroup R2 coupling reduction | Written proof | limit law |
 
 <a id="euler-number"></a>
 
@@ -1024,6 +1027,9 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-694](results.md#gf-694) | Information cost of naming a failing base: metric rates, unbounded-base Lebesgue windows, and certification bounds | Lean + written deduction | eventually, limit law, almost every number |
 | [GF-698](results.md#gf-698) | Shared primitive-recursive logarithmic base permutation for finite families and dual-enclosure finite search certificates | Written proof | every prefix, eventually, finite range |
 | [GF-700](results.md#gf-700) | Prefactor-level first-failure fluctuation laws under polynomial Fourier decay and sharp sub-polynomial barriers | Written proof | eventually, limit law, almost every number |
+| [GF-706](results.md#gf-706) | Sharp quadratic prefix-information game threshold, variational list-versus-prefix tradeoff, and Berkeley set-theory audit | Lean + written deduction | eventually, limit law, almost every number |
+| [GF-707](results.md#gf-707) | Universal square-root-log Fourier-decay transfer of all six first-failure fluctuation laws, persistent small-base cones, and very-late bounds | Written proof | eventually, limit law, almost every number |
+| [GF-708](results.md#gf-708) | Quadratic conjugate-trace polynomial-time permutation defeat below one half, two-gap solver on √2 and φ, and transcendental search obstructions | Written proof | eventually, limit law, finite range |
 
 <a id="certificates"></a>
 
@@ -1119,6 +1125,9 @@ Even a promise that the answer is either perfect uniformity or maximal discrepan
 | [GF-695](results.md#gf-695) | Simultaneous primitive-recursive clock separation of description cost and uniformly total clock-array witnesses | Lean + written deduction | eventually, limit law |
 | [GF-697](results.md#gf-697) | Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier | Lean + written deduction | every prefix, eventually |
 | [GF-699](results.md#gf-699) | Critical square-root-logarithmic Fourier saturation audit at tolerance 1/2: concrete unit-c Jackson witness and method barriers | Written proof | eventually, infinitely often |
+| [GF-704](results.md#gf-704) | Equal output-cap clock separation, countable polynomial-cap rate hierarchy, and relative digit information | Lean + written deduction | eventually, limit law |
+| [GF-705](results.md#gf-705) | Two-gap extreme-discrepancy search reduction eliminating Diophantine separation and complexity audit of GF-697 | Lean + written deduction | eventually, finite range |
+| [GF-711](results.md#gf-711) | Critical Fourier saturation at ε = 1/2: constructive global c = 1.01 singular witness and full-cube √(2I(1/2)) variational obstruction | Written proof | eventually, limit law, almost every number |
 
 <a id="beyond-families"></a>
 

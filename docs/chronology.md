@@ -103,6 +103,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 94](#phase-94) |  | 10 | 2 |
 | [Phase 95](#phase-95) |  | 10 | 2 |
 | [Phase 96](#phase-96) |  | 9 | 2 |
+| [Phase 97](#phase-97) |  | 9 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -1246,3 +1247,15 @@ Plain and resource-bounded description cost of naming a failing base (1,006 regi
 **Results:** [GF-694](results.md#gf-694) · [GF-695](results.md#gf-695) · [GF-696](results.md#gf-696) · [GF-697](results.md#gf-697) · [GF-698](results.md#gf-698) · [GF-699](results.md#gf-699) · [GF-700](results.md#gf-700) · [GF-701](results.md#gf-701) · [GF-702](results.md#gf-702)
 
 **Lean modules first added:** [Phase96SlotScheduler](../NormalityChecker/Phase96SlotScheduler.lean) · [Phase96DescriptionCost](../NormalityChecker/Phase96DescriptionCost.lean)
+
+<a id="phase-97"></a>
+
+## Phase 97
+
+Computational depth and arithmetic representation (1,015 registered statements across the repository; 76 source-public / 46 indexed / 103 user-visible / 184 total audited Lean 4 declarations across Phase97Complexity and Phase97DepthBounds; Figure 17): single computable absolutely normal witness simultaneously realizing three computational scales (a(1/2) fast, 1/16 at 2^N, bounded unclocked) across all four scans, equal output-cap clock separation and countable polynomial-cap rate hierarchy, two-gap extreme-discrepancy search reduction eliminating Diophantine separation in GF-697's conditional P versus NP framework with a one-page plain guide, sharp quadratic prefix-information threshold a(ε)N² and variational list-vs-prefix tradeoff plus zero-dependency Berkeley set-theory audit, adaptive triangular-hat transfer of all six GF-690 fluctuation laws all the way to the full universal √(log H) Fourier-decay class, unconditional Lucas-trace binary polynomial-time permutation defeat below 1/2 for all real quadratic irrationals and two-gap solver on √2 and φ against parity/Hermite-Padé/local-head barriers (zero benchmark status changes), coupled 2-adic selected-carry resonance (2r − 5) and multi-partner subgroup criterion (Coupled sequel unaffected), binary Champernowne general gap bounds and two-kink R4 prime-power exclusions (Profile v2 unaffected), critical β = 1/2 global singular c = 1.01 witness (< I(1/2)) and full-cube √(2I(1/2)) variational obstruction (expanded BaseRange unaffected), and private Phase 97 publication pause/catalogue groundwork through Phase 100.
+
+[notes/phase97](../notes/phase97) · [reviews/phase97](../reviews/phase97)
+
+**Results:** [GF-703](results.md#gf-703) · [GF-704](results.md#gf-704) · [GF-705](results.md#gf-705) · [GF-706](results.md#gf-706) · [GF-707](results.md#gf-707) · [GF-708](results.md#gf-708) · [GF-709](results.md#gf-709) · [GF-710](results.md#gf-710) · [GF-711](results.md#gf-711)
+
+**Lean modules first added:** [Phase97Complexity](../NormalityChecker/Phase97Complexity.lean) · [Phase97DepthBounds](../NormalityChecker/Phase97DepthBounds.lean)

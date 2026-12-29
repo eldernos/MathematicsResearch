@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-29 registered results: Lean-supported paper proof 10, Paper proof 19. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+32 registered results: Lean-supported paper proof 12, Paper proof 20. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -239,3 +239,27 @@ Every binary polynomial-time list generator yields a binary polynomial-time base
 At tolerance 1/2 on the critical square-root-logarithmic Fourier envelope, a concrete unit-constant Jackson singular witness gives lower limit at most 0.532 below 0.53230, while near-minimizer logarithmic smoothing and moment barriers leave finite saturation open.
 
 **Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-699) · proof: [phase96/Saturation](../../../notes/phase96/Saturation/README.md), [reviews/phase96/D-review.md](../../../reviews/phase96/D-review.md), [reviews/phase96/D-recheck.md](../../../reviews/phase96/D-recheck.md), [reviews/phase96/D-signoff.md](../../../reviews/phase96/D-signoff.md)
+
+<a id="gf-704"></a>
+
+### GF-704 · Equal output-cap clock separation, countable polynomial-cap rate hierarchy, and relative digit information
+
+Separating output caps from computation time yields linear-cap primitive-recursive clock separations, a countable rate hierarchy under one common polynomial cap, and rate-1 prefix-complexity normal reals with cheap failure, supported in Lean.
+
+**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-704) · proof: [phase97/Depth](../../../notes/phase97/Depth/README.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/B-review.md](../../../reviews/phase97/B-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+
+<a id="gf-705"></a>
+
+### GF-705 · Two-gap extreme-discrepancy search reduction eliminating Diophantine separation and complexity audit of GF-697
+
+A two-gap extreme-discrepancy check at quadratic precision eliminates Diophantine separation in the conditional P versus NP base-search reduction, with a Lean perturbation and prefix-search core, refined entropy bounds, and a plain guide.
+
+**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-705) · proof: [phase97/Complexity](../../../notes/phase97/Complexity/README.md), [phase97/Complexity/PlainExplainer.md](../../../notes/phase97/Complexity/PlainExplainer.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/C0-blind.md](../../../reviews/phase97/C0-blind.md), [reviews/phase97/C-review.md](../../../reviews/phase97/C-review.md), [reviews/phase97/C-recheck.md](../../../reviews/phase97/C-recheck.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+
+<a id="gf-711"></a>
+
+### GF-711 · Critical Fourier saturation at ε = 1/2: constructive global c = 1.01 singular witness and full-cube √(2I(1/2)) variational obstruction
+
+An explicit singular Jackson-bump measure strictly past c = 1 attains critical Fourier rate below I(1/2) across all four base ranges, while a full-cube variational obstruction blocks multiscale constructions past √(2I(1/2)) without settling saturation.
+
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-711) · proof: [phase97/Structural](../../../notes/phase97/Structural/README.md), [reviews/phase97/H-review.md](../../../reviews/phase97/H-review.md), [reviews/phase97/H-recheck.md](../../../reviews/phase97/H-recheck.md)

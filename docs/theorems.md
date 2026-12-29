@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7130 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7176 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1235 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1281 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -6465,6 +6465,66 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase96Cost.mem_localActiveTable_iff`](../NormalityChecker/Phase96SlotScheduler.lean#L1718) | Exact cutoff characterization: `p` is in `localActiveTable reqs hreqs V` iff `p` is globally active and `p.1 ≤ V`. |
 | [`Phase96Cost.streamLocalPerm_master`](../NormalityChecker/Phase96SlotScheduler.lean#L1965) [GF-697](results.md#gf-697) | **C1 §4 Stateless Stream Permutation Master Theorem** (`BinarySearch/README.md` §4): For every `IsSparseRequestStream reqs`: 1. |
 | [`Phase96Cost.c1_half_slot_and_large_output_controls`](../NormalityChecker/Phase96SlotScheduler.lean#L2114) | **Concrete C1 §4 half-slot boundary & 257-bit output controls** (`BinarySearch/verify.py` `check_orders`): - At slot `s_1 = 4`, target `t = 2` (`2 * t = 4 =… |
+
+### Phase97Complexity
+
+[`NormalityChecker/Phase97Complexity.lean`](../NormalityChecker/Phase97Complexity.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase97Complexity.circleDist_fract_le`](../NormalityChecker/Phase97Complexity.lean#L30) |  |
+| [`Phase97Complexity.abs_seqDiscrepancy_sub_le_two_mul_of_circleDist`](../NormalityChecker/Phase97Complexity.lean#L98) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.twoGap_sample_error_and_circleDist_le`](../NormalityChecker/Phase97Complexity.lean#L117) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.twoGap_perturbation_and_separation`](../NormalityChecker/Phase97Complexity.lean#L136) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.seqStar_shift`](../NormalityChecker/Phase97Complexity.lean#L160) |  |
+| [`Phase97Complexity.wrap_control`](../NormalityChecker/Phase97Complexity.lean#L191) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.decode_reject_iff`](../NormalityChecker/Phase97Complexity.lean#L232) |  |
+| [`Phase97Complexity.padBits_spec`](../NormalityChecker/Phase97Complexity.lean#L237) |  |
+| [`Phase97Complexity.decodePaddedBase_iff`](../NormalityChecker/Phase97Complexity.lean#L274) |  |
+| [`Phase97Complexity.prefixCompletionDecider_iff`](../NormalityChecker/Phase97Complexity.lean#L295) |  |
+| [`Phase97Complexity.prefixSearchFromOracle_query_bounds`](../NormalityChecker/Phase97Complexity.lean#L337) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.prefixSearchFromOracle_spec_and_least_winner`](../NormalityChecker/Phase97Complexity.lean#L405) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.search_two_gap`](../NormalityChecker/Phase97Complexity.lean#L448) [GF-705](results.md#gf-705) | With exact oracle and predicate semantics, a large true discrepancy anywhere in the allowed range forces the search to return a genuine failure. |
+| [`Phase97Complexity.decideTuple_reject`](../NormalityChecker/Phase97Complexity.lean#L474) |  |
+| [`Phase97Complexity.paddedRequests_sparse`](../NormalityChecker/Phase97Complexity.lean#L496) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.padding_inactive`](../NormalityChecker/Phase97Complexity.lean#L532) |  |
+| [`Phase97Complexity.extremeTrialIndex_streamLocalPerm_le_of_acceptsTwoGap`](../NormalityChecker/Phase97Complexity.lean#L539) [GF-705](results.md#gf-705) |  |
+| [`Phase97Complexity.search_list_rank`](../NormalityChecker/Phase97Complexity.lean#L550) [GF-705](results.md#gf-705) |  |
+
+### Phase97DepthBounds
+
+[`NormalityChecker/Phase97DepthBounds.lean`](../NormalityChecker/Phase97DepthBounds.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase97Depth.bit_cap_iff`](../NormalityChecker/Phase97DepthBounds.lean#L30) [GF-704](results.md#gf-704) | Translate a paper bit budget into the inclusive numeric cap used below. |
+| [`Phase97Depth.constrained_sandwich`](../NormalityChecker/Phase97DepthBounds.lean#L51) [GF-703](results.md#gf-703) |  |
+| [`Phase97Depth.cappedTimedDescCost_antitone_clock`](../NormalityChecker/Phase97DepthBounds.lean#L59) [GF-703](results.md#gf-703) |  |
+| [`Phase97Depth.antitone_cap`](../NormalityChecker/Phase97DepthBounds.lean#L63) [GF-704](results.md#gf-704) |  |
+| [`Phase97Depth.capped_mono_eps`](../NormalityChecker/Phase97DepthBounds.lean#L70) [GF-704](results.md#gf-704) |  |
+| [`Phase97Depth.capped_four_scans`](../NormalityChecker/Phase97DepthBounds.lean#L86) [GF-704](results.md#gf-704) |  |
+| [`Phase97Depth.cappedTimedDescCost_le_iff`](../NormalityChecker/Phase97DepthBounds.lean#L104) [GF-704](results.md#gf-704) |  |
+| [`Phase97Depth.capped_literal`](../NormalityChecker/Phase97DepthBounds.lean#L126) [GF-704](results.md#gf-704) |  |
+| [`Phase97Depth.insufficient_time`](../NormalityChecker/Phase97DepthBounds.lean#L133) [GF-704](results.md#gf-704) | An output-speed premise can exclude every program, including nonliteral codes. |
+| [`Phase97Depth.underpowered_control`](../NormalityChecker/Phase97DepthBounds.lean#L143) [GF-703](results.md#gf-703) |  |
+| [`Phase97Depth.persistentOutputs_card`](../NormalityChecker/Phase97DepthBounds.lean#L169) [GF-703](results.md#gf-703) |  |
+| [`Phase97Depth.persistentOutputs_uniform`](../NormalityChecker/Phase97DepthBounds.lean#L175) [GF-703](results.md#gf-703) |  |
+| [`Phase97Depth.persistent_failure_mem`](../NormalityChecker/Phase97DepthBounds.lean#L179) [GF-704](results.md#gf-704) |  |
+| [`Phase97Depth.prefix_domination`](../NormalityChecker/Phase97DepthBounds.lean#L191) [GF-703](results.md#gf-703) | The cleared word and the discarded bits together determine the input. |
+| [`Phase97Depth.schedule_domination`](../NormalityChecker/Phase97DepthBounds.lean#L206) [GF-703](results.md#gf-703) |  |
+| [`Phase97Depth.segment_mem`](../NormalityChecker/Phase97DepthBounds.lean#L231) |  |
+| [`Phase97Depth.kernel_integrable`](../NormalityChecker/Phase97DepthBounds.lean#L238) |  |
+| [`Phase97Depth.kl_integral`](../NormalityChecker/Phase97DepthBounds.lean#L252) [GF-706](results.md#gf-706) | The primitive is the log likelihood ratio at the moving parameter, averaged with fixed weights q and 1 − q. |
+| [`Phase97Depth.contract_mem`](../NormalityChecker/Phase97DepthBounds.lean#L278) |  |
+| [`Phase97Depth.contract_segment`](../NormalityChecker/Phase97DepthBounds.lean#L283) |  |
+| [`Phase97Depth.contract_variance`](../NormalityChecker/Phase97DepthBounds.lean#L288) |  |
+| [`Phase97Depth.kl_contract`](../NormalityChecker/Phase97DepthBounds.lean#L295) [GF-706](results.md#gf-706) |  |
+| [`Phase97Depth.values_bddBelow`](../NormalityChecker/Phase97DepthBounds.lean#L318) |  |
+| [`Phase97Depth.I_contract`](../NormalityChecker/Phase97DepthBounds.lean#L331) [GF-706](results.md#gf-706) |  |
+| [`Phase97Depth.I_dilate`](../NormalityChecker/Phase97DepthBounds.lean#L345) [GF-706](results.md#gf-706) |  |
+| [`Phase97Depth.I_ratio_monotone`](../NormalityChecker/Phase97DepthBounds.lean#L351) [GF-706](results.md#gf-706) |  |
+| [`Phase97Depth.meshHits_bound`](../NormalityChecker/Phase97DepthBounds.lean#L370) [GF-706](results.md#gf-706) | Record a block number relative to the left endpoint and the absolute residue. |
+| [`Phase97Depth.meshHits_density`](../NormalityChecker/Phase97DepthBounds.lean#L409) [GF-706](results.md#gf-706) |  |
 
 ### RepresentationSynthesis
 

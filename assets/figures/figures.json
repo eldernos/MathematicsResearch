@@ -450,5 +450,33 @@
     "data": [
       "assets/figures/data/information-cost-tradeoff.csv"
     ]
+  },
+  {
+    "number": 17,
+    "title": "Same-point computational depth under equal caps and conditional P versus NP base-search arrows",
+    "caption": "Left: proved asymptotic normalized plain description rates lim *C*_*x*^(*t*)(*N*, 1/2; *B*)/*N* in bits per digit at *ε* = 1/2 (*a*(1/2) = *I*(1/2)/ln 2 ≈ 0.7680), separating computation time from output-cap changes without plotting uncomputable minima. On one computable absolutely normal witness (`GF-703`), all four discrepancy scans simultaneously attain rate *a*(1/2) under every adequate subexponential clock, exact intermediate rate 1/16 = 0.0625 at step budget 2^*N*, and bounded cost *O*(1) (rate 0) without a clock. Holding a linear output cap *B*(*N*) = ⌈*cN*⌉ (*c* > *a*(1/2)) fixed (`GF-704`), two primitive-recursive clocks (2^*N* + *B* + 2 vs. 2^(*N*⁹) + *B* + 2) still separate rate *a*(1/2) from 0, while a deliberately underpowered clock renders a cap-eligible literal witness unavailable (cost ∞; kernel-verified in `Phase97DepthBounds`). Right: exact direction of the `GF-705` two-gap conditional arrows (precision *N*(*N* − 1) + 5, strict *D*_*N* > 3/8 surrogate separating true > 1/2 from ≤ 1/4 with zero Diophantine separation, *N* + 2 prefix queries, and `Phase97Complexity` finite core) contrasted with unsupported reverse arrows (`P ≠ NP` does not force hard base search, and `GF-708` defeats √2 and φ below 1/2 in polynomial time). Both `P` vs. `NP` and existence of a resistant polynomial-time approximable real remain Open.",
+    "alt": "A two-panel scientific diagram. The left panel compares proved asymptotic description-cost rates at tolerance 1/2 in bits per digit on the same computable absolutely normal witness across three clocks (adequate subexponential clock at 0.768, clock 2^N at exact 1/16 = 0.0625, and unclocked at 0) and under one fixed linear output cap across two primitive-recursive clocks (0.768 versus 0) plus an underpowered-clock control where a cap-eligible literal output is unavailable (cost infinity). The right panel shows a directed logic diagram of the two-gap extreme-discrepancy search reduction at precision N(N-1)+5 and threshold 3/8: P = NP implies an (N+2)-query prefix search compiling into a fast reversible base order, while a polynomial-time real with infinitely many above-1/2 bases in [2, 2^N] and positive exponential resistance at 1/4 implies P != NP; a crossed dashed arrow marks that P != NP does not imply hard base search (quadratic irrationals are defeated in polynomial time) and that P vs. NP remains open.",
+    "provenance": "theorem",
+    "results": [
+      "GF-703",
+      "GF-704",
+      "GF-705",
+      "GF-708"
+    ],
+    "sources": [
+      "notes/phase97/ThreeRates/README.md",
+      "notes/phase97/Depth/README.md",
+      "notes/phase97/Complexity/README.md",
+      "NormalityChecker/Phase97Complexity.lean",
+      "NormalityChecker/Phase97DepthBounds.lean"
+    ],
+    "slug": "computational-depth-tradeoff",
+    "light": "assets/figures/computational-depth-tradeoff-light.svg",
+    "dark": "assets/figures/computational-depth-tradeoff-dark.svg",
+    "pdf": "assets/figures/pdf/computational-depth-tradeoff.pdf",
+    "script": "scripts/figures/fig_computational_depth_tradeoff.py",
+    "data": [
+      "assets/figures/data/computational-depth-tradeoff.csv"
+    ]
   }
 ]

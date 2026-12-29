@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-50 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 32, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+51 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 33, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -407,3 +407,11 @@ In binary Champernowne, powers of 3 are unconditionally excluded for R2 and R4, 
 For binary Champernowne ties, squarefree R2 active hulls obey a linear bit-length lower bound excluding every full-unit one-visit hull, and repeated prime-power R4 denominators need at least two kinks; general tie exclusion, uniqueness, and irrationality stay open.
 
 **Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-701-725.md#gf-702) · proof: [phase96/BinaryProfile](../../../notes/phase96/BinaryProfile/README.md), [reviews/phase96/G-review.md](../../../reviews/phase96/G-review.md)
+
+<a id="gf-710"></a>
+
+### GF-710 · Binary Champernowne multi-kink R4 prime-power exclusions via general gap bounds and proper-subgroup R2 coupling reduction
+
+A general geometric gap bound strengthens multi-kink R4 prime-power floors and unconditionally excludes two-kink active pairs for odd-power denominators outside restricted residue classes, while proper-subgroup R2 coupling stops cleanly.
+
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-710) · proof: [phase97/Structural](../../../notes/phase97/Structural/README.md), [reviews/phase97/H-review.md](../../../reviews/phase97/H-review.md), [reviews/phase97/H-recheck.md](../../../reviews/phase97/H-recheck.md)

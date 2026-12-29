@@ -22,6 +22,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 14. [Fourier-decay threshold for the base-range law and exact finite first-failure data](#fourier-decay-phase-diagram)
 15. [Representation order, trial index vs. base magnitude, and hidden triple dependence](#representation-order-cost)
 16. [Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates](#information-cost-tradeoff)
+17. [Same-point computational depth under equal caps and conditional P versus NP base-search arrows](#computational-depth-tradeoff)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -340,5 +341,25 @@ Results: [GF-694](results.md#gf-694) · [GF-695](results.md#gf-695) · [GF-696](
 <summary>Text description</summary>
 
 A two-panel scientific diagram. The left panel compares proved asymptotic plain description-cost rates in bits per digit at tolerance 1/2 across five regimes: typical Lebesgue and universal Fourier-decay points at 0.7680 bits per digit, a computable witness under every primitive-recursive clock with lower limit at least 0.7680 versus 0 without a clock, a computable absolutely normal witness at exact intermediate rate 1/16 (0.0625) under clock 2^N, any computable real without a clock at 0, and a continuum of noncomputable absolutely normal points without a clock at 0. The right panel plots exact certified N = 8, tolerance 1/2 search results for sqrt(2), phi, pi, ln 2, and e on a logarithmic axis, contrasting guided candidate counts (712 to 2754) with exact failing bases (1075 to 4764) and reporting certified star-discrepancy lower bounds (0.550 to 0.734) and enclosure denominator bit lengths (99 to 902 bits).
+
+</details>
+
+<a id="computational-depth-tradeoff"></a>
+
+## Figure 17. Same-point computational depth under equal caps and conditional P versus NP base-search arrows
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/computational-depth-tradeoff-dark.svg">
+  <img src="../assets/figures/computational-depth-tradeoff-light.svg" alt="A two-panel scientific diagram. The left panel compares proved asymptotic description-cost rates at tolerance 1/2 in bits per digit on the same computable absolutely normal witness across three clocks (adequate subexponential clock at 0.768, clock 2^N at exact 1/16 = 0.0625, and unclocked at 0) and under one fixed linear output cap across two primitive-recursive clocks (0.768 versus 0) plus an underpowered-clock control where a cap-eligible literal output is unavailable (cost infinity). The right panel shows a directed logic diagram of the two-gap extreme-discrepancy search reduction at precision N(N-1)+5 and threshold 3/8: P = NP implies an (N+2)-query prefix search compiling into a fast reversible base order, while a polynomial-time real with infinitely many above-1/2 bases in [2, 2^N] and positive exponential resistance at 1/4 implies P != NP; a crossed dashed arrow marks that P != NP does not imply hard base search (quadratic irrationals are defeated in polynomial time) and that P vs. NP remains open.">
+</picture>
+
+**Theorem consequence.** Left: proved asymptotic normalized plain description rates lim *C*_*x*^(*t*)(*N*, 1/2; *B*)/*N* in bits per digit at *ε* = 1/2 (*a*(1/2) = *I*(1/2)/ln 2 ≈ 0.7680), separating computation time from output-cap changes without plotting uncomputable minima. On one computable absolutely normal witness (`GF-703`), all four discrepancy scans simultaneously attain rate *a*(1/2) under every adequate subexponential clock, exact intermediate rate 1/16 = 0.0625 at step budget 2^*N*, and bounded cost *O*(1) (rate 0) without a clock. Holding a linear output cap *B*(*N*) = ⌈*cN*⌉ (*c* > *a*(1/2)) fixed (`GF-704`), two primitive-recursive clocks (2^*N* + *B* + 2 vs. 2^(*N*⁹) + *B* + 2) still separate rate *a*(1/2) from 0, while a deliberately underpowered clock renders a cap-eligible literal witness unavailable (cost ∞; kernel-verified in `Phase97DepthBounds`). Right: exact direction of the `GF-705` two-gap conditional arrows (precision *N*(*N* − 1) + 5, strict *D*_*N* > 3/8 surrogate separating true > 1/2 from ≤ 1/4 with zero Diophantine separation, *N* + 2 prefix queries, and `Phase97Complexity` finite core) contrasted with unsupported reverse arrows (`P ≠ NP` does not force hard base search, and `GF-708` defeats √2 and φ below 1/2 in polynomial time). Both `P` vs. `NP` and existence of a resistant polynomial-time approximable real remain Open.
+
+Results: [GF-703](results.md#gf-703) · [GF-704](results.md#gf-704) · [GF-705](results.md#gf-705) · [GF-708](results.md#gf-708) · Files: [light SVG](../assets/figures/computational-depth-tradeoff-light.svg) · [dark SVG](../assets/figures/computational-depth-tradeoff-dark.svg) · [PDF](../assets/figures/pdf/computational-depth-tradeoff.pdf) · [generator](../scripts/figures/fig_computational_depth_tradeoff.py) · [computational-depth-tradeoff.csv](../assets/figures/data/computational-depth-tradeoff.csv)
+
+<details>
+<summary>Text description</summary>
+
+A two-panel scientific diagram. The left panel compares proved asymptotic description-cost rates at tolerance 1/2 in bits per digit on the same computable absolutely normal witness across three clocks (adequate subexponential clock at 0.768, clock 2^N at exact 1/16 = 0.0625, and unclocked at 0) and under one fixed linear output cap across two primitive-recursive clocks (0.768 versus 0) plus an underpowered-clock control where a cap-eligible literal output is unavailable (cost infinity). The right panel shows a directed logic diagram of the two-gap extreme-discrepancy search reduction at precision N(N-1)+5 and threshold 3/8: P = NP implies an (N+2)-query prefix search compiling into a fast reversible base order, while a polynomial-time real with infinitely many above-1/2 bases in [2, 2^N] and positive exponential resistance at 1/4 implies P != NP; a crossed dashed arrow marks that P != NP does not imply hard base search (quadratic irrationals are defeated in polynomial time) and that P vs. NP remains open.
 
 </details>

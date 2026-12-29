@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 476" width="740" height="476" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="title">Same-point computational depth under equal caps and conditional P versus NP base-search arrows</title>
+<desc id="desc">A two-panel scientific diagram. The left panel compares proved asymptotic description-cost rates at tolerance 1/2 in bits per digit on the same computable absolutely normal witness across three clocks (adequate subexponential clock at 0.768, clock 2^N at exact 1/16 = 0.0625, and unclocked at 0) and under one fixed linear output cap across two primitive-recursive clocks (0.768 versus 0) plus an underpowered-clock control where a cap-eligible literal output is unavailable (cost infinity). The right panel shows a directed logic diagram of the two-gap extreme-discrepancy search reduction at precision N(N-1)+5 and threshold 3/8: P = NP implies an (N+2)-query prefix search compiling into a fast reversible base order, while a polynomial-time real with infinitely many above-1/2 bases in [2, 2^N] and positive exponential resistance at 1/4 implies P != NP; a crossed dashed arrow marks that P != NP does not imply hard base search (quadratic irrationals are defeated in polynomial time) and that P vs. NP remains open.</desc>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#7d8590" stroke-width="1.4"/></pattern></defs>
+<rect width="740" height="476" rx="10" fill="#0d1117"/>
+<text x="24" y="34" font-size="18" fill="#f0f6fc" font-weight="600">Computational depth on one point and P versus NP base-search arrows</text>
+<text x="24" y="56" font-size="13.5" fill="#b7bdc8">Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction vs. non-implications</text>
+<rect x="553.3" y="64" width="162.7" height="22" rx="11" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="634.65" y="79.5" font-size="12.5" fill="#b7bdc8" text-anchor="middle">Theorem consequence</text>
+<rect x="24" y="98" width="12" height="10" rx="2" fill="#3987e5" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="42" y="107" font-size="11" fill="#b7bdc8">full rate a(1/2) / proved arrow</text>
+<rect x="236" y="98" width="12" height="10" rx="2" fill="#199e70" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="254" y="107" font-size="11" fill="#b7bdc8">intermediate or zero rate</text>
+<rect x="424" y="98" width="12" height="10" rx="2" fill="#d95926" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="442" y="107" font-size="11" fill="#b7bdc8">cap-fixed / unavailable / blocked arrow</text>
+<rect x="24" y="128" width="360" height="314" rx="6" fill="#151b23" stroke="#262c36" stroke-width="1"/>
+<text x="36" y="145" font-size="12.8" fill="#f0f6fc" font-weight="600">Same-point &amp; equal-cap rates (ε = 1/2)</text>
+<line x1="172" y1="158" x2="172" y2="400" stroke="#262c36" stroke-width="0.8"/>
+<text x="172" y="418" font-size="10.2" fill="#8b949e" text-anchor="middle">0</text>
+<line x1="227.68" y1="158" x2="227.68" y2="400" stroke="#262c36" stroke-width="0.8"/>
+<text x="227.68" y="418" font-size="10.2" fill="#8b949e" text-anchor="middle">0.25</text>
+<line x1="283.36" y1="158" x2="283.36" y2="400" stroke="#262c36" stroke-width="0.8"/>
+<text x="283.36" y="418" font-size="10.2" fill="#8b949e" text-anchor="middle">0.50</text>
+<line x1="343.04" y1="158" x2="343.04" y2="400" stroke="#262c36" stroke-width="0.8" stroke-dasharray="3,3"/>
+<text x="343.04" y="418" font-size="10.2" fill="#8b949e" text-anchor="middle">a(1/2)</text>
+<line x1="172" y1="400" x2="368" y2="400" stroke="#3d444d" stroke-width="1.2"/>
+<text x="270" y="434" font-size="10.2" fill="#b7bdc8" text-anchor="middle">Proved asymptotic bits / digit</text>
+<line x1="34" y1="274" x2="374" y2="274" stroke="#262c36" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="36" y="286" font-size="9.6" fill="#8b949e">Fixed linear cap B(N) = ⌈cN⌉ (cap held constant):</text>
+<text x="164" y="178" font-size="10" fill="#f0f6fc" text-anchor="end">Same x* · fast clock</text>
+<rect x="172" y="166" width="171.04" height="16" rx="3" fill="#3987e5" stroke="#3987e5" stroke-width="1.4" fill-opacity="0.22"/>
+<text x="178" y="178" font-size="9.8" fill="#f0f6fc">a(1/2) ≈ 0.768</text>
+<text x="164" y="216" font-size="10" fill="#f0f6fc" text-anchor="end">Same x* · clock 2^N</text>
+<rect x="172" y="204" width="13.92" height="16" rx="3" fill="#199e70" stroke="#199e70" stroke-width="1.4" fill-opacity="0.22"/>
+<text x="191.92" y="216" font-size="9.8" fill="#f0f6fc">exact 1/16 = 0.0625</text>
+<text x="164" y="254" font-size="10" fill="#f0f6fc" text-anchor="end">Same x* · unclocked</text>
+<circle cx="175" cy="250" r="4" fill="#199e70" stroke="none" stroke-width="1"/>
+<text x="184" y="254" font-size="9.8" fill="#b7bdc8">0  (O(1) bits)</text>
+<text x="164" y="304" font-size="10" fill="#f0f6fc" text-anchor="end">Fixed cap B · PR fast</text>
+<rect x="172" y="292" width="171.04" height="16" rx="3" fill="#d95926" stroke="#d95926" stroke-width="1.4" fill-opacity="0.22"/>
+<text x="178" y="304" font-size="9.8" fill="#f0f6fc">a(1/2) ≈ 0.768</text>
+<text x="164" y="342" font-size="10" fill="#f0f6fc" text-anchor="end">Fixed cap B · PR slow</text>
+<circle cx="175" cy="338" r="4" fill="#199e70" stroke="none" stroke-width="1"/>
+<text x="184" y="342" font-size="9.8" fill="#b7bdc8">0  (same cap B)</text>
+<text x="164" y="380" font-size="10" fill="#f0f6fc" text-anchor="end">Underpowered clock</text>
+<circle cx="180" cy="376" r="5" fill="#0d1117" stroke="#d95926" stroke-width="1.8"/>
+<line x1="176.5" y1="372.5" x2="183.5" y2="379.5" stroke="#d95926" stroke-width="1.4"/>
+<line x1="176.5" y1="379.5" x2="183.5" y2="372.5" stroke="#d95926" stroke-width="1.4"/>
+<text x="191" y="380" font-size="9.8" fill="#d95926" font-weight="600">∞  (literal unreachable)</text>
+<rect x="398" y="128" width="318" height="314" rx="6" fill="#151b23" stroke="#262c36" stroke-width="1"/>
+<text x="410" y="145" font-size="12.8" fill="#f0f6fc" font-weight="600">Two-gap P vs. NP arrows (GF-705)</text>
+<rect x="412" y="162" width="290" height="56" rx="5" fill="#0d1117" stroke="#3987e5" stroke-width="1.4"/>
+<text x="422" y="178" font-size="10.5" fill="#f0f6fc" font-weight="600">Two-gap verifier on unary 1^N (in NP)</text>
+<text x="422" y="194" font-size="9.6" fill="#b7bdc8">p = N(N-1)+5 bits → D_N &gt; 3/8 check</text>
+<text x="422" y="209" font-size="9.4" fill="#8b949e">accepts &gt; 1/2; certifies &gt; 1/4 (no grid gap)</text>
+<line x1="480" y1="218" x2="480" y2="250" stroke="#3987e5" stroke-width="1.7"/>
+<line x1="480" y1="250" x2="477.17" y2="244.15" stroke="#3987e5" stroke-width="1.7"/>
+<line x1="480" y1="250" x2="482.83" y2="244.15" stroke="#3987e5" stroke-width="1.7"/>
+<text x="488" y="232" font-size="9.8" fill="#3987e5" font-weight="600">If P = NP:</text>
+<text x="488" y="245" font-size="9.3" fill="#b7bdc8">N+2 prefix queries → fast perm.</text>
+<rect x="412" y="252" width="290" height="46" rx="5" fill="#0d1117" stroke="#199e70" stroke-width="1.4"/>
+<text x="422" y="268" font-size="10.3" fill="#f0f6fc" font-weight="600">Stateless poly-time reversible order</text>
+<text x="422" y="284" font-size="9.5" fill="#b7bdc8">hits &gt; 1/4 in ≤ 2^⌈√N⌉ N^O(1) trials</text>
+<rect x="412" y="316" width="290" height="56" rx="5" fill="#0d1117" stroke="#3987e5" stroke-width="1.4"/>
+<text x="422" y="332" font-size="10.2" fill="#3987e5" font-weight="600">Contrapositive (proved paper arrow):</text>
+<text x="422" y="347" font-size="9.3" fill="#f0f6fc">poly-time x + i.o. &gt;1/2 + liminf ln J/N &gt; 0</text>
+<text x="422" y="362" font-size="9.8" fill="#f0f6fc" font-weight="600">⇒  P ≠ NP   (eventual ⇒ TFNP ≠ FP)</text>
+<rect x="412" y="384" width="290" height="50" rx="5" fill="#0d1117" stroke="#d95926" stroke-width="1.5"/>
+<text x="422" y="400" font-size="10" fill="#d95926" font-weight="600">NO reverse arrow: P ≠ NP  ⇏  hard search</text>
+<text x="422" y="415" font-size="9.3" fill="#b7bdc8">√2, φ defeated in poly-time (GF-708);</text>
+<text x="422" y="428" font-size="9.2" fill="#8b949e">advice, BPP, fixed-base normality separate</text>
+<text x="24" y="462" font-size="10" fill="#8b949e">Left: proved limits on one computable normal x* and fixed cap B (Phase97DepthBounds). Right: conditional arrows; P vs. NP remains Open.</text>
+</svg>

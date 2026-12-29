@@ -1,0 +1,7 @@
+regime,clock_key,rate_bits_per_digit,availability,note
+"Same x* · fast clock",subexp,0.767944,available,"a(1/2) ≈ 0.768"
+"Same x* · clock 2^N",exp,0.062500,available,"exact 1/16 = 0.0625"
+"Same x* · unclocked",unclk,0.000000,available,"0  (O(1) bits)"
+"Fixed cap B · PR fast",pr_fast,0.767944,available,"a(1/2) ≈ 0.768"
+"Fixed cap B · PR slow",pr_slow,0.000000,available,"0  (same cap B)"
+"Underpowered clock",unavail,inf,unavailable,"∞  (literal unreachable)"

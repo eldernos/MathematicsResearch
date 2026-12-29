@@ -372,12 +372,12 @@ def static_catalogue(results, base, records):
         letter = r["title"][0].upper()
         alpha[letter if letter.isascii() and letter.isalpha() else "0–9 and symbols"].append(r)
 
-    def rows(group):
-        return html_list(link("../" + result_path(r["id"]), f'{r["id"]} · {public_text(r["title"])}')
+    def rows(group, prefix="../"):
+        return html_list(link(prefix + result_path(r["id"]), f'{r["id"]} · {public_text(r["title"])}')
                          for r in group)
 
     body = '<h1>Result catalogue</h1><p><a href="../reader/index.html">Search summaries and statements</a> or browse by family, topic or title.</p>'
-    body += ('<p><a href="#families">Families</a> · <a href="#topics">Topics</a> · <a href="#titles">A–Z</a> · '
+    body += ('<p><a href="#families">Families</a> · <a href="topics/index.html">Topics</a> · <a href="titles/index.html">A–Z</a> · '
              '<a href="#papers">Paper editions</a> · <a href="../declarations/index.html">Lean declarations</a></p>')
     body += '<h2 id="families">Families</h2>' + html_list(
         link(f"#{key.lower()}", f"{key} · {label} ({len(family[key])})")
@@ -385,21 +385,36 @@ def static_catalogue(results, base, records):
     for key, items in family.items():
         body += f'<h3 id="{key.lower()}">{key} · {esc(portal.FAMILIES[key][0])}</h3>{rows(items)}'
 
-    body += '<h2 id="topics">Topics</h2>' + html_list(
-        link(f"#topic-{key}", portal.TOPICS[key]) for key in portal.TOPICS if topic[key])
-    for key, items in topic.items():
-        body += f'<h3 id="topic-{key}">{esc(portal.TOPICS[key])}</h3>{rows(items)}'
-
-    body += '<h2 id="titles">A–Z by result title</h2>' + html_list(
-        link("#title-" + (letter.lower() if len(letter) == 1 else "symbols"), letter) for letter in sorted(alpha))
-    for letter, items in sorted(alpha.items()):
-        anchor = letter.lower() if len(letter) == 1 else "symbols"
-        body += f'<h3 id="title-{anchor}">{esc(letter)}</h3>{rows(sorted(items, key=lambda r: r["title"].casefold()))}'
-
     body += '<h2 id="papers">Paper editions</h2>' + html_list(
         link(record_url(record, "../"), f'{record["id"]} · {record["title"]}')
         for record in records if record["type"] == "paper")
-    return publish_page(base, "catalogue/index.html", "Result catalogue", body, "results")
+
+    topics_body = (
+        '<h1>Result catalogue by topic</h1>'
+        '<p><a href="../index.html">Families and paper editions</a> · <a href="../titles/index.html">A–Z by title</a> · '
+        '<a href="../../reader/index.html">Search summaries</a></p>'
+        '<h2 id="topics">Topics</h2>'
+        + html_list(link(f"#topic-{key}", portal.TOPICS[key]) for key in portal.TOPICS if topic[key])
+    )
+    for key, items in topic.items():
+        topics_body += f'<h3 id="topic-{key}">{esc(portal.TOPICS[key])}</h3>{rows(items, "../../")}'
+
+    titles_body = (
+        '<h1>Result catalogue A–Z by title</h1>'
+        '<p><a href="../index.html">Families and paper editions</a> · <a href="../topics/index.html">Topics</a> · '
+        '<a href="../../reader/index.html">Search summaries</a></p>'
+        '<h2 id="titles">A–Z by result title</h2>'
+        + html_list(link("#title-" + (letter.lower() if len(letter) == 1 else "symbols"), letter) for letter in sorted(alpha))
+    )
+    for letter, items in sorted(alpha.items()):
+        anchor = letter.lower() if len(letter) == 1 else "symbols"
+        titles_body += f'<h3 id="title-{anchor}">{esc(letter)}</h3>{rows(sorted(items, key=lambda r: r["title"].casefold()), "../../")}'
+
+    return {
+        "catalogue/index.html": publish_page(base, "catalogue/index.html", "Result catalogue", body, "results"),
+        "catalogue/topics/index.html": publish_page(base, "catalogue/topics/index.html", "Result catalogue by topic", topics_body, "results"),
+        "catalogue/titles/index.html": publish_page(base, "catalogue/titles/index.html", "Result catalogue A–Z by title", titles_body, "results"),
+    }
 
 
 # Old links point at declarations/index.html#decl-<name> or #module-<module>; the index sends them to the module page.
@@ -753,8 +768,8 @@ def catalogue_pages(results, papers, base, glossary, tools, problems, features):
     links = cross_references(results, glossary, tools, problems)
     pages = {result_path(r["id"]): result_detail(r, base, manifest, papers, links[r["id"]],
                                                 features.get(r["id"], ""), known_ids) for r in results}
+    pages.update(static_catalogue(results, base, records))
     pages.update({
-        "catalogue/index.html": static_catalogue(results, base, records),
         "search/index.html": search_page(base),
         "assets/search-v1.json": json.dumps({"schema": 1, "kinds": KINDS, "evidence": EVIDENCE, "records": records},
                                             ensure_ascii=False, separators=(",", ":")) + "\n",

@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-49 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 38. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+51 registered results: Kernel-verified 4, Lean-supported paper proof 8, Paper proof 39. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -399,3 +399,19 @@ One computable absolutely normal real attains the exact intermediate clocked des
 Nonzero drift extends product-Haar coupled slope entropy to shared-power pairs and finite-family laws cover triples (3, 5, 7) and (3, 5, 15) in all four directions, whereas competing subgroups lose entropy and a past-only causal floor 1/4 collapses entropy to r plus O(1).
 
 **Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-701-725.md#gf-701) · proof: [phase96/Coupled](../../../notes/phase96/Coupled/README.md), [reviews/phase96/F-review.md](../../../reviews/phase96/F-review.md)
+
+<a id="gf-703"></a>
+
+### GF-703 · Single computable absolutely normal real realizing three computational scales, subexponential fast regime, and tunable intermediate rates
+
+One computable absolutely normal real achieves rate a(1/2) under all adequate fast clocks, exact rate 1/16 at step budget 2 to the N, and bounded unclocked cost across all four scans, with tunable intermediate slopes and Lean resource bounds.
+
+**Lean-supported paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-703) · proof: [phase97/ThreeRates](../../../notes/phase97/ThreeRates/README.md), [phase97/Formal](../../../notes/phase97/Formal/README.md), [reviews/phase97/A0-blind.md](../../../reviews/phase97/A0-blind.md), [reviews/phase97/A-review.md](../../../reviews/phase97/A-review.md), [reviews/phase97/I-review.md](../../../reviews/phase97/I-review.md)
+
+<a id="gf-709"></a>
+
+### GF-709 · Coupled 2-adic transformations: selected-carry resonance at bias 1/4 and general multi-partner subgroup entropy criterion
+
+For parity 9 driving parity 3 at bias 1/4, zero-drift selected-carry resonance retains relative entropy r minus 2 and joint entropy 2r minus 5 on positive invariant restrictions, paired with a general multi-partner subgroup criterion.
+
+**Paper proof** · [Phase 97](../phases-3.md#phase-97) · [statement, scope and proofs](../id/gf-701-725.md#gf-709) · proof: [phase97/Coupled](../../../notes/phase97/Coupled/README.md), [reviews/phase97/G-review.md](../../../reviews/phase97/G-review.md)

@@ -2,12 +2,12 @@
 
 # Barrier atlas
 
-The 375 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 96; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 380 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 97; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 133 |
-| [Limitations of the available information](#information-limitation) | 151 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 137 |
+| [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
 | [Equivalent reformulations](#equivalence-reformulation) | 7 |
@@ -2511,6 +2511,79 @@ The 375 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** none (paper proofs with exact zero-float verifiers in Coupled/verify.py and BinaryProfile/verify.py)
 - **Results:** [GF-701](results.md#gf-701) · [GF-702](results.md#gf-702)
 - **Sources:** [README.md](../notes/phase96/Coupled/README.md) · [README.md](../notes/phase96/BinaryProfile/README.md)
+
+<a id="ba-376"></a>
+
+### BA-376 · Complexity-scope barriers for base-search P versus NP reductions: missing resistance witness, no reverse arrow, and model separations
+
+**Evidence:** Lean-supported paper proof · **Target:** Separate P from NP (or infer hardness of finding failing bases from P != NP) via polynomial-time base-search reductions.
+
+**Blocked mechanism.** Deduce P != NP from infinitely many failing bases without positive-rate permutation resistance, invert the conditional arrow from P != NP to base-search lower bounds, or conflate advice, BPP search, subexponential time, and fixed-base normality.
+
+**Statement.** While GF-705 eliminates Diophantine grid separation from GF-697 via the precision N(N-1)+5 two-gap extreme-discrepancy check (threshold 3/8 separating > 1/2 from <= 1/4, finite perturbation and prefix-search core kernel-verified in Phase97Complexity), strict complexity boundaries remain: (1) infinitely many > 1/2 bases in [2, 2^N] alone give no hardness (x = 0 satisfies availability everywhere with base 2 winning); (2) no polynomial-time approximable real is known to satisfy positive-rate binary polynomial-time permutation resistance at 1/4 (Lebesgue a.e. existence and slow diagonal witnesses yield no poly-time point, and GF-708 excludes all real quadratic irrationals); (3) P != NP yields no reverse lower bound for this base-search family and does not preclude subexponential time N^(log2 N) or easy subsequences under weakened limsup resistance; and (4) N+1-bit per-horizon advice (bounded Kolmogorov description at fixed computable x), worst-case poly-time randomized/BPP search, NP-completeness, and fixed-base normality are separate.
+
+**Witness or bound.** Exact zero-float verifier notes/phase97/Complexity/verify.py (557 B LF, 456 two-gap checks, asymmetric KL brackets 1/2 <= I(1/2) <= f(1/3) < (ln 3)/2 < ln 2 and I(3/4) <= f(1/5) < 2 ln 2) and Phase97Complexity.lean (105 audited declarations).
+
+**To bypass.** Construct a single polynomial-time approximable real simultaneously proved to have infinitely many > 1/2 extreme hits in [2, 2^N] and positive liminf exponential first-failure rate at 1/4 across every binary polynomial-time reversible base ordering.
+
+- **Lean scope:** NormalityChecker.Phase97Complexity (two-gap perturbation, wrap control, prefix-completion search, monotone padded streamLocalPerm bridge); bit-time complexity and conditional P vs. NP boundaries remain paper proofs.
+- **Results:** [GF-705](results.md#gf-705)
+- **Sources:** [README.md](../notes/phase97/Complexity/README.md) · [PlainExplainer.md](../notes/phase97/Complexity/PlainExplainer.md) · [Phase97Complexity.lean](../NormalityChecker/Phase97Complexity.lean)
+
+<a id="ba-378"></a>
+
+### BA-378 · Laurent parity ceiling at 1/2, single-quality Hermite-Pade explosion, and transcendental series local-head obstructions
+
+**Evidence:** Paper proof · **Target:** Extend quadratic conjugate-trace polynomial-time base defeat past tolerance 1/2 or to the transcendental constants pi, ln 2, and e via single-quality approximants or elementary series heads.
+
+**Blocked mechanism.** Collapse more than half of the coordinates using symmetric or genuinely antisymmetric integer Laurent trace polynomials, rely on single-quality Diophantine proximity b^(N-2)\|\|bx\|\| <= 1/2 at the last coordinate, or force integral series heads on factorial/BBP/ternary/Machin bases.
+
+**Statement.** Although GF-708 achieves unconditional single-candidate binary polynomial-time permutation defeat below tolerance 1/2 for every real quadratic irrational (solving GF-705's two-gap search on sqrt(2) and phi), three proved obstructions block direct extension: (1) for every nonconstant symmetric (f(z)=f(z^-1)) or genuinely antisymmetric (g(z)=-g(z^-1)) integer Laurent polynomial, [z^0] of every even power is nonzero, capping formal trace collapse at density 1/2 (without bounding \|\|A^(2s)A_(2s,0)x\|\| uniformly away from 0); (2) an explicit Hermite-Pade Wronskian gives \|\|qe\|\| > (192(l(q)+2)(l(q)+3)q)^(-1) > 2^(-12)q^(-2) for all q >= 1, forcing b^(N-2)\|\|bx\|\| > 1/2 for every integer b >= 2 once N >= 5 (sqrt(2), phi), N >= 15 (e), or N >= 69 (ln 2); and (3) complete-head non-integrality holds via unique-multiplicity primes in (K/2, K] on BBP/ternary heads of ln 2 and separate-cutoff Machin heads of pi (while factorial heads of e fail uniform O(1/M_2) tails and have integral heads at n=7, i=2). General efficient search on pi, ln 2, e and eps >= 1/2 on sqrt(2), phi remain open, with zero fixed-base normality implications.
+
+**Witness or bound.** Exact zero-float verifier notes/phase97/NativeSearch/verify.py (4,211 B LF; 50 symmetric + 50 antisymmetric polynomials, Pade Wronskian through 20, e all-denominator checks through q = 128, and N = 48 family misses on pi, ln 2, e).
+
+**To bypass.** Develop multi-scale algebraic or analytic cancellations beyond single-quality Diophantine bounds, symmetric/antisymmetric Laurent traces, and elementary series heads for transcendental constants.
+
+- **Lean scope:** none (paper proof with exact zero-float verifier notes/phase97/NativeSearch/verify.py)
+- **Results:** [GF-708](results.md#gf-708)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-04](constants/bc-04.md) · [BC-08](constants/bc-08.md) · [BC-09](constants/bc-09.md) · [BC-16](constants/bc-16.md)
+- **Sources:** [README.md](../notes/phase97/NativeSearch/README.md)
+
+<a id="ba-379"></a>
+
+### BA-379 · Coupled 2-adic zero-drift resonance entropy drop and surviving binary Champernowne R2/R4 frontier
+
+**Evidence:** Paper proof · **Target:** Retain full 2r - 4 coupled slope entropy across zero-drift resonant shared-power pairs (or decide exact zero-intercept initialization), and exclude all remaining proper-subgroup R2 and J = 2 multi-kink R4 binary Champernowne ties.
+
+**Blocked mechanism.** Apply nonzero-drift coupled entropy theorems to zero-drift resonant pairs without accounting for projection-kernel loss, or resolve localized proper-subgroup R2 barycenter trapping and J = 2 two-kink R4 prime powers with r = 1 (mod 2^(N+5)) and 2^(Delta-1) = -1 (mod r) using current gap bounds alone.
+
+**Statement.** Two sharp structural frontiers remain after Phase 97's extensions: (1) in coupled 2-adic transformations, parity 9 driving parity 3 at bias 1/4 exhibits zero averaging drift with a length-2 arithmetic return where joint slope entropy drops to 2r - 5 (relative entropy r - 2) on positive invariant restrictions for almost every fixed second intercept, while the exact zero-intercept initialization remains open and multi-partner extensions must explicitly pay for any projection kernel; and (2) in binary Champernowne, although the general Gap Theorem gives Delta >= (r^(e-1)-5)/3 and W_0 > r^(4(e-1)) for all D >= 2 and unconditionally excludes two-kink R4 pairs for e >= 3 unless a is odd, J = 2, r = 1 (mod 2^(N+5)), and 2^(Delta-1) = -1 (mod r), that restricted J = 2 subcase, higher multi-kink R4 (D >= 3), and localized proper-subgroup R2 coupling leave global tie exclusion, uniqueness, and irrationality open (Profile v2 unaffected).
+
+**Witness or bound.** Exact zero-float verifiers notes/phase97/Coupled/verify.py (2,453 B LF) and notes/phase97/Structural/verify.py (1,141 B LF, 2,484 general gap triples and rank-only directional gap control).
+
+**To bypass.** Control the exact zero-intercept trajectory for the resonant (9, 3) coupled pair; obtain global non-activity or character-sum/barycenter contradictions for surviving proper-subgroup R2 hulls and J = 2 / D >= 3 multi-kink R4 prime powers.
+
+- **Lean scope:** none (paper proofs with exact zero-float verifiers in Coupled/verify.py and Structural/verify.py)
+- **Results:** [GF-709](results.md#gf-709) · [GF-710](results.md#gf-710)
+- **Sources:** [README.md](../notes/phase97/Coupled/README.md) · [README.md](../notes/phase97/Structural/README.md)
+
+<a id="ba-380"></a>
+
+### BA-380 · Full parameter-cube sqrt(2I(1/2)) variational obstruction for multiscale critical Fourier saturation
+
+**Evidence:** Paper proof · **Target:** Push multiscale critical beta = 1/2 Fourier-decay witnesses past the threshold sqrt(2I(1/2)) ~= 1.03179 at tolerance eps = 1/2 or decide finite saturation c_sat(1/2) < infinity.
+
+**Blocked mechanism.** Use stage-uniform multiscale constructions across the full parameter cube (kappa, p, q_early) in (0, 1) x (0, 1/2) x (p, 1] (and complement p in (1/2, 1)) under the stated count and cancellation hypotheses to beat the sqrt(2I(1/2)) ceiling, or infer fixed-c critical saturation from GF-707's universal-class fluctuation transfer.
+
+**Statement.** While GF-711 constructs an explicit singular Jackson-bump measure mu in M_(101/100)^(glob) strictly past c = 1 attaining lower base-range rate <= 2661/5000 < I(1/2) across all four ranges (leaving expanded BaseRange with zero holds), a two-tilt strict-concavity proof extends GF-699's variational obstruction across the entire parameter cube (kappa, p, q_early) in (0, 1) x (0, 1/2) x (p, 1] (including q_early = 1, intermediate kappa, and p in (1/2, 1) by symmetry), proving E_late > I(1/2)(1 - sqrt(2u)) + (2/5)min(u, 1/2 - u) and (lambda - E_late)/sqrt(u*lambda) < sqrt(2I(1/2)) ~= 1.03179. Thus no construction in that multiscale class can cross sqrt(2I(1/2)); meanwhile finite saturation c_sat(1/2) < infinity remains open and is untouched by GF-707's universal-class fluctuation transfer.
+
+**Witness or bound.** Exact zero-float dual-method certification of c = 101/100 witness (mu_* = 3481860473101517/3514925668270080, L_B = 2197950212779/1431656448, lam = 2661/5000) and two-tilt concavity ceiling in notes/phase97/Structural/verify.py (1,141 B LF).
+
+**To bypass.** Construct genuinely non-multiscale or inter-frequency correlated singular measures escaping the stage-uniform count/cancellation hypotheses, or prove a direct unconditional saturation theorem past sqrt(2I(1/2)).
+
+- **Lean scope:** none (paper proof with exact zero-float verifier notes/phase97/Structural/verify.py)
+- **Results:** [GF-711](results.md#gf-711)
+- **Sources:** [README.md](../notes/phase97/Structural/README.md)
 
 <a id="information-limitation"></a>
 
@@ -5335,6 +5408,24 @@ The 375 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** NormalityChecker/Phase96SlotScheduler.lean and NormalityChecker/Phase96DescriptionCost.lean (198 source public / 287 user-visible / 630 total declarations) kernel-verify the binary slot codec, least-unused repair bijection, stateless local sparse-swap permutation, finite output-set bounds, literal-winner sandwich, pointwise B1 liminf transfer, unconditional lower metric law, and A2 lower-tail union estimate; Turing-machine simulation, intermediate-rate 1/16 construction, and conditional P = NP reductions are paper proofs.
 - **Results:** [GF-694](results.md#gf-694) · [GF-695](results.md#gf-695) · [GF-696](results.md#gf-696) · [GF-697](results.md#gf-697)
 - **Sources:** [README.md](../notes/phase96/Description/README.md) · [README.md](../notes/phase96/Resources/README.md) · [README.md](../notes/phase96/BinarySearch/README.md) · [README.md](../notes/phase96/Formal/README.md) · [Phase96SlotScheduler.lean](../NormalityChecker/Phase96SlotScheduler.lean) · [Phase96DescriptionCost.lean](../NormalityChecker/Phase96DescriptionCost.lean)
+
+<a id="ba-377"></a>
+
+### BA-377 · Sharp quadratic prefix-information ceiling a(eps)N^2 and power-of-two scattered-query barrier
+
+**Evidence:** Lean-supported paper proof · **Target:** Identify a failing base at tolerance eps from subcritical online binary prefix readings or subcritical scattered queries over powers of two.
+
+**Blocked mechanism.** Predict a failing base using any pre-sampling strategy (including randomized or noncomputable rules) reading limsup m(N)/N^2 < a(eps) binary prefix bits with subexponential list rate, or using scattered queries with limsup (ln(q_N + K_N))/N < I(eps) restricted to bases 2^j.
+
+**Statement.** In online base-search games fixed before sampling a Lebesgue-random real x, prefix strategies reading m(N) bits face a sharp quadratic threshold a(eps)N^2 = (I(eps)/ln 2)N^2 across all four discrepancy scans: whenever limsup m(N)/N^2 < a(eps) with subexponential list size, every strategy—including randomized and noncomputable ones—succeeds only finitely often almost surely, and Martin's ZFC Borel determinacy gives Player I a non-algorithmic winning strategy in the perfect-information game. Positive list rate lambda lowers the threshold strictly to the variational value H_eps(lambda) (never below), and restricting outputs to powers of two forces an exponential first-touch lower bound even for scattered bit queries (while general scattered-query optimality and constructive Player I strategies remain open).
+
+**Witness or bound.** Exact zero-float verifier notes/phase97/PrefixGame/verify.py (313 B LF) and kernel-verified Bernoulli KL contraction I(eps) <= r^2 I(eps/r) plus integer mesh density transfer Qn <= (P+Q)\|S\| in NormalityChecker/Phase97DepthBounds.lean.
+
+**To bypass.** Provide super-threshold prefix information liminf m(N)/N^2 > a(eps) (or variational budget above H_eps(lambda)), supply source-specific arithmetic structure outside the pre-sampling model (as in GF-708 for quadratic irrationals), or allow unrestricted scattered queries where optimality remains open.
+
+- **Lean scope:** NormalityChecker.Phase97Depth (kl_integral, kl_contract, I_contract, I_ratio_monotone, meshHits_bound, meshHits_density); Borel determinacy and measure-theoretic converse remain paper proofs.
+- **Results:** [GF-706](results.md#gf-706)
+- **Sources:** [README.md](../notes/phase97/PrefixGame/README.md) · [BerkeleyAudit.md](../notes/phase97/PrefixGame/BerkeleyAudit.md) · [Phase97DepthBounds.lean](../NormalityChecker/Phase97DepthBounds.lean)
 
 <a id="actual-restriction"></a>
 
