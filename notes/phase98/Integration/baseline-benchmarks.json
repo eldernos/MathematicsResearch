@@ -1,0 +1,552 @@
+{
+  "arithmetic-families.toml": [
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean",
+      "id": "BF-01"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "lean+paper",
+      "id": "BF-02"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "paper",
+      "id": "BF-03"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean",
+      "id": "BF-04"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "lean",
+      "id": "BF-05"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean",
+      "id": "BF-06"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "lean",
+      "id": "BF-07"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "lean+paper",
+      "id": "BF-08"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "lean+paper",
+      "id": "BF-09"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "lean+paper",
+      "id": "BF-10"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BF-11"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BF-12"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BF-13"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BF-14"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BF-15"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BF-16"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "lean+paper",
+      "id": "BF-17"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "lean+paper",
+      "id": "BF-18"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "paper",
+      "id": "BF-19"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BF-20"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "paper",
+      "id": "BF-21"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BF-22"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BF-23"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BF-24"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "paper",
+      "id": "BF-25"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "lean+paper",
+      "id": "BF-26"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BF-27"
+    }
+  ],
+  "classical-constants.toml": [
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-01"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-02"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-03"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-04"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-05"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-06"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-07"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-08"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-09"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-10"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-11"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-12"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-13"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-14"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-15"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-16"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-17"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-18"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-19"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-20"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-21"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-22"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-23"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-24"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-25"
+    },
+    {
+      "barrier_status": "no_barrier_recorded",
+      "evidence": "open",
+      "id": "BC-26"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-27"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-28"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-29"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-30"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-31"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-32"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-33"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-34"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-35"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-36"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "external",
+      "id": "BC-37"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "paper",
+      "id": "BC-38"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "external",
+      "id": "BC-39"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-40"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean+paper",
+      "id": "BC-41"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-42"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-43"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "open",
+      "id": "BC-44"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "paper",
+      "id": "BC-45"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "paper",
+      "id": "BC-46"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "external",
+      "id": "BC-47"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "external",
+      "id": "BC-48"
+    },
+    {
+      "barrier_status": "resolved",
+      "evidence": "lean",
+      "id": "BC-49"
+    },
+    {
+      "barrier_status": "barrier_proved",
+      "evidence": "paper",
+      "id": "BC-50"
+    }
+  ],
+  "occurrence-benchmarks.toml": [
+    {
+      "evidence": "External input",
+      "id": "OB-01"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-02"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-03"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-04"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-05"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-06"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-07"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-08"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-09"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-10"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-11"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-12"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-13"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-14"
+    },
+    {
+      "evidence": "External input",
+      "id": "OB-15"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-16"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-17"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-18"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-19"
+    },
+    {
+      "evidence": "Kernel-verified",
+      "id": "OB-20"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-21"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-22"
+    },
+    {
+      "evidence": "Open",
+      "id": "OB-23"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-24"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-25"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-26"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-27"
+    },
+    {
+      "evidence": "Paper proof",
+      "id": "OB-28"
+    }
+  ],
+  "open-problems.toml": [
+    {
+      "id": "EOP-01"
+    },
+    {
+      "id": "EOP-02"
+    },
+    {
+      "id": "EOP-03"
+    },
+    {
+      "id": "EOP-04"
+    },
+    {
+      "id": "EOP-05"
+    },
+    {
+      "id": "EOP-06"
+    },
+    {
+      "id": "EOP-07"
+    },
+    {
+      "id": "EOP-08"
+    },
+    {
+      "id": "EOP-09"
+    },
+    {
+      "id": "EOP-10"
+    },
+    {
+      "id": "EOP-11"
+    },
+    {
+      "id": "EOP-12"
+    },
+    {
+      "id": "EOP-13"
+    },
+    {
+      "id": "EOP-14"
+    },
+    {
+      "id": "EOP-15"
+    }
+  ]
+}
