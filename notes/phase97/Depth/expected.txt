@@ -1,0 +1,6 @@
+catalogue 4 factors, 3 windows each, 192 admissible cells per window
+suffix selection high 3 low 1, sole winner 7168
+clock-cap pairs 544, cap 13, costs 14 then 4
+underpowered literal excluded, alternative cost 3 at time 13
+16-bit prefixes: 6 free bits, 64 witnesses at lengths 1..4
+8 square scales checked, 11 corruptions rejected
