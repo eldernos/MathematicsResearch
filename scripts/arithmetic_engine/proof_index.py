@@ -9,7 +9,7 @@ import tomllib
 
 from .verifier import ROOT, decode, digest, encode, read
 
-PIN = "3db6c4ce6cd0c908e758ceaee3885f66dc71b84a"
+PIN = "f1cec4799c6773dd54b8415cc1f3c067c4f3462f"
 APP = 0x41455031
 FORMAT = 1
 DOCS = ROOT / "docs" / "engine" / "proof"
