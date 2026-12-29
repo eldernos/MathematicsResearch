@@ -88,3 +88,8 @@ import NormalityChecker.Phase96DescriptionCost
 import NormalityChecker.Phase96SlotScheduler
 import NormalityChecker.Phase97Complexity
 import NormalityChecker.Phase97DepthBounds
+import NormalityChecker.Phase98BinomialTensor
+import NormalityChecker.Phase98HeadlineClosures
+import NormalityChecker.Phase98QuadraticTrace
+import NormalityChecker.Phase98UpperTaper
+import NormalityChecker.Phase98UpperTest

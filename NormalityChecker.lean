@@ -360,3 +360,8 @@ public import NormalityChecker.Phase96SlotScheduler
 public import NormalityChecker.Phase96DescriptionCost
 public import NormalityChecker.Phase97Complexity
 public import NormalityChecker.Phase97DepthBounds
+public import NormalityChecker.Phase98UpperTaper
+public import NormalityChecker.Phase98BinomialTensor
+public import NormalityChecker.Phase98UpperTest
+public import NormalityChecker.Phase98HeadlineClosures
+public import NormalityChecker.Phase98QuadraticTrace

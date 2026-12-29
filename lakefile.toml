@@ -301,6 +301,11 @@ roots = [
   "NormalityChecker.Phase96DescriptionCost",
   "NormalityChecker.Phase97Complexity",
   "NormalityChecker.Phase97DepthBounds",
+  "NormalityChecker.Phase98UpperTaper",
+  "NormalityChecker.Phase98BinomialTensor",
+  "NormalityChecker.Phase98UpperTest",
+  "NormalityChecker.Phase98HeadlineClosures",
+  "NormalityChecker.Phase98QuadraticTrace",
 ]
 
 [[lean_lib]]

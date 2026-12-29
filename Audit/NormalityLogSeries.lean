@@ -120,7 +120,12 @@ run_cmd do
     `NormalityChecker.Phase96DescriptionCost,
     `NormalityChecker.Phase96SlotScheduler,
     `NormalityChecker.Phase97Complexity,
-    `NormalityChecker.Phase97DepthBounds]
+    `NormalityChecker.Phase97DepthBounds,
+    `NormalityChecker.Phase98BinomialTensor,
+    `NormalityChecker.Phase98HeadlineClosures,
+    `NormalityChecker.Phase98QuadraticTrace,
+    `NormalityChecker.Phase98UpperTaper,
+    `NormalityChecker.Phase98UpperTest]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

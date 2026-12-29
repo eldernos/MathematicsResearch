@@ -140,6 +140,11 @@ modules = [
   "Phase96DescriptionCost",
   "Phase97Complexity",
   "Phase97DepthBounds",
+  "Phase98UpperTaper",
+  "Phase98BinomialTensor",
+  "Phase98UpperTest",
+  "Phase98HeadlineClosures",
+  "Phase98QuadraticTrace",
 ]
 
 [[unit]]
