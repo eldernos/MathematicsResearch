@@ -1,0 +1,45 @@
+Phase 96 Package E (Fluctuations) exact zero-float verification transcript
+[1] Continuum cell laws and GF-665 Cantor image controls
+GF-665 support masses: mu1([0,1/4))=1/2 E[W]=5/3; mu1([1/2,3/4))=0 E[W]=1/3; mu2_C([0,1/4))=0, mu2_C([1/2,3/4))=1/2, mu2_C([1/2,1))=1
+leb: mu(J)=1/4 E[Z]=6493/7200 P(F prime)=5383/14400 P(F>6)=3797/7200 P(hit|J)=283/300 P(hit|Jc)=341/1080
+c2_periodic_spline: mu(J)=181/1024 E[Z]=77312178419381286223/103195607040000000000 P(F prime)=74657159686838059363/206391214080000000000 P(F>6)=56331725276105140127/103195607040000000000 P(hit|J)=137776772009143/146610000000000 P(hit|Jc)=5944449379521064877/16990995456000000000
+mu2_C N=3 eps=1/4: J=[0,1/4) hit=89/256 prime=69/256 (all in Jc); J=[1/2,3/4) P(hit|J)=1 P(hit|Jc)=9/32
+digit-overlap & shared-y0 controls: P(X2)=3/16 != a3=5/32=P(X4); P(X3=X5=1)=41/450 > P(X3)P(X5)=133/3600
+[2] Exact instantaneous vs bounded-persistent searches and boundary ties
+grid_q0 natural positive: inst=R=13(b=14,prev=13) pers6..8=R=13(b=14,prev=13)
+grid_q0 natural star: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+grid_q0 natural extreme: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+grid_q0 mixed positive: inst=R=4(b=30,prev=31) pers6..8=R=4(b=30,prev=31)
+grid_q0 mixed star: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+grid_q0 mixed extreme: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+cantor_G_w0 natural positive: inst=CENS pers6..8=CENS
+cantor_G_w0 natural star: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+cantor_G_w0 natural extreme: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+cantor_G_w0 mixed positive: inst=CENS pers6..8=CENS
+cantor_G_w0 mixed star: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+cantor_G_w0 mixed extreme: inst=R=1(b=2,prev=0) pers6..8=R=1(b=2,prev=0)
+cantor_G_w2 natural positive: inst=CENS pers6..8=CENS
+cantor_G_w2 natural star: inst=R=4(b=5,prev=4) pers6..8=R=4(b=5,prev=4)
+cantor_G_w2 natural extreme: inst=R=3(b=4,prev=3) pers6..8=R=3(b=4,prev=3)
+cantor_G_w2 mixed positive: inst=CENS pers6..8=CENS
+cantor_G_w2 mixed star: inst=CENS pers6..8=CENS
+cantor_G_w2 mixed extreme: inst=R=2(b=31,prev=2) pers6..8=R=2(b=31,prev=2)
+totals across 72 (source,order,test) triples: inst_hits=51 pers_hits=51 strict_pers_gains=6
+boundary jump at 1/4 (b=4,N=3,eps=1/4): margin(1/4-2^-16)=-1/6, margin(1/4)=1/6
+[3] Predictor ratios, lattice defects, persistent DP, and scan monotonicity
+inst fixed ratios (p=1/4,eps=1/2): N=61(d=1/4) r1/a=213822182261707691389/70707737491199374444, r0/a=23002922567696602129/70707737491199374444; N=64(d=1) r1/a=7798017318640279070656/2540646628277970306361, r0/a=788189731490534051596/2540646628277970306361
+pers fixed DP (N=16,M=8): a_pers/a_inst=13970545/4159744 r1/a=1867856/607415 r0/a=187268/607415
+scan mesh N=3,M=18: r_init[0..end]=(5/12..1/36) nonincreasing; r_term[0..end]=(1/81..26/81) nondecreasing; r_ext=125/162 constant
+[4] Parameter inequalities for sigma=1/36 and sqrt-log barriers
+GF-665 sigma=1/36 constants: A_H=32814 (K=16380), A_G=87792 (K=43680)
+sec 3 small-base residue step at sigma=1/36,K0=2,C0=4,delta=1/32: D0=4609
+d=1 rare-event check (B=4,D1=1153,xi=1/4): sigma*xi=1/144 < L_lo (global TV fails), while at N=2^25 deg_cost<60100 < 116508=decay/2
+sqrt-log barrier control (A=4,N=256): ln(2N+1) > 6 > 4 >= A*sqrt(L)
+[5] Near-relations, generalized Vandermonde, and 4th-moment identities
+near-relation scans: k=2 near=22/64 (off_diag=14); k=3 on (7,31,56,80) distinct_near=18/24, repeated_near=40/40
+mixed-scale oriented partners (K=2,d>=2): witnesses=155, max j*(c_max-c_min)=18 <= 96
+generalized Vandermonde m=3,4 nonconsecutive-exponent bounds certified
+Stirling Z^4 falling-factorial and binomial E[(U-u)^4] <= u + 3u^2 certified
+[6] Deliberate corruption and negative-control rejections
+rejected corruptions (7/7): double_shifted_y0, degenerate_mu_J_zero, global_tv_without_volume, weak_tie_inequality, reverse_partner_count, missing_stirling_diagonals, violated_2_pow_D0_gt_K0
+ALL CHECKS PASSED
