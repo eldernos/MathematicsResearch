@@ -1,0 +1,9 @@
+signed rows 9604, progression partitions 5636
+cone, very late and endpoint cases 39
+Cantor, density, dyadic and singular bounds passed
+star rank perturbations 324
+bandwidth and deletion passed, time cut 652549503581439016574162603754873171825299541535668164651743760720844767845
+hat identity and 8192 prefix budgets passed
+finite scan and fixed boxes 1536
+marked fourth moments 27
+ValueError controls 13
