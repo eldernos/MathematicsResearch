@@ -7,7 +7,7 @@ this file's own source bytes, together with a zero-CR byte check).
 Combines Method 1 (exact sparse Fourier coefficient dictionaries over Q and over the cyclotomic
 ring Q[z]/(z^8 + 1) representing z = exp(2*pi*i / 16)) with Method 2 (exact spatial-domain
 pointwise regular-grid quadrature modulo Lucas-certified primes p_fast = 7 * 17 * 2^23 + 1 and
-p_big = 3^77 * 2^24 + 1).
+p_big = 3^137 * 2^24 + 1).
 """
 
 import ast
@@ -23,7 +23,7 @@ FORBIDDEN_TYPE_NAMES = frozenset(("fl" + "oat", "comp" + "lex"))
 
 # Lucas-certified NTT primes:
 # p_fast = 7 * 17 * 2^23 + 1 = 998244353 (primitive root 3)
-# p_big  = 3^137 * 2^24 + 1 (242-bit Pierpoint prime, primitive root 7)
+# p_big  = 3^137 * 2^24 + 1 (242-bit Pierpont prime, primitive root 7)
 PRIME_FAST = 7 * 17 * (1 << 23) + 1
 PRIMITIVE_ROOT_FAST = 3
 PRIME_EXP3 = 137
@@ -271,9 +271,10 @@ def cyc_conj(val):
 
 
 def cyc_mod_sq(val):
-    # For single-monomial or phase-multiplied rational elements, conj(x)*x lies in Q;
-    # in general Re(conj(x)*x) is component 0 and equals sum_k val[k]^2 when real/imag split,
-    # and for pure phase r * z^m equals r^2 exactly (all non-zero components vanish).
+    # conj(val) * val lies in the real subring Q[z + z^(-1)] of Q[z]/(z^8 + 1).
+    # In the power basis {1, z, ..., z^7}, component 0 need not equal the real value |val|^2
+    # when non-constant components survive (e.g. |1 + z|^2 = 2 + z - z^7); component 0 equals
+    # |val|^2 whenever components 1..7 all vanish (such as pure monomial phases r * z^m or Q[i] = Q[z^4]).
     prod_val = cyc_mul(cyc_conj(val), val)
     return prod_val
 
@@ -332,7 +333,7 @@ def exact_star_and_extreme_discrepancy(points_q):
         excess = Fraction(last_idx + 1, n_len) - val
         star_d = max(star_d, abs(deficit), abs(excess))
         idx += 1
-    # Extreme discrepancy equals max_{0 <= u <= v <= 1} (E([u,v))) = sup_v E([0,v)) - inf_u E([0,u)),
+    # Extreme discrepancy sup_{0 <= u <= v <= 1} |E([u, v))| equals sup_v E([0, v)) - inf_u E([0, u)),
     # where E([0, v)) = #{y_i < v}/N - v takes supremum max(0, max_i ((last_i+1)/N - y_i))
     # and infimum min(0, min_i (first_i/N - y_i)).
     sup_e = Fraction(0, 1)
@@ -620,8 +621,11 @@ def certify_unit_c_jackson_witness(use_single_fejer=False, under_onset_n1=False)
     sigma_sq_m1 = sum(psi_c_sq[h] * b_q.get(-h, Fraction(0, 1)) for h in psi_c_sq)
     check(0 < sigma_sq_m1 < Fraction(1, 50), "Jackson witness tilted variance bound")
 
-    # Method 2: 2048-node spatial-domain pointwise quadrature modulo PRIME_BIG with explicit shift
-    # t_0 = 1/256 = 8/2048 (zero aliasing: 2*254 + 1022 = 1530 < 2048):
+    # Method 2: 2048-node spatial-domain quadrature modulo PRIME_BIG with explicit shift
+    # t_0 = 1/256 = 8/2048 (zero aliasing: 2*254 + 1022 = 1530 < 2048).
+    # Note F_{PRIME_BIG} has no real order: this loop checks peak placement k = 8 in {0, ..., 15},
+    # shifted even-256th-node zeros of G_128, and independently reproduces mass 1 and mean mu_*,
+    # using mu_star_m1 (reduced mod PRIME_BIG) to center the variance quadrature.
     m_grid = 2048
     check(2 * 254 + 1022 < m_grid, "Method 2 Jackson aliasing guard")
     omega = modular_root_of_unity(PRIME_BIG, PRIMITIVE_ROOT_BIG, m_grid)
@@ -631,12 +635,10 @@ def certify_unit_c_jackson_witness(use_single_fejer=False, under_onset_n1=False)
     inv_den_psi = pow(int(den_psi), PRIME_BIG - 2, PRIME_BIG)
     mu_mod = (mu_star_m1.numerator * pow(mu_star_m1.denominator, PRIME_BIG - 2, PRIME_BIG)) % PRIME_BIG
 
-    # Also verify pointwise minorant psi_J(k/2048) <= 1_{[0, 1/128)}(k/2048) at all 2048 grid nodes
-    # (note [0, 1/128) corresponds to k in {0, 1, ..., 15} on M = 2048, with Peak at k = 8):
     acc_mass = 0
     acc_mean = 0
     acc_var = 0
-    shift_step = 8  # t_0 = 1/256 = 8 / 2048
+    shift_step = 8  # t_0 = 1/256 = 8 / 2048 inside [0, 1/128) <-> k in {0, ..., 15}
     for k_idx in range(m_grid):
         delta = k_idx - shift_step
         if delta == 0:
@@ -660,12 +662,9 @@ def certify_unit_c_jackson_witness(use_single_fejer=False, under_onset_n1=False)
             d512 = (s512_p * s512_n) % PRIME_BIG
             g512_k = (d512 * d512) % PRIME_BIG
 
-            # Exact integer lift of G_128((k - 8)/2048) since G_128((k - 8)/2048)? Wait: at general 2048th roots,
-            # G_128(delta/2048) need not be an integer unless 16 | delta (256th nodes)! Check all 256th nodes:
-            if delta % 8 == 0:
-                # At 256th nodes: delta = 8*r (r != 0). If r is even, sin(128*pi*r/256) = 0 => G_128 = 0!
-                if (delta // 8) % 2 == 0:
-                    check(g128_k == 0, "G_128 zero at even 256th shift failed")
+            # At even 256th shifts delta = 16*m != 0 (mod 2048), sin(128*pi*(2m/256)) = sin(m*pi) = 0:
+            if delta % 8 == 0 and (delta // 8) % 2 == 0:
+                check(g128_k == 0, "G_128 zero at even 256th shift failed")
 
         b_k = ((511 * g512_k * inv_g512_0 + 1) * inv_512) % PRIME_BIG
         psi_k = ((g128_k - cap_256) * inv_den_psi) % PRIME_BIG
@@ -704,7 +703,8 @@ def certify_unit_c_jackson_witness(use_single_fejer=False, under_onset_n1=False)
 # ---------------------------------------------------------------------------
 
 def certify_positive_side_mechanisms(drop_alternating_signs=False,
-                                     omit_cs_row_support=False):
+                                     omit_cs_row_support=False,
+                                     use_lagrange_floor_step=False):
     # Check 3a (P1): Exact M-dimensional threshold / multilinear Fourier finite-difference identity
     # across all 3^4 = 81 frequencies h in {-1, 0, 1}^4 for M = 4, k_0 in {2, 3}, f(t) = (1/3) F_1(t):
     f1 = {h: Fraction(1, 3) * val for h, val in fejer_dict_q(1).items()}
@@ -757,33 +757,15 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
         check(abs(direct_coeffs[top_h]) == comb(m_dim - 1, k_thr - 1) * (f1[1] ** m_dim),
               "top-layer s=M coefficient mismatch")
 
-    # Check 3b (P1b + P2): Quantitative conjugate-Dirichlet Wiener lower bound vs uniform l^2 boundedness
-    # and Cauchy-Schwarz row-support blowup across K in {8, 16, 32, 64}:
-    # Test smoothed arc indicator phi_K = 1_{[0, 1/2)} * F_K (at cyclotomic half-arc p = 1/2,
-    # hat(1_{[0, 1/2)})(h) = 1/(i*pi*h) for odd h, 0 for nonzero even h! To stay 100% rational
-    # without pi in coefficients, test Q_K(z) = 1 + sum_{1 <= |h| <= K} (1 - |h|/(K+1)) * sgn_sin(h) / |h|
-    # or exact discrete step-majorant convolution on dyadic rational hat(g)(h)!
-    # Even cleaner: for J = [0, 1/2), pi * (1_{[0, 1/2)} * F_K - 1/2) has purely imaginary rational-multiple
-    # coefficients -i * (1 - |h|/(K+1)) / h at odd h! Pairing directly with conjugate Dirichlet kernel
-    # tilde_D_K(z) = 2 * sum_{m=1}^K sin(2*pi*m*z) (whose Fourier coefficients are -i * sgn(m) in [-1, 1])
-    # gives exact rational Parseval pairing (2/pi) * sum_{odd 1 <= m <= K} (1 - m/(K+1)) / m!
-    # For an actual positive polynomial majorant Q_K(z) >= 1 + 1_{[0, 1/4)}(z) on T:
-    # Take J^+ = [-1/(4K), 1/4 + 1/(4K)) or test Fejer-smoothed majorant lower/upper bounds in Q!
-    # Better yet: construct an explicit positive polynomial majorant Q_K of degree K over Q:
-    # Let S_K(z) := 1 + (1/2) * F_K(z) -> no, F_K has l1 norm 2K+1!
-    # Use the exact rational discrete-grid indicator I_{M,4} on Z/MZ (M = 4*K, arc {0,..,K-1} of fraction 1/4)
-    # convolved with discrete Fejer kernel F_K: all Fourier coefficients on |h| <= K are exact elements of Q[i]
-    # whose modulus squared and conjugate-Dirichlet pairing are EXACT RATIONALS!
+    # Check 3b (P1b + P2): Smoothed half-arc indicator phi_K = 1_{[0, 1/2)} * F_K across K in {8, 16, 32, 64}
+    # (note ||hat(F_K)||_l1 = K + 1; phi_K is a smoothed indicator rather than a pointwise majorant,
+    # while Proposition 3.2(1)'s arbitrary-majorant bound is proved analytically on paper).
+    # Pairing phi_K with the conjugate Dirichlet kernel tilde_D_K(z) = 2 * sum_{m=1}^K sin(2*pi*m*z)
+    # gives (2/pi) * sum_{1 <= h <= K, h odd} (1 - h/(K+1)) / h, growing with K while ||hat(phi_K)||_l2^2 < 1/2.
     pi_lo, pi_hi = rational_pi_bounds(8)
     prev_dual_lb = Fraction(0, 1)
     prev_l1_lb = Fraction(0, 1)
     for k_deg in (8, 16, 32, 64):
-        # Continuous arc J^+ of length 1/2: |hat(1_{[0,1/2)})(h)| = 1/(pi*|h|) for odd h, 0 for nonzero even h.
-        # Add Fejer tail slack delta_K = 2 / (k_deg + 1) so Q_K(z) = 1 + (1_{[0, 3/8]}...) -> use exact
-        # continuous J^+ = [0, 1/2) majorized on [1/(2*sqrt(K)), 1/2 - 1/(2*sqrt(K))]:
-        # Specifically, for phi_K := 1_{[0, 1/2)} * F_K (0 <= phi_K <= 1, degree K):
-        # - Exact Parseval pairing with conjugate Dirichlet kernel tilde_D_K (||hat(tilde_D_K)||_linf = 1):
-        #   int_T phi_K(z) tilde_D_K(z) dz = (2 / pi) * sum_{1 <= h <= K, h odd} (1 - h/(K+1)) / h.
         odd_fejer_harmonic = sum(Fraction(k_deg + 1 - h_odd, (k_deg + 1) * h_odd)
                                  for h_odd in range(1, k_deg + 1, 2))
         dual_lb_q = Fraction(2 * odd_fejer_harmonic, pi_hi)
@@ -799,8 +781,7 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
         check(dual_lb_q <= l1_exact_hi and l2_sq_hi < Fraction(1, 2),
               "Parseval l^2 boundedness vs l^1 divergence check failed")
 
-        # At M = 2 time slices, compare actual ||hat(phi_K)||_l1^2 against Cauchy-Schwarz factor
-        # ||hat(phi_K)||_l2^2 * (2*K + 1) (corresponding to M = 2: sqrt((2K+1)^2) * ||phi_K||_l2^2):
+        # Full two-coordinate box [-K, K]^2 comparison at M = 2 (sqrt((2K + 1)^2) = 2K + 1):
         l2_sq_lo = Fraction(1, 4) + Fraction(2 * odd_sq_sum, pi_hi * pi_hi)
         cs_m2_factor = l2_sq_lo * (2 * k_deg + 1) if not omit_cs_row_support else l2_sq_lo
         check(cs_m2_factor > l1_exact_hi * l1_exact_hi,
@@ -809,9 +790,8 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
         prev_dual_lb = dual_lb_q
         prev_l1_lb = l1_exact_lo
 
-    # Check 3c (P1c): Exact Lagrange interpolation amplification on [0, 1] forcing degree D = Omega(M):
-    # Any polynomial P of degree D = 4 with 0 <= P(x_j) <= 10^-6 on 5 grid nodes x_j = 1/4 + j/32 (j=0..4)
-    # has |P(3/4)| <= 10^-6 * sum_{j=0}^4 prod_{l != j} |3/4 - x_l| / |x_j - x_l| < 1:
+    # Check 3c (P1c): Exact Lagrange interpolation amplification on [0, 1] forcing degree D = Omega(M),
+    # plus M3 ceiling-step vs floor-step verification at D = 20, M = 760, delta_1 = 1/20:
     nodes = [Fraction(1, 4) + Fraction(j_idx, 32) for j_idx in range(5)]
     q_pt = Fraction(3, 4)
     lebesgue_lagrange = Fraction(0, 1)
@@ -824,10 +804,31 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
     check(lebesgue_lagrange == Fraction(25089, 1) and Fraction(lebesgue_lagrange, 10 ** 6) < 1,
           "Lagrange Remez amplification bound failed")
 
-    # Check 3d (P3): Phase-invariant 2-sparse quadratic test across all 16 cyclotomic shifts m/16:
-    # Cluster of 8 points (four at m/16 and four at (m+1)/16 mod 1) has extreme discrepancy >= 7/8 > 1/2
-    # for every m in {0..15}, and |(1/8) sum_{k=0}^7 e(y_k)|^2 in Q[z]/(z^8+1) is identically independent
-    # of m (equal to (1/2) + (1/4)(z + z^-1) = (2 + sqrt(2))/4 > 4/5), while using only 2-sparse frequencies:
+    # M3 resolution test: D = 20, M = 760, delta_1 = 1/20, p_+ = 1/2, q = 99/100, rho = 3/250, P(u) = (u/q)^20.
+    # Floor step floor(delta_1 * M / D) = 1 loses 2^D and violates (2*e/delta_1)^D = (40*e)^20;
+    # ceiling step ceil(delta_1 * M / D) = 2 from k_start = ceil(M*(p_+ - delta_1)) = 342 stays <= 398
+    # and satisfies (h^20 * (10!)^2)^(-1) = 380^20 / (10!)^2 < (40*e)^20:
+    d_m3 = 20
+    m_m3 = 760
+    e_lo_m3, e_hi_m3 = rational_exp_positive_bounds(1, 24)
+    _, exp_half_rho_m_hi = rational_exp_positive_bounds(Fraction(3 * m_m3, 500), 28)
+    exp_rho_m_hi = exp_half_rho_m_hi * exp_half_rho_m_hi
+    binom_num_p = sum(comb(m_m3, k_b) * ((100 * k_b) ** d_m3) for k_b in range(m_m3 + 1))
+    binom_den_p = (1 << m_m3) * ((99 * m_m3) ** d_m3)
+    check(binom_num_p * 10000 < binom_den_p and exp_rho_m_hi < 10000,
+          "M3 feasible binomial expectation < 10^-4 < exp(-rho*M)")
+    k_start_m3 = 342
+    step_m3 = 1 if use_lagrange_floor_step else 2
+    check(k_start_m3 + d_m3 * step_m3 <= 398, "M3 ceiling-step span exceeded M*(p_+ + delta_1)")
+    f10_sq = factorial(10) ** 2
+    inv_h_m3 = m_m3 // step_m3
+    cap_bound_m3 = ((40 * (e_hi_m3 if use_lagrange_floor_step else e_lo_m3)) ** d_m3) * f10_sq
+    check((inv_h_m3 ** d_m3) < cap_bound_m3, "Lagrange floor-step factor-of-two loss rejected")
+
+    # Check 3d (P3): Shift-invariance of single-character modulus squared |(1/8) sum_{k=0}^7 e(y_k)|^2
+    # across all 16 cyclotomic shifts m/16 (distinct from the discrete-grid sum of squares in Prop. 3.4,
+    # where phase independence applies to the final modulus bound). Here z = exp(2*pi*i/16) gives
+    # |(1/2)(z^m + z^(m+1))|^2 = (1/2) + (1/4)(z + z^(-1)) = (2 + sqrt(2 + sqrt(2)))/4:
     ref_mod_sq = None
     for m_shift in range(16):
         pts_m = [Fraction(m_shift, 16)] * 4 + [Fraction((m_shift + 1) % 16, 16)] * 4
@@ -851,7 +852,7 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
     check(len(two_sparse_freqs) == 9, "2-sparse frequency set count")
 
     return (f"positive_mechanisms multilinear_fd=162 wiener_dual_K64>{prev_dual_lb.numerator // prev_dual_lb.denominator} "
-            f"l2_sq_hi<1/2 lagrange_D4=25089 two_sparse_nz=9")
+            f"l2_sq_hi<1/2 lagrange_D4=25089 m3_ceil_D20=True two_sparse_nz=9")
 
 
 # ---------------------------------------------------------------------------
@@ -860,7 +861,9 @@ def certify_positive_side_mechanisms(drop_alternating_signs=False,
 
 def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
                                      claim_full_h_dilution_for_k_subset=False,
-                                     claim_phase_rand_kills_pairs=False):
+                                     claim_phase_rand_kills_pairs=False,
+                                     claim_signed_mode1_inflates_mass=False,
+                                     claim_adaptive_base_obeys_single_kl=False):
     # Check 4a (N1): Binomial subset-product multi-base mixture Pi(x) = prod_{b=8}^{11} ((1-theta) + theta P_b(x))
     # at theta = 1/2, i = 1, B(t) = 1 + cos(2*pi*t), cross-checked by Method 1 (dictionary) and Method 2 (DFT):
     theta = Fraction(1, 2)
@@ -899,6 +902,52 @@ def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
           and lift_modular_fraction((acc1 * inv_m) % PRIME_FAST, 256, 4, PRIME_FAST) == mode1_pi,
           "Method 2 subset-product DFT mismatch")
 
+    # B2 test: Both signs of the second harmonic on the full shell 8 <= b < 16 at theta = 1/2,
+    # B_-(t) = 1 + (1/4)cos(2*pi*t) - (1/4)cos(4*pi*t) >= 1/2 (hat(B_-)(1) = 1/8 > 0, hat(B_-)(2) = -1/8 < 0)
+    # vs B_+(t) = 1 + (1/4)cos(2*pi*t) + (1/4)cos(4*pi*t) >= 23/32 (nonnegative spectrum), cross-checked mod PRIME_BIG:
+    m_grid_b2 = 256  # max degree 2 * sum_{b=8}^{15} b = 184 < 256; 16^8 = 2^32 lifted mod PRIME_BIG
+    omega_b2 = modular_root_of_unity(PRIME_BIG, PRIMITIVE_ROOT_BIG, m_grid_b2)
+    inv_m_b2 = pow(m_grid_b2, PRIME_BIG - 2, PRIME_BIG)
+    inv_16 = pow(16, PRIME_BIG - 2, PRIME_BIG)
+    shell_b2_res = {}
+    for sgn2 in (-1, 1):
+        u_dict = {0: Fraction(1, 1)}
+        for b_val in range(8, 16):
+            fac_b2 = {
+                -2 * b_val: Fraction(sgn2, 16),
+                -b_val: Fraction(1, 16),
+                0: Fraction(1, 1),
+                b_val: Fraction(1, 16),
+                2 * b_val: Fraction(sgn2, 16),
+            }
+            u_dict = dict_mul_q(u_dict, fac_b2)
+        acc0_b2 = 0
+        acc1_b2 = 0
+        for k_idx in range(m_grid_b2):
+            wk = pow(omega_b2, k_idx, PRIME_BIG)
+            winv = pow(omega_b2, (-k_idx) % m_grid_b2, PRIME_BIG)
+            prod_b2 = 1
+            for b_val in range(8, 16):
+                c1 = (pow(wk, b_val, PRIME_BIG) + pow(winv, b_val, PRIME_BIG)) % PRIME_BIG
+                c2 = (pow(wk, 2 * b_val, PRIME_BIG) + pow(winv, 2 * b_val, PRIME_BIG)) % PRIME_BIG
+                term_b2 = (1 + inv_16 * (c1 + sgn2 * c2)) % PRIME_BIG
+                prod_b2 = (prod_b2 * term_b2) % PRIME_BIG
+            acc0_b2 = (acc0_b2 + prod_b2) % PRIME_BIG
+            acc1_b2 = (acc1_b2 + prod_b2 * winv) % PRIME_BIG
+        mass_b2_m2 = lift_modular_fraction((acc0_b2 * inv_m_b2) % PRIME_BIG, 1 << 32, 4, PRIME_BIG)
+        mode1_b2_m2 = lift_modular_fraction((acc1_b2 * inv_m_b2) % PRIME_BIG, 1 << 32, 4, PRIME_BIG)
+        check(mass_b2_m2 == u_dict[0] and mode1_b2_m2 == u_dict.get(1, Fraction(0, 1)),
+              "Method 2 B2 shell DFT mismatch")
+        shell_b2_res[sgn2] = (u_dict[0], u_dict.get(1, Fraction(0, 1)))
+
+    check(shell_b2_res[-1][0] == Fraction(2146304045, 2147483648) < 1,
+          "B2 signed second-harmonic mass deflation mismatch")
+    check(shell_b2_res[1][0] == Fraction(2177393845, 2147483648) > 1
+          and shell_b2_res[1][1] == Fraction(90841371, 2147483648) > 0,
+          "B2 positive second-harmonic mass inflation mismatch")
+    if claim_signed_mode1_inflates_mass:
+        check(shell_b2_res[-1][0] >= 1, "false positive-mode1 implies mass inflation claim rejected")
+
     # Exact (s + 1)-th forward finite-difference zero relation sum_{r=0}^{s+1} (-1)^(s+1-r)*comb(s+1,r)*(b+r)^s == 0:
     for s_pow in (1, 2, 3, 4):
         for b_start in range(8, 21):
@@ -908,14 +957,13 @@ def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
                           for r_idx in range(s_pow + 2))
             check(fd_zero == 0, "forward-difference radix power zero relation failed")
 
-    # Fixed-size K-subset mixture dilution loss K/H vs 1/H:
-    # Over H = 6 bases {14..19} at power i = 2 with B(t) = 1 + cos(2*pi*t), average of (1/K) sum_{b in S} P_b
-    # (or normalized single-mode harmonic at top base 19^2 = 361 in subset product prod_{b in S} P_b where
-    # lower bases have max sum 15^2 + 16^2 + 17^2 + 18^2? Even cleaner: at i = 3, 19^3 = 6859 > 18^3 + 17^3?
-    # Wait: 18^3 = 5832, 17^3 = 4913; at i = 4, 19^4 = 130321, 18^4 + 17^4 = 104976 + 83521 > 130321;
-    # at i = 6, 19^6 = 47045881 > 18^6 + 17^6 = 34012224 + 24137569? Close! At i = 10: 19^10 > 18^10 + 17^10 + 16^10!).
-    # Verify exact isolation 19^10 > 18^10 + 17^10 and exact K/H = 3/6 = 1/2 subset-product coefficient at xi = 19^10!
-    check((19 ** 10) > (18 ** 10) + (17 ** 10), "top base isolation at i=10")
+    # Fixed-size K-subset mixture dilution loss K/H vs 1/H on H = 6 bases {14..19} at power i = 10:
+    # Two-term comparison 19^10 > 18^10 + 17^10 isolates xi = 19^10 within every triple containing 19,
+    # while direct enumeration of all comb(6, 3) = 20 triples (needed since 19^10 - 18^10 - 17^10 - 16^10
+    # = -554906497048 < 0) confirms none of the 10 triples in {14..18} hits 19^10, giving (K/H)*(1/2) = 1/4:
+    check((19 ** 10) > (18 ** 10) + (17 ** 10)
+          and (19 ** 10) - (18 ** 10) - (17 ** 10) - (16 ** 10) == -554906497048,
+          "top base two-term isolation at i=10")
     bases_6 = (14, 15, 16, 17, 18, 19)
     subsets_k3 = [
         (bases_6[i], bases_6[j], bases_6[l])
@@ -953,6 +1001,47 @@ def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
         d_l_lo, _, _, _, _ = kl_bounds_slope_curv(q_late - p_kl, p_kl, 36)
         check(delta_q * d_e_lo + (1 - delta_q) * d_l_lo > d_full_hi,
               "early/late KL convexity strict excess failed")
+
+    # B1 adaptive base-selection stress test: P_j = 1, N = 5, delta = 2/5, H = 10, p = 149/500, q_early = 2/3
+    # => m = 2, n = 2, q_late = 199/200, p + 1/H = 199/500. Selecting S(x) = {10} if S_10^late = 2 else {11}
+    # satisfies |S(x)| = 1 everywhere yet succeeds on the union {S_10^late = 2} U {S_11^late = 2}, whose exact
+    # merged interval measure is 13646940111 / 73205000000 > 186/1000 > 17/100 > exp(-2*D_KL(199/200 || 199/500)):
+    den_b1 = 500 * (10 ** 4) * (11 ** 4)
+    check(den_b1 == 73205000000, "B1 common interval denominator")
+    intervals_b1 = []
+    for b_sel, scale_other in ((10, 11 ** 4), (11, 10 ** 4)):
+        k_lim = (149 * b_sel) // 500
+        for i_cyl in range(b_sel ** 3):
+            base_500 = 500 * b_sel * i_cyl
+            for k_dig in range(k_lim + 1):
+                rem_num = 149 * b_sel - 500 * k_dig
+                if rem_num <= 0:
+                    continue
+                len_500 = 149 if 149 <= rem_num else rem_num
+                lo_num = (base_500 + 500 * k_dig) * scale_other
+                hi_num = lo_num + len_500 * scale_other
+                intervals_b1.append((lo_num, hi_num))
+    intervals_b1.sort()
+    merged_num_b1 = 0
+    cur_lo_b1, cur_hi_b1 = intervals_b1[0]
+    for lo_num, hi_num in intervals_b1[1:]:
+        if lo_num <= cur_hi_b1:
+            if hi_num > cur_hi_b1:
+                cur_hi_b1 = hi_num
+        else:
+            merged_num_b1 += cur_hi_b1 - cur_lo_b1
+            cur_lo_b1, cur_hi_b1 = lo_num, hi_num
+    merged_num_b1 += cur_hi_b1 - cur_lo_b1
+    prob_b1 = Fraction(merged_num_b1, den_b1)
+    # Exact 100th power of exp(-2 * D_KL(199/200 || 199/500)) equals (2/5)^199 * (602/5) = 602 * 2^199 / 5^200:
+    kl_single_pow100 = Fraction(602 * (1 << 199), 5 ** 200)
+    check(prob_b1 == Fraction(13646940111, 73205000000)
+          and prob_b1 > Fraction(186, 1000) > Fraction(17, 100)
+          and (Fraction(17, 100) ** 100) > kl_single_pow100,
+          "B1 adaptive base-selection stress test mismatch")
+    if claim_adaptive_base_obeys_single_kl:
+        check((prob_b1 ** 100) <= kl_single_pow100,
+              "false unconditional adaptive-base KL union bound rejected")
 
     # Check 4b (N2): Phase-randomized single-base density P_b^corr(x) = int_T prod_{i=1}^3 B_2(b^i x - theta) d_theta
     # at b = 8, B_2(t) = (2/3) F_2(t) + 1/3: kills all single-site modes h*b^i, leaves b^3 - b = 504 at (4/9)^2 = 16/81!
@@ -1002,7 +1091,7 @@ def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
         for b_col in shell_bases:
             entry = per_base_cyc[b_col].get(xi_probe, CYC_ZERO)
             if b_col > b_row:
-                check(cyc_is_zero(entry), "strict lower triangularity violated")
+                check(cyc_is_zero(entry), "lower triangularity violated")
             elif b_col == b_row:
                 # Diagonal entry is b2_cyc[1] = (4/9) * z^(-1), whose exact modulus squared is (4/9)^2 = 16/81:
                 msq = cyc_mod_sq(entry)
@@ -1022,8 +1111,8 @@ def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
         check(col_off_mod_sum[b_col] <= Fraction(16, 81) < Fraction(4, 9),
               "column strict diagonal dominance failed")
 
-    # Exact Q[i] (t_0 = 1/4, i.e. z^4 = i) check where |u|^2 == (conj(u)*u)[0] = c_0^2 + c_4^2 identically
-    # with zero irrational cosines, certifying max_b |hat(P_j)(b^2)| >= 20 / (81 * 18) across complex weights:
+    # Exact Q[i] (t_0 = 1/4, i.e. z^4 = i) check across four geometric-phase weight vectors (step_q in {0,4,8,12}),
+    # where |u|^2 == (conj(u)*u)[0] = c_0^2 + c_4^2 identically, testing the 20 / (81 * 18) lower bound at eta_0 = 1/3:
     b2_qi = {h_k: cyc_mul(cyc_rat(v_q), cyc_z_pow(-4 * h_k)) for h_k, v_q in b2.items()}
     per_base_qi = {}
     for b_s in shell_bases:
@@ -1053,8 +1142,9 @@ def certify_negative_side_mechanisms(claim_subset_prod_unit_mass=False,
             max_qi_sq = max(max_qi_sq, mod_sq_exact)
         check(max_qi_sq >= lb_sq, "Q[i] phased transfer lower bound 20/(81*H) failed")
 
-    return (f"negative_mechanisms subset_mass=129/128 mode1=3/16 k3_top=1/4>1/12 "
-            f"phase_rand_504=16/81 tri18_offdiag={off_diag_count} qi_lb_ok=True")
+    return (f"negative_mechanisms subset_mass=129/128 mode1=3/16 b2_neg=2146304045/2147483648<1 "
+            f"b1_union=13646940111/73205000000 k3_top=1/4>1/12 phase_rand_504=16/81 "
+            f"tri18_offdiag={off_diag_count} qi4_lb_ok=True")
 
 
 # ---------------------------------------------------------------------------
@@ -1082,15 +1172,21 @@ def build_transcript():
     reject(rejection_log, "under-onset N1=8000 for c=1 rejected",
            certify_unit_c_jackson_witness, False, True)
     reject(rejection_log, "multilinear finite-difference Fourier identity mismatch",
-           certify_positive_side_mechanisms, True, False)
+           certify_positive_side_mechanisms, True, False, False)
     reject(rejection_log, "Cauchy-Schwarz row-support factor omission rejected",
-           certify_positive_side_mechanisms, False, True)
+           certify_positive_side_mechanisms, False, True, False)
+    reject(rejection_log, "Lagrange floor-step factor-of-two loss rejected",
+           certify_positive_side_mechanisms, False, False, True)
     reject(rejection_log, "subset-product false unit-mass claim rejected",
-           certify_negative_side_mechanisms, True, False, False)
+           certify_negative_side_mechanisms, True, False, False, False, False)
     reject(rejection_log, "false 1/H dilution for K-subset product rejected",
-           certify_negative_side_mechanisms, False, True, False)
+           certify_negative_side_mechanisms, False, True, False, False, False)
     reject(rejection_log, "false phase-randomization pair decay claim rejected",
-           certify_negative_side_mechanisms, False, False, True)
+           certify_negative_side_mechanisms, False, False, True, False, False)
+    reject(rejection_log, "false positive-mode1 implies mass inflation claim rejected",
+           certify_negative_side_mechanisms, False, False, False, True, False)
+    reject(rejection_log, "false unconditional adaptive-base KL union bound rejected",
+           certify_negative_side_mechanisms, False, False, False, False, True)
     reject(rejection_log, "unexpected CLI arguments",
            parse_expected_arg, ["--bad", "extra"])
 
