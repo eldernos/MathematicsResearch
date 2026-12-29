@@ -1,0 +1,4 @@
+lengths=0..12 words=8191 ranks=8191 leading-bit-carries=13
+advice-pairs=16129 trial-slots=19431 list-caps=63 rejected=12
+N=1..12 membership-cases=23 rational-controls=1872
+box-prefix=00000001 certificates=7 excess=2/3 rejected=13
