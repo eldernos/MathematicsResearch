@@ -358,3 +358,5 @@ public import NormalityChecker.Phase95OrderIndex
 public import NormalityChecker.Phase95Scheduler
 public import NormalityChecker.Phase96SlotScheduler
 public import NormalityChecker.Phase96DescriptionCost
+public import NormalityChecker.Phase97Complexity
+public import NormalityChecker.Phase97DepthBounds
