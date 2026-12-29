@@ -84,3 +84,5 @@ import NormalityChecker.Phase94FourierLower
 import NormalityChecker.Phase94FourierRange
 import NormalityChecker.Phase95OrderIndex
 import NormalityChecker.Phase95Scheduler
+import NormalityChecker.Phase96DescriptionCost
+import NormalityChecker.Phase96SlotScheduler

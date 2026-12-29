@@ -297,6 +297,8 @@ roots = [
   "NormalityChecker.Phase94FourierRange",
   "NormalityChecker.Phase95OrderIndex",
   "NormalityChecker.Phase95Scheduler",
+  "NormalityChecker.Phase96SlotScheduler",
+  "NormalityChecker.Phase96DescriptionCost",
 ]
 
 [[lean_lib]]

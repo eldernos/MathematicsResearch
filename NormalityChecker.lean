@@ -356,3 +356,5 @@ public import NormalityChecker.Phase94FourierLower
 public import NormalityChecker.Phase94FourierRange
 public import NormalityChecker.Phase95OrderIndex
 public import NormalityChecker.Phase95Scheduler
+public import NormalityChecker.Phase96SlotScheduler
+public import NormalityChecker.Phase96DescriptionCost
