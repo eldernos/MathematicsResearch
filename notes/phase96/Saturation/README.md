@@ -1,0 +1,526 @@
+# Bounded One-Pass Investigation of Finite Fourier Saturation at $\varepsilon = 1/2$: Exact Constants, Concrete Unit-Constant Global Counterexample, and Nonlinear vs. Multi-Base Obstructions
+
+**Verdict:** **`OPEN_WITH_SHARPENED_BOUNDS`** (stopped after one bounded pass per [`docs/phase96-dispatch.md`](../../../docs/phase96-dispatch.md) §D.4).
+
+**Evidence status:** `Paper proof` with `Finite certificate` controls ([`verify.py`](verify.py), [`expected.txt`](expected.txt)); whether $c_{\mathrm{sat}, R}^-(1/2) < \infty$ (finite Fourier saturation) or $c_{\mathrm{sat}, R}^-(1/2) = +\infty$ remains **`Open`** across all four ranges $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$. Cross-model review is not independent human peer review. Finite computations certify only the finite trigonometric identities, rational enclosures, and negative controls explicitly checked; infinite weak-$*$ limits, almost-sure normality, and asymptotic range rates rest exclusively on the analytical proofs below. No metric or singular-measure theorem here implies anything about any individual unmodified classical constant ($\pi, e, \ln 2, \ln 3, \sqrt{2}, \varphi, \zeta(3)$).
+
+**Package:** Phase 96 · Wave 1 · Package D ([`docs/phase96-dispatch.md`](../../../docs/phase96-dispatch.md) §§Common contract, D) · **Execution base:** `23ad44dd781d8caf7af8f60f552f241fdf733c00`.
+
+---
+
+## Executive Summary & *BaseRange* Editorial Confirmation
+
+1. **Exact constants, variational asymmetry, and known four-range bounds at $\varepsilon = \frac{1}{2}$ (§1 & §2.1):**
+   - For $f(p) := D_{\mathrm{KL}}(p + \frac{1}{2} \,\|\, p)$ on $(0, \frac{1}{2})$, neither the right-boundary limit $\lim_{p \uparrow 1/2} f(p) = \ln 2 \approx 0.693147$ nor the symmetric midpoint value $f(\frac{1}{4}) = D_{\mathrm{KL}}(\frac{3}{4} \,\|\, \frac{1}{4}) = \frac{1}{2}\ln 3 \approx 0.549306$ equals $I(\frac{1}{2})$: Kullback–Leibler reflection asymmetry $f(\frac{1}{2} - p) = D_{\mathrm{KL}}(p \,\|\, p + \frac{1}{2}) \ne f(p)$ gives negative midpoint slope $f'(\frac{1}{4}) = 2\ln 3 - \frac{8}{3} < -\frac{469}{1000} < 0$ and rational curvature $f''(p) = \frac{1}{4 p^2(p + 1/2)} + \frac{1}{4(1 - p)^2(1/2 - p)} > 0$ ($f''(\frac{1}{4}) = \frac{64}{9}$), placing the unique interior minimizer $p_*(\frac{1}{2})$ strictly inside $(\frac{1}{4}, \frac{1}{3})$ as the unique root of $\ln\frac{(2 p_* + 1)(1 - p_*)}{p_*(1 - 2 p_*)} = \frac{1}{2 p_*(1 - p_*)}$, with stationarity-simplified rate $I(\frac{1}{2}) = \frac{2 p_* + 1}{4 p_*(1 - p_*)} - \ln\frac{2(1 - p_*)}{1 - 2 p_*}$ and certified 15-digit enclosures:
+     ```math
+     p_*\left(\frac{1}{2}\right) \in \left(\frac{324{,}619{,}762{,}202{,}819}{10^{15}},\ \frac{324{,}619{,}762{,}202{,}820}{10^{15}}\right),
+     ```
+     ```math
+     \frac{1}{2} < I\left(\frac{1}{2}\right) \in \left(\frac{532{,}297{,}908{,}891{,}999}{10^{15}},\ \frac{532{,}297{,}908{,}892{,}000}{10^{15}}\right) < \frac{1}{2}\ln 3 < \ln 2,
+     ```
+     ```math
+     1 < \sqrt{2 I\left(\frac{1}{2}\right)} \in \left(\frac{1{,}031{,}792{,}526{,}520{,}714}{10^{15}},\ \frac{1{,}031{,}792{,}526{,}520{,}715}{10^{15}}\right).
+     ```
+   - Keeping the global ($\mathcal{M}_c^{\mathrm{glob}}$), eventual ($\mathcal{M}_c^{\mathrm{ev}}$), and implicit-constant ($\mathcal{M}_c^{\mathrm{O}}$) critical envelopes strictly distinct as measure classes ($\mathcal{M}_c^{\mathrm{glob}} \subsetneq \mathcal{M}_c^{\mathrm{ev}} \subsetneq \mathcal{M}_c^{\mathrm{O}}$) and keeping worst-case lower-rate saturation $c_{\mathrm{sat}, R}^-(1/2)$ strictly distinct from upper-rate and two-sided limit saturation, all four ranges satisfy $\lim_{c \downarrow 0} \lambda_{-, R}(c, 1/2) / c^2 = \frac{1}{2}$, reversed threshold ordering
+     ```math
+     \sqrt{2 I(1/2)} \le c_{\mathrm{sat}, B_{\mathrm{star}}}^-(1/2) = c_{\mathrm{sat}, P_{\mathrm{star}}}^-(1/2) \le c_{\mathrm{sat}, B}^-(1/2) = c_{\mathrm{sat}, P}^-(1/2) \le +\infty,
+     ```
+     an explicit finite star-vs-extreme separation control ($16$ symmetric centered points achieving $D_{16}^\star = \frac{83}{256} \le \frac{1}{2} < \frac{83}{128} = 2 D_{16}^\star = D_{16}$), and a **fully effective large-$c$ doubly-exponential gap bound** (Theorem 1.3): with certified small-base rate $\lambda_0(1/2) = 10^{-7}$ at $c = 1$, $b_1(1/2) = \frac{1}{10{,}000}$, and $c_1(1/2) = 140{,}000$, every $c \ge 140{,}000$ and all four ranges satisfy
+     ```math
+     0 \le I\left(\frac{1}{2}\right) - \lambda_{-, R}\left(c, \frac{1}{2}\right) \le e^2 \exp\left({-}\exp\left(\frac{c}{10{,}000}\right)\right).
+     ```
+2. **Concrete closed-form zero-leakage global unit-constant counterexample $\mu \in \mathcal{M}_1^{\mathrm{glob}}$ at $\varepsilon = \frac{1}{2}$ (Proposition 2.1):**
+   - Because single-order Fejér pairs $(\psi_d, B_d)$ saturate at tilted mean $\mu_* = \frac{d(2d + 1)}{3(d + 1)^2} < \frac{2}{3}$ (capping $c < \sqrt{4 I(1/2)/3} < 0.85 < 1$ at $\varepsilon = \frac{1}{2}$), pairing a zero-leakage degree-$254$ Jackson minorant $\psi_{\mathrm{J}}(t) \le \mathbf{1}_{[0, 1/128)}(t)$ ($m_1 = 128$) with a degree-$1022$ Jackson bump $B_{\mathrm{J}}(t) \ge \frac{1}{512}$ ($m_2 = 512$, common shift $t_0 = \frac{1}{256}$) raises the exact rational tilted mean to $\mu_* = \frac{77{,}442{,}867{,}631{,}060{,}319}{80{,}294{,}198{,}096{,}097{,}280} > \frac{241}{250} = 0.964$, giving an explicit atomless singular $\mu$-a.s. absolutely normal probability measure $\mu \perp \mathrm{Leb}$ satisfying **globally with unit constant $c = 1$** ($N_1 \ge 16{,}000$):
+     ```math
+     \big|\widehat{\mu}(h)\big| \le \exp\big({-}\sqrt{\log |h|}\big) \quad (\forall h \in \mathbb{Z} \setminus \{0\}),
+     \qquad
+     \liminf_{N \to \infty} \frac{\log R_x(N, 1/2)}{N} \le \frac{133}{250} < I\left(\frac{1}{2}\right)\ (\mu\text{-a.e.})
+     ```
+     across all four ranges $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$.
+3. **One-pass audit of nonlinear positive mechanisms (§3) and correlated multi-base negative mechanisms (§4), with exact first failed implications:**
+   - *Positive side (§3):* We prove (i) an exact $s$-th forward finite-difference formula for the $M$-dimensional Fourier transform of multi-slice threshold intersections and multilinear auxiliary-coin polynomials (Proposition 3.1), together with a quantitative conjugate-Dirichlet Wiener-algebra lower bound $\|\widehat{Q}\|_{\ell^1(\mathbb{Z})} \ge \frac{w}{\pi}\log(1/\eta) - O(1)$ valid for **every** 1D polynomial majorant of an indicator jump (Proposition 3.2) and a Lagrange/Remez $\Omega(M)$ degree floor for polynomial tests $P(A_M)$; (ii) uniform $\ell^2(\mathbb{Z})$ boundedness $\|\widehat{Q_J}\|_{\ell^2(\mathbb{Z})} = O(1)$ (and Fejér–Riesz factor norm $< 1$) evading `BA-370` on the test-function side, paired with the exact $(2 K + 1)^{M/2}$ Cauchy–Schwarz row-support obstruction when $\widehat{\mu} \notin \ell^2(\mathbb{Z})$ (Proposition 3.3); and (iii) a uniform phase-invariant 2-sparse Fourier bound for single-base discrepancy failure (Proposition 3.4).
+   - *Negative side (§4):* We test correlated multi-base perturbations restricting stage $j$ to an early prefix of length $\lfloor \delta N_j \rfloor$ ($\delta \ll 1/c^2$) while boosting $K_j$ bases simultaneously, proving (i) mass corruption and $|\xi| = 1$ low-frequency leakage in binomial subset products ($i = 1$) plus exact $(s + 1)$-th forward-difference radix-power zero relations for arbitrary starts $s \ge 1$ (Proposition 4.1); (ii) the **dilution-vs-concentration reversal** (Theorem 4.2): hitting unperturbed late coordinates requires boosting $K_j \ge \exp((1 - \delta) D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p) N_j)$ bases out of $H_j = \lceil e^{\lambda N_j} \rceil$, which reduces base-averaging dilution from $1/H_j$ to $\Omega(K_j / H_j) \ge \Omega(\exp(-\delta D_{\mathrm{KL}}(q_{\mathrm{early}} \,\|\, p) N_j))$ by KL convexity, making $c \lesssim \frac{\delta I}{\sqrt{\delta I}} = \sqrt{\delta I} \to 0$ shrink rather than diverge as $\delta \downarrow 0$ (while under-concentrated stages fall into the $L^2$-density regime $\mu \ll \mathrm{Leb}$); (iii) undiluted pair-difference survival $|\widehat{B}(1)|^2$ under single-base phase randomization (Proposition 4.3); and (iv) strict lower triangularity and quantitative column diagonal dominance ($\max_b |\widehat{P_j}(b^{i_*})| \ge \frac{20}{81 H_j}$ across arbitrary complex/signed base weights with $\sum |\theta_b| \ge 1$) for shifted degree-$2$ bumps at $\xi_b^{(1)} = b^{i_*}$, closing `GF-689` Proposition 4.3(2)'s phased-coefficient gap at degree $2$ (Proposition 4.4).
+4. **Confirmation of prior *BaseRange* editorial clearance:**
+   - Registered [`GF-674`](../../phase94/Fourier/Lower/README.md) ([`Upper/README.md`](../../phase94/Fourier/Upper/README.md)), [`GF-675`](../../phase94/Fourier/Boundary/README.md) (`BA-364`, retaining qualifications `R1`–`R7` of [`reviews/phase94/A3-recheck.md`](../../../reviews/phase94/A3-recheck.md)), and [`GF-689`](../../phase95/Critical/README.md) (`BA-370`, [`reviews/phase95/D-signoff.md`](../../../reviews/phase95/D-signoff.md)), together with **expanded *BaseRange*** (noting that Figure 14's non-visual `META["alt"]` text in [`scripts/figures/fig_fourier_decay_threshold.py`](../../../scripts/figures/fig_fourier_decay_threshold.py) line 57 already carries `"universal forall A > 0 at beta = 1/2"`), **retain their full prior editorial clearance with `0` mathematical defects and `0` release holds**.
+
+---
+
+## 1. Exact Framework, Envelope Separation, and $\varepsilon = 1/2$ Constants (§D.1)
+
+### 1.1 Four Ranges, Three Distinct Critical Envelopes, and Lower-Rate vs. Two-Sided Thresholds
+
+Identify $\mathbb{T} := \mathbb{R}/\mathbb{Z}$ with $[0, 1)$ via $t \mapsto \{t\} := t - \lfloor t \rfloor$, using terminating expansions at $b$-adic rationals ($y_i := \{b^i x\}$ for $0 \le i < N$, integer $b \ge 2$). Extreme discrepancy $D_N(x; b)$ tests all half-open intervals $[u, v) \subseteq [0, 1)$; star discrepancy $D_N^\star(x; b)$ tests initial intervals $[0, v)$. Passing at tolerance $\varepsilon = \frac{1}{2}$ means $\le \frac{1}{2}$ (equality passes); failing means $> \frac{1}{2}$. All logarithms are natural ($\log = \ln$).
+
+The four contiguous passing-base ranges taking values in $\mathbb{N}_{\ge 1} \cup \{\infty\}$ are:
+- $B_x(N, 1/2) := \sup\{B \ge 1 : D_N(x; b) \le \frac{1}{2}\ \forall\, 2 \le b \le B\}$ (instantaneous extreme),
+- $B_{\mathrm{star}, x}(N, 1/2) := \sup\{B \ge 1 : D_N^\star(x; b) \le \frac{1}{2}\ \forall\, 2 \le b \le B\}$ (instantaneous star),
+- $P_x(N, 1/2) := \inf_{M \ge N} B_x(M, 1/2)$ (persistent extreme),
+- $P_{\mathrm{star}, x}(N, 1/2) := \inf_{M \ge N} B_{\mathrm{star}, x}(M, 1/2)$ (persistent star).
+
+Write $\underline{\rho}_R(x, 1/2) := \liminf_{N \to \infty} N^{-1}\log R_x(N, 1/2)$ and $\overline{\rho}_R(x, 1/2) := \limsup_{N \to \infty} N^{-1}\log R_x(N, 1/2)$. Pointwise everywhere on $[0, 1)$, persistence preserves lower rates (`GF-689` §1.2):
+
+```math
+0 \le \underline{\rho}_P(x, 1/2) = \underline{\rho}_B(x, 1/2)
+\le \underline{\rho}_{P_{\mathrm{star}}}(x, 1/2) = \underline{\rho}_{B_{\mathrm{star}}}(x, 1/2).
+```
+
+For a Borel probability measure $\mu$ on $\mathbb{T}$, put $e(t) := e^{2\pi i t}$, $\widehat{\mu}(h) := \int_{\mathbb{T}} e(-h x)\,d\mu(x)$ ($h \in \mathbb{Z}$), and $T_\mu(H) := \sup_{|h| \ge H} |\widehat{\mu}(h)|$ ($H \ge 1$). At fixed $c > 0$, keep the three critical measure classes **strictly distinct**:
+
+```math
+\mathcal{M}_c^{\mathrm{glob}} := \Big\{\mu : \forall h \in \mathbb{Z} \setminus \{0\},\ \big|\widehat{\mu}(h)\big| \le e^{-c\sqrt{\log |h|}}\Big\},
+```
+
+```math
+\mathcal{M}_c^{\mathrm{ev}} := \Big\{\mu : \exists H_0 \ge 1,\ \forall H \ge H_0,\ T_\mu(H) \le e^{-c\sqrt{\log H}}\Big\},
+```
+
+```math
+\mathcal{M}_c^{\mathrm{O}} := \Big\{\mu : \exists C_\mu < \infty,\ \forall H \ge 1,\ T_\mu(H) \le C_\mu e^{-c\sqrt{\log H}}\Big\}.
+```
+
+By `GF-689` Proposition 1.1, $\mathcal{M}_c^{\mathrm{glob}} \subsetneq \mathcal{M}_c^{\mathrm{ev}} \subsetneq \mathcal{M}_c^{\mathrm{O}}$ strictly, whereas Lebesgue convex dilution $\nu_\theta = (1 - \theta)\mathrm{Leb} + \theta \mu$ ($\theta = C_\mu^{-1} \in (0, 1)$ for $C_\mu > 1$) makes the class-infimum worst-case lower rates identical across all three envelopes for each $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$:
+
+```math
+\lambda_{-, R}(c, 1/2) := \inf_{\mu \in \mathcal{M}_c^{\mathrm{O}}} \mathrm{ess\,inf}_\mu\, \underline{\rho}_R(\cdot, 1/2)
+= \inf_{\mu \in \mathcal{M}_c^{\mathrm{ev}}} \mathrm{ess\,inf}_\mu\, \underline{\rho}_R(\cdot, 1/2)
+= \inf_{\mu \in \mathcal{M}_c^{\mathrm{glob}}} \mathrm{ess\,inf}_\mu\, \underline{\rho}_R(\cdot, 1/2),
+```
+
+while single-law singular $\mu$-a.e. counterexamples ($\mu \perp \mathrm{Leb}$ with $\underline{\rho}_R(x, 1/2) \le \lambda < I(1/2)$ $\mu$-a.e.) genuinely separate $\mathcal{M}_c^{\mathrm{glob}}$ from $\mathcal{M}_c^{\mathrm{ev}}$ and $\mathcal{M}_c^{\mathrm{O}}$ because $0 < \theta < 1$ destroys mutual singularity and leaves mass $1 - \theta > 0$ at $I(1/2)$. Similarly, with $\inf \varnothing := +\infty$, the **worst-case lower-rate saturation threshold**
+
+```math
+c_{\mathrm{sat}, R}^-(1/2) := \inf\Big\{c > 0 : \lambda_{-, R}(c, 1/2) = I(1/2)\Big\} \in [0, \infty]
+```
+
+is strictly distinct from the upper-rate threshold $c_{\mathrm{sat}, R}^+(1/2) := \inf\{c > 0 : \lambda_{+, R}(c, 1/2) = I(1/2)\}$ and the two-sided limit threshold $c_{\mathrm{sat}, R}^{\mathrm{lim}}(1/2) = \max\big(c_{\mathrm{sat}, R}^-(1/2), c_{\mathrm{sat}, R}^+(1/2)\big)$. Because $\lambda_{-, P}(c, 1/2) = \lambda_{-, B}(c, 1/2) \le \lambda_{-, P_{\mathrm{star}}}(c, 1/2) = \lambda_{-, B_{\mathrm{star}}}(c, 1/2) \le I(1/2)$, saturation for $P$ or $B$ implies saturation for $P_{\mathrm{star}}$ and $B_{\mathrm{star}}$, reversing the threshold order:
+
+```math
+c_{\mathrm{sat}, B_{\mathrm{star}}}^-(1/2) = c_{\mathrm{sat}, P_{\mathrm{star}}}^-(1/2)
+\le c_{\mathrm{sat}, B}^-(1/2) = c_{\mathrm{sat}, P}^-(1/2).
+```
+
+**Lemma 1.1 (Star-vs-extreme separation at $\varepsilon = 1/2$).** *The standard comparison $D_N^\star(x; b) \le D_N(x; b) \le 2 D_N^\star(x; b)$ implies $B_x(N, 1/2) \ge B_{\mathrm{star}, x}(N, 1/4)$ and $\lambda_{-, P}(c, 1/2) \ge \lambda_{-, B_{\mathrm{star}}}(c, 1/4)$, which does not collapse $\lambda_{-, P}(c, 1/2)$ and $\lambda_{-, B_{\mathrm{star}}}(c, 1/2)$ at intermediate $c$. Concretely, the $N = 16$ centered symmetric points $x_k := \frac{5}{16} + \frac{3(2k + 1)}{256}$ ($0 \le k < 16$, satisfying $x_k + x_{15 - k} = 1$ inside $(\frac{5}{16}, \frac{11}{16})$) achieve exact star passage and strict extreme failure at $\varepsilon = \frac{1}{2}$:*
+
+```math
+D_{16}^\star = \frac{83}{256} < \frac{1}{2} < \frac{83}{128} = 2 D_{16}^\star = D_{16}.
+```
+
+*Proof.* At the lowest point $x_0 = \frac{83}{256}$ and highest point $x_{15} = \frac{173}{256}$, $\sup_{0 \le v \le 1} E_{16}([0, v)) = \max_{0 \le k < 16}\big(\frac{k + 1}{16} - x_k\big) = 1 - \frac{173}{256} = \frac{83}{256}$ (attained at $k = 15$, since $\frac{k + 1}{16} - x_k = \frac{10 k - 67}{256}$ increases linearly with $k$), while $\inf_{0 \le u \le 1} E_{16}([0, u)) = \min_{0 \le k < 16}\big(\frac{k}{16} - x_k\big) = -\frac{83}{256}$ (attained at $k = 0$, since $\frac{10 k - 83}{256}$ increases with $k$). Hence $D_{16}^\star = \frac{83}{256} < \frac{1}{2}$ and $D_{16} = \sup_v E_{16}([0, v)) - \inf_u E_{16}([0, u)) = \frac{83}{256} - (-\frac{83}{256}) = \frac{83}{128} > \frac{1}{2}$ (certified in [`verify.py`](verify.py)). $\square$
+
+### 1.2 Rigorous Variational Characterization of $I(1/2)$ and Exclusion of $\ln 2$ and $\frac{1}{2}\ln 3$
+
+**Proposition 1.2 (Exact variational characterization and rational enclosures of $I(1/2)$).** *Define $f : (0, \frac{1}{2}) \to (0, \infty)$ by*
+
+```math
+f(p) := D_{\mathrm{KL}}\left(p + \frac{1}{2} \,\middle\|\, p\right)
+= \left(p + \frac{1}{2}\right)\log\frac{p + 1/2}{p} + \left(\frac{1}{2} - p\right)\log\frac{1/2 - p}{1 - p},
+\qquad
+I\left(\frac{1}{2}\right) := \inf_{0 < p < 1/2} f(p).
+```
+
+1. **Derivatives, strict convexity, and reflection asymmetry:** *For every $p \in (0, \frac{1}{2})$,*
+   ```math
+   f'(p) = \log\frac{(2 p + 1)(1 - p)}{p(1 - 2 p)} - \frac{1}{2 p(1 - p)},
+   \qquad
+   f''(p) = \frac{1}{4 p^2(p + 1/2)} + \frac{1}{4(1 - p)^2(1/2 - p)} > 0,
+   ```
+   *with $\lim_{p \downarrow 0} f(p) = +\infty$, $\lim_{p \downarrow 0} f'(p) = -\infty$, $\lim_{p \uparrow 1/2} f(p) = \log 2$, and $\lim_{p \uparrow 1/2} f'(p) = +\infty$. Under reflection $p \mapsto \frac{1}{2} - p$, $f(\frac{1}{2} - p) = D_{\mathrm{KL}}(p \,\|\, p + \frac{1}{2}) \ne f(p)$ in general (e.g. $f(\frac{1}{8}) > f(\frac{3}{8})$); at the symmetric midpoint $p = \frac{1}{4}$, $f(\frac{1}{4}) = \frac{1}{2}\log 3$, $f''(\frac{1}{4}) = \frac{64}{9}$, and*
+   ```math
+   f'\left(\frac{1}{4}\right) = 2\log 3 - \frac{8}{3} < -\frac{469}{1000} < 0.
+   ```
+   *Consequently, neither $\log 2$ nor $\frac{1}{2}\log 3$ equals $I(\frac{1}{2})$.*
+2. **Unique interior minimizer $p_*(1/2) \in (\frac{1}{4}, \frac{1}{3})$ and stationarity identities:** *There exists a unique minimizer $p_* = p_*(\frac{1}{2}) \in (\frac{1}{4}, \frac{1}{3})$ solving $\log\frac{(2 p_* + 1)(1 - p_*)}{p_*(1 - 2 p_*)} = \frac{1}{2 p_*(1 - p_*)}$. Substituting stationarity into $f(p_*)$ gives the exact identities*
+   ```math
+   I\left(\frac{1}{2}\right) = \frac{2 p_* + 1}{4 p_*(1 - p_*)} - \log\frac{2(1 - p_*)}{1 - 2 p_*}
+   = \log\frac{2 p_* + 1}{2 p_*} - \frac{1 - 2 p_*}{4 p_*(1 - p_*)},
+   ```
+   *optimal Chernoff tilt $M'(\frac{1}{2}) = t_*(p_*, \frac{1}{2}) = \frac{1}{2 p_*(1 - p_*)}$, and certified rational enclosures:*
+   ```math
+   10^{15}\, p_*\left(\frac{1}{2}\right) \in \big(324{,}619{,}762{,}202{,}819,\ 324{,}619{,}762{,}202{,}820\big),
+   ```
+   ```math
+   10^{15}\, I\left(\frac{1}{2}\right) \in \big(532{,}297{,}908{,}891{,}999,\ 532{,}297{,}908{,}892{,}000\big),
+   ```
+   ```math
+   10^{12}\, M'\left(\frac{1}{2}\right) \in \big(2{,}280{,}587{,}294{,}132,\ 2{,}280{,}587{,}294{,}133\big),
+   ```
+   ```math
+   10^{15} \sqrt{2 I\left(\frac{1}{2}\right)} \in \big(1{,}031{,}792{,}526{,}520{,}714,\ 1{,}031{,}792{,}526{,}520{,}715\big),
+   ```
+   *establishing the strict chain $\frac{1}{2} < I(\frac{1}{2}) < \frac{1}{2}\log 3 < \log 2$ and saturation floor $c_{\mathrm{sat}, R}^-(\frac{1}{2}) \ge \sqrt{2 I(\frac{1}{2})} > 1$.*
+
+*Proof.* Differentiating $f(p) = (p + \frac{1}{2})(\log(p + \frac{1}{2}) - \log p) + (\frac{1}{2} - p)(\log(\frac{1}{2} - p) - \log(1 - p))$ gives
+
+```math
+f'(p) = \log\frac{p + 1/2}{p} + \left(1 - \frac{p + 1/2}{p}\right) - \log\frac{1/2 - p}{1 - p} + \left(-1 + \frac{1/2 - p}{1 - p}\right)
+= \log\frac{(2 p + 1)(1 - p)}{p(1 - 2 p)} - \frac{1}{2 p} - \frac{1}{2(1 - p)},
+```
+
+which equals $\log\frac{(2 p + 1)(1 - p)}{p(1 - 2 p)} - \frac{1}{2 p(1 - p)}$. Differentiating again gives
+
+```math
+f''(p) = \left(\frac{1}{p + 1/2} - \frac{1}{p} + \frac{1}{2 p^2}\right) + \left(\frac{1}{1/2 - p} - \frac{1}{1 - p} - \frac{1}{2(1 - p)^2}\right)
+= \frac{1}{4 p^2(p + 1/2)} + \frac{1}{4(1 - p)^2(1/2 - p)} > 0.
+```
+
+At $p = \frac{1}{4}$, $p + \frac{1}{2} = \frac{3}{4}$, so $f(\frac{1}{4}) = \frac{3}{4}\log 3 - \frac{1}{4}\log 3 = \frac{1}{2}\log 3$, $f''(\frac{1}{4}) = \frac{16}{3} + \frac{16}{9} = \frac{64}{9}$, and $f'(\frac{1}{4}) = 2\log 3 - \frac{8}{3} < -\frac{469}{1000} < 0$, while at $p = \frac{1}{3}$, $f'(\frac{1}{3}) = \log 10 - \frac{9}{4} > 2.302 - 2.25 > 0$. By strict convexity ($f'' > 0$), $f'$ has a unique root $p_* \in (\frac{1}{4}, \frac{1}{3})$, which is the unique global minimizer of $f$ on $(0, \frac{1}{2})$. Writing $\log\frac{p_* + 1/2}{p_*} = \log\frac{1/2 - p_*}{1 - p_*} + \frac{1}{2 p_*(1 - p_*)}$ in $f(p_*)$ collapses the two logarithmic weights $(p_* + \frac{1}{2}) + (\frac{1}{2} - p_*) = 1$ to $\log\frac{1 - 2 p_*}{2(1 - p_*)} + \frac{2 p_* + 1}{4 p_*(1 - p_*)}$ (and symmetrically eliminating $\log\frac{1/2 - p_*}{1 - p_*}$ gives the second identity). Exact 60-step rational derivative bisection plus tangent lower bound $f(p_*) \ge f(p_{\mathrm{lo}}) + f'(p_{\mathrm{lo}})(p_{\mathrm{hi}} - p_{\mathrm{lo}})$ in [`verify.py`](verify.py) certifies all four interval brackets (with $\sqrt{2 I(1/2)}$ certified purely by exact rational squaring). $\square$
+
+### 1.3 Known Bounds at $\varepsilon = 1/2$ with Full Quantifiers and Effective Large-$c$ Constants
+
+Reconstructing [`GF-689`](../../phase95/Critical/README.md) Theorems 2.1, 3.4, and 4.1 at $\varepsilon = \frac{1}{2}$ yields:
+
+1. **Exact small-$c$ asymptotic across all four ranges:** For every $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$,
+   ```math
+   \lim_{c \downarrow 0} \frac{\lambda_{-, R}(c, 1/2)}{c^2} = \frac{1}{2},
+   \qquad
+   0 < \Lambda_{\mathrm{low}}(c, 1/2) \le \lambda_{-, P}(c, 1/2) = \lambda_{-, B}(c, 1/2) \le \lambda_{-, P_{\mathrm{star}}}(c, 1/2) = \lambda_{-, B_{\mathrm{star}}}(c, 1/2) \le \min\left(\frac{1}{2} c^2,\, I\left(\frac{1}{2}\right)\right).
+   ```
+2. **Global unit-prefactor saturation floor across all four ranges:** For every $c \in \big(0, \sqrt{2 I(1/2)}\big)$, there exists an atomless singular $\mu$-a.s. absolutely normal probability measure $\mu \in \mathcal{M}_c^{\mathrm{glob}}$ ($\mu \perp \mathrm{Leb}$) on which $\underline{\rho}_R(x, 1/2) < I(1/2)$ holds $\mu$-a.e. simultaneously for all four ranges, so $\sqrt{2 I(1/2)} \le c_{\mathrm{sat}, B_{\mathrm{star}}}^-(1/2) = c_{\mathrm{sat}, P_{\mathrm{star}}}^-(1/2) \le c_{\mathrm{sat}, B}^-(1/2) = c_{\mathrm{sat}, P}^-(1/2)$.
+
+We now make all existential constants in `GF-689` Theorem 4.1(2)'s large-$c$ gap bound completely explicit at $\varepsilon = \frac{1}{2}$, keeping its exact quantifiers visible.
+
+**Theorem 1.3 (Effective large-$c$ gap bound at $\varepsilon = 1/2$ with explicit rational constants and quantifiers).**
+1. **Explicit small-base rate at $c = 1$:** *In `GF-689` Theorem 2.1(2) at $\varepsilon = \frac{1}{2}$, $c = 1$, and $\kappa' = \frac{1}{4}$ ($K = 2304$), the rate $\lambda_0(\frac{1}{2}) := 10^{-7}$ satisfies $\ell = \log\frac{1}{A_*(1/2, 1/4)\lambda_0(1/2)} > 3 \ge 1$ and $\sqrt{\frac{1/4}{\lambda_0(1/2)}} = 500\sqrt{10} > 1 + \beta$, so for every $\mu \in \mathcal{M}_1^{\mathrm{O}}$ (and hence every $\mu \in \mathcal{M}_c^{\mathrm{O}}$ with $c \ge 1$), $\mu$-a.e. $x \in [0, 1)$ satisfies $P_x(N, 1/2) \ge \lfloor e^{10^{-7} N} \rfloor$ for all sufficiently large $N \ge N_{*, 0}(\mu, x)$.*
+2. **Explicit finite-slack quantifier statement:** *With boundary tilt caps $t_1 := 7$ on $0 < p \le p_{\min} := \frac{1}{4000}$ and $t_2 := 4$ on $0 < 1 - p - d \le q_{\min} := \frac{1}{200}$ ($W_{\max}^* := 800{,}000$, $C_0(\frac{1}{2}) := 6{,}000{,}000$, $\eta_0(\frac{1}{2}) := \frac{1}{8}$), the actual quantifiers of highest-occupied-index row blocking at $\varepsilon = \frac{1}{2}$ are:*
+   ```math
+   \forall \eta \in \left(0, \frac{1}{8}\right],\quad
+   \forall c \ge 4473\left(I\left(\frac{1}{2}\right) + \log 6{,}000{,}000 + \log\log\frac{e^2}{\eta}\right),\quad
+   \forall \mu \in \mathcal{M}_c^{\mathrm{O}}:
+   ```
+   *for $\mu$-a.e. $x \in [0, 1)$, there exists an onset $N_*(\mu, x, \eta) \in \mathbb{N}$ such that for all $N \ge N_*(\mu, x, \eta)$ and all four ranges $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$, $R_x(N, 1/2) \ge P_x(N, 1/2) \ge \big\lfloor \exp\big((I(1/2) - \eta) N\big) \big\rfloor$, i.e. $\lambda_{-, R}(c, 1/2) \ge I(1/2) - \eta$.*
+3. **Explicit doubly-exponential large-$c$ gap bound:** *Setting $b_1(\frac{1}{2}) := \frac{1}{10{,}000} < \frac{1}{4473} < \sqrt{\frac{\lambda_0(1/2)}{2}}$ and $c_1(\frac{1}{2}) := 140{,}000$, every $c \ge 140{,}000$ and every $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$ satisfy*
+   ```math
+   0 \le I\left(\frac{1}{2}\right) - \lambda_{-, R}\left(c, \frac{1}{2}\right) \le e^2 \exp\left({-}\exp\left(\frac{c}{10{,}000}\right)\right).
+   ```
+   *Because the required constant $c_{\mathrm{suff}}(1/2, \eta) = 4473(I(1/2) + \log 6{,}000{,}000 + \log\log(e^2 / \eta))$ still diverges to $+\infty$ as $\eta \downarrow 0$ (and $\eta(c) = e^2 \exp(-\exp(c / 10{,}000)) > 0$ for every finite $c$), this theorem proves doubly-exponential convergence $\lambda_{-, R}(c, 1/2) \to I(1/2)$ as $c \to \infty$ and does **not** prove finite saturation $c_{\mathrm{sat}, R}^-(1/2) < \infty$.*
+
+*Proof.* Part (1) is certified directly in exact rational arithmetic in [`verify.py`](verify.py) (alongside the uniform-in-$\kappa'$ analytic cap $\Lambda_{\mathrm{low}}(1, 1/2) \le \sup_{0 < \kappa' < 1/2}(e A_*(1/2, \kappa'))^{-1} < I(1/2)$ from $\ell \ge 1$).
+
+For (2), fix $\eta \in (0, \frac{1}{8}]$ and put $\lambda := I(\frac{1}{2}) - \eta$, $\frac{1}{2} - d := \frac{\eta}{4 M'(1/2)} < \frac{1}{72} < \frac{1}{64}$ (so $d \in (\frac{31}{64}, \frac{1}{2})$ and $I(d) \ge I(\frac{1}{2}) - \frac{\eta}{4}$ by the supporting plane of $D_{\mathrm{KL}}(p + u \,\|\, p)$ at $(p_*(1/2), 1/2)$), $\rho := I(\frac{1}{2}) - \frac{3\eta}{8} > \frac{29}{64} > 0$, $\delta := \min\big(\frac{1/2 - d}{2}, \frac{\eta}{4 I(1/2)}\big) > 0$, and $g := \lceil \frac{4}{1/2 - \delta - d} \rceil$, giving $a_0 := (1 - \delta)\rho - \lambda \ge \frac{3\eta}{8} > 0$. Across all retained grid lengths $0 < p_J < 1 - d$ ($d > \frac{31}{64}$):
+- If $0 < p_J \le \frac{1}{4000}$ ($t_1 = 7$), $m(p_J, d, 7) < e^{-217/64}\big(1 + \frac{e^7 - 1}{4000}\big)$ and $w_J < e^7 < 800{,}000$.
+- If $0 < u := 1 - p_J - d \le \frac{1}{200}$ ($t_2 = 4$, $p_J < 1 - \frac{31}{64} = \frac{33}{64}$), $m(p_J, d, 4) = (1 - p_J)e^{-4(1 - u)} + p_J e^{4 u} \le \frac{31}{64} e^{-199/50} + \frac{33}{64} e^{1/50}$ and $w_J < e^4 < 800{,}000$.
+- If $\frac{1}{4000} < p_J < 1 - d - \frac{1}{200}$ ($t_J = t_*(p_J, d)$), $e^{t_J} = \frac{(p_J + d)(1 - p_J)}{p_J(1 - p_J - d)} < \frac{1}{p_{\min} q_{\min}} = 800{,}000$, so $w_J = e^{-t_J(p_J + d)}(e^{t_J} - 1) < 800{,}000 = W_{\max}^*$, while $m(p_J, d, t_J) \le e^{-I(d)} \le e^{-I(1/2) + \eta/4}$.
+
+In [`verify.py`](verify.py) we certify $e^{-I(1/2)} - m(p_J, d, t_J) > \frac{1}{16}\eta_0 \ge \frac{1}{16}\eta$ on both boundary regimes, while on the interior $e^{-\rho} - e^{-I(1/2) + \eta/4} = e^{-I(1/2) + \eta/4}(e^{\eta/8} - 1) > e^{-I(1/2)}\frac{\eta}{8} > \frac{1}{16}\eta$. Choosing `GF-674` Lemma 3's extension width $v := \frac{\eta}{64 W_{\max}^*} < \frac{1}{5} < \frac{1 - p_J}{2}$ and common Fejér degree $K := \big\lceil \frac{1024(W_{\max}^*)^2}{\eta^2} \big\rceil$ gives $w_J\big(2 v + \frac{1}{2(K + 1)v}\big) < \frac{\eta}{32} + \frac{\eta}{32} = \frac{\eta}{16}$, hence $\widehat{Q_J}(0) < e^{-\rho} < 1$. Since $K < \frac{2 \cdot 1024(W_{\max}^*)^2}{\eta^2}$ and $\log(e^2/\eta) \ge 2 + 3\log 2 > 4$ on $(0, \frac{1}{8}]$,
+
+```math
+1 + \log K < \big(\log(2048(W_{\max}^*)^2) - 3\big) + 2\log\frac{e^2}{\eta}
+\le \left(\frac{\log(2048(W_{\max}^*)^2) - 3}{4} + 2\right)\log\frac{e^2}{\eta},
+```
+
+and [`verify.py`](verify.py) certifies $1 + \frac{2 W_{\max}^*}{\pi}\big(2 + \frac{\log(2048(W_{\max}^*)^2) - 3}{4}\big) < 6{,}000{,}000 = C_0(\frac{1}{2})$, so $\max_J \|\widehat{Q_J}\|_{\ell^1(\mathbb{Z})} \le 6{,}000{,}000 \log(e^2/\eta)$. Since $4473^2 = 20{,}007{,}729 > 2 \cdot 10^7 = \frac{2}{\lambda_0(1/2)}$, we have $\frac{\sqrt{2}}{\sqrt{\lambda_0(1/2)}} < 4473$, so `GF-689` Theorem 4.1(2) yields (2).
+
+For (3), at $c \ge c_1(\frac{1}{2}) = 140{,}000$, $\eta(c) := e^2 \exp(-\exp(c / 10{,}000)) \le e^2 \exp(-e^{14}) < \frac{1}{8} = \eta_0(\frac{1}{2})$ (since $e^{14} > 10^6$ while $\log(8 e^2) < 5$). Moreover, $\frac{c}{4473} - \frac{c}{10{,}000} = \frac{5527 c}{44{,}730{,}000}$ increases with $c$, and at $c = 140{,}000$ [`verify.py`](verify.py) certifies $\frac{140{,}000}{4473} > I(\frac{1}{2}) + \log 6{,}000{,}000 + 14$, so (2) applies at $\eta = \eta(c)$ for every $c \ge 140{,}000$. $\square$
+
+---
+
+## 2. Concrete Closed-Form Global Unit-Constant Counterexample at $c = 1$ ($\varepsilon = 1/2$)
+
+At $\varepsilon = \frac{1}{2}$, the saturation floor $\sqrt{2 I(1/2)} \approx 1.03179$ strictly exceeds $1$, so unit decay constant $c = 1$ in $\mathcal{M}_1^{\mathrm{glob}}$ ($|\widehat{\mu}(h)| \le e^{-\sqrt{\log |h|}}$ for all $h \ne 0$) must fail to force the Lebesgue rate $I(1/2)$. Notice first why a single-order Fejér pair $(\psi_d, B_d)$ (`GF-689` Proposition 3.3's architecture at $\varepsilon = \frac{1}{16}$) **fails** to reach $c = 1$ at $\varepsilon = \frac{1}{2}$: for $\psi_d(t) = \frac{F_d(t - t_0) - 1}{d}$ and $B_d(t) = \frac{d}{d + 1} F_d(t - t_0) + \frac{1}{d + 1}$, Parseval gives $\mu_* = \frac{d(2d + 1)}{3(d + 1)^2} < \frac{2}{3}$ for every $d \ge 1$; to obtain $\kappa \mu_* - p > \frac{1}{2}$ one must take $\kappa > \frac{3}{4}$, which forces $c < \sqrt{\lambda / \kappa} < \sqrt{4 I(1/2)/3} < 0.85 < 1$ (rejected as a negative control in [`verify.py`](verify.py)).
+
+Using **two different Jackson orders** — a degree-$254$ fourth-power Dirichlet minorant $\psi_{\mathrm{J}}$ (zero leakage outside $[0, \frac{1}{128})$) paired with a sharper degree-$1022$ fourth-power Dirichlet bump $B_{\mathrm{J}}$ concentrated near the peak $t_0 = \frac{1}{256}$ where $\psi_{\mathrm{J}}(t_0) = 1$ — lifts $\mu_*$ above $\frac{241}{250} = 0.964$ and yields an explicit closed-form witness in $\mathcal{M}_1^{\mathrm{glob}}$.
+
+**Proposition 2.1 (Explicit zero-leakage Jackson global counterexample in $\mathcal{M}_1^{\mathrm{glob}}$ at $\varepsilon = 1/2$).** *For integer $m \ge 2$, let $G_m(z) := \big(\frac{\sin(m\pi z)}{\sin(\pi z)}\big)^4 = \big(\sum_{|r| < m}(m - |r|) e(r z)\big)^2$ (exact degree $2 m - 2$, peak $G_m(0) = m^4$, positive tetrahedral Fourier coefficients $\widehat{G_m}(h) = \binom{2m - |h| + 1}{3} - 4\binom{\max(0, m - |h| + 1)}{3} > 0$ for $|h| \le 2 m - 2$, and constant term $\widehat{G_m}(0) = \frac{m(2 m^2 + 1)}{3}$). Put $p := \frac{1}{128}$, $t_0 := \frac{1}{256}$, $M_{\mathrm{cap}} := 44{,}096{,}486$, $\kappa := \frac{527}{1000}$, and $\lambda := \frac{133}{250} = \frac{532}{1000} < I(\frac{1}{2})$, and define on $\mathbb{T}$:*
+
+```math
+\psi_{\mathrm{J}}(t) := \frac{G_{128}(t - 1/256) - 44{,}096{,}486}{128^4 - 44{,}096{,}486},
+\qquad
+B_{\mathrm{J}}(t) := \frac{511}{512}\,\frac{G_{512}(t - 1/256)}{\widehat{G_{512}}(0)} + \frac{1}{512} \ge \frac{1}{512} > 0.
+```
+
+1. **Zero-leakage pointwise minorant and exact rational moments:** *$\psi_{\mathrm{J}}(t) \le \mathbf{1}_{[0, 1/128)}(t)$ holds pointwise for **every** $t \in [0, 1)$, $\|\widehat{B_{\mathrm{J}}}\|_{\ell^1(\mathbb{Z})} = \frac{68{,}585{,}433{,}771}{89{,}478{,}656} < 767 < 1024$, and*
+   ```math
+   \mu_* = \int_0^1 \psi_{\mathrm{J}}(t) B_{\mathrm{J}}(t)\,dt = \frac{77{,}442{,}867{,}631{,}060{,}319}{80{,}294{,}198{,}096{,}097{,}280} > \frac{241}{250},
+   \qquad
+   0 < \sigma_*^2 = \int_0^1 \big(\psi_{\mathrm{J}}(t) - \mu_*\big)^2 B_{\mathrm{J}}(t)\,dt < \frac{1}{50}.
+   ```
+2. **Global unit-constant envelope $|\widehat{\mu}(h)| \le e^{-\sqrt{\log |h|}}$ and four-range failure:** *In `GF-689` §3.2 (`d_0 = 254`, `d = 1022`), for any sequence $(N_j)_{j \ge 1}$ of integer multiples of $1000$ satisfying $N_1 \ge 16{,}000$, $H_j > 10(1 + \sum_{k < j} D_k)$, and $(\log 1024)\sum_{k < j} m_k \le \frac{1}{1000}\lambda N_j$, the weak-$*$ limit $\mu = \lim_{M \to \infty}(\prod_{k = 1}^M P_k)\,dx$ is an atomless singular probability measure ($\mu \perp \mathrm{Leb}$, $\mu$-a.s. absolutely normal) belonging to $\mathcal{M}_1^{\mathrm{glob}}$:*
+   ```math
+   \big|\widehat{\mu}(h)\big| \le \exp\big({-}\sqrt{\log |h|}\big) \qquad \forall h \in \mathbb{Z} \setminus \{0\},
+   ```
+   *while for $\mu$-a.e. $x \in [0, 1)$ and **all four ranges** $R \in \{P, B, P_{\mathrm{star}}, B_{\mathrm{star}}\}$,*
+   ```math
+   \liminf_{N \to \infty} \frac{\log R_x(N, 1/2)}{N} \le \frac{133}{250} < I\left(\frac{1}{2}\right).
+   ```
+
+*Proof.*
+(1) For $t \in [0, \frac{1}{128})$, $G_{128}(t - \frac{1}{256}) \le G_{128}(0) = 128^4 = 268{,}435{,}456$ gives $\psi_{\mathrm{J}}(t) \le 1 = \mathbf{1}_{[0, 1/128)}(t)$. For $t \in [\frac{1}{128}, 1)$, $z := \|t - \frac{1}{256}\|_{\mathbb{T}} \in [\frac{1}{256}, \frac{1}{2}]$; since $\sin(\pi z)$ is increasing on $[0, \frac{1}{2}]$ and [`verify.py`](verify.py) certifies $\sin(\pi / 256)^{-4} < 44{,}096{,}486 = M_{\mathrm{cap}}$, we have $0 \le G_{128}(t - \frac{1}{256}) \le \sin(\pi / 256)^{-4} < M_{\mathrm{cap}}$ and hence $\psi_{\mathrm{J}}(t) < 0 = \mathbf{1}_{[0, 1/128)}(t)$. Because $\widehat{G_{512}}(h) > 0$ for all $|h| \le 1022$, $|\widehat{B_{\mathrm{J}}}(h)|$ equals the unshifted coefficient of $B_{\mathrm{J}}(t + \frac{1}{256})$, so $\|\widehat{B_{\mathrm{J}}}\|_{\ell^1(\mathbb{Z})} = \frac{1}{512} + \frac{511}{512}\cdot\frac{512^4}{89{,}478{,}656} = \frac{68{,}585{,}433{,}771}{89{,}478{,}656} < 767 < 1024$. Both Method 1 (exact Fourier convolution) and Method 2 ($2048$-node spatial quadrature modulo the Lucas-certified $242$-bit Pierpoint prime $p_{\mathrm{big}} = 3^{137}\cdot 2^{24} + 1$) certify $\mu_*$ and $\sigma_*^2$.
+
+(2) Since $1000 \mid N_j$ and $N_j \ge 16{,}000$, $m_j = \frac{527}{1000} N_j \in \mathbb{N}$ and $H_j = \lceil e^{133 N_j / 250} \rceil \ge \lceil e^{8512} \rceil > 3062 = 4 d_0 + 2 d + 2$, so `GF-689` Lemma 3.1 applies. On each shell $\mathcal{S}_j = [\frac{1}{2} H_j, 2 D_j]$ ($D_j = (2 H_j)^{m_j + 1}$),
+
+```math
+\big|\widehat{\mu}(h)\big| \le 1024^{\sum_{k < j} m_k} \cdot \frac{2 \cdot 1022^2 \cdot \frac{527}{1000} N_j}{H_j}
+\le \frac{1{,}101{,}006{,}616}{1000} N_j \exp\left({-}\frac{999}{1000}\lambda N_j\right),
+```
+
+while $\log(2 H_j) < \lambda N_j + 1$ gives $\log |h| \le \log(2 D_j) < \kappa\lambda N_j^2 + (\kappa + \lambda) N_j + 2$. Dividing the desired inequality $\frac{999}{1000}\lambda N - \log\big(\frac{1{,}101{,}006{,}616}{1000} N\big) > \sqrt{\kappa\lambda N^2 + (\kappa + \lambda) N + 2}$ by $N > 0$, the left-hand side $\frac{999}{1000}\lambda - N^{-1}\log\big(\frac{1{,}101{,}006{,}616}{1000} N\big)$ strictly increases on $N \ge 16{,}000$ while the right-hand side $\sqrt{\kappa\lambda + \frac{\kappa + \lambda}{N} + \frac{2}{N^2}}$ strictly decreases; at $N_1 = 16{,}000$, the unscaled left side exceeds $8479$ and $8479^2 = 71{,}893{,}441 > 71{,}790{,}130 = \kappa\lambda N_1^2 + (\kappa + \lambda) N_1 + 2$ (certified in [`verify.py`](verify.py)), establishing $|\widehat{\mu}(h)| \le e^{-\sqrt{\log |h|}}$ on every shell $\mathcal{S}_j$ ($j \ge 1$). For every **nonzero** $h \in \mathbb{Z} \setminus \{0\}$ with $|h| \notin \bigcup_{j \ge 1} \mathcal{S}_j$, $\widehat{\mu}(h) = 0$, proving $\mu \in \mathcal{M}_1^{\mathrm{glob}}$. Finally, the continuous penalty $F_j(x) := (\mu_* - \max_{H_j \le b < 2 H_j} A_{j, b}(x))_+^2$ gives $\mu\big(\{x : \max_{H_j \le b < 2 H_j} A_{j, b}(x) \le \frac{241}{250}\}\big) \le (\mu_* - \frac{241}{250})^{-2}\frac{\sigma_*^2}{m_j}$ (summable over $j$). Hence for $\mu$-a.e. $x$ and all large $j$, some $b_j(x) \in [H_j, 2 H_j)$ satisfies $A_{j, b_j(x)}(x) > \frac{241}{250}$, forcing
+
+```math
+D_{N_j}^\star\big(x; b_j(x)\big) \ge \frac{m_j}{N_j} A_{j, b_j(x)}(x) - \frac{1}{128}
+> \frac{527}{1000}\cdot\frac{241}{250} - \frac{1}{128} = \frac{1{,}000{,}431}{2{,}000{,}000} > \frac{1}{2},
+```
+
+so $1 \le R_x(N_j, 1/2) < 2 H_j$ across all four ranges and $\mu \perp \mathrm{Leb}$. $\square$
+
+---
+
+## 3. Positive-Side One-Pass Investigation: Nonlinear Controls vs. `BA-370` (§D.2)
+
+To force finite saturation $c_{\mathrm{sat}, R}^-(1/2) \le c_0 < \infty$ on the positive side, one must prove $\sum_{H \le b < 2 H} \mu(E_{N, b})$ summable in $N$ at $H = \lceil e^{(I(1/2) - \eta) N} \rceil$ for **one fixed $c_0 < \infty$ independent of $\eta \downarrow 0$**, evading `BA-370`'s single-coordinate Wiener-algebra $\ell^1(\mathbb{Z})$ divergence ($\max_J \|\widehat{Q_J}\|_{\ell^1(\mathbb{Z})} \to \infty$ as $\eta \downarrow 0$). We test three genuinely nonlinear mechanisms and isolate the exact step where each first fails.
+
+### 3.1 Multi-Slice Threshold Intersections, Exact Finite-Difference Spectra, and Quantitative Wiener/Remez Bounds
+
+Because `GF-689` Theorem 4.1(1) already evaluates a **single** full-orbit block $\{s_1, \dots, N - 1\}$ of length $M = N - s_1$, one need not factor an $M$-slice majorant as a product $\prod_{i = 1}^M Q_1(z_i)$: any nonnegative trigonometric polynomial $\Phi_M(z_1, \dots, z_M) \ge \mathbf{1}_{E_M}(z)$ on $\mathbb{T}^M$ ($E_M := \{z \in \mathbb{T}^M : \sum_{i = 1}^M \mathbf{1}_J(z_i) \ge k_0\}$, $k_0 = \lfloor M(p + d) \rfloor + 1$) with $\widehat{\Phi_M}(0) \le e^{-\rho M}$ ($\rho = I(1/2) - \frac{3\eta}{8}$) satisfies for $b \ge 2 K + 1$
+
+```math
+\mu\big(\{x : (b^{s_1} x, \dots, b^{N - 1} x) \in E_M\}\big)
+\le \widehat{\Phi_M}(0) + \sum_{r = 1}^M \left(\sum_{\substack{h \in [-K, K]^r \\ h_r \ne 0}} \big|\widehat{\Phi_M}(h_1, \dots, h_r, 0, \dots, 0)\big|\right) T_\mu\left(\frac{1}{2} b^{s_1 + r - 1}\right).
+```
+
+Note that `GF-674` A2's multilinear auxiliary-coin polynomial $W(z_1, \dots, z_M) := \sum_{w \in \{0, 1\}^M, \sum w_i \ge k_0} \prod_{i = 1}^M f_{w_i}(z_i)$ ($f_1 = f$, $f_0 = 1 - f$, $0 \le f \le 1$, $\widehat{f}(0) = p_+$) is precisely such a non-product $M$-slice polynomial (and coincides with $\mathbf{1}_{E_M^+}$ when $f = \mathbf{1}_{J^+}$).
+
+**Proposition 3.1 (Exact $s$-th forward finite-difference Fourier spectrum of $M$-slice threshold polynomials).** *Let $f \in L^1(\mathbb{T})$ have mean $p_+ := \widehat{f}(0) \in (0, 1)$, put $f_1 := f$ and $f_0 := 1 - f$, and for $1 \le k_0 \le M$ define $W(z_1, \dots, z_M) := \sum_{w \in \{0, 1\}^M, \sum_{i = 1}^M w_i \ge k_0} \prod_{i = 1}^M f_{w_i}(z_i)$ on $\mathbb{T}^M$. Then $\widehat{W}(0) = \Pr(\mathrm{Bin}(M, p_+) \ge k_0)$, and for every nonzero $h = (h_1, \dots, h_M) \in \mathbb{Z}^M \setminus \{0\}$ with support $T := \{1 \le i \le M : h_i \ne 0\}$ of cardinality $s := |T| \ge 1$,*
+
+```math
+\widehat{W}(h) = \left(\prod_{i \in T} \widehat{f}(h_i)\right) \sum_{j = 0}^{s - 1} (-1)^{s - 1 - j} \binom{s - 1}{j} \Pr\big(\mathrm{Bin}(M - s, p_+) = k_0 - 1 - j\big).
+```
+
+*In particular, at the full-support top layer $s = M$ ($T = \{1, \dots, M\}$, $M - s = 0$), only $j = k_0 - 1$ is nonzero and*
+
+```math
+\sum_{\substack{h \in [-K, K]^M \\ h_i \ne 0\ \forall i}} \big|\widehat{W}(h)\big|
+= \binom{M - 1}{k_0 - 1} \left(\sum_{1 \le |u| \le K} \big|\widehat{f}(u)\big|\right)^M.
+```
+
+*Proof.* Because $\widehat{f_0}(u) = -\widehat{f}(u)$ for every $u \ne 0$, whereas $\widehat{f_1}(0) = p_+$ and $\widehat{f_0}(0) = 1 - p_+$, splitting $w \in \{0, 1\}^M$ into $r := \sum_{i \in T} w_i \in \{0, \dots, s\}$ and $m := \sum_{i \notin T} w_i \ge k_0 - r$ gives
+
+```math
+\widehat{W}(h) = \left(\prod_{i \in T} \widehat{f}(h_i)\right) \sum_{r = 0}^s (-1)^{s - r} \binom{s}{r} \Pr\big(\mathrm{Bin}(M - s, p_+) \ge k_0 - r\big).
+```
+
+With $F(r) := \Pr(\mathrm{Bin}(M - s, p_+) \ge k_0 - r)$ ($M - s$ independent of $r$), the inner sum is the $s$-th forward difference $(\Delta^s F)(0)$. Since $(\Delta F)(r) = F(r + 1) - F(r) = \Pr(\mathrm{Bin}(M - s, p_+) = k_0 - 1 - r) =: G(r)$, $(\Delta^s F)(0) = (\Delta^{s - 1} G)(0) = \sum_{j = 0}^{s - 1}(-1)^{s - 1 - j}\binom{s - 1}{j} G(j)$, proving the formula (exhaustively verified across $2 \times 3^4 = 162$ frequency tuples in [`verify.py`](verify.py)). At $s = M$, $\mathrm{Bin}(0, p_+) \equiv 0$, so $G(j) = \mathbf{1}_{\{j = k_0 - 1\}}$. $\square$
+
+We also record two quantitative sharpness barriers complementing Proposition 3.1:
+
+**Proposition 3.2 (Quantitative conjugate-Dirichlet Wiener lower bound and Lagrange/Remez polynomial-degree floor).**
+1. **Quantitative 1D Wiener-algebra $\Omega(\log(1/\eta))$ bound for arbitrary majorants:** *Let $J = [u_0, u_0 + p) \subset \mathbb{T}$ ($0 < p < 1$), $a \ge 0$, $w > 0$, and $g_J(z) := a + w \mathbf{1}_J(z)$. For **every** real trigonometric polynomial $Q$ on $\mathbb{T}$ satisfying $Q(z) \ge g_J(z)$ a.e. and $\int_{\mathbb{T}}(Q(z) - g_J(z))\,dz \le \varepsilon_1$ ($\varepsilon_1 > 0$), and for **every** integer $M_0 \ge 1$,*
+   ```math
+   \big\|\widehat{Q}\big\|_{\ell^1(\mathbb{Z})}
+   \ge \frac{w}{\pi}\sum_{m = 1}^{M_0} \frac{1 - \cos(2\pi m p)}{m} - 2 M_0 \varepsilon_1.
+   ```
+   *In particular, for compactly interior $p \in [\alpha_1, 1 - \alpha_1]$ ($\alpha_1 > 0$) and $\varepsilon_1 = C_1 \eta \downarrow 0$, choosing $M_0 = \lfloor (4\pi C_1 \eta)^{-1} \rfloor$ yields $\|\widehat{Q}\|_{\ell^1(\mathbb{Z})} \ge \frac{w}{\pi}\log(1/\eta) - O_{\alpha_1, w, C_1}(1)$ for **every** polynomial majorant $Q$ (sharpening `BA-370`'s qualitative Fatou limit to an explicit $\log(1/\eta)$ lower bound independent of Fejér structure).*
+2. **Lagrange/Remez degree floor for nonlinear polynomial tests of smoothed averages:** *Let $P(u)$ be any real polynomial of degree $D \ge 1$ satisfying $P(u) \ge 0$ on $\{0, \frac{1}{M}, \dots, 1\}$, $P(q) \ge 1$ at $q \in (\frac{1}{2}, 1)$, and $\mathbb{E}[\,P(\mathrm{Bin}(M, p_+)/M)\,] \le e^{-\rho M}$ where $0 < p_+ < q$ and $\rho > 0$. Choose $\delta_1 \in (0, \min(p_+, \frac{q - p_+}{2}))$ such that $\sup_{|u - p_+| \le \delta_1} D_{\mathrm{KL}}(u \,\|\, p_+) \le \frac{\rho}{2}$. Whenever $M \ge \delta_1^{-1}(D + 1)$, one has*
+   ```math
+   1 \le (D + 1)(M + 1) e^{-\rho M / 2} \left(\frac{2 e}{\delta_1}\right)^D,
+   \qquad \text{hence} \qquad
+   D \ge \frac{\rho M / 2 - \log((D + 1)(M + 1))}{\log(2 e / \delta_1)} = \Omega_{\rho, \delta_1}(M).
+   ```
+
+*Proof.*
+(1) Test $Q(z)$ against the translated conjugate Dirichlet kernel $\Psi_{M_0}(z) := 2\sum_{m = 1}^{M_0} \sin(2\pi m(z - u_0)) = \sum_{1 \le |m| \le M_0} (-i\,\mathrm{sgn}(m)) e(m(z - u_0))$. Notice $\|\widehat{\Psi_{M_0}}\|_{\ell^\infty(\mathbb{Z})} = 1$ and $\|\Psi_{M_0}\|_{L^\infty(\mathbb{T})} \le 2 M_0$. Because $Q$ has finite degree and $Q - g_J \ge 0$ a.e. gives $\|Q - g_J\|_{L^1(\mathbb{T})} = \int_{\mathbb{T}}(Q - g_J)\,dz \le \varepsilon_1$, Parseval's identity yields
+
+```math
+\big\|\widehat{Q}\big\|_{\ell^1(\mathbb{Z})}
+\ge \left|\int_{\mathbb{T}} Q(z)\Psi_{M_0}(z)\,dz\right|
+\ge \int_{\mathbb{T}} g_J(z)\Psi_{M_0}(z)\,dz - \|Q - g_J\|_{L^1(\mathbb{T})}\|\Psi_{M_0}\|_{L^\infty(\mathbb{T})}
+\ge \frac{w}{\pi}\sum_{m = 1}^{M_0}\frac{1 - \cos(2\pi m p)}{m} - 2 M_0 \varepsilon_1.
+```
+
+Summation by parts on $\sum_{m = 1}^{M_0}\frac{\cos(2\pi m p)}{m} = O_{\alpha_1}(1)$ gives the $\frac{w}{\pi}\log(1/\eta) - O(1)$ bound.
+
+(2) For every integer $k \in [M(p_+ - \delta_1), M(p_+ + \delta_1)]$, the binomial mass satisfies $\Pr(\mathrm{Bin}(M, p_+) = k) \ge \frac{1}{M + 1} e^{-M D_{\mathrm{KL}}(k/M \,\|\, p_+)} \ge \frac{1}{M + 1} e^{-\rho M / 2}$, so nonnegativity of $P$ forces $0 \le P(k/M) \le (M + 1) e^{-\rho M / 2}$. Picking $D + 1$ grid nodes $x_j := \frac{k_0 + s j}{M} \in [p_+ - \delta_1, p_+ + \delta_1]$ with uniform integer step $s := \lfloor \frac{\delta_1 M}{D} \rfloor \ge 1$ ($h := \frac{s}{M} \ge \frac{\delta_1}{2 D}$), exact degree-$D$ Lagrange interpolation at $q$ gives $1 \le P(q) = \sum_{j = 0}^D P(x_j)\prod_{\ell \ne j}\frac{q - x_\ell}{x_j - x_\ell} \le (D + 1)(M + 1) e^{-\rho M / 2} \big(h^D \lfloor D/2 \rfloor! \lceil D/2 \rceil!\big)^{-1} \le (D + 1)(M + 1) e^{-\rho M / 2} (2 e / \delta_1)^D$ since $n! \ge (n / e)^n$. $\square$
+
+### 3.2 Cross-Row Fourier Cancellation, $\ell^2(\mathbb{Z})$ Boundedness vs. `BA-370`, and Conditional Positivity
+
+**Proposition 3.3 (Uniform $\ell^2(\mathbb{Z})$ majorant boundedness, Fejér–Riesz factorization, and Cauchy–Schwarz row-support obstruction).**
+1. **$\ell^2(\mathbb{Z})$ evasion of `BA-370`:** *For all $\eta \in (0, \frac{1}{8}]$ and every boundary-capped grid majorant $Q_J > 0$ in Theorem 1.3(2), $\|Q_J\|_{L^\infty(\mathbb{T})} \le 1 + 2 W_{\max}^* = 1{,}600{,}001$, so Parseval's identity gives the $\eta$-independent $\ell^2(\mathbb{Z})$ bound*
+   ```math
+   \big\|\widehat{Q_J}\big\|_{\ell^2(\mathbb{Z})} = \|Q_J\|_{L^2(\mathbb{T})} \le 1 + 2 W_{\max}^* < \infty \qquad (\forall \eta \in (0, 1/8]),
+   ```
+   *and by Fejér–Riesz spectral factorization $Q_J(z) = |R_J(z)|^2$ ($R_J(z) = \sum_{u = 0}^K \beta_u e(u z)$), $\|\widehat{R_J}\|_{\ell^2(\mathbb{Z})}^2 = \widehat{Q_J}(0) < e^{-\rho} < 1$.*
+2. **Inter-base quasi-orthogonality and row-support blowup against singular $\mu$:** *For $b \ge 2 K + 1$, let $\alpha_h := \prod_{i = s_1}^r \widehat{Q_J}(h_i)$ on $\mathcal{R}_r := \{h \in [-K, K]^{[s_1, r]} : h_r \ne 0\}$ ($|\mathcal{R}_r| = 2 K (2 K + 1)^{r - s_1}$). Although $\|\alpha\|_{\ell^2(\mathcal{R}_r)} \le (1 + 2 W_{\max}^*)^{r - s_1 + 1}$ is bounded independently of $\eta$, applying Cauchy–Schwarz against pointwise $T_\mu(\frac{1}{2} b^r)$ gives*
+   ```math
+   \left(\sum_{h \in \mathcal{R}_r} |\alpha_h|^2\right)^{1/2} \left(\sum_{h \in \mathcal{R}_r} \big|\widehat{\mu}(-\xi_b(h))\big|^2\right)^{1/2}
+   \le \|\alpha\|_{\ell^2(\mathcal{R}_r)}\, |\mathcal{R}_r|^{1/2}\, T_\mu\left(\frac{1}{2} b^r\right),
+   ```
+   *introducing $|\mathcal{R}_r|^{1/2} \ge (2 K)^{(r - s_1 + 1)/2} = \Omega(\eta^{-(r - s_1 + 1)}) \gg (\log(1/\eta))^{r - s_1 + 1}$. Moreover, summing $\Gamma_r(\xi) := \sum_{H \le b < 2 H} \sum_{h \in \mathcal{R}_r, \xi_b(h) = \xi} \alpha_h$ across $b \in [H, 2 H)$ ($H > 4 K + 2$) overlaps at most $2 K^2$ bases at any frequency $\xi$, so inter-base cancellation cannot eliminate the $(r - s_1 + 1)$-fold product growth, and for singular $\mu \perp \mathrm{Leb}$ one has $\sum_{\xi \in \mathbb{Z}} |\widehat{\mu}(\xi)|^2 = +\infty$.*
+
+*Proof.* On $\mathbb{T}$, $0 \le \mathbf{1}_{J^+} * F_K \le 1$, $\eta_{\mathrm{Fej}} < 1$, and $a_J \le 1$, so $0 < Q_J(z) \le 1 + 2 w_J < 1 + 2 W_{\max}^*$, proving (1). In (2), digit injectivity for $b \ge 2 K + 1$ maps the $2 K (2 K + 1)^{r - s_1}$ rows of $\mathcal{R}_r$ to distinct frequencies $\xi_b(h)$ with $|\xi_b(h)| > \frac{1}{2} b^r$, while `GF-689` Lemma 3.1(2) bounds the number of bases $b \in [H, 2 H)$ hitting any $\xi$ at fixed top index $r$ across $K$ sign-matched values of $h_r$ by $2 K^2$. Finally, if $\widehat{\mu} \in \ell^2(\mathbb{Z})$, the Riesz–Fischer theorem supplies $g \in L^2(\mathbb{T})$ with $\widehat{g} = \widehat{\mu}$, forcing $d\mu = g\,dx \ll \mathrm{Leb}$ by uniqueness of Fourier coefficients, impossible when $\mu \perp \mathrm{Leb}$. $\square$
+
+**Proposition 3.4 (Uniform phase-invariant 2-sparse Fourier bound for single-base failure at $\varepsilon = 1/2$).** *Fix any $\kappa' \in (0, \frac{1}{2})$, put $\nu_0 := \frac{1/2 - \kappa'}{2} > 0$, $g := \lceil \frac{12}{1/2 - \kappa'} \rceil$, $K_0 := \lceil \frac{144}{(1/2 - \kappa')^2} \rceil$, $\overline{L}_0 := \frac{2}{\pi}(1 + \log K_0)$, and $s_1 := \lceil \kappa' N \rceil$. For **every** Borel probability measure $\mu$ on $\mathbb{T}$, **every** $N \ge N_{\mathrm{red}}(\frac{1}{2}, \kappa')$, and **every** integer base $b \ge 2$,*
+
+```math
+\mu\Big(\big\{x \in [0, 1) : D_N(x; b) > \tfrac{1}{2}\big\}\Big)
+\le \frac{16 e g^2 \overline{L}_0^2}{\nu_0^2(1 - \kappa') N}
++ \frac{g^2 \overline{L}_0^2}{\nu_0^2} \max_{\substack{s_1 \le i_1, i_2 < N \\ 1 \le |h_1|, |h_2| \le K_0 \\ h_1 b^{i_1} + h_2 b^{i_2} \ne 0}} \Big|\widehat{\mu}\big(h_1 b^{i_1} + h_2 b^{i_2}\big)\Big|.
+```
+
+*Proof.* Set $m = 1$ in `GF-689` Theorem 2.1(1) at $\varepsilon = \frac{1}{2}$: on $\{D_N(x; b) > \frac{1}{2}\}$, at least one of the $< g^2$ centered late polynomials $Z_G(b^{s_1} x) = \sum_{j = 0}^{n - 1}(f_G(b^{s_1 + j} x) - p_G)$ ($n = N - s_1 \ge \frac{1 - \kappa'}{2} N$) exceeds $\nu_0 n$, so the nonnegative phase-invariant sum $\frac{1}{(\nu_0 n)^2}\sum_G Z_G(b^{s_1} x)^2$ exceeds $1$. Every nonzero harmonic of $Z_G(b^{s_1} x)^2$ has the 2-sparse form $h_1 b^{i_1} + h_2 b^{i_2} \ne 0$ ($s_1 \le i_1, i_2 < N$, $1 \le |h_1|, |h_2| \le K_0$, modulus $\ge b^{s_1}$), total nonzero $\ell^1$ weight $\le (n \overline{L}_0)^2$, and Lebesgue constant term $\le 8 e \overline{L}_0^2 n$. $\square$
+
+### 3.3 Exact First Failed Implication on the Positive Side
+
+- **First failed implication (Positive side):** Passing from a slack-dependent bound $\lambda_{-, R}(c, 1/2) \ge I(1/2) - \eta$ for $c \ge c_{\mathrm{suff}}(1/2, \eta)$ to a **slack-uniform** bound $\sup_{\mu \in \mathcal{M}_{c_0}^{\mathrm{glob}}} \sum_{H \le b < 2 H} \mu(D_N(x; b) > 1/2) \le \beta_N$ ($\sum_N \beta_N < \infty$) at $H = \lceil e^{(I(1/2) - \eta) N} \rceil$ with **one fixed finite $c_0 < \infty$ as $\eta \downarrow 0$**:
+  1. In **multi-slice threshold / multilinear majorization** (§3.1), widening $J$ by $v$ shifts the Binomial mean from $p$ to $p + 2v$ (forcing $v = O(\eta)$), while preserving $(1 - O(\eta)) k_0$ hits under smoothing forces degree $K = \Omega(\eta^{-1})$ and leaves the full-support top layer $s = M$ of Proposition 3.1 carrying $\binom{M - 1}{k_0 - 1}(\Omega(\log(1/\eta)))^M$, so the per-coordinate exponential $\ell^1$ base still diverges as $\eta \downarrow 0$.
+  2. In **cross-row $L^2$ / Fejér–Riesz estimation** (§3.2), $\|\widehat{Q_J}\|_{\ell^2(\mathbb{Z})} = O(1)$ evades `BA-370` on the test coefficients $\alpha_h$, **but** bounding $\big|\sum_\xi \Gamma_r(\xi)\widehat{\mu}(-\xi)\big|$ via $\|\Gamma_r\|_{\ell^2}$ requires an $\ell^2$ bound on $\widehat{\mu}$ across the occupied shell modes $\{\xi_b(h)\}$; singular measures satisfy $\widehat{\mu} \notin \ell^2(\mathbb{Z})$, and substituting pointwise $T_\mu(\frac{1}{2} b^r)$ reintroduces $|\mathcal{R}_r|^{1/2} = (2 K + 1)^{(r - s_1 + 1)/2} = \Omega(\eta^{-(r - s_1 + 1)})$.
+  3. In **positivity / second-moment estimation** (§3.2–3.3), Proposition 3.4 gives an $\eta$-free $\frac{O(1)}{N}$ Lebesgue term (too large to sum over $H = e^{\lambda N}$ bases without raising $Z_G$ to power $2m \asymp \lambda N$, which cannot reach $I(1/2)$), while second-moment positivity $\int (\sum_b W_b)^2\,d\mu \ge (\int \sum_b W_b\,d\mu)^2$ controls the lower tail $\{\sum_b W_b < \frac{1}{2}\mathbb{E}\sum_b W_b\}$ (upper-rate theorem `GF-674` A2) rather than upper union bounds $\mu(\sum_b W_b \ge 1) \ll 1$.
+
+---
+
+## 4. Negative-Side One-Pass Investigation: Correlated Multi-Base Perturbations at Large $c$ (§D.3)
+
+Conversely, to refute finite saturation ($c_{\mathrm{sat}, R}^-(1/2) = +\infty$), one must construct for **arbitrarily large fixed $c > \sqrt{2 I(1/2)}$** a measure $\mu \in \mathcal{M}_c^{\mathrm{glob}}$ lowering $\mathrm{ess\,inf}_\mu\, \underline{\rho}_R(\cdot, 1/2)$ below $I(1/2)$ by even a tiny $c$-dependent amount $\eta(c) > 0$ (recognizing that Theorem 1.3 already forces $\eta(c) \le e^2 \exp(-\exp(c / 10{,}000))$ for $c \ge 140{,}000$, and that a finite shift of the initial scale $N_1$ only converts an eventual bound into a global bound at the **same** $c$ without increasing $c$ asymptotically). We test four candidate negative-side correlation mechanisms.
+
+### 4.1 Subset-Product Mass & Low-Frequency Corruption and Forward-Difference Zero Relations
+
+To shrink stage $j$'s maximum log-frequency from $\frac{1}{2}\lambda N_j^2$ to $\delta \lambda N_j^2$ ($\delta \ll 1/c^2$) while boosting $K_j \gg 1$ bases in $[H_j, 2 H_j)$ simultaneously per sample $x$, the natural multiplicative ansatz is the **binomial subset-product mixture**
+
+```math
+\Pi_j(x) := \prod_{b = H_j}^{2 H_j - 1} \Big((1 - \theta_j) + \theta_j P_{j, b}^{\mathrm{early}}(x)\Big)
+= \sum_{S \subseteq [H_j, 2 H_j)} \theta_j^{|S|}(1 - \theta_j)^{H_j - |S|} \prod_{b \in S} P_{j, b}^{\mathrm{early}}(x) > 0
+```
+
+(with $\theta_j = K_j / H_j \in (0, 1)$), or the fixed-size average $\binom{H_j}{K_j}^{-1}\sum_{|S| = K_j} \prod_{b \in S} P_{j, b}^{\mathrm{early}}(x)$.
+
+**Proposition 4.1 (Multi-base subset-product mass inflation, low-frequency leakage, and $(s + 1)$-th forward-difference zero relations).**
+1. **First-power $|\xi| = 1$ leakage and DC mass corruption:** *When $P_{j, b}^{\mathrm{early}}(x)$ starts at power $i = 1$ ($\widehat{B}(1) \ne 0$), multiplying even $|S| = 2$ adjacent bases $b, b + 1 \in [H_j, 2 H_j)$ generates the difference harmonic $(b + 1)^1 - b^1 = 1$, destroying the inter-stage spectral gap $[1, \frac{1}{2} H_j)$, and multiplying $|S| = 4$ consecutive bases $b, b + 1, b + 2, b + 3$ generates the exact zero relation $b + (b + 3) - (b + 1) - (b + 2) = 0$, inflating $\widehat{\Pi_j}(0) > 1$ whenever $\widehat{B}(1) > 0$ (concretely, for $b \in \{8, 9, 10, 11\}$, $\theta = \frac{1}{2}$, and $B(t) = 1 + \cos(2\pi t)$, $\widehat{\Pi_1}(0) = \frac{129}{128} > 1$ and $\widehat{\Pi_1}(1) = \frac{3}{16} > 0$, certified by dual methods in [`verify.py`](verify.py)).*
+2. **Exact $(s + 1)$-th forward-difference zero relations for arbitrary shifted starts $s \ge 1$ and pigeonhole wrap-around:** *Omitting early powers $1 \le i < s$ does not restore dissociation across bases: for **every** integer exponent $s \ge 1$ and **every** integer $b$, the polynomial $u \mapsto u^s$ of degree $s$ has identically vanishing $(s + 1)$-th forward difference across $s + 2$ consecutive bases $b, b + 1, \dots, b + s + 1$:*
+   ```math
+   \sum_{r = 0}^{s + 1} (-1)^{s + 1 - r} \binom{s + 1}{r} (b + r)^s = 0.
+   ```
+   *Moreover, for sign-1 subset sums $\sum_{b \in T} \pm b^i$ ($T \subseteq [H_j, 2 H_j)$, $i \le m_j = \lfloor \delta N_j \rfloor$), the number of subsets $\binom{H_j}{r}$ of size $r$ exceeds the entire integer frequency range $2 r (2 H_j)^{m_j + 1} + 1$ as soon as $r$ exceeds $\delta N_j + O(1)$ (whereas hitting unperturbed late coordinates requires $K_j = \exp((1 - O(\delta)) I(1/2) N_j) \gg \delta N_j$), forcing massive zero-frequency and low-frequency collisions.*
+
+*Proof.* Part (1) follows by expanding $\prod_{b = 8}^{11}(1 + \frac{1}{4}(e(b x) + e(-b x)))$: at $\xi = 0$, the empty subset contributes $1$ and the two signed 4-tuples $\pm(8 + 11 - 9 - 10) = 0$ contribute $2 \cdot 4^{-4} = \frac{1}{128}$ ($\frac{129}{128}$ total, since no 2-subset or 3-subset of $\{8, 9, 10, 11\}$ sums to $0$); at $\xi = 1$, the three adjacent pairs $(9 - 8), (10 - 9), (11 - 10)$ contribute $3 \cdot 4^{-2} = \frac{3}{16}$ (4-subsets have even sum $8 + 9 + 10 + 11 \equiv 0 \pmod 2$ and cannot hit $1$). In (2), $\Delta^{s + 1}(u^s) \equiv 0$ because each forward difference lowers polynomial degree by $1$, and $\log\binom{H_j}{r} \ge r \log(H_j / r) = r\lambda N_j - O(r\log r)$ exceeds $\log(2 r (2 H_j)^{m_j + 1} + 1) = \delta\lambda N_j^2 + O(N_j + \log r)$ for all $\delta N_j + C_1 < r \le \frac{1}{2} H_j$. $\square$
+
+### 4.2 The Dilution-vs-Concentration Reversal and the $L^2$-Density Trap
+
+Even if one renormalizes $\widetilde{\Pi}_j := \Pi_j / \widehat{\Pi_j}(0)$ or replaces subset products by an **arbitrary** correlated early-prefix stage density $P_j(x) \ge 0$ ($\int_{\mathbb{T}} P_j(x)\,dx = 1$, degree $< D_j := (2 H_j)^{m_j + 1}$ with $m_j = \lfloor \delta N_j \rfloor$, $\delta \in (0, \frac{1}{2})$), boosting $K_j$ bases out of $H_j = \lceil e^{\lambda N_j} \rceil$ ($\lambda < I(1/2)$) loses base-averaging dilution faster than shrinking $\delta$ lowers $\sqrt{\log D_j}$.
+
+**Theorem 4.2 (Early-prefix + late-deviation convexity balance, $K_j / H_j$ dilution loss, and $L^2$-density trap).** *Fix $p \in (0, \frac{1}{2})$, $\delta \in (0, \frac{1}{2})$, and $\lambda \in (0, I(1/2))$, and put $H_j := \lceil e^{\lambda N_j} \rceil$ and $m_j := \lfloor \delta N_j \rfloor \ge 2$. Let $P_j(x) \ge 0$ ($\int_{\mathbb{T}} P_j(x)\,dx = 1$) be any trigonometric polynomial density on $\mathbb{T}$ of degree $< b^{m_j + 1}$ for all $b \in [H_j, 2 H_j)$.*
+1. **Exact late Lebesgue pushforward, Perron–Frobenius tail bound, and KL convexity balance:** *For any base $b \in [H_j, 2 H_j)$, let $S_b^{\mathrm{early}}(x) := \sum_{i = 0}^{m_j} \mathbf{1}_{[0, p)}(\{b^i x\})$ and $S_b^{\mathrm{late}}(x) := \sum_{i = m_j + 1}^{N_j - 1} \mathbf{1}_{[0, p)}(\{b^i x\})$ ($n := N_j - m_j - 1 \ge 1$). Because $\deg(P_j) < b^{m_j + 1}$, the pushforward of $P_j(x)\,dx$ under $x \mapsto y := \{b^{m_j + 1} x\}$ is **identically $\mathrm{Leb}$** on $[0, 1)$, so $S_b^{\mathrm{late}}$ under $P_j(x)\,dx$ has the **exact Lebesgue $b$-adic orbit law** of $S_b^{\mathrm{late}, 0}(y) := \sum_{r = 0}^{n - 1} \mathbf{1}_{[0, p)}(\{b^r y\})$ under $\mathrm{Leb}$ (equal to $\mathrm{Bin}(n, p)$ whenever $b p \in \mathbb{Z}$). For any early fraction $q_{\mathrm{early}} \in (p, 1]$, put $\delta_j := \frac{m_j + 1}{N_j} = \delta + O(N_j^{-1})$ and $q_{\mathrm{late}} := \frac{N_j(p + 1/2) - (m_j + 1) q_{\mathrm{early}}}{n}$. If $q_{\mathrm{late}} > 1$ then $\{S_b^{\mathrm{early}} \le (m_j + 1) q_{\mathrm{early}}\} \cap \{S_b^{\mathrm{early}} + S_b^{\mathrm{late}} > N_j(p + \frac{1}{2})\}$ is empty; if $p + H_j^{-1} < q_{\mathrm{late}} \le 1$, then for every $b \in [H_j, 2 H_j)$,*
+   ```math
+   \int_{\mathbb{T}} \mathbf{1}_{\{S_b^{\mathrm{late}}(x) \ge n q_{\mathrm{late}}\}}\, P_j(x)\,dx
+   = \mathrm{Leb}\big(\{y \in [0, 1) : S_b^{\mathrm{late}, 0}(y) \ge n q_{\mathrm{late}}\}\big)
+   \le \exp\Big({-}n D_{\mathrm{KL}}\big(q_{\mathrm{late}} \,\|\, p + H_j^{-1}\big)\Big),
+   ```
+   *and by strict convexity of $u \mapsto D_{\mathrm{KL}}(u \,\|\, p)$,*
+   ```math
+   \delta_j D_{\mathrm{KL}}(q_{\mathrm{early}} \,\|\, p) + (1 - \delta_j) D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p)
+   \ge D_{\mathrm{KL}}\left(p + \frac{1}{2} \,\middle\|\, p\right) \ge I\left(\frac{1}{2}\right)
+   ```
+   *(strict $> D_{\mathrm{KL}}(p + \frac{1}{2} \,\|\, p)$ whenever $q_{\mathrm{early}} \ne p + \frac{1}{2}$, with $D_{\mathrm{KL}}(1 \,\|\, p) := \log(1 / p)$ at $q_{\mathrm{late}} = 1$).*
+2. **Dilution-loss reversal ($c = O(\sqrt{\delta}) \to 0$ as $\delta \downarrow 0$):** *Suppose that on an event $E_j$ of $P_j$-probability $\ge \theta_0 \in (0, 1)$, at least $K_j$ bases $b \in [H_j, 2 H_j)$ satisfy $\frac{1}{m_j - s_j + 1}\sum_{i = s_j}^{m_j} \psi_0(b^i x) \ge \gamma_0 > 0$ ($s_j := \lceil \frac{\delta}{2} N_j \rceil$, $\psi_0$ a fixed real polynomial of degree $d_0$ with $\widehat{\psi_0}(0) = 0$ and $\sum_{1 \le |h| \le d_0} |\widehat{\psi_0}(h)| =: L_0$), while unboosted bases satisfy $\sum_{b = H_j}^{2 H_j - 1} \mathbb{E}_{P_j}\big[(\frac{1}{m_j - s_j + 1}\sum_{i = s_j}^{m_j} \psi_0(b^i x))_-\big] \le \frac{1}{2}\theta_0 \gamma_0 K_j$ (in particular whenever unboosted bases are unbiased or positively correlated, as in every positive-spectrum subset product $\widetilde{\Pi}_j$). Then there exist $b_* \in [H_j, 2 H_j)$, $i_* \in [s_j, m_j]$, and $1 \le |h_*| \le d_0$ such that*
+   ```math
+   \big|\widehat{P_j}(h_* b_*^{i_*})\big| \ge \frac{\theta_0 \gamma_0}{2 L_0} \cdot \frac{K_j}{H_j}.
+   ```
+   *Whenever $K_j \ge \exp\big((1 - \delta_j) D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p) N_j - o(N_j)\big)$ (the multi-base count needed for the late union bound when early excess is capped at $q_{\mathrm{early}} \le q_{\max} < 1$), one has $\frac{K_j}{H_j} \ge \exp\big({-}(\delta D_{\mathrm{KL}}(q_{\max} \,\|\, p) + o(1)) N_j\big)$ **regardless of how small $I(1/2) - \lambda > 0$ is**, while $\log |h_* b_*^{i_*}| \ge \frac{\delta}{2}\lambda N_j^2$, forcing any stage-uniform envelope $|\widehat{P_j}(\xi)| \le e^{-c\sqrt{\log |\xi|}}$ to satisfy*
+   ```math
+   c \le \frac{D_{\mathrm{KL}}(q_{\max} \,\|\, p)}{\sqrt{\lambda / 2}} \sqrt{\delta} \longrightarrow 0 \qquad (\delta \downarrow 0).
+   ```
+3. **$L^2$-density trap when base count outruns single-stage concentration cost:** *If instead one keeps $K_j = 1$ (plain base average $P_j = H_j^{-1}\sum_{b = H_j}^{2 H_j - 1} P_{j, b}^{\mathrm{early}}$) with a fixed bump $B$ ($\|\widehat{B}\|_{\ell^1} = L_B < \infty$) on $m_j = \lfloor \delta N_j \rfloor$ early positions where $\delta \log L_B < \lambda$, then $\|P_j - 1\|_{L^2(\mathbb{T})} \le \sqrt{\frac{2 d_B^2 m_j}{H_j} L_B^{m_j}} = \exp\big({-}\frac{1}{2}(\lambda - \delta\log L_B) N_j + o(N_j)\big)$ is summable over separated stages, so $\prod_{j \ge 1} P_j$ converges in $L^2(\mathbb{T})$ to an **absolutely continuous density** $\mu \ll \mathrm{Leb}$, on which $\underline{\rho}_R(x, 1/2) = I(1/2)$ $\mu$-a.e. (`GF-663`).*
+
+*Proof.*
+(1) For every integer $h \ne 0$, $|h b^{m_j + 1}| \ge b^{m_j + 1} > \deg(P_j)$, so $\int_{\mathbb{T}} e(-h b^{m_j + 1} x) P_j(x)\,dx = \widehat{P_j}(h b^{m_j + 1}) = 0 = \widehat{\mathrm{Leb}}(h)$. By uniqueness of Fourier coefficients on $\mathbb{T}$, the pushforward of $P_j(x)\,dx$ under $x \mapsto y := \{b^{m_j + 1} x\}$ is identically $\mathrm{Leb}$. Since $\{b^{m_j + 1 + r} x\} = \{b^r y\}$ for all $r \ge 0$, $S_b^{\mathrm{late}}(x)$ under $P_j(x)\,dx$ has the exact law of $S_b^{\mathrm{late}, 0}(y)$ under $\mathrm{Leb}$. For $t > 0$, define the positive Perron–Frobenius operator $(M_b \phi)(y) := \frac{1}{b}\sum_{d = 0}^{b - 1} e^{t \mathbf{1}_{[0, p)}((y + d)/b)} \phi\big(\frac{y + d}{b}\big)$ on $L^1([0, 1))$. Substituting $u = \frac{y + k}{b^n}$ ($0 \le k < b^n$, where $\{b^r u\} = \big\{\frac{y + (k \bmod b^{n - r})}{b^{n - r}}\big\}$ for $0 \le r < n$) gives $\int_0^1 e^{t S_b^{\mathrm{late}, 0}(u)}\,du = \int_0^1 (M_b^n \mathbf{1})(y)\,dy$ by induction on $n \ge 1$. For every $y \in [0, 1)$, $\#\{0 \le d < b : y + d < b p\} \le \lfloor b p \rfloor + 1 \le b p + 1$, so $(M_b \mathbf{1})(y) \le 1 + (p + b^{-1})(e^t - 1) \le 1 + (p + H_j^{-1})(e^t - 1)$ pointwise on $[0, 1)$. Positivity of $M_b$ implies $(M_b^n \mathbf{1})(y) \le \big(1 + (p + H_j^{-1})(e^t - 1)\big)^n$; applying Markov's inequality and optimizing over $t > 0$ (or sending $t \to +\infty$ at $q_{\mathrm{late}} = 1$) for $p + H_j^{-1} < q_{\mathrm{late}} \le 1$ gives $\mathrm{Leb}(S_b^{\mathrm{late}, 0} \ge n q_{\mathrm{late}}) \le \exp\big({-}n D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p + H_j^{-1})\big)$ (noting $n D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p + H_j^{-1}) = n D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p) - O(n H_j^{-1})$ with $n H_j^{-1} \to 0$). Convexity of $u \mapsto D_{\mathrm{KL}}(u \,\|\, p)$ on $\delta_j q_{\mathrm{early}} + (1 - \delta_j) q_{\mathrm{late}} = p + \frac{1}{2}$ yields the stated KL balance.
+
+(2) Write $A_b(x) := \frac{1}{m_j - s_j + 1}\sum_{i = s_j}^{m_j} \psi_0(b^i x)$. Using $u = u_+ - u_-$ gives
+
+```math
+\sum_{b = H_j}^{2 H_j - 1} \int_{\mathbb{T}} A_b(x) P_j(x)\,dx
+\ge \theta_0 \gamma_0 K_j - \frac{1}{2}\theta_0 \gamma_0 K_j = \frac{1}{2}\theta_0 \gamma_0 K_j.
+```
+
+On the other hand, expanding $\psi_0(b^i x) = \sum_{1 \le |h| \le d_0} \widehat{\psi_0}(h) e(h b^i x)$ gives $\big|\int_{\mathbb{T}} A_b(x) P_j(x)\,dx\big| \le L_0 \max_{s_j \le i \le m_j, 1 \le |h| \le d_0} |\widehat{P_j}(h b^i)|$, so averaging over the $H_j$ bases in $[H_j, 2 H_j)$ forces $\max_{b, i, h} |\widehat{P_j}(h b^i)| \ge \frac{\theta_0 \gamma_0}{2 L_0} \cdot \frac{K_j}{H_j}$. Substituting $K_j / H_j \ge \exp\big(((1 - \delta_j) D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p) - \lambda - o(1)) N_j\big) \ge \exp\big({-}(\delta D_{\mathrm{KL}}(q_{\mathrm{early}} \,\|\, p) + o(1)) N_j\big)$ (from part 1 and $\lambda < I(1/2)$) against $\log |h_* b_*^{i_*}| \ge s_j \log H_j \ge \frac{\delta}{2}\lambda N_j^2$ yields $c \le \frac{D_{\mathrm{KL}}(q_{\max} \,\|\, p)}{\sqrt{\lambda / 2}}\sqrt{\delta}$.
+
+(3) By `GF-689` Lemma 3.1(2) and Parseval's identity, $\|P_j - 1\|_{L^2(\mathbb{T})}^2 = \sum_{\xi \ne 0} |\widehat{P_j}(\xi)|^2 \le \|\widehat{P_j}\|_{\ell^\infty(\mathbb{Z}\setminus\{0\})} \|\widehat{P_j}\|_{\ell^1(\mathbb{Z})} \le \frac{2 d_B^2 m_j}{H_j} L_B^{m_j}$; repeating `GF-689` Proposition 2.2a on separated stages gives $L^2(\mathbb{T})$ convergence of $Q_M = \prod_{k = 1}^M P_k$ to a unit-mass density in $L^2(\mathbb{T})$, so $\mu \ll \mathrm{Leb}$. $\square$
+
+### 4.3 Phase-Randomization Pair Survival and Shifted Degree-$2$ Lower-Triangular Dominance
+
+**Proposition 4.3 (Single-base phase randomization kills single-site harmonics but leaves top pair differences undiluted).** *For any bump $B(z) = \sum_{|h| \le d_B} \widehat{B}(h) e(h z)$ ($B \ge 0$, $\widehat{B}(0) = 1$, $\widehat{B}(1) \ne 0$) and integer $b \ge 2 d_B + 1$, $m \ge 2$, define the translation-averaged correlated single-base density*
+
+```math
+P_b^{\mathrm{corr}}(x) := \int_{\mathbb{T}} \prod_{i = 1}^m B\big(b^i x - \theta\big)\,d\theta \ge 0.
+```
+
+*Then $\widehat{P_b^{\mathrm{corr}}}(0) = 1$ and $\widehat{P_b^{\mathrm{corr}}}(h b^i) = 0$ for every single-site harmonic ($1 \le i \le m$, $1 \le |h| \le d_B$), **yet** at the top pair-difference frequency $\xi_{\mathrm{pair}} := b^m - b$ ($\log \xi_{\mathrm{pair}} = m \log b + O(b^{-(m - 1)})$), digit injectivity leaves the unique zero-sum tuple $h = (-1, 0, \dots, 0, +1)$ and yields*
+
+```math
+\widehat{P_b^{\mathrm{corr}}}(b^m - b) = \big|\widehat{B}(1)\big|^2 > 0
+```
+
+*(undiluted in $m$; more generally, Proposition 3.4 rules out $o(1)$ decay across 2-sparse modes $h_1 b^{i_1} + h_2 b^{i_2}$ for **any** single-base probability law giving uniform positive mass to $\{D_N(x; b) > 1/2\}$).*
+
+*Proof.* Expanding $\prod_{i = 1}^m B(b^i x - \theta)$ over $h \in [-d_B, d_B]^m$ and integrating $e(-\theta \sum_{i = 1}^m h_i)$ over $\theta \in \mathbb{T}$ enforces $\sum_{i = 1}^m h_i = 0$. Since $b \ge 2 d_B + 1$, `GF-675` Lemma 1.2(1) makes $h \mapsto \sum_{i = 1}^m h_i b^i$ injective on $[-d_B, d_B]^m$: every single-site tuple has $\sum_i h_i = h_{i_0} \ne 0$ (hence vanishes), whereas $b^m - b$ has unique preimage $(-1, 0, \dots, 0, +1)$ of sum $0$ and weight $\widehat{B}(-1)\widehat{B}(1) = |\widehat{B}(1)|^2$ (since $B$ is real). $\square$
+
+**Proposition 4.4 (Strict lower triangularity and complex-weight non-cancellation for shifted degree-$2$ bumps).** *Fix any shift $t_0 \in \mathbb{T}$, $\eta_0 \in (0, 1)$, and $B(t) := (1 - \eta_0) F_2(t - t_0) + \eta_0$ (degree $d_B = 2$, $|\widehat{B}(\pm 1)| = \frac{2}{3}(1 - \eta_0)$, $|\widehat{B}(\pm 2)| = \frac{1}{3}(1 - \eta_0)$). Let $i_* \ge 2$ and $H \ge 6$ satisfy $H > 2 \cdot 2^{i_*}$ (or $i_* = 2$ and $H \ge 18$), and on $\mathcal{B} := [H, 2 H) \cap \mathbb{Z}$ set $P_b(x) := \prod_{i = 1}^{i_*} B(b^i x)$ and $M_{b, b'}^{(1)} := \widehat{P_{b'}}(b^{i_*})$ ($b, b' \in \mathcal{B}$).*
+1. **Strict lower triangularity and zero pure-power off-diagonals:** *$M_{b, b'}^{(1)} = 0$ for every $b' > b$ in $\mathcal{B}$, $M_{b, b}^{(1)} = \frac{2}{3}(1 - \eta_0) e(-t_0)$, and every nonzero off-diagonal entry ($b' < b$) requires $b' \mid b^{i_*}$, top digit $h_{i_*} = +2$, and **at least one nonzero lower digit** $h_r \ne 0$ ($1 \le r < i_*$), so $|M_{b, b'}^{(1)}| \le \frac{2}{9}(1 - \eta_0)^2$ (with genuine Pell collisions occurring at $i_* = 2$, e.g. $35^2 = 2 \cdot 25^2 - 25$ on $[18, 36)$, certified in [`verify.py`](verify.py)).*
+2. **Strict column diagonal dominance and arbitrary complex/signed weight lower bound:** *For each fixed $b' \in \mathcal{B}$, at most $2$ bases $b \in \mathcal{B}$ with $b > b'$ satisfy $M_{b, b'}^{(1)} \ne 0$ (and at most $1$ base when $i_* \ge 5$). Consequently, for **every** complex weight vector $(\theta_b)_{b \in \mathcal{B}} \in \mathbb{C}^H$ with $\sum_{b \in \mathcal{B}} |\theta_b| \ge 1$ and $P(x) := \sum_{b \in \mathcal{B}} \theta_b P_b(x)$,*
+   ```math
+   \max_{b \in \mathcal{B}} \big|\widehat{P}(b^{i_*})\big|
+   \ge \frac{2(1 - \eta_0)(1 + 2\eta_0)}{9 H} > \frac{2(1 - \eta_0)}{9 H}
+   \qquad
+   \left(\text{and } \ge \frac{2(1 - \eta_0)(2 + \eta_0)}{9 H} \text{ for } i_* \ge 5\right).
+   ```
+
+*Proof.*
+(1) Let $b' \in \mathcal{B}$ have $\widehat{P_{b'}}(b^{i_*}) \ne 0$, so $b^{i_*} = \sum_{r = 1}^k h_r (b')^r$ with $h_r \in \{-2, -1, 0, 1, 2\}$ and $h_k \ge 1$ ($1 \le k \le i_*$). Clearly $b' \mid b^{i_*}$. If $k \le i_* - 1$, then $\sum_{r = 1}^k h_r (b')^r \le 2\frac{(b')^{i_*} - b'}{b' - 1} < \frac{2}{H - 1}(2 b)^{i_*}$ (or at $i_* = 2$, $2 b' \le 4 H - 2 < H^2 \le b^2$ for $H \ge 18$), which is $< b^{i_*}$ whenever $H - 1 \ge 2 \cdot 2^{i_*}$, impossible! Thus $k = i_*$. If $b' > b$ and $i_* \ge 3$, $h_{i_*} (b')^{i_*} - 2\frac{(b')^{i_*} - b'}{b' - 1} \ge (b + 1)^{i_*}(1 - \frac{2}{b}) > b^{i_*}$ for $b \ge 6$ (as $(1 + \frac{1}{b})^3(1 - \frac{2}{b}) = 1 + \frac{b^2 - 3b - 5}{b^3} > 1$), while at $i_* = 2$ and $b' = b + 1$, $\gcd(b, b + 1) = 1 \implies (b + 1) \nmid b^2$, and for $b' \ge b + 2$, $(b + 2)^2 - 2(b + 2) = b^2 + 2 b > b^2$; hence $b' > b$ is impossible. For $b' < b$ ($k = i_*$), $h_{i_*} = 1$ gives $(b')^{i_*} + 2\frac{(b')^{i_*} - b'}{b' - 1} \le (b - 1)^{i_*}(1 + \frac{2}{b - 2}) < b^{i_*}$ for $b \ge 7, i_* \ge 2$, forcing $h_{i_*} = 2$. Finally, $2(b')^{i_*} = b^{i_*}$ is impossible in integers for $i_* \ge 2$ because $2^{1 / i_*} \notin \mathbb{Q}$, so at least one lower digit $h_r$ ($1 \le r < i_*$) is nonzero, multiplying $|\widehat{B}(2)| = \frac{1}{3}(1 - \eta_0)$ by at least $|\widehat{B}(\pm 1)| = \frac{2}{3}(1 - \eta_0)$ to give $|M_{b, b'}^{(1)}| \le \frac{2}{9}(1 - \eta_0)^2$.
+
+(2) Fix $b' \in \mathcal{B}$. Any $b > b'$ with $M_{b, b'}^{(1)} \ne 0$ satisfies $|b^{i_*} - 2(b')^{i_*}| \le 2\frac{(b')^{i_*} - b'}{b' - 1}$. If $b_1 < b_2$ both lie in this interval, then $(b_2 - b_1) i_* b_1^{i_* - 1} < b_2^{i_*} - b_1^{i_*} \le \frac{4((b')^{i_*} - b')}{b' - 1} < \frac{4}{b' - 1}(b')^{i_*}$; since $b_1 > b'$ and $b' \ge 18$ (or $b' > 2 \cdot 2^{i_*} \ge 16$), $(b_2 - b_1) i_* < \frac{4 b'}{b' - 1} \le \frac{72}{17} < 5$, forcing $b_2 - b_1 \le 1$ (at most $2$ bases $b > b'$) for $i_* \in \{2, 3, 4\}$ and $b_2 - b_1 < 1$ (at most $1$ base $b > b'$) for all $i_* \ge 5$. Summing $|\widehat{P}(b^{i_*})|$ over $b \in \mathcal{B}$ by the reverse triangle inequality yields
+
+```math
+H \max_{b \in \mathcal{B}} \big|\widehat{P}(b^{i_*})\big|
+\ge \sum_{b \in \mathcal{B}} \left|\sum_{b' \in \mathcal{B}} M_{b, b'}^{(1)} \theta_{b'}\right|
+\ge \sum_{b' \in \mathcal{B}} \left(\big|M_{b', b'}^{(1)}\big| - \sum_{b > b'} \big|M_{b, b'}^{(1)}\big|\right) |\theta_{b'}|
+\ge \left(\frac{2}{3}(1 - \eta_0) - 2 \cdot \frac{2}{9}(1 - \eta_0)^2\right) \sum_{b' \in \mathcal{B}} |\theta_{b'}|,
+```
+
+which equals $\frac{2}{9}(1 - \eta_0)(1 + 2\eta_0) \sum_{b'} |\theta_{b'}|$ (and replaces $2 \cdot \frac{2}{9}$ by $1 \cdot \frac{2}{9}$ for $i_* \ge 5$). $\square$
+
+### 4.4 Exact First Failed Implication on the Negative Side
+
+- **First failed implication (Negative side):** Constructing at fixed $c > \sqrt{2 I(1/2)}$ a sequence of normalized stage factors $P_j(x) \ge 0$ ($\int_{\mathbb{T}} P_j = 1$) whose product $\mu = \lim_{M \to \infty}(\prod_{k = 1}^M P_k)\,dx$ simultaneously belongs to $\mathcal{M}_c^{\mathrm{glob}}$, stays singular (avoiding $\mu \ll \mathrm{Leb}$), and forces $\mu(\max_{2 \le b \le 2 H_j} D_{N_j}(x; b) > 1/2) \ge c_0 > 0$ at $H_j = \lceil e^{\lambda N_j} \rceil$ with $\lambda < I(1/2)$:
+  1. If stage $j$ perturbs up to top index $i_{*, j} \ge (\frac{1}{2} - o(1)) N_j$ with $K_j = 1$ boosted base per sample (`GF-689` Theorem 3.4), base averaging over the $\le 2 H_j$ available bases below $2 e^{\lambda N_j}$ yields at most $1/H_j = e^{-\lambda N_j}$ dilution at top frequencies $\log |\xi| \ge (\frac{1}{2} - o(1))\lambda N_j^2$ — neither phase randomization (Proposition 4.3) nor oscillatory/complex base weights at degree $2$ (Proposition 4.4) cancels these modes — capping $c \le \sqrt{2\lambda} < \sqrt{2 I(1/2)}$.
+  2. If stage $j$ restricts its top index to $m_j = \lfloor \delta N_j \rfloor$ ($\delta \ll 1/c^2$) so that $\log D_j \approx \delta\lambda N_j^2$, late coordinates $i > m_j$ remain unperturbed (Theorem 4.2(1)), requiring $K_j \ge \exp((1 - \delta) D_{\mathrm{KL}}(q_{\mathrm{late}} \,\|\, p) N_j)$ bases to be boosted simultaneously per sample; multi-base subset products corrupt DC mass and leak to $|\xi| = 1$ / forward-difference zeros (Proposition 4.1), while boosting $K_j$ out of $H_j$ bases reduces coefficient dilution to $\Omega(K_j / H_j) \ge \Omega(\exp(-\delta D_{\mathrm{KL}}(q_{\mathrm{early}} \,\|\, p) N_j))$ and collapses $c = O(\sqrt{\delta}) \to 0$ in the wrong direction (Theorem 4.2(2)), or collapses into an $L^2$ density $\mu \ll \mathrm{Leb}$ when $K_j = 1$ and $\delta\log L_B < \lambda$ (Theorem 4.2(3)).
+
+---
+
+## 5. Dependency Table, Preserved Rejected Attempts, and Zero-Float Certificate
+
+### 5.1 Input & Nearest-Prior-Work Table (`0` External Unrefereed Inputs)
+
+| Source / Result | Evidence Status | Role in This Investigation |
+| --- | --- | --- |
+| [`GF-674`](../../phase94/Fourier/Lower/README.md) (`Lower`, `Upper`, `Phase94Fourier*.lean`) | `Lean-supported paper proof` | Universal $\forall A > 0$ two-sided $I(\varepsilon)$ law, outward grid rounding (`A1` Lemma 2), 1D polynomial majorants (`A1` Lemma 3), and multilinear auxiliary-coin test (`A2` §§2–3). Editorial clearance confirmed (`0` changes). |
+| [`GF-675`](../../phase94/Fourier/Boundary/README.md) (`BA-364`, [`A3-recheck.md`](../../../reviews/phase94/A3-recheck.md)) | `Paper proof` + `Finite certificate` | Existential $\exp(-c\sqrt{\log|h|})$ singular counterexample at $\varepsilon = 1/16$, $\alpha < 1/2$ rate-zero/persistent-separation theorem, and continuous-penalty weak-$*$ passage. Editorial clearance confirmed (`R1`–`R7` retained, `0` changes). |
+| [`GF-689`](../../phase95/Critical/README.md) (`BA-370`, [`D-signoff.md`](../../../reviews/phase95/D-signoff.md)) | `Paper proof` + `Finite certificate` | Small-$c$ equivalent $\varepsilon c^2$, saturation floor $\sqrt{I(\varepsilon)/\varepsilon}$, highest-occupied-index row blocking, and 1D Fatou Wiener barrier (`BA-370`). Specialized and made fully effective at $\varepsilon = 1/2$ here; editorial clearance confirmed (`0` changes). |
+
+### 5.2 Summary of Rejected Candidate Attempts Preserved in Record
+
+| Side | Candidate Route Tested | Exact Failure Mechanism Certifying Rejection |
+| --- | --- | --- |
+| Constants | $I(1/2) \stackrel{?}{=} \ln 2$ or $I(1/2) \stackrel{?}{=} \frac{1}{2}\ln 3$ ($p_* = 1/4$) | $\ln 2$ is the $p \uparrow 1/2$ boundary limit ($f' \to +\infty$); at $p = 1/4$, KL asymmetry gives $f'(1/4) = 2\ln 3 - 8/3 < 0$, shifting $p_*(1/2) \in (1/4, 1/3)$ and $I(1/2) \approx 0.532298 < \frac{1}{2}\ln 3$ (Prop. 1.2). |
+| Concrete $c = 1$ | Single-order Fejér pair $(\psi_d, B_d)$ at $\varepsilon = 1/2$ | $\int \psi_d B_d = \frac{d(2d+1)}{3(d+1)^2} < \frac{2}{3}$ forces $\kappa > \frac{3}{4}$ and $c < \sqrt{4 I(1/2)/3} < 0.85 < 1$; resolved by two-order Jackson pair $(G_{128}, G_{512})$ achieving $\mu_* > \frac{241}{250}$ and global $c = 1$ (Prop. 2.1). |
+| Positive | Non-product $M$-slice threshold majorant $\Phi_M \ge \mathbf{1}_{E_M}$ or $P(A_M)$ | Binomial parameter sensitivity forces $v = O(\eta)$; top finite-difference layer $s = M$ carries $\binom{M - 1}{k_0 - 1}(\Omega(\log(1/\eta)))^M$ (Prop. 3.1), and Lagrange interpolation forces $\deg(P) = \Omega(M)$ (Prop. 3.2). |
+| Positive | Fejér–Riesz / Parseval $\ell^2(\mathbb{Z})$ Cauchy–Schwarz across rows & bases | $\lVert\widehat{Q_J}\rVert_{\ell^2} = O(1)$ evades `BA-370`, but $\widehat{\mu} \notin \ell^2(\mathbb{Z})$ for $\mu \perp \mathrm{Leb}$, and pointwise $T_\mu$ multiplies by $\lvert\mathcal{R}_r\rvert^{1/2} = \Omega(\eta^{-(r - s_1 + 1)})$ while shell bases occupy nearly disjoint frequencies (Prop. 3.3). |
+| Negative | Early-prefix ($\delta \ll 1/c^2$) binomial or fixed-$K$ subset-product mixture | Adjacent differences leak to $\lvert\xi\rvert = 1$, $(s + 1)$-th forward differences hit $\xi = 0$ inflating mass (`129/128`), and boosting $K_j$ bases reduces dilution to $K_j / H_j \ge e^{-\delta D_{\mathrm{KL}} N_j}$, sending $c = O(\sqrt{\delta}) \to 0$ (Prop. 4.1, Thm 4.2). |
+| Negative | Single-base arc-phase randomization or oscillatory degree-$2$ base weights | Phase averaging kills single-site modes $h b^i$ but leaves $b^m - b$ at $\lvert\widehat{B}(1)\rvert^2 = \frac{16}{81}$ (Prop. 4.3); shifted degree-$2$ matrix $M^{(1)}_{b, b'}$ is strictly lower triangular and column diagonally dominant across all complex weights (Prop. 4.4). |
+
+### 5.3 Exact Zero-Float Verification Scope and Isolated Scratch Replay
+
+[`verify.py`](verify.py) (standard library only; pure `int` and `fractions.Fraction`) enforces at the AST and byte levels over its own source file: **zero CR bytes**, **zero `float` or `complex` literals or constructor names**, **zero `/` or `/=` division nodes**, and **zero `assert` statements** (raising `ValueError` on every failed check).
+
+- **Method attribution and exact finite scope:**
+  - *Check 1 (`certify_half_tolerance_constants`):* 60-step rational derivative bisection + convexity tangent lower bound certifying 15-digit enclosures for $p_*(1/2)$, $I(1/2)$, and $\sqrt{2 I(1/2)}$ (via exact rational squaring) and 12-digit enclosure for $M'(1/2)$; stationarity-identity overlap check; exclusions of $\ln 2$ and $\frac{1}{2}\ln 3$ ($f'(1/4) < -\frac{469}{1000}$, $f''(1/4) = \frac{64}{9}$, $f(1/8) > f(3/8)$); exact 16-point star-vs-extreme separation ($D_{16}^\star = \frac{83}{256} < \frac{1}{2} < \frac{83}{128} = D_{16}$); small-$c$ trial $\frac{114}{125} < \frac{2853}{3125}$ at $c = 2^{-3000}$; admissibility of $\lambda_0(1/2) = 10^{-7}$ at $c = 1, \kappa' = \frac{1}{4}$ plus uniform analytic cap; and all rational inequalities for $C_0(1/2) = 6{,}000{,}000$, $b_1(1/2) = \frac{1}{10{,}000}$, and $c_1(1/2) = 140{,}000$.
+  - *Check 2 (`certify_unit_c_jackson_witness`):* Verifies the tetrahedral binomial identity for $\widehat{G_m}(h)$ ($m \in \{2, 3, 5, 8, 16\}$), $\sin(\pi / 256)^{-4} < 44{,}096{,}486 < 128^4$, $\|\widehat{B_{\mathrm{J}}}\|_{\ell^1} = \frac{68{,}585{,}433{,}771}{89{,}478{,}656} < 767$, excess $\frac{1{,}000{,}431}{2{,}000{,}000} > \frac{1}{2}$, and global $c = 1$ onset at $N_1 = 16{,}000$ ($8479^2 = 71{,}893{,}441 > 71{,}790{,}130$). Both **Method 1** (Fourier dictionary convolution) and **Method 2** ($2048$-node spatial quadrature modulo the Lucas-certified $242$-bit Pierpoint prime $p_{\mathrm{big}} = 3^{137}\cdot 2^{24} + 1$ with explicit shift $t_0 = \frac{8}{2048}$, plus even-256th-shift zero checks on $G_{128}$) independently cross-check unit mass $1$, tilted mean $\mu_* = \frac{77{,}442{,}867{,}631{,}060{,}319}{80{,}294{,}198{,}096{,}097{,}280}$, and tilted variance $\sigma_*^2 < \frac{1}{50}$.
+  - *Check 3 (`certify_positive_side_mechanisms`):* Exhaustively checks Proposition 3.1's $s$-th forward finite-difference formula across $2 \times 3^4 = 162$ frequency tuples ($M = 4, k_0 \in \{2, 3\}$), conjugate-Dirichlet Wiener dual lower bounds vs. uniform $\ell^2$ boundedness ($< \frac{1}{2}$) and $M = 2$ Cauchy–Schwarz row-support blowup across $K \in \{8, 16, 32, 64\}$, exact degree-$4$ Lagrange amplification factor $25{,}089$, and 16-shift cyclotomic invariance + $9$ distinct positive 2-sparse late modes at $b = 8, s_1 = 2, N = 5$.
+  - *Check 4 (`certify_negative_side_mechanisms`):* Cross-checks subset-product mass inflation $\widehat{\Pi_1}(0) = \frac{129}{128}$ and low-frequency leakage $\widehat{\Pi_1}(1) = \frac{3}{16}$ on $\{8, 9, 10, 11\}$ by **both** Method 1 (dictionary) and Method 2 ($64$-node spatial DFT modulo Lucas-certified $p_{\mathrm{fast}} = 998{,}244{,}353$); dictionary/exact rational checks alone verify the $(s + 1)$-th forward-difference zero relation ($s \in \{1, 2, 3, 4\}, b \in \{8, \dots, 20\}$), $K = 3, H = 6$ isolated top-mode dilution $\frac{1}{4} = \frac{K}{H}\cdot\frac{1}{2} > \frac{1}{12}$, three early/late KL convexity splits, phase-randomized single-site vanishing vs. $\widehat{P_8^{\mathrm{corr}}}(504) = \frac{16}{81}$, and the $18 \times 18$ shifted degree-$2$ transfer matrix on $\{18, \dots, 35\}$ ($i_* = 2$, unique Pell off-diagonal entry at $(35, 25)$ from $35^2 = 2 \cdot 25^2 - 25$, strict lower triangularity, column dominance $\le \frac{16}{81} < \frac{4}{9}$, and $\mathbb{Q}[i]$ phased-weight lower bound $\ge \frac{20}{81 \cdot 18}$).
+  - *Eighteen active negative-control rejections (`negative_controls_rejected=18`):* `7` AST source-guard injections plus `11` mathematical/CLI rejections (`false I(1/2)=ln(2)`, `false I(1/2)=(1/2)*ln(3)`, `false star-forces-extreme at eps=1/2`, `single-Fejer c=1 witness at eps=1/2`, `under-onset N1=8000 for c=1`, `multilinear finite-difference Fourier identity mismatch`, `Cauchy-Schwarz row-support factor omission`, `subset-product false unit-mass claim`, `false 1/H dilution for K-subset product`, `false phase-randomization pair decay claim`, and `unexpected CLI arguments`), plus nonzero exit on corrupted `--check` reference bytes.
+
+Copy [`verify.py`](verify.py) and [`expected.txt`](expected.txt) into an empty scratch directory and run:
+
+```sh
+python -I -B verify.py
+python -I -B -O verify.py
+python -I -B verify.py --check expected.txt
+python -I -B -O verify.py --check expected.txt
+```
+
+Every run exits with code `0`, empty `stderr`, and pure-LF `stdout` byte-identical to [`expected.txt`](expected.txt).

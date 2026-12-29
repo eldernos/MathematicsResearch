@@ -1,0 +1,7 @@
+Phase 96 Package D exact zero-float verifier (eps = 1/2 saturation pass)
+ast_guard zero_float_complex_div_assert=True source_lines=1135
+eps_half p*10^15 in (324619762202819,324619762202820) I*10^15 in (532297908891999,532297908892000) c_floor*10^15 in (1031792526520714,1031792526520715) lam0=10^-7 b1=1/10000 c1=140000
+unit_c_jackson deg=(254,1022) l1_B<767 mu*=77442867631060319/80294198096097280>241/250 var_lt_1_50=True excess=1000431/2000000>1/2 N1_glob=16000 dual_agree=True
+positive_mechanisms multilinear_fd=162 wiener_dual_K64>1 l2_sq_hi<1/2 lagrange_D4=25089 two_sparse_nz=9
+negative_mechanisms subset_mass=129/128 mode1=3/16 k3_top=1/4>1/12 phase_rand_504=16/81 tri18_offdiag=1 qi_lb_ok=True
+negative_controls_rejected=18
