@@ -1,0 +1,7 @@
+slots=65472 malformed=12 quadratic_deadline=264706 rejected
+trace_trials=100 exhaustive_repairs=7776 cutoff_and_cost=pass
+payload=16 forced_hits=129 fixed_lengths=28 orbit_hits=4
+closed_cell_cases=32 truncations=90
+paired_contacts=16786 tilt_endpoints=16512
+clock_rows=3 earlier_output=4 current_only_misses=pass
+finite controls and corruption rejections passed
