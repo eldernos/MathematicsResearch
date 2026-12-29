@@ -2357,3 +2357,15 @@ folders = ["notes/phase95", "reviews/phase95"]
 receipts = ["reviews/phase95/Verification.md"]
 lean_modules = ["Phase95OrderIndex", "Phase95Scheduler"]
 results = ["GF-684", "GF-685", "GF-686", "GF-687", "GF-688", "GF-689", "GF-690", "GF-691", "GF-692", "GF-693"]
+
+[[phase]]
+key = "phase-96"
+kind = "phase"
+number = 96
+title = "Phase 96"
+headline = "Plain and resource-bounded description cost of naming a failing base (1,006 registered statements across the repository; 198 source-public / 287 user-visible / 630 total audited Lean 4 declarations across Phase96SlotScheduler and Phase96DescriptionCost; Figure 16): a.e. metric rate I(ε)/ln 2 under Lebesgue and universal √(log H) Fourier decay with unbounded-base Lebesgue windows and certification/advice bounds, simultaneous primitive-recursive clock separation on one computable transcendental witness plus computable absolutely normal exact intermediate rate 1/16 at clock 2^N and continuum noncomputable bounded-cost points, binary polynomial-time list-to-permutation bijection and conditional P = NP resistance barrier, shared primitive-recursive O(log N) permutations for finite families with five dual-enclosure N = 8 certificates (zero benchmark changes), critical β = 1/2 saturation audit at ε = 1/2 with concrete global c = 1 Jackson witness (< I(1/2)) and zero holds on expanded BaseRange, prefactor-level transfer of all six GF-690 fluctuation laws to every polynomial Fourier-decay measure σ > 0 plus sub-polynomial barriers, coupled 2-adic shared-power nonzero drift / 3-partner product-Haar slopes vs. causal feedback entropy collapse to r + O(1), binary Champernowne R2 active-hull and R4 multi-kink exclusions (Profile v2 unaffected), and live 20-preprint reconciliation."
+review = "review/phases/96.html"
+folders = ["notes/phase96", "reviews/phase96"]
+receipts = []
+lean_modules = ["Phase96SlotScheduler", "Phase96DescriptionCost"]
+results = ["GF-694", "GF-695", "GF-696", "GF-697", "GF-698", "GF-699", "GF-700", "GF-701", "GF-702"]

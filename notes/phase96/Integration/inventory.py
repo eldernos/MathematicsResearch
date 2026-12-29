@@ -1,4 +1,4 @@
-"""Compare immutable Git trees for Phase 95. Run from the repository root with Python 3.11+."""
+"""Compare immutable Git trees for Phase 96. Run from the repository root with Python 3.11+."""
 import argparse
 from collections import Counter
 import hashlib
@@ -14,7 +14,8 @@ RECEIPT_91 = "9277b2668e0ea0101f9d2a98731a38f44b11def0"
 RECEIPT_92 = "f7d960d003a24743be47155681524e452f19a5de"
 RECEIPT_93 = "a871c08d0b1db12933536debbfd81c385c69e1a4"
 RECEIPT_94 = "d0402daebb20ddb8d9c2e33dbdec30315055187f"
-DISPATCH_95 = "a8d0fbcaef1298664b1b450fdec321ce885a53d5"
+RECEIPT_95 = "05d256be909cf3089cf84c827a5b905072cbd24a"
+DISPATCH_96 = "9c7a976738d475a56345b849159cd21bb94def30"
 ROSTERS = {
     "classical-constants": ("constant", 50),
     "arithmetic-families": ("family", 27),
@@ -83,20 +84,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", help="also compare this descendant of dispatch")
     args = parser.parse_args()
-    if git("rev-parse", DISPATCH_95 + "^") != RECEIPT_94:
+    if git("rev-parse", DISPATCH_96 + "^") != RECEIPT_95:
         raise ValueError("dispatch ancestry mismatch")
-    a, b89, b90, b91, b92, b93, b94, c = map(
-        inventory, [MAIN, RECEIPT_89, RECEIPT_90, RECEIPT_91, RECEIPT_92, RECEIPT_93, RECEIPT_94, DISPATCH_95]
+    a, b89, b90, b91, b92, b93, b94, b95, c = map(
+        inventory, [MAIN, RECEIPT_89, RECEIPT_90, RECEIPT_91, RECEIPT_92, RECEIPT_93, RECEIPT_94, RECEIPT_95, DISPATCH_96]
     )
-    if [c[0][k] for k in ("results", "barriers", "declarations")] != [987, 367, 6906]:
+    if [c[0][k] for k in ("results", "barriers", "declarations")] != [997, 371, 7010]:
         raise ValueError("dispatch count mismatch")
-    if b94[1:] != c[1:]:
+    if b95[1:] != c[1:]:
         raise ValueError("dispatch changed results, barriers or benchmark records")
     out = dict(main=a[0], phase89=b89[0], phase90=b90[0], phase91=b91[0], phase92=b92[0], phase93=b93[0],
-               phase94=b94[0], dispatch=c[0], main_to_dispatch=difference(a, c), receipt94_to_dispatch=difference(b94, c))
+               phase94=b94[0], phase95=b95[0], dispatch=c[0], main_to_dispatch=difference(a, c),
+               receipt95_to_dispatch=difference(b95, c))
     if args.candidate:
         pin = git("rev-parse", "--verify", "--end-of-options", args.candidate + "^{commit}")
-        if git("merge-base", DISPATCH_95, pin) != DISPATCH_95:
+        if git("merge-base", DISPATCH_96, pin) != DISPATCH_96:
             raise ValueError("candidate does not descend from dispatch")
         candidate = inventory(pin)
         out.update(candidate=candidate[0], dispatch_to_candidate=difference(c, candidate),

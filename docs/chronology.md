@@ -102,6 +102,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 93](#phase-93) |  | 11 | 2 |
 | [Phase 94](#phase-94) |  | 10 | 2 |
 | [Phase 95](#phase-95) |  | 10 | 2 |
+| [Phase 96](#phase-96) |  | 9 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -1233,3 +1234,15 @@ Universal order-free trial-index law I(ε) for predetermined injective base list
 **Results:** [GF-684](results.md#gf-684) · [GF-685](results.md#gf-685) · [GF-686](results.md#gf-686) · [GF-687](results.md#gf-687) · [GF-688](results.md#gf-688) · [GF-689](results.md#gf-689) · [GF-690](results.md#gf-690) · [GF-691](results.md#gf-691) · [GF-692](results.md#gf-692) · [GF-693](results.md#gf-693)
 
 **Lean modules first added:** [Phase95OrderIndex](../NormalityChecker/Phase95OrderIndex.lean) · [Phase95Scheduler](../NormalityChecker/Phase95Scheduler.lean)
+
+<a id="phase-96"></a>
+
+## Phase 96
+
+Plain and resource-bounded description cost of naming a failing base (1,006 registered statements across the repository; 198 source-public / 287 user-visible / 630 total audited Lean 4 declarations across Phase96SlotScheduler and Phase96DescriptionCost; Figure 16): a.e. metric rate I(ε)/ln 2 under Lebesgue and universal √(log H) Fourier decay with unbounded-base Lebesgue windows and certification/advice bounds, simultaneous primitive-recursive clock separation on one computable transcendental witness plus computable absolutely normal exact intermediate rate 1/16 at clock 2^N and continuum noncomputable bounded-cost points, binary polynomial-time list-to-permutation bijection and conditional P = NP resistance barrier, shared primitive-recursive O(log N) permutations for finite families with five dual-enclosure N = 8 certificates (zero benchmark changes), critical β = 1/2 saturation audit at ε = 1/2 with concrete global c = 1 Jackson witness (< I(1/2)) and zero holds on expanded BaseRange, prefactor-level transfer of all six GF-690 fluctuation laws to every polynomial Fourier-decay measure σ > 0 plus sub-polynomial barriers, coupled 2-adic shared-power nonzero drift / 3-partner product-Haar slopes vs. causal feedback entropy collapse to r + O(1), binary Champernowne R2 active-hull and R4 multi-kink exclusions (Profile v2 unaffected), and live 20-preprint reconciliation.
+
+[notes/phase96](../notes/phase96) · [reviews/phase96](../reviews/phase96)
+
+**Results:** [GF-694](results.md#gf-694) · [GF-695](results.md#gf-695) · [GF-696](results.md#gf-696) · [GF-697](results.md#gf-697) · [GF-698](results.md#gf-698) · [GF-699](results.md#gf-699) · [GF-700](results.md#gf-700) · [GF-701](results.md#gf-701) · [GF-702](results.md#gf-702)
+
+**Lean modules first added:** [Phase96SlotScheduler](../NormalityChecker/Phase96SlotScheduler.lean) · [Phase96DescriptionCost](../NormalityChecker/Phase96DescriptionCost.lean)

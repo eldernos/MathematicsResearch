@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-26 registered results: Lean-supported paper proof 8, Paper proof 18. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+29 registered results: Lean-supported paper proof 10, Paper proof 19. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -215,3 +215,27 @@ Every computable irrational admits a computable base permutation forcing all fou
 In every rational interval, one oracle-free computable transcendental witness attains exact rate I(ε) across any uniformly total array of base lists (covering primitive-recursive and clocked poly-time orders), while resisting primitive-recursive approximation.
 
 **Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-686) · proof: [phase95/Order/Effective](../../../notes/phase95/Order/Effective/README.md), [reviews/phase95/B-review.md](../../../reviews/phase95/B-review.md), [reviews/phase95/B-recheck.md](../../../reviews/phase95/B-recheck.md)
+
+<a id="gf-695"></a>
+
+### GF-695 · Simultaneous primitive-recursive clock separation of description cost and uniformly total clock-array witnesses
+
+One computable transcendental real has bounded unclocked description cost yet needs rate at least I(ε)/ln 2 under every primitive-recursive clock, backed by a Lean slot codec and repair bijection; one computable witness also covers any uniformly total clock array.
+
+**Lean-supported paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-695) · proof: [phase96/Resources](../../../notes/phase96/Resources/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/B-review.md](../../../reviews/phase96/B-review.md)
+
+<a id="gf-697"></a>
+
+### GF-697 · Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier
+
+Every binary polynomial-time list generator yields a binary polynomial-time base permutation with inverse at most 2(b - 1), backed by a stateless Lean sparse-swap bijection; proving a polynomial-time real resists all such permutations would imply P ≠ NP.
+
+**Lean-supported paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-697) · proof: [phase96/BinarySearch](../../../notes/phase96/BinarySearch/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/C1-review.md](../../../reviews/phase96/C1-review.md)
+
+<a id="gf-699"></a>
+
+### GF-699 · Critical square-root-logarithmic Fourier saturation audit at tolerance 1/2: concrete unit-c Jackson witness and method barriers
+
+At tolerance 1/2 on the critical square-root-logarithmic Fourier envelope, a concrete unit-constant Jackson singular witness gives lower limit at most 0.532 below 0.53230, while near-minimizer logarithmic smoothing and moment barriers leave finite saturation open.
+
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-699) · proof: [phase96/Saturation](../../../notes/phase96/Saturation/README.md), [reviews/phase96/D-review.md](../../../reviews/phase96/D-review.md), [reviews/phase96/D-recheck.md](../../../reviews/phase96/D-recheck.md), [reviews/phase96/D-signoff.md](../../../reviews/phase96/D-signoff.md)

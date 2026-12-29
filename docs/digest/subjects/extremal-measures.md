@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-49 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 31, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+50 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 32, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -399,3 +399,11 @@ Every rational global minimizer of the binary Champernowne leading profile must 
 In binary Champernowne, powers of 3 are unconditionally excluded for R2 and R4, every surviving R2 denominator is squarefree and coprime to the period, R4 prime powers need r above 2 to the (N - 1), and two period residues decide the exact weighted score sign.
 
 **Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-692) · proof: [phase95/Binary](../../../notes/phase95/Binary/README.md), [reviews/phase95/F2-review.md](../../../reviews/phase95/F2-review.md)
+
+<a id="gf-702"></a>
+
+### GF-702 · Binary Champernowne whole-family active-hull exclusions for squarefree R2 and multi-kink R4 prime powers
+
+For binary Champernowne ties, squarefree R2 active hulls obey a linear bit-length lower bound excluding every full-unit one-visit hull, and repeated prime-power R4 denominators need at least two kinks; general tie exclusion, uniqueness, and irrationality stay open.
+
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-701-725.md#gf-702) · proof: [phase96/BinaryProfile](../../../notes/phase96/BinaryProfile/README.md), [reviews/phase96/G-review.md](../../../reviews/phase96/G-review.md)

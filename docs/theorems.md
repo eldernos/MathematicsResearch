@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7010 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7130 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,7 +11,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1115 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1235 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
 - [Classical constant arithmetic](#classical-constant-arithmetic) · 2358 declarations
@@ -6331,6 +6331,140 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase95Order.not_jointUniform_zpow_of_excluded_subset`](../NormalityChecker/Phase95Scheduler.lean#L1734) [GF-687](results.md#gf-687) | **Real `zpow`-Tuple Joint-Normality Obstruction Bridge** (Package C1 "Realization", separated from GF-676 real-existence): If `2 ≤ b`, `e : Fin D → ℤ` is an… |
 | [`Phase95Order.not_jointUniform_zpow_of_zero_exp`](../NormalityChecker/Phase95Scheduler.lean#L1765) [GF-687](results.md#gf-687) | **Invalid-vertex control (1) — Exponent zero**: For any `x ≠ 0` (`x ^ (0 : ℤ) = 1 ∈ ℚ`) and any tuple `e : Fin D → ℤ` with `e i₀ = 0`, `(fun i => x ^ (e i))`… |
 | [`Phase95Order.not_jointUniform_zpow_of_duplicate_exp`](../NormalityChecker/Phase95Scheduler.lean#L1781) [GF-687](results.md#gf-687) | **Invalid-vertex control (2) — Duplicate exponent**: For any `x : ℝ` and any tuple `e : Fin D → ℤ` with `i₁ ≠ i₂` and `e i₁ = e i₂`, the difference… |
+
+### Phase96DescriptionCost
+
+[`NormalityChecker/Phase96DescriptionCost.lean`](../NormalityChecker/Phase96DescriptionCost.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase96Cost.mem_programsOfLen_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L87) |  |
+| [`Phase96Cost.card_programsOfLen`](../NormalityChecker/Phase96DescriptionCost.lean#L100) |  |
+| [`Phase96Cost.disjoint_programsOfLen`](../NormalityChecker/Phase96DescriptionCost.lean#L122) |  |
+| [`Phase96Cost.mem_programsOfLenLe_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L129) |  |
+| [`Phase96Cost.programsOfLenLe_mono`](../NormalityChecker/Phase96DescriptionCost.lean#L141) |  |
+| [`Phase96Cost.card_programsOfLenLe`](../NormalityChecker/Phase96DescriptionCost.lean#L157) | **Exact finite program count through length `L`** (`Description/README.md` §§2, 8 item 1): `(programsOfLenLe L).card = 2 ^ (L + 1) - 1 < 2 ^ (L + 1)`. |
+| [`Phase96Cost.mem_optionOutputs_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L178) |  |
+| [`Phase96Cost.card_optionOutputs_le`](../NormalityChecker/Phase96DescriptionCost.lean#L197) | Abstract single-output cardinality bound (`Description/README.md` §8 item 1): without assuming injectivity or decidable halting, `(optionOutputs f L).card ≤ 2… |
+| [`Phase96Cost.card_listOutputs_le`](../NormalityChecker/Phase96DescriptionCost.lean#L217) | Abstract `k`-output list-machine cardinality bound (`Description/README.md` §7): if each program `p` (`\|p\| ≤ L`) produces at most `k` candidate bases, the… |
+| [`Phase96Cost.plainEval_two_le`](../NormalityChecker/Phase96DescriptionCost.lean#L283) |  |
+| [`Phase96Cost.timedEval_two_le_and_plainEval`](../NormalityChecker/Phase96DescriptionCost.lean#L296) |  |
+| [`Phase96Cost.timedEval_mono_budget`](../NormalityChecker/Phase96DescriptionCost.lean#L312) |  |
+| [`Phase96Cost.outputs_properties_and_card_bounds`](../NormalityChecker/Phase96DescriptionCost.lean#L329) | Output-set membership, base validity `≥ 2`, monotonicity, and `2 ^ (L + 1) - 1` cardinality bounds for `plainOutputs`, `timedOutputs`, and cumulative horizon… |
+| [`Phase96Cost.not_mem_timedOutputs_of_lt_bitLen`](../NormalityChecker/Phase96DescriptionCost.lean#L398) |  |
+| [`Phase96Cost.plainDescCost_le_natCast_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L428) | Exact finite-cutoff hit characterization (`Description/README.md` §8 item 2): `plainDescCost U Fails N ≤ L` iff `plainOutputs U N L` contains a base… |
+| [`Phase96Cost.natCast_lt_plainDescCost_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L447) |  |
+| [`Phase96Cost.timedDescCost_le_natCast_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L454) | Exact timed finite-cutoff hit characterization (`Description/README.md` §8 item 2). |
+| [`Phase96Cost.natCast_lt_timedDescCost_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L474) |  |
+| [`Phase96Cost.plainDescCost_le_timedDescCost`](../NormalityChecker/Phase96DescriptionCost.lean#L481) |  |
+| [`Phase96Cost.timedDescCost_antitone_clock`](../NormalityChecker/Phase96DescriptionCost.lean#L488) |  |
+| [`Phase96Cost.plainDescCost_antitone_pred`](../NormalityChecker/Phase96DescriptionCost.lean#L495) |  |
+| [`Phase96Cost.timedDescCost_antitone_pred`](../NormalityChecker/Phase96DescriptionCost.lean#L502) |  |
+| [`Phase96Cost.machine_simulation_cost_transfer`](../NormalityChecker/Phase96DescriptionCost.lean#L512) | Compiler / interpreter simulation inequality (`Description/README.md` §1 & `Resources/README.md` §6): if `U` simulates `V` with `d` additive header bits and… |
+| [`Phase96Cost.referenceLiteralMachine_chargesOutputBits`](../NormalityChecker/Phase96DescriptionCost.lean#L603) |  |
+| [`Phase96Cost.literal_winner_cost_sandwich`](../NormalityChecker/Phase96DescriptionCost.lean#L632) [GF-694](results.md#gf-694) | **Successful-code vs. |
+| [`Phase96Cost.bitLen_succ_carry_iff`](../NormalityChecker/Phase96DescriptionCost.lean#L664) | **Exact leading-bit rank-to-base carry law** (`Description/README.md` §2 & `Description/verify.py`): for `1 ≤ J` (`F = J + 1`), `bitLen J ≤ bitLen (J + 1) ≤… |
+| [`Phase96Cost.tailBitsAfterLeadingOne_spec`](../NormalityChecker/Phase96DescriptionCost.lean#L727) |  |
+| [`Phase96Cost.order_to_descCost_transfer`](../NormalityChecker/Phase96DescriptionCost.lean#L756) [GF-697](results.md#gf-697) | **Order-to-description transfer** (`BinarySearch/README.md` §2): if `trialIndex` (or `persistentTrialIndex`) of `L` at `(N, ε)` is `≤ J`, then the… |
+| [`Phase96Cost.four_descCosts_chain_and_mono_eps`](../NormalityChecker/Phase96DescriptionCost.lean#L869) | Complete four-scan dominance chain and tolerance monotonicity for plain and timed description costs: `C_PE ≤ C_E ≤ C_S` and `C_PE ≤ C_PS ≤ C_S`, and weakly… |
+| [`Phase96Cost.persistent_descCost_nonmonotone_in_N_control`](../NormalityChecker/Phase96DescriptionCost.lean#L919) | **Control — Persistent description cost need not be monotone in input horizon `N`** (`Description/README.md` §2 & `Resources/README.md` §8): because `U(p, N)`… |
+| [`Phase96Cost.trialIndex_machineOrder_lt_of_descCost_le`](../NormalityChecker/Phase96DescriptionCost.lean#L965) | **Finite B1 rank-to-cost inequality for `timedMachineOrder` and `plainMachineOrder`** (`Resources/README.md` §2 Eq. |
+| [`Phase96Cost.scaledDescCost_mono`](../NormalityChecker/Phase96DescriptionCost.lean#L1028) |  |
+| [`Phase96Cost.liminf_scaledDescCost_ge_of_log_rank_bound`](../NormalityChecker/Phase96DescriptionCost.lean#L1067) | **Core asymptotic rank-to-description `liminf` transfer** (`Resources/README.md` §§2–3 Eq. |
+| [`Phase96Cost.pointwise_timedDescCost_liminf_ge_of_timedMachineOrder`](../NormalityChecker/Phase96DescriptionCost.lean#L1196) [GF-695](results.md#gf-695) | **Pointwise B1 timed lower-rate transfer** (`Resources/README.md` §3 Eq. |
+| [`Phase96Cost.pointwise_descCost_limsup_le_of_naturalStarTrialIndex`](../NormalityChecker/Phase96DescriptionCost.lean#L1233) | **Pointwise literal upper-rate transfer** (`Description/README.md` §2 & `Resources/README.md` §3): given `lit : LiteralBranch U`, if `limsup N⁻¹ log… |
+| [`Phase96Cost.adequate_clock_of_superlinear`](../NormalityChecker/Phase96DescriptionCost.lean#L1380) | Sufficient clock-adequacy condition (`Description/README.md` §2): any superlinear clock `t(N) / N → ∞` eventually exceeds `A * (1 + bitLen N + bitLen F_*)`… |
+| [`Phase96Cost.ae_subexponential_plain_and_timed_descCost_lower_law`](../NormalityChecker/Phase96DescriptionCost.lean#L1481) [GF-694](results.md#gf-694) | **Unconditional Measure-Theoretic Description-Cost Lower Law** (`Description/README.md` §2 & `Resources/README.md` §3): Under subexponential Fourier decay (`∀… |
+| [`Phase96Cost.ae_subexponential_plain_and_timed_descCost_twoSided_law`](../NormalityChecker/Phase96DescriptionCost.lean#L1558) [GF-694](results.md#gf-694) | **Simultaneous Two-Sided Measure-Theoretic Description-Cost Convergence Law** (`Description/README.md` §2): Under subexponential Fourier decay (`∀ A > 0`) and… |
+| [`Phase96Cost.measure_biUnion_split_small_large_le`](../NormalityChecker/Phase96DescriptionCost.lean#L1657) | General finite-set small/large failure split (`Description/README.md` §4 Eq. |
+| [`Phase96Cost.two_pow_floor_logb_add_one_le`](../NormalityChecker/Phase96DescriptionCost.lean#L1701) | Real power conversion `2 ^ (⌊log_2 h_N - u⌋₊ + 1) ≤ 2 * h_N * 2 ^ (-u)` for `0 < h_N` and `0 ≤ log_2 h_N - u`. |
+| [`Phase96Cost.measure_biUnion_candidate_failures_le`](../NormalityChecker/Phase96DescriptionCost.lean#L1730) | **A2 Uniform Candidate-Set Lower-Tail Union Bound** (`Description/README.md` §4 Eq. |
+| [`Phase96Cost.prob_biUnion_candidate_failures_le`](../NormalityChecker/Phase96DescriptionCost.lean#L1750) | Real-valued `.toReal` probability version of `measure_biUnion_candidate_failures_le`. |
+| [`Phase96Cost.measure_descCost_lower_tail_le`](../NormalityChecker/Phase96DescriptionCost.lean#L1780) [GF-694](results.md#gf-694) | **Direct A2 Description-Cost Uniform Lower-Tail Bound across ALL real shifts `u : ℝ`** (`Description/README.md` §4 Eq. |
+
+### Phase96SlotScheduler
+
+[`NormalityChecker/Phase96SlotScheduler.lean`](../NormalityChecker/Phase96SlotScheduler.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase96Cost.natToBits_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L98) |  |
+| [`Phase96Cost.bitLen_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L100) |  |
+| [`Phase96Cost.bitsToNat_nil`](../NormalityChecker/Phase96SlotScheduler.lean#L102) |  |
+| [`Phase96Cost.natToBits_pos`](../NormalityChecker/Phase96SlotScheduler.lean#L122) |  |
+| [`Phase96Cost.bitsToNat_append`](../NormalityChecker/Phase96SlotScheduler.lean#L143) |  |
+| [`Phase96Cost.bitsToNat_cons`](../NormalityChecker/Phase96SlotScheduler.lean#L149) |  |
+| [`Phase96Cost.bitsToNat_snoc`](../NormalityChecker/Phase96SlotScheduler.lean#L155) |  |
+| [`Phase96Cost.bitsToNat_lt_two_pow`](../NormalityChecker/Phase96SlotScheduler.lean#L162) |  |
+| [`Phase96Cost.two_pow_le_bitsToNat_true_cons`](../NormalityChecker/Phase96SlotScheduler.lean#L170) |  |
+| [`Phase96Cost.natToBits_eq_true_cons`](../NormalityChecker/Phase96SlotScheduler.lean#L179) | Every positive integer `N ≥ 1` has a canonical binary expansion starting with `true`. |
+| [`Phase96Cost.bitsToNat_natToBits`](../NormalityChecker/Phase96SlotScheduler.lean#L193) | Exact evaluation identity `bitsToNat (natToBits N) = N` for all `N : ℕ`. |
+| [`Phase96Cost.natToBits_bitsToNat_true_cons`](../NormalityChecker/Phase96SlotScheduler.lean#L206) | Canonical MSB-first round-trip: every word starting with `true` is the `natToBits` of its value. |
+| [`Phase96Cost.bitLen_spec_and_log2`](../NormalityChecker/Phase96SlotScheduler.lean#L233) | For `N ≥ 1`, `2 ^ (bitLen N - 1) ≤ N < 2 ^ bitLen N` and `bitLen N = Nat.log2 N + 1`. |
+| [`Phase96Cost.natToBits_length_of_pos`](../NormalityChecker/Phase96SlotScheduler.lean#L252) |  |
+| [`Phase96Cost.encodeSlot_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L296) |  |
+| [`Phase96Cost.encodeSlot_of_pos`](../NormalityChecker/Phase96SlotScheduler.lean#L298) |  |
+| [`Phase96Cost.slotWord_eq_true_cons`](../NormalityChecker/Phase96SlotScheduler.lean#L332) |  |
+| [`Phase96Cost.encodeSlot_bounds_and_bits`](../NormalityChecker/Phase96SlotScheduler.lean#L359) | Exact bit-length, canonical word preservation, and numerical bounds for `encodeSlot N p` (`1 ≤ N`): `2 ^ (\|p\| + 2 m) ≤ encodeSlot N p < 2 ^ (\|p\| + 2 m + 1)`… |
+| [`Phase96Cost.parseSlotWord_slotWord`](../NormalityChecker/Phase96SlotScheduler.lean#L385) | Exact word-level round-trip: `parseSlotWord (slotWord N p) = some (N, p)` for `1 ≤ N`. |
+| [`Phase96Cost.parseSlotWord_eq_some_iff`](../NormalityChecker/Phase96SlotScheduler.lean#L410) | Exact iff characterization of `parseSlotWord` (`Resources/README.md` §7): `parseSlotWord z = some (N, p) ↔ 1 ≤ N ∧ z = slotWord N p`. |
+| [`Phase96Cost.decodeSlot_encodeSlot`](../NormalityChecker/Phase96SlotScheduler.lean#L453) | **Exact slot round-trip theorem**: `decodeSlot (encodeSlot N p) = some (N, p)` for `1 ≤ N`. |
+| [`Phase96Cost.decodeSlot_eq_some_iff`](../NormalityChecker/Phase96SlotScheduler.lean#L461) | Exact iff characterization of `decodeSlot`: `decodeSlot s = some (N, p) ↔ 1 ≤ N ∧ s = encodeSlot N p`. |
+| [`Phase96Cost.decodeSlot_eq_none_iff`](../NormalityChecker/Phase96SlotScheduler.lean#L474) | Invalid-slot rejection characterization: `decodeSlot s = none` iff `s` is not in the image of `encodeSlot` on `N ≥ 1` (including `s = 0` and `encodeSlot 0 p =… |
+| [`Phase96Cost.decodeSlot_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L490) |  |
+| [`Phase96Cost.decodeSlot_encodeSlot_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L492) |  |
+| [`Phase96Cost.encodeSlot_injective`](../NormalityChecker/Phase96SlotScheduler.lean#L497) [GF-695](results.md#gf-695) | Full injectivity of `encodeSlot` across all positive horizons `N ≥ 1` and all programs `p` (including empty programs and programs with leading zeros). |
+| [`Phase96Cost.slotDeadline_spec`](../NormalityChecker/Phase96SlotScheduler.lean#L507) [GF-695](results.md#gf-695) | Exact parity, bit-length, numerical bound `slotDeadline N p < 2 ^ (\|p\| + 2 ⌊log_2 N⌋ + 4)`, and injectivity of `slotDeadline N p = 2 * encodeSlot N p`… |
+| [`Phase96Cost.slotDeadline_injective`](../NormalityChecker/Phase96SlotScheduler.lean#L531) |  |
+| [`Phase96Cost.slot_encoding_and_cantor_blowup_controls`](../NormalityChecker/Phase96SlotScheduler.lean#L544) | **Concrete leading-zero, malformed-slot & Cantor quadratic-pairing controls** (`Resources/README.md` §2 & `Resources/verify.py` `check_slots`): - Empty,… |
+| [`Phase96Cost.leastUnusedInList_spec`](../NormalityChecker/Phase96SlotScheduler.lean#L615) |  |
+| [`Phase96Cost.repairedPrefix_eq_schedPrefix`](../NormalityChecker/Phase96SlotScheduler.lean#L635) |  |
+| [`Phase96Cost.repairedSet_eq_schedSet`](../NormalityChecker/Phase96SlotScheduler.lean#L643) |  |
+| [`Phase96Cost.repairedOrder_eq_schedOutput`](../NormalityChecker/Phase96SlotScheduler.lean#L648) |  |
+| [`Phase96Cost.repairedPrefix_length_and_nodup`](../NormalityChecker/Phase96SlotScheduler.lean#L655) |  |
+| [`Phase96Cost.mem_repairedPrefix_iff`](../NormalityChecker/Phase96SlotScheduler.lean#L660) |  |
+| [`Phase96Cost.two_le_repairedOrder`](../NormalityChecker/Phase96SlotScheduler.lean#L667) |  |
+| [`Phase96Cost.repairedOrder_injective_on_pos`](../NormalityChecker/Phase96SlotScheduler.lean#L672) |  |
+| [`Phase96Cost.repairedOrderZero_two_le_and_injective`](../NormalityChecker/Phase96SlotScheduler.lean#L678) |  |
+| [`Phase96Cost.repairedOrder_of_lt_two`](../NormalityChecker/Phase96SlotScheduler.lean#L693) | **Invalid-program / dummy repair branch** (`Resources/README.md` §7): Whenever `raw (j + 1) < 2` (`0` or `1`), trial `j + 1` emits the least unused base `≥ 2`. |
+| [`Phase96Cost.repairedOrder_of_reused`](../NormalityChecker/Phase96SlotScheduler.lean#L704) | **Reused-base / collision repair branch** (`Resources/README.md` §7): Whenever `raw (j + 1)` already appeared in `repairedPrefix raw j`, trial `j + 1` emits… |
+| [`Phase96Cost.repairedOrder_of_fresh`](../NormalityChecker/Phase96SlotScheduler.lean#L727) | **Fresh-base repair branch** (`Resources/README.md` §7): Whenever `2 ≤ raw (j + 1)` and `raw (j + 1) ∉ repairedPrefix raw j`, trial `j + 1` emits `raw (j + 1)`. |
+| [`Phase96Cost.repairedOrder_deadline_of_two_le`](../NormalityChecker/Phase96SlotScheduler.lean#L739) | **Collision-safe deadline preservation** (`Resources/README.md` §§2, 7): For every `1 ≤ j`, if `2 ≤ raw j`, then `raw j ∈ repairedPrefix raw j`, so `raw j`… |
+| [`Phase96Cost.repairedOrder_bijective_and_inverse_of_odd_lt_two`](../NormalityChecker/Phase96SlotScheduler.lean#L757) | **Sharp odd-dummy coverage (`pos ≤ 2 b - 3`) and full bijection $\mathbb{N} \to \mathbb{Z}_{\ge 2}$**: Whenever all odd trials have `raw (2 h + 1) < 2` (in… |
+| [`Phase96Cost.interleaveEvenSlots_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L810) |  |
+| [`Phase96Cost.interleaveEvenSlots_odd`](../NormalityChecker/Phase96SlotScheduler.lean#L813) |  |
+| [`Phase96Cost.interleaveEvenSlots_two_mul`](../NormalityChecker/Phase96SlotScheduler.lean#L819) |  |
+| [`Phase96Cost.repairedOrder_interleaveEvenSlots_deadline`](../NormalityChecker/Phase96SlotScheduler.lean#L827) | Every valid base `b = rawSlot s ≥ 2` emitted at raw slot `s ≥ 1` appears in `repairedOrder (interleaveEvenSlots rawSlot)` at a unique trial `1 ≤ j ≤ 2 * s`. |
+| [`Phase96Cost.evenSlotRaw_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L850) |  |
+| [`Phase96Cost.evenSlotRaw_odd`](../NormalityChecker/Phase96SlotScheduler.lean#L853) |  |
+| [`Phase96Cost.evenSlotRaw_of_decodeSlot_none`](../NormalityChecker/Phase96SlotScheduler.lean#L857) |  |
+| [`Phase96Cost.evenSlotRaw_at_deadline`](../NormalityChecker/Phase96SlotScheduler.lean#L865) |  |
+| [`Phase96Cost.slotRepairedOrder_master`](../NormalityChecker/Phase96SlotScheduler.lean#L880) [GF-695](results.md#gf-695) | **B1 Slot-Scheduler Master Theorem** (`Resources/README.md` §§2, 7 & Eq. |
+| [`Phase96Cost.slotRepairedOrder_first_failure_lt`](../NormalityChecker/Phase96SlotScheduler.lean#L926) | Finite failure-deadline transfer (`Resources/README.md` §7 final target): any first-failure rank `J` bounded by every failing trial of `slotRepairedOrder out`… |
+| [`Phase96Cost.trialIndex_slotRepairedOrder_lt_pow`](../NormalityChecker/Phase96SlotScheduler.lean#L937) | Direct `Phase95Order.trialIndex` & `persistentTrialIndex` deadline transfer for `slotRepairedOrder`. |
+| [`Phase96Cost.b1_collision_and_filler_trace_control`](../NormalityChecker/Phase96SlotScheduler.lean#L966) | **Concrete B1 fresh, reused-base, filler-collision & invalid-program trace control** (`Resources/verify.py` `check_traces`): - `(1, [])` at `j = 10` emits… |
+| [`Phase96Cost.freeRank_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L1013) |  |
+| [`Phase96Cost.freeRank_eq_sub_inter`](../NormalityChecker/Phase96SlotScheduler.lean#L1017) |  |
+| [`Phase96Cost.freeRank_succ`](../NormalityChecker/Phase96SlotScheduler.lean#L1024) |  |
+| [`Phase96Cost.freeRank_mono`](../NormalityChecker/Phase96SlotScheduler.lean#L1037) |  |
+| [`Phase96Cost.freeRank_add_card_ge`](../NormalityChecker/Phase96SlotScheduler.lean#L1042) |  |
+| [`Phase96Cost.freeSelect_cand_nonempty`](../NormalityChecker/Phase96SlotScheduler.lean#L1049) |  |
+| [`Phase96Cost.freeSelect_zero`](../NormalityChecker/Phase96SlotScheduler.lean#L1059) |  |
+| [`Phase96Cost.freeSelect_spec`](../NormalityChecker/Phase96SlotScheduler.lean#L1064) | Exact Galois characterization of `freeSelect A k` (`1 ≤ k`): `1 ≤ Q_A(k)`, `Q_A(k) ∉ A`, `R_A(Q_A(k)) = k`, and `Q_A(k) ≤ u` whenever `k ≤ R_A(u)`. |
+| [`Phase96Cost.freeSelect_le_and_eq_bounded`](../NormalityChecker/Phase96SlotScheduler.lean#L1104) | Bounded-range equivalence justifying C1 §4's binary search over `[1, B]`: whenever `1 ≤ k ≤ freeRank A B`, `freeSelect A k ≤ B` and coincides with the minimum… |
+| [`Phase96Cost.freeSelect_freeRank`](../NormalityChecker/Phase96SlotScheduler.lean#L1119) | At every free point `v ≥ 1` (`v ∉ A`), `1 ≤ R_A(v)` and `Q_A(R_A(v)) = v`. |
+| [`Phase96Cost.complement_rank_select_inverses`](../NormalityChecker/Phase96SlotScheduler.lean#L1136) | **Complementary rank-and-selection mutual inverses** (`BinarySearch/README.md` §4): `j ↦ Q_T(R_S(j))` and `t ↦ Q_S(R_T(t))` are exact two-sided inverses… |
+| [`Phase96Cost.ActivePairTable.slots_nodup`](../NormalityChecker/Phase96SlotScheduler.lean#L1174) |  |
+| [`Phase96Cost.ActivePairTable.slots_pos`](../NormalityChecker/Phase96SlotScheduler.lean#L1178) |  |
+| [`Phase96Cost.ActivePairTable.freeRank_activeSlots_two_mul`](../NormalityChecker/Phase96SlotScheduler.lean#L1185) | **C1 §4 free-slot lower bound**: `R_S(2 k) ≥ k` for every `k : ℕ`. |
+| [`Phase96Cost.ActivePairTable.freeRank_activeTargets_two_mul_sub_one`](../NormalityChecker/Phase96SlotScheduler.lean#L1206) | **C1 §4 free-target lower bound**: `R_T(2 k - 1) ≥ k` for every `k ≥ 1`. |
+| [`Phase96Cost.localPerm_master`](../NormalityChecker/Phase96SlotScheduler.lean#L1351) [GF-697](results.md#gf-697) | **C1 §4 Finite-Table Local Permutation Master Theorem** (`BinarySearch/README.md` §4): `localPerm tab` and `localInv tab` are exact two-sided inverses between… |
+| [`Phase96Cost.mem_buildActivePrefix_seen`](../NormalityChecker/Phase96SlotScheduler.lean#L1555) |  |
+| [`Phase96Cost.filter_preserves_slot_sparse`](../NormalityChecker/Phase96SlotScheduler.lean#L1573) |  |
+| [`Phase96Cost.buildActivePrefix_invariants`](../NormalityChecker/Phase96SlotScheduler.lean#L1600) |  |
+| [`Phase96Cost.mem_localActiveTable_iff`](../NormalityChecker/Phase96SlotScheduler.lean#L1718) | Exact cutoff characterization: `p` is in `localActiveTable reqs hreqs V` iff `p` is globally active and `p.1 ≤ V`. |
+| [`Phase96Cost.streamLocalPerm_master`](../NormalityChecker/Phase96SlotScheduler.lean#L1965) [GF-697](results.md#gf-697) | **C1 §4 Stateless Stream Permutation Master Theorem** (`BinarySearch/README.md` §4): For every `IsSparseRequestStream reqs`: 1. |
+| [`Phase96Cost.c1_half_slot_and_large_output_controls`](../NormalityChecker/Phase96SlotScheduler.lean#L2114) | **Concrete C1 §4 half-slot boundary & 257-bit output controls** (`BinarySearch/verify.py` `check_orders`): - At slot `s_1 = 4`, target `t = 2` (`2 * t = 4 =… |
 
 ### RepresentationSynthesis
 

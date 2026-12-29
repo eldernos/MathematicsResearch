@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 997
-count_representation_synthesis = 251
-count_transfer_tool = 223
+total = 1006
+count_representation_synthesis = 252
+count_transfer_tool = 226
 count_cancellation_rationalization = 72
-count_limitation = 148
-count_target_constant = 298
+count_limitation = 151
+count_target_constant = 300
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5002,3 +5002,48 @@ reason = "Unconditional 3^e denominator exclusion, R2 squarefree coprimality, R4
 id = "GF-693"
 category = "target_constant"
 reason = "Rank-1 elliptic period-regulator audit for 37a1 and 43a1 (q <= 8,000 finite exclusion, no stand-alone paper) and primitive-recursive adaptive base searches for sqrt(2) and ln 2."
+
+[[entry]]
+id = "GF-694"
+category = "transfer_tool"
+reason = "Metric and adequate-clock plain description-cost rate a(eps) = I(eps)/ln 2, unbounded-base Lebesgue fluctuation windows, and certification/advice/adaptive-access bounds with Lean 4 core."
+
+[[entry]]
+id = "GF-695"
+category = "limitation"
+reason = "Simultaneous primitive-recursive clock separation of plain description cost (bounded unclocked vs. >= a(eps) under all PR clocks) and uniformly total clock-array witnesses with Lean 4 slot codec and repair bijection."
+
+[[entry]]
+id = "GF-696"
+category = "representation_synthesis"
+reason = "Computable absolutely normal witness with exact strictly intermediate clocked description rate 1/16 at eps = 1/2 and clock 2^N plus continuum of noncomputable absolutely normal bounded-cost reals."
+
+[[entry]]
+id = "GF-697"
+category = "limitation"
+reason = "Binary polynomial-time list-to-permutation bijection with Lean 4 stateless sparse-swap core, local ladder converse, and conditional P = NP binary-search resistance barrier."
+
+[[entry]]
+id = "GF-698"
+category = "target_constant"
+reason = "Shared primitive-recursive logarithmic base permutation for prescribed finite families plus dual-enclosure N = 8, eps = 1/2 finite search certificates for five classical constants (zero benchmark changes)."
+
+[[entry]]
+id = "GF-699"
+category = "limitation"
+reason = "Critical beta = 1/2 Fourier saturation audit at eps = 1/2: concrete global c = 1 Jackson singular witness (< I(1/2)) and positive/negative method barriers (expanded BaseRange clearance intact)."
+
+[[entry]]
+id = "GF-700"
+category = "transfer_tool"
+reason = "Prefactor-level transfer of all six GF-690 natural-order fluctuation laws, prime-winner asymptotics, and arbitrary-order tight log-rank windows to every polynomial Fourier-decay measure sigma > 0 plus sub-polynomial barriers."
+
+[[entry]]
+id = "GF-701"
+category = "transfer_tool"
+reason = "Coupled 2-adic transformations: shared-power nonzero drift, 3-partner (3,5,7)/(3,5,15) product-Haar slopes vs. competing subgroup deficit, and past-only causal feedback entropy collapse to r + O(1)."
+
+[[entry]]
+id = "GF-702"
+category = "target_constant"
+reason = "Binary Champernowne whole-family active-hull exclusions for squarefree R2 (Pw + nu_* > bits(d)/500) and multi-kink R4 prime powers (Profile v2 unaffected)."

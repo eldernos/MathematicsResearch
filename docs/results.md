@@ -374,6 +374,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-689](#gf-689) | Quantitative critical square-root-logarithmic Fourier envelope: small-c asymptotic, saturation floor, large-c convergence and method ceilings | Written proof |  |
 | [GF-690](#gf-690) | Subsequential two-component exponential first-failure mixtures, higher-moment Poisson/void laws, arbitrary-order log-rank windows and Θ(1/N) prime-winner probability | Written proof |  |
 | [GF-691](#gf-691) | Product-Haar coupled slopes and exact 2r − 4 joint entropy for nonfair two-sided floored parity drivers | Written proof |  |
+| [GF-694](#gf-694) | Information cost of naming a failing base: metric rates, unbounded-base Lebesgue windows, and certification bounds | Lean + written deduction |  |
+| [GF-696](#gf-696) | Computable absolutely normal witness with strictly intermediate clocked description rate 1/16 and continuum bounded-cost normal points | Written proof |  |
+| [GF-698](#gf-698) | Shared primitive-recursive logarithmic base permutation for finite families and dual-enclosure finite search certificates | Written proof |  |
+| [GF-700](#gf-700) | Prefactor-level first-failure fluctuation laws under polynomial Fourier decay and sharp sub-polynomial barriers | Written proof |  |
+| [GF-701](#gf-701) | Coupled 2-adic transformations: shared-power nonzero drift, three-partner product-Haar slopes, and causal feedback entropy collapse | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -945,6 +950,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-683](#gf-683) | Whole-prefix signed carry-phase prime-sum criterion and exponential candidate-sequence limitation for continuing binary primes | Written proof |  |
 | [GF-692](#gf-692) | Unconditional 3^e denominator exclusion, R2 squarefree coprimality, R4 prime-power floor and two-residue score sign for binary Champernowne | Written proof |  |
 | [GF-693](#gf-693) | Rank-1 elliptic period-regulator audit (37a1, 43a1) and primitive-recursive adaptive first-failure searches for algebraic and logarithmic constants | Written proof |  |
+| [GF-702](#gf-702) | Binary Champernowne whole-family active-hull exclusions for squarefree R2 and multi-kink R4 prime powers | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | II |
@@ -1009,6 +1015,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-686](#gf-686) | Oracle-free computable transcendental witness for uniformly total base-order arrays and primitive-recursive impossibility | Written proof |  |
 | [GF-687](#gf-687) | Exact finite downward-closed classification of hidden power-tuple dependence, with Lean 4 Laurent-support equivalence | Lean + written deduction |  |
 | [GF-688](#gf-688) | Quantitative omitted-box separation, fixed-exponent countable hidden exclusions and arbitrary-order multidimensional box laws | Written proof |  |
+| [GF-695](#gf-695) | Simultaneous primitive-recursive clock separation of description cost and uniformly total clock-array witnesses | Lean + written deduction |  |
+| [GF-697](#gf-697) | Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier | Lean + written deduction |  |
+| [GF-699](#gf-699) | Critical square-root-logarithmic Fourier saturation audit at tolerance 1/2: concrete unit-c Jackson witness and method barriers | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -7866,7 +7875,7 @@ For transformations of absolutely normal numbers: (1) rational affine maps *ax* 
 - **Phase:** Phase 93
 - **Computation:** [verify.py](../notes/phase93/Images/verify.py)
 - **Improved by:** [GF-676](#gf-676)
-- **Used by:** [GF-666](#gf-666) · [GF-677](#gf-677)
+- **Used by:** [GF-666](#gf-666) · [GF-677](#gf-677) · [GF-700](#gf-700)
 
 <a id="gf-666"></a>
 
@@ -7903,6 +7912,7 @@ For coupled continuing 2-adic affine parity transducers *T*_{*a*_1, *c*_1} and *
 - **Computation:** [verify.py](../notes/phase93/Coupled/verify.py)
 - **Improves:** [GF-659](#gf-659)
 - **Improved by:** [GF-681](#gf-681) · [GF-691](#gf-691)
+- **Used by:** [GF-701](#gf-701)
 
 <a id="gf-669"></a>
 
@@ -7956,7 +7966,7 @@ Let *μ* be a Borel probability measure on ℝ/ℤ with integer Fourier tail *T*
 - **Computation:** [verify.py](../notes/phase94/Fourier/Lower/verify.py) · [verify.py](../notes/phase94/Fourier/Upper/verify.py)
 - **Improves:** [GF-663](#gf-663)
 - **Improved by:** [GF-684](#gf-684) · [GF-689](#gf-689)
-- **Used by:** [GF-675](#gf-675) · [GF-676](#gf-676) · [GF-678](#gf-678)
+- **Used by:** [GF-675](#gf-675) · [GF-676](#gf-676) · [GF-678](#gf-678) · [GF-694](#gf-694) · [GF-699](#gf-699) · [GF-700](#gf-700)
 
 <a id="gf-678"></a>
 
@@ -7992,6 +8002,7 @@ For coupled continuing 2-adic affine parity transducers (*a*_1, *c*_1) and (*a*_
 - **Computation:** [verify.py](../notes/phase94/Coupled/verify.py)
 - **Improves:** [GF-659](#gf-659) · [GF-668](#gf-668)
 - **Improved by:** [GF-691](#gf-691)
+- **Used by:** [GF-701](#gf-701)
 
 <a id="gf-684"></a>
 
@@ -8011,7 +8022,8 @@ Let ℒ = (*b*_1, *b*_2, …) be any predetermined infinite injective list of in
 - **External inputs:** Zero external arithmetic inputs; oriented near-pair counting, variance bound, and order-free lower/two-sided laws kernel-verified in Phase95OrderIndex.lean; matching order-free upper law, repeat scaling, and nonnested controls proved on paper.
 - **Computation:** [verify.py](../notes/phase95/Index/verify.py)
 - **Improves:** [GF-674](#gf-674) · [GF-678](#gf-678)
-- **Used by:** [GF-685](#gf-685) · [GF-686](#gf-686) · [GF-688](#gf-688) · [GF-690](#gf-690)
+- **Improved by:** [GF-694](#gf-694)
+- **Used by:** [GF-685](#gf-685) · [GF-686](#gf-686) · [GF-688](#gf-688) · [GF-690](#gf-690) · [GF-695](#gf-695) · [GF-700](#gf-700)
 
 <a id="gf-689"></a>
 
@@ -8028,6 +8040,7 @@ Define the critical *β* = 1/2 worst-case lower base-range rate *λ*_{−,*R*}(*
 - **Phase:** Phase 95
 - **Computation:** [verify.py](../notes/phase95/Critical/verify.py)
 - **Improves:** [GF-674](#gf-674) · [GF-675](#gf-675)
+- **Improved by:** [GF-699](#gf-699)
 
 <a id="gf-690"></a>
 
@@ -8045,7 +8058,9 @@ Sharpening GF-678's Lebesgue first-failure fluctuation theory and calculator: (1
 - **External inputs:** Classical prime number theorem for the 1/(NL) unrestricted prime-winner probability.
 - **Computation:** [verify.py](../notes/phase95/Fluctuations/verify.py)
 - **Improves:** [GF-678](#gf-678)
+- **Improved by:** [GF-700](#gf-700)
 - **Uses:** [GF-684](#gf-684)
+- **Used by:** [GF-694](#gf-694)
 
 <a id="gf-691"></a>
 
@@ -8062,6 +8077,98 @@ Closing the nonfair parity-driver gap left open by GF-681 (`BA-366`): for couple
 - **Phase:** Phase 95
 - **Computation:** [verify.py](../notes/phase95/Coupled/verify.py)
 - **Improves:** [GF-659](#gf-659) · [GF-668](#gf-668) · [GF-681](#gf-681)
+- **Improved by:** [GF-701](#gf-701)
+
+<a id="gf-694"></a>
+
+### GF-694 · Information cost of naming a failing base: metric rates, unbounded-base Lebesgue windows, and certification bounds
+
+**Evidence:** Lean + written deduction · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Measuring the shortest plain binary program *C*_*x*(*N*, *ε*) (and clock-bounded *C*_*x*^(*t*)(*N*, *ε*)) outputting any integer base *b* ≥ 2 failing a discrepancy test at length *N* and tolerance *ε* ∈ (0, 1): (1) under Lebesgue measure and separately every probability measure obeying universal √(log *H*) Fourier decay (`GF-674`), almost every *x* satisfies *C*_*x*(*N*, *ε*)/*N* → *a*(*ε*) := *I*(*ε*)/ln 2 and *C*_*x*^(*t*)(*N*, *ε*)/*N* → *a*(*ε*) simultaneously across all *ε* ∈ (0, 1), all four scans, and all adequate clocks (core lower law, literal-winner sandwich, and conditional two-sided law kernel-verified in `Phase96DescriptionCost`), whereas every computable real satisfies *C*_*x*(*N*, *ε*) = *O*_*x*(1) (and bounded cost is compatible with noncomputability and full binary prefix-complexity rate); (2) under Lebesgue measure, combining uniform digit-cell bounds through 3*N* with fixed-grid later-length bounds resolves unbounded base magnitudes with zero upper cutoff on *b*, proving tight fluctuation windows *C*_*x* = log₂ *h*_*N* + *O*_{Pr}(1) across all six `GF-690` scales (and prefix-free *K*_*x* = *m* + *K*(*m* | *N*) + *O*_{Pr}(1), with the lower-tail union estimate kernel-verified); and (3) certification, advice, list-machine, and adaptive-access protocols cannot compress failing-base naming below rate *a*(*ε*).
+
+**Scope.** Lean-supported paper proof backed by Phase96DescriptionCost.lean (83 source public / 144 user-visible / 263 total declarations) and exact zero-float verifier notes/phase96/Description/verify.py (230 B LF; A-review.md: ACCEPT WITH MINOR NOTES 0 Blocker / 0 Major / 1 Minor; H-review.md: 0 Blocker / 0 Major after doc repair). Universal machine optimality, open-box Weyl search for computable reals, Stirling/Gaussian per-base density bounds, and prefix-free tree coding are paper proofs.
+
+- **Lean:** [`ae_subexponential_plain_and_timed_descCost_lower_law`](../NormalityChecker/Phase96DescriptionCost.lean#L1481) · [`ae_subexponential_plain_and_timed_descCost_twoSided_law`](../NormalityChecker/Phase96DescriptionCost.lean#L1558) · [`literal_winner_cost_sandwich`](../NormalityChecker/Phase96DescriptionCost.lean#L632) · [`measure_descCost_lower_tail_le`](../NormalityChecker/Phase96DescriptionCost.lean#L1780)
+- **Fully qualified:** `NormalityChecker.Phase96Cost.ae_subexponential_plain_and_timed_descCost_lower_law`, `NormalityChecker.Phase96Cost.ae_subexponential_plain_and_timed_descCost_twoSided_law`, `NormalityChecker.Phase96Cost.literal_winner_cost_sandwich`, `NormalityChecker.Phase96Cost.measure_descCost_lower_tail_le`
+- **Proof:** [README.md](../notes/phase96/Description/README.md) · [README.md](../notes/phase96/Formal/README.md) · [A-review.md](../reviews/phase96/A-review.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 96
+- **External inputs:** Standard universal Turing machine invariance, Stirling/Gaussian digit-cell tail estimates, and GF-674/GF-690.
+- **Computation:** [verify.py](../notes/phase96/Description/verify.py)
+- **Improves:** [GF-684](#gf-684)
+- **Uses:** [GF-674](#gf-674) · [GF-690](#gf-690)
+- **Figures:** [Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates](figures.md#information-cost-tradeoff)
+
+<a id="gf-696"></a>
+
+### GF-696 · Computable absolutely normal witness with strictly intermediate clocked description rate 1/16 and continuum bounded-cost normal points
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+Refining the spectrum of clocked and unclocked description costs inside the class of absolutely normal numbers: (1) there exists a computable absolutely normal real *x* whose clocked description cost at tolerance *ε* = 1/2 under exponential clock *t*(*N*) = 2^*N* satisfies the exact strictly intermediate limit lim *C*_*x*^(*t*)(*N*, 1/2)/*N* = 1/16 (strictly between 0 and *a*(1/2) ≈ 0.7680) across all four discrepancy scans, with machine invariance up to additive *O*(1) bits and clock overhead; and (2) there exists a continuum of noncomputable absolutely normal reals whose unbounded-clock description cost remains *C*_*x*(*N*, *ε*) = *O*_*x*(1) for every *ε* ∈ (0, 1).
+
+**Scope.** Paper proof backed by exact zero-float verifier notes/phase96/Resources/verify.py (362 B LF, 129 forced hits and 16,786 paired contacts; B-review.md: ACCEPT WITH MINOR NOTES 0 Blocker / 0 Major / 3 Minor). Establishes intermediate-rate and continuum constructions; yields no implication for fixed classical constants.
+
+- **Proof:** [README.md](../notes/phase96/Resources/README.md) · [B-review.md](../reviews/phase96/B-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 96
+- **Computation:** [verify.py](../notes/phase96/Resources/verify.py)
+- **Uses:** [GF-686](#gf-686) · [GF-695](#gf-695)
+- **Figures:** [Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates](figures.md#information-cost-tradeoff)
+
+<a id="gf-698"></a>
+
+### GF-698 · Shared primitive-recursive logarithmic base permutation for finite families and dual-enclosure finite search certificates
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Upgrading `GF-685` and `GF-693` from single-point searches to shared finite families and native dual-enclosure certificates: via a signed small-denominator alternative and translated Fourier tent, any prescribed finite family of real numbers with primitive-recursive rational enclosures admits one shared primitive-recursive base permutation forcing all four first-failure indices into *O*(log *N*) simultaneously across every member of the family. Paired finite dual-enclosure certificates at length *N* = 8 and tolerance *ε* = 1/2 certify exact failing bases (1,075 through 4,764), guided candidate counts (712 through 2,754), certified star-discrepancy lower bounds (0.550 through 0.734), and wrong-source / matched-prefix / coarse-substitution rejections for five native classical sources without implying any fixed-base normality verdict or changing any benchmark status.
+
+**Scope.** Paper proof plus exact zero-float finite certificate notes/phase96/NativeSources/verify.py (1,344 B LF; C2-review.md: ACCEPT WITH MINOR NOTES 0 Blocker / 0 Major / 2 Minor). Stage-3 N = 8, eps = 1/2 certificates cover BC-01 (sqrt(2), b = 4764, 2754 guided, D* >= 0.585), BC-04 (phi, b = 2919, 1382 guided, D* >= 0.573), BC-08 (pi, b = 1795, 751 guided, D* >= 0.734), BC-09 (ln 2, b = 1075, 712 guided, D* >= 0.550), and BC-16 (e, b = 2900, 1391 guided, D* >= 0.587); finite checks certify only N = 8 and leave all benchmark statuses unchanged.
+
+- **Proof:** [README.md](../notes/phase96/NativeSources/README.md) · [C2-review.md](../reviews/phase96/C2-review.md)
+- **Asserts:** every prefix, eventually, finite range
+- **Phase:** Phase 96
+- **Computation:** [verify.py](../notes/phase96/NativeSources/verify.py)
+- **Improves:** [GF-693](#gf-693)
+- **Uses:** [GF-685](#gf-685)
+- **Figures:** [Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates](figures.md#information-cost-tradeoff)
+
+<a id="gf-700"></a>
+
+### GF-700 · Prefactor-level first-failure fluctuation laws under polynomial Fourier decay and sharp sub-polynomial barriers
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Upgrading `GF-690` from Lebesgue measure to polynomial Fourier decay and charting the sub-polynomial boundary: (1) for every circle probability measure *μ* satisfying polynomial Fourier decay |*μ̂*(*h*)| ≤ *C* |*h*|^{−*σ*} with fixed *σ* > 0 (including both `GF-665` *σ* = 1/36 curved-Cantor images), single-shift Lebesgue density smoothing, Vandermonde near-relation deletion, and Hölder boundary control transfer all six `GF-690` natural-order limiting laws—with unchanged independent-trial scales and mixing against *μ* (degenerating when *μ*(*J*) ∈ {0, 1})—together with mixed-Poisson/void limits, prime-winner probabilities Θ(1/*N*) and 1/(*NL*) (via PNT), and arbitrary-order tight log-rank windows; and (2) along exp(−*A*(log *H*)^*β*), top-time bandwidth bounds require *β* > 1/2 while untuned small-base union bounds require *β* > 1 (leaving 1/2 < *β* < 1 open), and a universal-class dyadic mixture *μ*_* refutes uniform fluctuation transfer across the `GF-674` √(log *H*) class.
+
+**Scope.** Paper proof backed by exact zero-float verifier notes/phase96/Fluctuations/verify.py (3,952 B LF; E-review.md / E-recheck.md: ACCEPT 0 Blocker / 0 Major / 0 Minor). Arbitrary-order limiting distribution laws beyond tight log-rank windows and 1/2 < beta < 1 prefactor transfer remain Open; motivates clean editorial separation of Fluctuations 1.0 from OrderCost 2.0.
+
+- **Proof:** [README.md](../notes/phase96/Fluctuations/README.md) · [E-review.md](../reviews/phase96/E-review.md) · [E-recheck.md](../reviews/phase96/E-recheck.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 96
+- **External inputs:** Classical prime number theorem for the 1/(NL) asymptotic prime-winner probability.
+- **Computation:** [verify.py](../notes/phase96/Fluctuations/verify.py)
+- **Improves:** [GF-690](#gf-690)
+- **Uses:** [GF-665](#gf-665) · [GF-674](#gf-674) · [GF-684](#gf-684)
+
+<a id="gf-701"></a>
+
+### GF-701 · Coupled 2-adic transformations: shared-power nonzero drift, three-partner product-Haar slopes, and causal feedback entropy collapse
+
+**Evidence:** Written proof · **Subject:** [Designing numbers with prescribed statistics](groups.md#prescribed-statistics)
+
+Extending `GF-691` across pairs, triples, and one-sided conditional floors: (1) unrestricted exponential-return events are classified exactly, and a nonzero-drift argument extends full product-Haar coupled slope entropy to shared-power pairs including (3, 1), (−81, 1) in both parity directions at floor 1/4 (resonant zero-drift cases remain Open); (2) the moving-flip translation lemma and finite-family theorem prove product-Haar slopes in all four sampling directions for both triples (3, 5, 7) and (3, 5, 15) (the relation 3 · 5 = 15 does not lock independently advanced exponents), contrasted with a competing-subgroup witness exhibiting genuine collective entropy deficit; and (3) replacing the two-sided conditional floor by a past-only causal feedback floor 1/4 produces a genuine stationary cut-limit process whose joint slope entropy collapses to *r* + *O*(1), with zero claims for individual integer Collatz orbits.
+
+**Scope.** Paper proof backed by exact zero-float verifier notes/phase96/Coupled/verify.py (4,271 B LF; F-review.md: ACCEPT WITH MINOR NOTES 0 Blocker / 0 Major / 1 Minor). Applies to stationary cut limits of coupled 2-adic affine transducers; resonant shared-power pairs stay Open and no individual Collatz-orbit conclusion follows.
+
+- **Proof:** [README.md](../notes/phase96/Coupled/README.md) · [F-review.md](../reviews/phase96/F-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 96
+- **Computation:** [verify.py](../notes/phase96/Coupled/verify.py)
+- **Improves:** [GF-691](#gf-691)
+- **Uses:** [GF-668](#gf-668) · [GF-681](#gf-681)
 
 ## Rational-orbit certificates
 
@@ -18651,6 +18758,7 @@ For any rational global minimizer *t* = *a*/(2^*p* *d*) of the binary Champernow
 - **Computation:** [verify.py](../notes/phase94/Binary/verify.py)
 - **Improves:** [GF-661](#gf-661) · [GF-673](#gf-673)
 - **Improved by:** [GF-692](#gf-692)
+- **Used by:** [GF-702](#gf-702)
 
 <a id="gf-683"></a>
 
@@ -18683,6 +18791,7 @@ Sharpening GF-682's analysis of the surviving purely periodic (*p* = 0, *Q* < 4*
 - **Phase:** Phase 95
 - **Computation:** [verify.py](../notes/phase95/Binary/verify.py)
 - **Improves:** [GF-682](#gf-682)
+- **Improved by:** [GF-702](#gf-702)
 
 <a id="gf-693"></a>
 
@@ -18699,7 +18808,25 @@ Completing two bounded arithmetic audits with zero benchmark changes: (1) on pos
 - **Phase:** Phase 95
 - **External inputs:** Classical Schneider transcendence theorem (1937), classical irrationality measures for sqrt(2) and ln 2, and GF-685.
 - **Computation:** [verify.py](../notes/phase95/Periods/verify.py)
+- **Improved by:** [GF-698](#gf-698)
 - **Uses:** [GF-677](#gf-677) · [GF-679](#gf-679) · [GF-680](#gf-680) · [GF-685](#gf-685)
+
+<a id="gf-702"></a>
+
+### GF-702 · Binary Champernowne whole-family active-hull exclusions for squarefree R2 and multi-kink R4 prime powers
+
+**Evidence:** Written proof · **Subject:** [Extremal measures, memory and explicit normal examples](groups.md#extremal-measures)
+
+Extending `GF-692`'s whole-family structural constraints on surviving purely periodic (*p* = 0, *Q* < 4*P*) binary Champernowne residual tie families R2 and R4: (1) for every squarefree denominator *d* in R2, the full active hull satisfies *Pw* + *ν*_* > bits(*d*)/500, unconditionally excluding every full-unit one-visit hull while isolating long-gap negative-to-positive drift conditions for surviving proper-subgroup singleton hulls; and (2) for repeated prime-power denominators *d* = *r*^*e* in R4, surviving configurations require at least two kinks alongside explicit multiple-kink and cell-distance exclusions. General R2/R4 tie exclusion, global activity/minimization, irrational-cut uniqueness, and irrationality remain Open, and posted Profile v2 requires no correction.
+
+**Scope.** Paper proof backed by exact zero-float verifier notes/phase96/BinaryProfile/verify.py (426 B LF; G-review.md: ACCEPT 0 Blocker / 0 Major / 0 Minor). Leaves general R2/R4 exclusion, uniqueness, and irrationality Open; Profile v2 is unaffected.
+
+- **Proof:** [README.md](../notes/phase96/BinaryProfile/README.md) · [G-review.md](../reviews/phase96/G-review.md)
+- **Asserts:** limit law
+- **Phase:** Phase 96
+- **Computation:** [verify.py](../notes/phase96/BinaryProfile/verify.py)
+- **Improves:** [GF-692](#gf-692)
+- **Uses:** [GF-682](#gf-682)
 
 ## Counterexamples and impossibility results
 
@@ -19750,6 +19877,7 @@ Averaging shifted cosine products *P*_*j*(*x*) = *H*_*j*^{−1} ∑_{*H*_*j*≤*
 - **Computation:** [verify.py](../notes/phase94/Fourier/Boundary/verify.py)
 - **Improved by:** [GF-689](#gf-689)
 - **Uses:** [GF-674](#gf-674)
+- **Used by:** [GF-699](#gf-699)
 
 <a id="gf-676"></a>
 
@@ -19788,8 +19916,9 @@ Separating target-dependent computable base permutations from magnitude-capped o
 - **Phase:** Phase 95
 - **External inputs:** Zero external arithmetic inputs; executable scheduler and star-discrepancy zeroth-observation transfer kernel-verified in Phase95Scheduler.lean; polynomial Weyl termination and Lebesgue/Fourier cap bounds proved on paper.
 - **Computation:** [verify.py](../notes/phase95/Order/verify.py)
+- **Improved by:** [GF-697](#gf-697)
 - **Uses:** [GF-684](#gf-684)
-- **Used by:** [GF-686](#gf-686) · [GF-693](#gf-693)
+- **Used by:** [GF-686](#gf-686) · [GF-693](#gf-693) · [GF-695](#gf-695) · [GF-698](#gf-698)
 
 <a id="gf-686"></a>
 
@@ -19805,7 +19934,9 @@ For any uniformly total computable array {ℒ_*k*}_{*k*≥1} of injective base l
 - **Asserts:** eventually, limit law
 - **Phase:** Phase 95
 - **Computation:** [verify.py](../notes/phase95/Order/Effective/verify.py)
+- **Improved by:** [GF-695](#gf-695)
 - **Uses:** [GF-664](#gf-664) · [GF-667](#gf-667) · [GF-676](#gf-676) · [GF-684](#gf-684) · [GF-685](#gf-685)
+- **Used by:** [GF-696](#gf-696) · [GF-697](#gf-697)
 
 <a id="gf-687"></a>
 
@@ -19843,6 +19974,65 @@ Extending GF-687 quantitatively, to countable families, and to arbitrary base or
 - **Computation:** [verify.py](../notes/phase95/Hidden/Extensions/verify.py)
 - **Improves:** [GF-676](#gf-676) · [GF-687](#gf-687)
 - **Uses:** [GF-684](#gf-684)
+
+<a id="gf-695"></a>
+
+### GF-695 · Simultaneous primitive-recursive clock separation of description cost and uniformly total clock-array witnesses
+
+**Evidence:** Lean + written deduction · **Subject:** [Computability and excluded methods](groups.md#computability-barriers)
+
+Separating unbounded from resource-bounded description cost on a single computable real: (1) using the unary-prefixed binary slot encoding 1^*m* 0 *w* *p* and executable least-unused base repair bijection (all slot codecs, collision-safe deadlines *J* < 2^{|*p*| + 2⌊log₂ *N*⌋ + 4}, and pointwise liminf transfer kernel-verified in `Phase96SlotScheduler` and `Phase96DescriptionCost`), a single computable transcendental witness *x* satisfies *C*_*x*(*N*, *ε*) = *O*_*x*(1) without a clock yet obeys liminf *C*_*x*^(*t*)(*N*, *ε*)/*N* ≥ *a*(*ε*) simultaneously across all primitive-recursive clocks *t*, all *ε* ∈ (0, 1), and all four scans, forcing super-primitive-recursive minimum time to beat *a*(*ε*); and (2) for any uniformly total computable array of clocks, one computable transcendental witness in every rational interval attains exact rate *a*(*ε*) across the entire array with computable individual onsets (compatible with `GF-688` joint tuples).
+
+**Scope.** Lean-supported paper proof backed by Phase96SlotScheduler.lean (115 source public / 143 user-visible / 367 total declarations), Phase96DescriptionCost.lean, and exact zero-float verifier notes/phase96/Resources/verify.py (362 B LF, 65,472 verified slots and 7,776 exhaustive repairs; B-review.md: ACCEPT WITH MINOR NOTES 0 Blocker / 0 Major / 3 Minor). Multitape bounded simulation and GF-686 effective diagonalization remain paper proofs.
+
+- **Lean:** [`slotRepairedOrder_master`](../NormalityChecker/Phase96SlotScheduler.lean#L880) · [`pointwise_timedDescCost_liminf_ge_of_timedMachineOrder`](../NormalityChecker/Phase96DescriptionCost.lean#L1196) · [`encodeSlot_injective`](../NormalityChecker/Phase96SlotScheduler.lean#L497) · [`slotDeadline_spec`](../NormalityChecker/Phase96SlotScheduler.lean#L507)
+- **Fully qualified:** `NormalityChecker.Phase96Cost.slotRepairedOrder_master`, `NormalityChecker.Phase96Cost.pointwise_timedDescCost_liminf_ge_of_timedMachineOrder`, `NormalityChecker.Phase96Cost.encodeSlot_injective`, `NormalityChecker.Phase96Cost.slotDeadline_spec`
+- **Proof:** [README.md](../notes/phase96/Resources/README.md) · [README.md](../notes/phase96/Formal/README.md) · [B-review.md](../reviews/phase96/B-review.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 96
+- **External inputs:** Standard multitape bounded-step primitive-recursive simulation and GF-686 effective diagonalization.
+- **Computation:** [verify.py](../notes/phase96/Resources/verify.py)
+- **Improves:** [GF-686](#gf-686)
+- **Uses:** [GF-684](#gf-684) · [GF-685](#gf-685)
+- **Used by:** [GF-696](#gf-696)
+- **Figures:** [Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates](figures.md#information-cost-tradeoff)
+
+<a id="gf-697"></a>
+
+### GF-697 · Binary polynomial-time list-to-permutation bijection, local converse, and conditional P = NP resistance barrier
+
+**Evidence:** Lean + written deduction · **Subject:** [Computability and excluded methods](groups.md#computability-barriers)
+
+Connecting binary polynomial-time search, local permutations, and complexity barriers: (1) every binary polynomial-time list generator converts into a binary polynomial-time permutation of ℤ_{≥2} with binary polynomial-time inverse, subexponential request deadlines, and inverse position at most 2(*b* − 1), backed by a stateless cutoff-bounded rank-and-selection sparse-swap bijection kernel-verified in `Phase96SlotScheduler` (with trial-tail order-to-description transfer in `Phase96DescriptionCost`); (2) conversely, short descriptions with distinct efficiently recognizable outputs induce an early-hit permutation (with efficient inversion when descriptions are efficiently recoverable); (3) conditionally, if P = NP then every polynomial-time approximable irrational admits a defeating binary polynomial-time permutation, so exhibiting one resistant polynomial-time real would imply P ≠ NP (while unconditional binary polynomial-time defeat remains Open); and (4) an every-length unary polynomial-time extension upgrades `GF-686` with a certified *N* = 16, *b* = 2^{32} precision control.
+
+**Scope.** Lean-supported paper proof backed by Phase96SlotScheduler.lean (stateless localPerm/streamLocalPerm master theorems), Phase96DescriptionCost.lean (order_to_descCost_transfer), and exact zero-float verifier notes/phase96/BinarySearch/verify.py (371 B LF; C1-review.md: ACCEPT WITH MINOR NOTES 0 Blocker / 0 Major / 3 Minor). Multitape bit-complexity accounting and conditional P = NP reductions remain paper proofs; unconditional binary polynomial-time defeat stays Open.
+
+- **Lean:** [`streamLocalPerm_master`](../NormalityChecker/Phase96SlotScheduler.lean#L1965) · [`localPerm_master`](../NormalityChecker/Phase96SlotScheduler.lean#L1351) · [`order_to_descCost_transfer`](../NormalityChecker/Phase96DescriptionCost.lean#L756)
+- **Fully qualified:** `NormalityChecker.Phase96Cost.streamLocalPerm_master`, `NormalityChecker.Phase96Cost.localPerm_master`, `NormalityChecker.Phase96Cost.order_to_descCost_transfer`
+- **Proof:** [README.md](../notes/phase96/BinarySearch/README.md) · [README.md](../notes/phase96/Formal/README.md) · [C1-review.md](../reviews/phase96/C1-review.md)
+- **Asserts:** every prefix, eventually
+- **Phase:** Phase 96
+- **External inputs:** Standard multitape polynomial-time bit-complexity accounting and conditional P = NP reduction.
+- **Computation:** [verify.py](../notes/phase96/BinarySearch/verify.py)
+- **Improves:** [GF-685](#gf-685)
+- **Uses:** [GF-686](#gf-686)
+
+<a id="gf-699"></a>
+
+### GF-699 · Critical square-root-logarithmic Fourier saturation audit at tolerance 1/2: concrete unit-c Jackson witness and method barriers
+
+**Evidence:** Written proof · **Subject:** [Computability and excluded methods](groups.md#computability-barriers)
+
+Sharpening `GF-689` at *ε* = 1/2 along the critical *β* = 1/2 Fourier envelope *T*(*H*) ≤ *O*(exp(−*c* √(log *H*))): (1) exact rational enclosures pin down *p*_*(1/2) ∈ (0.324619762202819, 0.324619762202820), *I*(1/2) ∈ (0.532297908891999, 0.532297908892000) (≈ 0.53230), and global saturation floor √(2*I*(1/2)) ∈ (1.031792526520714, 1.031792526520715) > 1; (2) a concrete global *c* = 1 Jackson singular witness (degree (254, 1022), excess 1,000,431/2,000,000 > 1/2) unconditionally achieves liminf ≤ 0.532 < *I*(1/2); (3) on the positive side, near-minimizer Fejér-smoothed majorants require Ω(log(1/*η*)) Fourier norm (Θ(log(1/*η*)) under the quadratic degree budget, contrasted with constant-degree away-from-minimizer examples), alongside fixed-degree multilinear, degree-4 Lagrange, and Wiener-dual ceilings; and (4) scoped negative barriers exclude naive unconditional mass inflation, subset-mass compression, and phase-randomized second moments, leaving finite saturation *c*_{sat,*R*}^−(1/2) < ∞ Open across all four ranges while expanded BaseRange retains full editorial clearance with zero holds.
+
+**Scope.** Paper proof backed by exact zero-float verifier notes/phase96/Saturation/verify.py (815 B LF, 1,231 lines, 21 rejected negative controls; D-review.md / D-recheck.md / D-signoff.md: PASS 0 Blocker / 0 Major / 0 Minor). Verdict OPEN_WITH_SHARPENED_BOUNDS; expanded BaseRange has zero release holds.
+
+- **Proof:** [README.md](../notes/phase96/Saturation/README.md) · [D-review.md](../reviews/phase96/D-review.md) · [D-recheck.md](../reviews/phase96/D-recheck.md) · [D-signoff.md](../reviews/phase96/D-signoff.md)
+- **Asserts:** eventually, infinitely often
+- **Phase:** Phase 96
+- **Computation:** [verify.py](../notes/phase96/Saturation/verify.py)
+- **Improves:** [GF-689](#gf-689)
+- **Uses:** [GF-674](#gf-674) · [GF-675](#gf-675)
 
 ## Manuscripts
 

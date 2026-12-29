@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-39 registered results: Kernel-verified 1, Lean-supported paper proof 13, Paper proof 25. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+42 registered results: Kernel-verified 1, Lean-supported paper proof 14, Paper proof 27. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -319,3 +319,27 @@ Along the critical exp(-c sqrt(log H)) Fourier envelope, the lower base-range ra
 In Lebesgue first-failure laws, the shared zeroth sample forces a two-component exponential mixture refuting unmixed Gumbel, bounded deletion gives Poisson and void laws, arbitrary orders keep tight windows, and prime winners have probability Θ(1/N).
 
 **Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-690) · proof: [phase95/Fluctuations](../../../notes/phase95/Fluctuations/README.md), [reviews/phase95/E-review.md](../../../reviews/phase95/E-review.md)
+
+<a id="gf-694"></a>
+
+### GF-694 · Information cost of naming a failing base: metric rates, unbounded-base Lebesgue windows, and certification bounds
+
+Under Lebesgue measure or universal square-root-logarithmic Fourier decay, naming any failing base requires plain description rate I(ε)/ln 2 almost surely, with tight Lebesgue windows and certification bounds, while every computable real needs bounded bits.
+
+**Lean-supported paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-694) · proof: [phase96/Description](../../../notes/phase96/Description/README.md), [phase96/Formal](../../../notes/phase96/Formal/README.md), [reviews/phase96/A-review.md](../../../reviews/phase96/A-review.md)
+
+<a id="gf-698"></a>
+
+### GF-698 · Shared primitive-recursive logarithmic base permutation for finite families and dual-enclosure finite search certificates
+
+Any finite family of reals with primitive-recursive rational enclosures shares one primitive-recursive base permutation with logarithmic first-failure indices across all four scans, paired with finite length-8 dual-enclosure certificates for five classical constants.
+
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-698) · proof: [phase96/NativeSources](../../../notes/phase96/NativeSources/README.md), [reviews/phase96/C2-review.md](../../../reviews/phase96/C2-review.md)
+
+<a id="gf-700"></a>
+
+### GF-700 · Prefactor-level first-failure fluctuation laws under polynomial Fourier decay and sharp sub-polynomial barriers
+
+All six natural-order first-failure distribution laws, mixed-Poisson limits, prime-winner asymptotics, and arbitrary-order tight log-rank windows transfer to every polynomial Fourier-decay measure including curved Cantor images, against sharp sub-polynomial barriers.
+
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-700) · proof: [phase96/Fluctuations](../../../notes/phase96/Fluctuations/README.md), [reviews/phase96/E-review.md](../../../reviews/phase96/E-review.md), [reviews/phase96/E-recheck.md](../../../reviews/phase96/E-recheck.md)

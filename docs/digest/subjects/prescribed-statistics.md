@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-47 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 36. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+49 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 38. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -383,3 +383,19 @@ A multi-step carry correction proves joint slope entropy 2r - O(1) (exact 2r - 4
 For either nonfair parity driver with a uniform two-sided conditional bit floor, every stationary cut limit of coupled 2-adic parity transducers has product-Haar slopes on fixed cosets with exact 2r minus 4 bits of joint entropy and independent fair remaining rows.
 
 **Paper proof** · [Phase 95](../phases-3.md#phase-95) · [statement, scope and proofs](../id/gf-676-700.md#gf-691) · proof: [phase95/Coupled](../../../notes/phase95/Coupled/README.md), [reviews/phase95/F1-review.md](../../../reviews/phase95/F1-review.md)
+
+<a id="gf-696"></a>
+
+### GF-696 · Computable absolutely normal witness with strictly intermediate clocked description rate 1/16 and continuum bounded-cost normal points
+
+One computable absolutely normal real attains the exact intermediate clocked description rate 1/16 at tolerance 1/2 under exponential clock 2 to the N across all four scans, while a continuum of noncomputable absolutely normal reals still achieve bounded unclocked cost.
+
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-676-700.md#gf-696) · proof: [phase96/Resources](../../../notes/phase96/Resources/README.md), [reviews/phase96/B-review.md](../../../reviews/phase96/B-review.md)
+
+<a id="gf-701"></a>
+
+### GF-701 · Coupled 2-adic transformations: shared-power nonzero drift, three-partner product-Haar slopes, and causal feedback entropy collapse
+
+Nonzero drift extends product-Haar coupled slope entropy to shared-power pairs and finite-family laws cover triples (3, 5, 7) and (3, 5, 15) in all four directions, whereas competing subgroups lose entropy and a past-only causal floor 1/4 collapses entropy to r plus O(1).
+
+**Paper proof** · [Phase 96](../phases-3.md#phase-96) · [statement, scope and proofs](../id/gf-701-725.md#gf-701) · proof: [phase96/Coupled](../../../notes/phase96/Coupled/README.md), [reviews/phase96/F-review.md](../../../reviews/phase96/F-review.md)

@@ -12114,6 +12114,86 @@
       "bypass_conditions": "Condition explicitly on the zeroth sample x for first-failure limits; prove global non-activity or weighted-score separation for surviving squarefree R2 and composite/large-prime R4 patterns; supply a genuine algebraic-independence theorem covering elliptic height pairings.",
       "evidence_level": "Paper proof",
       "lean_scope": "none (paper proofs with exact zero-float verifiers in Fluctuations/verify.py, Binary/verify.py, and Periods/verify.py)"
+    },
+    {
+      "id": "BA-372",
+      "kind": "barrier",
+      "label": "Clocked description-cost separation, adaptive-access limitations, and conditional P = NP binary-search resistance barrier",
+      "atlas_id": "BA-372",
+      "category": "information_limitation",
+      "registry_ids": [
+        "GF-694",
+        "GF-695",
+        "GF-696",
+        "GF-697"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Keep plain description cost of failing bases small under primitive-recursive clocks on every computable real, beat a(eps) via adaptive queries, or prove unconditional binary polynomial-time defeat/resistance for polynomial-time irrationals.",
+      "blocked_mechanism": "Conflate unbounded-clock description cost C_x with resource-bounded cost C_x^t, assume adaptive base probing compresses certification below a(eps), or expect an unconditional polynomial-time resistant witness without separating P from NP.",
+      "statement": "Separating unbounded from resource-bounded description cost and binary search: (1) while every computable irrational admits O_x(1) unbounded-clock description cost, one computable transcendental witness obeys liminf C_x^t(N, eps)/N >= I(eps)/ln 2 across every primitive-recursive clock t (Phase96SlotScheduler/Phase96DescriptionCost), and another computable absolutely normal witness achieves exact intermediate rate 1/16 at clock 2^N, whereas a continuum of noncomputable absolutely normal points have C_x = O_x(1); (2) adaptive base-testing protocols cannot compress failing-base certification below the a(eps) information rate; and (3) unconditionally exhibiting a polynomial-time approximable irrational resistant to every binary polynomial-time defeating permutation would imply P != NP (conditional P = NP yields binary polynomial-time defeat for every polynomial-time approximable irrational, leaving unconditional binary polynomial-time defeat open).",
+      "witness_or_bound": "65,472 verified binary slots 1^m 0 w p, 7,776 exhaustive least-unused repairs, and 16,786 paired contacts (notes/phase96/Resources/verify.py); half-slot and 257-bit local permutation controls plus N = 16, b = 2^32 precision control (notes/phase96/BinarySearch/verify.py); 630 audited Lean 4 declarations across Phase96SlotScheduler and Phase96DescriptionCost.",
+      "bypass_conditions": "Restrict to an explicit adequate clock or a uniformly total computable clock array (GF-695), supply a complexity-theoretic separation or non-black-box algebraic structure for binary polynomial-time defeat (GF-697), or allow non-uniform advice (GF-694).",
+      "evidence_level": "Lean-supported paper proof",
+      "lean_scope": "NormalityChecker/Phase96SlotScheduler.lean and NormalityChecker/Phase96DescriptionCost.lean (198 source public / 287 user-visible / 630 total declarations) kernel-verify the binary slot codec, least-unused repair bijection, stateless local sparse-swap permutation, finite output-set bounds, literal-winner sandwich, pointwise B1 liminf transfer, unconditional lower metric law, and A2 lower-tail union estimate; Turing-machine simulation, intermediate-rate 1/16 construction, and conditional P = NP reductions are paper proofs."
+    },
+    {
+      "id": "BA-373",
+      "kind": "barrier",
+      "label": "Critical beta = 1/2 saturation ceilings at eps = 1/2: concrete unit-c Jackson witness, near-minimizer logarithmic smoothing cost, and scoped single-base/moment barriers",
+      "atlas_id": "BA-373",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-699"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Decide whether finite critical saturation c_{sat,R}^-(1/2) < infinity holds along the beta = 1/2 Fourier envelope T(H) <= O(exp(-c sqrt(log H))).",
+      "blocked_mechanism": "Force finite-c saturation via near-minimizer Fejer-smoothed majorants, fixed-degree multilinear moments, degree-4 Lagrange relaxations, or Wiener-algebra duals; or push singular witnesses to arbitrary c via unconditional mass inflation, single-base subset-mass compression, or phase-randomized second moments.",
+      "statement": "At eps = 1/2 (p_* approx 0.32462, I(1/2) approx 0.53230, global saturation floor sqrt(2 I(1/2)) approx 1.03179 > 1), a concrete global c = 1 Jackson singular witness achieves liminf <= 0.532 < I(1/2), while finite saturation c_{sat,R}^-(1/2) < infinity remains open across all four ranges. On the positive side, near-minimizer Fejer-smoothed majorants require Omega(log(1/eta)) Fourier norm (Theta(log(1/eta)) under the quadratic degree budget, contrasted with constant-degree away-from-minimizer examples), while fixed-degree multilinear moments, degree-4 Lagrange relaxations, and Wiener-algebra duals obstruct finite-c saturation. On the negative side, naive unconditional mass inflation, single-base subset-mass compression, and phase-randomized second-moment ceilings fail to push c -> infinity (expanded BaseRange retains full editorial clearance with zero holds).",
+      "witness_or_bound": "Exact zero-float certificate (1,231 lines, 21 rejected negative controls, degree-(254, 1022) global c = 1 Jackson witness with excess 1000431/2000000 > 1/2, multilinear fd = 162, Lagrange D4 = 25089) in notes/phase96/Saturation/verify.py (815 B LF).",
+      "bypass_conditions": "Develop a non-linearizable large-deviation mechanism with genuine cross-frequency cancellation (positive direction) or a multi-base coherent phase-locked singular perturbation that remains singular at arbitrarily large c (negative direction).",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof with exact zero-float verifier notes/phase96/Saturation/verify.py)"
+    },
+    {
+      "id": "BA-374",
+      "kind": "barrier",
+      "label": "Sub-polynomial Fourier-decay barriers for first-failure fluctuation transfer: bandwidth beta > 1/2 vs. small-base beta > 1 and universal-class dyadic mixtures",
+      "atlas_id": "BA-374",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-700"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Transfer prefactor-level first-failure limiting distributions (beyond exponential rates) uniformly across the universal exp(-A sqrt(log H)) Fourier-decay class or arbitrary predetermined orders.",
+      "blocked_mechanism": "Apply top-time Fourier bandwidth truncation below beta = 1/2, untuned small-base union bounds below beta = 1, or uniform convergence across the universal sqrt(log H) Fourier class without polynomial decay sigma > 0.",
+      "statement": "While GF-700 transfers all six GF-690 natural-order first-failure distribution laws, mixed-Poisson/void limits, prime-winner Theta(1/N) and 1/(NL) asymptotics, and arbitrary-order tight log-rank windows to every polynomial Fourier-decay measure sigma > 0 (including sigma = 1/36 curved Cantor images), sharp ceilings block direct transfer along the universal exp(-A sqrt(log H)) class: (1) top-time bandwidth bounds require beta > 1/2 and untuned small-base union bounds require beta > 1 (leaving 1/2 < beta < 1 open for prefactor-level transfer); (2) a universal-class dyadic mixture measure mu_* refutes uniform-over-the-class fluctuation convergence; and (3) arbitrary-order limiting distribution laws beyond tight log-rank windows remain open.",
+      "witness_or_bound": "Exact zero-float certificate of single-shift smoothing, Vandermonde near-relation deletion, sigma = 1/36 curved-Cantor parameters, and universal-class dyadic mixture barriers in notes/phase96/Fluctuations/verify.py (3,952 B LF).",
+      "bypass_conditions": "Replace untuned small-base union bounds by multiscale small-base decorrelation for 1/2 < beta < 1, or fix an individual measure with polynomial Fourier decay sigma > 0.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof with exact zero-float verifier notes/phase96/Fluctuations/verify.py)"
+    },
+    {
+      "id": "BA-375",
+      "kind": "barrier",
+      "label": "Causal feedback entropy collapse, resonant shared-power pairs, collective subgroup deficits, and surviving binary Champernowne R2/R4 hulls",
+      "atlas_id": "BA-375",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-701",
+        "GF-702"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Maintain full coupled slope entropy under past-only conditional floors, resonant shared-power pairs, or competing subgroups; or unconditionally exclude all surviving binary Champernowne R2/R4 ties.",
+      "blocked_mechanism": "Drop the future-side conditional floor in coupled 2-adic parity drivers, ignore zero-drift resonance or multiplicative subgroup collisions in multi-partner families, or exclude proper-subgroup R2 hulls and multi-kink R4 prime powers by single-visit bounds alone.",
+      "statement": "Two structural boundaries remain after Phase 96's extensions: (1) in coupled 2-adic arithmetic transformations, although nonzero drift extends full product-Haar slope entropy to shared-power pairs such as (3,1),(-81,1) and finite-family 3-partner laws cover both (3,5,7) and (3,5,15) in all four sampling directions, resonant zero-drift shared-power pairs remain open, competing multiplicative subgroups create a genuine collective entropy deficit, and replacing the two-sided conditional floor by a past-only causal feedback floor 1/4 collapses joint slope entropy to r + O(1) (with zero individual Collatz-orbit conclusions); and (2) in binary Champernowne, although squarefree R2 active hulls obey Pw + nu_* > bits(d)/500 (excluding every full-unit one-visit hull) and R4 repeated prime powers require at least two kinks, proper-subgroup R2 hulls with long gaps and negative-to-positive drift plus composite/multi-kink R4 patterns keep global tie exclusion, uniqueness, and irrationality open (Profile v2 unaffected).",
+      "witness_or_bound": "Exact zero-float certificates for shared-power drift, 3-partner (3,5,7)/(3,5,15) product-Haar and subgroup deficit, and causal feedback collapse in notes/phase96/Coupled/verify.py (4,271 B LF), plus R2/R4 active-hull and multi-kink bounds in notes/phase96/BinaryProfile/verify.py (426 B LF).",
+      "bypass_conditions": "Enforce a two-sided conditional floor plus nonzero drift / subgroup independence for coupled transformations; prove global non-activity or weighted-score separation for surviving proper-subgroup R2 hulls and multi-kink R4 cycles in binary Champernowne.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proofs with exact zero-float verifiers in Coupled/verify.py and BinaryProfile/verify.py)"
     }
   ],
   "edges": [

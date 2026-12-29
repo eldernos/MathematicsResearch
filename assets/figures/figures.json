@@ -424,5 +424,31 @@
     "data": [
       "assets/figures/data/representation-order-cost.csv"
     ]
+  },
+  {
+    "number": 16,
+    "title": "Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates",
+    "caption": "Left: proved asymptotic normalized plain description cost lim *C*_*x*^(*t*)(*N*, 1/2)/*N* in bits per digit at *ε* = 1/2 (*a*(1/2) = *I*(1/2)/ln 2 ≈ 0.7680 bits/digit) across five regimes: typical Lebesgue and universal √(log *H*) Fourier-decay points (`GF-694`), a single computable transcendental witness under every primitive-recursive clock versus an unbounded clock (`GF-695`), a computable absolutely normal witness attaining the strictly intermediate rate 1/16 = 0.0625 at clock 2^*N* across all four scans (`GF-696`), and both computable reals and a continuum of noncomputable absolutely normal points at bounded unbounded-clock cost *O*_*x*(1) (`GF-694`, `GF-696`). Right: exact certified *N* = 8, *ε* = 1/2 stage-3 dual-enclosure search diagnostics for five classical constants (√2, φ, π, ln 2, *e*) from `notes/phase96/NativeSources/expected.txt` (`GF-698`), comparing exact failing base *b* against guided candidate count and denominator bit length. Finite certificates establish only the stated *N* = 8 searches and prove no fixed-base normality or asymptotic limit.",
+    "alt": "A two-panel scientific diagram. The left panel compares proved asymptotic plain description-cost rates in bits per digit at tolerance 1/2 across five regimes: typical Lebesgue and universal Fourier-decay points at 0.7680 bits per digit, a computable witness under every primitive-recursive clock with lower limit at least 0.7680 versus 0 without a clock, a computable absolutely normal witness at exact intermediate rate 1/16 (0.0625) under clock 2^N, any computable real without a clock at 0, and a continuum of noncomputable absolutely normal points without a clock at 0. The right panel plots exact certified N = 8, tolerance 1/2 search results for sqrt(2), phi, pi, ln 2, and e on a logarithmic axis, contrasting guided candidate counts (712 to 2754) with exact failing bases (1075 to 4764) and reporting certified star-discrepancy lower bounds (0.550 to 0.734) and enclosure denominator bit lengths (99 to 902 bits).",
+    "provenance": "exact",
+    "results": [
+      "GF-694",
+      "GF-695",
+      "GF-696",
+      "GF-698"
+    ],
+    "sources": [
+      "notes/phase96/Description/README.md",
+      "notes/phase96/Resources/README.md",
+      "notes/phase96/NativeSources/expected.txt"
+    ],
+    "slug": "information-cost-tradeoff",
+    "light": "assets/figures/information-cost-tradeoff-light.svg",
+    "dark": "assets/figures/information-cost-tradeoff-dark.svg",
+    "pdf": "assets/figures/pdf/information-cost-tradeoff.pdf",
+    "script": "scripts/figures/fig_information_cost_tradeoff.py",
+    "data": [
+      "assets/figures/data/information-cost-tradeoff.csv"
+    ]
   }
 ]

@@ -21,6 +21,7 @@ Each figure is generated, together with its data, by a standard-library Python s
 13. [Instantaneous and horizon-bounded base ranges against the metric rate exp(I(1/4) N)](#base-range-growth)
 14. [Fourier-decay threshold for the base-range law and exact finite first-failure data](#fourier-decay-phase-diagram)
 15. [Representation order, trial index vs. base magnitude, and hidden triple dependence](#representation-order-cost)
+16. [Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates](#information-cost-tradeoff)
 
 <a id="stoneham-square-lattice"></a>
 
@@ -319,5 +320,25 @@ Results: [GF-684](results.md#gf-684) · [GF-685](results.md#gf-685) · [GF-687](
 <summary>Text description</summary>
 
 A two-panel scientific diagram. The left panel plots exact N = 8, eps = 1/2 extreme first failures on a logarithmic horizontal axis for five inputs (grid0, grid1, sqrt(2), pi, ln 2) comparing trial rank J (filled circles) against actual failing base b_J (hollow squares) across natural, primes, powers, and mixed orders, with right-hand bit-cost labels for the peak power tried. The right panel shows the subset lattice of exponents {1, 2, 3} for f(t) = t + t^2 + t^3: all three singletons and all three pairs are shaded aqua for exact box rate I(eps), while the top triple {1, 2, 3} is shaded orange for the omitted base-3 box of volume 1/729 and star discrepancy at least 1/1458.
+
+</details>
+
+<a id="information-cost-tradeoff"></a>
+
+## Figure 16. Plain description-cost regimes at ε = 1/2 and exact N = 8 native-source search certificates
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/figures/information-cost-tradeoff-dark.svg">
+  <img src="../assets/figures/information-cost-tradeoff-light.svg" alt="A two-panel scientific diagram. The left panel compares proved asymptotic plain description-cost rates in bits per digit at tolerance 1/2 across five regimes: typical Lebesgue and universal Fourier-decay points at 0.7680 bits per digit, a computable witness under every primitive-recursive clock with lower limit at least 0.7680 versus 0 without a clock, a computable absolutely normal witness at exact intermediate rate 1/16 (0.0625) under clock 2^N, any computable real without a clock at 0, and a continuum of noncomputable absolutely normal points without a clock at 0. The right panel plots exact certified N = 8, tolerance 1/2 search results for sqrt(2), phi, pi, ln 2, and e on a logarithmic axis, contrasting guided candidate counts (712 to 2754) with exact failing bases (1075 to 4764) and reporting certified star-discrepancy lower bounds (0.550 to 0.734) and enclosure denominator bit lengths (99 to 902 bits).">
+</picture>
+
+**Exact finite computation.** Left: proved asymptotic normalized plain description cost lim *C*_*x*^(*t*)(*N*, 1/2)/*N* in bits per digit at *ε* = 1/2 (*a*(1/2) = *I*(1/2)/ln 2 ≈ 0.7680 bits/digit) across five regimes: typical Lebesgue and universal √(log *H*) Fourier-decay points (`GF-694`), a single computable transcendental witness under every primitive-recursive clock versus an unbounded clock (`GF-695`), a computable absolutely normal witness attaining the strictly intermediate rate 1/16 = 0.0625 at clock 2^*N* across all four scans (`GF-696`), and both computable reals and a continuum of noncomputable absolutely normal points at bounded unbounded-clock cost *O*_*x*(1) (`GF-694`, `GF-696`). Right: exact certified *N* = 8, *ε* = 1/2 stage-3 dual-enclosure search diagnostics for five classical constants (√2, φ, π, ln 2, *e*) from `notes/phase96/NativeSources/expected.txt` (`GF-698`), comparing exact failing base *b* against guided candidate count and denominator bit length. Finite certificates establish only the stated *N* = 8 searches and prove no fixed-base normality or asymptotic limit.
+
+Results: [GF-694](results.md#gf-694) · [GF-695](results.md#gf-695) · [GF-696](results.md#gf-696) · [GF-698](results.md#gf-698) · Files: [light SVG](../assets/figures/information-cost-tradeoff-light.svg) · [dark SVG](../assets/figures/information-cost-tradeoff-dark.svg) · [PDF](../assets/figures/pdf/information-cost-tradeoff.pdf) · [generator](../scripts/figures/fig_information_cost_tradeoff.py) · [information-cost-tradeoff.csv](../assets/figures/data/information-cost-tradeoff.csv)
+
+<details>
+<summary>Text description</summary>
+
+A two-panel scientific diagram. The left panel compares proved asymptotic plain description-cost rates in bits per digit at tolerance 1/2 across five regimes: typical Lebesgue and universal Fourier-decay points at 0.7680 bits per digit, a computable witness under every primitive-recursive clock with lower limit at least 0.7680 versus 0 without a clock, a computable absolutely normal witness at exact intermediate rate 1/16 (0.0625) under clock 2^N, any computable real without a clock at 0, and a continuum of noncomputable absolutely normal points without a clock at 0. The right panel plots exact certified N = 8, tolerance 1/2 search results for sqrt(2), phi, pi, ln 2, and e on a logarithmic axis, contrasting guided candidate counts (712 to 2754) with exact failing bases (1075 to 4764) and reporting certified star-discrepancy lower bounds (0.550 to 0.734) and enclosure denominator bit lengths (99 to 902 bits).
 
 </details>
