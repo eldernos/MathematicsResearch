@@ -1,0 +1,43 @@
+9 -> 3 n=8 paths=65536 mass=16777216 Z=0 prefix masses=[6291456, 3932160, 3538944, 3207168, 2889216, 2647296, 2462400, 2311983]
+inverse trace sha256 5593cb855f7d95bc7f923491a6d86c47258c3cf589534e387458a3d015d12bc1
+rejected discarded carry bit
+rejected frozen exponent
+9 -> 3 mod8 starts=32 min unequal counts=2 of 8
+3 -> -3 mod8 starts=32 min unequal counts=2 of 8
+3 -> 5 mod8 starts=32 min unequal counts=2 of 8
+synthetic -3 delayed argument identities=3072
+L 3,5 r=5..16 [4, 6, 6, 6, 12, 22, 22, 44, 82, 82, 82, 164]
+L 3,7 r=5..16 [4, 6, 12, 12, 14, 20, 20, 20, 40, 80, 130, 252]
+L 5,7 r=5..16 [4, 4, 8, 14, 14, 14, 28, 56, 66, 66, 132, 132]
+L 3,15 r=5..16 [2, 4, 8, 8, 16, 22, 24, 46, 46, 92, 130, 130]
+L 5,15 r=5..16 [2, 4, 8, 8, 16, 24, 24, 48, 94, 94, 136, 270]
+L 5,-3 r=5..16 [3, 3, 3, 6, 11, 11, 22, 41, 41, 41, 82, 164]
+L 3,-3 r=5..16 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+L 9,3 r=5..16 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+rejected long resonant return
+(3, 5, 7) r=5 orders=(8, 8, 4) single kernels=[32, 32, 64, 16, 16, 16]
+phase index=4 locked=64 pair laws=full lifts=4
+(3, 5, 7) r=6 orders=(16, 16, 8) single kernels=[128, 128, 256, 64, 64, 64]
+phase index=8 locked=256 pair laws=full lifts=4
+(3, 5, 7) r=7 orders=(32, 32, 16) single kernels=[512, 512, 1024, 256, 256, 256]
+phase index=16 locked=1024 pair laws=full lifts=4
+(3, 5, 15) r=5 orders=(8, 8, 2) single kernels=[16, 16, 64, 8, 8, 8]
+phase index=2 locked=64 pair laws=full lifts=4
+(3, 5, 15) r=6 orders=(16, 16, 4) single kernels=[64, 64, 256, 32, 32, 32]
+phase index=4 locked=256 pair laws=full lifts=4
+(3, 5, 15) r=7 orders=(32, 32, 8) single kernels=[256, 256, 1024, 128, 128, 128]
+phase index=8 locked=1024 pair laws=full lifts=4
+rejected shifted kernel
+rejected pairs imply product
+rejected free projection
+(5, 3, -3) r=5 orders=(8, 8, 8) single kernels=[64, 64, 64, 32, 64, 32]
+(5, 3, -3) r=6 orders=(16, 16, 16) single kernels=[256, 256, 256, 128, 256, 128]
+(5, 3, -3) r=7 orders=(32, 32, 32) single kernels=[1024, 1024, 1024, 512, 1024, 512]
+(9, 3) r=5 orders=(4, 8) single kernels=[8, 4, 4]
+(9, 3) r=6 orders=(8, 16) single kernels=[16, 8, 8]
+(9, 3) r=7 orders=(16, 32) single kernels=[32, 16, 16]
+feedback n=12 mass=16777216 move mass=95578160 jumps=4
+rejected crossing flux
+feedback r=5 difference kernel=8 diagonal ratio image=4 kernel=2
+feedback r=6 difference kernel=16 diagonal ratio image=8 kernel=2
+feedback r=7 difference kernel=32 diagonal ratio image=16 kernel=2
