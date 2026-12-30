@@ -1,0 +1,169 @@
+PHASE 99 TRACK G1 PRIORITY HISTORICAL LEAN+PAPER CENSUS
+REGISTRY_TOTAL=1020
+STATUS_LEAN=179
+STATUS_LEAN_PLUS_PAPER=225
+STATUS_PAPER=593
+STATUS_COMPUTATION=23
+MIXED_PRE93=223
+MIXED_PHASE_93_97=2 (GF-674,GF-684)
+MIXED_PHASE_98_PLUS=0
+LEAN_DECLARATION_LOCATORS_VERIFIED=2346
+PROOF_FILES_VERIFIED=1081
+PUBLIC_PREPRINTS_VERIFIED=20
+SOURCE_FINGERPRINTS_LF_SHA256:
+  docs/data/declarations.json=b6b3db7f87ae6827
+  docs/data/phases.toml=d24c3ac9f84eb636
+  docs/principal-results.md=90d45a26c69dc4da
+  papers/alphaxiv-records.toml=0351064e49cfc6fc
+  docs/data/public-preprints.toml=7feaf90b63621295
+PRIORITY_SET_INTERSECTION:
+  PRINCIPAL_RESULTS_LITERAL=56
+  PRINCIPAL_RESULTS_RANGE_INTERIOR=19
+  PRINCIPAL_RESULTS_INDIRECT=4
+  PRINCIPAL_RESULTS_TOTAL=79
+  PUBLIC_PREPRINTS_PRE93_MIXED=37
+  PRIORITY_PRE93_EXACT=114
+  RETAINED_93_97_EXACT=2
+  AUDITED_TOTAL_EXACT=116
+  REMAINDER_PRE93_UNASSESSED=109
+  REJECTED_FALSE_POSITIVES=GF-48,GF-56,GF-93,GF-132,GF-581
+READER_A_VERDICT_COUNTS:
+  RETAIN_LEAN_PLUS_PAPER=29 (pre93=27, phase93_97=2)
+  NARROW_WORDING=4
+  DOWNGRADE_TO_PAPER_PRESERVE_LEAN=83
+  UPGRADE_TO_LEAN=0
+  HOLD=0
+PRIORITY_PRE93_IDS:
+  AC-11,CC-02,CC-46,CC-48,CC-49,CC-88,GF-03,GF-04,GF-05,GF-06,GF-10,GF-12,GF-13,GF-14,GF-16,GF-17,GF-19,GF-20,GF-23,GF-24,GF-26,GF-28,GF-29,GF-30,GF-31,GF-32,GF-33,GF-35,GF-85,GF-96,GF-102,GF-106,GF-110,GF-113,GF-116,GF-117,GF-118,GF-122,GF-131,GF-134,GF-229,GF-231,GF-232,GF-233,GF-235,GF-236,GF-304,GF-305,GF-306,GF-307,GF-308,GF-309,GF-310,GF-311,GF-312,GF-314,GF-316,GF-318,GF-319,GF-322,GF-324,GF-325,GF-326,GF-337,GF-341,GF-342,GF-347,GF-348,GF-351,GF-353,GF-357,GF-364,GF-365,GF-366,GF-370,GF-379,GF-385,GF-389,GF-495,GF-496,GF-497,GF-501,GF-505,GF-506,GF-512,GF-524,GF-530,GF-542,GF-590,GF-595,GF-600,GF-622,GF-632,GF-651,GF-657,LS-23,LS-24,LS-25,LS-26,LS-28,LS-29,LS-30,LS-31,LS-32,OP-08,ST-18,ST-21,ST-24,ST-28,ST-30,ST-31,ST-32,ST-33,ST-35
+RETAINED_93_97_IDS:
+  GF-674,GF-684
+REMAINDER_PRE93_UNASSESSED_IDS:
+  AC-10,CC-14,CC-16,CC-17,CC-24,CC-25,CC-29,CC-30,CC-35,CC-42,CC-44,CC-45,CC-72,CC-73,DS-07,GF-07,GF-18,GF-36,GF-37,GF-39,GF-44,GF-48,GF-49,GF-50,GF-56,GF-59,GF-61,GF-62,GF-71,GF-73,GF-82,GF-93,GF-103,GF-112,GF-132,GF-140,GF-157,GF-160,GF-176,GF-177,GF-181,GF-188,GF-190,GF-192,GF-193,GF-198,GF-199,GF-200,GF-203,GF-205,GF-208,GF-209,GF-214,GF-216,GF-217,GF-220,GF-222,GF-224,GF-442,GF-448,GF-449,GF-451,GF-452,GF-457,GF-458,GF-461,GF-462,GF-466,GF-469,GF-470,GF-474,GF-476,GF-477,GF-478,GF-482,GF-483,GF-488,GF-489,GF-490,GF-494,GF-500,GF-502,GF-507,GF-511,GF-518,GF-519,GF-525,GF-526,GF-529,GF-536,GF-543,GF-549,GF-557,GF-558,GF-559,GF-581,GF-589,GF-591,GF-593,GF-596,GF-601,GF-602,GF-604,LS-33,LS-34,LS-35,LS-38,ST-27,ST-29
+AUDITED_116_LOCATORS:
+  AC-11	phase=17	verdict=NARROW_wording	reg=docs/registry/AC.toml:310	lean=NormalityChecker/ComputableNormalityUndecidability.lean:468(n=8)
+  CC-02	phase=10	verdict=RETAIN_lean+paper	reg=docs/registry/CC.toml:54	lean=NormalityChecker/DyadicRelations.lean:94(n=4)
+  CC-46	phase=16	verdict=DOWNGRADE_to_paper	reg=docs/registry/CC.toml:1143	lean=NormalityChecker/WeightedLambertIdentities.lean:166(n=2)
+  CC-48	phase=17	verdict=DOWNGRADE_to_paper	reg=docs/registry/CC.toml:1185	lean=NormalityChecker/Phase17DiscrepancyBounds.lean:98(n=4)
+  CC-49	phase=17	verdict=DOWNGRADE_to_paper	reg=docs/registry/CC.toml:1228	lean=NormalityChecker/Phase17DiscrepancyBounds.lean:375(n=2)
+  CC-88	phase=88	verdict=DOWNGRADE_to_paper	reg=docs/registry/CC.toml:1875	lean=NormalityChecker/Phase88DiscrepancyRate.lean:20(n=1)
+  GF-03	phase=20	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:42	lean=NormalityChecker/EulerPentagonal.lean:301(n=4)
+  GF-04	phase=20	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:64	lean=NormalityChecker/EulerPentagonal.lean:464(n=5)
+  GF-05	phase=20	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:87	lean=NormalityChecker/CoefficientTransfer.lean:686(n=3)
+  GF-06	phase=20	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:108	lean=NormalityChecker/CoefficientTransfer.lean:434(n=2)
+  GF-10	phase=20	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:180	lean=NormalityChecker/ProtectedPole.lean:347(n=4)
+  GF-12	phase=21	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:220	lean=NormalityChecker/RadixWidthLaw.lean:69(n=6)
+  GF-13	phase=21	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:245	lean=NormalityChecker/GeneralMassTransfer.lean:253(n=8)
+  GF-14	phase=21	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:272	lean=NormalityChecker/PowerSumPeeling.lean:79(n=7)
+  GF-16	phase=21	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:314	lean=NormalityChecker/NormalReciprocalCore.lean:74(n=5)
+  GF-17	phase=21	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:337	lean=NormalityChecker/DerivativeTransfer.lean:96(n=8)
+  GF-19	phase=22	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:387	lean=NormalityChecker/SimpleNormalityKernel.lean:640(n=12)
+  GF-20	phase=22	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:417	lean=NormalityChecker/Phase22Cores.lean:228(n=9)
+  GF-23	phase=22	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:477	lean=NormalityChecker/RadixPowerTower.lean:347(n=7)
+  GF-24	phase=22	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:503	lean=NormalityChecker/Phase22Cores.lean:888(n=4)
+  GF-26	phase=22	verdict=NARROW_wording	reg=docs/registry/GF.toml:542	lean=NormalityChecker/RadixPowerTower.lean:1209(n=5)
+  GF-28	phase=22	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:583	lean=NormalityChecker/Phase22Cores.lean:1052(n=7)
+  GF-29	phase=23	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:610	lean=NormalityChecker/HigherOrderTower.lean:522(n=8)
+  GF-30	phase=23	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:638	lean=NormalityChecker/Phase23Cores.lean:921(n=1)
+  GF-31	phase=23	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:657	lean=NormalityChecker/Phase23Cores.lean:387(n=4)
+  GF-32	phase=23	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:679	lean=NormalityChecker/Phase23Cores.lean:520(n=7)
+  GF-33	phase=23	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:704	lean=NormalityChecker/Phase23Cores.lean:220(n=2)
+  GF-35	phase=23	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:740	lean=NormalityChecker/Phase23Cores.lean:845(n=6)
+  GF-85	phase=30	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:1816	lean=NormalityChecker/ConvergenceRuns.lean:177(n=5)
+  GF-96	phase=31	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:1990	lean=NormalityChecker/InnovationInformation.lean:1072(n=3)
+  GF-102	phase=31	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2087	lean=NormalityChecker/CapTwoJointWeyl.lean:32(n=3)
+  GF-106	phase=31	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2155	lean=NormalityChecker/LambertTransitionWindows.lean:574(n=2)
+  GF-110	phase=32	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2219	lean=NormalityChecker/InnovationInformation.lean:1111(n=2)
+  GF-113	phase=32	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2268	lean=NormalityChecker/LambertTransitionWindows.lean:598(n=3)
+  GF-116	phase=33	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2318	lean=NormalityChecker/LambertTransitionWindows.lean:656(n=1)
+  GF-117	phase=33	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2336	lean=NormalityChecker/LambertTransitionWindows.lean:656(n=1)
+  GF-118	phase=33	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2353	lean=NormalityChecker/BinaryDiscrepancy.lean:340(n=1)
+  GF-122	phase=33	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:2421	lean=NormalityChecker/InnovationInformation.lean:1153(n=1)
+  GF-131	phase=34	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2566	lean=NormalityChecker/PositivePowerRadix.lean:52(n=4)
+  GF-134	phase=34	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:2618	lean=NormalityChecker/PositivePowerRadix.lean:52(n=1)
+  GF-229	phase=40	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:4220	lean=NormalityChecker/JointArithmeticFrontiers.lean:312(n=4)
+  GF-231	phase=40	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:4254	lean=NormalityChecker/JointArithmeticFrontiers.lean:87(n=7)
+  GF-232	phase=40	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:4272	lean=NormalityChecker/JointArithmeticFrontiers.lean:1390(n=5)
+  GF-233	phase=40	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:4291	lean=NormalityChecker/JointArithmeticFrontiers.lean:407(n=6)
+  GF-235	phase=40	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:4325	lean=NormalityChecker/JointArithmeticFrontiers.lean:245(n=5)
+  GF-236	phase=40	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:4342	lean=NormalityChecker/JointArithmeticFrontiers.lean:706(n=4)
+  GF-304	phase=44	verdict=NARROW_wording	reg=docs/registry/GF.toml:5958	lean=NormalityChecker/ArithmeticBalance.lean:878(n=3)
+  GF-305	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:5972	lean=NormalityChecker/ArithmeticBalance.lean:541(n=3)
+  GF-306	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:5987	lean=NormalityChecker/ArithmeticBalance.lean:442(n=5)
+  GF-307	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6002	lean=NormalityChecker/ArithmeticBalance.lean:329(n=8)
+  GF-308	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6016	lean=NormalityChecker/ArithmeticBalance.lean:477(n=1)
+  GF-309	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6031	lean=NormalityChecker/ArithmeticBalance.lean:947(n=3)
+  GF-310	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6046	lean=NormalityChecker/ArithmeticBalance.lean:1110(n=4)
+  GF-311	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6061	lean=NormalityChecker/ArithmeticBalance.lean:902(n=1)
+  GF-312	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6075	lean=NormalityChecker/ArithmeticBalance.lean:598(n=7)
+  GF-314	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6103	lean=NormalityChecker/ArithmeticBalance.lean:823(n=3)
+  GF-316	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6133	lean=NormalityChecker/ArithmeticBalance.lean:1413(n=2)
+  GF-318	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6160	lean=NormalityChecker/ArithmeticBalance.lean:1473(n=2)
+  GF-319	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6176	lean=NormalityChecker/ArithmeticBalance.lean:1430(n=2)
+  GF-322	phase=44	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6222	lean=NormalityChecker/DigitRecurrenceConsolidation.lean:172(n=2)
+  GF-324	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6251	lean=NormalityChecker/ArithmeticBalance.lean:1087(n=1)
+  GF-325	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6266	lean=NormalityChecker/ArithmeticBalance.lean:1040(n=2)
+  GF-326	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6281	lean=NormalityChecker/ArithmeticBalance.lean:1077(n=1)
+  GF-337	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6437	lean=NormalityChecker/ArithmeticBalance.lean:1384(n=2)
+  GF-341	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6495	lean=NormalityChecker/ArithmeticBalance.lean:1216(n=3)
+  GF-342	phase=44	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6510	lean=NormalityChecker/ArithmeticBalance.lean:1280(n=3)
+  GF-347	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6583	lean=NormalityChecker/DiscoveryIntegration.lean:26(n=2)
+  GF-348	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6598	lean=NormalityChecker/DiscoveryIntegration.lean:101(n=1)
+  GF-351	phase=45	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6644	lean=NormalityChecker/DiscoveryIntegration.lean:179(n=7)
+  GF-353	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6673	lean=NormalityChecker/DiscoveryIntegration.lean:402(n=5)
+  GF-357	phase=45	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6731	lean=NormalityChecker/DiscoveryIntegration.lean:622(n=3)
+  GF-364	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6835	lean=NormalityChecker/DigitRecurrenceConsolidation.lean:1062(n=10)
+  GF-365	phase=45	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6852	lean=NormalityChecker/CrossRadixStoneham.lean:897(n=16)
+  GF-366	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:6868	lean=NormalityChecker/DiscoveryIntegration.lean:1328(n=6)
+  GF-370	phase=45	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:6925	lean=NormalityChecker/DiscoveryIntegration.lean:1493(n=4)
+  GF-379	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:7051	lean=NormalityChecker/DiscoveryIntegration.lean:1103(n=8)
+  GF-385	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:7138	lean=NormalityChecker/DiscoveryIntegration.lean:1075(n=1)
+  GF-389	phase=45	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:7197	lean=NormalityChecker/DiscoveryIntegration.lean:1646(n=4)
+  GF-495	phase=55	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:9068	lean=NormalityChecker/Phase55ClassicalRecurrence.lean:88(n=4)
+  GF-496	phase=55	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:9090	lean=NormalityChecker/Phase55ClassicalRecurrence.lean:770(n=11)
+  GF-497	phase=55	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:9121	lean=NormalityChecker/Phase55ClassicalRecurrence.lean:593(n=2)
+  GF-501	phase=56	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:9212	lean=NormalityChecker/Phase56ClassicalRecurrence.lean:917(n=3)
+  GF-505	phase=56	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:9295	lean=NormalityChecker/Phase56ClassicalRecurrence.lean:742(n=2)
+  GF-506	phase=57	verdict=NARROW_wording	reg=docs/registry/GF.toml:9316	lean=NormalityChecker/Phase57QuadraticFamily.lean:70(n=37)
+  GF-512	phase=58	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:9487	lean=NormalityChecker/Phase58AllRadixQuadratic.lean:241(n=41)
+  GF-524	phase=60	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:9831	lean=NormalityChecker/Phase60AllRadixDiscrepancy.lean:44(n=34)
+  GF-530	phase=61	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:9999	lean=NormalityChecker/Phase61DiscrepancySharpness.lean:223(n=2)
+  GF-542	phase=63	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:10242	lean=NormalityChecker/Phase63QuadraticOvershoot.lean:298(n=14)
+  GF-590	phase=78	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:11168	lean=NormalityChecker/Phase78PrimeBlocks.lean:99(n=5)
+  GF-595	phase=80	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:11251	lean=NormalityChecker/Phase80PrimeOrder.lean:64(n=5)
+  GF-600	phase=81	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:11337	lean=NormalityChecker/Phase80PrimeOrder.lean:64(n=5)
+  GF-622	phase=87	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:11711	lean=NormalityChecker/Phase87ReciprocalPrimes.lean:125(n=5)
+  GF-632	phase=89	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:11871	lean=NormalityChecker/Phase89SparseDistance.lean:229(n=1)
+  GF-651	phase=91	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:12181	lean=NormalityChecker/Phase91CollatzCut.lean:134(n=6)
+  GF-657	phase=92	verdict=DOWNGRADE_to_paper	reg=docs/registry/GF.toml:12282	lean=NormalityChecker/Phase92Converse.lean:27(n=3)
+  GF-674	phase=94	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:12569	lean=NormalityChecker/Phase94FourierLower.lean:195(n=13)
+  GF-684	phase=95	verdict=RETAIN_lean+paper	reg=docs/registry/GF.toml:12751	lean=NormalityChecker/Phase95OrderIndex.lean:637(n=10)
+  LS-23	phase=79	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:518	lean=NormalityChecker/Phase79GridRuns.lean:44(n=8)
+  LS-24	phase=79	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:536	lean=NormalityChecker/Phase79GridRuns.lean:129(n=8)
+  LS-25	phase=80	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:554	lean=NormalityChecker/Phase80SelectorWindow.lean:48(n=8)
+  LS-26	phase=80	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:572	lean=NormalityChecker/Phase80SelectorWindow.lean:422(n=5)
+  LS-28	phase=81	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:607	lean=NormalityChecker/Phase81BlockPartitions.lean:451(n=4)
+  LS-29	phase=81	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:625	lean=NormalityChecker/Phase81BlockPartitions.lean:54(n=11)
+  LS-30	phase=82	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:644	lean=NormalityChecker/Phase82Extensions.lean:76(n=5)
+  LS-31	phase=82	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:662	lean=NormalityChecker/Phase82MovingWindow.lean:832(n=9)
+  LS-32	phase=82	verdict=DOWNGRADE_to_paper	reg=docs/registry/LS.toml:680	lean=NormalityChecker/Phase82Extensions.lean:308(n=6)
+  OP-08	phase=19	verdict=RETAIN_lean+paper	reg=docs/registry/OP.toml:99	lean=NormalityChecker/SurvivingGrid.lean:43(n=4)
+  ST-18	phase=13	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:494	lean=NormalityChecker/QuantitativeStonehamDiscrepancy.lean:204(n=4)
+  ST-21	phase=14	verdict=RETAIN_lean+paper	reg=docs/registry/ST.toml:592	lean=NormalityChecker/QuadraticPlateauSpectrum.lean:167(n=2)
+  ST-24	phase=14	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:664	lean=NormalityChecker/DyadicQuartic.lean:42(n=2)
+  ST-28	phase=14	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:777	lean=NormalityChecker/QuantitativeStonehamSupport.lean:49(n=4)
+  ST-30	phase=16	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:834	lean=NormalityChecker/Phase16StonehamBounds.lean:126(n=3)
+  ST-31	phase=16	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:859	lean=NormalityChecker/DyadicQuartic.lean:42(n=2)
+  ST-32	phase=16	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:885	lean=NormalityChecker/Phase16StonehamBounds.lean:232(n=3)
+  ST-33	phase=17	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:915	lean=NormalityChecker/Phase17DiscrepancyBounds.lean:311(n=4)
+  ST-35	phase=17	verdict=DOWNGRADE_to_paper	reg=docs/registry/ST.toml:968	lean=NormalityChecker/Phase17DiscrepancyBounds.lean:184(n=2)
+MUTATION_SELF_TESTS:
+  PASS control_1_wrong_status_count
+  PASS control_2_missing_lean_declaration
+  PASS control_3_stale_lean_line_locator
+  PASS control_4_dropped_range_expansion
+  PASS control_5_unassessed_remainder_marked_cleared
+  PASS control_6_rejected_false_positive_included
+  PASS control_7_cc27_finite_only_overclaim
+  PASS control_8_missing_phase98_headline_closure
+SELF_TESTS_PASSED=8
+STATUS=OK
