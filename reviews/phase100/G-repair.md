@@ -48,3 +48,10 @@ The [final review](G-final.md) found that the integrated evidence decisions had 
 - [retrospective-100.md](../../docs/retrospective/retrospective-100.md) · `db732daafc3fd0e03d88c6b75547025f46d3079c50abfeee77c4fdc3a6d435ea`
 - [index.html](../../docs/retrospective/index.html) · `268f79147fd918734272cbbe308f77785fa919e24c4e5f62b8ac8f818cbf849f`
 - [retrospective-100.pdf](../../docs/retrospective/retrospective-100.pdf) · `315893d335f227fd2b4b4a6d64be2bcb9d5c5b35be744de0a570a54d80040aa5`
+
+### Site-wide review notice
+
+The first lock run showed that the standalone HTML lacked the exact cross-model review notice required of every site index. The generator now states the role of Lean separately. The Markdown and the source archive remain unchanged. The current standalone files have SHA-256 digests as follows.
+
+- index.html · `bfab0583e0fa69b00732b217482ece6d6aa19765cd22fb328776132fee78d967`
+- retrospective-100.pdf · `460822518b0a357a2a7bb520596fa87332ad3cff96123dcac9f7c3195e006e22`

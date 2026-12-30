@@ -1174,7 +1174,7 @@ def build_html_document(
         '<a href="retrospective-100.pdf">Print PDF</a> · </span>'
         f'Opening baseline: <code>{BASELINE_PIN_SHA}</code> · Source snapshot: <code>{LINK_PIN_SHA}</code> · '
         f'Source SHA-256 prefix: <code>{md_sha_short}</code> · Dated 30 December 2026.</p>\n'
-        "      <p>Standing disclaimers: finite checks cover tested inputs only; Lean 4 kernel checking and cross-model review are not independent human peer review; AI Track screening is not peer review.</p>\n"
+        "      <p>Finite checks cover only the tested inputs. Lean checks formal proofs, and cross-model review is not independent human peer review. AI Track screening is not peer review.</p>\n"
         "    </div>\n"
         "  </footer>\n"
         "</body>\n"
