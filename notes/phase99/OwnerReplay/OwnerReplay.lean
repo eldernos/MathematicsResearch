@@ -1,0 +1,305 @@
+import NormalityChecker.Phase98UpperTest
+import NormalityChecker.Phase98HeadlineClosures
+import NormalityChecker.Phase99PrintClosure
+import NormalityChecker.Phase98QuadraticTrace
+import NormalityChecker.Phase99StrictHalf
+import NormalityChecker.Phase99WeylSteering
+import NormalityChecker.Phase99MixedTraces
+import NormalityChecker.Phase99OppositeNorms
+import NormalityChecker.Phase92FieldTheorem
+import NormalityChecker.Phase65JointDigits
+import Lean
+
+/-! Standalone consumer. Each replay elaborates an independent proposition and
+proves equality by reflexivity with the type inferred from the entire proof.
+The helper predicates below factor repeated formulas on the consumer side. -/
+set_option autoImplicit false
+namespace OwnerReplay
+
+def statementOf {P : Prop} (_ : P) : Prop := P
+
+open Lean in
+def audit (id : String) (n : Name) : Elab.Command.CommandElabM Unit := do
+  let env ← getEnv
+  let some (.thmInfo _) := env.find? n | throwError "Expected theorem {n}"
+  let axioms ← collectAxioms n
+  for a in axioms do
+    unless [``propext, ``Classical.choice, ``Quot.sound].contains a do
+      throwError "Unauthorized axiom {a} in {n}"
+  let some idx := env.getModuleIdxFor? n | throwError "No source module for {n}"
+  let some loc ← findDeclarationRanges? n | throwError "No source range for {n}"
+  let record := Json.mkObj [("id", toJson id), ("lean_declaration", toJson n.toString),
+    ("module", toJson env.header.moduleNames[idx.toNat]!.toString),
+    ("line", toJson loc.selectionRange.pos.line), ("axioms", toJson (axioms.map Name.toString))]
+  IO.println ("CLAIM " ++ record.compress)
+
+macro "replay " id:str target:ident " : " claim:term : command => `(
+  example : statementOf (@$target) = ($claim : Prop) := rfl
+  run_cmd audit $id $(Lean.quote target.getId)
+)
+
+open Lean in
+run_cmd do
+  for mod in (← getEnv).header.moduleNames do
+    if `NormalityChecker |>.isPrefixOf mod then IO.println s!"MODULE {mod}"
+
+open NormalityChecker Filter MeasureTheory
+open scoped Topology ENNReal
+open Phase93Range Phase94Fourier Phase95Order Phase96Cost Phase97Depth Phase99PrintClosure
+
+def decay (μ : Measure ℝ) : Prop :=
+  ∀ A : ℝ, 0 < A → ∃ H : ℝ, 1 ≤ H ∧ ∀ h : ℤ, H ≤ |(h : ℝ)| →
+    ‖Phase94Fourier.fourierCoeff μ h‖ ≤ Real.exp (-A * Real.sqrt (Real.log |(h : ℝ)|))
+
+def full (μ : Measure ℝ) (P : ℝ → Prop) : Prop :=
+  ∃ Ω : Set ℝ, MeasurableSet Ω ∧ μ Ω = 1 ∧ ∀ x ∈ Ω, AbsoluteNormal x ∧ P x
+
+def rate (ε : ℝ) (R : ℕ → ℕ∞) : Prop :=
+  Tendsto (scaledLogRange R) atTop (𝓝 (bernoulliRateI ε : EReal))
+
+def cost (ε : ℝ) (R : ℕ → ℕ∞) : Prop :=
+  Tendsto (scaledDescCost R) atTop (𝓝 (binaryRateA ε : EReal))
+
+def pays {U : DescriptionMachine} (lit : LiteralBranch U) (x ε : ℝ) (t : ℕ → ℕ) : Prop :=
+  ∀ᶠ N : ℕ in atTop, ∀ F : ℕ,
+    firstBadBase (fun M b => starDiscrepancy b x M) N ε = (F : ℕ∞) → lit.stepBound N F ≤ t N
+
+def fourRanges (x : ℝ) : Prop :=
+  ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
+    rate ε (fun N => persistentExtremeBaseRange x N ε) ∧
+    rate ε (fun N => extremeBaseRange x N ε) ∧
+    rate ε (fun N => persistentStarBaseRange x N ε) ∧
+    rate ε (fun N => starBaseRange x N ε)
+
+replay "H-01" NormalityChecker.Phase98Upper.upperTaperTestHypothesis_of_lt :
+  ∀ {ε r₁ r₂ : ℝ}, 0 < ε → ε < 1 → bernoulliRateI ε < r₂ → r₂ < r₁ →
+    UpperTaperTestHypothesis ε r₁ r₂
+
+replay "H-02" NormalityChecker.Phase98Headlines.ae_subexponential_naturalOrder_fourRanges_twoSided_law_uncond :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], decay μ → full μ fourRanges
+
+replay "H-03" NormalityChecker.Phase98Headlines.ae_lebesgue_naturalOrder_twoSided_law :
+  full (volume.restrict (Set.Ico 0 1)) fourRanges
+
+replay "H-04" NormalityChecker.Phase98Headlines.ae_subexponential_orderFree_twoSided_trialIndex_law_uncond :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], decay μ →
+    ∀ L : ℕ → ℕ, (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) →
+    (∀ j : ℕ, 1 ≤ j → 2 ≤ L j) →
+    full μ fun x => ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
+      rate ε (fun N => persistentExtremeTrialIndex L x N ε) ∧
+      rate ε (fun N => extremeTrialIndex L x N ε) ∧
+      rate ε (fun N => persistentStarTrialIndex L x N ε) ∧
+      rate ε (fun N => starTrialIndex L x N ε)
+
+replay "H-05" NormalityChecker.Phase98Headlines.ae_subexponential_plain_and_timed_descCost_twoSided_law_uncond :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], decay μ →
+    ∀ {U : DescriptionMachine} (lit : LiteralBranch U),
+    full μ fun x => ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
+      cost ε (fun N => plainPersistentExtremeCost U x N ε) ∧
+      cost ε (fun N => plainExtremeCost U x N ε) ∧
+      cost ε (fun N => plainPersistentStarCost U x N ε) ∧
+      cost ε (fun N => plainStarCost U x N ε) ∧
+      ∀ t : ℕ → ℕ, pays lit x ε t →
+        cost ε (fun N => timedPersistentExtremeCost U t x N ε) ∧
+        cost ε (fun N => timedExtremeCost U t x N ε) ∧
+        cost ε (fun N => timedPersistentStarCost U t x N ε) ∧
+        cost ε (fun N => timedStarCost U t x N ε)
+
+def finiteRange (ε : ℝ) (R : ℕ → ℕ∞) : Prop :=
+  rate ε R ∧ (∀ᶠ n in atTop, R n ≠ ⊤ ∧ 2 ≤ (R n).toNat) ∧
+    Tendsto (fun n => Real.log ((R n).toNat : ℝ) / n) atTop (𝓝 (bernoulliRateI ε))
+
+def consecutive (x : ℝ) : Prop :=
+  ∀ ε ∈ Set.Ioo (0 : ℝ) 1, ∀ k : PrintedRangeKind,
+    rate ε (fun N => printedBaseRange k x N ε) ∧
+    (∀ᶠ N : ℕ in atTop, printedBaseRange k x N ε ≠ ⊤ ∧ 2 ≤ (printedBaseRange k x N ε).toNat) ∧
+    Tendsto (fun N => Real.log ((printedBaseRange k x N ε).toNat : ℝ) / N)
+      atTop (𝓝 (bernoulliRateI ε)) ∧
+    rate ε (fun N => printedFirstBadBase k x N ε) ∧
+    Tendsto (fun N => (bitLen (printedBaseRange k x N ε).toNat : ℝ) / N)
+      atTop (𝓝 (binaryRateA ε))
+
+replay "H-06" NormalityChecker.Phase99PrintClosure.baseRange_printed_consecutive_bases_law :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], PrintedSubexpTailDecay μ → full μ consecutive
+
+replay "H-07" NormalityChecker.Phase99PrintClosure.baseRange_printed_lebesgue_consecutive_bases_law :
+  full (volume.restrict (Set.Ico 0 1)) consecutive
+
+replay "H-08" NormalityChecker.Phase99PrintClosure.ae_subexponential_countable_admissible_lists_twoSided_law :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], decay μ →
+    ∀ L : ℕ → ℕ → ℕ, (∀ m, IsAdmissibleBaseList (L m)) →
+    full μ fun x => ∀ m, ∀ ε ∈ Set.Ioo (0 : ℝ) 1, ∀ s : Phase97Depth.Scan,
+      finiteRange ε (fun N => scanTrialIndex s (L m) x N ε)
+
+def finiteCost (ε : ℝ) (R : ℕ → ℕ∞) : Prop := cost ε R ∧ (∀ᶠ n in atTop, R n ≠ ⊤)
+
+replay "H-09" NormalityChecker.Phase99PrintClosure.ae_subexponential_concreteLiteralMachine_twoSided_law :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], decay μ →
+    full μ fun x => ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
+      (∀ s, finiteCost ε (fun N => scanPlainDescCost concreteLiteralMachine s x N ε)) ∧
+      (∀ (t : ℕ → ℕ) (C : ℝ), binaryRateA ε < C → (∀ᶠ N : ℕ in atTop, C * (N : ℝ) ≤ (t N : ℝ)) →
+        ∀ s, finiteCost ε (fun N => scanTimedDescCost concreteLiteralMachine t s x N ε)) ∧
+      (∀ (t : ℕ → ℕ) (C : ℝ), C < binaryRateA ε → (∀ᶠ N : ℕ in atTop, (t N : ℝ) ≤ C * (N : ℝ)) →
+        ∀ᶠ N : ℕ in atTop, ∀ s, scanTimedDescCost concreteLiteralMachine t s x N ε = ⊤)
+
+replay "H-10" NormalityChecker.Phase99PrintClosure.ae_subexponential_bitCapped_descCost_dichotomy :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], decay μ →
+    ∀ {U : DescriptionMachine} (lit : LiteralBranch U),
+    full μ fun x => ∀ ε ∈ Set.Ioo (0 : ℝ) 1,
+      (∀ (B : ℕ → ℕ) (c : ℝ), binaryRateA ε < c → (∀ᶠ N : ℕ in atTop, c * (N : ℝ) ≤ (B N : ℝ)) →
+        (∀ s, cost ε (fun N => bitCappedPlainDescCost U B s x N ε)) ∧
+        ∀ t, pays lit x ε t → ∀ s, cost ε (fun N => bitCappedTimedDescCost U t B s x N ε)) ∧
+      (∀ (B : ℕ → ℕ) (c : ℝ), c < binaryRateA ε → (∀ᶠ N : ℕ in atTop, (B N : ℝ) ≤ c * (N : ℝ)) →
+        ∀ᶠ N : ℕ in atTop, ∀ s, bitCappedPlainDescCost U B s x N ε = ⊤ ∧
+          ∀ t, bitCappedTimedDescCost U t B s x N ε = ⊤)
+
+replay "H-11" NormalityChecker.Phase99PrintClosure.repeatedTrial_asymptotic_rate_conversion :
+  ∀ {L : ℕ → ℕ}, (∀ j, 1 ≤ j → 2 ≤ L j) → ∀ (hu : HasUnboundedDistinctBases L)
+    {s : Phase97Depth.Scan} {x ε : ℝ}, ε ∈ Set.Ioo (0 : ℝ) 1 →
+    rate ε (fun N => scanTrialIndex s (dedupList L hu) x N ε) →
+    let R := scaledLogRange (fun N => scanTrialIndex s L x N ε)
+    let f := fun m => Real.log (distinctBaseCount L m : ℝ)
+    (∀ u : ℝ, 0 < u → (∀ v : ℝ, u < v → ∀ᶠ m : ℕ in atTop, f m ≤ v * Real.log m) →
+      ((bernoulliRateI ε / u : ℝ) : EReal) ≤ Filter.liminf R atTop) ∧
+    ((∀ v : ℝ, 0 < v → ∀ᶠ m : ℕ in atTop, f m ≤ v * Real.log m) →
+      Tendsto R atTop (𝓝 ⊤)) ∧
+    (∀ u : ℝ, 0 < u → (∀ v : ℝ, 0 < v → v < u → ∀ᶠ m : ℕ in atTop, v * Real.log m ≤ f m) →
+      Filter.limsup R atTop ≤ ((bernoulliRateI ε / u : ℝ) : EReal)) ∧
+    (∀ θ : ℝ, 0 < θ → Tendsto (fun m => f m / Real.log m) atTop (𝓝 θ) →
+      Tendsto R atTop (𝓝 ((bernoulliRateI ε / θ : ℝ) : EReal)))
+
+open Phase98Quadratic Phase97Complexity
+
+replay "H-12" NormalityChecker.Phase98Quadratic.quadratic_irrational_discrepancy :
+  ∀ {x : ℝ} {A : ℕ} {B C : ℤ}, 1 ≤ A → Irrational x → (A : ℝ) * x ^ 2 + B * x + C = 0 →
+    ∃ t : ℤ, 3 ≤ t ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → ∃ n : ℕ, ∀ N ≥ n,
+      ∃ k : ℕ, 1 ≤ k ∧ 2 ≤ A * (traceSeq t k).toNat ∧
+        ε < starDiscrepancy (A * (traceSeq t k).toNat) x N ∧
+        ε < radixDiscrepancy (A * (traceSeq t k).toNat) x N
+
+def capped (t : ℤ) (x : ℝ) (N : ℕ) : Prop :=
+  let b := (traceSeq t (cappedIndex t N)).toNat
+  2 ≤ b ∧ b ≤ 2 ^ N ∧ 7 / 16 < starDiscrepancy b x N ∧ 7 / 16 < radixDiscrepancy b x N ∧
+    ∀ y : ℝ, |x - y| ≤ (1 / 2 : ℝ) ^ twoGapPrecision N → AcceptsTwoGap N b y
+
+replay "H-13" NormalityChecker.Phase98Quadratic.sqrt_two_capped :
+  ∀ {N : ℕ}, 145 ≤ N → capped 6 (Real.sqrt 2) N
+
+replay "H-14" NormalityChecker.Phase98Quadratic.phi_capped :
+  ∀ {N : ℕ}, 113 ≤ N → capped 3 phi N
+
+def half (x : ℝ) : Prop :=
+  ∀ N : ℕ, 3 ≤ N → ∃ b : ℕ, 2 ≤ b ∧ 1 / 2 < starDiscrepancy b x N ∧
+    1 / 2 < radixDiscrepancy b x N ∧
+    ((N / 2 + 1 : ℕ) : ℝ) / N - 1 / (4 * N) < starDiscrepancy b x N
+
+replay "H-15" NormalityChecker.Phase99StrictHalf.quadratic_irrational_strict_half :
+  ∀ {x : ℝ} {A : ℕ} {B C : ℤ}, 1 ≤ A → Irrational x → (A : ℝ) * x ^ 2 + B * x + C = 0 →
+    half x
+
+replay "H-16" NormalityChecker.Phase99StrictHalf.sqrt_two_strict_half : half (Real.sqrt 2)
+replay "H-17" NormalityChecker.Phase99StrictHalf.phi_strict_half : half phi
+
+replay "H-18" NormalityChecker.Phase99Weyl.exists_small_fract_pow :
+  ∀ {α : ℝ}, Irrational α → ∀ {d : ℕ}, 1 ≤ d → ∀ {w : ℝ}, 0 < w →
+    ∃ q : ℕ, 1 ≤ q ∧ 0 < Int.fract (α * (q : ℝ) ^ d) ∧ Int.fract (α * (q : ℝ) ^ d) < w
+
+def strict (x : ℝ) (N : ℕ) : Prop :=
+  ∃ b : ℕ, 2 ≤ b ∧ 3 / 4 + 1 / (8 * (N : ℝ)) < radixDiscrepancy b x N
+
+def near (x : ℝ) (N : ℕ) : Prop :=
+  ∃ b : ℕ, 2 ≤ b ∧ 3 / 4 - 13 / (16 * (N : ℝ)) < radixDiscrepancy b x N
+
+def steer (a : ℝ) (N q : ℕ) : Prop :=
+  0 < Int.fract (a * (q : ℝ) ^ 4) ∧ Int.fract (a * (q : ℝ) ^ 4) < 1 / (32 * (N : ℝ))
+
+replay "H-19" NormalityChecker.Phase99Weyl.exists_gf715 :
+  ∀ {x : ℝ}, Irrational x → ∀ {A N : ℕ}, 1 ≤ A → 1 ≤ N →
+    ∃ q : ℕ, 1 ≤ q ∧ steer (-12 * (A : ℝ) ^ 4 * x) N q
+
+replay "H-20" NormalityChecker.Phase99Mixed.NormNegOneUnitData.strict_three_quarters :
+  ∀ {x : ℝ}, Phase99Mixed.NormNegOneUnitData x → Irrational x → ∀ {N : ℕ}, 5 ≤ N → strict x N
+
+replay "H-21" NormalityChecker.Phase99Mixed.sqrt_two_strict_three_quarters :
+  ∀ {N : ℕ}, 5 ≤ N → strict (Real.sqrt 2) N
+
+replay "H-22" NormalityChecker.Phase99Mixed.phi_strict_three_quarters :
+  ∀ {N : ℕ}, 5 ≤ N → strict phi N
+
+open Phase99OppositeNorms AddMonoidAlgebra
+
+replay "H-23" NormalityChecker.Phase99OppositeNorms.sqrt34_unsteered_discrepancy :
+  ∀ {N : ℕ}, 2 ≤ N → near (Real.sqrt 34) N
+
+replay "H-24" NormalityChecker.Phase99OppositeNorms.sqrt34_conditional_steered_five :
+  ∀ {N q : ℕ}, 5 ≤ N → 1 ≤ q → steer (-7500 * Real.sqrt 34) N q → strict (Real.sqrt 34) N
+
+replay "H-25" NormalityChecker.Phase99OppositeNorms.sqrt34_conditional_steered_three :
+  ∀ {N q : ℕ}, 5 ≤ N → 1 ≤ q → steer (-972 * Real.sqrt 34) N q → strict (Real.sqrt 34) N
+
+replay "H-26" NormalityChecker.Phase99OppositeNorms.searchFree_quartic_central_zero :
+  ∀ {a c v : QuadPair}, a * pconjHom a = -v → c * pconjHom c = v →
+    ((searchFreeInner a c ^ 2) * conjRev (searchFreeInner a c ^ 2)).coeff 0 = 0
+
+replay "H-27" NormalityChecker.Phase99OppositeNorms.c1G_autocorrelation_of_div :
+  ∀ {t : QuadPair}, t.1 * t.2 = -2 →
+    let h : QuadPair := (-t.1 / t.2, -t.2 / t.1)
+    c1G t h * conjRev (c1G t h) = single 2 h + single (-2) (pconjHom h)
+
+replay "H-28" NormalityChecker.Phase99OppositeNorms.sqrt3_unsteered_discrepancy :
+  ∀ {N : ℕ}, 2 ≤ N → near (Real.sqrt 3) N
+
+replay "H-29" NormalityChecker.Phase99OppositeNorms.sqrt3_conditional_steered :
+  ∀ {N q : ℕ}, 5 ≤ N → 1 ≤ q → steer (12 * Real.sqrt 3) N q → strict (Real.sqrt 3) N
+
+replay "H-30" NormalityChecker.Phase99OppositeNorms.sqrt3_no_rational_norm_neg_one :
+  ∀ p q r : ℤ, r ≠ 0 → p ^ 2 - 3 * q ^ 2 ≠ -r ^ 2
+
+replay "H-31" NormalityChecker.Phase99OppositeNorms.sqrt34_no_norm_neg_one_unit :
+  ∀ a b : ℤ, a ^ 2 - 34 * b ^ 2 ≠ -1
+
+replay "H-32" NormalityChecker.Phase99Mixed.NormNegOneUnitData.unsteered :
+  ∀ {x : ℝ}, Phase99Mixed.NormNegOneUnitData x → ∀ {N : ℕ}, 2 ≤ N → near x N
+
+replay "H-33" NormalityChecker.Phase99PrintClosure.baseRange_printed_fixed_const_positive_lower_rate :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] {A : ℝ}, PrintedFixedConstTailDecay μ A →
+    full μ fun x => ∀ ε ∈ Set.Ioo (0 : ℝ) 1, ∀ k : PrintedRangeKind,
+      (0 : EReal) < Filter.liminf (scaledLogRange (fun N => printedBaseRange k x N ε)) atTop
+
+/-! Earlier end-to-end control. The two effective onsets are part of the type. -/
+open Phase92Field Phase90Guard Phase91Field Phase89Joint SimpleNormalityKernel
+
+replay "C-01" NormalityChecker.Phase92Field.mvField_main_theorem :
+  (∀ i : ℕ, Set.Infinite {m | m % 2 = 1 ∧ mvFieldLabels m = i} ∧ 0 < mvFieldW i) ∧
+  (∀ (d : ℕ) (ι : Fin d → ℕ), Function.Injective ι →
+    AlgebraicIndependent ℚ (fun k => mvFieldW (ι k))) ∧
+  (∀ (d : ℕ) (ι : Fin d → ℕ), Function.Injective ι →
+    ∀ P Q : MvPolynomial (Fin d) ℚ, Q ≠ 0 → (∀ c : ℚ, P ≠ MvPolynomial.C c * Q) →
+      let ev := MvPolynomial.aeval (R := ℚ) (fun k => mvFieldW (ι k))
+      let y := ev P / ev Q
+      ev Q ≠ 0 ∧ (∀ b : ℕ, 2 ≤ b → NormalIn b y) ∧ ExponentAtMostTwo y ∧
+        Irrational y ∧ IrrationalityExponentTwo y) ∧
+  (∀ (d m : ℕ) (ι : Fin d → ℕ), Function.Injective ι → ∀ b : ℕ, 2 ≤ b →
+    ∀ P Q : Fin m → MvPolynomial (Fin d) ℚ, (∀ j, Q j ≠ 0) →
+      let ev := MvPolynomial.aeval (R := ℚ) (fun k => mvFieldW (ι k))
+      (JointUniform b (fun j => ev (P j) / ev (Q j)) ↔
+        ∀ t : Fin m → ℤ, t ≠ 0 → ∀ c : ℚ,
+          ∑ j : Fin m, MvPolynomial.C (t j : ℚ) * tupleClearedNum P Q j ≠
+            MvPolynomial.C c * tupleClearedDen Q)) ∧
+  (∀ ε : ℚ, 0 < ε → ∀ (a : ℤ) (q : ℕ),
+    mvEffectiveOnset 3 3 1728 mvProd3_c0 mvProd3_C0 ε ≤ q →
+    (1 : ℝ) / (q : ℝ) ^ (2 + (ε : ℝ)) < |mvFieldW 0 * mvFieldW 1 * mvFieldW 2 - (a : ℝ) / q|) ∧
+  (∀ ε : ℚ, 0 < ε → ∀ (a : ℤ) (q : ℕ),
+    mvEffectiveOnset 4 3 1728 mvQuot3_c0 mvQuot3_C0 ε ≤ q →
+    (1 : ℝ) / (q : ℝ) ^ (2 + (ε : ℝ)) < |mvFieldW 0 * mvFieldW 2 / mvFieldW 1 - (a : ℝ) / q|)
+
+replay "X-01" NormalityChecker.Phase65JointDigits.e_pi_log2_algebraicIndependent :
+  Phase65JointDigits.SchanuelStatement → AlgebraicIndependent ℚ ![Real.exp 1, Real.pi, Real.log 2]
+
+replay "X-02" NormalityChecker.Phase98Quadratic.surrogate_accepts_below_half :
+  AcceptsTwoGap 4 2 (1 / 5) ∧ radixDiscrepancy 2 (1 / 5) 4 < 1 / 2
+
+replay "X-03" NormalityChecker.Phase98Upper.not_upperTaperTestHypothesis_of_one_le :
+  ∀ {ε r s : ℝ}, 1 ≤ ε → s < 2 * r → ¬ UpperTaperTestHypothesis ε r s
+
+end OwnerReplay
