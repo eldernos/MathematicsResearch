@@ -40,7 +40,7 @@ BASELINE_PIN_SHA = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
 # Dated Phase 100 wiring, replay manifest, and audit decisions.
 PHASE100_SNAPSHOT_SHA = "0bcb55957aae69603ea3903680ade8a6c4da7f21"
 # Reachable pre-lock snapshot containing the repaired editions and their source evidence.
-LINK_PIN_SHA = "a1b40c4f3d9daa6019acaff8293712a232158dd2"
+LINK_PIN_SHA = "cce0a6d6a00d392f29cc264eb0d5658a99b93be9"
 REPO_URL = "https://github.com/eldernos/MathematicsResearch"
 WEIGHT_LIMIT = 512 * 1024
 

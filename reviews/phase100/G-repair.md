@@ -31,3 +31,11 @@ The 30 December 2026 Phase 100 snapshot at `0bcb5595` records 7,607 declarations
 | [PDF](../../docs/retrospective/retrospective-100.pdf) | `7a15a4411ef3f13b70d5534e40cf5de722543d248801f9f0ef4a0325e0bffcc5` |
 
 GitHub archive availability remains a post-publication check. The integrated Lean and owner replay gates belong to the phase verification. Finite checks cover only their tested inputs. Cross-model review is not independent human peer review.
+
+## Integrated routes
+
+The original archived files match those at `a1b40c4f` byte for byte. The portal checker also detected a mismatch in section 9. GitHub drops an en dash from the heading slug where the standalone generator inserts a hyphen. Using an ASCII hyphen in the range in that heading lets both routes reach the same target. All three editions were rebuilt and archived at `cce0a6d6a00d392f29cc264eb0d5658a99b93be9`. The outgoing links now point to that revision. The integrated HTML and PDF were regenerated on Hail.
+
+- [retrospective-100.md](../../docs/retrospective/retrospective-100.md) · `441f6b7089da4f6f28b933f0f73679d9794490babda80b0ce56876bc36f311f2`
+- [index.html](../../docs/retrospective/index.html) · `f6e3132a8a43f402d9cc5ce0283580829bef382645a4e548358a5bbc49db8b24`
+- [retrospective-100.pdf](../../docs/retrospective/retrospective-100.pdf) · `fa2063e7165d2e0b6662d74f3fa9d9dfc8de28ba83b72a3901e7ff3d8f3a3a7e`
