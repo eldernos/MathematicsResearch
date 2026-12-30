@@ -8,8 +8,8 @@ Some registered results combine a proof in this repository with a theorem from a
 
 | Status | Sources | Results resting on them |
 | --- | --- | --- |
-| Preprints not yet published after refereeing | 21 | 54 |
-| Public claims without a paper | 5 | 6 |
+| Preprints not yet published after refereeing | 21 | 55 |
+| Public claims without a paper | 5 | 7 |
 | Withdrawn | 0 | 0 |
 | Published after refereeing | 17 | 22 |
 
@@ -61,7 +61,7 @@ Exact cubic row for 672 ζ(3) (base 2^12, period 24, factor 1/672) verified on b
 
 No journal reference found on arXiv.
 
-**Results resting on it:** [GF-225](results.md#gf-225) · [GF-243](results.md#gf-243) · [GF-261](results.md#gf-261)
+**Results resting on it:** [GF-50](results.md#gf-50) · [GF-225](results.md#gf-225) · [GF-243](results.md#gf-243) · [GF-261](results.md#gf-261)
 
 <a id="bugeaud-2022"></a>
 
@@ -229,7 +229,7 @@ arXiv posting of the same result as Hexagon 2612.00356.
 
 The pinned repository commit resolves. This check confirms provenance only.
 
-**Results resting on it:** [GF-127](results.md#gf-127)
+**Results resting on it:** [CC-35](results.md#cc-35) · [GF-127](results.md#gf-127)
 
 <a id="grh-lean-2026"></a>
 

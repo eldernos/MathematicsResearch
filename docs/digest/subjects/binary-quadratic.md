@@ -6,7 +6,7 @@
 
 For √2 and the golden ratio, the count of binary ones beats √(8N/π) by at least a fourth-root term at arbitrarily large cuts. The theorem covers a whole class of quadratic integers.
 
-31 registered results: Kernel-verified 4, Lean-supported paper proof 11, Paper proof 16. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+31 registered results: Kernel-verified 4, Lean-supported paper proof 1, Paper proof 26. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-512"></a>
 
@@ -62,7 +62,7 @@ For √2 and the golden ratio separately, every large H gives either a ternary 1
 
 In binary, the count of ones in the first N places, over the cube root of N, has lower limit above 1.513653 for the cube root of 2 and the plastic constant; for √2+√3, over the fourth root, above 1.936180. The limit step uses a paper proof and finite certificates.
 
-**Lean-supported paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-557) · proof: [phase65/w1-h-higher-degree-sol.md](../../../notes/phase65/w1-h-higher-degree-sol.md), [phase65/r1-h-higher-degree-review-opus.md](../../../notes/phase65/r1-h-higher-degree-review-opus.md), [phase65/w3-lean-higher-degree-carry-sol.md](../../../notes/phase65/w3-lean-higher-degree-carry-sol.md), [phase65/r3-lean-higher-degree-carry-review-neon.md](../../../notes/phase65/r3-lean-higher-degree-carry-review-neon.md) · benchmark: [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-557) · proof: [phase65/w1-h-higher-degree-sol.md](../../../notes/phase65/w1-h-higher-degree-sol.md), [phase65/r1-h-higher-degree-review-opus.md](../../../notes/phase65/r1-h-higher-degree-review-opus.md), [phase65/w3-lean-higher-degree-carry-sol.md](../../../notes/phase65/w3-lean-higher-degree-carry-sol.md), [phase65/r3-lean-higher-degree-carry-review-neon.md](../../../notes/phase65/r3-lean-higher-degree-carry-review-neon.md) · benchmark: [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-07"></a>
 
@@ -78,7 +78,7 @@ The golden ratio has upper limiting binary discrepancy below 1 exactly if, for s
 
 In a fixed quadratic field, the irrational elements are all normal in a given base b or all fail to be. Finer digit properties, such as exact discrepancy, are not preserved by all rational affine maps, and no normality of √2 is established.
 
-**Lean-supported paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-62) · proof: [phase27/algebraic-quadratic-representations.md](../../../notes/phase27/algebraic-quadratic-representations.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-62) · proof: [phase27/algebraic-quadratic-representations.md](../../../notes/phase27/algebraic-quadratic-representations.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-68"></a>
 
@@ -94,15 +94,15 @@ Lean shows that the upper binary discrepancy of √2 is below 1 exactly when the
 
 Upper binary discrepancy below 1 is equivalent to positive lower density of Ostrowski index 1 at powers of two for the square root of 3, and of Zeckendorf index 2 for the golden ratio. No new digit bound for either number follows.
 
-**Lean-supported paper proof** · [Phase 28](../phases.md#phase-28) · [statement, scope and proofs](../id/gf-51-75.md#gf-73) · proof: [phase28/algebraic-pell-dynamics.md](../../../notes/phase28/algebraic-pell-dynamics.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 28](../phases.md#phase-28) · [statement, scope and proofs](../id/gf-51-75.md#gf-73) · proof: [phase28/algebraic-pell-dynamics.md](../../../notes/phase28/algebraic-pell-dynamics.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-82"></a>
 
 ### GF-82 · Mean Pell jump height and binary discrepancy of the square root of two
 
-Along the powers-of-two orbit for √2, upper binary discrepancy below one is equivalent to a bounded average height of certain jumps in its Pell expansions. The reduction is checked in Lean, the equivalence is a written proof, and the boundedness is open.
+Along the powers-of-two orbit for √2, upper binary discrepancy below one is equivalent to a bounded average height of certain jumps in its Pell expansions. The excursion-length bounds and equivalence are proved in writing, and the boundedness is open.
 
-**Lean-supported paper proof** · [Phase 29](../phases.md#phase-29) · [statement, scope and proofs](../id/gf-76-100.md#gf-82) · proof: [phase29/classical-targeted-frontiers.md](../../../notes/phase29/classical-targeted-frontiers.md)
+**Paper proof** · [Phase 29](../phases.md#phase-29) · [statement, scope and proofs](../id/gf-76-100.md#gf-82) · proof: [phase29/classical-targeted-frontiers.md](../../../notes/phase29/classical-targeted-frontiers.md)
 
 <a id="gf-91"></a>
 
@@ -134,7 +134,7 @@ On the prescribed dyadic orbits of √2, √3 and the golden ratio, the weighted
 
 For every real quadratic algebraic integer, count either binary digit among the first N fractional places and divide by √N. The upper limit is at least √(8/π) for each digit, including for √2 and the golden ratio.
 
-**Lean-supported paper proof** · [Phase 50](../phases-2.md#phase-50) · [statement, scope and proofs](../id/gf-451-475.md#gf-461) · proof: [phase50/w1-b-quadratics-astra.md](../../../notes/phase50/w1-b-quadratics-astra.md), [phase50/r-b-quadratics-review-sonnet.md](../../../notes/phase50/r-b-quadratics-review-sonnet.md), [phase50/w2-b-quadratics-general-astra.md](../../../notes/phase50/w2-b-quadratics-general-astra.md), [phase50/r2-b-quadratics-general-review-opus.md](../../../notes/phase50/r2-b-quadratics-general-review-opus.md), [phase50/w2-lean-classical-bounds-sol.md](../../../notes/phase50/w2-lean-classical-bounds-sol.md), [phase50/r2-lean-review-opus.md](../../../notes/phase50/r2-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 50](../phases-2.md#phase-50) · [statement, scope and proofs](../id/gf-451-475.md#gf-461) · proof: [phase50/w1-b-quadratics-astra.md](../../../notes/phase50/w1-b-quadratics-astra.md), [phase50/r-b-quadratics-review-sonnet.md](../../../notes/phase50/r-b-quadratics-review-sonnet.md), [phase50/w2-b-quadratics-general-astra.md](../../../notes/phase50/w2-b-quadratics-general-astra.md), [phase50/r2-b-quadratics-general-review-opus.md](../../../notes/phase50/r2-b-quadratics-general-review-opus.md), [phase50/w2-lean-classical-bounds-sol.md](../../../notes/phase50/w2-lean-classical-bounds-sol.md), [phase50/r2-lean-review-opus.md](../../../notes/phase50/r2-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-466"></a>
 
@@ -142,7 +142,7 @@ For every real quadratic algebraic integer, count either binary digit among the 
 
 For every real quadratic algebraic integer, including √2, the count of each binary digit among the first N fractional places divided by √N has lower limit above 1.48572. The sharper constant uses a paper argument with Ridout’s theorem.
 
-**Lean-supported paper proof** · [Phase 51](../phases-2.md#phase-51) · [statement, scope and proofs](../id/gf-451-475.md#gf-466) · proof: [phase51/w1-a1-quadratics-extremal-sol.md](../../../notes/phase51/w1-a1-quadratics-extremal-sol.md), [phase51/w2-exchange-quadratics-degree-d-astra.md](../../../notes/phase51/w2-exchange-quadratics-degree-d-astra.md), [phase51/w2-lean-global-bounds-sol.md](../../../notes/phase51/w2-lean-global-bounds-sol.md), [phase51/r1-a12-quadratics-review-opus.md](../../../notes/phase51/r1-a12-quadratics-review-opus.md), [phase51/r2-exchange-review-opus.md](../../../notes/phase51/r2-exchange-review-opus.md), [phase51/r2-lean-review-opus.md](../../../notes/phase51/r2-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 51](../phases-2.md#phase-51) · [statement, scope and proofs](../id/gf-451-475.md#gf-466) · proof: [phase51/w1-a1-quadratics-extremal-sol.md](../../../notes/phase51/w1-a1-quadratics-extremal-sol.md), [phase51/w2-exchange-quadratics-degree-d-astra.md](../../../notes/phase51/w2-exchange-quadratics-degree-d-astra.md), [phase51/w2-lean-global-bounds-sol.md](../../../notes/phase51/w2-lean-global-bounds-sol.md), [phase51/r1-a12-quadratics-review-opus.md](../../../notes/phase51/r1-a12-quadratics-review-opus.md), [phase51/r2-exchange-review-opus.md](../../../notes/phase51/r2-exchange-review-opus.md), [phase51/r2-lean-review-opus.md](../../../notes/phase51/r2-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-467"></a>
 
@@ -158,7 +158,7 @@ For every real cubic algebraic integer, including ∛2, the count of each digit 
 
 For k nonnegative integers, let n be the largest endpoint attainable by choosing the set so that sums of two members, allowing repetition, cover every integer from zero to n. The upper limit of n/k² as k grows is strictly below 1000/2297.
 
-**Lean-supported paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-451-475.md#gf-474) · proof: [phase52/w1-q2-extremal-bases-astra.md](../../../notes/phase52/w1-q2-extremal-bases-astra.md), [phase52/w2-ex-q-sectors-degree-d-sol.md](../../../notes/phase52/w2-ex-q-sectors-degree-d-sol.md), [phase52/r1-q2-extremal-bases-review-opus.md](../../../notes/phase52/r1-q2-extremal-bases-review-opus.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-451-475.md#gf-474) · proof: [phase52/w1-q2-extremal-bases-astra.md](../../../notes/phase52/w1-q2-extremal-bases-astra.md), [phase52/w2-ex-q-sectors-degree-d-sol.md](../../../notes/phase52/w2-ex-q-sectors-degree-d-sol.md), [phase52/r1-q2-extremal-bases-review-opus.md](../../../notes/phase52/r1-q2-extremal-bases-review-opus.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-479"></a>
 
@@ -190,7 +190,7 @@ A finite enumeration finds that with 12 nonnegative integers including zero, the
 
 Using Ridout’s theorem, for both √2 and the golden ratio the count of either binary digit among the first N places, divided by √N, has lower limit strictly above √(117/50).
 
-**Lean-supported paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-488) · proof: [phase54/w1-q-quadratic-sol.md](../../../notes/phase54/w1-q-quadratic-sol.md), [phase54/w2-ex-q-conv-astra.md](../../../notes/phase54/w2-ex-q-conv-astra.md), [phase54/w3-lean-formalization-sol.md](../../../notes/phase54/w3-lean-formalization-sol.md), [phase54/r1-q-review-opus.md](../../../notes/phase54/r1-q-review-opus.md), [phase54/r2-ex-q-review-neon.md](../../../notes/phase54/r2-ex-q-review-neon.md), [phase54/r3-lean-review-neon.md](../../../notes/phase54/r3-lean-review-neon.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-488) · proof: [phase54/w1-q-quadratic-sol.md](../../../notes/phase54/w1-q-quadratic-sol.md), [phase54/w2-ex-q-conv-astra.md](../../../notes/phase54/w2-ex-q-conv-astra.md), [phase54/w3-lean-formalization-sol.md](../../../notes/phase54/w3-lean-formalization-sol.md), [phase54/r1-q-review-opus.md](../../../notes/phase54/r1-q-review-opus.md), [phase54/r2-ex-q-review-neon.md](../../../notes/phase54/r2-ex-q-review-neon.md), [phase54/r3-lean-review-neon.md](../../../notes/phase54/r3-lean-review-neon.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-496"></a>
 
@@ -222,7 +222,7 @@ For a monic irreducible integer quadratic with real roots, count binary ones of 
 
 For any irreducible integer quadratic with two real roots, count binary ones of the larger root and zeros of the smaller. Both counts exceed a positive constant times √N in every sufficiently long prefix of N places, even for nonmonic quadratics.
 
-**Lean-supported paper proof** · [Phase 59](../phases-2.md#phase-59) · [statement, scope and proofs](../id/gf-501-525.md#gf-518) · proof: [phase59/w1-d-quad-nonmonic-sol.md](../../../notes/phase59/w1-d-quad-nonmonic-sol.md), [phase59/w3-lean-nonmonic-sol.md](../../../notes/phase59/w3-lean-nonmonic-sol.md), [phase59/w1-f-lit-audit-sonnet.md](../../../notes/phase59/w1-f-lit-audit-sonnet.md), [phase59/r1-d-quad-nonmonic-review-neon.md](../../../notes/phase59/r1-d-quad-nonmonic-review-neon.md), [phase59/r3-lean-nonmonic-review-neon.md](../../../notes/phase59/r3-lean-nonmonic-review-neon.md), [phase59/r1-f-lit-audit-review-sol.md](../../../notes/phase59/r1-f-lit-audit-review-sol.md), [papers/candidate-p-quadratic-binary-digits-v7/paper.tex](../../../papers/candidate-p-quadratic-binary-digits-v7/paper.tex) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 59](../phases-2.md#phase-59) · [statement, scope and proofs](../id/gf-501-525.md#gf-518) · proof: [phase59/w1-d-quad-nonmonic-sol.md](../../../notes/phase59/w1-d-quad-nonmonic-sol.md), [phase59/w3-lean-nonmonic-sol.md](../../../notes/phase59/w3-lean-nonmonic-sol.md), [phase59/w1-f-lit-audit-sonnet.md](../../../notes/phase59/w1-f-lit-audit-sonnet.md), [phase59/r1-d-quad-nonmonic-review-neon.md](../../../notes/phase59/r1-d-quad-nonmonic-review-neon.md), [phase59/r3-lean-nonmonic-review-neon.md](../../../notes/phase59/r3-lean-nonmonic-review-neon.md), [phase59/r1-f-lit-audit-review-sol.md](../../../notes/phase59/r1-f-lit-audit-review-sol.md), [papers/candidate-p-quadratic-binary-digits-v7/paper.tex](../../../papers/candidate-p-quadratic-binary-digits-v7/paper.tex) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-519"></a>
 
@@ -230,7 +230,7 @@ For any irreducible integer quadratic with two real roots, count binary ones of 
 
 Assume the rational abc conjecture and take a positive nonsquare integer d in any base b. For P the integer part of bᵐ√d, the logarithm of the product of distinct primes dividing P, divided by m log b, tends to 1.
 
-**Lean-supported paper proof** · [Phase 59](../phases-2.md#phase-59) · [statement, scope and proofs](../id/gf-501-525.md#gf-519) · proof: [phase59/w1-c-subspace-abc-sol.md](../../../notes/phase59/w1-c-subspace-abc-sol.md), [phase59/w2-ex-ternary-a1c2-astra.md](../../../notes/phase59/w2-ex-ternary-a1c2-astra.md), [phase59/w3-lean-abc-sol.md](../../../notes/phase59/w3-lean-abc-sol.md), [phase59/w1-f-lit-audit-sonnet.md](../../../notes/phase59/w1-f-lit-audit-sonnet.md), [phase59/r1-c-subspace-abc-review-neon.md](../../../notes/phase59/r1-c-subspace-abc-review-neon.md), [phase59/r2-ex-ternary-a1c2-review-neon.md](../../../notes/phase59/r2-ex-ternary-a1c2-review-neon.md), [phase59/r3-lean-abc-review-neon.md](../../../notes/phase59/r3-lean-abc-review-neon.md), [phase59/r1-f-lit-audit-review-sol.md](../../../notes/phase59/r1-f-lit-audit-review-sol.md)
+**Paper proof** · [Phase 59](../phases-2.md#phase-59) · [statement, scope and proofs](../id/gf-501-525.md#gf-519) · proof: [phase59/w1-c-subspace-abc-sol.md](../../../notes/phase59/w1-c-subspace-abc-sol.md), [phase59/w2-ex-ternary-a1c2-astra.md](../../../notes/phase59/w2-ex-ternary-a1c2-astra.md), [phase59/w3-lean-abc-sol.md](../../../notes/phase59/w3-lean-abc-sol.md), [phase59/w1-f-lit-audit-sonnet.md](../../../notes/phase59/w1-f-lit-audit-sonnet.md), [phase59/r1-c-subspace-abc-review-neon.md](../../../notes/phase59/r1-c-subspace-abc-review-neon.md), [phase59/r2-ex-ternary-a1c2-review-neon.md](../../../notes/phase59/r2-ex-ternary-a1c2-review-neon.md), [phase59/r3-lean-abc-review-neon.md](../../../notes/phase59/r3-lean-abc-review-neon.md), [phase59/r1-f-lit-audit-review-sol.md](../../../notes/phase59/r1-f-lit-audit-review-sol.md)
 
 <a id="gf-527"></a>
 

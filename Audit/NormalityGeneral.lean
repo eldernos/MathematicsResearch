@@ -2137,6 +2137,7 @@ run_cmd do
     ``NormalityChecker.Phase60Bridges.companionNorm,
     ``NormalityChecker.Phase60Bridges.companionRemainder,
     ``NormalityChecker.Phase60Bridges.companionBranch,
+    ``NormalityChecker.Phase60Bridges.companion_floor_carry,
     ``NormalityChecker.Phase60Bridges.d4,
     ``NormalityChecker.Phase60Bridges.shiftMatch,
     ``NormalityChecker.Phase60Bridges.missingDigitSet,

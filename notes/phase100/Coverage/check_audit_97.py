@@ -41,7 +41,7 @@ REPO = THIS_FILE.parents[3]
 OPENING_REV = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
 # The ledger fixes both the edits and their explanations. Pin the whole UTF-8
 # file so a changed After value cannot authorize its own matching TOML change.
-LEDGER_SHA256 = "e1fc749fc32f17763454c068fe03a24a5f9fc694b7b85920181a852b52764147"
+LEDGER_SHA256 = "98ac837cecae96e782cab7da363f80aaaae0be6918bf0c3dd849de21537e9ac4"
 
 EXPECTED_OPENING_TOTAL = 1026
 EXPECTED_OPENING_STATUS_COUNTS = {
@@ -115,6 +115,11 @@ ATLAS_ALIGN_TO_PAPER = (
     "BA-36", "BA-37", "BA-38", "BA-76", "BA-81", "BA-82", "BA-85",
     "BA-87", "BA-90", "BA-95", "BA-96", "BA-108", "BA-225", "BA-292",
     "BA-301", "BA-316", "BA-319", "BA-322", "BA-324", "BA-330",
+)
+ATLAS_GUARDS = (
+    ('BA-28', 'lean_scope', 'for every irrational x and r ≤ N', 'for irrational x, base b ≥ 2, frequency h ≠ 0, N > 0 and r ≤ N'),
+    ('BA-83', 'statement', 'For any family of decompositions x = y_i + z_i whose heads are γ-separated', 'For a sign-symmetric, subadditive cost Δ and decompositions x = y_i + z_i with Δ(y_i − y_j) ≥ γ for i ≠ j'),
+    ('BA-83', 'statement', 'satisfies Dim_FS(z_j) < 1/2 (or ρ₂(z_j, 0) < 1/2) and liminf Dim_FS(z_j) ≥ 1/2.', 'satisfies Dim_FS(z_j) < 1/2 and liminf Dim_FS(z_j) ≥ 1/2. Separately, at most one j satisfies ρ₂(z_j, 0) < 1/2.'),
 )
 ATLAS_STAY_MIXED = ("BA-226", "BA-286")
 OPENING_HASHES = {
@@ -757,6 +762,11 @@ def apply_projection(opening: dict, parsed: dict[str, dict], repair_pack: dict) 
     barriers = copy.deepcopy(opening["barriers"])
     found_ba249 = False
     for barrier in barriers.get("barrier", []):
+        # The integration review identified two further scope corrections.
+        for bid, field, before, after in ATLAS_GUARDS:
+            if barrier["id"] == bid:
+                require(barrier[field].count(before) == 1, bid + " opening guard text mismatch")
+                barrier[field] = barrier[field].replace(before, after)
         if barrier["id"] == "BA-249":
             require(repair_pack["ba249_before"] in barrier["statement"], "BA-249 opening statement missing Before sentence")
             barrier["statement"] = barrier["statement"].replace(repair_pack["ba249_before"], repair_pack["ba249_after"], 1)

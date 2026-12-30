@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-48 registered results: Kernel-verified 8, Lean-supported paper proof 3, Paper proof 35, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+48 registered results: Kernel-verified 8, Lean-supported paper proof 2, Paper proof 36, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -358,7 +358,7 @@ For S the sum of 1/(m·2ᵐ) over positive powers m of 3, a finite check counts 
 
 For e, let D be the discrepancy of its first N binary shifts. The lower limit of N(1 − D) divided by the square of the base-two logarithm of N is at least 1/4.
 
-**Lean-supported paper proof** · [Phase 63](../phases-2.md#phase-63) · [statement, scope and proofs](../id/gf-526-550.md#gf-543) · proof: [phase63/w1-g-doubling-window-sol.md](../../../notes/phase63/w1-g-doubling-window-sol.md), [phase63/r1-g-doubling-window-review-grok.md](../../../notes/phase63/r1-g-doubling-window-review-grok.md), [phase63/w1-e-euler-carry-astra.md](../../../notes/phase63/w1-e-euler-carry-astra.md), [phase63/r1-e-euler-carry-review-neon.md](../../../notes/phase63/r1-e-euler-carry-review-neon.md), [phase63/w2-ex-euler-eg-sol.md](../../../notes/phase63/w2-ex-euler-eg-sol.md), [phase63/r2-ex-euler-eg-review-neon.md](../../../notes/phase63/r2-ex-euler-eg-review-neon.md), [phase63/w3-lean-doubling-window-sol.md](../../../notes/phase63/w3-lean-doubling-window-sol.md), [phase63/r3-lean-doubling-window-review-neon.md](../../../notes/phase63/r3-lean-doubling-window-review-neon.md), [phase63/search-runs.md](../../../notes/phase63/search-runs.md), [phase63/r1-hail-review-neon.md](../../../notes/phase63/r1-hail-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 63](../phases-2.md#phase-63) · [statement, scope and proofs](../id/gf-526-550.md#gf-543) · proof: [phase63/w1-g-doubling-window-sol.md](../../../notes/phase63/w1-g-doubling-window-sol.md), [phase63/r1-g-doubling-window-review-grok.md](../../../notes/phase63/r1-g-doubling-window-review-grok.md), [phase63/w1-e-euler-carry-astra.md](../../../notes/phase63/w1-e-euler-carry-astra.md), [phase63/r1-e-euler-carry-review-neon.md](../../../notes/phase63/r1-e-euler-carry-review-neon.md), [phase63/w2-ex-euler-eg-sol.md](../../../notes/phase63/w2-ex-euler-eg-sol.md), [phase63/r2-ex-euler-eg-review-neon.md](../../../notes/phase63/r2-ex-euler-eg-review-neon.md), [phase63/w3-lean-doubling-window-sol.md](../../../notes/phase63/w3-lean-doubling-window-sol.md), [phase63/r3-lean-doubling-window-review-neon.md](../../../notes/phase63/r3-lean-doubling-window-review-neon.md), [phase63/search-runs.md](../../../notes/phase63/search-runs.md), [phase63/r1-hail-review-neon.md](../../../notes/phase63/r1-hail-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
 <a id="gf-552"></a>
 

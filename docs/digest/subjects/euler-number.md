@@ -6,7 +6,7 @@
 
 Every decimal window from places n + 1 through 2n of e changes digit for n ≥ 2. In every fixed base, most block lengths also avoid an early repetition.
 
-23 registered results: Kernel-verified 3, Lean-supported paper proof 6, Paper proof 14. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+23 registered results: Kernel-verified 3, Paper proof 20. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-469"></a>
 
@@ -14,7 +14,7 @@ Every decimal window from places n + 1 through 2n of e changes digit for n ≥ 2
 
 The only powers of two among denominators of regular continued fraction convergents of e are 1, 4 and 32. For every positive N except 5, binary fractional positions N+1 through 2N+1 of e contain both digits.
 
-**Lean-supported paper proof** · [Phase 51](../phases-2.md#phase-51) · [statement, scope and proofs](../id/gf-451-475.md#gf-469) · proof: [phase51/w1-de-classical-labs-astra.md](../../../notes/phase51/w1-de-classical-labs-astra.md), [phase51/w2-lean-global-bounds-sol.md](../../../notes/phase51/w2-lean-global-bounds-sol.md), [phase51/r1-dec1-labs-log2-review-sonnet.md](../../../notes/phase51/r1-dec1-labs-log2-review-sonnet.md), [phase51/r2-lean-review-opus.md](../../../notes/phase51/r2-lean-review-opus.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 51](../phases-2.md#phase-51) · [statement, scope and proofs](../id/gf-451-475.md#gf-469) · proof: [phase51/w1-de-classical-labs-astra.md](../../../notes/phase51/w1-de-classical-labs-astra.md), [phase51/w2-lean-global-bounds-sol.md](../../../notes/phase51/w2-lean-global-bounds-sol.md), [phase51/r1-dec1-labs-log2-review-sonnet.md](../../../notes/phase51/r1-dec1-labs-log2-review-sonnet.md), [phase51/r2-lean-review-opus.md](../../../notes/phase51/r2-lean-review-opus.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-556"></a>
 
@@ -30,7 +30,7 @@ For every integer n ≥ 2, some j strictly between n and 2n has unequal j-th and
 
 For n ≥ 449, the distance from 9·10ⁿe to the nearest integer times 9·10ⁿ exceeds 418/5. In even base b with 2ʷ dividing b, for all large j, length-j digit blocks of e after cuts i and j with i below j differ if 2 to the power iw exceeds 16(bj+4).
 
-**Lean-supported paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-559) · proof: [phase65/w1-e2-euler-lags-astra.md](../../../notes/phase65/w1-e2-euler-lags-astra.md), [phase65/r1-e2-euler-lags-review-neon.md](../../../notes/phase65/r1-e2-euler-lags-review-neon.md), [phase65/w2-ex-e1e2-astra.md](../../../notes/phase65/w2-ex-e1e2-astra.md), [phase65/r2-ex-e1e2-review-neon.md](../../../notes/phase65/r2-ex-e1e2-review-neon.md), [phase65/w3-lean-euler-variable-lags-sol.md](../../../notes/phase65/w3-lean-euler-variable-lags-sol.md), [phase65/r3-lean-euler-variable-lags-review-neon.md](../../../notes/phase65/r3-lean-euler-variable-lags-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-559) · proof: [phase65/w1-e2-euler-lags-astra.md](../../../notes/phase65/w1-e2-euler-lags-astra.md), [phase65/r1-e2-euler-lags-review-neon.md](../../../notes/phase65/r1-e2-euler-lags-review-neon.md), [phase65/w2-ex-e1e2-astra.md](../../../notes/phase65/w2-ex-e1e2-astra.md), [phase65/r2-ex-e1e2-review-neon.md](../../../notes/phase65/r2-ex-e1e2-review-neon.md), [phase65/w3-lean-euler-variable-lags-sol.md](../../../notes/phase65/w3-lean-euler-variable-lags-sol.md), [phase65/r3-lean-euler-variable-lags-review-neon.md](../../../notes/phase65/r3-lean-euler-variable-lags-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
 <a id="gf-566"></a>
 
@@ -126,7 +126,7 @@ For every positive N, the first N fractional bits of e contain at least ⌊log�
 
 Multiply the distance from 2ⁿe to the nearest integer by 2ⁿ. The lower limit of these scaled distances as n grows is at least 3/2.
 
-**Lean-supported paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-476) · proof: [phase52/w1-de-e-pi-stoneham-astra.md](../../../notes/phase52/w1-de-e-pi-stoneham-astra.md), [phase52/r1-q1l1de-review-opus.md](../../../notes/phase52/r1-q1l1de-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-476) · proof: [phase52/w1-de-e-pi-stoneham-astra.md](../../../notes/phase52/w1-de-e-pi-stoneham-astra.md), [phase52/r1-q1l1de-review-opus.md](../../../notes/phase52/r1-q1l1de-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-482"></a>
 
@@ -134,7 +134,7 @@ Multiply the distance from 2ⁿe to the nearest integer by 2ⁿ. The lower limit
 
 Every sufficiently late block of ternary digits of e from position n+1 through 2n contains a change of digit. This gives at least log₂ N changes up to an additive constant in the first N places.
 
-**Lean-supported paper proof** · [Phase 53](../phases-2.md#phase-53) · [statement, scope and proofs](../id/gf-476-500.md#gf-482) · proof: [phase53/w1-e-limit-transitions-astra.md](../../../notes/phase53/w1-e-limit-transitions-astra.md), [phase53/r1-e-review-opus.md](../../../notes/phase53/r1-e-review-opus.md), [phase53/r3-lean-review-opus.md](../../../notes/phase53/r3-lean-review-opus.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 53](../phases-2.md#phase-53) · [statement, scope and proofs](../id/gf-476-500.md#gf-482) · proof: [phase53/w1-e-limit-transitions-astra.md](../../../notes/phase53/w1-e-limit-transitions-astra.md), [phase53/r1-e-review-opus.md](../../../notes/phase53/r1-e-review-opus.md), [phase53/r3-lean-review-opus.md](../../../notes/phase53/r3-lean-review-opus.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
 <a id="gf-489"></a>
 
@@ -142,7 +142,7 @@ Every sufficiently late block of ternary digits of e from position n+1 through 2
 
 For all sufficiently large n, a run starting at ternary place n+1 of e has length at most n−2 for zeros or ones and n−3 for twos. The proof gives no explicit starting threshold.
 
-**Lean-supported paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-489) · proof: [phase54/w1-e-euler-astra.md](../../../notes/phase54/w1-e-euler-astra.md), [phase54/w2-ex-e-recip-sol.md](../../../notes/phase54/w2-ex-e-recip-sol.md), [phase54/w3-lean-formalization-sol.md](../../../notes/phase54/w3-lean-formalization-sol.md), [phase54/r1-e-review-opus.md](../../../notes/phase54/r1-e-review-opus.md), [phase54/r2-ex-e-review-neon.md](../../../notes/phase54/r2-ex-e-review-neon.md), [phase54/r3-lean-review-neon.md](../../../notes/phase54/r3-lean-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-489) · proof: [phase54/w1-e-euler-astra.md](../../../notes/phase54/w1-e-euler-astra.md), [phase54/w2-ex-e-recip-sol.md](../../../notes/phase54/w2-ex-e-recip-sol.md), [phase54/w3-lean-formalization-sol.md](../../../notes/phase54/w3-lean-formalization-sol.md), [phase54/r1-e-review-opus.md](../../../notes/phase54/r1-e-review-opus.md), [phase54/r2-ex-e-review-neon.md](../../../notes/phase54/r2-ex-e-review-neon.md), [phase54/r3-lean-review-neon.md](../../../notes/phase54/r3-lean-review-neon.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
 <a id="gf-494"></a>
 
@@ -150,7 +150,7 @@ For all sufficiently large n, a run starting at ternary place n+1 of e has lengt
 
 If any ternary digit eventually disappears from e, every sufficiently late run of identical digits starting at place n+1 has length at most n−13. Whether all three digits recur remains open.
 
-**Lean-supported paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-494) · proof: [phase55/w1-e-euler-sol.md](../../../notes/phase55/w1-e-euler-sol.md), [phase55/w2-ex-e-exchange-astra.md](../../../notes/phase55/w2-ex-e-exchange-astra.md), [phase55/w2-hail-engine-sol.md](../../../notes/phase55/w2-hail-engine-sol.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-e-review-grok.md](../../../notes/phase55/r1-e-review-grok.md), [phase55/r2-ex-e-review-grok.md](../../../notes/phase55/r2-ex-e-review-grok.md), [phase55/r2-hail-review-grok.md](../../../notes/phase55/r2-hail-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-494) · proof: [phase55/w1-e-euler-sol.md](../../../notes/phase55/w1-e-euler-sol.md), [phase55/w2-ex-e-exchange-astra.md](../../../notes/phase55/w2-ex-e-exchange-astra.md), [phase55/w2-hail-engine-sol.md](../../../notes/phase55/w2-hail-engine-sol.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-e-review-grok.md](../../../notes/phase55/r1-e-review-grok.md), [phase55/r2-ex-e-review-grok.md](../../../notes/phase55/r2-ex-e-review-grok.md), [phase55/r2-hail-review-grok.md](../../../notes/phase55/r2-hail-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
 <a id="gf-503"></a>
 

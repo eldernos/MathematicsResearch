@@ -6,7 +6,7 @@
 
 Two normal numbers can add to a number with any limiting discrepancy from 0 to 1. The same theorem gives the exact range when neither summand is normal.
 
-12 registered results: Kernel-verified 3, Lean-supported paper proof 1, Paper proof 8. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+12 registered results: Kernel-verified 3, Paper proof 9. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="op-01"></a>
 
@@ -78,7 +78,7 @@ For x = y + z in any integer base, on any common nonempty finite set of starts t
 
 Strong finite-state dimension of x−y defines a translation-invariant pseudometric. Identifying its zero-distance class with the deterministic numbers uses the Bergelson–Downarowicz preprint.
 
-**Lean-supported paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-176-200.md#gf-198) · proof: [phase38/w1-collective-remainder-sonnet.md](../../../notes/phase38/w1-collective-remainder-sonnet.md), [phase38/w1-discrepancy-remainder-sol.md](../../../notes/phase38/w1-discrepancy-remainder-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md)
+**Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-176-200.md#gf-198) · proof: [phase38/w1-collective-remainder-sonnet.md](../../../notes/phase38/w1-collective-remainder-sonnet.md), [phase38/w1-discrepancy-remainder-sol.md](../../../notes/phase38/w1-discrepancy-remainder-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md)
 
 <a id="gf-200"></a>
 

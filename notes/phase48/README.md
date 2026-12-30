@@ -13,8 +13,8 @@ This card is the entry file of the folder. It is generated from the [chronology]
 | ID | Result | Evidence | Subject |
 | --- | --- | --- | --- |
 | [GF-450](../../docs/results.md#gf-450) | Kernel-verified Jacobi triple product, cube identity and Euler pentagonal theorem for all radices | Lean | Euler’s product, its cube and the last missing word |
-| [GF-451](../../docs/results.md#gf-451) | Universal adaptive fixed-point characterization, new rational families (10/17 ∈ S) and denominator descent for GF-432 Lambert frequencies | Lean + written deduction | Divisibility chains and the reciprocal Fermat constant |
-| [GF-452](../../docs/results.md#gf-452) | Exact positivity horizon (r* = 426), 24-divisor completeness, boundary dichotomies, first-block barrier and 95 rational exclusions for GF-432 Lambert frequencies | Lean + written deduction | Divisibility chains and the reciprocal Fermat constant |
+| [GF-451](../../docs/results.md#gf-451) | Universal adaptive fixed-point characterization, new rational families (10/17 ∈ S) and denominator descent for GF-432 Lambert frequencies | Written proof | Divisibility chains and the reciprocal Fermat constant |
+| [GF-452](../../docs/results.md#gf-452) | Exact positivity horizon (r* = 426), 24-divisor completeness, boundary dichotomies, first-block barrier and 95 rational exclusions for GF-432 Lambert frequencies | Written proof | Divisibility chains and the reciprocal Fermat constant |
 | [GF-453](../../docs/results.md#gf-453) | Elementary cross-clearance matched-model limitation, consecutive-level rigidity and single-real digit splice for α₃,₅ in base six | Written proof | The exceptional parameter, products and other radices |
 | [GF-454](../../docs/results.md#gf-454) | Recurrence window barrier and rational-translate gauge invariance for base-four digit zero in ln 2 | Written proof | Denominators and the limits of a good approximation |
 

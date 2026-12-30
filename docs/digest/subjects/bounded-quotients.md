@@ -6,7 +6,7 @@
 
 A computable continued fraction using just 1 and 2 can be chosen so that every transcendental real algebraic over its field is normal in every integer base.
 
-18 registered results: Kernel-verified 1, Lean-supported paper proof 1, Paper proof 16. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+18 registered results: Kernel-verified 1, Paper proof 17. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-39"></a>
 
@@ -14,7 +14,7 @@ A computable continued fraction using just 1 and 2 can be chosen so that every t
 
 There is a computable real x of irrationality exponent 2 such that every nonconstant rational polynomial evaluated at x is normal in every integer base.
 
-**Lean-supported paper proof** · [Phase 24](../phases.md#phase-24) · [statement, scope and proofs](../id/gf-26-50.md#gf-39) · proof: [phase24/nonlinear-boundaries-and-approximation.md](../../../notes/phase24/nonlinear-boundaries-and-approximation.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 24](../phases.md#phase-24) · [statement, scope and proofs](../id/gf-26-50.md#gf-39) · proof: [phase24/nonlinear-boundaries-and-approximation.md](../../../notes/phase24/nonlinear-boundaries-and-approximation.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-94"></a>
 

@@ -18,7 +18,7 @@ This card is the entry file of the folder. It is generated from the [chronology]
 | [GF-445](../../docs/results.md#gf-445) | Exact base-six gap dictionary, cross-level quintic map and terminal digit changes for α₃,₅ | Written proof | The exceptional parameter, products and other radices |
 | [GF-446](../../docs/results.md#gf-446) | Matched free-skeleton and logarithmic non-repetition obstructions for the base-six Stoneham gap | Written proof | The exceptional parameter, products and other radices |
 | [GF-447](../../docs/results.md#gf-447) | Base-four zero residue equivalences, Legendre guard depth and avoiding countermodel for ln 2 | Written proof | Denominators and the limits of a good approximation |
-| [GF-448](../../docs/results.md#gf-448) | Residue-class Bernoulli floor preservation and radix-six transfer for α₃,₅/7 + ∑ 6⁻ʲ! | Lean + written deduction | The exceptional parameter, products and other radices |
+| [GF-448](../../docs/results.md#gf-448) | Residue-class Bernoulli floor preservation and radix-six transfer for α₃,₅/7 + ∑ 6⁻ʲ! | Written proof | The exceptional parameter, products and other radices |
 | [GF-449](../../docs/results.md#gf-449) | 2-adic ruler law, full irrational surjectivity and rational exclusions for GF-432 Lambert frequencies | Lean + written deduction | Divisibility chains and the reciprocal Fermat constant |
 
 ## Lean modules first added in this phase

@@ -12,8 +12,8 @@ This card is the entry file of the folder. It is generated from the [chronology]
 
 | ID | Result | Evidence | Subject |
 | --- | --- | --- | --- |
-| [GF-461](../../docs/results.md#gf-461) | Sharp square-root binary digit counts for all real quadratic irrationals and ternary obstructions for √2 and φ | Lean + written deduction | Binary digits of quadratic irrationals |
-| [GF-462](../../docs/results.md#gf-462) | Exact sharp orbit-collapsed low-frequency Fourier digit-occurrence thresholds across bases 3, 4 and 10 and universal frequency-necessity barrier | Lean + written deduction | Computability and excluded methods |
+| [GF-461](../../docs/results.md#gf-461) | Sharp square-root binary digit counts for all real quadratic irrationals and ternary obstructions for √2 and φ | Written proof | Binary digits of quadratic irrationals |
+| [GF-462](../../docs/results.md#gf-462) | Exact sharp orbit-collapsed low-frequency Fourier digit-occurrence thresholds across bases 3, 4 and 10 and universal frequency-necessity barrier | Written proof | Computability and excluded methods |
 | [GF-463](../../docs/results.md#gf-463) | Anchored Taylor–Legendre cross numerator, rational-phase Fourier transfer, and sharp log(4/3) entropy budget for ln 2 = α₂,₃ + R | Written proof | Denominators and the limits of a good approximation |
 | [GF-464](../../docs/results.md#gf-464) | All-N binary transition bound T_e(N) ≥ ⌊log₂ N⌋, exact Padé residue reduction, and bounded-type and base-4 sharpness barriers for e | Written proof | Euler’s number and first repetitions |
 | [GF-465](../../docs/results.md#gf-465) | Sharp iff BBP hexadecimal window barrier, odd-denominator BBP+Machin gauge persistence, and Lindemann Chudnovsky rigidity for π | Written proof | Denominators and the limits of a good approximation |

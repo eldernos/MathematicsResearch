@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-33 registered results: Lean-supported paper proof 5, Paper proof 28. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+33 registered results: Paper proof 33. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -14,7 +14,7 @@ Even a promise that the answer is either perfect uniformity or maximal discrepan
 
 On the prescribed geometric block schedule, for Lebesgue-almost every real only finitely many blocks admit a rational radix-orbit model with denominator at most a fixed power of the block length and mean distance modulo one at most 1/(16b⁴).
 
-**Lean-supported paper proof** · [Checkpoint 8](../phases.md#checkpoint-8) · [statement, scope and proofs](../id/ac-01-25.md#ac-10) · proof: [finite-support-discrepancy.md § how far polynomial denominator models can reach](../../../notes/finite-support-discrepancy.md#how-far-polynomial-denominator-models-can-reach)
+**Paper proof** · [Checkpoint 8](../phases.md#checkpoint-8) · [statement, scope and proofs](../id/ac-01-25.md#ac-10) · proof: [finite-support-discrepancy.md § how far polynomial denominator models can reach](../../../notes/finite-support-discrepancy.md#how-far-polynomial-denominator-models-can-reach)
 
 <a id="ac-11"></a>
 
@@ -70,7 +70,7 @@ The exponential and positive-order polylogarithm generating functions lie outsid
 
 Every translation preserving asymptotic discrepancy in base b also preserves it in base bᵏ. For k ≥ 2 the converse fails because 1/(bᵏ−1) is fixed under multiplication by bᵏ modulo one and has a nontrivial orbit in base b.
 
-**Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-18) · proof: [phase21/classical-barriers.md](../../../notes/phase21/classical-barriers.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-18) · proof: [phase21/classical-barriers.md](../../../notes/phase21/classical-barriers.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-49"></a>
 
@@ -78,7 +78,7 @@ Every translation preserving asymptotic discrepancy in base b also preserves it 
 
 For a finite orbit, the r-by-r Toeplitz Gram determinant at frequency h is bounded by the (r−1)-st power of one minus the squared modulus of the first Fourier average at h. Equality holds exactly when the intervening Fourier averages are its successive powers.
 
-**Lean-supported paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-26-50.md#gf-49) · proof: [phase26/toeplitz-determinants-and-uniformity.md](../../../notes/phase26/toeplitz-determinants-and-uniformity.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-26-50.md#gf-49) · proof: [phase26/toeplitz-determinants-and-uniformity.md](../../../notes/phase26/toeplitz-determinants-and-uniformity.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-80"></a>
 
@@ -102,7 +102,7 @@ In the signed Lambert carry model at stretch 3, dropping the independence assump
 
 A finite subset of terms of the alternating factorial series for 1/e with largest index at least 8 cannot have a dyadic sum. Each term retains its original sign.
 
-**Lean-supported paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-205) · proof: [phase38/w1-shell-regrouping-sonnet.md](../../../notes/phase38/w1-shell-regrouping-sonnet.md), [phase38/w1-partitions-sol.md](../../../notes/phase38/w1-partitions-sol.md), [phase38/reviews/r4-shell-entropy-sol.md](../../../notes/phase38/reviews/r4-shell-entropy-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md) · benchmark: [BC-16 e](../../constants/bc-16.md), [BC-17 1/e](../../constants/bc-17.md)
+**Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-205) · proof: [phase38/w1-shell-regrouping-sonnet.md](../../../notes/phase38/w1-shell-regrouping-sonnet.md), [phase38/w1-partitions-sol.md](../../../notes/phase38/w1-partitions-sol.md), [phase38/reviews/r4-shell-entropy-sol.md](../../../notes/phase38/reviews/r4-shell-entropy-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md) · benchmark: [BC-16 e](../../constants/bc-16.md), [BC-17 1/e](../../constants/bc-17.md)
 
 <a id="gf-206"></a>
 
@@ -182,7 +182,7 @@ Even for programs guaranteed to output every digit in a fixed base, no algorithm
 
 If the first two Fourier averages of the ternary shift orbit each have upper limit in magnitude below 1/4, every ternary digit has positive lower frequency. Equality fails to suffice because 1/10 avoids the middle digit.
 
-**Lean-supported paper proof** · [Phase 50](../phases-2.md#phase-50) · [statement, scope and proofs](../id/gf-451-475.md#gf-462) · proof: [phase50/w1-a1-log2-numerator-sol.md](../../../notes/phase50/w1-a1-log2-numerator-sol.md), [phase50/r-a1-log2-numerator-review-sonnet.md](../../../notes/phase50/r-a1-log2-numerator-review-sonnet.md), [phase50/w1-e-discovery-transfer-neon.md](../../../notes/phase50/w1-e-discovery-transfer-neon.md), [phase50/r-e-fourier-review-astra.md](../../../notes/phase50/r-e-fourier-review-astra.md), [phase50/w2-lean-classical-bounds-sol.md](../../../notes/phase50/w2-lean-classical-bounds-sol.md), [phase50/r2-lean-review-opus.md](../../../notes/phase50/r2-lean-review-opus.md)
+**Paper proof** · [Phase 50](../phases-2.md#phase-50) · [statement, scope and proofs](../id/gf-451-475.md#gf-462) · proof: [phase50/w1-a1-log2-numerator-sol.md](../../../notes/phase50/w1-a1-log2-numerator-sol.md), [phase50/r-a1-log2-numerator-review-sonnet.md](../../../notes/phase50/r-a1-log2-numerator-review-sonnet.md), [phase50/w1-e-discovery-transfer-neon.md](../../../notes/phase50/w1-e-discovery-transfer-neon.md), [phase50/r-e-fourier-review-astra.md](../../../notes/phase50/r-e-fourier-review-astra.md), [phase50/w2-lean-classical-bounds-sol.md](../../../notes/phase50/w2-lean-classical-bounds-sol.md), [phase50/r2-lean-review-opus.md](../../../notes/phase50/r2-lean-review-opus.md)
 
 <a id="gf-630"></a>
 

@@ -6,7 +6,7 @@
 
 The integers represented by a quadratic form leave a measurable signature in a theta value’s digits. Their sparsity forces almost every fixed-length block to be all zeros.
 
-22 registered results: Kernel-verified 1, Lean-supported paper proof 1, Paper proof 17, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+22 registered results: Kernel-verified 1, Paper proof 18, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-06"></a>
 
@@ -62,7 +62,7 @@ Truncate Euler’s pentagonal series at exponent m and take its reciprocal. Its 
 
 For integers b ≥ 2 and m ≥ 3, take the reciprocal of the base-b generating sum for partitions into powers of m. At each fixed length the all-zero word has exactly the interval from 1/(m(m−1)) to 1/m as its set of frequency limit points.
 
-**Lean-supported paper proof** · [Phase 24](../phases.md#phase-24) · [statement, scope and proofs](../id/gf-26-50.md#gf-37) · proof: [phase24/simple-normality-and-word-laws.md](../../../notes/phase24/simple-normality-and-word-laws.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-27 Mahler m-ary partition reciprocals Y\_{b,m} (m ≥ 3)](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 24](../phases.md#phase-24) · [statement, scope and proofs](../id/gf-26-50.md#gf-37) · proof: [phase24/simple-normality-and-word-laws.md](../../../notes/phase24/simple-normality-and-word-laws.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-27 Mahler m-ary partition reciprocals Y\_{b,m} (m ≥ 3)](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-38"></a>
 

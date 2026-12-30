@@ -6,7 +6,7 @@
 
 Multiplying Stoneham numbers from different prime families can leave long stretches of uniformity. The remaining obstruction is concentrated in rational cycles.
 
-55 registered results: Kernel-verified 11, Lean-supported paper proof 5, Paper proof 39. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+55 registered results: Kernel-verified 11, Lean-supported paper proof 1, Paper proof 43. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="st-10"></a>
 
@@ -190,7 +190,7 @@ For the binary Stoneham product on parameters 3 and 5, simultaneous top prime-po
 
 For the binary Stoneham product with parameters 3 and 5, the logarithmically weighted mean of the discrepancies of its ordinary binary prefixes tends to zero. Thus the lower limit of ordinary discrepancy is zero.
 
-**Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-27) · proof: [phase14/mixed-interpolation.md](../../../notes/phase14/mixed-interpolation.md), [phase14/reviews/mixed-depth.md](../../../notes/phase14/reviews/mixed-depth.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md)
+**Paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-27) · proof: [phase14/mixed-interpolation.md](../../../notes/phase14/mixed-interpolation.md), [phase14/reviews/mixed-depth.md](../../../notes/phase14/reviews/mixed-depth.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md)
 
 <a id="st-29"></a>
 
@@ -198,7 +198,7 @@ For the binary Stoneham product with parameters 3 and 5, the logarithmically wei
 
 For the product of the binary Stoneham numbers with parameters 3 and 5, Lean bounds upper binary discrepancy by 0.37048 and a paper proof gives 0.37047223953703. When the retained index pairs form a full rectangle, the denominator retains a growing power of 3.
 
-**Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-29) · proof: [phase14/nonrectangular-coverage.md](../../../notes/phase14/nonrectangular-coverage.md), [phase14/reviews/refined-cancellation.md](../../../notes/phase14/reviews/refined-cancellation.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-29) · proof: [phase14/nonrectangular-coverage.md](../../../notes/phase14/nonrectangular-coverage.md), [phase14/reviews/refined-cancellation.md](../../../notes/phase14/reviews/refined-cancellation.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="st-30"></a>
 
@@ -390,7 +390,7 @@ At each level k ≥ 2, rational models can match the cleared base-six orbit of t
 
 Divide the Stoneham number α₃,₅ by 7 and add the sum of reciprocal powers of 6 with factorial exponents starting at the factorial of two. In base 6 every word has positive lower frequency even on starts in any fixed residue class.
 
-**Lean-supported paper proof** · [Phase 47](../phases-2.md#phase-47) · [statement, scope and proofs](../id/gf-426-450.md#gf-448) · proof: [phase47/w1-d-transfer-wildcard-neon.md](../../../notes/phase47/w1-d-transfer-wildcard-neon.md), [phase47/r2-review-a2d-sol.md](../../../notes/phase47/r2-review-a2d-sol.md)
+**Paper proof** · [Phase 47](../phases-2.md#phase-47) · [statement, scope and proofs](../id/gf-426-450.md#gf-448) · proof: [phase47/w1-d-transfer-wildcard-neon.md](../../../notes/phase47/w1-d-transfer-wildcard-neon.md), [phase47/r2-review-a2d-sol.md](../../../notes/phase47/r2-review-a2d-sol.md)
 
 <a id="gf-453"></a>
 
@@ -422,7 +422,7 @@ For the Stoneham numbers α₃,₅ and α₂,₃ in base 6, each fixed word has 
 
 For the base-3 expansion of the sum of 1/(m·2ᵐ) over positive powers m of 3, positive lower pair-defect density holds exactly when sections uniformly separated from the relevant endpoint occur with bounded gaps. Both conditions are open for each defect family.
 
-**Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-602) · proof: [phase81/Joint](../../../notes/phase81/Joint/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)
+**Paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-602) · proof: [phase81/Joint](../../../notes/phase81/Joint/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md)
 
 <a id="gf-606"></a>
 

@@ -97,16 +97,16 @@ Browse the [results by subject](docs/groups.md), every family in the [catalogue]
 <!-- BEGIN FAMILIES -->
 | Family | Registered results | Kernel-verified | Lean-supported paper proof | Paper proof | Finite certificate | Manuscripts | Survey |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| **Stoneham polynomial images and products** | [35](docs/results.md#st-01) (ST-01 to ST-35) | 20 | 3 | 12 | 0 | I, VIII | [survey](docs/survey.md#stoneham-polynomial-images-and-products) |
-| **Localized logarithms and polylogarithms** | [85](docs/results.md#ls-01) (LS-01 to LS-85) | 32 | 2 | 51 | 0 | II | [survey](docs/survey.md#localized-logarithms-and-polylogarithms) |
+| **Stoneham polynomial images and products** | [35](docs/results.md#st-01) (ST-01 to ST-35) | 20 | 1 | 14 | 0 | I, VIII | [survey](docs/survey.md#stoneham-polynomial-images-and-products) |
+| **Localized logarithms and polylogarithms** | [85](docs/results.md#ls-01) (LS-01 to LS-85) | 32 | 0 | 53 | 0 | II | [survey](docs/survey.md#localized-logarithms-and-polylogarithms) |
 | **Polynomial weights and masked supports** | [10](docs/results.md#mw-01) (MW-01 to MW-10) | 10 | 0 | 0 | 0 | II | [survey](docs/survey.md#polynomial-weights-and-masked-supports) |
 | **Cyclotomic resonance and finite combinations** | [7](docs/results.md#cr-01) (CR-01 to CR-07) | 7 | 0 | 0 | 0 | III | [survey](docs/survey.md#cyclotomic-resonance-and-signed-expansions) |
 | **Exact discrepancy and symbolic spectra** | [11](docs/results.md#ds-01) (DS-01 to DS-11) | 9 | 1 | 1 | 0 | III | [survey](docs/survey.md#exact-discrepancy-and-symbolic-spectra) |
-| **Rational-orbit certificates, coverage and rigidity** | [11](docs/results.md#ac-01) (AC-01 to AC-11) | 9 | 1 | 1 | 0 | IV | [survey](docs/survey.md#rational-orbit-certificates) |
-| **Classical constant arithmetic** | [99](docs/results.md#cc-01) (CC-01 to CC-99) | 23 | 13 | 61 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
+| **Rational-orbit certificates, coverage and rigidity** | [11](docs/results.md#ac-01) (AC-01 to AC-11) | 9 | 0 | 2 | 0 | IV | [survey](docs/survey.md#rational-orbit-certificates) |
+| **Classical constant arithmetic** | [99](docs/results.md#cc-01) (CC-01 to CC-99) | 23 | 3 | 71 | 2 | V, VI, IX | [survey](docs/survey.md#classical-constant-arithmetic) |
 | **Synthetic expansions and translations** | [24](docs/results.md#sy-01) (SY-01 to SY-24) | 7 | 0 | 17 | 0 | VI, VII, X | [survey](docs/survey.md#iv-designing-the-distribution-through-rational-insertions) |
 | **Arithmetic of discrepancy and unrestricted prime support** | [22](docs/results.md#op-01) (OP-01 to OP-22) | 2 | 1 | 19 | 0 | VII, X | [survey](docs/survey.md#v-arithmetic-operations-and-all-prime-support) |
-| **Arithmetic generating functions and transfer** | [725](docs/results.md#gf-01) (GF-01 to GF-725) | 67 | 100 | 537 | 21 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
+| **Arithmetic generating functions and transfer** | [725](docs/results.md#gf-01) (GF-01 to GF-725) | 67 | 27 | 610 | 21 | none yet | [survey](docs/survey.md#vi-arithmetic-generating-functions-and-coefficient-transfer) |
 <!-- END FAMILIES -->
 
 ## Mathematical tools

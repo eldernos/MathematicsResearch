@@ -6,7 +6,7 @@
 
 Sparse integer coefficients can force maximal discrepancy even when the coefficients grow. The proof quantifies how far carries can disturb the digits.
 
-15 registered results: Kernel-verified 3, Lean-supported paper proof 3, Paper proof 9. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+15 registered results: Kernel-verified 3, Lean-supported paper proof 1, Paper proof 11. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-01"></a>
 
@@ -78,7 +78,7 @@ For integer b ≥ 2 and k ≥ 1, the discrepancy-preserving translation group in
 
 Weighting digit blocks by the square roots of their observed frequencies gives a discrepancy bound for translations by sparse remainders. Prefix sparsity suffices on prefixes, while arbitrary moving windows require uniform local control of exceptional starts.
 
-**Lean-supported paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-192) · proof: [phase37/w1-cyclotomic-transfer-sonnet.md](../../../notes/phase37/w1-cyclotomic-transfer-sonnet.md), [phase37/audits/s0-audit-gf176-179-180-sonnet.md](../../../notes/phase37/audits/s0-audit-gf176-179-180-sonnet.md), [phase37/formal-phase37.md](../../../notes/phase37/formal-phase37.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-192) · proof: [phase37/w1-cyclotomic-transfer-sonnet.md](../../../notes/phase37/w1-cyclotomic-transfer-sonnet.md), [phase37/audits/s0-audit-gf176-179-180-sonnet.md](../../../notes/phase37/audits/s0-audit-gf176-179-180-sonnet.md), [phase37/formal-phase37.md](../../../notes/phase37/formal-phase37.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-219"></a>
 
@@ -118,7 +118,7 @@ For irrational x, if 11x has 19 consecutive decimal digits alternating between o
 
 Take all numbers formed with ternary fractional digits 1 and 2 only. Doubling them modulo 1 gives exactly the same set as doubling those formed with 0 and 1 only, and both images equal the middle-thirds Cantor set modulo 1.
 
-**Lean-supported paper proof** · [Phase 60](../phases-2.md#phase-60) · [statement, scope and proofs](../id/gf-526-550.md#gf-529) · proof: [phase60/w1-w-wildcard-neon.md](../../../notes/phase60/w1-w-wildcard-neon.md), [phase60/r1-w-review-sol.md](../../../notes/phase60/r1-w-review-sol.md), [phase60/r1-w-recheck-sol.md](../../../notes/phase60/r1-w-recheck-sol.md), [phase60/r1-w-final-sol.md](../../../notes/phase60/r1-w-final-sol.md), [phase60/w3-lean-bridges-sol.md](../../../notes/phase60/w3-lean-bridges-sol.md), [phase60/r3-lean-bridges-review-neon.md](../../../notes/phase60/r3-lean-bridges-review-neon.md)
+**Paper proof** · [Phase 60](../phases-2.md#phase-60) · [statement, scope and proofs](../id/gf-526-550.md#gf-529) · proof: [phase60/w1-w-wildcard-neon.md](../../../notes/phase60/w1-w-wildcard-neon.md), [phase60/r1-w-review-sol.md](../../../notes/phase60/r1-w-review-sol.md), [phase60/r1-w-recheck-sol.md](../../../notes/phase60/r1-w-recheck-sol.md), [phase60/r1-w-final-sol.md](../../../notes/phase60/r1-w-final-sol.md), [phase60/w3-lean-bridges-sol.md](../../../notes/phase60/w3-lean-bridges-sol.md), [phase60/r3-lean-bridges-review-neon.md](../../../notes/phase60/r3-lean-bridges-review-neon.md)
 
 <a id="gf-631"></a>
 

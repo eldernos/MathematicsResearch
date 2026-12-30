@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-47 registered results: Kernel-verified 3, Lean-supported paper proof 9, Paper proof 35. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+47 registered results: Kernel-verified 3, Lean-supported paper proof 2, Paper proof 42. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -14,7 +14,7 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 
 For every irrational x, at least three distinct digits recur infinitely often in base 4 for x or 9x. No smaller positive integer multiplier works for every irrational x.
 
-**Lean-supported paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-490) · proof: [phase54/w1-pi-linked-bbp-astra.md](../../../notes/phase54/w1-pi-linked-bbp-astra.md), [phase54/w3-lean-formalization-sol.md](../../../notes/phase54/w3-lean-formalization-sol.md), [phase54/r1-pi-review-opus.md](../../../notes/phase54/r1-pi-review-opus.md), [phase54/r3-lean-review-neon.md](../../../notes/phase54/r3-lean-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 54](../phases-2.md#phase-54) · [statement, scope and proofs](../id/gf-476-500.md#gf-490) · proof: [phase54/w1-pi-linked-bbp-astra.md](../../../notes/phase54/w1-pi-linked-bbp-astra.md), [phase54/w3-lean-formalization-sol.md](../../../notes/phase54/w3-lean-formalization-sol.md), [phase54/r1-pi-review-opus.md](../../../notes/phase54/r1-pi-review-opus.md), [phase54/r3-lean-review-neon.md](../../../notes/phase54/r3-lean-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-535"></a>
 
@@ -30,7 +30,7 @@ For a finite nonempty set of integer bases, take the largest gap between 1 and t
 
 For every irrational, the larger of the two gaps between 1 and the discrepancy of its first N shifts in bases 6 and 12, multiplied by N/(log N)², has positive upper limit. Some irrationals have lower limit zero.
 
-**Lean-supported paper proof** · [Phase 62](../phases-2.md#phase-62) · [statement, scope and proofs](../id/gf-526-550.md#gf-536) · proof: [phase62/w1-c1-multibase-limsup-astra.md](../../../notes/phase62/w1-c1-multibase-limsup-astra.md), [phase62/r1-c1-multibase-limsup-review-neon.md](../../../notes/phase62/r1-c1-multibase-limsup-review-neon.md), [phase62/w1-c2-lean-multibase-sol.md](../../../notes/phase62/w1-c2-lean-multibase-sol.md), [phase62/r1-c2-lean-multibase-review-neon.md](../../../notes/phase62/r1-c2-lean-multibase-review-neon.md), [phase62/w2-ex-multibase-c-sol.md](../../../notes/phase62/w2-ex-multibase-c-sol.md), [phase62/r2-ex-multibase-c-review-neon.md](../../../notes/phase62/r2-ex-multibase-c-review-neon.md), [phase62/w3-lean-multibase-limsup-sol.md](../../../notes/phase62/w3-lean-multibase-limsup-sol.md), [phase62/r3-lean-multibase-limsup-review-neon.md](../../../notes/phase62/r3-lean-multibase-limsup-review-neon.md)
+**Paper proof** · [Phase 62](../phases-2.md#phase-62) · [statement, scope and proofs](../id/gf-526-550.md#gf-536) · proof: [phase62/w1-c1-multibase-limsup-astra.md](../../../notes/phase62/w1-c1-multibase-limsup-astra.md), [phase62/r1-c1-multibase-limsup-review-neon.md](../../../notes/phase62/r1-c1-multibase-limsup-review-neon.md), [phase62/w1-c2-lean-multibase-sol.md](../../../notes/phase62/w1-c2-lean-multibase-sol.md), [phase62/r1-c2-lean-multibase-review-neon.md](../../../notes/phase62/r1-c2-lean-multibase-review-neon.md), [phase62/w2-ex-multibase-c-sol.md](../../../notes/phase62/w2-ex-multibase-c-sol.md), [phase62/r2-ex-multibase-c-review-neon.md](../../../notes/phase62/r2-ex-multibase-c-review-neon.md), [phase62/w3-lean-multibase-limsup-sol.md](../../../notes/phase62/w3-lean-multibase-limsup-sol.md), [phase62/r3-lean-multibase-limsup-review-neon.md](../../../notes/phase62/r3-lean-multibase-limsup-review-neon.md)
 
 <a id="gf-553"></a>
 
@@ -54,7 +54,7 @@ If 1 and d real numbers are linearly independent over the rationals, then in eve
 
 For every real x, the counts of ternary ones in the first N fractional digits of x, x + 1/2 and 2x add up to exactly N. This applies even to terminating expansions when digits are chosen greedily.
 
-**Lean-supported paper proof** · [Phase 51](../phases-2.md#phase-51) · [statement, scope and proofs](../id/gf-451-475.md#gf-470) · proof: [phase51/w1-f-synthesis-obligations-neon.md](../../../notes/phase51/w1-f-synthesis-obligations-neon.md), [phase51/w2-exchange-quadratics-degree-d-astra.md](../../../notes/phase51/w2-exchange-quadratics-degree-d-astra.md), [phase51/w2-lean-global-bounds-sol.md](../../../notes/phase51/w2-lean-global-bounds-sol.md), [phase51/r1-f-synthesis-review-sol.md](../../../notes/phase51/r1-f-synthesis-review-sol.md), [phase51/r2-exchange-review-opus.md](../../../notes/phase51/r2-exchange-review-opus.md), [phase51/r2-lean-review-opus.md](../../../notes/phase51/r2-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 51](../phases-2.md#phase-51) · [statement, scope and proofs](../id/gf-451-475.md#gf-470) · proof: [phase51/w1-f-synthesis-obligations-neon.md](../../../notes/phase51/w1-f-synthesis-obligations-neon.md), [phase51/w2-exchange-quadratics-degree-d-astra.md](../../../notes/phase51/w2-exchange-quadratics-degree-d-astra.md), [phase51/w2-lean-global-bounds-sol.md](../../../notes/phase51/w2-lean-global-bounds-sol.md), [phase51/r1-f-synthesis-review-sol.md](../../../notes/phase51/r1-f-synthesis-review-sol.md), [phase51/r2-exchange-review-opus.md](../../../notes/phase51/r2-exchange-review-opus.md), [phase51/r2-lean-review-opus.md](../../../notes/phase51/r2-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-478"></a>
 
@@ -62,7 +62,7 @@ For every real x, the counts of ternary ones in the first N fractional digits of
 
 For any real x in any integer base b ≥ 2, at least one of x and x + 1/(b+1) has lower limiting discrepancy at most 1 − 1/b². In binary, both upper limiting discrepancies can nevertheless equal one.
 
-**Lean-supported paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-478) · proof: [phase52/w1-w2-wildcard-neon.md](../../../notes/phase52/w1-w2-wildcard-neon.md), [phase52/w2-ex-q-sectors-degree-d-sol.md](../../../notes/phase52/w2-ex-q-sectors-degree-d-sol.md), [phase52/r1-tl2w2-review-astra.md](../../../notes/phase52/r1-tl2w2-review-astra.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-478) · proof: [phase52/w1-w2-wildcard-neon.md](../../../notes/phase52/w1-w2-wildcard-neon.md), [phase52/w2-ex-q-sectors-degree-d-sol.md](../../../notes/phase52/w2-ex-q-sectors-degree-d-sol.md), [phase52/r1-tl2w2-review-astra.md](../../../notes/phase52/r1-tl2w2-review-astra.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-06 Plastic number ρ](../../constants/bc-06.md), [BC-07 √2 + √3](../../constants/bc-07.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-483"></a>
 
@@ -70,7 +70,7 @@ For any real x in any integer base b ≥ 2, at least one of x and x + 1/(b+1) ha
 
 In any integer base b ≥ 2, take the smaller of the two lower limiting discrepancies of x and x + 1/(b+1). Its maximum over real x is b/(b+1), attained at x = 1/(b²−1).
 
-**Lean-supported paper proof** · [Phase 53](../phases-2.md#phase-53) · [statement, scope and proofs](../id/gf-476-500.md#gf-483) · proof: [phase53/w1-w-wildcard-neon.md](../../../notes/phase53/w1-w-wildcard-neon.md), [phase53/r1-pubw-review-sol.md](../../../notes/phase53/r1-pubw-review-sol.md), [phase53/r3-lean-review-opus.md](../../../notes/phase53/r3-lean-review-opus.md) · benchmark: [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BC-45 Kempner–Fredholm number](../../constants/bc-45.md), [BF-21 Lacunary 0–1 series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 53](../phases-2.md#phase-53) · [statement, scope and proofs](../id/gf-476-500.md#gf-483) · proof: [phase53/w1-w-wildcard-neon.md](../../../notes/phase53/w1-w-wildcard-neon.md), [phase53/r1-pubw-review-sol.md](../../../notes/phase53/r1-pubw-review-sol.md), [phase53/r3-lean-review-opus.md](../../../notes/phase53/r3-lean-review-opus.md) · benchmark: [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BC-45 Kempner–Fredholm number](../../constants/bc-45.md), [BF-21 Lacunary 0–1 series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-484"></a>
 
@@ -134,7 +134,7 @@ For every irrational, the larger gap between 1 and the first N shifts’ discrep
 
 For an integer base b ≥ 2, irrational x and a fixed nonempty finite list of nonempty words, among M consecutive positive multipliers only o(M) give mx whose expansion eventually avoids every listed word. In base 2 every positive multiple has both digits recurring.
 
-**Lean-supported paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-589) · proof: [phase78/Multipliers](../../../notes/phase78/Multipliers/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
+**Paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-589) · proof: [phase78/Multipliers](../../../notes/phase78/Multipliers/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
 
 <a id="gf-594"></a>
 
@@ -166,7 +166,7 @@ For the golden-mean greedy map T and almost every x, for every Q ≥ 1 a positiv
 
 For a point in d dimensions, 1 and its coordinates are rationally independent exactly when, at every resolution, almost all integer multiples of the d-fold sumset of its base-b tail limit set are dense. Sometimes all d summands are needed.
 
-**Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-601) · proof: [phase81/Joint](../../../notes/phase81/Joint/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
+**Paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-601) · proof: [phase81/Joint](../../../notes/phase81/Joint/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
 
 <a id="gf-603"></a>
 

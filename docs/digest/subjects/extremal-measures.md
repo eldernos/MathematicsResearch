@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-51 registered results: Kernel-verified 5, Lean-supported paper proof 5, Paper proof 38, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+51 registered results: Kernel-verified 5, Lean-supported paper proof 1, Paper proof 42, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -22,7 +22,7 @@ For independent binary digits with rational zero probability p strictly between 
 
 In even base b, let P be the absolute difference between limiting frequencies of even and odd digits. The largest P compatible with limiting discrepancy P/b is (b−2)/(2(b−1)), attained by a computable irrational.
 
-**Lean-supported paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-526-550.md#gf-549) · proof: [phase64/w1-w-parity-opus.md](../../../notes/phase64/w1-w-parity-opus.md), [phase64/r1-w-parity-review-astra.md](../../../notes/phase64/r1-w-parity-review-astra.md), [phase64/r3-lean-parity-review-astra.md](../../../notes/phase64/r3-lean-parity-review-astra.md)
+**Paper proof** · [Phase 64](../phases-2.md#phase-64) · [statement, scope and proofs](../id/gf-526-550.md#gf-549) · proof: [phase64/w1-w-parity-opus.md](../../../notes/phase64/w1-w-parity-opus.md), [phase64/r1-w-parity-review-astra.md](../../../notes/phase64/r1-w-parity-review-astra.md), [phase64/r3-lean-parity-review-astra.md](../../../notes/phase64/r3-lean-parity-review-astra.md)
 
 <a id="gf-558"></a>
 
@@ -30,7 +30,7 @@ In even base b, let P be the absolute difference between limiting frequencies of
 
 In even base b ≥ 4, fix the absolute difference P between even and odd digit masses at (b−2)/(2(b−1)) + δ. Among shift-invariant probability laws, the least discrepancy minus P/b is asymptotic to 2δ/(b² L) as δ tends to zero from above, with L the base-b logarithm of 1/δ.
 
-**Lean-supported paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-558) · proof: [phase65/w1-w-sharp-parity-opus.md](../../../notes/phase65/w1-w-sharp-parity-opus.md), [phase65/r1-w-sharp-parity-review-astra.md](../../../notes/phase65/r1-w-sharp-parity-review-astra.md), [phase65/r1-w-recheck-astra.md](../../../notes/phase65/r1-w-recheck-astra.md), [phase65/w2-ex-wlp-astra.md](../../../notes/phase65/w2-ex-wlp-astra.md), [phase65/r2-ex-wlp-review-neon.md](../../../notes/phase65/r2-ex-wlp-review-neon.md), [phase65/w3-lean-sharp-parity-sol.md](../../../notes/phase65/w3-lean-sharp-parity-sol.md), [phase65/r3-lean-sharp-parity-review-neon.md](../../../notes/phase65/r3-lean-sharp-parity-review-neon.md)
+**Paper proof** · [Phase 65](../phases-2.md#phase-65) · [statement, scope and proofs](../id/gf-551-575.md#gf-558) · proof: [phase65/w1-w-sharp-parity-opus.md](../../../notes/phase65/w1-w-sharp-parity-opus.md), [phase65/r1-w-sharp-parity-review-astra.md](../../../notes/phase65/r1-w-sharp-parity-review-astra.md), [phase65/r1-w-recheck-astra.md](../../../notes/phase65/r1-w-recheck-astra.md), [phase65/w2-ex-wlp-astra.md](../../../notes/phase65/w2-ex-wlp-astra.md), [phase65/r2-ex-wlp-review-neon.md](../../../notes/phase65/r2-ex-wlp-review-neon.md), [phase65/w3-lean-sharp-parity-sol.md](../../../notes/phase65/w3-lean-sharp-parity-sol.md), [phase65/r3-lean-sharp-parity-review-neon.md](../../../notes/phase65/r3-lean-sharp-parity-review-neon.md)
 
 <a id="gf-564"></a>
 
@@ -110,7 +110,7 @@ For each k-digit prime p in base b ≥ 3, place digits k through 2k−1 of 1/p a
 
 In base b ≥ 3 let P sum 1/(p·bᵖ) over primes p and obtain R by subtracting each term’s block at places p+k through p+2k−1 for k-digit p. If P or R is normal, every word has positive lower frequency in the other, but the premise is open.
 
-**Lean-supported paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/gf-576-600.md#gf-593) · proof: [phase79/Tails](../../../notes/phase79/Tails/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
+**Paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/gf-576-600.md#gf-593) · proof: [phase79/Tails](../../../notes/phase79/Tails/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
 
 <a id="gf-595"></a>
 
@@ -126,7 +126,7 @@ Independently and uniformly permute primes within each base-b length class k, or
 
 Assuming the unrefereed theorem of Ding, Li and Zhang, in the binary sum of full-length shifted reciprocal-prime blocks, every fixed all-zero word has lower frequency at least the same positive constant. This implies base-2 nonnormality of that shifted sum.
 
-**Lean-supported paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-596) · proof: [phase80/Primes](../../../notes/phase80/Primes/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
+**Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-596) · proof: [phase80/Primes](../../../notes/phase80/Primes/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
 <a id="gf-600"></a>
 

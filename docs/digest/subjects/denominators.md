@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-170 registered results: Kernel-verified 25, Lean-supported paper proof 21, Paper proof 124. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+170 registered results: Kernel-verified 25, Lean-supported paper proof 6, Paper proof 139. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -54,7 +54,7 @@ Suppose every root of a monic integer polynomial is a root of unity times the sa
 
 Rounding Chebyshev polynomial coefficients for the integral of 1/(1+x) from zero to one gives rational approximations to 2ᴺ ln 2 with error O(1/N). The upper limiting log denominator per N is at most (ln 2)/(2 ln(1+√2)), below 5/12.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-44) · proof: [phase16/nonflat-approximants.md](../../../notes/phase16/nonflat-approximants.md)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-44) · proof: [phase16/nonflat-approximants.md](../../../notes/phase16/nonflat-approximants.md)
 
 <a id="op-20"></a>
 
@@ -158,7 +158,7 @@ The base-four and base-eight series for 2ᴺ ln 2 admit separate rational tail c
 
 Using the real part of a complex logarithm series at (1+i)/8 gives rational approximations to 2ᴺ ln 2 with error O(1/(N+1)). The log of the reduced denominator divided by N tends to 5/12.
 
-**Lean-supported paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-01-25.md#cc-14) · proof: [phase13/complementary-characters.md](../../../notes/phase13/complementary-characters.md), [phase13/reviews/classical-bands.md](../../../notes/phase13/reviews/classical-bands.md)
+**Paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-01-25.md#cc-14) · proof: [phase13/complementary-characters.md](../../../notes/phase13/complementary-characters.md), [phase13/reviews/classical-bands.md](../../../notes/phase13/reviews/classical-bands.md)
 
 <a id="cc-15"></a>
 
@@ -174,7 +174,7 @@ In the shifted binary series for ln 2 built from strides two and three, omit ter
 
 Scale the two-stride prefix of 2ⁿ ln 2 by a prime p above 3. On T consecutive indices starting at L ≥ 0 with T ≤ p and L+T below p², the first Fourier average modulo p² has limiting upper modulus at most one minus 2/27 as T/(√p log p) tends to infinity.
 
-**Lean-supported paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-01-25.md#cc-16) · proof: [phase13/complementary-characters.md § a uniform modular joint character deficit](../../../notes/phase13/complementary-characters.md#a-uniform-modular-joint-character-deficit)
+**Paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-01-25.md#cc-16) · proof: [phase13/complementary-characters.md § a uniform modular joint character deficit](../../../notes/phase13/complementary-characters.md#a-uniform-modular-joint-character-deficit)
 
 <a id="cc-17"></a>
 
@@ -182,7 +182,7 @@ Scale the two-stride prefix of 2ⁿ ln 2 by a prime p above 3. On T consecutive 
 
 Let yₙ be the diagonally corrected prefix for 2ⁿ ln 2. Among primes p above n+2 and at most 2n with p above 3, at most one makes p times three consecutive values starting at n fit an affine function of 2ʲ modulo p at offsets j = 0, 1, 2.
 
-**Lean-supported paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-01-25.md#cc-17) · proof: [phase13/corrected-numerators.md](../../../notes/phase13/corrected-numerators.md)
+**Paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/cc-01-25.md#cc-17) · proof: [phase13/corrected-numerators.md](../../../notes/phase13/corrected-numerators.md)
 
 <a id="cc-23"></a>
 
@@ -206,7 +206,7 @@ Take a fixed number of primes p from 2X/5 to 9X/20 with order of 2 above the cub
 
 For most fixed-size selections in the specified prime band, unequal small frequencies on the selected part of the two-stride ln 2 prefix and its remainder give power-saving cancellation on windows of at least a fixed power of the scale. Equal frequencies remain open.
 
-**Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/cc-01-25.md#cc-25) · proof: [phase14/reviews/primary-characters.md § what follows for the complementary factors](../../../notes/phase14/reviews/primary-characters.md#what-follows-for-the-complementary-factors), [phase14/primary-components.md § the uncontrolled fourier direction](../../../notes/phase14/primary-components.md#the-uncontrolled-fourier-direction)
+**Paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/cc-01-25.md#cc-25) · proof: [phase14/reviews/primary-characters.md § what follows for the complementary factors](../../../notes/phase14/reviews/primary-characters.md#what-follows-for-the-complementary-factors), [phase14/primary-components.md § the uncontrolled fourier direction](../../../notes/phase14/primary-components.md#the-uncontrolled-fourier-direction)
 
 <a id="cc-33"></a>
 
@@ -254,7 +254,7 @@ At binary cutoff N, rational formulas for ln 2 using real and Gaussian dyadic lo
 
 In the Lambert series for ln 2, the weight on 1/(2ᵐ−1) is the product of 1−p over distinct primes dividing m, divided by m. For m ≥ 2 the largest prime factor of m survives to full multiplicity in the reduced denominator of the weight.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-45) · proof: [phase16/weighted-lambert.md](../../../notes/phase16/weighted-lambert.md)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-45) · proof: [phase16/weighted-lambert.md](../../../notes/phase16/weighted-lambert.md)
 
 <a id="cc-50"></a>
 
@@ -388,9 +388,9 @@ For each binary Lambert sum with denominators 2ⁿ−1 or 2ⁿ+1, bounded change
 
 ### GF-50 · Prime-centered BBP Hankel determinants for ln 2: kernel-verified p-adic pole and nonvanishing, exact Cauchy-block cancellation, Uvarov–Christoffel collapse, reset barrier, and π, e, and ζ(3) extensions
 
-For a prime p and 1 ≤ r ≤ p, build an r-by-r Hankel matrix from scaled binary Taylor prefixes of ln 2 starting at p−r+1, then subtract any matrix with denominators coprime to p to obtain a determinant of p-adic valuation −r.
+For prime p and 1 ≤ r ≤ p, an r-by-r Hankel matrix of scaled binary Taylor prefixes of ln 2 from p−r+1 minus any matrix with denominators coprime to p has determinant of p-adic valuation −r. The accompanying ζ(3) extension relies on Broadhurst’s preprint.
 
-**Lean-supported paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-26-50.md#gf-50) · proof: [phase26/arithmetic-hankel-determinants.md](../../../notes/phase26/arithmetic-hankel-determinants.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-26-50.md#gf-50) · proof: [phase26/arithmetic-hankel-determinants.md](../../../notes/phase26/arithmetic-hankel-determinants.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-60"></a>
 
@@ -598,7 +598,7 @@ For the Markov–Apéry series for ζ(3), take a cutoff M from 2ᵏ up to but ex
 
 For Euler’s constant, the harmonic extrapolation (m+1)H(2ᵐ) − mH(2·2ᵐ) has 2-adic valuation v₂(m+2) − m − 1 for every m ≥ 1. The separate recurrence comparison uses the Kalisch et al. preprint.
 
-**Lean-supported paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-193) · proof: [phase37/w1-gamma-cahen-sonnet.md](../../../notes/phase37/w1-gamma-cahen-sonnet.md), [phase37/w1-literature-priority-sonnet.md](../../../notes/phase37/w1-literature-priority-sonnet.md), [phase37/formal-phase37.md](../../../notes/phase37/formal-phase37.md)
+**Paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-193) · proof: [phase37/w1-gamma-cahen-sonnet.md](../../../notes/phase37/w1-gamma-cahen-sonnet.md), [phase37/w1-literature-priority-sonnet.md](../../../notes/phase37/w1-literature-priority-sonnet.md), [phase37/formal-phase37.md](../../../notes/phase37/formal-phase37.md)
 
 <a id="gf-194"></a>
 
@@ -614,7 +614,7 @@ For binary controls agreeing across four truncation schemes for ln 2, the entrop
 
 In a signed regrouping of the Taylor series for ln 2 into finite blocks with dyadic sums, an odd prime index p cannot be completed before cutoff 2p. A construction completes every index m by cutoff 2m.
 
-**Lean-supported paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-203) · proof: [phase38/w1-shell-regrouping-sonnet.md](../../../notes/phase38/w1-shell-regrouping-sonnet.md), [phase38/w1-partitions-sol.md](../../../notes/phase38/w1-partitions-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-203) · proof: [phase38/w1-shell-regrouping-sonnet.md](../../../notes/phase38/w1-shell-regrouping-sonnet.md), [phase38/w1-partitions-sol.md](../../../notes/phase38/w1-partitions-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-204"></a>
 
@@ -638,7 +638,7 @@ All first-order base-16 series for π with eight fixed rational coefficients for
 
 In each integer base b ≥ 2, the Vacca–Addison partial sum through one less than b to the power m+1 has an exact expression in two harmonic numbers. The resulting bracket on Euler’s constant has width of order at most (m+1)/(b·bᵐ).
 
-**Lean-supported paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-208) · proof: [phase38/w1-classical-scan-sonnet.md](../../../notes/phase38/w1-classical-scan-sonnet.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md)
+**Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-201-225.md#gf-208) · proof: [phase38/w1-classical-scan-sonnet.md](../../../notes/phase38/w1-classical-scan-sonnet.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md)
 
 <a id="gf-214"></a>
 
@@ -646,7 +646,7 @@ In each integer base b ≥ 2, the Vacca–Addison partial sum through one less t
 
 Cancel the first r power moments in a finite logarithm identity for ln 2. An odd prime p drops out of the order-M Taylor denominator if p exceeds M/(r+1), is at most M, has square above M and divides none of the node or coefficient denominators.
 
-**Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-214) · proof: [phase39/w1-moment-logs-sol.md](../../../notes/phase39/w1-moment-logs-sol.md), [phase39/w1-frontier-escape-sonnet.md](../../../notes/phase39/w1-frontier-escape-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
+**Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-214) · proof: [phase39/w1-moment-logs-sol.md](../../../notes/phase39/w1-moment-logs-sol.md), [phase39/w1-frontier-escape-sonnet.md](../../../notes/phase39/w1-frontier-escape-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md)
 
 <a id="gf-215"></a>
 
@@ -662,7 +662,7 @@ A five-term dyadic logarithm identity for ln 2 cancels the first power moment. I
 
 In a signed regrouping of ln 2 into dyadic sums, each sequence of indices d, 2d, 4d and so on, with odd d ≥ 3, has an eventually periodic sequence of integer states. Its cycle determines the signs and frequency of zero block sums along that sequence.
 
-**Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-220) · proof: [phase39/w1-partitions-states-sol.md](../../../notes/phase39/w1-partitions-states-sol.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md)
+**Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-220) · proof: [phase39/w1-partitions-states-sol.md](../../../notes/phase39/w1-partitions-states-sol.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r3-sol-frontier-classical-sonnet.md](../../../notes/phase39/reviews/r3-sol-frontier-classical-sonnet.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md)
 
 <a id="gf-221"></a>
 
@@ -1062,7 +1062,7 @@ In base 4, if the upper finite-state dimension of ln 2 minus the Stoneham number
 
 Write ln 2 as a sum of two reals and read their two-digit base-4 blocks at each common start as integers. Zero recurs infinitely often in the base-4 expansion of ln 2 exactly when the block sums modulo 16 fall below 4 at infinitely many starts.
 
-**Lean-supported paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-477) · proof: [phase52/w1-l1-log2-taylor-sol.md](../../../notes/phase52/w1-l1-log2-taylor-sol.md), [phase52/w1-l2-log2-carry2-opus.md](../../../notes/phase52/w1-l2-log2-carry2-opus.md), [phase52/w2-ex-log-same-shifts-astra.md](../../../notes/phase52/w2-ex-log-same-shifts-astra.md), [phase52/r1-q1l1de-review-opus.md](../../../notes/phase52/r1-q1l1de-review-opus.md), [phase52/r1-tl2w2-review-astra.md](../../../notes/phase52/r1-tl2w2-review-astra.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 52](../phases-2.md#phase-52) · [statement, scope and proofs](../id/gf-476-500.md#gf-477) · proof: [phase52/w1-l1-log2-taylor-sol.md](../../../notes/phase52/w1-l1-log2-taylor-sol.md), [phase52/w1-l2-log2-carry2-opus.md](../../../notes/phase52/w1-l2-log2-carry2-opus.md), [phase52/w2-ex-log-same-shifts-astra.md](../../../notes/phase52/w2-ex-log-same-shifts-astra.md), [phase52/r1-q1l1de-review-opus.md](../../../notes/phase52/r1-q1l1de-review-opus.md), [phase52/r1-tl2w2-review-astra.md](../../../notes/phase52/r1-tl2w2-review-astra.md), [phase52/r2-ex-q-log-review-opus.md](../../../notes/phase52/r2-ex-q-log-review-opus.md), [phase52/r3-lean-review-opus.md](../../../notes/phase52/r3-lean-review-opus.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-485"></a>
 
@@ -1142,7 +1142,7 @@ Among the first N base-4 shifts of ln 2, at least log N divided by log(3.5745539
 
 Write ln 2 = S + R with S the sum of 1/(m·2ᵐ) over positive powers m of 3. Using Krisman’s unrefereed preprint, some fixed j from 0 to 8 gives infinitely many matching base-4 digits of 3(S + j/9) and R − j/9, with the case j = 0 still open.
 
-**Lean-supported paper proof** · [Phase 60](../phases-2.md#phase-60) · [statement, scope and proofs](../id/gf-501-525.md#gf-525) · proof: [phase60/w1-b1-log-clock-astra.md](../../../notes/phase60/w1-b1-log-clock-astra.md), [phase60/r1-b1-log-clock-review-neon.md](../../../notes/phase60/r1-b1-log-clock-review-neon.md), [phase60/w1-b2-log-bias-sol.md](../../../notes/phase60/w1-b2-log-bias-sol.md), [phase60/r1-b2-log-bias-review-neon.md](../../../notes/phase60/r1-b2-log-bias-review-neon.md), [phase60/w2-ex-log-ab-astra.md](../../../notes/phase60/w2-ex-log-ab-astra.md), [phase60/r2-ex-log-ab-review-neon.md](../../../notes/phase60/r2-ex-log-ab-review-neon.md), [phase60/w1-hail-engine-sol.md](../../../notes/phase60/w1-hail-engine-sol.md), [phase60/search-runs.md](../../../notes/phase60/search-runs.md), [phase60/r1-hail-review-neon.md](../../../notes/phase60/r1-hail-review-neon.md), [phase60/w3-lean-bridges-sol.md](../../../notes/phase60/w3-lean-bridges-sol.md), [phase60/r3-lean-bridges-review-neon.md](../../../notes/phase60/r3-lean-bridges-review-neon.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 60](../phases-2.md#phase-60) · [statement, scope and proofs](../id/gf-501-525.md#gf-525) · proof: [phase60/w1-b1-log-clock-astra.md](../../../notes/phase60/w1-b1-log-clock-astra.md), [phase60/r1-b1-log-clock-review-neon.md](../../../notes/phase60/r1-b1-log-clock-review-neon.md), [phase60/w1-b2-log-bias-sol.md](../../../notes/phase60/w1-b2-log-bias-sol.md), [phase60/r1-b2-log-bias-review-neon.md](../../../notes/phase60/r1-b2-log-bias-review-neon.md), [phase60/w2-ex-log-ab-astra.md](../../../notes/phase60/w2-ex-log-ab-astra.md), [phase60/r2-ex-log-ab-review-neon.md](../../../notes/phase60/r2-ex-log-ab-review-neon.md), [phase60/w1-hail-engine-sol.md](../../../notes/phase60/w1-hail-engine-sol.md), [phase60/search-runs.md](../../../notes/phase60/search-runs.md), [phase60/r1-hail-review-neon.md](../../../notes/phase60/r1-hail-review-neon.md), [phase60/w3-lean-bridges-sol.md](../../../notes/phase60/w3-lean-bridges-sol.md), [phase60/r3-lean-bridges-review-neon.md](../../../notes/phase60/r3-lean-bridges-review-neon.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-528"></a>
 
@@ -1182,7 +1182,7 @@ A two-parameter Wallis-exponential family gives a series for π/(2e) whose reduc
 
 For Wallis-exponential series summing to π/(2e), normalized coefficients have a falling-factorial expansion at every fixed order r. For general multipliers the power r+1/2 in the absolute summability condition for the remainder is sharp.
 
-**Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-604) · proof: [phase81/Analytic](../../../notes/phase81/Analytic/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-601-625.md#gf-604) · proof: [phase81/Analytic](../../../notes/phase81/Analytic/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-16 e](../../constants/bc-16.md)
 
 <a id="gf-609"></a>
 

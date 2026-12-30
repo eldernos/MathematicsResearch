@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1026
+total = 1029
 count_representation_synthesis = 253
 count_transfer_tool = 230
 count_cancellation_rationalization = 73
 count_limitation = 157
-count_target_constant = 308
+count_target_constant = 311
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5146,3 +5146,18 @@ reason = "Short quadratic trace autocorrelation classification, Q(sqrt(7)) mod-7
 id = "GF-722"
 category = "transfer_tool"
 reason = "Kernel-verified printed-core BaseRange and OrderCost closures (countable lists, concrete literal machine, bit caps, repeated trials) and 37-headline owner replay"
+
+[[entry]]
+id = "GF-723"
+category = "target_constant"
+reason = "Strict extreme discrepancy for √34, √3 and irrational quadratic coordinates admitting one of two rational norm witnesses."
+
+[[entry]]
+id = "GF-724"
+category = "target_constant"
+reason = "Numerical height of a base giving strict half star discrepancy for any real quadratic irrational."
+
+[[entry]]
+id = "GF-725"
+category = "target_constant"
+reason = "Numerical height for the unsteered mixed trace construction with norm −1 unit data."

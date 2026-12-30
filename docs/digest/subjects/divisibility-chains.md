@@ -6,7 +6,7 @@
 
 The sum of the reciprocals of the Fermat numbers contains every binary word, but its limiting proportion of ones is about 46.299%. Its discrepancy is about 0.211807.
 
-20 registered results: Kernel-verified 3, Lean-supported paper proof 4, Paper proof 11, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+20 registered results: Kernel-verified 3, Lean-supported paper proof 1, Paper proof 14, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-55"></a>
 
@@ -134,7 +134,7 @@ For sums of 1/(2ᵃ−1) over infinite strictly increasing divisibility chains s
 
 An infinite strictly increasing divisibility chain of exponents a starting at 2 gives a sum of 1/(2ᵃ−1) with limiting binary one-frequency exactly 10/17. Its later multipliers adjust to the carries.
 
-**Lean-supported paper proof** · [Phase 48](../phases-2.md#phase-48) · [statement, scope and proofs](../id/gf-451-475.md#gf-451) · proof: [phase48/w1-b2-lambert-constructions-sol.md](../../../notes/phase48/w1-b2-lambert-constructions-sol.md), [phase48/w1-b3-lambert-landscape-neon.md](../../../notes/phase48/w1-b3-lambert-landscape-neon.md), [phase48/r-b-review-lambert-astra.md](../../../notes/phase48/r-b-review-lambert-astra.md), [phase48/r-b-lean-review-opus.md](../../../notes/phase48/r-b-lean-review-opus.md)
+**Paper proof** · [Phase 48](../phases-2.md#phase-48) · [statement, scope and proofs](../id/gf-451-475.md#gf-451) · proof: [phase48/w1-b2-lambert-constructions-sol.md](../../../notes/phase48/w1-b2-lambert-constructions-sol.md), [phase48/w1-b3-lambert-landscape-neon.md](../../../notes/phase48/w1-b3-lambert-landscape-neon.md), [phase48/r-b-review-lambert-astra.md](../../../notes/phase48/r-b-review-lambert-astra.md), [phase48/r-b-lean-review-opus.md](../../../notes/phase48/r-b-lean-review-opus.md)
 
 <a id="gf-452"></a>
 
@@ -142,7 +142,7 @@ An infinite strictly increasing divisibility chain of exponents a starting at 2 
 
 For infinite strictly increasing divisibility chains of exponents a starting at two, the sum of 1/(2ᵃ−1) can have binary one-frequency 1/2 + 1/(2q) for an integer q ≥ 5 exactly when q does not divide 24.
 
-**Lean-supported paper proof** · [Phase 48](../phases-2.md#phase-48) · [statement, scope and proofs](../id/gf-451-475.md#gf-452) · proof: [phase48/w1-b1-lambert-exclusions-opus.md](../../../notes/phase48/w1-b1-lambert-exclusions-opus.md), [phase48/w1-b3-lambert-landscape-neon.md](../../../notes/phase48/w1-b3-lambert-landscape-neon.md), [phase48/w2-b-lambert-deep-sonnet.md](../../../notes/phase48/w2-b-lambert-deep-sonnet.md), [phase48/r-b-review-lambert-astra.md](../../../notes/phase48/r-b-review-lambert-astra.md), [phase48/r-b-inf-review-astra.md](../../../notes/phase48/r-b-inf-review-astra.md), [phase48/r-b-lean-review-opus.md](../../../notes/phase48/r-b-lean-review-opus.md)
+**Paper proof** · [Phase 48](../phases-2.md#phase-48) · [statement, scope and proofs](../id/gf-451-475.md#gf-452) · proof: [phase48/w1-b1-lambert-exclusions-opus.md](../../../notes/phase48/w1-b1-lambert-exclusions-opus.md), [phase48/w1-b3-lambert-landscape-neon.md](../../../notes/phase48/w1-b3-lambert-landscape-neon.md), [phase48/w2-b-lambert-deep-sonnet.md](../../../notes/phase48/w2-b-lambert-deep-sonnet.md), [phase48/r-b-review-lambert-astra.md](../../../notes/phase48/r-b-review-lambert-astra.md), [phase48/r-b-inf-review-astra.md](../../../notes/phase48/r-b-inf-review-astra.md), [phase48/r-b-lean-review-opus.md](../../../notes/phase48/r-b-lean-review-opus.md)
 
 <a id="gf-455"></a>
 
@@ -166,4 +166,4 @@ Two binary Lambert sums over strict divisibility chains starting at exponent two
 
 For binary Lambert sums on strict divisibility chains starting at exponent two, every rational between 1/2 and 5/8 with odd denominator occurs as a limiting one-frequency. For each fixed power of two exactly dividing the denominator, only finitely many rationals there are missed.
 
-**Lean-supported paper proof** · [Phase 49](../phases-2.md#phase-49) · [statement, scope and proofs](../id/gf-451-475.md#gf-458) · proof: [phase49/w1-c-bounded-depth-referee-sonnet.md](../../../notes/phase49/w1-c-bounded-depth-referee-sonnet.md), [phase49/r-c-bounded-depth-review-astra.md](../../../notes/phase49/r-c-bounded-depth-review-astra.md), [phase49/w2-c-lambert-global-sol.md](../../../notes/phase49/w2-c-lambert-global-sol.md), [phase49/r-c-global-review-sonnet.md](../../../notes/phase49/r-c-global-review-sonnet.md)
+**Paper proof** · [Phase 49](../phases-2.md#phase-49) · [statement, scope and proofs](../id/gf-451-475.md#gf-458) · proof: [phase49/w1-c-bounded-depth-referee-sonnet.md](../../../notes/phase49/w1-c-bounded-depth-referee-sonnet.md), [phase49/r-c-bounded-depth-review-astra.md](../../../notes/phase49/r-c-bounded-depth-review-astra.md), [phase49/w2-c-lambert-global-sol.md](../../../notes/phase49/w2-c-lambert-global-sol.md), [phase49/r-c-global-review-sonnet.md](../../../notes/phase49/r-c-global-review-sonnet.md)

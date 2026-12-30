@@ -6,7 +6,7 @@
 
 A binary series can contain every word in long moving windows while the frequency of zero tends to one. The rare words have a measurable order of growth.
 
-11 registered results: Lean-supported paper proof 3, Paper proof 8. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+11 registered results: Paper proof 11. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-46"></a>
 
@@ -38,7 +38,7 @@ A base-b integer series has discrepancy tending to 1 if its cumulative absolute 
 
 For a nonprincipal character Lambert sum with a nonzero additive integer projection, fix a word in the construction base. For some positive c it occurs in every sufficiently late window starting at N with length between N exp(−c√(log N)) and N.
 
-**Lean-supported paper proof** · [Phase 25](../phases.md#phase-25) · [statement, scope and proofs](../id/gf-26-50.md#gf-48) · proof: [phase25/grh-lambert-windows.md](../../../notes/phase25/grh-lambert-windows.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 25](../phases.md#phase-25) · [statement, scope and proofs](../id/gf-26-50.md#gf-48) · proof: [phase25/grh-lambert-windows.md](../../../notes/phase25/grh-lambert-windows.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="sy-24"></a>
 
@@ -54,7 +54,7 @@ For the binary multiplicative Lambert family with parameter δ, the worst change
 
 Split the odd terms of the binary Lambert sum with terms 1/(2ᵐ−1) into their four residue classes modulo 8. Each class sum has the same limiting discrepancy bounds and the same discrepancy limit points as the full odd-index sum.
 
-**Lean-supported paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-07) · proof: [phase20/classical-transfers.md](../../../notes/phase20/classical-transfers.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-07) · proof: [phase20/classical-transfers.md](../../../notes/phase20/classical-transfers.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-21"></a>
 
@@ -86,7 +86,7 @@ For cubic characters modulo 7, 9 and 13, the real-part Lambert series fails simp
 
 For nonzero additive integer projections of nonprincipal character Lambert sums, each fixed word occurs in all sufficiently late windows after N of length Nᵃ to N for fixed a above 7/12 and at most 1. The extension to fixed a above 1/2 assumes an unrefereed Dirichlet GRH claim.
 
-**Lean-supported paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-51-75.md#gf-56) · proof: [phase26/external-grh-and-lambert-windows.md](../../../notes/phase26/external-grh-and-lambert-windows.md) · benchmark: [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 26](../phases.md#phase-26) · [statement, scope and proofs](../id/gf-51-75.md#gf-56) · proof: [phase26/external-grh-and-lambert-windows.md](../../../notes/phase26/external-grh-and-lambert-windows.md) · benchmark: [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-212"></a>
 

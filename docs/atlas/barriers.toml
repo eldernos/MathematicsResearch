@@ -470,7 +470,7 @@ statement = "The optimal Toeplitz root rate equals a_* = inf_{μ ∈ C_b(x)} μ(
 witness_or_bound = "Rational trap x = 1/3^K with det G_{P,r}(1) = 1 for all r ≤ 3^{K−1}; biased Bernoulli p = 1/3 with D^+ < 1 and a_* = 0; Π^0_3-completeness of {a_* = 1}."
 bypass_conditions = "Toeplitz determinants certify D^+ ≤ 1 − c only when liminf (det G_{N, r(N)})^{1/r(N)} ≥ c > 0 along an explicitly growing schedule r(N) → ∞ (and at r = 2 characterize D^+ < 1 ⇔ liminf det G_{N,2}(1) > 0)."
 evidence_level = "Paper proof"
-lean_scope = "NormalityChecker.ToeplitzDeterminants verifies strict positivity det G_{N,r}(h) > 0 for every irrational x and r ≤ N and exact mixture determinants; non-effectivity, Π^0_3-completeness and the three GF-64 positivity traps are on paper."
+lean_scope = "NormalityChecker.ToeplitzDeterminants verifies strict positivity det G_{N,r}(h) > 0 for irrational x, base b ≥ 2, frequency h ≠ 0, N > 0 and r ≤ N and exact mixture determinants; non-effectivity, Π^0_3-completeness and the three GF-64 positivity traps are on paper."
 sources = ["notes/phase26/toeplitz-determinants-and-uniformity.md", "notes/phase27/determinants-and-external-analytic.md"]
 
 [[barrier]]
@@ -1351,7 +1351,7 @@ expansion_ids = ["EA-01", "EA-04"]
 benchmarks = ["BC-08", "BC-09"]
 target_property = "Proving normality of ln 2 or π by writing the constant as a normal head plus a tail of strong finite-state dimension tending to zero using nested ray partial sums."
 blocked_mechanism = "Entropy approximation x = y_m + z_m with y_m the ordered partial sums of a series whose consecutive finite sums are normal (SY-08 ray enumerations; CR-07 partial sums F_{2^j} and any unique-maximal-valuation cutoff set)."
-statement = "For any family of decompositions x = y_i + z_i whose heads are γ-separated, distinct tails satisfy Δ(z_i) + Δ(z_j) ≥ γ, so at most one tail has Δ < γ/2. For CR-07 power-of-two heads F_{2^j} of ln 2, every block difference F_{2^j} − F_{2^i} is binary normal, so at most one tail z_j = ln 2 − F_{2^j} satisfies Dim_FS(z_j) < 1/2 (or ρ₂(z_j, 0) < 1/2) and liminf Dim_FS(z_j) ≥ 1/2. For jointly uniform SY-08 ray sums, Σ(1 − Dim_FS(z_m)) ≤ 1."
+statement = "For a sign-symmetric, subadditive cost Δ and decompositions x = y_i + z_i with Δ(y_i − y_j) ≥ γ for i ≠ j, distinct tails satisfy Δ(z_i) + Δ(z_j) ≥ γ, so at most one tail has Δ < γ/2. For CR-07 power-of-two heads F_{2^j} of ln 2, every block difference F_{2^j} − F_{2^i} is binary normal, so at most one tail z_j = ln 2 − F_{2^j} satisfies Dim_FS(z_j) < 1/2 and liminf Dim_FS(z_j) ≥ 1/2. Separately, at most one j satisfies ρ₂(z_j, 0) < 1/2. For jointly uniform SY-08 ray sums, Σ(1 − Dim_FS(z_m)) ≤ 1."
 witness_or_bound = "Attained at radius 1/2 by even/odd coordinate splits; CR-07 heads F_{2^j} are infinitely 1-separated."
 bypass_conditions = "Use non-nested approximants, prove a dimension bound for a single designated tail directly, or use non-chronological truncations; normality of consecutive CR-07 blocks with 2-adic ties remains open."
 evidence_level = "Lean-supported paper proof"

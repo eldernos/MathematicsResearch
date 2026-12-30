@@ -6,7 +6,7 @@
 
 Even positive combinations of normal series can resonate. A finite polynomial test detects when cancellation destroys normality in a structured family.
 
-39 registered results: Kernel-verified 16, Lean-supported paper proof 6, Paper proof 17. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+39 registered results: Kernel-verified 16, Lean-supported paper proof 4, Paper proof 19. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cr-01"></a>
 
@@ -158,7 +158,7 @@ For the binary parameter-3 expansion Y with phases repeating 1,0, put X=9Y+3/8. 
 
 For the integer-cleared seventh-cyclotomic triple, binary word frequencies follow a prefix-dependent mixture of the fair and all-zero laws. The prefix one-frequency has every limit point from 1/6 through 7/18, and the lower and strong finite-state dimensions are 1/3 and 7/9.
 
-**Lean-supported paper proof** · [Phase 35](../phases.md#phase-35) · [statement, scope and proofs](../id/gf-151-175.md#gf-160) · proof: [phase35/resonance-and-information.md § exact all prefix word laws for the resonant triple](../../../notes/phase35/resonance-and-information.md#exact-all-prefix-word-laws-for-the-resonant-triple), [phase35/formal-resonance.md](../../../notes/phase35/formal-resonance.md)
+**Paper proof** · [Phase 35](../phases.md#phase-35) · [statement, scope and proofs](../id/gf-151-175.md#gf-160) · proof: [phase35/resonance-and-information.md § exact all prefix word laws for the resonant triple](../../../notes/phase35/resonance-and-information.md#exact-all-prefix-word-laws-for-the-resonant-triple), [phase35/formal-resonance.md](../../../notes/phase35/formal-resonance.md)
 
 <a id="gf-161"></a>
 
@@ -182,7 +182,7 @@ For signed cyclotomic sums with exponent ratios avoiding powers of an odd prime 
 
 For each base b ≥ 2 and L ≥ 1, a cyclotomic sum shifted by a de Bruijn rational has uniform overlapping L-digit frequencies. For every word of length L+1, its frequency fails to converge to the uniform value.
 
-**Lean-supported paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-190) · proof: [phase37/w1-cyclotomic-transfer-sonnet.md](../../../notes/phase37/w1-cyclotomic-transfer-sonnet.md), [phase37/audits/s0-audit-gf177-181-sol.md](../../../notes/phase37/audits/s0-audit-gf177-181-sol.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 37](../phases.md#phase-37) · [statement, scope and proofs](../id/gf-176-200.md#gf-190) · proof: [phase37/w1-cyclotomic-transfer-sonnet.md](../../../notes/phase37/w1-cyclotomic-transfer-sonnet.md), [phase37/audits/s0-audit-gf177-181-sol.md](../../../notes/phase37/audits/s0-audit-gf177-181-sol.md) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-199"></a>
 

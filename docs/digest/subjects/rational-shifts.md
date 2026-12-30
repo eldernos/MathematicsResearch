@@ -6,7 +6,7 @@
 
 A rational shift preserves entropy but can reverse a digit bias. In one example binary words first differ from uniform by more than 80% in total variation at length 163.
 
-10 registered results: Kernel-verified 2, Lean-supported paper proof 1, Paper proof 7. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+10 registered results: Kernel-verified 2, Paper proof 8. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-67"></a>
 
@@ -70,7 +70,7 @@ Under Ringer’s unrefereed transfer, add a/3ʲ with a coprime to 3 to the sum o
 
 For any integer base and any nonconstant rational-affine map, each target word has a source word whose complete count on any window is at most a fixed multiple of the target count in the image. Positive lower frequencies of all words transfer in both directions.
 
-**Lean-supported paper proof** · [Phase 35](../phases.md#phase-35) · [statement, scope and proofs](../id/gf-151-175.md#gf-157) · proof: [phase35/affine-transfer.md](../../../notes/phase35/affine-transfer.md), [phase35/formal-affine.md](../../../notes/phase35/formal-affine.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 35](../phases.md#phase-35) · [statement, scope and proofs](../id/gf-151-175.md#gf-157) · proof: [phase35/affine-transfer.md](../../../notes/phase35/affine-transfer.md), [phase35/formal-affine.md](../../../notes/phase35/formal-affine.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-158"></a>
 

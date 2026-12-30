@@ -6,7 +6,7 @@
 
 Some arithmetic patterns become visible only after changing the question, from ordinary bases to greedy expansions, from single digits to adjacent pairs, or from limits to waiting times.
 
-42 registered results: Kernel-verified 3, Lean-supported paper proof 4, Paper proof 35. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+42 registered results: Kernel-verified 3, Lean-supported paper proof 2, Paper proof 37. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-336"></a>
 
@@ -22,7 +22,7 @@ Sum the reciprocals of 3 raised to successive powers of two, starting with expon
 
 Among binary Lambert sums over strict divisibility chains starting at exponent two, fixing the limiting frequency of ones at 10/17 still leaves a Cantor set of possible limiting frequencies for overlapping 11 pairs.
 
-**Lean-supported paper proof** · [Phase 49](../phases-2.md#phase-49) · [statement, scope and proofs](../id/gf-451-475.md#gf-457) · proof: [phase49/w2-a-infinite-pair-fiber-opus.md](../../../notes/phase49/w2-a-infinite-pair-fiber-opus.md), [phase49/r-a-fiber-review-astra.md](../../../notes/phase49/r-a-fiber-review-astra.md)
+**Paper proof** · [Phase 49](../phases-2.md#phase-49) · [statement, scope and proofs](../id/gf-451-475.md#gf-457) · proof: [phase49/w2-a-infinite-pair-fiber-opus.md](../../../notes/phase49/w2-a-infinite-pair-fiber-opus.md), [phase49/r-a-fiber-review-astra.md](../../../notes/phase49/r-a-fiber-review-astra.md)
 
 <a id="gf-472"></a>
 
@@ -62,7 +62,7 @@ In any integer base, normality is preserved by multiplying by a nonzero rational
 
 A rational x preserves asymptotic discrepancy under translation in base b exactly when (b−1)bᵏx is an integer for some nonnegative integer k.
 
-**Lean-supported paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-59) · proof: [phase27/expansion-atlas-and-equivalence.md](../../../notes/phase27/expansion-atlas-and-equivalence.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 27](../phases.md#phase-27) · [statement, scope and proofs](../id/gf-51-75.md#gf-59) · proof: [phase27/expansion-atlas-and-equivalence.md](../../../notes/phase27/expansion-atlas-and-equivalence.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-75"></a>
 

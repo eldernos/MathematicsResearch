@@ -20,7 +20,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-01 · Rarity of polynomial-denominator rational-orbit models on a fixed schedule
 
-**Evidence:** Lean-supported paper proof · **Target:** base-b normality via fixed-schedule rational-orbit certificates
+**Evidence:** Paper proof · **Target:** base-b normality via fixed-schedule rational-orbit certificates
 
 **Blocked mechanism.** Stoneham-style polynomial-denominator rational shadowing on dyadic/geometric block schedules (AC-01)
 
@@ -191,7 +191,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-27 · Orbit Toeplitz Gram separation-cost barrier for ln 2 BBP models
 
-**Evidence:** Lean-supported paper proof · **Target:** uniformity or D^+(ln 2; 2) < 1 via growing-dimension Toeplitz Gram determinants det G_{N,r}(h)^{1/r}
+**Evidence:** Paper proof · **Target:** uniformity or D^+(ln 2; 2) < 1 via growing-dimension Toeplitz Gram determinants det G_{N,r}(h)^{1/r}
 
 **Blocked mechanism.** Lower-bounding r × r Toeplitz Gram determinants det G_{N,r}(h) via Cauchy–Binet Vandermonde separation on rational BBP prefix orbits of denominator Q
 
@@ -474,7 +474,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-76 · Dyadic harmonic top-shell denominator obstruction for Euler–Mascheroni γ
 
-**Evidence:** Lean-supported paper proof · **Target:** Obtaining irrationality-grade rational approximations to Euler's constant γ from linear combinations of dyadic harmonic numbers H_{2^j}.
+**Evidence:** Paper proof · **Target:** Obtaining irrationality-grade rational approximations to Euler's constant γ from linear combinations of dyadic harmonic numbers H_{2^j}.
 
 **Blocked mechanism.** Forming rational linear combinations Φ = Σ_{j ≤ M} w_j H_{2^j} (including R_m = (m+1)H_{2^m} − mH_{2^{m+1}} and arbitrary Romberg extrapolations) with weights of subexponential height.
 
@@ -530,7 +530,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-82 · Positive-partition delay N log₂ N versus exact signed delay ratio two
 
-**Evidence:** Lean-supported paper proof · **Target:** Completing dyadic regroupings of the ln 2 Taylor series rapidly, with bounded diameter ratio, small unfinished support or a faster observation schedule.
+**Evidence:** Paper proof · **Target:** Completing dyadic regroupings of the ln 2 Taylor series rapidly, with bounded diameter ratio, small unfinished support or a faster observation schedule.
 
 **Blocked mechanism.** Positive finite dyadic groups using each term once; signed regroupings with any observation schedule.
 
@@ -549,7 +549,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-90 · Generalised top-shell denominator law and weight-height cost law for Euler's constant (extends BA-76)
 
-**Evidence:** Lean-supported paper proof · **Target:** Escaping the dyadic harmonic top-shell obstruction BA-76 for Euler–Mascheroni γ by a base-b extrapolation, a non-geometric skeleton, a base-b Vacca–Addison series or Sondow-type integral weights.
+**Evidence:** Paper proof · **Target:** Escaping the dyadic harmonic top-shell obstruction BA-76 for Euler–Mascheroni γ by a base-b extrapolation, a non-geometric skeleton, a base-b Vacca–Addison series or Sondow-type integral weights.
 
 **Blocked mechanism.** Rational combinations Φ = Σ w_j H_{N_j} on skeletons N_0 < … < N_M with N_M ≤ N_(M−1)² (bases b, factorials, squares, Fibonacci) and weights independent of top-shell primes.
 
@@ -586,7 +586,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-95 · Symmetric position-weighted termwise NAF transfer fails at Lambert stretches k = 1 and k = 2
 
-**Evidence:** Lean-supported paper proof · **Target:** Simple nonnormality of E₊(2^k) at stretches k = 1 and k = 2 via periodic-weight termwise NAF block floors.
+**Evidence:** Paper proof · **Target:** Simple nonnormality of E₊(2^k) at stretches k = 1 and k = 2 via periodic-weight termwise NAF block floors.
 
 **Blocked mechanism.** Positive period-ℓ weights with w_{i+1} ≤ 2 w_i applied termwise to each source's signed expansion against the free-end uniform block floor κ_w(ℓ).
 
@@ -718,7 +718,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-108 · Symmetric termwise prices cannot reach the base-16 threshold for E_+(8); only sign-dependent prices pass
 
-**Evidence:** Lean-supported paper proof · **Target:** Simple nonnormality of the ordinary signed Lambert series E_+(8) in base 16.
+**Evidence:** Paper proof · **Target:** Simple nonnormality of the ordinary signed Lambert series E_+(8) in base 16.
 
 **Blocked mechanism.** Zero-potential symmetric cost arguments in which the two arithmetic source populations (+ at valuation 0 and − at valuation at least 2) are charged equal prices for positive and negative signed digits.
 
@@ -1453,7 +1453,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-225 · Non-uniformity of fixed-depth and fixed-2-adic-valuation finiteness for excluded rational Lambert frequencies
 
-**Evidence:** Lean-supported paper proof · **Target:** Deciding whether E = ((1/2, 5/8) ∩ ℚ) \ S is finite or infinite via fixed-depth exclusion certificates or bounded-2-adic-valuation families.
+**Evidence:** Paper proof · **Target:** Deciding whether E = ((1/2, 5/8) ∩ ℚ) \ S is finite or infinite via fixed-depth exclusion certificates or bounded-2-adic-valuation families.
 
 **Blocked mechanism.** Any infinitude construction whose exclusions share a uniform certificate depth k (in either the positive-state or signed continuation tree) or share a uniform upper bound on v_2(q); conversely, fixed-depth finiteness alone yields no uniform budget K.
 
@@ -1659,15 +1659,15 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 <a id="ba-249"></a>
 
-### BA-249 · Sharp prime-cofactor three-survivor BBP barrier and single-constant (x, 9x) disjunction gap for π
+### BA-249 · Sharp composite-cofactor three-survivor BBP persistence barrier, prime-cofactor single-nonzero-survivor bound, and single-constant (x, 9x) disjunction gap for π
 
 **Evidence:** Paper proof · **Target:** Forcing all four base-4 digits in linked BBP rows at prime cofactors, or isolating π alone from the universal base-4 (π, 9π) three-recurrent-digit disjunction.
 
 **Blocked mechanism.** Projected linked-BBP row tests at prime cofactors q, and multiplier-disjunction automata (x, 9x) without constant-specific phase selection.
 
-**Statement.** In the projected linked-BBP row test, a three-survivor residue pattern persists for cofactor q if and only if q is prime (blocking four-digit forcing at prime cofactors such as q = 11 where only 3 base-4 digits are forced in 4 rows, whereas composite/higher cofactors like q = 23 force all 4 in 14 rows). Likewise, while NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul unconditionally proves that at least one of π and 9π has three recurrent base-4 digits, pure base-4 multiplier-carry disjunctions cannot separate π from 9π because an irrational x with only two recurrent base-4 digits exists whenever 9x carries the third digit.
+**Statement.** In the projected linked-BBP square-enclosure test among odd cofactors q > 1, a positive uniform width excludes a third square-test survivor (leaving at most two passing labels, i.e., at most one nonzero survivor) if and only if q is prime, whereas three square-test survivors persist down to arbitrarily small positive width if and only if odd q > 1 is composite; separately, in the uniform digit-forcing test, prime q = 11 forces only 3 base-4 digits in 4 linked hex rows (1/22 omits a fourth digit, blocking four-digit forcing below prime q = 23, which requires 14 rows), and every odd q < 11 fails even three-digit forcing (e.g. 1/21 at q = 7). Likewise, while NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul unconditionally proves that at least one of π and 9π has three recurrent base-4 digits, pure base-4 multiplier-carry disjunctions cannot separate π from 9π because an irrational x with only two recurrent base-4 digits exists whenever 9x carries the third digit.
 
-**Witness or bound.** Exact if-and-only-if prime-cofactor characterization; minimal base-4 multiplier m = 9 with explicit two-digit irrational counterexamples for all m < 9 and single-coordinate two-digit witnesses for (x, 9x).
+**Witness or bound.** Exact if-and-only-if prime-cofactor two-survivor width bound (composite odd q > 1 allows three square survivors at arbitrarily small width; 1/21 avoids a third digit at q = 7 and 1/22 avoids a fourth at q = 11); minimal base-4 multiplier m = 9 with explicit two-digit irrational counterexamples for all m < 9 and single-coordinate two-digit witnesses for (x, 9x).
 
 **To bypass.** Combine linked BBP rows with composite-cofactor or unprojected phase control, and inject arithmetic structure distinguishing π from 9π to attack OB-07 directly.
 
@@ -1849,7 +1849,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-292 · Euler whole-band signed-cutoff O(log log N) rejection cap, shifted B = 0 sparse escape control, and base-10 non-smooth exclusion from smooth-23 doubling-window bounds
 
-**Evidence:** Lean-supported paper proof · **Target:** Proving a positive lower rejected-edge share η > 0 (greedy exceptional share θ < 1) for Euler's e from whole-band signed numerator cutoffs, or extending the kernel-verified smooth-23 doubling-window floor of e to base 10.
+**Evidence:** Paper proof · **Target:** Proving a positive lower rejected-edge share η > 0 (greedy exceptional share θ < 1) for Euler's e from whole-band signed numerator cutoffs, or extending the kernel-verified smooth-23 doubling-window floor of e to base 10.
 
 **Blocked mechanism.** Applying the K ≥ 5 signed numerator cutoff uniformly across entire passing bands, and instantiating ComplementaryRadixBounds.euler_smooth23_floor_five_halves in non-{2,3}-smooth bases such as b = 10.
 
@@ -1999,7 +1999,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-324 · Raw cell-TV (≥ 0.050679) and calibrated W_1 obstructions below 10¹², delayed-orbit onset barrier, Ringer v1 non-effective resonant scope, and ½δ₀ + ½λ refutation of D⁻(T₂; 2) = 1
 
-**Evidence:** Lean-supported paper proof · **Target:** Certifying the 10-bit Lambert crossing of E(2¹⁰⁰⁰) + 3⁻⁷ below N = 10¹² via raw cell-TV or calibrated CC-72 W_1 bounds, extracting an unconditional onset from Ringer v1, or deducing D⁻(T₂; 2) = 1 or simple binary nonnormality of T₂ from positive uncovered density.
+**Evidence:** Paper proof · **Target:** Certifying the 10-bit Lambert crossing of E(2¹⁰⁰⁰) + 3⁻⁷ below N = 10¹² via raw cell-TV or calibrated CC-72 W_1 bounds, extracting an unconditional onset from Ringer v1, or deducing D⁻(T₂; 2) = 1 or simple binary nonnormality of T₂ from positive uncovered density.
 
 **Blocked mechanism.** Pulling the offset-average pushforward score outside the ℓ¹ norm (finite_cc71_tv_transfer), invoking the optimized CC-72 W_1 upper bound under 1/(4√N) calibration, substituting X = 10¹² into Ringer v1 Theorem 3.6 / E.1 / Proposition 3.4, or upgrading liminf f_N(T₂; 0^L) ≥ 2 c_DLZ > 0 to D⁻ = 1 or 1-bit bias.
 
@@ -2093,7 +2093,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-330 · Partition-field scope barriers: ln 2 inside K_1 equivalences, computable-field non-effectivity, sqrt(2) in every real-closed field, post-selected exp(cz) = 2 collapse, S_0 entropy failure, and (2z, z) quotient obstruction
 
-**Evidence:** Lean-supported paper proof · **Target:** Extending full K_0 normality equivalences to K_1 or real-closed fields without ground-field exceptions, constructing a computable partition in the event over all computable reals, closing under uncountable/post-selected analytic parameters, weakening (S) relative to C to upper box dimension zero alone, or strengthening factor pairs to rational multiples.
+**Evidence:** Paper proof · **Target:** Extending full K_0 normality equivalences to K_1 or real-closed fields without ground-field exceptions, constructing a computable partition in the event over all computable reals, closing under uncountable/post-selected analytic parameters, weakening (S) relative to C to upper box dimension zero alone, or strengthening factor pairs to rational multiples.
 
 **Blocked mechanism.** Dropping the outside-F guard in K_1, R, or R^(exp,log), expecting a computable partition for F = all computable reals, post-selecting real parameters c = (ln 2)/z in exp(cz), replacing schedule (S) for C by dim_B(C) = 0 alone, or dropping the nonconstant-row guard in joint tuples.
 
@@ -2726,7 +2726,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-24 · Sharp order-3 NAF normality barrier and signed-weight-only LP discrepancy ceiling
 
-**Evidence:** Lean-supported paper proof · **Target:** disproving 3-normality of E_+(8) or raising D^−(E_+(8); 2) past 0.059108 using NAF signed-weight density alone
+**Evidence:** Paper proof · **Target:** disproving 3-normality of E_+(8) or raising D^−(E_+(8); 2) past 0.059108 using NAF signed-weight density alone
 
 **Blocked mechanism.** Any deduction using only an upper bound limsup σ_1(x; N)/N ≤ ρ on canonical NAF signed-weight density
 
@@ -2783,7 +2783,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-28 · Optimal Toeplitz Lebesgue rate a_* strictness, Kleene schedule non-effectivity and Toeplitz positivity traps
 
-**Evidence:** Lean-supported paper proof · **Target:** inferring D^+ < 1 or a_* > 0 from finite-dimension Toeplitz Gram positivity, or computably selecting optimal Toeplitz dimension schedules r_e(N)
+**Evidence:** Paper proof · **Target:** inferring D^+ < 1 or a_* > 0 from finite-dimension Toeplitz Gram positivity, or computably selecting optimal Toeplitz dimension schedules r_e(N)
 
 **Blocked mechanism.** Using strict positivity det G_{N,r}(h) > 0 at fixed/bounded r as evidence for a_* > 0, or seeking a uniform computable map e ↦ r_e(N) attaining a_* = inf_{μ ∈ C_b(x)} μ(N_b)
 
@@ -2793,7 +2793,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 **To bypass.** Toeplitz determinants certify D^+ ≤ 1 − c only when liminf (det G_{N, r(N)})^{1/r(N)} ≥ c > 0 along an explicitly growing schedule r(N) → ∞ (and at r = 2 characterize D^+ < 1 ⇔ liminf det G_{N,2}(1) > 0).
 
-- **Lean scope:** NormalityChecker.ToeplitzDeterminants verifies strict positivity det G_{N,r}(h) > 0 for every irrational x and r ≤ N and exact mixture determinants; non-effectivity, Π^0_3-completeness and the three GF-64 positivity traps are on paper.
+- **Lean scope:** NormalityChecker.ToeplitzDeterminants verifies strict positivity det G_{N,r}(h) > 0 for irrational x, base b ≥ 2, frequency h ≠ 0, N > 0 and r ≤ N and exact mixture determinants; non-effectivity, Π^0_3-completeness and the three GF-64 positivity traps are on paper.
 - **Results:** [GF-49](results.md#gf-49) · [GF-64](results.md#gf-64)
 - **Benchmarks:** [BC-49](constants/bc-49.md) · BF-01
 - **Sources:** [toeplitz-determinants-and-uniformity.md](../notes/phase26/toeplitz-determinants-and-uniformity.md) · [determinants-and-external-analytic.md](../notes/phase27/determinants-and-external-analytic.md)
@@ -3193,7 +3193,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 **Blocked mechanism.** Entropy approximation x = y_m + z_m with y_m the ordered partial sums of a series whose consecutive finite sums are normal (SY-08 ray enumerations; CR-07 partial sums F_{2^j} and any unique-maximal-valuation cutoff set).
 
-**Statement.** For any family of decompositions x = y_i + z_i whose heads are γ-separated, distinct tails satisfy Δ(z_i) + Δ(z_j) ≥ γ, so at most one tail has Δ < γ/2. For CR-07 power-of-two heads F_{2^j} of ln 2, every block difference F_{2^j} − F_{2^i} is binary normal, so at most one tail z_j = ln 2 − F_{2^j} satisfies Dim_FS(z_j) < 1/2 (or ρ₂(z_j, 0) < 1/2) and liminf Dim_FS(z_j) ≥ 1/2. For jointly uniform SY-08 ray sums, Σ(1 − Dim_FS(z_m)) ≤ 1.
+**Statement.** For a sign-symmetric, subadditive cost Δ and decompositions x = y_i + z_i with Δ(y_i − y_j) ≥ γ for i ≠ j, distinct tails satisfy Δ(z_i) + Δ(z_j) ≥ γ, so at most one tail has Δ < γ/2. For CR-07 power-of-two heads F_{2^j} of ln 2, every block difference F_{2^j} − F_{2^i} is binary normal, so at most one tail z_j = ln 2 − F_{2^j} satisfies Dim_FS(z_j) < 1/2 and liminf Dim_FS(z_j) ≥ 1/2. Separately, at most one j satisfies ρ₂(z_j, 0) < 1/2. For jointly uniform SY-08 ray sums, Σ(1 − Dim_FS(z_m)) ≤ 1.
 
 **Witness or bound.** Attained at radius 1/2 by even/odd coordinate splits; CR-07 heads F_{2^j} are infinitely 1-separated.
 
@@ -5027,7 +5027,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-316 · Decoupled moving-offset obstruction for natural prime order and zero-density limit of bounded record-gap clusters and single primorial progressions
 
-**Evidence:** Lean-supported paper proof · **Target:** Proving normality of natural-order continuing reciprocal-prime sum U_b^nat from slot-by-slot offset bounds, or proving positive full-length binary uncovered density δ_2^uncov > 0 from record-gap constructions or single primorial progressions.
+**Evidence:** Paper proof · **Target:** Proving normality of natural-order continuing reciprocal-prime sum U_b^nat from slot-by-slot offset bounds, or proving positive full-length binary uncovered density δ_2^uncov > 0 from record-gap constructions or single primorial progressions.
 
 **Blocked mechanism.** Transferring permuted-order normality directly to deterministic natural prime order via decoupled slot-by-slot offsets, or converting sparse record prime gaps (K G_max = o(X)) or a single Erdős–Rankin primorial residue class into positive lower density above λ_bin = 1/log 2.
 
@@ -5045,7 +5045,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-319 · Universal word-TV and W_1 sample-size floors, coarse-modulus aliasing, c-bit collapse and non-divisor stride obstructions for Lambert crossings
 
-**Evidence:** Lean-supported paper proof · **Target:** Achieving feasible finite sampling onsets for CC-68 crossings at n = 162 via direct word TV, circle W_1 or coarse 3^s residue moduli, or deducing base-2^ℓ simple nonnormality of CC-69 from overlapping CC-71 when ℓ ∤ k.
+**Evidence:** Paper proof · **Target:** Achieving feasible finite sampling onsets for CC-68 crossings at n = 162 via direct word TV, circle W_1 or coarse 3^s residue moduli, or deducing base-2^ℓ simple nonnormality of CC-69 from overlapping CC-71 when ℓ ∤ k.
 
 **Blocked mechanism.** Estimating 162-bit empirical word TV or direct circle W_1 from fewer than ~10⁴⁷ samples, lowering the 3⁹⁹ residue modulus to any 3ˢ (s ≤ 98), comparing fixed-reference words without Haar variation, or applying overlapping CC-71 directly to base-2^ℓ digits when ℓ does not divide k.
 
@@ -5511,7 +5511,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-05 · Weighted Lambert series for ln 2 and structural failure of local isolation
 
-**Evidence:** Lean-supported paper proof · **Target:** local digit isolation in the Lambert expansion of ln 2
+**Evidence:** Paper proof · **Target:** local digit isolation in the Lambert expansion of ln 2
 
 **Blocked mechanism.** Direct carry/block isolation on ln 2 = Σ_{m ≥ 1} a_m/(2^m − 1) with a_m = (1/m) Π_{p \| m} (1 − p)
 
@@ -5587,7 +5587,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-36 · Pareto insertion-ratio barrier, Ridout algebraic exclusion and D-finite / globally-bounded dichotomy
 
-**Evidence:** Lean-supported paper proof · **Target:** Stoneham-like lacunary radix-primary representations for classical algebraic and transcendental constants
+**Evidence:** Paper proof · **Target:** Stoneham-like lacunary radix-primary representations for classical algebraic and transcendental constants
 
 **Blocked mechanism.** Searching for geometric insertion-ratio representations (λ > 1) with radix-primary / S-unit prefix denominators or globally bounded D-finite generating functions with subexponential coefficients
 
@@ -5644,7 +5644,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-81 · Unique-pole persistence: every positive or signed regrouping keeps the odd denominator of the Taylor prefix
 
-**Evidence:** Lean-supported paper proof · **Target:** Replacing the unfinished aggregate of ln 2 at an original cutoff by a bounded-information object through rationalisation into dyadic or S-supported blocks.
+**Evidence:** Paper proof · **Target:** Replacing the unfinished aggregate of ln 2 at an original cutoff by a bounded-information object through rationalisation into dyadic or S-supported blocks.
 
 **Blocked mechanism.** Positive partitions and signed regroupings with block sums in ℤ[1/S] (S finite) and any schedule of observation cutoffs.
 
@@ -5682,7 +5682,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-87 · Factorial odd-part height obstruction, complete 1/e dyadic closure and circular signed evasion
 
-**Evidence:** Lean-supported paper proof · **Target:** Regrouping the factorial series of e or 1/e into dyadic or S-supported finite blocks to transport digit information.
+**Evidence:** Paper proof · **Target:** Regrouping the factorial series of e or 1/e into dyadic or S-supported finite blocks to transport digit information.
 
 **Blocked mechanism.** Finite signed blocks of 1/n! with sums in ℤ[1/2], subsets of 1/e = Σ (−1)^n/n! retaining the original alternating coefficients (−1)^n/n!, and positive S-partitions of e for fixed finite prime set S.
 
@@ -5739,7 +5739,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-96 · Rate–height and 2-adic depth trade-off for moment-cancelling logarithm identities
 
-**Evidence:** Lean-supported paper proof · **Target:** Lowering the odd-denominator rate of finite logarithm identities for ln 2 below 1/2 without paying exponentially in coefficient height or linearly/superlinearly in 2-adic depth.
+**Evidence:** Paper proof · **Target:** Lowering the odd-denominator rate of finite logarithm identities for ln 2 below 1/2 without paying exponentially in coefficient height or linearly/superlinearly in 2-adic depth.
 
 **Blocked mechanism.** Finite rational-node identities ln 2 = Σ a_i ln(1 + x_i) evaluated at a common Taylor cutoff.
 
@@ -6316,7 +6316,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-301 · Sharp even-base parity-contrast threshold Π_crit(b) = (b − 2)/(2(b − 1)) (atoms allowed), non-1-step-Markov extremal measure at b = 4, and constraint-(c) tightness of the z-only linear-excess family
 
-**Evidence:** Lean-supported paper proof · **Target:** Proving strict dynamical discrepancy excess D > \|Π\|/b below Π_crit(b) = (b − 2)/(2(b − 1)) in even bases b ≥ 4, or proving sublinear δ/log(1/δ) excess above P within the window-constrained z-only operator family.
+**Evidence:** Paper proof · **Target:** Proving strict dynamical discrepancy excess D > \|Π\|/b below Π_crit(b) = (b − 2)/(2(b − 1)) in even bases b ≥ 4, or proving sublinear δ/log(1/δ) excess above P within the window-constrained z-only operator family.
 
 **Blocked mechanism.** Extending strict dynamical excess below (b − 2)/(2(b − 1)) in even bases b ≥ 4, assuming extremal static-equality measures are 1-step Markov or of full support, or improving the linear excess coefficient (2m − 1)/(2m(2m² − 2m + 1)) inside the Theorem 4.3 z-only family.
 
@@ -6395,7 +6395,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-14 · Strict radix-power kernel inclusion K_b ⊊ K_{b^k} and complementary-coverage additive obstruction
 
-**Evidence:** Lean-supported paper proof · **Target:** downward radix-power kernel transfer (K_{b^k} ⊆ K_b) and additive cancellation into K_b for divisor sums
+**Evidence:** Paper proof · **Target:** downward radix-power kernel transfer (K_{b^k} ⊆ K_b) and additive cancellation into K_b for divisor sums
 
 **Blocked mechanism.** Inferring x ∈ K_b from x ∈ K_{b^k} (k ≥ 2), or cancelling dense divisor sums into K_b by adding sparse/periodic weights
 
@@ -6414,7 +6414,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-37 · Universal all-prime carry gauge and engineered counterexamples to density-monotone and sign-blind K_b criteria
 
-**Evidence:** Lean-supported paper proof · **Target:** inferring distributional properties from persistent all-prime denominator support, occupied support density alone, or unsigned coefficient magnitudes
+**Evidence:** Paper proof · **Target:** inferring distributional properties from persistent all-prime denominator support, occupied support density alone, or unsigned coefficient magnitudes
 
 **Blocked mechanism.** Criteria based on persistent all-prime denominator support, support-density monotonicity for K_b, or sign-blind magnitude-only K_b tests
 
@@ -6506,7 +6506,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-85 · Moving-cutoff and prefix-to-window transfer failures for discrepancy and dimension
 
-**Evidence:** Lean-supported paper proof · **Target:** Transferring discrepancy or dimension bounds through a moving cutoff J(N) → ∞, or from a prefix to a moving window.
+**Evidence:** Paper proof · **Target:** Transferring discrepancy or dimension bounds through a moving cutoff J(N) → ∞, or from a prefix to a moving window.
 
 **Blocked mechanism.** Taking the cutoff J(N) → ∞ while controlling head discrepancy and real tail magnitude separately; using prefix Dim_FS to control a window of proportion θ.
 
@@ -6928,7 +6928,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-322 · d-summand sharpness for joint digit tails and shifted-start cancellation collapse on ternary Stoneham sections
 
-**Evidence:** Lean-supported paper proof · **Target:** Covering 𝕋ᵈ with fewer than d independent copies of the joint tail set K under integer dilations, or proving positive ternary pair-defect lower density for α_{2,3} (EOP-01) from single-section or shift-averaged estimates.
+**Evidence:** Paper proof · **Target:** Covering 𝕋ᵈ with fewer than d independent copies of the joint tail set K under integer dilations, or proving positive ternary pair-defect lower density for α_{2,3} (EOP-01) from single-section or shift-averaged estimates.
 
 **Blocked mechanism.** Replacing the d-fold sumset S_d by S_{d−1} for algebraically independent tuples, or averaging/shifting the starting residue within a dyadic cycle on the ternary sections of α_{2,3}.
 
@@ -7041,7 +7041,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-29 · Uvarov–Christoffel collapse of prime-centered BBP Hankel determinants and π/e/ζ(3) obstructions
 
-**Evidence:** Lean-supported paper proof · **Target:** transcending 1-D Padé / irrationality-measure barriers via r × r prime-centered BBP Hankel determinants
+**Evidence:** Paper proof · **Target:** transcending 1-D Padé / irrationality-measure barriers via r × r prime-centered BBP Hankel determinants
 
 **Blocked mechanism.** Multi-dimensional r × r prime-centered Hankel matrices H_{i,j} = s_{M+i+j} − m_{i,j} (single-window, two-window H_{2W}, and mixed (ln 2, ln(3/2)) or (ln 2, Li_2(1/2)))
 
@@ -7060,7 +7060,7 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 
 ### BA-38 · Pell-binomial Fatou–Parseval radius wall, arcsine-Hankel Pell collapse and Structured Norm-Form Padé barrier
 
-**Evidence:** Lean-supported paper proof · **Target:** extracting new binary digit bounds for √2, √3, φ from Pell-binomial series, arcsine Hankel determinants or coupled algebraic norm-form Padé approximants
+**Evidence:** Paper proof · **Target:** extracting new binary digit bounds for √2, √3, φ from Pell-binomial series, arcsine Hankel determinants or coupled algebraic norm-form Padé approximants
 
 **Blocked mechanism.** Möbius-transformed algebraic integer generating functions in ℤ[[w]], positive-moment arcsine Hankel determinants and coupled (√2, √3) norm-form Padé approximants
 
