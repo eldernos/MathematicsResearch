@@ -290,7 +290,7 @@ blurb = "On the prescribed geometric block schedule, for Lebesgue-almost every r
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = ["almost-every"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Fix *b* ≥ 2, *d* ≥ 0, *B* ≥ 2 and *L* ≥ 2, and consider the blocks of length *T* = *Bᵏ* at the starts used in AC-01. For Lebesgue-almost every *x* in [0, 1), only finitely many of these blocks admit a rational *y* with denominator at most *Tᵈ* and, with ‖·‖ the distance to the nearest integer,
 

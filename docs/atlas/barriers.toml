@@ -25,7 +25,7 @@ blocked_mechanism = "Stoneham-style polynomial-denominator rational shadowing on
 statement = "For every integer radix b ≥ 2, degree d ≥ 0, schedule ratio B ≥ 2 and block length T = B^k, Lebesgue-almost every x ∈ [0, 1) admits a rational model y with den(y) ≤ T^d and block-averaged circle distance T^{−1} Σ_{i < T} ‖b^{n+i} x − b^i y‖ ≤ 1/(16 b^4) on only finitely many blocks."
 witness_or_bound = "Counting bound ≤ (2a − 1)^j / 2^{j − k} on words with ≤ k fixed-letter hits forces a convergent Borel–Cantelli sum for Lebesgue-almost every x."
 bypass_conditions = "Requires either superpolynomial denominators with independent period control or non-rational-shadowing normality mechanisms (for example, transfer-operator / Fourier-decay methods)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.few_symbol_words verifies the finite word-counting inequality; the Borel–Cantelli probabilistic deduction is on paper."
 sources = ["notes/finite-support-discrepancy.md"]
 
@@ -89,7 +89,7 @@ blocked_mechanism = "Direct carry/block isolation on ln 2 = Σ_{m ≥ 1} a_m/(2^
 statement = "For every m ≥ 2, the largest prime factor P^+(m) divides the reduced denominator of a_m to its exact valuation in m, while over odd m ≤ x the 2-adic valuation v_2(a_m) obeys an Erdős–Kac central limit theorem with mean 2 log log x + O(1), preventing local carry isolation."
 witness_or_bound = "Exact non-cancellation v_{P^+(m)}(a_m) = −v_{P^+(m)}(m) and unbounded 2-adic dispersion ~ 2 log log x."
 bypass_conditions = "Cannot be bypassed within the unweighted Lambert expansion of ln 2; requires nonlocal cancellation or non-Lambert representations."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.WeightedLambertIdentities.{lambert_head_eq_taylor, lambert_prime_band_mod_one, largest_prime_not_dvd_prod_sub_one} (4 declarations); Erdős–Kac law and structural diagnosis are on paper."
 sources = ["notes/phase16/weighted-lambert.md"]
 
@@ -237,7 +237,7 @@ blocked_mechanism = "Inferring x ∈ K_b from x ∈ K_{b^k} (k ≥ 2), or cancel
 statement = "For every radix b ≥ 2 and k ≥ 1, the discrepancy deficit obeys the sharp inequality 1 − D_N(x; b^k) ≤ k (1 − D_{kN}(x; b)), yielding K_b ⊆ K_{b^k}, but for every k ≥ 2 the inclusion is strict (K_b ⊊ K_{b^k}); moreover, complementary-coverage support lower bounds block additive cancellation of dense divisor sums into K_b."
 witness_or_bound = "Explicit rational witness x = 1/(b^k − 1) satisfies D_N(x; b^k) = 1 (hence x ∈ K_{b^k}) while its base-b orbit cycles over k distinct points (hence x ∉ K_b)."
 bypass_conditions = "Downward transfer K_{b^k} → K_b requires ruling out nontrivial periodic cosets r/(b^k − 1) in the kernel decomposition K_{b^k} = F_{b^k} + M_b (see HigherOrderTower.lean)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.ClassicalBarriers.{complementary_cover, supportCount_complementary_sum_ge, one_sub_radixDiscrepancy_pow_le} (6 audited declarations) verify the sharp deficit inequality, forward inclusion and complementary-cover lower bound; classical applications are on paper."
 sources = ["notes/phase21/classical-barriers.md"]
 
@@ -401,7 +401,7 @@ blocked_mechanism = "Any deduction using only an upper bound limsup σ_1(x; N)/N
 statement = "The exact minimum NAF signed-weight density over all L-normal shift-invariant binary measures is ḡ_L = 1/3 − 4^{−⌊L/2⌋}/3, giving ḡ_3 = 1/4 < ḡ_4 = 5/16; since E_+(8) has NAF density bound ρ ∈ (1/4, 5/16), order 4 is sharp and order-3 nonnormality is strictly impossible from NAF density alone (witnessed by the exact 3-normal 4-cycle mixture (1/8)δ_{0^∞} + (1/8)δ_{1^∞} + (3/8)μ_{(001)^∞} + (3/8)μ_{(110)^∞} attaining ρ = 1/4). Moreover, a 16,076-bit periodic counterexample proves no bound using only limsup σ_1/N ≤ 0.912845/3 can exceed D^− ≥ 0.059108."
 witness_or_bound = "Exact floor ḡ_3 = 1/4 vs ḡ_4 = 5/16; 16,076-bit periodic witness pinning LP discrepancy ceiling at 0.059108 (matching GF-44's lower bound 0.058103 within 1.8%)."
 bypass_conditions = "Breaking order-3 requires either lowering ρ below 1/4 (achieved for F_{16,+}(τ_4) via GF-65's asymmetric (1, m) transfer) or combining NAF density with a second independent constraint (see Phase 29 Theorem A5.3)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.NafGeometricTransfer (39 audited declarations) kernel-verifies Reitwiesner NAF, the (2/3) 2^{−ℓ} orbit bound and non-4-normality of E_+(2^k) (k ≥ 3); the exact ḡ_L barrier and 16,076-bit LP ceiling are on paper (re-certified in scripts/phase29_constraint_synthesis.py)."
 sources = ["notes/phase25/digit-complexity-and-lp-witnesses.md", "notes/phase25/naf-geometric-transfer.md"]
 
@@ -453,7 +453,7 @@ blocked_mechanism = "Lower-bounding r × r Toeplitz Gram determinants det G_{N,r
 statement = "In the Cauchy–Binet expansion det G_{N,r}(h) = N^{−r} Σ_{|I| = r} |V_I|^2, lower-bounding Vandermonde products over rational prefix models of denominator Q incurs a quadratic separation cost r(r − 1) log(Q/4), which exceeds the available arithmetic bit budget for every dimension r ≥ 2 on ln 2 BBP models and collapses the usable dimension to r = 1."
 witness_or_bound = "Separation penalty r(r − 1) log(Q/4) vs linear denominator bit budget log Q leaves only r = 1."
 bypass_conditions = "Requires bounding det G_{N,r}(h) directly from analytic/ergodic spectral gaps rather than pointwise rational-grid Vandermonde separation."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.ToeplitzDeterminants (43 audited declarations) kernel-verifies Cauchy–Binet and sharp Gram inequalities; the ln 2 separation-cost barrier is on paper (using PNT for log Q asymptotics)."
 sources = ["notes/phase26/toeplitz-determinants-and-uniformity.md"]
 
@@ -469,7 +469,7 @@ blocked_mechanism = "Using strict positivity det G_{N,r}(h) > 0 at fixed/bounded
 statement = "The optimal Toeplitz root rate equals a_* = inf_{μ ∈ C_b(x)} μ(N_b), which is strictly stronger than D^+ < 1 (biased Bernoulli p = 1/3 has D < 1/4 yet a_* = 0); three positivity traps prove det G_{N,r}(h) > 0 ⇏ a_* > 0 (even the rational x = 1/3^K satisfies G_{P,r}(1) = I_r and det = 1 identically for all 1 ≤ r ≤ 3^{K−1}); and Kleene-recursion diagonalization on de Bruijn sequences proves no algorithm uniformly maps digit-oracle codes e to optimal schedules r_e(N) → ∞ ({a_* = 1} is Π^0_3-complete)."
 witness_or_bound = "Rational trap x = 1/3^K with det G_{P,r}(1) = 1 for all r ≤ 3^{K−1}; biased Bernoulli p = 1/3 with D^+ < 1 and a_* = 0; Π^0_3-completeness of {a_* = 1}."
 bypass_conditions = "Toeplitz determinants certify D^+ ≤ 1 − c only when liminf (det G_{N, r(N)})^{1/r(N)} ≥ c > 0 along an explicitly growing schedule r(N) → ∞ (and at r = 2 characterize D^+ < 1 ⇔ liminf det G_{N,2}(1) > 0)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.ToeplitzDeterminants verifies strict positivity det G_{N,r}(h) > 0 for every irrational x and r ≤ N and exact mixture determinants; non-effectivity, Π^0_3-completeness and the three GF-64 positivity traps are on paper."
 sources = ["notes/phase26/toeplitz-determinants-and-uniformity.md", "notes/phase27/determinants-and-external-analytic.md"]
 
@@ -485,7 +485,7 @@ blocked_mechanism = "Multi-dimensional r × r prime-centered Hankel matrices H_{
 statement = "Exact Uvarov–Christoffel reduction collapses the r × r clean-window BBP Hankel determinant algebraically to a single 1-D asymmetric Jacobi Padé linear form det H_c = (−1)^r r C(p + r, r) det C · (I_{M,r−1} − ε P_{r−1}^{(0,M)}(3)), yielding only μ_2^{Hankel} = 6.178813 (O(log N) transitions) and remaining invariant on every reset-free window of GF-47 countermodels; two-window H_{2W} suffers gapped Uvarov–Christoffel collapse, mixed (ln 2, ln(3/2)) collapses to det ≡ 0, and e/ζ(3) suffer non-PD/indefinite kernel failure."
 witness_or_bound = "Exact algebraic collapse det H_c ∝ I_{M,r−1} − ε P_{r−1}^{(0,M)}(3); reset-free invariance across GF-47 blocks; R_1 R_3 < R_2^2 for e; indefinite K^{(ζ(3))} with benchmark +62.30 > 0."
 bypass_conditions = "Higher-dimensional Hankel determinants cannot beat 1-D Padé forms while the rank-1 perturbation ε v v^T has rank 1; escaping requires genuine multi-rank arithmetic perturbations."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.HankelLogTwo.{bbpHankel_det_ne_zero, bbpHankel_det_padicValRat, int_pow_dvd_det_of_rank_le} (36 audited declarations) verify B1 nonvanishing, exact v_p = −r pole, Loewner sandwich and rank-1 clean-window decomposition H_c = ε v v^T − K; Uvarov–Christoffel collapse, GF-64 two-window/mixed collapse and π/e/ζ(3) obstructions are on paper."
 sources = ["notes/phase26/arithmetic-hankel-determinants.md", "notes/phase27/determinants-and-external-analytic.md"]
 
@@ -601,7 +601,7 @@ blocked_mechanism = "Searching for geometric insertion-ratio representations (λ
 statement = "Every representation with insertion ratio λ and denominator-rate parameter c satisfies the Pareto bound λ ≤ c μ(x) (attained by golden-ratio convergents at λ = 1, c = 1/2, μ = 2); consequently μ(ln 2) ≤ 3.574554 excludes every radix-primary ratio ≥ 4 (every Stoneham-like ratio), μ(e) = 2 excludes every ratio > 2, μ(π) < 7.103205334138 excludes ≥ 8, and Ridout's theorem excludes every S-unit insertion ratio > 1 for algebraic irrationals (√2, √5, φ). Moreover, Pólya–Carlson / Fatou / Eisenstein force every irrational globally bounded D-finite series to have radius < 1 (exponential coefficient growth, hence exponential carries)."
 witness_or_bound = "Exact Pareto bound λ ≤ c μ(x); excluded radix-primary ratios: > 1 (algebraic), > 2 (e), ≥ 4 (ln 2), ≥ 6 (π^2, ζ(3)), ≥ 8 (π); Fatou radius 1/4 < 1 for √2 (EA-10/EA-11)."
 bypass_conditions = "None for the excluded ratios — these are intrinsic Diophantine/analytic restrictions on the constants themselves (ratio 3 for ln 2 remains arithmetically consistent with μ(ln 2) ≤ 3.574554, though unconstructed)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.ExpansionArchitecture (GF-58, 18 declarations) verifies carry-gauge and OP-12 algebraic cores; the Pareto, Fatou/Pólya–Carlson and Ridout insertion-ratio barriers are paper proofs (using Ridout 1957, Fatou 1906, Pólya–Carlson 1921)."
 sources = ["notes/phase27/expansion-atlas-and-equivalence.md", "D. Ridout, Mathematika 4 (1957) 125–131", "P. Fatou, Acta Math. 30 (1906) 335–400"]
 
@@ -617,7 +617,7 @@ blocked_mechanism = "Criteria based on persistent all-prime denominator support,
 statement = "The universal bounded rational carry gauge a′_n = a_n + b δ_n − δ_{n+1} (δ_n = 1/L_n) gives EVERY real number (including ln 2 in EA-40, normal numbers and K_b elements alike) an exact radix series with occupied density 1 and persistent all-prime denominator support of size b^N e^{O(log N)}, proving that neither occupied density 1 nor all-prime denominator support carries intrinsic distributional content. Separately, OP-12 r-factor subproducts (EA-36), Sturmian pairs (EA-37) and the sign-flip split of Thue–Morse (EA-38) prove K_b-membership is neither monotone in support density nor invariant under sign flips."
 witness_or_bound = "EA-40 all-prime gauge certified to 230 bits of ln 2; EA-38 signed factors F_i^− ∈ K_b multiply to Y_b ∉ K_b whereas unsigned factors multiply to b/(b − 1) ∈ K_b; exact Sturmian deficit exponents (log N/N)^{1−α} and (log N/N)^α for every α ∈ (0, 1)."
 bypass_conditions = "Distributional transfer from denominators or supports must use gauge-invariant arithmetic observables (such as rational-prefix polar parts outside the gauge set, or carry-signed cancellations)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.Phase23Cores.{carry_gauge_telescoping, carry_gauge_telescoping_shift} and GF-58 carry-gauge/OP-12 binary-uniqueness theorems are kernel-verified; the EA-40 universal gauge and Sturmian/Y_b separations are on paper (certified zero-float in scripts/phase27_expansion_atlas.py)."
 sources = ["notes/phase27/expansion-atlas-and-equivalence.md", "notes/phase19/products-of-remainders.md", "notes/phase23/binary-partition-and-carry-complexity.md"]
 
@@ -633,7 +633,7 @@ blocked_mechanism = "Möbius-transformed algebraic integer generating functions 
 statement = "Every irrational algebraic generating function in ℤ[[w]] meets the Fatou–Parseval radius wall R < 1 (forcing exponential carries); the positive-moment arcsine Hankel determinant satisfies the exact closed form det H_r = 2^{−(2r−1)(r−1)} with v_p = 0 and numerator 1, collapsing Chebyshev–Padé approximants algebraically back to ordinary Pell convergents; and the Structured Norm-Form Padé barrier (gcd(P_r, Q_r) = g^{2r} 2^{ε_2 r}) proves exact Pell collapse whenever the odd reduced norm d_red = 1 and height degradation whenever d_red > 1."
 witness_or_bound = "Exact closed forms det H_r = 2^{−(2r−1)(r−1)} and N(det H_r(μ_{2,3})) = 2^{−8r^2 + 28r − 20}/9; exact p-adic polynomial forcing criterion showing BC-01…BC-07 fail forcing."
 bypass_conditions = "Escaping Pell-convergent collapse requires non-Padé dynamical or arithmetic inputs coupled directly to multiplication by 2 (rather than rational-function approximation of algebraic square roots)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "GF-58 verifies ℚ(√D) rational-affine normality equivalence; the arcsine-Hankel closed forms, Fatou–Parseval wall and Structured Norm-Form Padé barrier are paper proofs (certified zero-float in scripts/phase27_algebraic_quadratic.py and scripts/phase28_algebraic_pell.py)."
 sources = ["notes/phase27/algebraic-quadratic-representations.md", "notes/phase28/algebraic-pell-dynamics.md"]
 
@@ -1241,7 +1241,7 @@ blocked_mechanism = "Forming rational linear combinations Φ = Σ_{j ≤ M} w_j 
 statement = "Every odd prime p ∈ (2^{M−1}, 2^M] dividing no denominator of w_j and not dividing num(w_M) appears in H_{2^M} to the exact first power and in no earlier H_{2^j}, forcing v_p(Φ) = −1 and ln den(Φ) ≥ θ(2^M) − θ(2^{M−1}) − ln H_prod(w) = (1/2 − o(1)) 2^M whenever ln H_prod(w) = o(2^M), destroying any irrationality quality ratio ν = accuracy/height."
 witness_or_bound = "Exact prime-shell bound ln den(R_m) ≥ (3/2 + o(1)) 2^m for m ≥ 6 (verified through m = 14) and top-shell bound (1/2 − o(1)) 2^M; Romberg accuracy/height peaks at 0.733 and decays with m."
 bypass_conditions = "Requires integral or Padé/Apéry-like linear forms whose denominators cancel top-shell primes via auxiliary logarithmic or special-function terms rather than finite rational combinations of dyadic harmonic numbers."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.SignedBorrowClosure.{vacca_dyadic, vacca_harmonic_identity} kernel-verify R_m = V(2^{m+1}−1) + (m+2)/2^{m+1}; the all-m 2-adic valuation and top-shell prime obstruction are written proofs with exact checks in scripts/phase37_gamma_cahen_sonnet.py."
 sources = ["notes/phase37/w1-gamma-cahen-sonnet.md", "notes/phase37/w1-literature-priority-sonnet.md"]
 
@@ -1322,7 +1322,7 @@ blocked_mechanism = "Positive partitions and signed regroupings with block sums 
 statement = "For every regrouping with block sums in ℤ[1/S] and every prime p ∉ S, the unfinished aggregate at cutoff N satisfies v_p(den) = v_p(den) of the Taylor prefix (positive: v_p(den(2^N U_N)) = v_p(den(2^N A_N)); signed: ⟨U_N, a⟩ − P_N ∈ ℤ[1/2]), so log den_odd = N + o(N) uniformly in the regrouping. Top-band primes in (N/2, N] have a unique pole, while a finite protected prime set costs only O(log N) bits."
 witness_or_bound = "Top-band prime pole p ∈ (N/2, N] via Bertrand; at N = 100, 300, 1000 the odd denominator has 130, 418, 1424 bits against 17, 19, 28 bits for the {3,5,7}-part."
 bypass_conditions = "Change the observation cutoff or object (completed sum plus rounded unfinished term, which is a dyadic truncation and circular), or enlarge S with the denominator primes."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.RepresentationSynthesis.{open_state_conservation, open_state_coordinate_conservation, open_state_release_isDyadic} verify telescoping conservation and dyadicity of releases; PNT/Bertrand asymptotics are written proofs."
 sources = ["notes/phase38/w1-partitions-sol.md", "notes/phase38/w1-shell-regrouping-sonnet.md", "notes/phase38/formal-phase38.md"]
 
@@ -1338,7 +1338,7 @@ blocked_mechanism = "Positive finite dyadic groups using each term once; signed 
 statement = "Every positive partition has closing index ≥ (1 − o(1)) N log₂ N for groups touching [1, N], unbounded diameter ratio, and Ω(N log log N / log N) unfinished indices. Every signed regrouping completes odd prime index p no earlier than 2p and has block diameter ratio ≥ 2; the class-level window w(N) = min p^e ⌊N/p^e⌋ lies in (N/2, p*(N)], no observation schedule beats ratio 2, and at least (1 − o(1))π(N) indices are open at cutoff N. No regrouping is confined to shells [r^k, r^(k+1)). Two distinct signed constructions attain completion by 2m: the two-term finite-automaton Ray Transducer (heights < d/2 + 1, diameter ratio 2, open support O(N/2)) and the sparse CRT open-state construction (at most π(N) − 1 nonzero open coordinates with potentially larger release blocks)."
 witness_or_bound = "Exact ratio 2 on primes; Ray Transducer open support O(N/2) vs sparse CRT open set ≤ π(N) − 1; window ratio 0.501–0.540 for 50 ≤ N ≤ 1499; positive local delay p·k(p) with k(p) ≤ 11 for 41 ≤ p ≤ 400."
 bypass_conditions = "Pay coefficient height ≈ odd(m)/2 (signed Ray Transducer) or change representation; positive groups cannot avoid the log N factor."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.RepresentationSynthesis.prime_completion_delay kernel-verifies that any dyadic signed block with p ∤ c_p contains a multiple of p ≥ 2p; the A1(2) existence step, transducer, shell impossibility, and positive bounds are written proofs."
 sources = ["notes/phase38/w1-shell-regrouping-sonnet.md", "notes/phase38/w1-partitions-sol.md", "notes/phase38/formal-phase38.md"]
 
@@ -1386,7 +1386,7 @@ blocked_mechanism = "Taking the cutoff J(N) → ∞ while controlling head discr
 statement = "For a normal y with O(N^(−1/2)) discrepancy and z_j = −(digit j of y) b^(−j), every y + P_J is normal and |R_J| ≤ b^(−J), yet for J(N)/N → c ∈ [0, 1] one has D_N(y + P_{J(N)}) → c and τ_N(R_{J(N)}) → 1 − c while x = 0. A window of proportion θ of a prefix inherits Dim_FS(z)/θ and the loss is attained by numbers with random digits only on [N_k, N_k + √N_k) (prefix Dim_FS = 0, full-entropy windows)."
 witness_or_bound = "Cutoff J(N) = ⌊cN⌋ attains tail cost 1 − c; J = ⌊√N⌋ gives cost → 1; J = N gives head discrepancy → 1."
 bypass_conditions = "Control both head discrepancy and remainder deficit on the same schedule J(N) with vanishing sum, or use an iterated limit (N → ∞ for fixed J, then J → ∞)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.RepresentationSynthesis.{grouped_remainder_budget, finite_remainder_budget, translation_deficit_le_first_orbit} kernel-verify the exact finite budgets; moving-cutoff asymptotics and counterexamples are written proofs."
 sources = ["notes/phase38/w1-discrepancy-remainder-sol.md", "notes/phase38/w1-collective-remainder-sonnet.md", "notes/phase38/formal-phase38.md"]
 
@@ -1418,7 +1418,7 @@ blocked_mechanism = "Finite signed blocks of 1/n! with sums in ℤ[1/2], subsets
 statement = "Every signed block of 1/n! with top index M > 0 and dyadic sum satisfies odd(M) | c_M, forcing M to be a power of two for unit-coefficient blocks (excluded for e when M ≥ 3 by SY-15, and excluded for ALL M ≥ 8 for subsets of the alternating series 1/e = Σ (−1)^n/n! retaining the original coefficients (−1)^n/n! by the R4-Sol 2-adic proof, leaving only subsets of {0,1,2,3,4} containing {3,4} or inside {0,1,2}; not extended to arbitrary independently chosen signed coefficients). For any fixed finite prime set S, e admits no complete positive S-partition (Størmer). Signed evasion exists via centered residues mod odd(N!) but produces circular dyadic truncations of e with height ≈ odd(N!)."
 witness_or_bound = "65,528 positive subsets of e without a dyadic sum; complete classification of all dyadic subsets of 1/e for all M (zero solutions with M ≥ 8); signed height spectra up to M ≤ 14."
 bypass_conditions = "Coefficients of size ≈ odd(M) (circular), or a non-factorial representation of e or 1/e."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.RepresentationSynthesis.{oddPart_dvd_last_factorial_coeff, last_factorial_index_eq_pow_two} kernel-verify odd(M) | c_M and the unit-weight power-of-two reduction; the M = 2^r cases, 1/e M ≥ 8 closure, and Størmer obstruction are written proofs."
 sources = ["notes/phase38/w1-shell-regrouping-sonnet.md", "notes/phase38/w1-partitions-sol.md", "notes/phase38/reviews/r4-shell-entropy-sol.md", "notes/phase38/formal-phase38.md"]
 
@@ -1466,7 +1466,7 @@ blocked_mechanism = "Rational combinations Φ = Σ w_j H_{N_j} on skeletons N_0 
 statement = "Every prime p ∈ (N_(M−1), N_M] avoiding denominator/numerator exceptions satisfies v_p(Φ) = −1, enforcing the weight-height cost law ln den(Φ) + ln H(w) ≥ ln Π(top-shell primes); the base-b Vacca–Addison partial sum V_b(b^(m+1) − 1) embeds exactly into the base-b harmonic extrapolant R_m^(b) + (m − b(m + 1))/b^(m+1)."
 witness_or_bound = "Zero exceptions across 1,000+ good primes on b^j (b = 2, 3, 5, 6, 10), j!, j², and Fibonacci skeletons; Sondow-type integral weights exhibit bit height ≥ 0.75 N_max on sampled ranges."
 bypass_conditions = "Weights of height comparable to the top-shell prime product, or non-harmonic linear forms."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.RepresentationSynthesis.{vaccaAddison_harmonic_sub_one, vaccaAddison_harmonic_identity} kernel-verify the exact base-b Vacca–Addison harmonic embedding for all b ≥ 2; top-shell prime/cost laws are written proofs with exact checks in scripts/phase38_classical_scan_sonnet.py."
 sources = ["notes/phase38/w1-classical-scan-sonnet.md", "notes/phase38/formal-phase38.md"]
 
@@ -1546,7 +1546,7 @@ blocked_mechanism = "Positive period-ℓ weights with w_{i+1} ≤ 2 w_i applied 
 statement = "At stretch k every normalized signed representation of a source carries a unit at its least-bit column, so under uniform least-bit phase equidistribution its normalized weighted cost is at least 3/(4k), whereas greedy NAF of a uniform integer satisfies κ_w(ℓ) ≤ 1/3 for every admissible periodic weight vector. Since 3/4 > 1/3 and 3/8 > 1/3, symmetric termwise weighted transfer cannot decide k = 1 or k = 2; it activates at k = 3, where GF-224 settles every power-of-two base 2^ℓ (ℓ ≥ 5) including base 32 (floor 33/112 vs cost 0.294317), while base 16 (floor 7/24 vs cost 0.296353, shortfall 0.004686) remains open."
 witness_or_bound = "Minimum source costs 3/(4k) = 3/4 (k = 1), 3/8 (k = 2) vs universal ceiling κ_w(ℓ) ≤ 1/3; at k = 3 base-16 shortfall ≤ 0.004685957065 for weights (1, 1, 2, 2)."
 bypass_conditions = "Cross-source cancellation savings (beyond the 2^(−479) four-source packing certificate), non-termwise joint window laws, or higher-stretch selectors."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.FrontierEscape.{weighted_signed_normalization, periodic_weighted_signed_normalization, weighted_block_floors, weighted_block_floor_base32_opt} kernel-verify weighted normalization and exact floors 19/64, 49/160, 119/384, and 33/112; Halász phase equidistribution and the κ_w(ℓ) ≤ 1/3 ceiling are paper proofs."
 sources = ["notes/phase39/w1-signed-lambert-sol.md", "notes/phase39/w3-lambert-exploitation-sol.md", "notes/phase39/formal-phase39.md"]
 
@@ -1562,7 +1562,7 @@ blocked_mechanism = "Finite rational-node identities ln 2 = Σ a_i ln(1 + x_i) e
 statement = "An identity on n nodes cannot vanish on n + 1 consecutive prime bands (forcing good-prime rate α ≥ 1/(n + 1)²), r vanishing moments require at least r + 1 nodes (kernel-verified), K vanishing moments force ℓ¹ coefficient height ≥ (K + 1)(1 − ξ) ln 2 · ξ^(−(K+1)) with ξ = max|x_i|, and any fixed dyadic common-cutoff identity with r ≥ 1 pays positive limsup 2-adic depth (K₂ ≥ κ, equality only on ±2^(−K₂)). Non-radix node denominator primes add an extra linear term Σ_{p ∤ b, p | ∏ den(x_j)} v_p(den P_M) ln p (e.g. 1 + ln 3 for atanh(1/3) in base 2 along M = 3^r)."
 witness_or_bound = "Five-term order-1 identity achieves odd rate 1/6 nats/bit at 2-adic depth limsup 1 per bit; K = 1, 2, 3 S-unit identities pay ℓ¹ heights 61, 1125.6, 16205.4 and measured 2-adic depths 3P–4.5P; growing-order family trades Ω(N^(3/4)) ≤ ln q ≤ O(N^(11/12)) against 2-adic depth Θ(N^(13/12))."
 bypass_conditions = "Non-common-cutoff schedules or non-logarithmic representations; simultaneous reduction of odd denominator, 2-adic depth, and height remains open."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker.FrontierEscape.{fermat_prime_band, moment_cancellation_support} kernel-verify the Fermat band congruence and minimal support m ≥ r + 1; the PNT rate, height lower bound, and 2-adic depth trade-offs are paper proofs."
 sources = ["notes/phase39/w1-moment-logs-sol.md", "notes/phase39/w1-frontier-escape-sonnet.md", "notes/phase39/formal-phase39.md"]
 
@@ -1759,7 +1759,7 @@ blocked_mechanism = "Zero-potential symmetric cost arguments in which the two ar
 statement = "Exact global optimization over the full zero-potential continuous symmetric weight cone yields strictly negative best margin in bases 2, 4, 8, and 16, so symmetric weights alone cannot separate base-16 digits of E_+(8) from uniform. Sign-dependent periodic prices (p₊, p₋, h) = ((2, 1, 2, 1), (1, 2, 4, 2), −1) with telescoping borrow potential bypass this barrier and lower the mean cost per hexadecimal digit to at most 2.026393745 < 33/16."
 witness_or_bound = "Free-end cost table 0, 2, 1, 3, 2, 4, 3, 2, 1, 3, 2, 4, 3, 2, 1, 0 of exact mean 33/16 against sign-dependent mean ≤ 2.026393745; TV ≥ 0.009026563 (W1-C-Astra Section 1)."
 bypass_conditions = "Bypassed in base 16 by the asymmetric sign-dependent price method of GF-231; base 8 faces the period-3 asymmetric barrier BA-117."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Asymmetric carry normalization, exact two-state DP minima, and the uniform hexadecimal mean 33/16 are kernel-verified in NormalityChecker/JointArithmeticFrontiers.lean (`periodic_asymmetric_signed_normalization`, `hexadecimal_uniform_block_floor`); global symmetric-cone impossibility and arithmetic source cost are Paper proof + Finite certificate."
 sources = ["notes/phase40/w1-signed-lambert-astra.md", "scripts/phase40_signed_lambert_astra.py", "NormalityChecker/JointArithmeticFrontiers.lean"]
 
@@ -3631,7 +3631,7 @@ blocked_mechanism = "Any infinitude construction whose exclusions share a unifor
 statement = "Every fixed-depth positive-state and signed exclusion stratum E^(k) is finite for all k ≥ 0 (removing the Phase 48 r* = 426 positivity ceiling), and for every fixed e ≥ 0 only finitely many rationals a/q ∈ E satisfy v_2(q) ≤ e (with an explicit effective bound, and E contains zero odd-denominator rationals). Consequently, any proof that E is infinite must produce exclusions of both unbounded certificate depth and unbounded 2-adic denominator valuation v_2(q), while any proof that E is finite must supply a uniform bound on v_2(q) (or a uniform viability depth) across all signed continuations."
 witness_or_bound = "Effective budget-1 classification |E^(1)| = 71 (a priori q ≤ 564,480, sharp max q = 36,864); 118 certified exclusions through budget 3 with profile 12/59/31/16 and max denominator 5,308,416 = 2^19 · 3^2 · ...; zero odd-denominator exclusions."
 bypass_conditions = "For finiteness: prove a uniform upper bound on v_2(q) or a uniform viability budget for all surviving rational states. For infinitude: construct an infinite family of dead rational states with both v_2(q) → ∞ and certificate depth → ∞."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Uses kernel-verified actualLambertSpectrum_eq_lambertSpectrum, blockCarry_causal, blockCarry_odd, and irrational_mem_lambertSpectrum (NormalityChecker.LambertActualDigits and NormalityChecker.LambertDivisibilitySpectrum); odd-denominator attainment, bounded-v_2 finiteness, and all-k stratum finiteness are paper proofs."
 sources = ["notes/phase49/w1-c-bounded-depth-referee-sonnet.md","notes/phase49/r-c-bounded-depth-review-astra.md","notes/phase49/w2-c-lambert-global-sol.md","notes/phase49/r-c-global-review-sonnet.md","scripts/phase49_c_bounded_depth_sonnet.py","scripts/phase49_c_lambert_global_sol.py"]
 
@@ -4005,15 +4005,15 @@ sources = ["notes/phase54/w1-e-euler-astra.md","notes/phase54/w2-ex-e-recip-sol.
 
 [[barrier]]
 id = "BA-249"
-name = "Sharp prime-cofactor three-survivor BBP barrier and single-constant (x, 9x) disjunction gap for π"
+name = "Sharp composite-cofactor three-survivor BBP persistence barrier, prime-cofactor single-nonzero-survivor bound, and single-constant (x, 9x) disjunction gap for π"
 category = "proof_mechanism_limitation"
 registry_ids = ["GF-490"]
 expansion_ids = ["EA-05"]
 benchmarks = ["BC-08","BF-24"]
 target_property = "Forcing all four base-4 digits in linked BBP rows at prime cofactors, or isolating π alone from the universal base-4 (π, 9π) three-recurrent-digit disjunction."
 blocked_mechanism = "Projected linked-BBP row tests at prime cofactors q, and multiplier-disjunction automata (x, 9x) without constant-specific phase selection."
-statement = "In the projected linked-BBP row test, a three-survivor residue pattern persists for cofactor q if and only if q is prime (blocking four-digit forcing at prime cofactors such as q = 11 where only 3 base-4 digits are forced in 4 rows, whereas composite/higher cofactors like q = 23 force all 4 in 14 rows). Likewise, while NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul unconditionally proves that at least one of π and 9π has three recurrent base-4 digits, pure base-4 multiplier-carry disjunctions cannot separate π from 9π because an irrational x with only two recurrent base-4 digits exists whenever 9x carries the third digit."
-witness_or_bound = "Exact if-and-only-if prime-cofactor characterization; minimal base-4 multiplier m = 9 with explicit two-digit irrational counterexamples for all m < 9 and single-coordinate two-digit witnesses for (x, 9x)."
+statement = "In the projected linked-BBP square-enclosure test among odd cofactors q > 1, a positive uniform width excludes a third square-test survivor (leaving at most two passing labels, i.e., at most one nonzero survivor) if and only if q is prime, whereas three square-test survivors persist down to arbitrarily small positive width if and only if odd q > 1 is composite; separately, in the uniform digit-forcing test, prime q = 11 forces only 3 base-4 digits in 4 linked hex rows (1/22 omits a fourth digit, blocking four-digit forcing below prime q = 23, which requires 14 rows), and every odd q < 11 fails even three-digit forcing (e.g. 1/21 at q = 7). Likewise, while NormalityChecker.Phase54ArithmeticCertificates.base4_three_recurrent_pi_or_nine_mul unconditionally proves that at least one of π and 9π has three recurrent base-4 digits, pure base-4 multiplier-carry disjunctions cannot separate π from 9π because an irrational x with only two recurrent base-4 digits exists whenever 9x carries the third digit."
+witness_or_bound = "Exact if-and-only-if prime-cofactor two-survivor width bound (composite odd q > 1 allows three square survivors at arbitrarily small width; 1/21 avoids a third digit at q = 7 and 1/22 avoids a fourth at q = 11); minimal base-4 multiplier m = 9 with explicit two-digit irrational counterexamples for all m < 9 and single-coordinate two-digit witnesses for (x, 9x)."
 bypass_conditions = "Combine linked BBP rows with composite-cofactor or unprojected phase control, and inject arithmetic structure distinguishing π from 9π to attack OB-07 directly."
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact finite replay; the positive universal (x, 9x) disjunction and its π, e, √2, φ instances are kernel-verified in NormalityChecker.Phase54ArithmeticCertificates)"
@@ -4703,7 +4703,7 @@ blocked_mechanism = "Applying the K ≥ 5 signed numerator cutoff uniformly acro
 statement = "Establishes three sharp limitations on Euler's e alongside Phase63DoublingWindowDiscrepancy: (1) Although the K ≥ 5 signed numerator cutoff excludes BA-285's original power carries for literal e (certifying complete K = 5, 6 greedy rejections and all 2,944 forward inequalities in p63-euler-k5), applying that cutoff uniformly to entire passing bands rejects at most O(log log N) edges against J ≍ log N. (2) An explicit shifted B = 0 sparse control simultaneously escapes the K ≥ 5 signed numerator cutoff and clears Track G's doubling-window floor with A_p → +∞. (3) Because 5 divides 10, the kernel-verified smooth-23 doubling-window bounds of Phase63DoublingWindowDiscrepancy cover bases 2, 3, 4, 6, 8, 9, 12 (and affine (-2e + 3)/5 in base 6) but provably exclude base 10."
 witness_or_bound = "Whole-band O(log log N) cap (`scripts/phase63_w1_e_euler_carry_astra.py`, 999-byte replay); shifted B = 0 sparse control clearing Track G's floor with A_p → +∞ (`scripts/phase63_w2_ex_euler_eg_sol.py`); prime factor 5 ∣ 10 outside {2, 3}-smooth base hypothesis."
 bypass_conditions = "Target individual greedy-chain edge pairs using exact literal numerator enclosures beyond whole-band cutoffs to prove η > 0 for e, and prove a 5-smooth (or general-base) scaled-distance floor liminf q‖qe‖ > 0 for base 10."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Smooth-23 doubling-window trichotomy and base 2, 3, 4, 6, 8, 9, 12 instantiations are kernel-verified in NormalityChecker.Phase63DoublingWindowDiscrepancy; the whole-band O(log log N) cap and shifted B = 0 sparse control are Paper proof + Finite certificate."
 sources = ["notes/phase63/w1-e-euler-carry-astra.md","notes/phase63/w1-g-doubling-window-sol.md","notes/phase63/w2-ex-euler-eg-sol.md","notes/phase63/w3-lean-doubling-window-sol.md","notes/phase63/r1-e-euler-carry-review-neon.md","notes/phase63/r1-g-doubling-window-review-grok.md","notes/phase63/r2-ex-euler-eg-review-neon.md","notes/phase63/r3-lean-doubling-window-review-neon.md"]
 
@@ -4847,7 +4847,7 @@ blocked_mechanism = "Extending strict dynamical excess below (b − 2)/(2(b − 
 statement = "Completes the static-vs-dynamical parity-contrast boundary of BA-295 for every even base b = 2m ≥ 2 (GF-549): (1) The exact maximum parity contrast admitting static equality D(μ) = |Π(μ)|/b is Π_crit(b) = (b − 2)/(2(b − 1)), proved as a kernel-verified upper bound (atoms allowed) and attained by an atomless Banach extremal measure μ* and computable irrational witnesses along every prefix. (2) Every extremal measure satisfies μ*[k, b − 1] = 0 for odd k < b − 1 (not of full support), and for b = 4 the constructed μ* is rigorously not 1-step Markov (exact disjoint depth-48 enclosures). (3) Beyond P, constraint (c) in Theorem 4.3's window-constrained z-only operator family is tight at x = δ/(bc − 1), locking that family to linear excess η = (2m − 1)δ/(2m(2m² − 2m + 1)) (leaving the true excess order η'(0+) vs. δ/log(1/δ) open)."
 witness_or_bound = "Kernel-verified D1 upper bound & D2/§4.3 algebraic core (`Phase64ParityThreshold.lean`), exact depth-48 non-Markov enclosures for b = 4, and 88,437 exact Fraction checks (`scripts/phase64_w1_w_parity_opus.py`)."
 bypass_conditions = "Require |Π| > (b − 2)/(2(b − 1)) for strict dynamical excess in even bases, and move beyond the window-constrained z-only operator family (allowing multi-scale memory) to test whether η(δ) can be sublinear near P."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "D1 upper bound (parity_threshold_upper), finite-N beyond-P lower bound, and D2/§4.3 algebraic core are kernel-verified in NormalityChecker.Phase64ParityThreshold; extremal measure attainment, non-Markov certificate, and computable witness are Paper proof + Finite certificate."
 sources = ["notes/phase64/w1-w-parity-opus.md","notes/phase64/r1-w-parity-review-astra.md","notes/phase64/r3-lean-parity-review-astra.md"]
 
@@ -5087,7 +5087,7 @@ blocked_mechanism = "Transferring permuted-order normality directly to determini
 statement = "In natural prime order U_b^nat, the incoming fractional offset Φ_{j−1} varies deterministically with j, and decoupled slot-by-slot artificial offsets can force leading zeros without violating per-slot bounds (GF-595). For full-length binary shifted prime blocks T_2, Cheer–Goldston and BLZ fall short of λ_bin = 1/log 2 by > 0.297336294, any gap subfamily with K(X) G_max(X) = o(X) (including Maynard/FGKT/FGKMT record gaps) contributes zero lower density, and periodic translates of one primorial residue class with composite run H ≥ log_2 X contribute at most H/P(y) + min(H, G_max)/X → 0 (GF-596)."
 witness_or_bound = "Exact incoming offset formula Φ_{j−1} and decoupled slot-by-slot control (binary orbit defect 4 y_1 − y_2 = 2/3); certified shortfall > 0.297336294 and Iwaniec primorial bound H/P(y) ≪ y² e^(−(1+o(1))y) → 0."
 bypass_conditions = "Control the genuine coupled orbit correlation between Φ_{j−1} and b^(k_j − 1)/p_j mod 1 for U_b^nat; for δ_2^uncov > 0, average over growing unions of sieve residue classes yielding positive lower-density prime gaps > (1/log 2) log p (as conditionally supplied by Ding–Li–Zhang arXiv:2612.11137v2 Theorem 1.4)."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Phase80PrimeOrder.lean kernel-verifies the finite reduced-denominator, tail, arc-span, entropy-loss and exact uncovered-site cardinality identities; the decoupled slot-by-slot control and zero-density cluster/progression bounds are paper proofs."
 sources = ["notes/phase80/Primes/README.md", "NormalityChecker/Phase80PrimeOrder.lean", "notes/phase80/Primes/check_prime_order.py"]
 
@@ -5135,7 +5135,7 @@ blocked_mechanism = "Estimating 162-bit empirical word TV or direct circle W_1 f
 statement = "Every empirical n-bit word distribution on N starts has TV(μ̂_N, u_n) ≥ 1 − N / 2ⁿ (kernel-verified in empirical_wordTV_ge_one_sub, forcing N ≥ 1.16920 × 10⁴⁸ at n = 162), direct circle W_1 quantization forces N > 2.57431 × 10⁴⁷, explicit coarse-modulus aliasing witnesses exist for every 3ˢ (0 ≤ s ≤ 98), and c-bit collapse pairs defeat fixed-reference bounds. Separately, the periodic sequence (00011110)^∞ proves overlapping CC-71 cannot force base-2^ℓ simple nonnormality when ℓ ∤ k."
 witness_or_bound = "Kernel-verified empirical_wordTV_ge_one_sub; W_1 quantization floor 2.57431 × 10⁴⁷; explicit 3ˢ aliasing witnesses (0 ≤ s ≤ 98) and (00011110)^∞ counterexample in notes/phase80/Lambert/check_observables.py."
 bypass_conditions = "For CC-68 onsets, supply an effective quantitative rate on a coarser observable (such as Observable A/B in CC-72) or a smaller-j crossing; for CC-69 base-2^ℓ simple nonnormality, use the kernel-verified strided super-block transfer Phase80LambertObservables.strided_overlapping_of_offsetMass."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "NormalityChecker/Phase80LambertObservables.lean kernel-verifies empirical_wordTV_ge_one_sub and the strided bypass; the W_1 floor, 3^s aliasing witnesses, c-bit collapse pairs and (00011110)^∞ counterexample are paper proofs with finite checks."
 sources = ["notes/phase80/Lambert/README.md", "NormalityChecker/Phase80LambertObservables.lean", "notes/phase80/Lambert/check_observables.py"]
 
@@ -5183,7 +5183,7 @@ blocked_mechanism = "Replacing the d-fold sumset S_d by S_{d−1} for algebraica
 statement = "An explicit sparse algebraically independent d-tuple has countably infinite disconnected accumulation set K ⊂ 𝕋ᵈ for which d summands in S_d are strictly necessary for density-one ε-dense dilations (S_{d−1} fails). Separately, on the ternary sections of the binary Stoneham number α_{2,3} (EOP-01), shifting the starting point within the same dyadic cycle can destroy mode-1 cancellation across a half-length prefix, showing that shift-invariant or multiplier-averaged estimates cannot settle the true initialized ternary orbit of α_{2,3}."
 witness_or_bound = "Sparse algebraically independent axis-aligned d-tuple requiring d summands; shifted-start half-length cancellation failure on ternary Stoneham sections (verified in notes/phase81/Joint/check.py)."
 bypass_conditions = "Retain all d summands for general ℚ-independent tuples in GF-601; for EOP-01, prove a uniform gap from the mode-1 endpoint in at least one section of every bounded run of complete genuine sections of α_{2,3}."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Phase81JointTails.lean kernel-verifies finite_projection_of_scaled_constant, ternary_loss_telescope, ternary_outer_mode_one, and ternary_middle_mode_one; the d-summand sharpness example and shifted-start cancellation control are paper proofs with finite checks in notes/phase81/Joint/check.py."
 sources = ["notes/phase81/Joint/README.md", "NormalityChecker/Phase81JointTails.lean", "notes/phase81/Joint/check.py"]
 
@@ -5215,7 +5215,7 @@ blocked_mechanism = "Pulling the offset-average pushforward score outside the �
 statement = "Even after lowering (j, n) to (7, 10), for every x ∈ ℝ and every 1000 ≤ N ≤ 10¹², raw super-block cell-TV satisfies ≥ 0.050679 > 0.01 (and phased joint cell-TV ≥ 0.034285 at D = 1025, ≥ 0.192688 at D = 2000, ≥ 0.950790 at D = 10000 for both unshifted and shifted joint targets), while the optimized CC-72 W_1 upper bound requires W_1 ≤ 1.0076 × 10⁻⁸ (N ≥ 6.16 × 10¹⁴ under 1/(4√N) calibration). The delayed orbit x_H = 2^(−H)/3 at H = 10¹² has 1-bit TV = 1/2, W_1 ≥ 1/4, d_BL ≥ 3/16 despite zero model error, and Ringer 2612.01141v1 Theorem F.19 fails for E(2¹⁰⁰⁰) while Theorem 3.6 gives no effective resonant rate (Theorem E.1 gives J = 0 blocks and Proposition 3.4 gives w/L_0 > √2 at X = 10¹²). For T₂, ½δ₀ + ½λ_𝕋 has mass ½ + 2^(−L−1) on every zero cylinder yet extreme discrepancy ½ < 1, refuting D⁻(T₂; 2) = 1 from positive uncovered density alone, while DLZ's proof-supplied constant satisfies 2 c_DLZ ≤ 0.139327 ≪ 1/2 (leaving simple nonnormality open)."
 witness_or_bound = "Raw cell-TV ≥ 0.050679; W_1 threshold ≤ 1.0076 × 10⁻⁸; delayed orbit x_H = 2^(−10¹²)/3; Ringer v1 Prop. 3.4 ratio w/L_0 > √2 at X = 10¹²; circle measure ½δ₀ + ½λ_𝕋 and period-12 fair-bit witness (000010111011)^∞ (exact zero-float checks in notes/phase81/Rates/check_rates.py)."
 bypass_conditions = "Keep score inside ℓ¹ (Phase81RatesTransfer.pushed_cc71_tv_transfer) and supply an effective arithmetic pushed-score equidistribution rate EffPush for E(2¹⁰⁰⁰) + 3⁻⁷; for T₂ simple nonnormality, prove uncovered density > 1/2 or an independent 1-bit bias mechanism, and await peer review of DLZ arXiv:2612.11137v2."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Phase81RatesTransfer.lean kernel-verifies pushed_cc71_tv_transfer, strided_pushed_tv_transfer, missing_offsets_score_tv_le, and disjoint_shells_uncovered_card_ge; the raw cell-TV, W_1, delayed-orbit, Ringer v1, and ½δ₀ + ½λ_𝕋 obstructions are paper proofs with exact zero-float checks in notes/phase81/Rates/check_rates.py."
 sources = ["notes/phase81/Rates/README.md", "NormalityChecker/Phase81RatesTransfer.lean", "notes/phase81/Rates/check_rates.py"]
 
@@ -5312,7 +5312,7 @@ blocked_mechanism = "Dropping the outside-F guard in K_1, R, or R^(exp,log), exp
 statement = "Across the Phase 83 partition-field extensions: (1) in K_1 (LS-33), extending A1(c)'s full joint equivalence holds iff every ℚ-independent tuple in F is jointly normal, which includes normality of ln 2 (BC-09), and taking F to contain all computable reals forces K_0 to contain no computable irrational and excludes every computable partition from the event; (2) every real-closed subfield of ℝ contains ℝ_alg ∋ √2 (BC-01), so real-closure normality (LS-35) applies only outside F and never touches √2; (3) post-selecting c = (ln 2)/z gives exp(cz) = 2 ∈ ℚ, destroying any common event for uncountable/adaptive analytic closures (LS-34, LS-35 C8(d)), and flat C^∞ germs or unshifted input translations f(z + y) lie outside the fixed analytic dictionary; (4) S_0 = {all values of W_0} is compact of upper box dimension zero yet violates schedule (S) for its own nets and contains W_0 surely, proving (S) relative to C is strictly required in LS-36; and (5) in LS-38, (2z, z) fails the integer row (1, −2) in every base, while additive (z, a − z) transfers and never decides the orbit law of a."
 witness_or_bound = "Complementary pair summing to ln 2; √2 ∈ ℝ_alg ⊆ R; exp(((ln 2)/z) z) = 2; compact zero-box-dimension S_0 violating (S); row (1, −2) on (2z, z) (verified in Fields/checker.py, RealClosure/checker.py, Parameters/checker.py, Factors/checker.py)."
 bypass_conditions = "Keep the ground field F and countable analytic dictionary fixed before sampling, state normality strictly on elements outside F, keep schedule (S) relative to C, and separate computable derandomization over fixed countable F = ℚ(ln 2) from all-computable-reals independence."
-evidence_level = "Lean-supported paper proof"
+evidence_level = "Paper proof"
 lean_scope = "Phase83FieldReduction.lean kernel-verifies log_two_irrational, log_two_not_mem, rows_iff_ground_rows, and quotient_rows_iff_irrational; the S_0 entropy counterexample, C8(d) post-selection collapse, and real-closure/analytic scope limits are paper proofs with exact Hail-replayed checks."
 sources = ["notes/phase83/Fields/README.md", "notes/phase83/AnalyticImages/README.md", "notes/phase83/RealClosure/README.md", "notes/phase83/Parameters/README.md", "notes/phase83/Factors/README.md", "NormalityChecker/Phase83FieldReduction.lean"]
 

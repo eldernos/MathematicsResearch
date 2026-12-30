@@ -829,7 +829,7 @@ disjunctivity = "proved_non_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "The fractional part has binary digit 1 exactly at the positions n² − 1 (n ≥ 2), so f_{0^L} → 1, the word 11 never occurs, and Θ_3(1/2) ∈ K_2 (GF-17, GF-19, GF-20) with 1 − D_N = O((log N)/√N) (GF-01, GF-02)."
 registry_ids = ["GF-01", "GF-02", "GF-06", "GF-17", "GF-19", "GF-20", "GF-469", "GF-483", "GF-499", "GF-546"]
 external_sources = [
@@ -1049,7 +1049,7 @@ disjunctivity = "proved_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "1 − D_N ∼ (C_χ/(2 log 2)) (log log N)/√(log N), where C_χ is the support density constant of 1 ∗ χ_{−3} (GF-05). Every binary word occurs and the digit 1 has frequency 0 (CC-46, CC-48)."
 registry_ids = ["CC-46", "CC-48", "GF-05", "GF-12", "GF-483", "GF-499"]
 external_sources = [
@@ -1288,7 +1288,7 @@ external_sources = [
 control_provenance = {}
 radix_results = [
   { radix = "base 2", property = "disjunctivity", status = "proved_disjunctive", evidence = "paper", source = "Written one-line deduction from D⁻ = 0, which follows from the vanishing logarithmic mean of D_N in ST-27 and from the sparsity bound of ST-32: along a subsequence of prefix lengths every binary word of length L has frequency tending to 2^{−L} > 0" },
-  { radix = "base 2", property = "discrepancy_status", status = "strict_upper_bound", evidence = "lean", source = "ST-06 (D⁺ ≤ 43/45), sharpened in Lean by ST-14 (27/40) and ST-25 (143881/250000); the smaller Lean bound 4631/12500 sits inside a Lean-supported paper proof and is described in notes" },
+  { radix = "base 2", property = "discrepancy_status", status = "strict_upper_bound", evidence = "lean", source = "ST-06 (D⁺ ≤ 43/45), sharpened in Lean by ST-14 (27/40) and ST-25 (143881/250000); the smaller Lean bound 4631/12500 sits inside a written proof record with a Lean discrepancy core and is described in notes" },
   { radix = "base 2", property = "digit_frequency_status", status = "nontrivial_bound", evidence = "paper", source = "ST-32 (D⁺ ≤ 4/11 + 2.85 × 10⁻¹⁰ < 1/2) applied to the interval [1/2, 1) in a written step: the upper limit of the distance between f_N(1) and 1/2 is at most D⁺, so each binary digit has lower frequency at least 0.136 and upper frequency at most 0.864" },
 ]
-notes = "Disjunctive by a one-line deduction from D⁻ = 0: along a subsequence of prefix lengths every binary word of length L has frequency tending to 2^{−L} > 0. The value 4/11 is the fixed-depth barrier of the shell method (ST-32). Full normality and simple normality are open. Since D⁺ < 1/2, each binary digit has lower frequency at least 0.136 (a written step from ST-32), a nontrivial digit-frequency bound while simple normality stays open. The Lean baseline for D⁺ is lower than the discrepancy record shows: ST-29 proves D⁺ ≤ 4631/12500 = 0.37048 < 1/2 in Lean (NormalityChecker.ProductThreeFive.NonrectangularOrdinary.mixed_product_discrepancy), within a Lean-supported paper proof; the record cites only entries of registry status lean."
+notes = "Disjunctive by a one-line deduction from D⁻ = 0: along a subsequence of prefix lengths every binary word of length L has frequency tending to 2^{−L} > 0. The value 4/11 is the fixed-depth barrier of the shell method (ST-32). Full normality and simple normality are open. Since D⁺ < 1/2, each binary digit has lower frequency at least 0.136 (a written step from ST-32), a nontrivial digit-frequency bound while simple normality stays open. The Lean baseline for D⁺ is lower than the discrepancy record shows: ST-29 proves D⁺ ≤ 4631/12500 = 0.37048 < 1/2 in Lean (NormalityChecker.ProductThreeFive.NonrectangularOrdinary.mixed_product_discrepancy), within the written-proof entry ST-29; the record cites only entries of registry status lean."

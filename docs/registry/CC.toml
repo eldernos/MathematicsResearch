@@ -433,7 +433,7 @@ blurb = "Using the real part of a complex logarithm series at (1+i)/8 gives rati
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 For a complex number *z* write *S*(*z*, *m*) for the sum of *z*ʲ/*j* over 1 ≤ *j* ≤ *m*. Put *m*ᵣ = ⌊*N*/*r*⌋ and *g* = ⌊2*N*/5⌋. Define
 
@@ -501,7 +501,7 @@ blurb = "Scale the two-stride prefix of 2ⁿ ln 2 by a prime p above 3. On T con
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually", "moving-window"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Use *S* from CC-14 and set *U*ₙ = 2ⁿ*S*(1/4, ⌊*n*/2⌋), *V*ₙ = −2ⁿ*S*(−1/8, ⌊*n*/3⌋). For a prime *p* > 3 and integers *a*, *b* with at least one nonzero modulo *p*, reduce *p*(*aU*ₙ + *bV*ₙ) modulo *p*² to an integer representative *r*ₙ. Put *z*ₙ = exp(2π*i r*ₙ/*p*²). For *I* = [*L*, *L* + *T*) with 0 ≤ *L*, 1 ≤ *T* ≤ *p* and *L* + *T* < *p*²,
 
@@ -527,7 +527,7 @@ blurb = "Let yₙ be the diagonally corrected prefix for 2ⁿ ln 2. Among primes
 topic = "classical"
 group = "denominators"
 quantifiers = []
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *y*ₙ be the diagonal beta-corrected model *C*ₙ of CC-11. Fix *n* and gaps 0 < *h* < *k*. Among the primes *p* > 3 in (*n* + *k*, 2*n*], at most *O*(*k*) admit any *c*, *d* modulo *p* satisfying
 
@@ -732,7 +732,7 @@ blurb = "For most fixed-size selections in the specified prime band, unequal sma
 topic = "classical"
 group = "denominators"
 quantifiers = ["moving-window"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Use the prime band, exponent δ and windows *I* of CC-24. For a set *S* of *r* selected primes put *P*<sub>*S*</sub>(*n*) equal to the sum of their primary components and *R*<sub>*S*</sub>(*n*) = *Y*ₙ − *P*<sub>*S*</sub>(*n*) modulo one. For some β > 0 depending on the fixed *r*, δ, the proportion of *r*-element sets satisfying the following bound tends to one as *X* → ∞. Simultaneously for every such window and all integers |*h*|, |*k*| ≤ *X*<sup>β</sup> with *h* ≠ *k*,
 
@@ -833,7 +833,7 @@ blurb = "Put T = log log N and let A grow arbitrarily slowly to infinity. For bi
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["moving-window"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Fix an integer *h* and 0 < δ ≤ 1. Write *T* = log log *N*, let 0 ≤ *B* ≤ *T*/4 and take the average over *N* ≤ *n* < *N* + *H*, where *N*<sup>δ</sup> ≤ *H* ≤ *N*. Let *S*<sub>*B*</sub>(*n*) be the sum of τ(*n* + *j*)/2ʲ over positive *j* with |*j* − *T*| ≤ *B*. For *e*(*t*) = exp(2π*i t*) and the Erdős–Borwein constant *E*, put *d*ₙ = |*e*(*h*2ⁿ*E*) − *e*(*h S*<sub>*B*</sub>(*n*))|. Then
 
@@ -862,7 +862,7 @@ blurb = "If the binary ones of the Erdős–Borwein constant have limiting frequ
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *C*(*t*) be the sum of the marks *U*(*m*) with *m* − *V*(*m*) = *t*, as in CC-28. Choose *n* uniformly from the integers in [*N*, 2*N*) and let *R*₃₂ be the least residue modulo 2³² of
 
@@ -944,9 +944,10 @@ topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually", "moving-window"]
 status = "lean+paper"
-statement = "For each exponent above 7/12 and at most one, the radial deficit of the Erdős–Borwein constant increases by at least a positive constant times the window length minus four on every sufficiently late window in Mira Cult’s theorem."
+statement = "Conditional on Mira Cult’s unrefereed positive-word-density claim for the Erdős–Borwein constant (`cult-claim-0002`), for each fixed exponent *a* with 7/12 < *a* ≤ 1 there exists *c*(*a*, 01) > 0 such that the radial deficit increases by at least *c*(*a*, 01) *H* − 4 across every sufficiently late window [*N*, *N* + *H*) with *N*<sup>*a*</sup> ≤ *H* ≤ *N*."
 scope = "A paper corollary of an external word-density input and the kernel radial bound. The constant depends on the exponent and the word 01. The conclusion concerns the actual Erdős–Borwein orbit."
 lean = ["NormalityChecker.FredholmOrbit.fredholm_radial_deficit"]
+input_sources = ["cult-claim-0002"]
 inputs = ["Mira Cult, Every binary word occurs with positive density in the Erdős–Borwein constant"]
 proof = ["notes/phase15/README.md#an-external-comparison-on-the-actual-real-orbit", "notes/phase13/reviews/erdos-local-limit.md"]
 depends_on = ["CC-31"]
@@ -1092,9 +1093,9 @@ blurb = "Rounding Chebyshev polynomial coefficients for the integral of 1/(1+x) 
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
-Start from any integer pole decomposition ln 2 = Σ *c*ᵢ ∫₀¹ (*a*ᵢ − σᵢ *x*)⁻¹ *dx* with *a*ᵢ − σᵢ *x* > 0 on [0, 1]. Normalize the shifted Chebyshev polynomial *T*<sub>*D*</sub>(2*x* − 1) at each pole *x*ᵢ = σᵢ *a*ᵢ, scale the resulting quotient polynomial by 2ᵉ with *e* = ⌊log₂ minᵢ |*T*<sub>*D*</sub>(2*x*ᵢ − 1)|⌋, and round each coefficient to the nearest integer to form *Q*<sub>*D*</sub> ∈ ℤ[*x*]. With *w* = ⌈log₂(*D*(ln *D* + 1))⌉ + 2 and *N* = *e* − *w*, the explicit rational *Y*<sub>*N*</sub> = −2<sup>−*w*</sup> ∫₀¹ *Q*<sub>*D*</sub>(*x*) *dx* satisfies |2<sup>*N*</sup> ln 2 − *Y*<sub>*N*</sub>| = *O*(1/*N*) and has reduced denominator dividing 2<sup>*w*</sup> lcm(1, …, *D*).
+Start from any finite integer pole decomposition ln 2 = Σ *c*ᵢ ∫₀¹ (*a*ᵢ − σᵢ *x*)⁻¹ *dx* with *c*ᵢ ∈ ℤ, *a*ᵢ ∈ ℤ<sub>≥1</sub>, σᵢ ∈ {−1, 1}, and *a*ᵢ − σᵢ *x* > 0 on [0, 1] (so each affine denominator has slope −σᵢ and pole *x*ᵢ = σᵢ *a*ᵢ). Normalize the shifted Chebyshev polynomial *T*<sub>*D*</sub>(2*x* − 1) at each pole *x*ᵢ = σᵢ *a*ᵢ, scale the resulting quotient polynomial by 2ᵉ with *e* = ⌊log₂ minᵢ |*T*<sub>*D*</sub>(2*x*ᵢ − 1)|⌋, and round each coefficient to the nearest integer to form *Q*<sub>*D*</sub> ∈ ℤ[*x*]. With *w* = ⌈log₂(*D*(ln *D* + 1))⌉ + 2 and *N* = *e* − *w*, the explicit rational *Y*<sub>*N*</sub> = −2<sup>−*w*</sup> ∫₀¹ *Q*<sub>*D*</sub>(*x*) *dx* satisfies |2<sup>*N*</sup> ln 2 − *Y*<sub>*N*</sub>| = *O*(1/*N*) and has reduced denominator dividing 2<sup>*w*</sup> lcm(1, …, *D*).
 
 This achieves asymptotic denominator rate at most (ln 2)/(2 ln(1 + √2)) ≈ 0.393220 < 5/12 for the single pole 1/(1 + *x*), at most (ln 2)/(2 ln(2 + √3)) ≈ 0.263162 for the two-stride decomposition 2/(4 − *x*) + 1/(8 + *x*), and arbitrarily close to zero for the *M*-pole telescoping sum Σ<sub>*a*=*M*+1</sub><sup>2*M*</sup> 1/(*a* − *x*).
 '''
@@ -1119,7 +1120,7 @@ blurb = "In the Lambert series for ln 2, the weight on 1/(2ᵐ−1) is the produ
 topic = "classical"
 group = "denominators"
 quantifiers = ["limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Write ln 2 = Σ<sub>*m*≥1</sub> *a*<sub>*m*</sub>/(2<sup>*m*</sup> − 1) with *a*<sub>*m*</sub> = (1/*m*) ∏<sub>*p*|*m*</sub> (1 − *p*). For every *m* ≥ 2, the largest prime factor *P*⁺(*m*) divides the reduced denominator of *a*<sub>*m*</sub> to its exact power in *m*. Over odd *m* ≤ *x*, the 2-adic valuation *v*₂(*a*<sub>*m*</sub>) obeys an Erdős–Kac central limit theorem with mean 2 log log *x* + *C*₁ and variance 6 log log *x* + *C*₂ − Σ<sub>*p*>2</sub> *v*₂(*p* − 1)²/*p*² − 2π²/3 + *o*(1).
 
@@ -1612,8 +1613,8 @@ blurb = "For any binary expansion, the empirical distribution of n-bit words at 
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
-status = "lean+paper"
-statement = "For the CC-68 binary Lambert crossing problem (gap Δ_* = 0.00159613 at n = 162) and the sixth signed family CC-69: (1) complete 7-source error ledgers show that Observable A (aligned fiber η-bounded-Lipschitz: ≤ 0.00124976 full-residue average / ≤ 0.00152064 5-cell fiber < Δ_*) and Observable B (direct circle W_1: ≤ 0.00133334 < Δ_*) yield explicit computable sampling onsets conditional on an effective quantitative convergence rate; (2) unconditionally, every empirical n-bit word distribution on N starts satisfies TV(μ̂_N, u_n) ≥ 1 − N / 2ⁿ (forcing N ≥ 1.16920 × 10⁴⁸ at n = 162), direct circle W_1 quantization forces N > 2.57431 × 10⁴⁷, explicit coarse-modulus aliasing witnesses exist for every 3ˢ (0 ≤ s ≤ 98), and c-bit collapse pairs limit fixed-reference tests; (3) the periodic counterexample (00011110)^∞ shows overlapping CC-71 cannot deduce base-2^ℓ simple nonnormality when ℓ ∤ k, while strided super-block CC-71 transfer closes base-2^ℓ simple nonnormality for CC-69 from progression marginals."
+status = "paper"
+statement = "For the CC-68 binary Lambert crossing problem (gap Δ_* = 0.00159613 at n = 162) and the sixth signed family CC-69: (1) complete 7-source error ledgers show that Observable A (aligned fiber η-bounded-Lipschitz: ≤ 0.00124976 full-residue average / ≤ 0.00152064 5-cell fiber < Δ_*) and Observable B (direct circle W_1: ≤ 0.00133334 < Δ_*) yield explicit computable sampling onsets conditional on an effective quantitative convergence rate; (2) unconditionally, every empirical n-bit word distribution on N starts satisfies TV(μ̂_N, u_n) ≥ 1 − N / 2ⁿ (forcing N > 0.20 · 2¹⁶² ≈ 1.16920 × 10⁴⁸ to reach TV < 0.80 at n = 162), direct circle W_1 quantization forces N > 2.57431 × 10⁴⁷ to reach W_1 ≤ W_{1,opt}(162), explicit coarse-modulus aliasing witnesses exist for every 3ˢ (0 ≤ s ≤ 98), and c-bit collapse pairs limit fixed-reference tests; (3) the periodic counterexample (00011110)^∞ shows overlapping CC-71 cannot deduce base-2^ℓ simple nonnormality when ℓ ∤ k, while strided super-block CC-71 transfer reduces base-2^ℓ simple nonnormality for CC-69 conditionally to progression marginals."
 scope = "The progression word frequency progWordFreq, strided complete-block identity, strided overlapping convergence from OffsetMass, base-2^ℓ simple-nonnormality criterion from a progression pair, universal empirical word-TV floor 1 − N / 2ⁿ, and finite CC-71 TV transfer are kernel-verified in Phase80LambertObservables.lean (standard axioms only). The 7-source Observable A/B ledgers, W_1 floor, coarse-modulus aliasing/collapse witnesses, explicit onset formulas, and Ringer 2612.01141v1 Theorem 3.6 vs Corollary 3.13 ({c^r} excluded bases) scope audit are paper proofs with outward-rounded checks in notes/phase80/Lambert/check_observables.py. No unconditional effective rate is proved and no Lambert benchmark status changes."
 lean = ["NormalityChecker.Phase80LambertObservables.strided_complete_blocks", "NormalityChecker.Phase80LambertObservables.strided_overlapping_of_offsetMass", "NormalityChecker.Phase80LambertObservables.not_simplyNormal_two_pow_of_prog_pair", "NormalityChecker.Phase80LambertObservables.empirical_wordTV_ge_one_sub", "NormalityChecker.Phase80LambertObservables.finite_cc71_tv_transfer"]
 proof = ["notes/phase80/Lambert/README.md", "notes/phase80/Results.md"]
@@ -1630,7 +1631,7 @@ blurb = "In the independent-block model for the sum of 1/(2¹⁰⁰⁰ʳ−1) pl
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["every-prefix", "limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = "Separating finite transfers, synthetic model onsets, conditional premises, and unrefereed external preprints: (1) on x = E(2¹⁰⁰⁰) + 3⁻⁷ (aligned phase period 729, 10-bit crossing margin ≥ 0.02813522 > 0.01), keeping offset averaging inside ℓ¹ (pushed_cc71_tv_transfer) gives a five-source finite error budget (quantization, missing offsets, discrete lattice-gap directed carry at D = 1025, model width, binary/phase remainders) yielding an all-prefix onset N₀ = 5 × 10¹⁰ < 10¹² (error ≤ 0.00959641, union failure ≤ 2.396 × 10⁻¹⁶⁹) in the synthetic i.i.d.-block model and an explicit conditional arithmetic onset under EffPush, whereas raw cell-TV (≥ 0.050679 for 1000 ≤ N ≤ 10¹²), the calibrated CC-72 W₁ upper bound (N ≥ 6.16 × 10¹⁴), and the H = 10¹² delayed-orbit control obstruct naive routes; an unconditional arithmetic onset remains Open and Ringer (Hexagon 2612.01141v1) remains an unrefereed v1 preprint with no effective resonant binary rate; (2) auditing Ding–Li–Zhang (arXiv:2612.11137v2, middle author Huixi Li, unrefereed preprint) and OpenAI2026 doubles GF-596's conditional uncovered density via disjoint left-endpoint dyadic shells (disjoint_shells_uncovered_card_ge) to δ₂^uncov ≥ 2 c_DLZ and D⁻(T₂; 2) ≥ 2 c_DLZ > 0 (refuting D⁻ = 1 via ½δ₀ + ½λ), identifying §5.2 Proposition 5.2 (Bombieri–Vinogradov, after §4.2 Fourier/Euler and §5.1 prime estimates) as the first prime-marked correlation input with τ = 1/16 covering four-factor U and Z⁴ under central ϑ(n)."
 scope = "The four finite transfer theorems pushed_cc71_tv_transfer, strided_pushed_tv_transfer, missing_offsets_score_tv_le, and disjoint_shells_uncovered_card_ge are kernel-verified in Phase81RatesTransfer.lean (standard axioms only, audited PASS in reviews/phase81/G-lean-review.md). The synthetic i.i.d.-block model onset, raw cell-TV obstruction, discrete lattice-gap carry proof, Ringer v1 and DLZ v2 / OpenAI2026 primary-source audits, and disjoint-shell doubling are paper proofs audited in reviews/phase81/G-review.md and G-recheck-1.md with zero-assert/zero-float exact checks in notes/phase81/Rates/check_rates.py. All arithmetic Lambert limiting identifications remain conditional on ringer-2026, all T₂ nonnormality consequences remain strictly conditional on ding-li-zhang-2026 (preprint), simple nonnormality of T₂ and normality of the reciprocal-prime subseries P₂^prime = ∑ 1/(p·2ᵖ) (not in BC-01–BC-50; distinct from BC-24 = π/(3√3) and BC-32 = ∑ p(n)2⁻ⁿ) and R₂ remain Open, and zero benchmark statuses change."
 lean = ["NormalityChecker.Phase81RatesTransfer.pushed_cc71_tv_transfer", "NormalityChecker.Phase81RatesTransfer.strided_pushed_tv_transfer", "NormalityChecker.Phase81RatesTransfer.missing_offsets_score_tv_le", "NormalityChecker.Phase81RatesTransfer.disjoint_shells_uncovered_card_ge"]

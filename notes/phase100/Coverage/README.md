@@ -19,7 +19,7 @@ This folder records the Phase 100 completion of the historical `lean+paper` stat
 | Historical `225` `lean+paper` partition | `225 = 128 + 97` | Phase 99 audited `128` (`24` retained + `104` moved to `paper`); Phase 100 audits the exact `97`-row remainder |
 | Phase 100 final `lean+paper` retentions (from `97`) | **`9`** | `7` `retain` + `2` `retain_with_wording_repair` (`CC-35`, adding `input_sources = ["cult-claim-0002"]` and explicit conditionality; `GF-199`, stating sign symmetry, subadditivity and the two at-most-one conclusions) |
 | Phase 100 final `paper` downgrades (from `97`) | **`88`** | `55` `downgrade_to_paper` + `33` `downgrade_with_wording_repair` (`100%` of Lean links preserved verbatim). Separately, `20` of the `55` plain downgrades receive a `scope` opening-label alignment; `GF-476` is already counted in `downgrade_with_wording_repair`. |
-| Post-Integration (`I`) repository status totals | `1,026` | `183` `lean`, **`33`** `lean+paper` (`24 + 9`), **`787`** `paper` (`699 + 88`), `23` `computation`, **`0`** `unassessed` |
+| Historical records after integration, before new registrations | `1,026` | `183` `lean`, **`33`** `lean+paper` (`24 + 9`), **`787`** `paper` (`699 + 88`), `23` `computation`, **`0`** `unassessed` |
 
 ## 2. Independent Two-Reader Vote Matrix and Final Adjudicated Dispositions (`97 / 97` Rows)
 
@@ -57,13 +57,13 @@ Reader A and Reader B agreed on **`63`** of the `97` rows (`52` unanimous `downg
 
 ## 4. Complete `97`-Row Two-Reader Audit Summary Table
 
-| ID | Phase | Exact Locator (`registry \| primary Lean`) | Reader A | Reader B | Final Disposition | Final Status | Repair / Benchmark Impact |
+| ID | Phase | Opening Locator (`registry \| primary Lean`) | Reader A | Reader B | Final Disposition | Final Status | Repair / Benchmark Impact |
 | --- | :---: | --- | :---: | :---: | :---: | :---: | --- |
 | `AC-10` | 8 | `docs/registry/AC.toml:287 \| NormalityChecker/ModelCounting.lean:14 (n=1)` | `retain` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `CC-14` | 13 | `docs/registry/CC.toml:430 \| NormalityChecker/GaussianLogarithmCharacters.lean:213 (n=4)` | `downgrade_to_paper` | `retain` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `CC-16` | 13 | `docs/registry/CC.toml:498 \| NormalityChecker/GaussianLogarithmCharacters.lean:268 (n=2)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `CC-17` | 13 | `docs/registry/CC.toml:524 \| NormalityChecker/CorrectedNumeratorIncidence.lean:142 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `CC-24` | 14 | `docs/registry/CC.toml:698 \| NormalityChecker/LogarithmPrimaryCharacters.lean:17 (n=4)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
+| `CC-24` | 14 | `docs/registry/CC.toml:698 \| NormalityChecker/LogarithmPrimaryCharacters.lean:17 (n=4)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
 | `CC-25` | 14 | `docs/registry/CC.toml:729 \| NormalityChecker/LogarithmPrimaryCharacters.lean:145 (n=3)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `CC-29` | 14 | `docs/registry/CC.toml:830 \| NormalityChecker/ErdosBorweinArrivals.lean:56 (n=2)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `CC-30` | 14 | `docs/registry/CC.toml:859 \| NormalityChecker/ErdosBorweinArrivals.lean:86 (n=1)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
@@ -72,7 +72,7 @@ Reader A and Reader B agreed on **`63`** of the `97` rows (`52` unanimous `downg
 | `CC-45` | 16 | `docs/registry/CC.toml:1116 \| NormalityChecker/WeightedLambertIdentities.lean:21 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `CC-72` | 80 | `docs/registry/CC.toml:1609 \| NormalityChecker/Phase80LambertObservables.lean:117 (n=5)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
 | `CC-73` | 81 | `docs/registry/CC.toml:1627 \| NormalityChecker/Phase81RatesTransfer.lean:117 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `DS-07` | 10 | `docs/registry/DS.toml:212 \| NormalityChecker/SignedShellDiscrepancy.lean:448 (n=1)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
+| `DS-07` | 10 | `docs/registry/DS.toml:212 \| NormalityChecker/SignedShellDiscrepancy.lean:448 (n=1)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
 | `GF-07` | 20 | `docs/registry/GF.toml:129 \| NormalityChecker/CharacterLambertTransfer.lean:299 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-18` | 21 | `docs/registry/GF.toml:363 \| NormalityChecker/ClassicalBarriers.lean:58 (n=6)` | `narrow_wording` | `narrow_wording` | `downgrade_with_wording_repair` | `paper` | repair: `statement+input_sources=[]`; bench: `BF-17(evidence:lean+paper->paper)` |
 | `GF-37` | 24 | `docs/registry/GF.toml:794 \| NormalityChecker/Phase24Cores.lean:142 (n=9)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | bench: `BF-08(evidence:lean+paper->paper);BF-09(evidence:lean+paper->paper);BF-27(evidence:lean+paper->paper)` |
@@ -90,9 +90,9 @@ Reader A and Reader B agreed on **`63`** of the `97` rows (`52` unanimous `downg
 | `GF-82` | 29 | `docs/registry/GF.toml:1766 \| NormalityChecker/PellOstrowskiOrbit.lean:1259 (n=1)` | `downgrade_to_paper` | `retain` | `downgrade_with_wording_repair` | `paper` | repair: `blurb` |
 | `GF-93` | 30 | `docs/registry/GF.toml:1940 \| NormalityChecker/ConstraintSynthesis.lean:1079 (n=1)` | `retain` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-103` | 31 | `docs/registry/GF.toml:2105 \| NormalityChecker/GuardedTranslations.lean:160 (n=3)` | `retain` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `blurb+input_sources=[]` |
-| `GF-112` | 32 | `docs/registry/GF.toml:2252 \| NormalityChecker/InnovationInformation.lean:1135 (n=3)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
+| `GF-112` | 32 | `docs/registry/GF.toml:2252 \| NormalityChecker/InnovationInformation.lean:1135 (n=3)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
 | `GF-132` | 34 | `docs/registry/GF.toml:2584 \| NormalityChecker/LambertTransitionWindows.lean:656 (n=1)` | `retain` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-140` | 34 | `docs/registry/GF.toml:2719 \| NormalityChecker/MarkedListCapacity.lean:74 (n=3)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
+| `GF-140` | 34 | `docs/registry/GF.toml:2719 \| NormalityChecker/MarkedListCapacity.lean:74 (n=3)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
 | `GF-157` | 35 | `docs/registry/GF.toml:3002 \| NormalityChecker/Phase35AffineCertificate.lean:186 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-160` | 35 | `docs/registry/GF.toml:3052 \| NormalityChecker/Phase35Resonance.lean:107 (n=4)` | `downgrade_to_paper` | `retain` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-176` | 36 | `docs/registry/GF.toml:3308 \| NormalityChecker/SignedLambertAsymmetry.lean:44 (n=8)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
@@ -109,32 +109,32 @@ Reader A and Reader B agreed on **`63`** of the `97` rows (`52` unanimous `downg
 | `GF-209` | 38 | `docs/registry/GF.toml:3873 \| NormalityChecker/SignedBorrowClosure.lean:122 (n=2)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-214` | 39 | `docs/registry/GF.toml:3961 \| NormalityChecker/FrontierEscape.lean:1194 (n=2)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
 | `GF-220` | 39 | `docs/registry/GF.toml:4062 \| NormalityChecker/FrontierEscape.lean:767 (n=2)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
-| `GF-442` | 47 | `docs/registry/GF.toml:7961 \| NormalityChecker/EulerCubeCoverage.lean:1369 (n=14)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
+| `GF-442` | 47 | `docs/registry/GF.toml:7961 \| NormalityChecker/EulerCubeCoverage.lean:1369 (n=14)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
 | `GF-448` | 47 | `docs/registry/GF.toml:8066 \| NormalityChecker/CrossRadixStoneham.lean:930 (n=1)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-449` | 47 | `docs/registry/GF.toml:8081 \| NormalityChecker/LambertDivisibilitySpectrum.lean:462 (n=12)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
-| `GF-451` | 48 | `docs/registry/GF.toml:8134 \| NormalityChecker/LambertDivisibilitySpectrum.lean:1648 (n=7)` | `downgrade_to_paper` | `retain` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-452` | 48 | `docs/registry/GF.toml:8159 \| NormalityChecker/LambertDivisibilitySpectrum.lean:870 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-457` | 49 | `docs/registry/GF.toml:8289 \| NormalityChecker/LambertPairSeparation.lean:144 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-458` | 49 | `docs/registry/GF.toml:8311 \| NormalityChecker/LambertActualDigits.lean:846 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-461` | 50 | `docs/registry/GF.toml:8363 \| NormalityChecker/ClassicalDigitBounds.lean:3089 (n=9)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-462` | 50 | `docs/registry/GF.toml:8390 \| NormalityChecker/ClassicalDigitBounds.lean:512 (n=15)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-466` | 51 | `docs/registry/GF.toml:8469 \| NormalityChecker/GlobalArithmeticBounds.lean:743 (n=14)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-469` | 51 | `docs/registry/GF.toml:8534 \| NormalityChecker/GlobalArithmeticBounds.lean:989 (n=7)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | bench: `BC-33(evidence:lean+paper->paper)` |
-| `GF-470` | 51 | `docs/registry/GF.toml:8560 \| NormalityChecker/GlobalArithmeticBounds.lean:155 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-474` | 52 | `docs/registry/GF.toml:8634 \| NormalityChecker/ClassicalDigitObstructions.lean:2511 (n=9)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-476` | 52 | `docs/registry/GF.toml:8678 \| NormalityChecker/ClassicalDigitObstructions.lean:36 (n=5)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
-| `GF-477` | 52 | `docs/registry/GF.toml:8702 \| NormalityChecker/ClassicalDigitObstructions.lean:768 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-478` | 52 | `docs/registry/GF.toml:8726 \| NormalityChecker/ClassicalDigitObstructions.lean:1261 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
+| `GF-449` | 47 | `docs/registry/GF.toml:8081 \| NormalityChecker/LambertDivisibilitySpectrum.lean:462 (n=12)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
+| `GF-451` | 48 | `docs/registry/GF.toml:8134 \| NormalityChecker/LambertDivisibilitySpectrum.lean:1648 (n=7)` | `downgrade_to_paper` | `retain` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-452` | 48 | `docs/registry/GF.toml:8159 \| NormalityChecker/LambertDivisibilitySpectrum.lean:870 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-457` | 49 | `docs/registry/GF.toml:8289 \| NormalityChecker/LambertPairSeparation.lean:144 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-458` | 49 | `docs/registry/GF.toml:8311 \| NormalityChecker/LambertActualDigits.lean:846 (n=4)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-461` | 50 | `docs/registry/GF.toml:8363 \| NormalityChecker/ClassicalDigitBounds.lean:3089 (n=9)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-462` | 50 | `docs/registry/GF.toml:8390 \| NormalityChecker/ClassicalDigitBounds.lean:512 (n=15)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-466` | 51 | `docs/registry/GF.toml:8469 \| NormalityChecker/GlobalArithmeticBounds.lean:743 (n=14)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-469` | 51 | `docs/registry/GF.toml:8534 \| NormalityChecker/GlobalArithmeticBounds.lean:989 (n=7)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | bench: `BC-33(evidence:lean+paper->paper)`; align scope label (§3.6) |
+| `GF-470` | 51 | `docs/registry/GF.toml:8560 \| NormalityChecker/GlobalArithmeticBounds.lean:155 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-474` | 52 | `docs/registry/GF.toml:8634 \| NormalityChecker/ClassicalDigitObstructions.lean:2511 (n=9)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-476` | 52 | `docs/registry/GF.toml:8678 \| NormalityChecker/ClassicalDigitObstructions.lean:36 (n=5)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement+scope` |
+| `GF-477` | 52 | `docs/registry/GF.toml:8702 \| NormalityChecker/ClassicalDigitObstructions.lean:768 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-478` | 52 | `docs/registry/GF.toml:8726 \| NormalityChecker/ClassicalDigitObstructions.lean:1261 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
 | `GF-482` | 53 | `docs/registry/GF.toml:8798 \| NormalityChecker/ComplementaryRadixBounds.lean:773 (n=16)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement+scope` |
-| `GF-483` | 53 | `docs/registry/GF.toml:8833 \| NormalityChecker/ComplementaryRadixBounds.lean:116 (n=8)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | bench: `BC-33(evidence:lean+paper->paper);BC-41(evidence:lean+paper->paper)` |
-| `GF-488` | 54 | `docs/registry/GF.toml:8928 \| NormalityChecker/Phase54ArithmeticCertificates.lean:370 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-489` | 54 | `docs/registry/GF.toml:8952 \| NormalityChecker/Phase54ArithmeticCertificates.lean:960 (n=3)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
+| `GF-483` | 53 | `docs/registry/GF.toml:8833 \| NormalityChecker/ComplementaryRadixBounds.lean:116 (n=8)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | bench: `BC-33(evidence:lean+paper->paper);BC-41(evidence:lean+paper->paper)`; align scope label (§3.6) |
+| `GF-488` | 54 | `docs/registry/GF.toml:8928 \| NormalityChecker/Phase54ArithmeticCertificates.lean:370 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-489` | 54 | `docs/registry/GF.toml:8952 \| NormalityChecker/Phase54ArithmeticCertificates.lean:960 (n=3)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
 | `GF-490` | 54 | `docs/registry/GF.toml:8974 \| NormalityChecker/Phase54ArithmeticCertificates.lean:817 (n=5)` | `hold` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement+scope+companion_atlas:BA-249` |
-| `GF-494` | 55 | `docs/registry/GF.toml:9044 \| NormalityChecker/Phase55ClassicalRecurrence.lean:176 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-502` | 56 | `docs/registry/GF.toml:9233 \| NormalityChecker/Phase56ClassicalRecurrence.lean:42 (n=12)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-507` | 57 | `docs/registry/GF.toml:9372 \| NormalityChecker/Phase57TernaryCarry.lean:624 (n=2)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-511` | 57 | `docs/registry/GF.toml:9444 \| NormalityChecker/Phase57TernaryCarry.lean:53 (n=24)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
-| `GF-518` | 59 | `docs/registry/GF.toml:9666 \| NormalityChecker/Phase59NonMonicQuadratic.lean:622 (n=41)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
+| `GF-494` | 55 | `docs/registry/GF.toml:9044 \| NormalityChecker/Phase55ClassicalRecurrence.lean:176 (n=5)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-502` | 56 | `docs/registry/GF.toml:9233 \| NormalityChecker/Phase56ClassicalRecurrence.lean:42 (n=12)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-507` | 57 | `docs/registry/GF.toml:9372 \| NormalityChecker/Phase57TernaryCarry.lean:624 (n=2)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-511` | 57 | `docs/registry/GF.toml:9444 \| NormalityChecker/Phase57TernaryCarry.lean:53 (n=24)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
+| `GF-518` | 59 | `docs/registry/GF.toml:9666 \| NormalityChecker/Phase59NonMonicQuadratic.lean:622 (n=41)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | change status; align scope label (§3.6) |
 | `GF-519` | 59 | `docs/registry/GF.toml:9725 \| NormalityChecker/Phase59AbcRadicals.lean:540 (n=19)` | `narrow_wording` | `narrow_wording` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
 | `GF-525` | 60 | `docs/registry/GF.toml:9884 \| NormalityChecker/Phase60Bridges.lean:418 (n=6)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-526` | 60 | `docs/registry/GF.toml:9909 \| NormalityChecker/Phase60Bridges.lean:50 (n=11)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
@@ -145,7 +145,7 @@ Reader A and Reader B agreed on **`63`** of the `97` rows (`52` unanimous `downg
 | `GF-557` | 65 | `docs/registry/GF.toml:10620 \| NormalityChecker/Phase65HigherDegreeCarry.lean:147 (n=8)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-558` | 65 | `docs/registry/GF.toml:10646 \| NormalityChecker/Phase65SharpParity.lean:203 (n=7)` | `narrow_wording` | `narrow_wording` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
 | `GF-559` | 65 | `docs/registry/GF.toml:10672 \| NormalityChecker/Phase65EulerVariableLags.lean:50 (n=8)` | `narrow_wording` | `downgrade_to_paper` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
-| `GF-581` | 73 | `docs/registry/GF.toml:11033 \| NormalityChecker/Phase73Finite.lean:166 (n=4)` | `retain` | `retain` | `retain` | `lean+paper` | status only (preserve Lean links) |
+| `GF-581` | 73 | `docs/registry/GF.toml:11033 \| NormalityChecker/Phase73Finite.lean:166 (n=4)` | `retain` | `retain` | `retain` | `lean+paper` | unchanged |
 | `GF-589` | 78 | `docs/registry/GF.toml:11151 \| NormalityChecker/Phase78Multipliers.lean:63 (n=8)` | `downgrade_to_paper` | `retain` | `downgrade_with_wording_repair` | `paper` | repair: `statement` |
 | `GF-593` | 79 | `docs/registry/GF.toml:11217 \| NormalityChecker/Phase79TailsTransfer.lean:31 (n=12)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
 | `GF-596` | 80 | `docs/registry/GF.toml:11269 \| NormalityChecker/Phase80PrimeOrder.lean:268 (n=1)` | `downgrade_to_paper` | `downgrade_to_paper` | `downgrade_to_paper` | `paper` | status only (preserve Lean links) |
@@ -159,9 +159,15 @@ Reader A and Reader B agreed on **`63`** of the `97` rows (`52` unanimous `downg
 
 ## 5. Reproducible Verification
 
-Run from the repository root under both normal and `-O` isolated Python modes. The checker auto-detects opening versus integrated mode, and also accepts `--mode opening` or `--mode integrated`.
+Use a full Git checkout containing the opening revision. The default integrated run compares all fields of each historical record with the approved projection. The locations in the table and receipt refer to the opening records. Five new source lists shift some line numbers in the integrated TOML. The receipt excludes later registrations from the historical counts.
+
+The [integrated receipt](expected.txt) records the live declaration manifest. The [original opening receipt](expected-opening.txt) preserves the bytes from the Track E repair at `0bcb5595`. Use `--mode opening` to replay the pinned baseline and its projection with the current verifier and live declaration locators. This mode does not certify the integrated files. Both modes run the same controls. The `--self-test` flag prints just their results.
+
+Run from the repository root.
 
 ```sh
+python3 -I -B notes/phase100/Coverage/check_audit_97.py --mode opening
+python3 -I -B -O notes/phase100/Coverage/check_audit_97.py --mode opening
 python3 -I -B notes/phase100/Coverage/check_audit_97.py
 python3 -I -B -O notes/phase100/Coverage/check_audit_97.py
 python3 -I -B notes/phase100/Coverage/check_audit_97.py --self-test

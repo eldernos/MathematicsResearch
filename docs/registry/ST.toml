@@ -742,7 +742,7 @@ blurb = "For the binary Stoneham product with parameters 3 and 5, the logarithmi
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["density-one"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Use the shifted prefix *R*ₙ of *x* = α(2, 3) α(2, 5) from ST-15. Write *K* = ⌊log₃ *n*⌋, *L* = ⌊log₅ *n*⌋. For fixed *h*, *k* ≥ 1, count positions with *K* ≥ *h*, *L* ≥ *k* where the reduced denominator divides 3<sup>*K*−*h*</sup>5<sup>*L*−*k*</sup>. Their logarithmic density is
 
@@ -813,7 +813,7 @@ blurb = "For the product of the binary Stoneham numbers with parameters 3 and 5,
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 For the binary product α(2,3)α(2,5), the upper extreme interval discrepancy is at most 0.37047223953703. Lean proves the explicit bound 4631/12500 = 0.37048. On each full rectangle the actual denominator retains a growing power of three, even when the top-power tests both fail.
 '''

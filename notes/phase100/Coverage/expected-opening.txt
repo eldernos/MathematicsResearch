@@ -1,0 +1,179 @@
+PHASE 100 TRACK E TWO-READER HISTORICAL LEAN+PAPER REMAINDER ADJUDICATION
+HEAD_RECEIPT_REVISION=43050bd36ed5ebbec1e7abd11cbc8eae114bd14a
+OPENING_BASELINE=e974bf7a27416ba63e4e3ad98462f9352af0c045
+MODE=opening
+OPENING_REGISTRY_TOTAL=1026
+OPENING_STATUS_LEAN=183
+OPENING_STATUS_LEAN_PLUS_PAPER=121
+OPENING_STATUS_PAPER=699
+OPENING_STATUS_COMPUTATION=23
+HISTORICAL_QUEUE_RECONCILIATION=225 (phase99_audited=128, phase99_moved_to_paper=104, phase99_retained=24, phase100_audited=97, unassessed=0)
+LEAN_DECLARATION_LOCATORS_VERIFIED=2407 (active_lean_and_mixed=1873, phase99_downgraded_preserved=534, phase100_97_preserved=660)
+PROOF_FILES_VERIFIED=1093
+RETAINED_24_DRIFT_AUDIT=PASS (rows=24, lean_decls=187)
+OPENING_SOURCE_FINGERPRINTS_LF_SHA256:
+  docs/data/declarations.json=309b85ca97f7635a
+  docs/data/phases.toml=1de1ff798b0b6b29
+  docs/benchmarks/classical-constants.toml=7ee3f31724100c57
+  docs/benchmarks/arithmetic-families.toml=05ab43d53a216d84
+  docs/benchmarks/open-problems.toml=fd767e6b6629d16a
+  docs/benchmarks/occurrence-benchmarks.toml=4f2aa0a7b32d669d
+  docs/atlas/barriers.toml=9a75844bd041ac55
+  notes/phase99/Coverage/ChangeLedger.md=4308afcf4e61aec5
+LIVE_DECLARATIONS_JSON=89e89eea5fffeb8a
+COVERAGE_FINGERPRINTS_LF_SHA256:
+  notes/phase100/Coverage/README.md=86e8d767473a770a
+  notes/phase100/Coverage/ChangeLedger.md=008b2077e274ef62
+TWO_READER_VOTE_MATRIX_97:
+  AGREEMENTS_TOTAL=63
+  DIFFERENCES_TOTAL=34
+  A_retain__B_retain=8
+  A_retain__B_downgrade_to_paper=4
+  A_downgrade_to_paper__B_retain=5
+  A_downgrade_to_paper__B_downgrade_to_paper=52
+  A_narrow_wording__B_downgrade_to_paper=23
+  A_narrow_wording__B_narrow_wording=3
+  A_narrow_wording__B_hold=1
+  A_hold__B_downgrade_to_paper=1
+FINAL_ADJUDICATED_DISPOSITION_COUNTS_97:
+  retain=7
+  retain_with_wording_repair=2
+  downgrade_to_paper=55
+  downgrade_with_wording_repair=33
+  hold=0
+  unassessed=0
+SCOPE_LABEL_ALIGNMENTS_20=20
+ATLAS_ALIGN_TO_PAPER_27=BA-01,BA-05,BA-14,BA-24,BA-27,BA-28,BA-29,BA-36,BA-37,BA-38,BA-76,BA-81,BA-82,BA-85,BA-87,BA-90,BA-95,BA-96,BA-108,BA-225,BA-292,BA-301,BA-316,BA-319,BA-322,BA-324,BA-330
+ATLAS_STAY_LEAN_SUPPORTED_2=BA-226,BA-286
+POST_INTEGRATION_PROJECTED_STATUS_COUNTS:
+  STATUS_LEAN=183
+  STATUS_LEAN_PLUS_PAPER=33 (phase99_retained=24, phase100_retained=9)
+  STATUS_PAPER=787 (delta=+88)
+  STATUS_COMPUTATION=23
+MANDATORY_BENCHMARK_EVIDENCE_ALIGNMENTS_9=BC-33,BC-41,BF-08,BF-09,BF-10,BF-15,BF-17,BF-20,BF-27
+RETAINED_BENCHMARK_LEAN_PLUS_PAPER=BF-18,BF-26,EOP-08
+VERBATIM_SURGICAL_REPAIR_ROWS_35=CC-35,CC-44,CC-72,GF-18,GF-39,GF-48,GF-49,GF-50,GF-56,GF-59,GF-62,GF-73,GF-82,GF-103,GF-176,GF-181,GF-190,GF-193,GF-198,GF-199,GF-205,GF-214,GF-220,GF-476,GF-482,GF-490,GF-519,GF-529,GF-536,GF-549,GF-558,GF-559,GF-589,GF-604,LS-35
+RETAINED_PHASE99_24_IDS=CC-02,GF-23,GF-85,GF-96,GF-122,GF-131,GF-216,GF-305,GF-307,GF-309,GF-310,GF-312,GF-314,GF-322,GF-351,GF-353,GF-370,GF-512,GF-524,GF-622,GF-674,GF-684,OP-08,ST-21
+AUDITED_97_LEDGER:
+  AC-10	phase=8	A=retain	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/AC.toml:287	lean=NormalityChecker/ModelCounting.lean:14(n=1)
+  CC-14	phase=13	A=downgrade_to_paper	B=retain	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:430	lean=NormalityChecker/GaussianLogarithmCharacters.lean:213(n=4)
+  CC-16	phase=13	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:498	lean=NormalityChecker/GaussianLogarithmCharacters.lean:268(n=2)
+  CC-17	phase=13	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:524	lean=NormalityChecker/CorrectedNumeratorIncidence.lean:142(n=4)
+  CC-24	phase=14	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/CC.toml:698	lean=NormalityChecker/LogarithmPrimaryCharacters.lean:17(n=4)
+  CC-25	phase=14	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:729	lean=NormalityChecker/LogarithmPrimaryCharacters.lean:145(n=3)
+  CC-29	phase=14	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:830	lean=NormalityChecker/ErdosBorweinArrivals.lean:56(n=2)
+  CC-30	phase=14	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:859	lean=NormalityChecker/ErdosBorweinArrivals.lean:86(n=1)
+  CC-35	phase=13	A=narrow_wording	B=hold	decision=retain_with_wording_repair	status=lean+paper->lean+paper	reg=docs/registry/CC.toml:940	lean=NormalityChecker/FredholmOrbit.lean:136(n=1)
+  CC-44	phase=16	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/CC.toml:1089	lean=NormalityChecker/ChebyshevPoleApproximation.lean:73(n=4)
+  CC-45	phase=16	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:1116	lean=NormalityChecker/WeightedLambertIdentities.lean:21(n=4)
+  CC-72	phase=80	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/CC.toml:1609	lean=NormalityChecker/Phase80LambertObservables.lean:117(n=5)
+  CC-73	phase=81	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/CC.toml:1627	lean=NormalityChecker/Phase81RatesTransfer.lean:117(n=4)
+  DS-07	phase=10	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/DS.toml:212	lean=NormalityChecker/SignedShellDiscrepancy.lean:448(n=1)
+  GF-07	phase=20	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:129	lean=NormalityChecker/CharacterLambertTransfer.lean:299(n=5)
+  GF-18	phase=21	A=narrow_wording	B=narrow_wording	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:363	lean=NormalityChecker/ClassicalBarriers.lean:58(n=6)
+  GF-37	phase=24	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:794	lean=NormalityChecker/Phase24Cores.lean:142(n=9)
+  GF-39	phase=24	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:839	lean=NormalityChecker/Phase24Cores.lean:1266(n=2)
+  GF-44	phase=25	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:927	lean=NormalityChecker/NafGeometricTransfer.lean:367(n=19)
+  GF-48	phase=25	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1023	lean=NormalityChecker/Phase17DiscrepancyBounds.lean:98(n=3)
+  GF-49	phase=26	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1046	lean=NormalityChecker/ToeplitzDeterminants.lean:529(n=11)
+  GF-50	phase=26	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1076	lean=NormalityChecker/HankelDeterminants.lean:371(n=10)
+  GF-56	phase=26	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1194	lean=NormalityChecker/Phase17DiscrepancyBounds.lean:98(n=3)
+  GF-59	phase=27	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1295	lean=NormalityChecker/ExpansionArchitecture.lean:873(n=4)
+  GF-61	phase=27	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:1337	lean=NormalityChecker/ExpansionArchitecture.lean:621(n=6)
+  GF-62	phase=27	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1362	lean=NormalityChecker/ExpansionArchitecture.lean:1009(n=5)
+  GF-71	phase=28	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:1573	lean=NormalityChecker/ReciprocalPeriodicity.lean:2134(n=3)
+  GF-73	phase=28	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1613	lean=NormalityChecker/PellOstrowskiOrbit.lean:884(n=4)
+  GF-82	phase=29	A=downgrade_to_paper	B=retain	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:1766	lean=NormalityChecker/PellOstrowskiOrbit.lean:1259(n=1)
+  GF-93	phase=30	A=retain	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:1940	lean=NormalityChecker/ConstraintSynthesis.lean:1079(n=1)
+  GF-103	phase=31	A=retain	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:2105	lean=NormalityChecker/GuardedTranslations.lean:160(n=3)
+  GF-112	phase=32	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/GF.toml:2252	lean=NormalityChecker/InnovationInformation.lean:1135(n=3)
+  GF-132	phase=34	A=retain	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:2584	lean=NormalityChecker/LambertTransitionWindows.lean:656(n=1)
+  GF-140	phase=34	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/GF.toml:2719	lean=NormalityChecker/MarkedListCapacity.lean:74(n=3)
+  GF-157	phase=35	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3002	lean=NormalityChecker/Phase35AffineCertificate.lean:186(n=5)
+  GF-160	phase=35	A=downgrade_to_paper	B=retain	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3052	lean=NormalityChecker/Phase35Resonance.lean:107(n=4)
+  GF-176	phase=36	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3308	lean=NormalityChecker/SignedLambertAsymmetry.lean:44(n=8)
+  GF-181	phase=36	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3400	lean=NormalityChecker/CyclotomicSpectra.lean:211(n=1)
+  GF-188	phase=37	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3518	lean=NormalityChecker/SignedBorrowClosure.lean:25(n=11)
+  GF-190	phase=37	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3556	lean=NormalityChecker/CyclotomicSpectra.lean:77(n=1)
+  GF-192	phase=37	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3591	lean=NormalityChecker/SignedBorrowClosure.lean:171(n=2)
+  GF-193	phase=37	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3610	lean=NormalityChecker/SignedBorrowClosure.lean:412(n=2)
+  GF-198	phase=38	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3693	lean=NormalityChecker/RepresentationSynthesis.lean:140(n=6)
+  GF-199	phase=38	A=retain	B=retain	decision=retain_with_wording_repair	status=lean+paper->lean+paper	reg=docs/registry/GF.toml:3710	lean=NormalityChecker/RepresentationSynthesis.lean:194(n=7)
+  GF-203	phase=38	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3777	lean=NormalityChecker/RepresentationSynthesis.lean:231(n=4)
+  GF-205	phase=38	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3809	lean=NormalityChecker/RepresentationSynthesis.lean:320(n=2)
+  GF-208	phase=38	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3857	lean=NormalityChecker/RepresentationSynthesis.lean:717(n=2)
+  GF-209	phase=38	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:3873	lean=NormalityChecker/SignedBorrowClosure.lean:122(n=2)
+  GF-214	phase=39	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:3961	lean=NormalityChecker/FrontierEscape.lean:1194(n=2)
+  GF-220	phase=39	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:4062	lean=NormalityChecker/FrontierEscape.lean:767(n=2)
+  GF-442	phase=47	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/GF.toml:7961	lean=NormalityChecker/EulerCubeCoverage.lean:1369(n=14)
+  GF-448	phase=47	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8066	lean=NormalityChecker/CrossRadixStoneham.lean:930(n=1)
+  GF-449	phase=47	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/GF.toml:8081	lean=NormalityChecker/LambertDivisibilitySpectrum.lean:462(n=12)
+  GF-451	phase=48	A=downgrade_to_paper	B=retain	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8134	lean=NormalityChecker/LambertDivisibilitySpectrum.lean:1648(n=7)
+  GF-452	phase=48	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8159	lean=NormalityChecker/LambertDivisibilitySpectrum.lean:870(n=6)
+  GF-457	phase=49	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8289	lean=NormalityChecker/LambertPairSeparation.lean:144(n=4)
+  GF-458	phase=49	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8311	lean=NormalityChecker/LambertActualDigits.lean:846(n=4)
+  GF-461	phase=50	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8363	lean=NormalityChecker/ClassicalDigitBounds.lean:3089(n=9)
+  GF-462	phase=50	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8390	lean=NormalityChecker/ClassicalDigitBounds.lean:512(n=15)
+  GF-466	phase=51	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8469	lean=NormalityChecker/GlobalArithmeticBounds.lean:743(n=14)
+  GF-469	phase=51	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8534	lean=NormalityChecker/GlobalArithmeticBounds.lean:989(n=7)
+  GF-470	phase=51	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8560	lean=NormalityChecker/GlobalArithmeticBounds.lean:155(n=5)
+  GF-474	phase=52	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8634	lean=NormalityChecker/ClassicalDigitObstructions.lean:2511(n=9)
+  GF-476	phase=52	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:8678	lean=NormalityChecker/ClassicalDigitObstructions.lean:36(n=5)
+  GF-477	phase=52	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8702	lean=NormalityChecker/ClassicalDigitObstructions.lean:768(n=6)
+  GF-478	phase=52	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8726	lean=NormalityChecker/ClassicalDigitObstructions.lean:1261(n=6)
+  GF-482	phase=53	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:8798	lean=NormalityChecker/ComplementaryRadixBounds.lean:773(n=16)
+  GF-483	phase=53	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8833	lean=NormalityChecker/ComplementaryRadixBounds.lean:116(n=8)
+  GF-488	phase=54	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8928	lean=NormalityChecker/Phase54ArithmeticCertificates.lean:370(n=5)
+  GF-489	phase=54	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:8952	lean=NormalityChecker/Phase54ArithmeticCertificates.lean:960(n=3)
+  GF-490	phase=54	A=hold	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:8974	lean=NormalityChecker/Phase54ArithmeticCertificates.lean:817(n=5)
+  GF-494	phase=55	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9044	lean=NormalityChecker/Phase55ClassicalRecurrence.lean:176(n=5)
+  GF-502	phase=56	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9233	lean=NormalityChecker/Phase56ClassicalRecurrence.lean:42(n=12)
+  GF-507	phase=57	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9372	lean=NormalityChecker/Phase57TernaryCarry.lean:624(n=2)
+  GF-511	phase=57	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9444	lean=NormalityChecker/Phase57TernaryCarry.lean:53(n=24)
+  GF-518	phase=59	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9666	lean=NormalityChecker/Phase59NonMonicQuadratic.lean:622(n=41)
+  GF-519	phase=59	A=narrow_wording	B=narrow_wording	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:9725	lean=NormalityChecker/Phase59AbcRadicals.lean:540(n=19)
+  GF-525	phase=60	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9884	lean=NormalityChecker/Phase60Bridges.lean:418(n=6)
+  GF-526	phase=60	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:9909	lean=NormalityChecker/Phase60Bridges.lean:50(n=11)
+  GF-529	phase=60	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:9974	lean=NormalityChecker/Phase60Bridges.lean:796(n=7)
+  GF-536	phase=62	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:10110	lean=NormalityChecker/Phase62MultiBaseDiscrepancy.lean:48(n=25)
+  GF-543	phase=63	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:10275	lean=NormalityChecker/Phase63DoublingWindowDiscrepancy.lean:42(n=41)
+  GF-549	phase=64	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:10452	lean=NormalityChecker/Phase64ParityThreshold.lean:520(n=18)
+  GF-557	phase=65	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:10620	lean=NormalityChecker/Phase65HigherDegreeCarry.lean:147(n=8)
+  GF-558	phase=65	A=narrow_wording	B=narrow_wording	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:10646	lean=NormalityChecker/Phase65SharpParity.lean:203(n=7)
+  GF-559	phase=65	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:10672	lean=NormalityChecker/Phase65EulerVariableLags.lean:50(n=8)
+  GF-581	phase=73	A=retain	B=retain	decision=retain	status=lean+paper->lean+paper	reg=docs/registry/GF.toml:11033	lean=NormalityChecker/Phase73Finite.lean:166(n=4)
+  GF-589	phase=78	A=downgrade_to_paper	B=retain	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:11151	lean=NormalityChecker/Phase78Multipliers.lean:63(n=8)
+  GF-593	phase=79	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:11217	lean=NormalityChecker/Phase79TailsTransfer.lean:31(n=12)
+  GF-596	phase=80	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:11269	lean=NormalityChecker/Phase80PrimeOrder.lean:268(n=1)
+  GF-601	phase=81	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:11355	lean=NormalityChecker/Phase81JointTails.lean:26(n=1)
+  GF-602	phase=81	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/GF.toml:11373	lean=NormalityChecker/Phase81JointTails.lean:39(n=3)
+  GF-604	phase=81	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/GF.toml:11408	lean=NormalityChecker/Phase81AnalyticDeform.lean:48(n=9)
+  LS-34	phase=83	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/LS.toml:716	lean=NormalityChecker/Phase83ShellAssembly.lean:377(n=8)
+  LS-35	phase=83	A=narrow_wording	B=downgrade_to_paper	decision=downgrade_with_wording_repair	status=lean+paper->paper	reg=docs/registry/LS.toml:734	lean=NormalityChecker/Phase83AnalyticAlgebraic.lean:42(n=8)
+  ST-27	phase=14	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/ST.toml:739	lean=NormalityChecker/ProductThreeFiveInterpolation.lean:168(n=5)
+  ST-29	phase=14	A=downgrade_to_paper	B=downgrade_to_paper	decision=downgrade_to_paper	status=lean+paper->paper	reg=docs/registry/ST.toml:810	lean=NormalityChecker/ProductThreeFiveNonrectangularOrdinary.lean:246(n=3)
+MUTATION_SELF_TESTS:
+  PASS control_01_lost_id_in_ledger
+  PASS control_02_duplicate_id_in_ledger
+  PASS control_03_skipped_unassessed_row
+  PASS control_04_stale_opening_status_count
+  PASS control_05_missing_lean_declaration
+  PASS control_06_broken_lean_line_locator
+  PASS control_07_dropped_lean_link_on_downgrade
+  PASS control_08_invalid_disposition_token
+  PASS control_09_missing_surgical_repair_or_mismatch
+  PASS control_10_stale_benchmark_evidence_label
+  PASS control_11_retained_24_drift_regression
+  PASS control_12_cc27_finite_only_overclaim
+  PASS control_13_deleted_repair_body
+  PASS control_14_removed_section_35
+  PASS control_15_overlong_blurb
+  PASS control_16_altered_vote_cell
+  PASS control_17_emptied_proof_list
+  PASS control_18_duplicated_lean_link
+  PASS control_19_altered_unedited_statement
+  PASS control_20_replaced_benchmark_instruction
+  PASS control_21_integrated_projection_with_new_id
+  PASS control_22_integrated_empty_proof
+SELF_TESTS_PASSED=22
+STATUS=OK

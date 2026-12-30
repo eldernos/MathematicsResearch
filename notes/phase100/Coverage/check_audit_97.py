@@ -39,7 +39,9 @@ COV_DIR = THIS_FILE.parent
 REPO = THIS_FILE.parents[3]
 
 OPENING_REV = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
-HEAD_RECEIPT_REV = "43050bd36ed5ebbec1e7abd11cbc8eae114bd14a"
+# The ledger fixes both the edits and their explanations. Pin the whole UTF-8
+# file so a changed After value cannot authorize its own matching TOML change.
+LEDGER_SHA256 = "e1fc749fc32f17763454c068fe03a24a5f9fc694b7b85920181a852b52764147"
 
 EXPECTED_OPENING_TOTAL = 1026
 EXPECTED_OPENING_STATUS_COUNTS = {
@@ -115,13 +117,6 @@ ATLAS_ALIGN_TO_PAPER = (
     "BA-301", "BA-316", "BA-319", "BA-322", "BA-324", "BA-330",
 )
 ATLAS_STAY_MIXED = ("BA-226", "BA-286")
-MATH_STATUS_KEYS = (
-    "full_normality", "simple_normality", "disjunctivity",
-    "discrepancy_status", "digit_frequency_status", "barrier_status", "cohort",
-)
-COMPARE_FIELDS = (
-    "status", "statement", "scope", "blurb", "input_sources", "lean", "proof",
-)
 OPENING_HASHES = {
     "docs/data/declarations.json": "309b85ca97f7635a",
     "docs/data/phases.toml": "1de1ff798b0b6b29",
@@ -349,9 +344,10 @@ def load_toml_bytes(raw: bytes) -> dict:
 
 
 def load_opening_bundle() -> dict:
+    records, locators = load_opening_registry()
     bundle = {
-        "registry": load_opening_registry()[0],
-        "locators": load_opening_registry()[1],
+        "registry": records,
+        "locators": locators,
         "classical": load_toml_bytes(git_show("docs/benchmarks/classical-constants.toml")),
         "families": load_toml_bytes(git_show("docs/benchmarks/arithmetic-families.toml")),
         "barriers": load_toml_bytes(git_show("docs/atlas/barriers.toml")),
@@ -455,7 +451,9 @@ def derive_97_from_phase99_and_toml(
     records: dict[str, dict],
     phase_map: dict[str, tuple[int, ...]],
 ) -> tuple[list[str], list[str], list[str]]:
-    p99_ledger = REPO.joinpath("notes/phase99/Coverage/ChangeLedger.md").read_text(encoding="utf-8")
+    prior = "notes/phase99/Coverage/ChangeLedger.md"
+    require(sha256_lf_short(REPO.joinpath(prior)) == OPENING_HASHES[prior], "Phase 99 ledger drift")
+    p99_ledger = REPO.joinpath(prior).read_text(encoding="utf-8")
     sec5_match = re.search(
         r"## 5\. Complete `128`-Row Machine-Actionable Integration Table(.*?)## 6\.",
         p99_ledger,
@@ -838,72 +836,51 @@ def run_portal_checks(projected: dict, locators: dict[str, str]) -> None:
         require(len(problems) == 0, rid + " blurb_problems: " + str(problems[:2]))
 
 
-def field_value(rec: dict, field: str):
-    if field == "input_sources":
-        return rec.get("input_sources", None)
-    if field in ("lean", "proof"):
-        val = rec.get(field, [])
-        if isinstance(val, str):
-            return [val] if val else []
-        return list(val)
-    return rec.get(field, "")
-
-
 def compare_historical(live_records: dict[str, dict], projected_records: dict[str, dict], opening_ids: list[str]) -> None:
     for rid in opening_ids:
         require(rid in live_records, "integrated registry missing historical ID " + rid)
-        for field in COMPARE_FIELDS:
+        live, expected = live_records[rid], projected_records[rid]
+        for field in sorted(live.keys() | expected.keys()):
             require(
-                field_value(live_records[rid], field) == field_value(projected_records[rid], field),
+                field in live and field in expected and type(live[field]) is type(expected[field])
+                and live[field] == expected[field],
                 "integrated field mismatch on " + rid + "." + field,
             )
 
 
-def compare_benchmarks(live_c: dict, live_f: dict, proj_c: dict, proj_f: dict, opening_c: dict, opening_f: dict) -> None:
-    def index(data: dict, key: str) -> dict[str, dict]:
-        return {e["id"]: e for e in data.get(key, [])}
-
-    for live, proj, opening, key in (
-        (live_c, proj_c, opening_c, "constant"),
-        (live_f, proj_f, opening_f, "family"),
-    ):
-        live_i, proj_i, open_i = index(live, key), index(proj, key), index(opening, key)
-        require(set(live_i) == set(open_i), "benchmark ID set changed")
-        for bid, oentry in open_i.items():
-            require(live_i[bid].get("evidence") == proj_i[bid].get("evidence"), bid + " evidence mismatch")
-            for mk in MATH_STATUS_KEYS:
-                if mk in oentry:
-                    require(live_i[bid].get(mk) == oentry.get(mk), bid + " mathematical status changed: " + mk)
-            if bid == "BC-50":
-                require(live_i[bid].get("notes") == proj_i[bid].get("notes"), "BC-50 notes mismatch")
-                require(live_i[bid].get("radix_results") == proj_i[bid].get("radix_results"), "BC-50 radix_results mismatch")
+def compare_benchmarks(live: dict, projected: dict, extra_ids: set[str]) -> None:
+    for dataset, key in (("classical", "constant"), ("families", "family")):
+        actual = live[dataset][key]
+        expected = projected[dataset][key]
+        require([r["id"] for r in actual] == [r["id"] for r in expected], "benchmark roster or order changed")
+        for row, target in zip(actual, expected):
+            bid = row["id"]
+            if bid in ("BC-01", "BC-02", "BC-04"):
+                # The coordinator can attach new results to these constants.
+                # Every historical link must still occur in its original order.
+                links = row.get("registry_ids", [])
+                require(len(set(links)) == len(links), bid + " duplicate registry link")
+                row = dict(row, registry_ids=[rid for rid in links if rid not in extra_ids])
+            require(row == target, bid + " benchmark record mismatch")
 
 
-def compare_barriers(live_b: dict, proj_b: dict, opening_b: dict) -> None:
-    live_i = {e["id"]: e for e in live_b.get("barrier", [])}
-    proj_i = {e["id"]: e for e in proj_b.get("barrier", [])}
-    open_i = {e["id"]: e for e in opening_b.get("barrier", [])}
-    for bid, oentry in open_i.items():
-        require(bid in live_i, "integrated atlas missing historical barrier " + bid)
-        for field in ("name", "statement", "witness_or_bound", "evidence_level", "lean_scope"):
-            require(live_i[bid].get(field) == proj_i[bid].get(field), bid + " atlas field mismatch: " + field)
-    for bid in live_i:
-        if bid not in open_i:
-            m = BA_NUM_RE.fullmatch(bid)
-            require(m is not None and int(m.group(1)) >= 385, "unexpected new barrier id " + bid)
+def compare_barriers(live_b: dict, proj_b: dict) -> None:
+    rows = live_b["barrier"]
+    live_i = {e["id"]: e for e in rows}
+    proj_i = {e["id"]: e for e in proj_b["barrier"]}
+    require(len(live_i) == len(rows), "duplicate atlas barrier")
+    for bid, target in proj_i.items():
+        require(live_i.get(bid) == target, bid + " atlas record mismatch")
+    for bid in live_i.keys() - proj_i.keys():
+        m = BA_NUM_RE.fullmatch(bid)
+        require(m is not None and int(m.group(1)) >= 385, "unexpected new barrier id " + bid)
 
 
-def detect_mode(live_records: dict[str, dict], opening_records: dict[str, dict]) -> str:
-    opening_ids = sorted(opening_records, key=nat_key)
-    same = True
-    for rid in opening_ids:
-        if rid not in live_records or live_records[rid].get("status") != opening_records[rid].get("status"):
-            same = False
-            break
-        if live_records[rid].get("statement") != opening_records[rid].get("statement"):
-            same = False
-            break
-    return "opening" if same else "integrated"
+def detect_mode(live: dict, opening: dict) -> str:
+    # A stale scope, vote-dependent blurb, proof link or companion field must
+    # never select opening replay just because the status counts still match.
+    keys = ("registry", "classical", "families", "barriers")
+    return "opening" if all(live[k] == opening[k] for k in keys) else "integrated"
 
 
 def verify_new_ids(live_records: dict[str, dict], opening_ids: set[str]) -> list[str]:
@@ -915,14 +892,24 @@ def verify_new_ids(live_records: dict[str, dict], opening_ids: set[str]) -> list
     return extra
 
 
+def verify_ledger(text: str) -> None:
+    require(hashlib.sha256(text.encode("utf-8")).hexdigest() == LEDGER_SHA256, "unapproved ledger change")
+
+
 def run_opening_mode(ctx: dict) -> None:
     opening = ctx["opening"]
     verify_opening_baseline(opening["registry"])
+    verify_ledger(ctx["ledger_text"])
     retained_24, moved_104, audited_97 = derive_97_from_phase99_and_toml(opening["registry"], ctx["phase_map"])
     ctx["retained_24"] = retained_24
     ctx["moved_104"] = moved_104
     ctx["audited_97"] = audited_97
     parsed, vote_matrix = parse_section6(ctx["ledger_text"], audited_97, opening["registry"], ctx["decls"])
+    for rid, item in parsed.items():
+        require(item["phase"] == ",".join(map(str, ctx["phase_map"][rid])), rid + " ledger phase mismatch")
+    for rid in WORDING_REPAIR_IDS:
+        heading = "#### `" + rid + "` (`" + opening["locators"][rid] + "`,"
+        require(heading in ctx["ledger_text"], rid + " opening repair locator mismatch")
     ctx["parsed"] = parsed
     ctx["vote_matrix"] = vote_matrix
     repair_pack = parse_repairs(ctx["ledger_text"], opening["registry"])
@@ -951,15 +938,10 @@ def run_integrated_mode(ctx: dict, live: dict | None = None) -> None:
     opening_ids = sorted(ctx["opening"]["registry"], key=nat_key)
     extra = verify_new_ids(live_bundle["registry"], set(opening_ids))
     compare_historical(live_bundle["registry"], ctx["projected"]["registry"], opening_ids)
-    compare_benchmarks(
-        live_bundle["classical"], live_bundle["families"],
-        ctx["projected"]["classical"], ctx["projected"]["families"],
-        ctx["opening"]["classical"], ctx["opening"]["families"],
-    )
-    compare_barriers(live_bundle["barriers"], ctx["projected"]["barriers"], ctx["opening"]["barriers"])
+    compare_benchmarks(live_bundle, ctx["projected"], set(extra))
+    compare_barriers(live_bundle["barriers"], ctx["projected"]["barriers"])
     hist_counts = status_counts(live_bundle["registry"], opening_ids)
     require(hist_counts == EXPECTED_POST_STATUS_COUNTS, "integrated historical status counts mismatch")
-    ctx["extra_ids"] = extra
     run_portal_checks(
         {
             "registry": live_bundle["registry"],
@@ -1176,6 +1158,9 @@ def run_self_tests(ctx: dict) -> list[str]:
     synth["id"] = "GF-723"
     live_proj["registry"]["GF-723"] = synth
     live_proj["locators"]["GF-723"] = "docs/registry/GF.toml:1"
+    for entry in live_proj["classical"]["constant"]:
+        if entry["id"] in ("BC-01", "BC-02", "BC-04"):
+            entry["registry_ids"].append("GF-723")
     run_integrated_mode(ctx, live_proj)
     results.append("PASS control_21_integrated_projection_with_new_id")
 
@@ -1185,6 +1170,41 @@ def run_self_tests(ctx: dict) -> list[str]:
         compare_historical(bad["registry"], ctx["projected"]["registry"], sorted(opening["registry"], key=nat_key))
 
     expect_fail(results, "control_22_integrated_empty_proof", mut_22, "integrated field mismatch on GF-112.proof")
+    # Set up mutations outside expect_fail. Only the production validator
+    # may supply the matching rejection.
+    changed = ledger_text.replace("and subadditive (Δ(x + y) ≤ Δ(x) + Δ(y))", "", 1)
+    require(changed != ledger_text, "GF-199 premise mutation failed")
+    expect_fail(results, "control_23_missing_premise", lambda: verify_ledger(changed), "unapproved ledger change")
+
+    bad = copy.deepcopy(live_proj)
+    bad["registry"]["GF-23"]["improves"] = []
+    expect_fail(results, "control_24_changed_dependency", lambda: run_integrated_mode(ctx, bad),
+                "integrated field mismatch on GF-23.improves")
+
+    for label, bid, field in (
+        ("25_stale_evidence", "BC-33", "evidence"),
+        ("26_changed_status", "BC-41", "full_normality"),
+        ("27_lost_prose", "BC-50", "notes"),
+        ("28_lost_link", "BC-01", "registry_ids"),
+    ):
+        bad = copy.deepcopy(live_proj)
+        row = next(r for r in bad["classical"]["constant"] if r["id"] == bid)
+        if field == "registry_ids":
+            row[field].pop(0)
+        else:
+            row[field] = "lean+paper" if field == "evidence" else "changed"
+        expect_fail(results, "control_" + label, lambda: run_integrated_mode(ctx, bad),
+                    bid + " benchmark record mismatch")
+
+    bad = copy.deepcopy(live_proj)
+    next(r for r in bad["barriers"]["barrier"] if r["id"] == "BA-249")["statement"] = "reversed"
+    expect_fail(results, "control_29_changed_companion", lambda: run_integrated_mode(ctx, bad),
+                "BA-249 atlas record mismatch")
+
+    bad = copy.deepcopy(opening)
+    bad["registry"]["GF-112"]["lean"].reverse()
+    require(detect_mode(bad, opening) == "integrated", "automatic mode ignored changed links")
+    results.append("PASS control_30_opening_link_drift")
     return results
 
 
@@ -1198,7 +1218,7 @@ def print_receipt(ctx: dict, mode: str, self_test_lines: list[str]) -> None:
     retained_24_decls = sum(len(opening["registry"][rid]["lean"]) for rid in ctx["retained_24"])
 
     print("PHASE 100 TRACK E TWO-READER HISTORICAL LEAN+PAPER REMAINDER ADJUDICATION")
-    print("HEAD_RECEIPT_REVISION=" + HEAD_RECEIPT_REV)
+    print("APPROVED_LEDGER_SHA256=" + LEDGER_SHA256)
     print("OPENING_BASELINE=" + OPENING_REV)
     print("MODE=" + mode)
     print("OPENING_REGISTRY_TOTAL=" + str(len(opening["registry"])))
@@ -1257,7 +1277,7 @@ def print_receipt(ctx: dict, mode: str, self_test_lines: list[str]) -> None:
     print("ATLAS_ALIGN_TO_PAPER_27=" + ",".join(ATLAS_ALIGN_TO_PAPER))
     print("ATLAS_STAY_LEAN_SUPPORTED_2=" + ",".join(ATLAS_STAY_MIXED))
 
-    print("POST_INTEGRATION_PROJECTED_STATUS_COUNTS:")
+    print("HISTORICAL_STATUS_COUNTS_" + ("VERIFIED" if mode == "integrated" else "PROJECTED") + ":")
     print("  STATUS_LEAN=" + str(EXPECTED_POST_STATUS_COUNTS["lean"]))
     print(
         "  STATUS_LEAN_PLUS_PAPER=" + str(EXPECTED_POST_STATUS_COUNTS["lean+paper"]) + " "
@@ -1290,22 +1310,13 @@ def print_receipt(ctx: dict, mode: str, self_test_lines: list[str]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Phase 100 Track E 97-row historical lean+paper adjudicator.")
     parser.add_argument("--self-test", action="store_true", help="Run fail-closed mutation self-tests.")
-    parser.add_argument("--mode", choices=("auto", "opening", "integrated"), default="auto")
+    parser.add_argument("--mode", choices=("auto", "opening", "integrated"), default="integrated")
     args = parser.parse_args(argv)
 
     audit_self_ast_and_lf()
-    opening_records, opening_locators = load_opening_registry()
-    opening = {
-        "registry": opening_records,
-        "locators": opening_locators,
-        "classical": load_toml_bytes(git_show("docs/benchmarks/classical-constants.toml")),
-        "families": load_toml_bytes(git_show("docs/benchmarks/arithmetic-families.toml")),
-        "barriers": load_toml_bytes(git_show("docs/atlas/barriers.toml")),
-    }
-    live = load_live_bundle()
-    mode = args.mode
-    if mode == "auto":
-        mode = detect_mode(live["registry"], opening["registry"])
+    opening = load_opening_bundle()
+    live = None if args.mode == "opening" else load_live_bundle()
+    mode = detect_mode(live, opening) if args.mode == "auto" else args.mode
 
     ctx = {
         "opening": opening,
@@ -1319,7 +1330,7 @@ def main(argv: list[str] | None = None) -> int:
         run_integrated_mode(ctx, live)
 
     self_test_lines = run_self_tests(ctx)
-    require(len(self_test_lines) == 22, "expected 22 self-tests, got " + str(len(self_test_lines)))
+    require(len(self_test_lines) == 30, "expected 30 self-tests, got " + str(len(self_test_lines)))
 
     if args.self_test:
         print("PHASE 100 TRACK E COVERAGE SELF-TESTS")

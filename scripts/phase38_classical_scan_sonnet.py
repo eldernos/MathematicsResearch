@@ -387,6 +387,9 @@ def recorded_changes():
     # to paper on six constants with zero mathematical status changes.
     for key in ("BC-27", "BC-28", "BC-29", "BC-30", "BC-34", "BC-40"):
         changes[key, "evidence"] = ("lean+paper", "paper")
+    # Phase 100, Coverage §4.1. GF-469 and GF-483 move to paper.
+    for key in ("BC-33", "BC-41"):
+        changes[key, "evidence"] = ("lean+paper", "paper")
     return changes
 
 
@@ -1876,7 +1879,7 @@ def main(argv):
     print("  checks: %d  passed: %d  failed: %d" % (total, total - len(failed), len(failed)))
     for lab, _, det in failed:
         print("  FAIL", lab, det)
-    print("  roster: 50 constants BC-01..BC-50 covered; 12 inherited field transitions; no additional changes; floats in source: 0")
+    print(f"  roster: 50 constants BC-01..BC-50 covered; {len(recorded_changes())} inherited field transitions; no additional changes; floats in source: 0")
     print("  EXIT", 0 if not failed else 1)
     return 0 if not failed else 1
 
