@@ -4,7 +4,8 @@
 Generates and checks:
   - Phase 1-100 navigation index inside docs/retrospective/retrospective-100.md
   - Self-contained accessible HTML5 at docs/retrospective/index.html
-  - Print-quality PDF at docs/retrospective/retrospective-100.pdf (headless Chrome/Edge)
+  - Print-quality PDF with outline bookmarks and freshness stamp at
+    docs/retrospective/retrospective-100.pdf (headless Chrome/Edge + stdlib PDF update)
 
 Stdlib only, zero floating-point arithmetic, runnable under `python3 -I -B` and
 `python3 -I -B -O`.
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import collections
 import hashlib
 import html
 import json
@@ -23,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import tomllib
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MD_PATH = ROOT / "docs" / "retrospective" / "retrospective-100.md"
@@ -32,24 +35,35 @@ README_PATH = ROOT / "notes" / "phase100" / "Retrospective" / "README.md"
 GITATTR_NOTES = ROOT / "notes" / "phase100" / "Retrospective" / ".gitattributes"
 GITATTR_DOCS = ROOT / "docs" / "retrospective" / ".gitattributes"
 
-PIN_SHA = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
+# Frozen Phase 99 closing / Phase 100 opening inventory baseline.
+BASELINE_PIN_SHA = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
+# Audited Wave 2 public source snapshot where all linked Phase 1-100 public files exist.
+LINK_PIN_SHA = "06831cd0cb24a5a8220df8d70c89cbbd59de1dbe"
 REPO_URL = "https://github.com/eldernos/MathematicsResearch"
 WEIGHT_LIMIT = 512 * 1024
 
 BEGIN_PHASE_INDEX = "<!-- BEGIN PHASE INDEX -->"
 END_PHASE_INDEX = "<!-- END PHASE INDEX -->"
 
-FORBIDDEN_PATTERNS = (
-    "Research-Dispatch-100",
-    "phase99-publication-prep",
-    "phase100-publication-prep",
-    "POST-100-PUBLICATION-DISPATCH",
-    "START-HERE.html",
-    "E3-architecture",
-    "C:\\Users\\",
-    "C:/Users/",
-    "/home/",
-    "file:///",
+# Constructed from fragments so this script itself never embeds literal private paths/names.
+FORBIDDEN_PATTERN_PARTS = (
+    ("Research", "-", "Dispatch", "-", "100"),
+    ("phase99", "-", "publication", "-", "prep"),
+    ("phase100", "-", "publication", "-", "prep"),
+    ("POST", "-", "100", "-", "PUBLICATION", "-", "DISPATCH"),
+    ("START", "-", "HERE", ".html"),
+    ("E3", "-", "architecture"),
+    ("C:", "\\", "Users", "\\"),
+    ("C:", "/", "Users", "/"),
+    ("/home", "/"),
+    ("file:", "//", "/"),
+)
+FORBIDDEN_PATTERNS = tuple("".join(parts) for parts in FORBIDDEN_PATTERN_PARTS)
+
+# Operational files that discuss held private work must not be linked from public deliverables.
+PUBLIC_DISALLOWED_TARGETS = (
+    "docs/phase100-dispatch.md",
+    "notes/phase100/Results.md",
 )
 
 ERA_LABELS = (
@@ -110,13 +124,16 @@ MATH_HTML_MAP = {
         '<span class="den">ln 2</span></span>.',
     ),
     (
-        r"b^i \sqrt{2} = M_i + 2 \sqrt{2} \sum_{j > 0} p_{i,j} u^{-kj}, "
-        r"\qquad M_i \in \mathbb{Z},"
+        r"b^i \sqrt{2} = M_i + 2 \sqrt{2} \sum_{r=0}^{(i-1)/2} "
+        r"\binom{i}{r} v^{-k(i - 2r)}, \qquad M_i \in \mathbb{Z},"
     ): (
-        "b^i √2 = M_i + 2 √2 ∑_{j > 0} p_{i,j} u^{−kj}, with M_i ∈ ℤ",
+        "b^i √2 = M_i + 2 √2 ∑_{r = 0}^{(i − 1)/2} C(i, r) v^{−k(i − 2r)}, with M_i ∈ ℤ",
         '<i>b</i><sup><i>i</i></sup>√2 = <i>M</i><sub><i>i</i></sub> + 2√2 '
-        '∑<sub><i>j</i> &gt; 0</sub> <i>p</i><sub><i>i</i>,<i>j</i></sub> '
-        '<i>u</i><sup>−<i>kj</i></sup>, &emsp; <i>M</i><sub><i>i</i></sub> ∈ ℤ,',
+        '∑<sub><i>r</i>=0</sub><sup>(<i>i</i>−1)/2</sup> '
+        '<span class="paren">(</span><span class="binom">'
+        '<span class="top"><i>i</i></span><span class="bot"><i>r</i></span>'
+        '</span><span class="paren">)</span> '
+        '<i>v</i><sup>−<i>k</i>(<i>i</i> − 2<i>r</i>)</sup>, &emsp; <i>M</i><sub><i>i</i></sub> ∈ ℤ,',
     ),
     (
         r"\forall N \ge 5,\ \exists b = b(N) \ge 2,\quad "
@@ -152,7 +169,7 @@ def slugify_heading(text: str) -> str:
     plain = plain.lower()
     out = []
     for ch in plain:
-        if ch.isalnum():
+        if ch.isascii() and ch.isalnum():
             out.append(ch)
         elif ch in (" ", "-", "–", "—", "·"):
             out.append("-")
@@ -230,12 +247,15 @@ def build_phase_index_markdown() -> str:
             note = f"{link_str} — {summary}"
         lines.append(f"| {num} | {entry} | {era} | {mods} | {res} | {note} |")
 
-    # Append Phase 100 freeze entry honestly pointing to dispatch & Results.md.
+    # Append Phase 100 public snapshot entry pointing strictly to public accounts.
     lines.append(
-        "| 100 | **100** *(Freeze phase)* | VIII · Formal closure & freeze | — | — | "
-        "[dispatch](../phase100-dispatch.md) · [Results.md](../../notes/phase100/Results.md) — "
-        "Verified arithmetic representation and programme consolidation freeze: unconditional steering closures, "
-        "remaining 97 historical statement audits, verified-core private assemblies, owner replay, and this centennial retrospective. |"
+        "| 100 | **100** *(Freeze phase; snapshot `06831cd0`)* | VIII · Formal closure & freeze | — | — | "
+        "[SteeringClosure](../../notes/phase100/SteeringClosure/README.md) · "
+        "[QuadraticSize](../../notes/phase100/QuadraticSize/README.md) · "
+        "[Retrospective guide](../../notes/phase100/Retrospective/README.md) — "
+        "Programme consolidation freeze: opening inventories through Phase 99 (`1,026` statements, `384` barriers, `7,586` declarations across `486` modules at `e974bf7a`), "
+        "plus public unconditional Lean 4 closures (`Phase100SteeringClosure.lean`, `Phase100QuadraticSize.lean`) and this centennial retrospective; "
+        "final integrated Phase 100 registration and 97-row audit closure await closeout. |"
     )
     return "\n".join(lines)
 
@@ -261,14 +281,13 @@ def resolve_md_href(href: str) -> str:
     path_part, sep, frag = href.partition("#")
     resolved = (MD_PATH.parent / path_part).resolve()
     rel = resolved.relative_to(ROOT).as_posix()
-    url = f"{REPO_URL}/blob/{PIN_SHA}/{rel}"
+    url = f"{REPO_URL}/blob/{LINK_PIN_SHA}/{rel}"
     if sep:
         url = f"{url}#{frag}"
     return url
 
 
 def namespace_svg(svg_text: str, prefix: str) -> str:
-    # Ensure every SVG id and internal reference is unique across the HTML document.
     ids = re.findall(r'\bid="([^"]+)"', svg_text)
     out = svg_text.strip()
     for old_id in dict.fromkeys(ids):
@@ -276,15 +295,14 @@ def namespace_svg(svg_text: str, prefix: str) -> str:
         out = out.replace(f'id="{old_id}"', f'id="{new_id}"')
         out = out.replace(f"url(#{old_id})", f"url(#{new_id})")
         out = out.replace(f'href="#{old_id}"', f'href="#{new_id}"')
-    # Update space-separated aria-labelledby references.
+
     def repl_aria(m: re.Match) -> str:
         tokens = m.group(1).split()
         mapped = " ".join(f"{prefix}-{tok}" if tok in ids else tok for tok in tokens)
         return f'aria-labelledby="{mapped}"'
 
     out = re.sub(r'aria-labelledby="([^"]+)"', repl_aria, out)
-    # Remove fixed width/height so CSS scales responsively from 320px upward while preserving viewBox.
-    out = re.sub(r'<svg\b([^>]*?)>', lambda m: clean_svg_tag(m.group(1)), out, count=1)
+    out = re.sub(r"<svg\b([^>]*?)>", lambda m: clean_svg_tag(m.group(1)), out, count=1)
     return out
 
 
@@ -294,7 +312,6 @@ def clean_svg_tag(attrs: str) -> str:
 
 
 def render_inline(text: str) -> str:
-    # Preserve inline HTML sub/sup tags cleanly while escaping everything else.
     tokens: list[str] = []
 
     def stash(html_piece: str) -> str:
@@ -302,13 +319,11 @@ def render_inline(text: str) -> str:
         tokens.append(html_piece)
         return f"\x00T{idx}\x00"
 
-    # Inline code first (no further formatting inside code).
     def repl_code(m: re.Match) -> str:
         return stash(f"<code>{html.escape(m.group(1))}</code>")
 
     s = re.sub(r"`([^`]+)`", repl_code, text)
 
-    # Inline links [label](href)
     def repl_link(m: re.Match) -> str:
         label_html = render_inline(m.group(1))
         href = resolve_md_href(m.group(2))
@@ -319,22 +334,18 @@ def render_inline(text: str) -> str:
 
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, s)
 
-    # Preserve <sub> and <sup> tags from Markdown source.
     for tag in ("sub", "sup"):
         s = re.sub(rf"<{tag}>", lambda _m, t=tag: stash(f"<{t}>"), s)
         s = re.sub(rf"</{tag}>", lambda _m, t=tag: stash(f"</{t}>"), s)
 
-    # Escape raw HTML characters in remaining prose.
     s = html.escape(s, quote=False)
-
-    # Bold **...** (allowing nested *italic*) and italic *...*
     s = re.sub(r"\*\*((?:(?!\*\*).)+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
 
-    # Restore stashed tokens (handle nested tokens in two passes).
     for _ in range(3):
         def restore(m: re.Match) -> str:
             return tokens[int(m.group(1))]
+
         s = re.sub(r"\x00T(\d+)\x00", restore, s)
     return s
 
@@ -387,14 +398,44 @@ def parse_alignments(sep_line: str) -> list[str]:
     return aligns
 
 
-def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, str]]]:
+def table_region_label(headers: list[str], current_h2: str, current_h3: str, used: set[str]) -> str:
+    first = headers[0] if headers else ""
+    if first.startswith("Inventory Dimension"):
+        base = "One-Page Baseline Inventory Scorecard"
+    elif first.startswith("Key & Constant"):
+        base = "Named-Constant Benchmark Roster Table (BC-01–BC-50)"
+    elif first.startswith("Class / Witness"):
+        base = "Constructed-Witness and Metric-Results Table"
+    elif first == "Build Unit":
+        base = "Seven-Unit Lean 4 Proof Architecture Table"
+    elif first == "Slot":
+        base = "Complete Phase 1–100 Navigation Index Table"
+    else:
+        heading = current_h3 or current_h2 or "Summary"
+        base = f"{heading} table"
+    label = base
+    suffix = 2
+    while label in used:
+        label = f"{base} ({suffix})"
+        suffix += 1
+    used.add(label)
+    return label
+
+
+def convert_markdown_to_html_body(
+    md_text: str,
+) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
     lines = md_text.splitlines()
     out: list[str] = []
     toc: list[tuple[str, str]] = []
+    fig_toc: list[tuple[str, str]] = []
+    used_table_labels: set[str] = set()
     i = 0
     n = len(lines)
     fig_counter = 0
     in_section = False
+    current_h2 = ""
+    current_h3 = ""
 
     def close_section() -> None:
         nonlocal in_section
@@ -423,17 +464,23 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
             raw_title = hm.group(2).strip()
             hid = slugify_heading(raw_title)
             title_html = render_inline(raw_title)
+            plain_title = re.sub(r"<[^>]+>", "", title_html)
             if level == 1:
-                # Handled in <header>; skip duplicate inside <main>
                 i += 1
                 continue
             if level == 2:
                 close_section()
-                toc.append((hid, re.sub(r"<[^>]+>", "", title_html)))
+                current_h2 = plain_title
+                current_h3 = ""
+                toc.append((hid, plain_title))
                 out.append(f'<section id="{hid}" aria-labelledby="{hid}-h">')
                 out.append(f'<h2 id="{hid}-h">{title_html}</h2>')
                 in_section = True
             else:
+                if level == 3:
+                    current_h3 = plain_title
+                    if plain_title.startswith("Figure "):
+                        fig_toc.append((hid, plain_title))
                 out.append(f'<h{level} id="{hid}">{title_html}</h{level}>')
             i += 1
             continue
@@ -465,7 +512,8 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
             out.append(f'<blockquote class="callout"><p>{render_inline(" ".join(q_lines))}</p></blockquote>')
             continue
 
-        # Embedded figure ![alt](path)
+        # Embedded figure ![alt](path) — pull immediate Ordinary-language caption into <figcaption>
+        # so the figure and its explanatory prose stay together on the same print page.
         im = re.match(r"^!\[([^\]]+)\]\(([^)]+)\)$", stripped)
         if im:
             alt_text = im.group(1).strip()
@@ -477,15 +525,34 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
             svg_raw = svg_path.read_text(encoding="utf-8")
             svg_inlined = namespace_svg(svg_raw, f"fig{fig_counter:02d}")
             rel_svg = svg_path.relative_to(ROOT).as_posix()
+            i += 1
+
+            # Check whether the next non-blank line is the Ordinary-language caption bullet.
+            j = i
+            while j < n and not lines[j].strip():
+                j += 1
+            inline_caption_html = ""
+            if j < n and lines[j].strip().startswith("- **Ordinary-language caption:**"):
+                cap_raw = lines[j].strip()[len("- **Ordinary-language caption:**") :].strip()
+                j += 1
+                cap_parts = [cap_raw]
+                while j < n and lines[j].startswith("  ") and lines[j].strip() and not lines[j].strip().startswith("- "):
+                    cap_parts.append(lines[j].strip())
+                    j += 1
+                inline_caption_html = render_inline(" ".join(cap_parts))
+                i = j
+
             out.append('<figure class="retro-figure">')
             out.append(f'<div class="svg-frame">{svg_inlined}</div>')
-            out.append(
-                f"<figcaption><strong>{html.escape(alt_text)}</strong> "
-                f'(<a href="{REPO_URL}/blob/{PIN_SHA}/{rel_svg}" rel="noopener noreferrer">SVG source</a>)'
-                "</figcaption>"
+            cap_prefix = (
+                f"<strong>{html.escape(alt_text)}</strong> "
+                f'(<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/{rel_svg}" rel="noopener noreferrer">SVG source</a>)'
             )
+            if inline_caption_html:
+                out.append(f"<figcaption><p class=\"fig-title\">{cap_prefix}</p><p class=\"fig-explain\">{inline_caption_html}</p></figcaption>")
+            else:
+                out.append(f"<figcaption>{cap_prefix}</figcaption>")
             out.append("</figure>")
-            i += 1
             continue
 
         # Pipe table
@@ -499,18 +566,22 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
                 i += 1
             is_phase_table = len(headers) == 6 and headers[0] == "Slot"
             t_cls = ' class="data-table phase-table"' if is_phase_table else ' class="data-table"'
-            out.append('<div class="table-wrap" role="region" tabindex="0" aria-label="Data table">')
+            region_label = table_region_label(headers, current_h2, current_h3, used_table_labels)
+            out.append(
+                f'<div class="table-wrap" role="region" tabindex="0" '
+                f'aria-label="{html.escape(region_label, quote=True)}">'
+            )
             out.append(f"<table{t_cls}><thead><tr>")
             for idx, hcell in enumerate(headers):
                 al = aligns[idx] if idx < len(aligns) else "left"
-                cls = f' class="num"' if al == "right" else ""
+                cls = ' class="num"' if al == "right" else ""
                 out.append(f'<th scope="col"{cls}>{render_inline(hcell)}</th>')
             out.append("</tr></thead><tbody>")
             for r in rows:
                 out.append("<tr>")
                 for idx, cell in enumerate(r):
                     al = aligns[idx] if idx < len(aligns) else "left"
-                    cls = f' class="num"' if al == "right" else ""
+                    cls = ' class="num"' if al == "right" else ""
                     out.append(f"<td{cls}>{render_inline(cell)}</td>")
                 out.append("</tr>")
             out.append("</tbody></table></div>")
@@ -518,7 +589,9 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
 
         # Unordered list (may contain indented math blocks)
         if re.match(r"^-\s+", stripped):
-            out.append("<ul>")
+            is_fig_meta = stripped.startswith("- **Conventions & provenance:**")
+            ul_cls = ' class="figure-meta"' if is_fig_meta else ""
+            out.append(f"<ul{ul_cls}>")
             while i < n and re.match(r"^-\s+", lines[i].strip()):
                 first = re.sub(r"^-\s+", "", lines[i].strip())
                 i += 1
@@ -591,7 +664,6 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
             p_lines.append(nxt)
             i += 1
         para = " ".join(p_lines)
-        # Skip the leading italic subtitle line (placed in <header>).
         if len(out) == 0 and para.startswith("*A curated standalone retrospective"):
             continue
         if para.startswith("*End of curated standalone retrospective"):
@@ -599,7 +671,7 @@ def convert_markdown_to_html_body(md_text: str) -> tuple[str, list[tuple[str, st
         out.append(f"<p>{render_inline(para)}</p>")
 
     close_section()
-    return "\n".join(out), toc
+    return "\n".join(out), toc, fig_toc
 
 
 CSS = """
@@ -667,12 +739,18 @@ h1 {
   color: var(--ink);
 }
 .subtitle {
-  margin: 0;
+  margin: 0 0 8px;
   color: var(--muted);
   font-size: 16px;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-.subtitle code { font-size: 14px; }
+.editions {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.subtitle code, .editions code { font-size: 14px; }
 nav.top-nav {
   background: #ffffff;
   border-bottom: 1px solid var(--border);
@@ -700,6 +778,9 @@ nav.top-nav a {
 nav.top-nav a:hover, nav.top-nav a:focus {
   border-bottom-color: var(--accent);
   outline: none;
+}
+nav.print-toc {
+  display: none;
 }
 main {
   max-width: 960px;
@@ -796,7 +877,7 @@ blockquote.callout p:last-child { margin-bottom: 0; }
   line-height: 1.8;
   overflow-x: auto;
 }
-.frac {
+.frac, .binom {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -812,6 +893,10 @@ blockquote.callout p:last-child { margin-bottom: 0; }
 .frac .den {
   padding: 2px 4px 0;
   font-size: 16px;
+}
+.binom .top, .binom .bot {
+  padding: 0 2px;
+  font-size: 15px;
 }
 .abs, .paren {
   font-size: 22px;
@@ -857,7 +942,7 @@ table.phase-table {
   font-size: 13px;
 }
 figure.retro-figure {
-  margin: 20px 0 14px;
+  margin: 20px 0 12px;
   padding: 12px;
   background: #ffffff;
   border: 1px solid var(--border);
@@ -875,8 +960,21 @@ svg.retro-svg {
 }
 figure.retro-figure figcaption {
   margin-top: 10px;
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 14px/1.48 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--muted);
+}
+figure.retro-figure figcaption p.fig-title {
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+figure.retro-figure figcaption p.fig-explain {
+  margin: 0;
+  color: var(--ink);
+}
+ul.figure-meta {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 8px;
 }
 hr.section-rule {
   border: 0;
@@ -900,7 +998,7 @@ footer.site-footer {
   nav.top-nav ul { gap: 6px 12px; font-size: 13px; }
   main { padding: 14px 12px 36px; }
   .math-block { font-size: 15px; padding: 10px 8px; }
-  .frac .num, .frac .den { font-size: 13px; }
+  .frac .num, .frac .den, .binom .top, .binom .bot { font-size: 13px; }
   figure.retro-figure { padding: 6px; }
   table.data-table { font-size: 12px; }
   table.data-table th, table.data-table td { padding: 6px 6px; }
@@ -908,7 +1006,22 @@ footer.site-footer {
 }
 @page {
   size: letter;
-  margin: 15mm 14mm 17mm 14mm;
+  margin: 15mm 14mm 18mm 14mm;
+  @bottom-left {
+    content: "One Hundred Phases in the Arithmetic of Normality · 30 December 2026";
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 7.5pt;
+    color: #3d515c;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 7.5pt;
+    color: #3d515c;
+  }
+}
+@page :first {
+  @bottom-left { content: none; }
 }
 @media print {
   body {
@@ -918,15 +1031,52 @@ footer.site-footer {
     line-height: 1.4;
   }
   .skip-link, nav.top-nav { display: none; }
+  nav.print-toc {
+    display: block;
+    margin: 10px 0 14px;
+    padding: 8px 12px;
+    background: #f4f8f7;
+    border: 1px solid #b8cac6;
+    border-left: 3px solid #0f4c48;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  nav.print-toc h2 {
+    border: 0;
+    padding: 0;
+    margin: 0 0 5px;
+    font-size: 9.5pt;
+    color: #0f4c48;
+  }
+  nav.print-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 16px;
+  }
+  nav.print-toc li {
+    margin: 0 0 2px;
+    break-inside: avoid;
+  }
+  nav.print-toc .toc-figs {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid #b8cac6;
+    font-size: 7.5pt;
+  }
   header.hero {
     background: #ffffff;
-    padding: 0 0 12px;
+    padding: 0 0 10px;
     border-bottom: 2px solid var(--accent-strong);
   }
-  h1 { font-size: 22pt; }
-  h2 { font-size: 14pt; margin-top: 16px; padding-top: 8px; break-after: avoid; page-break-after: avoid; }
-  h3 { font-size: 11pt; margin-top: 12px; break-after: avoid; page-break-after: avoid; }
-  main { max-width: none; padding: 10px 0 0; }
+  h1 { font-size: 21pt; }
+  h2 { font-size: 13.5pt; margin-top: 14px; padding-top: 8px; break-after: avoid; page-break-after: avoid; }
+  h3 { font-size: 10.5pt; margin-top: 10px; break-after: avoid; page-break-after: avoid; }
+  main { max-width: none; padding: 8px 0 0; }
   p, li { widows: 3; orphans: 3; }
   blockquote.callout, .math-block, figure.retro-figure, pre {
     break-inside: avoid;
@@ -937,22 +1087,37 @@ footer.site-footer {
   table.phase-table { font-size: 7pt; line-height: 1.25; }
   table.data-table tr { break-inside: avoid; page-break-inside: avoid; }
   table.data-table thead { display: table-header-group; }
-  figure.retro-figure { padding: 6px; }
-  svg.retro-svg { max-height: 135mm; width: auto; margin: 0 auto; }
+  figure.retro-figure { padding: 6px 8px; margin: 8px 0 8px; }
+  svg.retro-svg { max-height: 105mm; width: auto; max-width: 100%; margin: 0 auto; }
+  figure.retro-figure figcaption { margin-top: 6px; font-size: 8.5pt; line-height: 1.34; }
+  figure.retro-figure figcaption p.fig-title { margin: 0 0 3px; }
+  ul.figure-meta { font-size: 8pt; line-height: 1.3; margin: 4px 0 10px; }
   a { color: var(--accent-strong); text-decoration: none; }
-  footer.site-footer { background: #ffffff; padding: 12px 0 0; font-size: 8pt; }
+  footer.site-footer { background: #ffffff; padding: 10px 0 0; font-size: 8pt; }
 }
 """.strip()
 
 
-def build_html_document(md_text: str) -> str:
-    body_html, toc = convert_markdown_to_html_body(md_text)
+def build_html_document(
+    md_text: str,
+) -> tuple[str, list[tuple[str, str]], list[tuple[str, str]]]:
+    body_html, toc, fig_toc = convert_markdown_to_html_body(md_text)
     nav_items = "\n".join(
         f'      <li><a href="#{hid}">{html.escape(label)}</a></li>'
         for hid, label in toc
     )
-    pin_short = PIN_SHA[:8]
-    return (
+    print_sec_items = "\n".join(
+        f'        <li><a href="#{hid}">{html.escape(label)}</a></li>'
+        for hid, label in toc
+    )
+    print_fig_links = " · ".join(
+        f'<a href="#{hid}">{html.escape(label.split(":", 1)[0])}</a>'
+        for hid, label in fig_toc
+    )
+    base_short = BASELINE_PIN_SHA[:8]
+    link_short = LINK_PIN_SHA[:8]
+    md_sha_short = hashlib.sha256(md_text.encode("utf-8")).hexdigest()[:12]
+    doc = (
         "<!doctype html>\n"
         '<html lang="en">\n'
         "<head>\n"
@@ -969,8 +1134,15 @@ def build_html_document(md_text: str) -> str:
         '      <p class="kicker">Arithmetic Digit Distributions · Centennial Retrospective</p>\n'
         "      <h1>One Hundred Phases in the Arithmetic of Normality</h1>\n"
         '      <p class="subtitle">Curated standalone public retrospective · Dated 30 December 2026 · '
-        f'Pinned baseline commit <code>{pin_short}</code> (through Phase 99; Phase 100 final freeze counts live in '
-        f'<a href="{REPO_URL}/blob/{PIN_SHA}/notes/phase100/Results.md" rel="noopener noreferrer">notes/phase100/Results.md</a>).</p>\n'
+        f'Opening inventory baseline <code>{base_short}</code> (through Phase 99, prior to final integrated Phase 100 registration) · '
+        f'Linked public source snapshot <code>{link_short}</code> (including unconditional Phase 100 Lean closures '
+        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/SteeringClosure/README.md" rel="noopener noreferrer">SteeringClosure</a> and '
+        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/QuadraticSize/README.md" rel="noopener noreferrer">QuadraticSize</a>).</p>\n'
+        '      <p class="editions">Editions: '
+        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.md" rel="noopener noreferrer">Markdown source</a> · '
+        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/index.html" rel="noopener noreferrer">Standalone HTML5</a> · '
+        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.pdf" rel="noopener noreferrer">Print PDF</a> · '
+        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/Retrospective/README.md" rel="noopener noreferrer">Build &amp; verification guide</a>.</p>\n'
         "    </div>\n"
         "  </header>\n"
         '  <nav class="top-nav" aria-label="Retrospective sections">\n'
@@ -979,19 +1151,29 @@ def build_html_document(md_text: str) -> str:
         "    </ul>\n"
         "  </nav>\n"
         '  <main id="main-content">\n'
+        '    <nav class="print-toc" aria-label="Print contents">\n'
+        "      <h2>Contents &amp; Print Navigation</h2>\n"
+        "      <ul>\n"
+        f"{print_sec_items}\n"
+        "      </ul>\n"
+        f'      <p class="toc-figs"><strong>Selected Figures:</strong> {print_fig_links}</p>\n'
+        "    </nav>\n"
         f"{body_html}\n"
         "  </main>\n"
         '  <footer class="site-footer">\n'
         '    <div class="wrap">\n'
         "      <p><strong>One Hundred Phases in the Arithmetic of Normality</strong> · "
-        f'Source: <a href="{REPO_URL}/blob/{PIN_SHA}/docs/retrospective/retrospective-100.md" rel="noopener noreferrer">docs/retrospective/retrospective-100.md</a> · '
-        f'Baseline pin: <code>{PIN_SHA}</code> · Dated 30 December 2026.</p>\n'
+        f'Source: <a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.md" rel="noopener noreferrer">docs/retrospective/retrospective-100.md</a> · '
+        f'PDF: <a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.pdf" rel="noopener noreferrer">docs/retrospective/retrospective-100.pdf</a> · '
+        f'Opening baseline: <code>{BASELINE_PIN_SHA}</code> · Source snapshot: <code>{LINK_PIN_SHA}</code> · '
+        f'Source SHA-256 prefix: <code>{md_sha_short}</code> · Dated 30 December 2026.</p>\n'
         "      <p>Standing disclaimers: finite checks cover tested inputs only; Lean 4 kernel checking and cross-model review are not independent human peer review; AI Track screening is not peer review.</p>\n"
         "    </div>\n"
         "  </footer>\n"
         "</body>\n"
         "</html>\n"
     )
+    return doc, toc, fig_toc
 
 
 def find_browser_exe() -> str:
@@ -1014,12 +1196,202 @@ def find_browser_exe() -> str:
 
 
 def count_pdf_pages(pdf_bytes: bytes) -> int:
-    # Count PDF page objects (/Type /Page not followed by 's' for /Pages).
     return len(re.findall(rb"/Type\s*/Page\b(?!s)", pdf_bytes))
 
 
-def render_pdf(html_text: str) -> bytes:
+def pdf_escape_string(text: str) -> bytes:
+    # Encode as UTF-16BE with BOM when non-ASCII characters are present, else ASCII literal.
+    if all(32 <= ord(ch) <= 126 for ch in text):
+        escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        return b"(" + escaped.encode("ascii") + b")"
+    raw = b"\xfe\xff" + text.encode("utf-16-be")
+    return b"<" + raw.hex().upper().encode("ascii") + b">"
+
+
+def find_pdf_object_body(pdf_bytes: bytes, obj_num: int) -> bytes:
+    pat = re.compile(rf"(?:^|[\r\n]){obj_num}\s+0\s+obj\b(.*?)\bendobj\b".encode("ascii"), re.DOTALL)
+    matches = list(pat.finditer(pdf_bytes))
+    if not matches:
+        raise ValueError(f"Could not locate PDF object {obj_num} 0 obj")
+    return matches[-1].group(1)
+
+
+def parse_pdf_dests(pdf_bytes: bytes, root_body: bytes) -> dict[str, bytes]:
+    m = re.search(rb"/Dests\s+(\d+)\s+0\s+R", root_body)
+    if not m:
+        return {}
+    dests_body = find_pdf_object_body(pdf_bytes, int(m.group(1)))
+    dests: dict[str, bytes] = {}
+    for dm in re.finditer(rb"/([A-Za-z0-9._\-]+)\s*(\[[^\]]+\])", dests_body):
+        dests[dm.group(1).decode("ascii")] = dm.group(2)
+    return dests
+
+
+def enrich_pdf_with_outlines_and_stamp(
+    pdf_bytes: bytes,
+    toc: list[tuple[str, str]],
+    fig_toc: list[tuple[str, str]],
+    md_sha256: str,
+    html_sha256: str,
+) -> bytes:
+    # Locate the final PDF-1.4 trailer and startxref.
+    sx_matches = list(re.finditer(rb"startxref\s+(\d+)\s+%%EOF", pdf_bytes))
+    tr_matches = list(re.finditer(rb"trailer\s*<<(.*?)>>", pdf_bytes, re.DOTALL))
+    if not sx_matches or not tr_matches:
+        raise ValueError("Cannot attach PDF outline: unexpected trailer/startxref layout.")
+    prev_xref = int(sx_matches[-1].group(1))
+    trailer_dict = tr_matches[-1].group(1)
+
+    m_size = re.search(rb"/Size\s+(\d+)", trailer_dict)
+    m_root = re.search(rb"/Root\s+(\d+)\s+0\s+R", trailer_dict)
+    m_info = re.search(rb"/Info\s+(\d+)\s+0\s+R", trailer_dict)
+    if not (m_size and m_root and m_info):
+        raise ValueError("Cannot attach PDF outline: missing /Size, /Root, or /Info in trailer.")
+
+    orig_size = int(m_size.group(1))
+    root_num = int(m_root.group(1))
+    info_num = int(m_info.group(1))
+
+    root_body = find_pdf_object_body(pdf_bytes, root_num)
+    dests = parse_pdf_dests(pdf_bytes, root_body)
+    sec_entries = [(hid, label, dests[hid]) for hid, label in toc if hid in dests]
+    fig_entries = [(hid, label, dests[hid]) for hid, label in fig_toc if hid in dests]
+    if len(sec_entries) != len(toc):
+        missing = [hid for hid, _ in toc if hid not in dests]
+        raise ValueError(f"Missing section destinations in Chrome PDF /Dests: {missing}")
+    if len(fig_entries) != len(fig_toc):
+        missing = [hid for hid, _ in fig_toc if hid not in dests]
+        raise ValueError(f"Missing figure destinations in Chrome PDF /Dests: {missing}")
+
+    next_id = orig_size
+    outlines_id = next_id
+    next_id += 1
+    sec_ids = [next_id + idx for idx in range(len(sec_entries))]
+    next_id += len(sec_entries)
+    fig_ids = [next_id + idx for idx in range(len(fig_entries))]
+    next_id += len(fig_entries)
+
+    fig_parent_idx = -1
+    for idx, (hid, _label, _dest) in enumerate(sec_entries):
+        if hid.startswith("7-"):
+            fig_parent_idx = idx
+            break
+
+    new_objects: list[tuple[int, bytes]] = []
+
+    # 1. /Outlines root
+    total_visible = len(sec_entries) + (len(fig_entries) if fig_parent_idx >= 0 else 0)
+    outlines_body = (
+        f"<</Type /Outlines /First {sec_ids[0]} 0 R /Last {sec_ids[-1]} 0 R "
+        f"/Count {total_visible}>>"
+    ).encode("ascii")
+    new_objects.append((outlines_id, outlines_body))
+
+    # 2. Top-level section outline items
+    for idx, (_hid, label, dest_arr) in enumerate(sec_entries):
+        oid = sec_ids[idx]
+        parts = [b"<<", b"/Title ", pdf_escape_string(label), f" /Parent {outlines_id} 0 R".encode("ascii")]
+        if idx > 0:
+            parts.append(f" /Prev {sec_ids[idx - 1]} 0 R".encode("ascii"))
+        if idx + 1 < len(sec_entries):
+            parts.append(f" /Next {sec_ids[idx + 1]} 0 R".encode("ascii"))
+        if idx == fig_parent_idx and fig_ids:
+            parts.append(
+                f" /First {fig_ids[0]} 0 R /Last {fig_ids[-1]} 0 R /Count {len(fig_ids)}".encode("ascii")
+            )
+        parts.extend([b" /Dest ", dest_arr, b">>"])
+        new_objects.append((oid, b"".join(parts)))
+
+    # 3. Child figure outline items under Section 7
+    if fig_parent_idx >= 0 and fig_ids:
+        parent_oid = sec_ids[fig_parent_idx]
+        for idx, (_hid, label, dest_arr) in enumerate(fig_entries):
+            oid = fig_ids[idx]
+            parts = [b"<<", b"/Title ", pdf_escape_string(label), f" /Parent {parent_oid} 0 R".encode("ascii")]
+            if idx > 0:
+                parts.append(f" /Prev {fig_ids[idx - 1]} 0 R".encode("ascii"))
+            if idx + 1 < len(fig_entries):
+                parts.append(f" /Next {fig_ids[idx + 1]} 0 R".encode("ascii"))
+            parts.extend([b" /Dest ", dest_arr, b">>"])
+            new_objects.append((oid, b"".join(parts)))
+
+    # 4. Updated /Root catalog (preserving all Chrome keys + adding /Outlines and /PageMode)
+    root_inner = re.sub(rb"/Outlines\s+\d+\s+0\s+R", b"", root_body)
+    root_inner = re.sub(rb"/PageMode\s+/[A-Za-z]+", b"", root_inner)
+    close_idx = root_inner.rfind(b">>")
+    if close_idx < 0:
+        raise ValueError("Malformed /Root dictionary in PDF.")
+    root_updated = (
+        root_inner[:close_idx].strip()
+        + f"\n/Outlines {outlines_id} 0 R\n/PageMode /UseOutlines\n>>".encode("ascii")
+    )
+    new_objects.append((root_num, root_updated))
+
+    # 5. Updated /Info dictionary binding PDF cryptographically to MD & HTML SHA-256
+    keywords = (
+        f"retrospective-md-sha256={md_sha256}; "
+        f"retrospective-html-sha256={html_sha256}; "
+        f"baseline-pin={BASELINE_PIN_SHA}; "
+        f"link-pin={LINK_PIN_SHA}"
+    )
+    info_updated = (
+        b"<</Title "
+        + pdf_escape_string("One Hundred Phases in the Arithmetic of Normality")
+        + b"\n/Subject "
+        + pdf_escape_string("Curated standalone public retrospective (Phases 1-100, 30 December 2026)")
+        + b"\n/Keywords "
+        + pdf_escape_string(keywords)
+        + b"\n/Creator "
+        + pdf_escape_string("notes/phase100/Retrospective/build_retrospective.py")
+        + b">>"
+    )
+    new_objects.append((info_num, info_updated))
+
+    # Append incremental update with sorted xref subsections.
+    buf = bytearray(pdf_bytes)
+    if not buf.endswith(b"\n"):
+        buf.extend(b"\n")
+    offsets: dict[int, int] = {}
+    for oid, body in new_objects:
+        offsets[oid] = len(buf)
+        buf.extend(f"{oid} 0 obj\n".encode("ascii"))
+        buf.extend(body)
+        buf.extend(b"\nendobj\n")
+
+    xref_pos = len(buf)
+    buf.extend(b"xref\n")
+    sorted_ids = sorted(offsets)
+    idx = 0
+    while idx < len(sorted_ids):
+        run_start = sorted_ids[idx]
+        run_end = run_start
+        while idx + 1 < len(sorted_ids) and sorted_ids[idx + 1] == run_end + 1:
+            idx += 1
+            run_end = sorted_ids[idx]
+        count = run_end - run_start + 1
+        buf.extend(f"{run_start} {count}\n".encode("ascii"))
+        for oid in range(run_start, run_end + 1):
+            buf.extend(f"{offsets[oid]:010d} 00000 n \n".encode("ascii"))
+        idx += 1
+
+    buf.extend(
+        (
+            f"trailer\n<</Size {next_id}\n/Root {root_num} 0 R\n"
+            f"/Info {info_num} 0 R\n/Prev {prev_xref}>>\n"
+            f"startxref\n{xref_pos}\n%%EOF\n"
+        ).encode("ascii")
+    )
+    return bytes(buf)
+
+
+def render_pdf(
+    html_text: str,
+    toc: list[tuple[str, str]],
+    fig_toc: list[tuple[str, str]],
+    md_sha256: str,
+) -> bytes:
     exe = find_browser_exe()
+    html_sha256 = hashlib.sha256(html_text.encode("utf-8")).hexdigest()
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = pathlib.Path(tmpdir)
         in_html = tmp / "retrospective.html"
@@ -1035,15 +1407,43 @@ def render_pdf(html_text: str) -> bytes:
             in_html.as_uri(),
         ]
         subprocess.run(cmd, check=True, capture_output=True)
-        data = out_pdf.read_bytes()
-    if not data.startswith(b"%PDF-"):
+        raw_data = out_pdf.read_bytes()
+    if not raw_data.startswith(b"%PDF-"):
         raise ValueError("Generated file is not a valid PDF.")
-    if b"file:" in data.lower():
+    enriched = enrich_pdf_with_outlines_and_stamp(raw_data, toc, fig_toc, md_sha256, html_sha256)
+    if b"file:" in enriched.lower():
         raise ValueError("Generated PDF contains forbidden local file: links.")
-    return data
+    return enriched
 
 
-def compute_live_stats() -> dict[str, int]:
+_GIT_TREE_CACHE: dict[str, set[str]] = {}
+
+
+def git_blob_exists(rev: str, rel_path: str) -> bool:
+    if rev not in _GIT_TREE_CACHE:
+        proc = subprocess.run(
+            ["git", "ls-tree", "-r", "--name-only", rev],
+            cwd=ROOT,
+            capture_output=True,
+        )
+        if proc.returncode != 0:
+            _GIT_TREE_CACHE[rev] = set()
+        else:
+            _GIT_TREE_CACHE[rev] = set(proc.stdout.decode("utf-8", errors="replace").splitlines())
+    return rel_path in _GIT_TREE_CACHE[rev]
+
+
+def git_read_blob(rev: str, rel_path: str) -> bytes:
+    proc = subprocess.run(
+        ["git", "show", f"{rev}:{rel_path}"],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    )
+    return proc.stdout
+
+
+def compute_live_stats() -> dict:
     status_counts: dict[str, int] = {}
     total_reg = 0
     for path in sorted((ROOT / "docs" / "registry").glob("[A-Z][A-Z].toml")):
@@ -1052,7 +1452,10 @@ def compute_live_stats() -> dict[str, int]:
             st = row["status"]
             status_counts[st] = status_counts.get(st, 0) + 1
     barriers = load_toml("docs/atlas/barriers.toml")["barrier"]
+    barrier_cats = collections.Counter(b.get("category", "") for b in barriers)
+    barrier_ev = collections.Counter(b.get("evidence_level", "") for b in barriers)
     decls = json.loads((ROOT / "docs" / "data" / "declarations.json").read_text(encoding="utf-8"))
+    decl_kinds = collections.Counter(d.get("kind", "") for d in decls)
     units = load_toml("docs/data/lean-units.toml")["unit"]
     bc = load_toml("docs/benchmarks/classical-constants.toml")["constant"]
     bf = load_toml("docs/benchmarks/arithmetic-families.toml")["family"]
@@ -1065,7 +1468,11 @@ def compute_live_stats() -> dict[str, int]:
         "paper": status_counts.get("paper", 0),
         "computation": status_counts.get("computation", 0),
         "barriers": len(barriers),
+        "barrier_cats": dict(barrier_cats),
+        "barrier_ev": dict(barrier_ev),
         "decls": len(decls),
+        "decl_theorems": decl_kinds.get("theorem", 0),
+        "decl_lemmas": decl_kinds.get("lemma", 0),
         "units": len(units),
         "modules": sum(len(u["modules"]) for u in units),
         "bc": len(bc),
@@ -1075,16 +1482,70 @@ def compute_live_stats() -> dict[str, int]:
     }
 
 
+def verify_inventory_matches_baseline_pin() -> list[str]:
+    problems: list[str] = []
+    inventory_paths = [
+        p.relative_to(ROOT).as_posix()
+        for p in sorted((ROOT / "docs" / "registry").glob("[A-Z][A-Z].toml"))
+    ] + [
+        "docs/atlas/barriers.toml",
+        "docs/benchmarks/classical-constants.toml",
+        "docs/benchmarks/arithmetic-families.toml",
+        "docs/benchmarks/open-problems.toml",
+        "docs/benchmarks/occurrence-benchmarks.toml",
+        "docs/data/phases.toml",
+        "docs/data/lean-units.toml",
+        "docs/data/declarations.json",
+    ]
+    for rel in inventory_paths:
+        if not git_blob_exists(BASELINE_PIN_SHA, rel):
+            problems.append(f"Baseline pin {BASELINE_PIN_SHA[:8]} missing inventory blob: {rel}")
+            continue
+        pinned_norm = git_read_blob(BASELINE_PIN_SHA, rel).replace(b"\r\n", b"\n")
+        live_norm = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+        if pinned_norm != live_norm:
+            problems.append(f"Live inventory file differs from BASELINE_PIN_SHA ({BASELINE_PIN_SHA[:8]}): {rel}")
+    return problems
+
+
+def extract_scorecard_table_rows(md_text: str) -> list[list[str]]:
+    lines = md_text.splitlines()
+    for idx, line in enumerate(lines):
+        if line.strip().startswith("| Inventory Dimension") and idx + 1 < len(lines):
+            rows: list[list[str]] = []
+            j = idx + 2
+            while j < len(lines) and lines[j].strip().startswith("|"):
+                rows.append(split_md_row(lines[j]))
+                j += 1
+            return rows
+    return []
+
+
+def extract_pdf_streams_and_uris(pdf_bytes: bytes) -> tuple[list[bytes], list[str]]:
+    streams: list[bytes] = []
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.DOTALL):
+        chunk = m.group(1)
+        try:
+            streams.append(zlib.decompress(chunk))
+        except zlib.error:
+            streams.append(chunk)
+    uris: list[str] = []
+    scan_blobs = [pdf_bytes] + streams
+    for blob in scan_blobs:
+        for um in re.finditer(rb"/URI\s*\(([^)]*)\)", blob):
+            uris.append(um.group(1).decode("latin-1", errors="replace"))
+    return streams, uris
+
+
 def check_no_floats_in_script(script_path: pathlib.Path) -> list[str]:
     problems: list[str] = []
     tree = ast.parse(script_path.read_text(encoding="utf-8"))
     for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and isinstance(node.value, float):
-            problems.append(f"Float literal {node.value!r} at line {node.lineno}")
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "float":
-            problems.append(f"float() call at line {node.lineno}")
+        if isinstance(node, ast.Constant) and isinstance(node.value, (float, complex)):
+            problems.append(f"Float/complex literal {node.value!r} at line {node.lineno}")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("float", "complex"):
+            problems.append(f"{node.func.id}() call at line {node.lineno}")
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-            # Allow pathlib Path / str division; flag numeric literal division.
             if isinstance(node.left, ast.Constant) and isinstance(node.left.value, int):
                 problems.append(f"True-division / on integer at line {node.lineno}")
     return problems
@@ -1094,10 +1555,11 @@ def run_checks() -> list[str]:
     problems: list[str] = []
 
     # 1. No floats in builder script itself.
-    problems.extend(check_no_floats_in_script(pathlib.Path(__file__).resolve()))
+    script_path = pathlib.Path(__file__).resolve()
+    problems.extend(check_no_floats_in_script(script_path))
 
-    # 2. Verify owned text files exist and contain zero CR bytes.
-    text_files = [MD_PATH, HTML_PATH, README_PATH, GITATTR_NOTES, GITATTR_DOCS, pathlib.Path(__file__).resolve()]
+    # 2. Verify owned text files exist, are valid UTF-8, have zero CR bytes, and zero forbidden strings.
+    text_files = [MD_PATH, HTML_PATH, README_PATH, GITATTR_NOTES, GITATTR_DOCS, script_path]
     for tf in text_files:
         if not tf.is_file():
             problems.append(f"Missing expected file: {tf.relative_to(ROOT).as_posix()}")
@@ -1106,37 +1568,62 @@ def run_checks() -> list[str]:
         if b"\r" in raw:
             problems.append(f"CR byte found in {tf.relative_to(ROOT).as_posix()}")
         txt = raw.decode("utf-8")
-        if tf != pathlib.Path(__file__).resolve():
-            for pat in FORBIDDEN_PATTERNS:
-                if pat in txt:
-                    problems.append(f"Forbidden pattern {pat!r} found in {tf.relative_to(ROOT).as_posix()}")
+        for pat in FORBIDDEN_PATTERNS:
+            if pat in txt:
+                problems.append(f"Forbidden pattern {pat!r} found in {tf.relative_to(ROOT).as_posix()}")
+        if tf in (MD_PATH, HTML_PATH):
+            for bad_rel in PUBLIC_DISALLOWED_TARGETS:
+                if bad_rel in txt or pathlib.Path(bad_rel).name in txt and "phase100" in txt and bad_rel.split("/")[-1] in txt:
+                    if bad_rel in txt or ("phase100-dispatch.md" in txt) or ("phase100/Results.md" in txt):
+                        problems.append(
+                            f"Public deliverable links operational file {bad_rel!r}: {tf.relative_to(ROOT).as_posix()}"
+                        )
 
     if not MD_PATH.is_file():
         return problems
 
-    md_text = MD_PATH.read_text(encoding="utf-8")
+    md_bytes = MD_PATH.read_bytes()
+    md_text = md_bytes.decode("utf-8")
+    md_sha256 = hashlib.sha256(md_bytes).hexdigest()
 
-    # 3. Verify live repository counts match scorecard statements in Markdown.
+    # 3. Verify live inventory files match BASELINE_PIN_SHA in Git and match scorecard table cells.
+    problems.extend(verify_inventory_matches_baseline_pin())
     stats = compute_live_stats()
-    expected_snippets = [
-        f"**{stats['total_reg']:,}**",
-        f"`{stats['lean']}` `Kernel-verified`",
-        f"`{stats['lean_paper']}` `Lean-supported paper proof`",
-        f"`{stats['paper']}` `Paper proof`",
-        f"`{stats['computation']}` `Finite certificate`",
-        f"**{stats['barriers']}**",
-        f"**{stats['decls']:,}**",
-        f"**{stats['modules']}** Lean modules",
-        f"**{stats['units']}** acyclic build units",
-        f"**{stats['bc']}** (`BC-01`–`BC-50`)",
-        f"**{stats['bf']}** (`BF-01`–`BF-27`)",
-        f"**{stats['eop']}** EOP · **{stats['ob']}** OB",
-        "30 December 2026",
-        PIN_SHA,
-    ]
-    for snip in expected_snippets:
-        if snip not in md_text:
-            problems.append(f"Scorecard missing verified count snippet: {snip}")
+    scorecard_rows = extract_scorecard_table_rows(md_text)
+    if len(scorecard_rows) != 7:
+        problems.append(f"Expected 7 scorecard table rows, found {len(scorecard_rows)}")
+    else:
+        sc_text = "\n".join(" | ".join(r) for r in scorecard_rows)
+        bcats = stats["barrier_cats"]
+        bev = stats["barrier_ev"]
+        expected_cells = [
+            f"**{stats['total_reg']:,}**",
+            f"`{stats['lean']}` `Kernel-verified`",
+            f"`{stats['lean_paper']}` `Lean-supported paper proof`",
+            f"`{stats['paper']}` `Paper proof`",
+            f"`{stats['computation']}` `Finite certificate`",
+            f"**{stats['barriers']}**",
+            f"`information_limitation` (`{bcats.get('information_limitation', 0)}`)",
+            f"`proof_mechanism_limitation` (`{bcats.get('proof_mechanism_limitation', 0)}`)",
+            f"`actual_restriction` (`{bcats.get('actual_restriction', 0)}`)",
+            f"`transfer_counterexample` (`{bcats.get('transfer_counterexample', 0)}`)",
+            f"`equivalence_reformulation` (`{bcats.get('equivalence_reformulation', 0)}`)",
+            f"`{bev.get('Kernel-verified', 0)}` `Kernel-verified`",
+            f"**{stats['decls']:,}**",
+            f"`{stats['decl_theorems']:,}` `theorem` and `{stats['decl_lemmas']}` `lemma`",
+            f"**{stats['modules']}** Lean modules",
+            f"**{stats['units']}** acyclic build units",
+            f"**{stats['bc']}** (`BC-01`–`BC-50`)",
+            f"**{stats['bf']}** (`BF-01`–`BF-27`)",
+            f"**{stats['eop']}** EOP · **{stats['ob']}** OB",
+        ]
+        for snip in expected_cells:
+            if snip not in sc_text:
+                problems.append(f"Scorecard table missing verified cell content: {snip}")
+
+    for pin_req in ("30 December 2026", BASELINE_PIN_SHA, LINK_PIN_SHA):
+        if pin_req not in md_text:
+            problems.append(f"Markdown missing required date/pin string: {pin_req}")
 
     # 4. Verify programmatic phase index matches docs/data/phases.toml + Phase 100.
     if BEGIN_PHASE_INDEX not in md_text or END_PHASE_INDEX not in md_text:
@@ -1146,7 +1633,6 @@ def run_checks() -> list[str]:
         expected_index = build_phase_index_markdown().strip()
         if actual_index != expected_index:
             problems.append("Phase index in retrospective-100.md is stale; run --sync-index")
-        # Confirm every slot 1..100 appears.
         for num in range(1, 101):
             if f"| {num} |" not in actual_index:
                 problems.append(f"Phase index missing numbered slot {num}")
@@ -1175,18 +1661,21 @@ def run_checks() -> list[str]:
                 if slug not in figures_meta:
                     problems.append(f"Embedded figure not listed in assets/figures/figures.json: {slug}")
 
-    # 6. Verify HTML matches freshly built deterministic output byte-for-byte + accessibility checks.
-    expected_html = build_html_document(md_text)
+    # 6. Verify HTML matches freshly built deterministic output byte-for-byte + accessibility + Git targets.
+    expected_html, _toc, _fig_toc = build_html_document(md_text)
+    expected_html_bytes = expected_html.encode("utf-8")
+    html_sha256 = hashlib.sha256(expected_html_bytes).hexdigest()
     if not HTML_PATH.is_file():
         problems.append("Missing docs/retrospective/index.html")
     else:
-        actual_html = HTML_PATH.read_text(encoding="utf-8")
-        if actual_html != expected_html:
-            problems.append("docs/retrospective/index.html is stale; re-run build_retrospective.py")
-        if len(actual_html.encode("utf-8")) > WEIGHT_LIMIT:
+        actual_html_bytes = HTML_PATH.read_bytes()
+        if actual_html_bytes != expected_html_bytes:
+            problems.append("docs/retrospective/index.html is stale (byte mismatch); re-run build_retrospective.py")
+        if len(actual_html_bytes) > WEIGHT_LIMIT:
             problems.append(
-                f"index.html exceeds WEIGHT_LIMIT ({len(actual_html.encode('utf-8'))} > {WEIGHT_LIMIT})"
+                f"index.html exceeds WEIGHT_LIMIT ({len(actual_html_bytes)} > {WEIGHT_LIMIT})"
             )
+        actual_html = actual_html_bytes.decode("utf-8")
         for req in (
             "<!doctype html>",
             '<html lang="en">',
@@ -1196,15 +1685,25 @@ def run_checks() -> list[str]:
             "<nav ",
             '<main id="main-content">',
             "<footer",
+            'class="print-toc"',
         ):
             if req not in actual_html:
-                problems.append(f"index.html missing required accessibility element: {req}")
+                problems.append(f"index.html missing required accessibility/navigation element: {req}")
         if "<script" in actual_html.lower():
             problems.append("index.html must not contain <script> tags (must work with JS off)")
-        # Check zero external CDN dependencies (no external link/script/img/font src).
         if re.search(r'<link\b[^>]*href="https?://', actual_html):
             problems.append("index.html contains external stylesheet/CDN link")
-        # Check unique HTML IDs.
+
+        # Verify subject-named table regions (zero generic "Data table", all unique).
+        table_labels = re.findall(r'<div class="table-wrap"[^>]*aria-label="([^"]+)"', actual_html)
+        if len(table_labels) < 5:
+            problems.append(f"Expected at least 5 scrollable table regions, found {len(table_labels)}")
+        if "Data table" in table_labels:
+            problems.append('Generic aria-label="Data table" found on scrollable table region')
+        if len(set(table_labels)) != len(table_labels):
+            problems.append(f"Duplicate table region aria-labels: {table_labels}")
+
+        # Verify unique HTML IDs.
         ids = re.findall(r'\bid="([^"]+)"', actual_html)
         seen: set[str] = set()
         dups: list[str] = []
@@ -1214,14 +1713,29 @@ def run_checks() -> list[str]:
             seen.add(ident)
         if dups:
             problems.append(f"Duplicate HTML ids in index.html: {dups[:10]}")
-        # Check zero raw TeX commands outside <code>/<pre>, and zero leaked ```math inside <code>.
+
+        # Verify every generated GitHub blob URL targets a real Git object at its pinned SHA.
+        blob_pat = re.compile(re.escape(REPO_URL) + r"/blob/([0-9a-f]{40})/([^\"#<>]+)")
+        checked_targets: set[tuple[str, str]] = set()
+        for bm in blob_pat.finditer(actual_html):
+            sha, rel = bm.group(1), bm.group(2)
+            if (sha, rel) in checked_targets:
+                continue
+            checked_targets.add((sha, rel))
+            if rel in PUBLIC_DISALLOWED_TARGETS:
+                problems.append(f"HTML links disallowed operational file: {rel}")
+            if not git_blob_exists(sha, rel):
+                problems.append(f"Dead GitHub blob target in HTML: {sha[:8]}:{rel}")
+
+        # Verify zero raw TeX commands outside <code>/<pre>/<style>.
         stripped_code = re.sub(r"<(?:code|pre|style)\b[^>]*>.*?</(?:code|pre|style)>", "", actual_html, flags=re.DOTALL)
-        for bad_tex in (r"\frac", r"\sum", r"\sup", r"\inf", r"\left", r"\right", r"\mathbb", r"\varepsilon", "$$"):
+        for bad_tex in (r"\frac", r"\sum", r"\sup", r"\inf", r"\left", r"\right", r"\mathbb", r"\varepsilon", r"\binom", "$$"):
             if bad_tex in stripped_code:
                 problems.append(f"Raw TeX marker {bad_tex!r} leaked into visible HTML")
         if "```math" in actual_html or "math \\lim_" in actual_html:
             problems.append("Unrendered fenced math block leaked into index.html")
-        # Check every Markdown table has consistent column counts across all rows.
+
+        # Verify Markdown table column consistency.
         md_lines = md_text.splitlines()
         ti = 0
         while ti < len(md_lines):
@@ -1236,7 +1750,7 @@ def run_checks() -> list[str]:
             else:
                 ti += 1
 
-    # 7. Verify PDF exists, is valid, has positive page count, and zero local/private leaks.
+    # 7. Verify PDF structure, decompressed streams, URI targets, outline, and freshness binding.
     if not PDF_PATH.is_file():
         problems.append("Missing docs/retrospective/retrospective-100.pdf")
     else:
@@ -1248,12 +1762,43 @@ def run_checks() -> list[str]:
         pages = count_pdf_pages(pdf_bytes)
         if pages < 1:
             problems.append("retrospective-100.pdf has zero detected pages")
-        lower_pdf = pdf_bytes.lower()
-        if b"file:" in lower_pdf:
-            problems.append("retrospective-100.pdf contains forbidden file: link")
-        for pat in FORBIDDEN_PATTERNS:
-            if pat.encode("utf-8") in pdf_bytes:
-                problems.append(f"Forbidden pattern {pat!r} found in retrospective-100.pdf")
+        if b"/Type /Outlines" not in pdf_bytes or b"/PageMode /UseOutlines" not in pdf_bytes:
+            problems.append("retrospective-100.pdf missing PDF /Outlines bookmark tree or /PageMode /UseOutlines")
+        elif b"/Count 18>>" not in pdf_bytes:
+            problems.append("retrospective-100.pdf /Outlines expected 18 entries (10 sections + 8 figures)")
+
+        # Freshness stamp must match current MD and HTML SHA-256 digests verbatim.
+        expected_md_stamp = f"retrospective-md-sha256={md_sha256}".encode("ascii")
+        expected_html_stamp = f"retrospective-html-sha256={html_sha256}".encode("ascii")
+        if expected_md_stamp not in pdf_bytes or expected_html_stamp not in pdf_bytes:
+            problems.append("retrospective-100.pdf is stale (SHA-256 freshness stamp does not match current MD/HTML); re-run --pdf")
+
+        streams, uris = extract_pdf_streams_and_uris(pdf_bytes)
+        for blob_idx, blob in enumerate([pdf_bytes] + streams):
+            low = blob.lower()
+            if b"file:" in low:
+                problems.append(f"retrospective-100.pdf contains forbidden file: text in blob {blob_idx}")
+            for pat in FORBIDDEN_PATTERNS:
+                if pat.encode("utf-8") in blob:
+                    problems.append(f"Forbidden pattern {pat!r} found in retrospective-100.pdf blob {blob_idx}")
+            for bad_rel in PUBLIC_DISALLOWED_TARGETS:
+                if bad_rel.encode("utf-8") in blob:
+                    problems.append(f"Disallowed operational target {bad_rel!r} found in retrospective-100.pdf")
+
+        pdf_blob_pat = re.compile(re.escape(REPO_URL) + r"/blob/([0-9a-f]{40})/([^#)\s]+)")
+        checked_pdf_targets: set[tuple[str, str]] = set()
+        for uri in uris:
+            if uri.lower().startswith("file:"):
+                problems.append(f"Forbidden file: URI annotation in PDF: {uri}")
+            um = pdf_blob_pat.search(uri)
+            if um:
+                sha, rel = um.group(1), um.group(2)
+                if (sha, rel) not in checked_pdf_targets:
+                    checked_pdf_targets.add((sha, rel))
+                    if rel in PUBLIC_DISALLOWED_TARGETS:
+                        problems.append(f"PDF URI links disallowed operational file: {rel}")
+                    if not git_blob_exists(sha, rel):
+                        problems.append(f"Dead GitHub blob URI in PDF: {sha[:8]}:{rel}")
 
     return problems
 
@@ -1278,8 +1823,8 @@ def main() -> int:
         pdf_pages = count_pdf_pages(PDF_PATH.read_bytes())
         html_size = len(HTML_PATH.read_bytes())
         print(
-            f"PASS: retrospective verified (pin={PIN_SHA[:8]}, html={html_size} B, "
-            f"pdf_pages={pdf_pages}, md_sha256={sha256_file(MD_PATH)[:12]}, "
+            f"PASS: retrospective verified (baseline={BASELINE_PIN_SHA[:8]}, links={LINK_PIN_SHA[:8]}, "
+            f"html={html_size} B, pdf_pages={pdf_pages}, md_sha256={sha256_file(MD_PATH)[:12]}, "
             f"html_sha256={sha256_file(HTML_PATH)[:12]}, pdf_sha256={sha256_file(PDF_PATH)[:12]})"
         )
         return 0
@@ -1288,13 +1833,15 @@ def main() -> int:
         changed = sync_phase_index_in_markdown()
         print(f"phase index {'updated' if changed else 'unchanged'} in {MD_PATH.relative_to(ROOT).as_posix()}")
 
-    md_text = MD_PATH.read_text(encoding="utf-8")
-    html_text = build_html_document(md_text)
+    md_bytes = MD_PATH.read_bytes()
+    md_text = md_bytes.decode("utf-8")
+    md_sha256 = hashlib.sha256(md_bytes).hexdigest()
+    html_text, toc, fig_toc = build_html_document(md_text)
     HTML_PATH.write_text(html_text, encoding="utf-8", newline="\n")
     print(f"wrote {HTML_PATH.relative_to(ROOT).as_posix()} ({len(html_text.encode('utf-8'))} bytes)")
 
     if args.pdf:
-        pdf_bytes = render_pdf(html_text)
+        pdf_bytes = render_pdf(html_text, toc, fig_toc, md_sha256)
         PDF_PATH.write_bytes(pdf_bytes)
         pages = count_pdf_pages(pdf_bytes)
         print(f"wrote {PDF_PATH.relative_to(ROOT).as_posix()} ({len(pdf_bytes)} bytes, {pages} pages)")
