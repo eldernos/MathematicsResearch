@@ -67,7 +67,7 @@ class RealDataTests(BenchmarkCase):
         e = self.const(c, "BC-29")
         self.assertEqual(e["simple_normality"], "open")
         self.assertEqual(e["digit_frequency_status"], "nontrivial_bound")
-        self.assertEqual(e["evidence"], "lean+paper")
+        self.assertEqual(e["evidence"], "paper")
         rec = next(r for r in e["radix_results"] if r["property"] == "digit_frequency_status")
         self.assertEqual((rec["radix"], rec["evidence"]), ("base 2", "paper"))
         self.assertIn("GF-20", rec["source"])
@@ -241,7 +241,7 @@ class ControlProvenanceSeparationTests(BenchmarkCase):
 
     def test_reproved_controls_record_repository_evidence(self):
         c, _ = self.data()
-        want = {"BC-34": ("simple_normality", "lean+paper"), "BC-40": ("simple_normality", "lean+paper"),
+        want = {"BC-34": ("simple_normality", "paper"), "BC-40": ("simple_normality", "paper"),
                 "BC-49": ("full_normality", "lean")}
         for bid, (prop, ev) in want.items():
             e = self.const(c, bid)
@@ -261,7 +261,7 @@ class ControlProvenanceSeparationTests(BenchmarkCase):
         self.const(c, "BC-34")["radix_results"] = [self.rec(
             prop="simple_normality", status="proved_not_simply_normal",
             source="Bailey–Borwein–Crandall–Pomerance 2004: the digit 1 has frequency 0")]
-        self.assertRejected(c, f, "weaker than the entry-level evidence=lean+paper", "BC-34")
+        self.assertRejected(c, f, "weaker than the entry-level evidence=paper", "BC-34")
 
     def test_external_record_allowed_when_property_rests_on_external_input(self):
         c, f = self.data()
@@ -275,15 +275,19 @@ class ControlProvenanceSeparationTests(BenchmarkCase):
         c, f = self.data()
         e = self.const(c, "BC-29")
         self.assertEqual(portal.bench_property_evidence(e, "digit_frequency_status"), "paper")
-        self.assertEqual(e["evidence"], "lean+paper")
+        self.assertEqual(e["evidence"], "paper")
         self.assertEqual([x for x in self.errors(c, f) if "BC-29" in x], [])
+        e["evidence"] = "lean+paper"
+        e["radix_results"][0]["evidence"] = "lean+paper"
+        e["radix_results"][1]["evidence"] = "lean+paper"
+        self.assertEqual([x for x in self.errors(c, f) if "BC-29" in x and "digit_frequency_status" in x], [])
 
     def test_progress_tables_agree_on_reproved_controls(self):
         c, f = self.data()
         text = portal.build_benchmarks_progress(c, f)
         lines = text.splitlines()
         radix = text.split("## Per-radix and per-property results", 1)[1].split("## Arithmetic families", 1)[0]
-        for bid, label in (("BC-34", "Lean-supported paper proof"), ("BC-40", "Lean-supported paper proof"),
+        for bid, label in (("BC-34", "Paper proof"), ("BC-40", "Paper proof"),
                            ("BC-49", "Kernel-verified")):
             const_row = next(x for x in lines if x.startswith(f"| {bid} |") and "| control |" in x)
             self.assertIn(f"| {label} |", const_row)

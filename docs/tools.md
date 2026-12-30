@@ -327,7 +327,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Ordinary, squarefree-index and weighted Lambert series; signed and odd-index variants.
 - **Worked example.** In binary, 2<sup>−*j*</sup> + 2<sup>−*j*</sup> = 2<sup>1−*j*</sup>: two raw arrivals in one column leave a single carry and no digit in that column.
 - **Known limits.** A strict mean bound alone does not classify a constant. The weighted family *F*<sub>2,1</sub> is not decided by it, and the arithmetic gap has no stated numerical value.
-- **Evidence.** [GF-132](results.md#gf-132) (Lean-supported paper proof) · [GF-116](results.md#gf-116) (Lean-supported paper proof) · [GF-117](results.md#gf-117) (Lean-supported paper proof) · [GF-59](results.md#gf-59) (Lean-supported paper proof)
+- **Evidence.** [GF-132](results.md#gf-132) (Lean-supported paper proof) · [GF-116](results.md#gf-116) (Paper proof) · [GF-117](results.md#gf-117) (Paper proof) · [GF-59](results.md#gf-59) (Lean-supported paper proof)
 - **Proofs.** [GF-132 proof](../notes/phase34/spacer-and-carry.md#mean-digits-of-the-weighted-squarefree-lambert-family) · [GF-116 proof](../notes/phase33/e-star.md) · [GF-59 proof](../notes/phase27/expansion-atlas-and-equivalence.md)
 - **Lean.** [`grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656) · [`carry_gauge_iff`](../NormalityChecker/ExpansionArchitecture.lean#L873) · [`gauge_unique`](../NormalityChecker/ExpansionArchitecture.lean#L862)
 - **Exact computation.** [phase34_spacer_carry.py](../scripts/phase34_spacer_carry.py)
@@ -356,7 +356,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Squarefree-index series *E*\*(4) and its weighted relatives; ordinary *E*(2<sup>*k*</sup>) through the divisor popcount.
 - **Worked example.** In *E*\*(4), for large *X* the interval (*X*/2, *X*] contains at least *cX* source-disjoint pairs of integers *n* with equal arrival 2 *n* − ω(*n*), for an absolute constant *c* > 0. The upper binary one-frequency is therefore strictly below ½.
 - **Known limits.** For the ordinary series the popcount saving does not reach the simple-normality threshold of *E*(4) or *E*(2). The theorem is asymptotic: a finite analyzer run illustrates it and does not verify it.
-- **Evidence.** [GF-136](results.md#gf-136) (Paper proof) · [GF-142](results.md#gf-142) (Paper proof) · [GF-116](results.md#gf-116) (Lean-supported paper proof) · [GF-132](results.md#gf-132) (Lean-supported paper proof)
+- **Evidence.** [GF-136](results.md#gf-136) (Paper proof) · [GF-142](results.md#gf-142) (Paper proof) · [GF-116](results.md#gf-116) (Paper proof) · [GF-132](results.md#gf-132) (Lean-supported paper proof)
 - **Proofs.** [GF-136 proof](../notes/phase34/many-source.md) · [GF-142 proof](../notes/phase34/information-transfer.md#e5-long-zero-runs-in-the-actual-squarefree-arrival-series) · [GF-116 proof](../notes/phase33/e-star.md) · [GF-132 proof](../notes/phase34/spacer-and-carry.md#mean-digits-of-the-weighted-squarefree-lambert-family)
 - **Lean.** [`grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656)
 - **Exact computation.** [phase34_many_source.py](../scripts/phase34_many_source.py)
@@ -371,7 +371,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Ordinary, signed and odd-index Lambert series at every dyadic stretch.
 - **Worked example.** Every fixed binary word has positive lower frequency in the Erdős–Borwein constant *E*(2) and in the signed value *E*<sub>+</sub>(8). The ordinary *k* = 1 case reconstructs Mira Cult's public claim.
 - **Known limits.** The constant depends on the word, so the result gives no uniform bound in the word length. For ordinary *E*(2), binary simple normality remains open here. For signed *E*<sub>+</sub>(8), [GF-231](results.md#gf-231) excludes simple normality in base 16 and every radix 2<sup>ℓ</sup> with ℓ ≥ 4.
-- **Evidence.** [GF-134](results.md#gf-134) (Lean-supported paper proof) · [GF-127](results.md#gf-127) (Paper proof) · [GF-128](results.md#gf-128) (Paper proof) · [GF-135](results.md#gf-135) (Paper proof)
+- **Evidence.** [GF-134](results.md#gf-134) (Paper proof) · [GF-127](results.md#gf-127) (Paper proof) · [GF-128](results.md#gf-128) (Paper proof) · [GF-135](results.md#gf-135) (Paper proof)
 - **Proofs.** [GF-134 proof](../notes/phase34/marked-lambert.md) · [GF-127 proof](../notes/phase33/mira-audit.md) · [GF-128 proof](../notes/phase33/signed-isolation.md)
 - **Lean.** [`completeWordCount_spacer_le`](../NormalityChecker/PositivePowerRadix.lean#L52)
 - **Exact computation.** [phase34_marked_lambert.py](../scripts/phase34_marked_lambert.py)
@@ -415,7 +415,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Rational factorial blocks of *e*; rational stages with either error sign; guarded translates of Lambert values.
 - **Worked example.** In every integer radix the rational factorial-stage string of *e* and its canonical digit string have equal lower and strong finite-state dimension.
 - **Known limits.** The transfer preserves rates and does not compute them. A positive information rate for the actual factorial source of *e* is open, and with it any digit law for *e* from this route.
-- **Evidence.** [GF-110](results.md#gf-110) (Lean-supported paper proof) · [GF-122](results.md#gf-122) (Lean-supported paper proof) · [GF-141](results.md#gf-141) (Paper proof) · [GF-103](results.md#gf-103) (Lean-supported paper proof)
+- **Evidence.** [GF-110](results.md#gf-110) (Paper proof) · [GF-122](results.md#gf-122) (Lean-supported paper proof) · [GF-141](results.md#gf-141) (Paper proof) · [GF-103](results.md#gf-103) (Lean-supported paper proof)
 - **Proofs.** [GF-110 proof](../notes/phase32/factorial-information.md) · [GF-122 proof](../notes/phase33/collision-tail.md) · [GF-141 proof](../notes/phase34/information-transfer.md#e2-signed-rational-stages-and-information-rates) · [GF-103 proof](../notes/phase31/guarded-translations.md)
 - **Lean.** [`shannon_two_word_split`](../NormalityChecker/InnovationInformation.lean#L1111) · [`collision_two_word_redistribution`](../NormalityChecker/InnovationInformation.lean#L1125) · [`collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153)
 - **Exact computation.** [phase34_information_transfer.py](../scripts/phase34_information_transfer.py)
@@ -443,7 +443,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Ordinary and signed Lambert values in power-of-two radices.
 - **Worked example.** Positive lower frequency of every binary word in *E*(2) on windows *N*<sup>*α*</sup> ≤ *H* ≤ *N* gives positive lower frequency of every word in radix 2<sup>*s*</sup> on the same windows.
 - **Known limits.** Constants depend on the word, the radix and the fixed exponent. Radices that are not powers of the base radix are not covered.
-- **Evidence.** [GF-131](results.md#gf-131) (Lean-supported paper proof) · [GF-134](results.md#gf-134) (Lean-supported paper proof)
+- **Evidence.** [GF-131](results.md#gf-131) (Lean-supported paper proof) · [GF-134](results.md#gf-134) (Paper proof)
 - **Proofs.** [GF-131 proof](../notes/phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows) · [GF-134 proof](../notes/phase34/marked-lambert.md)
 - **Lean.** [`completeWordCount_spacer_le`](../NormalityChecker/PositivePowerRadix.lean#L52) · [`completeWordStarts_two_pow_map`](../NormalityChecker/PositivePowerRadix.lean#L33) · [`eventually_wordCount_two_pow_ge_mul`](../NormalityChecker/PositivePowerRadix.lean#L118)
 - **Exact computation.** [phase34_spacer_carry.py](../scripts/phase34_spacer_carry.py)
@@ -457,7 +457,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** All real numbers and all radices; sums of normal components with arithmetic remainders.
 - **Worked example.** Translating by a number *z* whose own discrepancy tends to 1 preserves both limiting discrepancies for every *x*, and only such translations do.
 - **Known limits.** The transfer concerns discrepancy, not simple normality or exact frequencies. A useful strict bound for a sum needs a bound on the remainder, not merely its existence.
-- **Evidence.** [SY-04](results.md#sy-04) (Kernel-verified) · [OP-01](results.md#op-01) (Kernel-verified) · [DS-03](results.md#ds-03) (Kernel-verified) · [GF-05](results.md#gf-05) (Lean-supported paper proof)
+- **Evidence.** [SY-04](results.md#sy-04) (Kernel-verified) · [OP-01](results.md#op-01) (Kernel-verified) · [DS-03](results.md#ds-03) (Kernel-verified) · [GF-05](results.md#gf-05) (Paper proof)
 - **Proofs.** [SY-04 proof](../notes/phase18/translations.md#the-exact-worst-case-change) · [OP-01 proof](../notes/phase19/addition.md) · [DS-03 proof](../notes/translated-shells.md) · [GF-05 proof](../notes/phase20/lambert-leading-constant.md)
 - **Lean.** [`sharp_translation_isGreatest`](../NormalityChecker/SharpTranslation.lean#L386) · [`sharp_translation`](../NormalityChecker/SharpTranslation.lean#L343) · [`exact_addition_spectrum`](../NormalityChecker/AdditionSpectrum.lean#L1486)
 - **Exact computation.** [phase20_transfer.py](../scripts/phase20_transfer.py)

@@ -382,6 +382,11 @@ def recorded_changes():
     # distributional properties, which is the schema definition of barrier_proved.
     for key in ("BC-12", "BC-36"):
         changes[key, "barrier_status"] = ("no_barrier_recorded", "barrier_proved")
+    # Phase 99 (two-reader ChangeLedger.md): historical pre-Phase-93 registry downgrades
+    # (GF-02/03/04/12, CC-46) aligned entry-level evidence labels downward from lean+paper
+    # to paper on six constants with zero mathematical status changes.
+    for key in ("BC-27", "BC-28", "BC-29", "BC-30", "BC-34", "BC-40"):
+        changes[key, "evidence"] = ("lean+paper", "paper")
     return changes
 
 
