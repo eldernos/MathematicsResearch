@@ -8,7 +8,7 @@ This directory owns the deterministic generator and verification suite for the s
 - **Deterministic builder and checker:** [`build_retrospective.py`](build_retrospective.py) (Python 3 stdlib only, zero floating-point arithmetic, zero external CDN dependencies)
 - **Opening inventory baseline pin:** `e974bf7a27416ba63e4e3ad98462f9352af0c045` (dated `30 December 2026`, Phase 99 closing / Phase 100 opening inventories prior to final integrated Phase 100 registration)
 - **Phase 100 coverage snapshot (30 December 2026):** `0bcb55957aae69603ea3903680ade8a6c4da7f21` records the wired Lean library, declaration manifest, replay selection, and historical evidence audit decisions.
-- **Pre-lock edition and evidence snapshot:** `cce0a6d6a00d392f29cc264eb0d5658a99b93be9` contains the repaired Markdown, HTML, PDF, and Figure H. This commit must remain reachable when integrating the edition.
+- **Pre-lock edition and evidence snapshot:** `e7ff26094a0d985cca8b7eb708ee7b22467f6269` contains the repaired Markdown, HTML, PDF, and Figure H. This commit must remain reachable when integrating the edition.
 
 ## Exact Build and Verification Commands
 
@@ -44,7 +44,7 @@ Stdlib `--check` does not execute a browser layout engine or a third-party PDF t
 ## Local, Pinned, and Site Navigation Routes
 
 - **Local offline viewing:** Open the standalone HTML directly from the checkout. Its Markdown and PDF links open the sibling files. The HTML embeds its styles and figures.
-- **Pinned GitHub copies:** The repaired editions are available as [Markdown](https://github.com/eldernos/MathematicsResearch/blob/cce0a6d6a00d392f29cc264eb0d5658a99b93be9/docs/retrospective/retrospective-100.md), [standalone HTML source](https://github.com/eldernos/MathematicsResearch/blob/cce0a6d6a00d392f29cc264eb0d5658a99b93be9/docs/retrospective/index.html), and [print PDF](https://github.com/eldernos/MathematicsResearch/blob/cce0a6d6a00d392f29cc264eb0d5658a99b93be9/docs/retrospective/retrospective-100.pdf) once that commit is published. For later revisions, build the repaired editions and commit them first. Then bind `LINK_PIN_SHA` to that commit and rerun the build and checks.
+- **Pinned GitHub copies:** The repaired editions are available as [Markdown](https://github.com/eldernos/MathematicsResearch/blob/e7ff26094a0d985cca8b7eb708ee7b22467f6269/docs/retrospective/retrospective-100.md), [standalone HTML source](https://github.com/eldernos/MathematicsResearch/blob/e7ff26094a0d985cca8b7eb708ee7b22467f6269/docs/retrospective/index.html), and [print PDF](https://github.com/eldernos/MathematicsResearch/blob/e7ff26094a0d985cca8b7eb708ee7b22467f6269/docs/retrospective/retrospective-100.pdf) once that commit is published. For later revisions, build the repaired editions and commit them first. Then bind `LINK_PIN_SHA` to that commit and rerun the build and checks.
 - **Static site:** History and the site navigation link to the standalone retrospective. The site build copies the Markdown, HTML, and PDF into `retrospective/`. In print, GitHub evidence links remain active and the screen-only sibling links are hidden.
 
 ## Standing Disclaimers

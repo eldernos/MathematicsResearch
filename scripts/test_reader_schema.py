@@ -693,6 +693,14 @@ class Fingerprints(unittest.TestCase):
         self.assertEqual(rs.fingerprint_check(self.root.path, "# nothing\n"), ["baseline is empty or malformed"])
 
 
+def current_pilot():
+    # Phase 100 moved the final mixed entries in the historical pilot to paper.
+    # Exercise a retained mixed result as well, keeping the original fixture intact.
+    patch = rs.parse_patch(PILOT.read_bytes())
+    patch["GF-199"] = rs.export_blurbs(REPO)["GF-199"]
+    return patch
+
+
 class Contract(unittest.TestCase):
     """The module agrees with portal.py and with the real registry of this checkout."""
 
@@ -729,7 +737,7 @@ class Contract(unittest.TestCase):
         self.assertTrue(all(len(v) <= 280 for v in patch.values()))
 
     def test_pilot_covers_the_evidence_types_of_the_registry(self):
-        patch = rs.parse_patch(PILOT.read_bytes())
+        patch = current_pilot()
         files = rs.read_registry(REPO)
         records = {rec["id"]: rec for _f, _k, rec in rs.all_records(files)}
         prov = rs.provisional_ids(REPO, rs.all_records(files))
@@ -797,7 +805,7 @@ class Controls(unittest.TestCase):
         (root / "docs" / "data" / "external-inputs.toml").write_bytes((REPO / "docs" / "data" / "external-inputs.toml").read_bytes())
 
     def test_pilot_imports_into_a_copy_of_the_real_registry_in_both_line_endings(self):
-        patch = rs.parse_patch(PILOT.read_bytes())
+        patch = current_pilot()
         for eol in ("\n", "\r\n"):
             with tempfile.TemporaryDirectory() as d:
                 root = Path(d)

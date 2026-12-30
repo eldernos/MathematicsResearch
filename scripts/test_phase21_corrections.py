@@ -84,7 +84,13 @@ class TestPhase21Corrections(unittest.TestCase):
         gf18 = by_id["GF-18"]
         self.assertNotIn("K_b = K_{b^k}", gf18["statement"])
         self.assertIn("K_b ⊊ K_{b^k}", gf18["statement"])
-        self.assertIn("1498319", gf18["statement"])
+        self.assertIn("cult-claim-0002", gf18["statement"])
+        self.assertIn("not used as an input", gf18["statement"])
+        self.assertEqual(gf18["input_sources"], [])
+        sources = tomllib.loads((ROOT / "docs/data/external-inputs.toml").read_text(encoding="utf-8"))
+        claim = next(row for row in sources["source"] if row["key"] == "cult-claim-0002")
+        self.assertEqual(claim["identifier"], "commit 149831943806a656c9efaa14cacbd9c915b2a2ba")
+        self.assertEqual(claim["review_status"], "unrefereed-claim")
 
 
 if __name__ == "__main__":

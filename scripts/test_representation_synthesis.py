@@ -82,7 +82,7 @@ class ControlledMathematicalCorpus(unittest.TestCase):
         result = match("lambert", kind="signed", k=20)
         self.assertIn("simple_nonnormality", verdicts(result))
         theorem = next(row for row in result["applicable_theorems"] if row["id"] == "GF-188")
-        self.assertEqual(theorem["evidence"], "Lean-supported paper proof")
+        self.assertEqual(theorem["evidence"], "Paper proof")
         self.assertNotIn("simple_nonnormality", verdicts(match("lambert", kind="signed", k=19)))
         self.assertIn("simple_nonnormality", verdicts(match("lambert", kind="signed_squarefree", k=19)))
         self.assertNotIn("simple_nonnormality", verdicts(match("lambert", kind="signed_squarefree", k=18)))
