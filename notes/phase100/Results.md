@@ -4,8 +4,8 @@ For √3 and √34 and every integer *N* ≥ 5, there is an integer base *b* ≥
 
 [Steering proof](SteeringClosure/README.md) · [Base sizes and worked example](QuadraticSize/README.md) · [Replay](OwnerReplay/README.md) · [Historical audit](Coverage/ChangeLedger.md) · [Retrospective](../../docs/retrospective/retrospective-100.md)
 
-> **Branch:** `research/phase-100-verified-arithmetic`  
-> **Dispatch pin:** `1b3ce0676e97a6639fcb9f7eadc6a3e9ca47cb26` (tree `4cd3c26c934b4926ae5ba7e3e959479f46d925b0`, parent Phase 99 receipt `65a3bf843b7c07d71e77f7608e8ef91a53c0d4b8`, tree `79bd24a6d86858a838d3fc0d256e399199309350`).  
+> **Branch:** `research/phase-100-verified-arithmetic`
+> **Dispatch pin:** `1b3ce0676e97a6639fcb9f7eadc6a3e9ca47cb26` (tree `4cd3c26c934b4926ae5ba7e3e959479f46d925b0`, parent Phase 99 receipt `65a3bf843b7c07d71e77f7608e8ef91a53c0d4b8`, tree `79bd24a6d86858a838d3fc0d256e399199309350`).
 > **Opening baseline:** `1,026` registered statements (`183` `lean`, `121` `lean+paper`, `699` `paper`, `23` `computation`), `384` barriers, `486` Lean modules in `7` acyclic units, `7,586` indexed public declarations, `50` BC / `27` BF / `15` EOP / `28` OB permanent benchmarks, `97` remaining pre-Phase-93 `lean+paper` rows (`24` retained from Phase 99's `128`-row audit).
 
 ## What the proofs require
@@ -17,6 +17,12 @@ For √3 and √34 and every integer *N* ≥ 5, there is an integer base *b* ≥
 | GF-725 · H-46–48 | With norm −1 unit data, for *N* ≥ 2 a base at most 2 raised to *KN*² gives extreme discrepancy above 3/4 − 13/(16*N*). | [Kernel-verified](../../NormalityChecker/Phase100QuadraticSize.lean). *K* can be 13 for √2 or 12 for φ. The lower bound approaches 3/4 from below. |
 
 The size and discrepancy inequalities refer to the same base in each theorem. They give no bit-time estimate. The signed construction uses a circular arc, so a star-discrepancy strengthening requires another argument. [Finite certificates](QuadraticSize/expected.txt) cover only the listed inputs. The [written search and star bounds](../phase99/OppositeNorms/README.md) retain their own hypotheses and evidence labels.
+
+## Inventory after integration
+
+The register contains 1,029 results. Of these, 186 are kernel-verified, 33 have a formal core and short written deduction, 787 use paper proofs and 23 are computations. There are 384 barriers and 7,607 indexed public theorems and lemmas across 488 modules. The two new modules contribute 10 and 11 named declarations to the index. Their individual audits also include internal and generated names, giving 40 and 62 respectively.
+
+The [inventory comparison](Integration/README.md) found changes to 90 of the 1,026 previous result records and 29 barrier records. Among the 90, there were 88 evidence changes, 32 statement changes, 23 scope changes, five source-list changes and three blurb changes. These sets overlap. Nine benchmark evidence labels changed, BC-50 now describes its written step and BC-01, BC-02 and BC-04 link the new results. All 120 benchmark identities and mathematical statuses remain in place.
 
 ## Reading the evidence
 

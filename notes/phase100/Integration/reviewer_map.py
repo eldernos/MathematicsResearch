@@ -20,6 +20,14 @@ def catalogue(pin, files):
     return indexed(rows)
 
 
+def page_order(filename):
+    """Chronological phase numbers, alphabetical module names."""
+    stem = Path(filename).stem
+    if stem.startswith("phase-"):
+        return (0, int(stem.removeprefix("phase-")))
+    return (1, stem)
+
+
 def render(base, pin):
     files = set(git("ls-tree", "-r", "--name-only", pin).splitlines())
     before = set(git("ls-tree", "-r", "--name-only", base).splitlines())
@@ -84,8 +92,7 @@ def render(base, pin):
     for group in ("phase-", "lean-"):
         if group == "lean-":
             index.extend(["", "## New Lean declarations by module", ""])
-        order = (lambda name: int(Path(name).stem[6:])) if group == "phase-" else str
-        for filename in sorted((k for k in pages if k.startswith(group)), key=order):
+        for filename in sorted((k for k in pages if k.startswith(group)), key=page_order):
             label = filename[len(group):-3]
             item = f"- [{label}]({quote(filename)})"
             receipt = f"reviews/phase{label}/Verification.md"

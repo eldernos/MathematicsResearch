@@ -327,7 +327,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Ordinary, squarefree-index and weighted Lambert series; signed and odd-index variants.
 - **Worked example.** In binary, 2<sup>−*j*</sup> + 2<sup>−*j*</sup> = 2<sup>1−*j*</sup>: two raw arrivals in one column leave a single carry and no digit in that column.
 - **Known limits.** A strict mean bound alone does not classify a constant. The weighted family *F*<sub>2,1</sub> is not decided by it, and the arithmetic gap has no stated numerical value.
-- **Evidence.** [GF-132](results.md#gf-132) (Lean-supported paper proof) · [GF-116](results.md#gf-116) (Paper proof) · [GF-117](results.md#gf-117) (Paper proof) · [GF-59](results.md#gf-59) (Lean-supported paper proof)
+- **Evidence.** [GF-132](results.md#gf-132) (Paper proof) · [GF-116](results.md#gf-116) (Paper proof) · [GF-117](results.md#gf-117) (Paper proof) · [GF-59](results.md#gf-59) (Paper proof)
 - **Proofs.** [GF-132 proof](../notes/phase34/spacer-and-carry.md#mean-digits-of-the-weighted-squarefree-lambert-family) · [GF-116 proof](../notes/phase33/e-star.md) · [GF-59 proof](../notes/phase27/expansion-atlas-and-equivalence.md)
 - **Lean.** [`grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656) · [`carry_gauge_iff`](../NormalityChecker/ExpansionArchitecture.lean#L873) · [`gauge_unique`](../NormalityChecker/ExpansionArchitecture.lean#L862)
 - **Exact computation.** [phase34_spacer_carry.py](../scripts/phase34_spacer_carry.py)
@@ -356,7 +356,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Squarefree-index series *E*\*(4) and its weighted relatives; ordinary *E*(2<sup>*k*</sup>) through the divisor popcount.
 - **Worked example.** In *E*\*(4), for large *X* the interval (*X*/2, *X*] contains at least *cX* source-disjoint pairs of integers *n* with equal arrival 2 *n* − ω(*n*), for an absolute constant *c* > 0. The upper binary one-frequency is therefore strictly below ½.
 - **Known limits.** For the ordinary series the popcount saving does not reach the simple-normality threshold of *E*(4) or *E*(2). The theorem is asymptotic: a finite analyzer run illustrates it and does not verify it.
-- **Evidence.** [GF-136](results.md#gf-136) (Paper proof) · [GF-142](results.md#gf-142) (Paper proof) · [GF-116](results.md#gf-116) (Paper proof) · [GF-132](results.md#gf-132) (Lean-supported paper proof)
+- **Evidence.** [GF-136](results.md#gf-136) (Paper proof) · [GF-142](results.md#gf-142) (Paper proof) · [GF-116](results.md#gf-116) (Paper proof) · [GF-132](results.md#gf-132) (Paper proof)
 - **Proofs.** [GF-136 proof](../notes/phase34/many-source.md) · [GF-142 proof](../notes/phase34/information-transfer.md#e5-long-zero-runs-in-the-actual-squarefree-arrival-series) · [GF-116 proof](../notes/phase33/e-star.md) · [GF-132 proof](../notes/phase34/spacer-and-carry.md#mean-digits-of-the-weighted-squarefree-lambert-family)
 - **Lean.** [`grouped_arrivals_add_digits_le_raw_add_carry`](../NormalityChecker/LambertTransitionWindows.lean#L656)
 - **Exact computation.** [phase34_many_source.py](../scripts/phase34_many_source.py)
@@ -415,7 +415,7 @@ Selected output (… marks omitted lines)
 - **Applies to.** Rational factorial blocks of *e*; rational stages with either error sign; guarded translates of Lambert values.
 - **Worked example.** In every integer radix the rational factorial-stage string of *e* and its canonical digit string have equal lower and strong finite-state dimension.
 - **Known limits.** The transfer preserves rates and does not compute them. A positive information rate for the actual factorial source of *e* is open, and with it any digit law for *e* from this route.
-- **Evidence.** [GF-110](results.md#gf-110) (Paper proof) · [GF-122](results.md#gf-122) (Lean-supported paper proof) · [GF-141](results.md#gf-141) (Paper proof) · [GF-103](results.md#gf-103) (Lean-supported paper proof)
+- **Evidence.** [GF-110](results.md#gf-110) (Paper proof) · [GF-122](results.md#gf-122) (Lean-supported paper proof) · [GF-141](results.md#gf-141) (Paper proof) · [GF-103](results.md#gf-103) (Paper proof)
 - **Proofs.** [GF-110 proof](../notes/phase32/factorial-information.md) · [GF-122 proof](../notes/phase33/collision-tail.md) · [GF-141 proof](../notes/phase34/information-transfer.md#e2-signed-rational-stages-and-information-rates) · [GF-103 proof](../notes/phase31/guarded-translations.md)
 - **Lean.** [`shannon_two_word_split`](../NormalityChecker/InnovationInformation.lean#L1111) · [`collision_two_word_redistribution`](../NormalityChecker/InnovationInformation.lean#L1125) · [`collision_sqrt_add_exception`](../NormalityChecker/InnovationInformation.lean#L1153)
 - **Exact computation.** [phase34_information_transfer.py](../scripts/phase34_information_transfer.py)
