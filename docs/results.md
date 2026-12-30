@@ -967,6 +967,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-719](#gf-719) | Lean 4 conjugate-Laurent opposite-norm and norm-minus-two autocorrelation identities for √34 and √3 | Lean |  |
 | [GF-720](#gf-720) | Opposite-norm search-free quartic steering and norm-minus-two one-sided star discrepancy above three quarters | Written proof |  |
 | [GF-721](#gf-721) | Classification of short quadratic trace autocorrelations, √7 local conic obstruction, and reciprocal four-term 3/4 ceiling | Written proof |  |
+| [GF-723](#gf-723) | Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes | Lean |  |
+| [GF-724](#gf-724) | Base height for strict half star discrepancy of real quadratic irrationals | Lean |  |
+| [GF-725](#gf-725) | Base height for unsteered mixed traces of norm −1 units | Lean |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | II |
@@ -19085,6 +19088,7 @@ Formalizing the unconditional changing-base strict half theorem of `GF-714` in `
 - **Proof:** [README.md](../notes/phase99/StrictHalf/README.md) · [A-review.md](../reviews/phase99/A-review.md)
 - **Asserts:** every prefix, eventually
 - **Phase:** Phase 99
+- **Improved by:** [GF-724](#gf-724)
 - **Formalizes:** [GF-714](#gf-714)
 - **Uses:** [GF-713](#gf-713)
 - **Used by:** [GF-718](#gf-718) · [GF-719](#gf-719)
@@ -19106,7 +19110,7 @@ Formalizing shared monomial steering and `GF-715`'s mixed-norm three-quarter dis
 - **Phase:** Phase 99
 - **Formalizes:** [GF-715](#gf-715)
 - **Uses:** [GF-713](#gf-713) · [GF-717](#gf-717)
-- **Used by:** [GF-719](#gf-719)
+- **Used by:** [GF-719](#gf-719) · [GF-723](#gf-723) · [GF-725](#gf-725)
 
 <a id="gf-719"></a>
 
@@ -19124,6 +19128,7 @@ Formalizing the algebraic and changing-base core beyond norm-−1 units in `Norm
 - **Asserts:** every prefix, eventually
 - **Phase:** Phase 99
 - **Improves:** [GF-715](#gf-715)
+- **Improved by:** [GF-723](#gf-723)
 - **Uses:** [GF-717](#gf-717) · [GF-718](#gf-718)
 - **Used by:** [GF-720](#gf-720)
 
@@ -19160,6 +19165,58 @@ Delimiting the algebraic reach and proportion ceiling of short polynomial-size t
 - **Phase:** Phase 99
 - **Computation:** [verify.py](../notes/phase99/TraceClassification/verify.py)
 - **Uses:** [GF-715](#gf-715) · [GF-720](#gf-720)
+
+<a id="gf-723"></a>
+
+### GF-723 · Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes
+
+**Evidence:** Lean · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For every integer N ≥ 5, there is an integer b ≥ 2 giving extreme discrepancy D_N(x;b) > 3/4 + 1/(8N) for x = √34 or √3, separately. More generally take Ax = m + n√D, with integer m, nonzero integer n, integer A ≥ 1, and nonsquare integer D ≥ 2. It suffices that a² − Dc² = −d² or −2d² for integers a and c and a positive integer d. At the level of compatible quadratic unit and order data, either opposite norms or norm −2 data and irrationality suffice.
+
+**Scope.** Kernel-verified. H-34 through H-42 discharge the signed quartic steering premise by qualitative recurrence and supply the coordinate and square-root cases. The two √34 witnesses yield the same conclusion. No search ceiling, star bound or fixed-base assertion follows.
+
+- **Lean:** [`oppositeNorm_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L35) · [`normNegTwo_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L45) · [`sqrt34_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L61) · [`sqrt34_strict_three`](../NormalityChecker/Phase100SteeringClosure.lean#L66) · [`sqrt3_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L71) · [`quadratic_strict_of_norm_neg_one`](../NormalityChecker/Phase100SteeringClosure.lean#L145) · [`quadratic_strict_of_norm_neg_two`](../NormalityChecker/Phase100SteeringClosure.lean#L210) · [`sqrt_strict_of_norm_neg_one`](../NormalityChecker/Phase100SteeringClosure.lean#L223) · [`sqrt_strict_of_norm_neg_two`](../NormalityChecker/Phase100SteeringClosure.lean#L230)
+- **Fully qualified:** `NormalityChecker.Phase100Steering.oppositeNorm_strict`, `NormalityChecker.Phase100Steering.normNegTwo_strict`, `NormalityChecker.Phase100Steering.sqrt34_strict`, `NormalityChecker.Phase100Steering.sqrt34_strict_three`, `NormalityChecker.Phase100Steering.sqrt3_strict`, `NormalityChecker.Phase100Steering.quadratic_strict_of_norm_neg_one`, `NormalityChecker.Phase100Steering.quadratic_strict_of_norm_neg_two`, `NormalityChecker.Phase100Steering.sqrt_strict_of_norm_neg_one`, `NormalityChecker.Phase100Steering.sqrt_strict_of_norm_neg_two`
+- **Proof:** [README.md](../notes/phase100/SteeringClosure/README.md) · [README.md](../notes/phase100/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 100
+- **Improves:** [GF-719](#gf-719)
+- **Uses:** [GF-718](#gf-718)
+
+<a id="gf-724"></a>
+
+### GF-724 · Base height for strict half star discrepancy of real quadratic irrationals
+
+**Evidence:** Lean · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For each irrational real root x of Ax² + Bx + C = 0 with integer coefficients and A ≥ 1, there exists a natural K such that for every integer N ≥ 3, writing L = ⌈log₂(N + 1)⌉, some integer 2 ≤ b ≤ 2^(KN(L + 1)) gives star discrepancy greater than (⌊N/2⌋ + 1)/N − 1/(4N) and greater than 1/2. For √2 and the golden ratio one may use K = 24 and 60 respectively.
+
+**Scope.** Kernel-verified. H-43 through H-45 bind the height and discrepancy to one base. The exponent bounds the numerical base via a power of two. The base may vary with N and the estimate does not bound bit operations.
+
+- **Lean:** [`quadratic_irrational_strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L194) · [`sqrt_two_strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L208) · [`phi_strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L234)
+- **Fully qualified:** `NormalityChecker.Phase100QuadraticSize.quadratic_irrational_strict_half_bounded`, `NormalityChecker.Phase100QuadraticSize.sqrt_two_strict_half_bounded`, `NormalityChecker.Phase100QuadraticSize.phi_strict_half_bounded`
+- **Proof:** [README.md](../notes/phase100/QuadraticSize/README.md) · [README.md](../notes/phase100/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 100
+- **Improves:** [GF-717](#gf-717)
+
+<a id="gf-725"></a>
+
+### GF-725 · Base height for unsteered mixed traces of norm −1 units
+
+**Evidence:** Lean · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For each target with NormNegOneUnitData there is a natural K such that for every integer N ≥ 2 one integer base b with 2 ≤ b ≤ 2^(KN²) gives extreme discrepancy D_N(x;b) > 3/4 − 13/(16N). The explicit constants for √2 and the golden ratio are 13 and 12 respectively.
+
+**Scope.** Kernel-verified. H-46 through H-48 use an unsteered construction. The margin is below three quarters. This height estimate is not asserted for the strict three-quarter construction.
+
+- **Lean:** [`unsteered_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L361) · [`sqrt_two_unsteered_three_quarters_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L371) · [`phi_unsteered_three_quarters_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L383)
+- **Fully qualified:** `NormalityChecker.Phase100QuadraticSize.NormNegOneUnitData.unsteered_bounded`, `NormalityChecker.Phase100QuadraticSize.sqrt_two_unsteered_three_quarters_bounded`, `NormalityChecker.Phase100QuadraticSize.phi_unsteered_three_quarters_bounded`
+- **Proof:** [README.md](../notes/phase100/QuadraticSize/README.md) · [README.md](../notes/phase100/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 100
+- **Uses:** [GF-718](#gf-718)
 
 ## Counterexamples and impossibility results
 

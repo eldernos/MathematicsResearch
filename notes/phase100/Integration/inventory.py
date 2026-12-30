@@ -1,8 +1,10 @@
 """Compare immutable Git trees for Phase 100. Run from the repository root with Python 3.11+."""
 import argparse
 from collections import Counter
+import csv
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 import tomllib
 
@@ -85,6 +87,45 @@ def difference(base, target):
                 changed_result_statuses=sorted(k for k in old if old[k]["status"] != new[k]["status"]))
 
 
+def check_opening(data):
+    """Reconstruct each published baseline record from the immutable dispatch."""
+    summary, results, _, benchmarks = data
+    here = Path(__file__).resolve().parent
+    baseline = json.loads((here / "baseline-fingerprints.json").read_bytes())
+    if summary["commit"] != baseline["dispatch_commit"] or summary["tree"] != baseline["dispatch_tree"]:
+        raise ValueError("baseline pin mismatch")
+    graph = git("rev-parse", DISPATCH_100 + ":notes/phase38/representation-graph.json")
+    if hashlib.sha256(subprocess.check_output(["git", "cat-file", "blob", graph])).hexdigest() != baseline["representation_graph_sha256"]:
+        raise ValueError("representation graph changed")
+    if record_hashes(results) != baseline["result_fingerprints"]:
+        raise ValueError("dispatch result fingerprints differ")
+    with (here / "baseline-blurbs.tsv").open(encoding="utf-8", newline="") as stream:
+        rows = indexed(list(csv.DictReader(stream, delimiter="\t")))
+    if rows.keys() != results.keys():
+        raise ValueError("blurb roster mismatch")
+    for key, row in rows.items():
+        text = results[key]["blurb"]
+        if (row["status"] != results[key]["status"] or row["blurb"] != text
+                or row["sha256"] != hashlib.sha256(text.encode()).hexdigest()):
+            raise ValueError(f"incorrect baseline blurb for {key}")
+    sets = json.loads((here / "baseline-benchmarks.json").read_bytes())
+    if {k: row for group in sets.values() for k, row in group.items()} != benchmarks:
+        raise ValueError("dispatch benchmark snapshot differs")
+
+
+def record_hashes(records):
+    return {k: hashlib.sha256(json.dumps(row, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+            for k, row in records.items()}
+
+
+def exceptions(old, new):
+    before, after = record_hashes(old), record_hashes(new)
+    return {k: dict(before=before[k], after=after[k],
+                    fields=sorted(f for f in old[k].keys() | new[k].keys()
+                                  if old[k].get(f) != new[k].get(f)))
+            for k in old if before[k] != after[k]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", help="also compare this descendant of dispatch")
@@ -98,6 +139,7 @@ def main():
         raise ValueError("dispatch count mismatch")
     if b99[1:] != c[1:]:
         raise ValueError("dispatch changed results, barriers or benchmark records")
+    check_opening(c)
     out = dict(main=a[0], phase89=b89[0], phase90=b90[0], phase91=b91[0], phase92=b92[0], phase93=b93[0],
                phase94=b94[0], phase95=b95[0], phase96=b96[0], phase97=b97[0], phase98=b98[0], phase99=b99[0],
                dispatch=c[0], main_to_dispatch=difference(a, c), receipt99_to_dispatch=difference(b99, c))
@@ -107,6 +149,8 @@ def main():
             raise ValueError("candidate does not descend from dispatch")
         candidate = inventory(pin)
         out.update(candidate=candidate[0], dispatch_to_candidate=difference(c, candidate),
+                   result_exceptions=exceptions(c[1], candidate[1]),
+                   barrier_exceptions=exceptions(c[2], candidate[2]),
                    main_to_candidate=difference(a, candidate))
     print(json.dumps(out, indent=2, sort_keys=True))
 

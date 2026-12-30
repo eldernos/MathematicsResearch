@@ -29,7 +29,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 11 | 16 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 3 | 35 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 167 | 22 | 21 | 124 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 170 | 25 | 21 | 124 | 0 |
 | [21 · Several bases and simultaneous digits](#several-bases) | 47 | 3 | 9 | 35 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 33 | 0 | 5 | 28 | 0 |
@@ -984,6 +984,9 @@ A rational approximation can determine many digits and still say little about th
 | [GF-719](results.md#gf-719) | Lean 4 conjugate-Laurent opposite-norm and norm-minus-two autocorrelation identities for √34 and √3 | Lean | every prefix, eventually |
 | [GF-720](results.md#gf-720) | Opposite-norm search-free quartic steering and norm-minus-two one-sided star discrepancy above three quarters | Written proof | every prefix, eventually, limit law |
 | [GF-721](results.md#gf-721) | Classification of short quadratic trace autocorrelations, √7 local conic obstruction, and reciprocal four-term 3/4 ceiling | Written proof | every prefix, eventually |
+| [GF-723](results.md#gf-723) | Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes | Lean | every prefix |
+| [GF-724](results.md#gf-724) | Base height for strict half star discrepancy of real quadratic irrationals | Lean | every prefix |
+| [GF-725](results.md#gf-725) | Base height for unsteered mixed traces of norm −1 units | Lean | every prefix |
 
 <a id="several-bases"></a>
 

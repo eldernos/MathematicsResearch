@@ -13533,3 +13533,70 @@ inputs = []
 input_sources = []
 formalizes = ["GF-674", "GF-684", "GF-694", "GF-704"]
 depends_on = ["GF-712"]
+
+[[result]]
+id = "GF-723"
+title = "Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes"
+blurb = "For √34 or √3 and each N ≥ 5, some integer base gives extreme discrepancy above 3/4 + 1/(8N). A rational element of norm −1 or −2 suffices for the same conclusion throughout a real quadratic field, for irrational targets."
+topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = [
+  "NormalityChecker.Phase100Steering.oppositeNorm_strict",
+  "NormalityChecker.Phase100Steering.normNegTwo_strict",
+  "NormalityChecker.Phase100Steering.sqrt34_strict",
+  "NormalityChecker.Phase100Steering.sqrt34_strict_three",
+  "NormalityChecker.Phase100Steering.sqrt3_strict",
+  "NormalityChecker.Phase100Steering.quadratic_strict_of_norm_neg_one",
+  "NormalityChecker.Phase100Steering.quadratic_strict_of_norm_neg_two",
+  "NormalityChecker.Phase100Steering.sqrt_strict_of_norm_neg_one",
+  "NormalityChecker.Phase100Steering.sqrt_strict_of_norm_neg_two",
+]
+statement = "For every integer N ≥ 5, there is an integer b ≥ 2 giving extreme discrepancy D_N(x;b) > 3/4 + 1/(8N) for x = √34 or √3, separately. More generally take Ax = m + n√D, with integer m, nonzero integer n, integer A ≥ 1, and nonsquare integer D ≥ 2. It suffices that a² − Dc² = −d² or −2d² for integers a and c and a positive integer d. At the level of compatible quadratic unit and order data, either opposite norms or norm −2 data and irrationality suffice."
+scope = "Kernel-verified. H-34 through H-42 discharge the signed quartic steering premise by qualitative recurrence and supply the coordinate and square-root cases. The two √34 witnesses yield the same conclusion. No search ceiling, star bound or fixed-base assertion follows."
+proof = ["notes/phase100/SteeringClosure/README.md", "notes/phase100/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+improves = ["GF-719"]
+depends_on = ["GF-718"]
+
+[[result]]
+id = "GF-724"
+title = "Base height for strict half star discrepancy of real quadratic irrationals"
+blurb = "For each real quadratic irrational, a base with at most KN(⌈log₂(N + 1)⌉ + 1) + 1 bits gives star discrepancy above 1/2 for every N ≥ 3. One can take K = 24 for √2 and K = 60 for the golden ratio."
+topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = [
+  "NormalityChecker.Phase100QuadraticSize.quadratic_irrational_strict_half_bounded",
+  "NormalityChecker.Phase100QuadraticSize.sqrt_two_strict_half_bounded",
+  "NormalityChecker.Phase100QuadraticSize.phi_strict_half_bounded",
+]
+statement = "For each irrational real root x of Ax² + Bx + C = 0 with integer coefficients and A ≥ 1, there exists a natural K such that for every integer N ≥ 3, writing L = ⌈log₂(N + 1)⌉, some integer 2 ≤ b ≤ 2^(KN(L + 1)) gives star discrepancy greater than (⌊N/2⌋ + 1)/N − 1/(4N) and greater than 1/2. For √2 and the golden ratio one may use K = 24 and 60 respectively."
+scope = "Kernel-verified. H-43 through H-45 bind the height and discrepancy to one base. The exponent bounds the numerical base via a power of two. The base may vary with N and the estimate does not bound bit operations."
+proof = ["notes/phase100/QuadraticSize/README.md", "notes/phase100/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+improves = ["GF-717"]
+
+[[result]]
+id = "GF-725"
+title = "Base height for unsteered mixed traces of norm −1 units"
+blurb = "With compatible norm −1 unit data, each N ≥ 2 admits a base at most 2 raised to KN² giving extreme discrepancy above 3/4 − 13/(16N). One may take K = 13 for √2 and K = 12 for the golden ratio."
+topic = "classical"
+group = "denominators"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = [
+  "NormalityChecker.Phase100QuadraticSize.NormNegOneUnitData.unsteered_bounded",
+  "NormalityChecker.Phase100QuadraticSize.sqrt_two_unsteered_three_quarters_bounded",
+  "NormalityChecker.Phase100QuadraticSize.phi_unsteered_three_quarters_bounded",
+]
+statement = "For each target with NormNegOneUnitData there is a natural K such that for every integer N ≥ 2 one integer base b with 2 ≤ b ≤ 2^(KN²) gives extreme discrepancy D_N(x;b) > 3/4 − 13/(16N). The explicit constants for √2 and the golden ratio are 13 and 12 respectively."
+scope = "Kernel-verified. H-46 through H-48 use an unsteered construction. The margin is below three quarters. This height estimate is not asserted for the strict three-quarter construction."
+proof = ["notes/phase100/QuadraticSize/README.md", "notes/phase100/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+depends_on = ["GF-718"]

@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2649 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2670 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -8314,6 +8314,41 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`PellOstrowski.pell_doubling_max_dwell_three`](../NormalityChecker/PellOstrowskiOrbit.lean#L1595) [GF-68](results.md#gf-68) [GF-73](results.md#gf-73) | **Track E3 max dwell bound:** for any `k = k_Pell(M) ≥ 2`, the doubling orbit can remain at `k` for at most `3` consecutive steps (i.e. |
 | [`PellOstrowski.pell_doubling_unbounded_jump_from_one`](../NormalityChecker/PellOstrowskiOrbit.lean#L1685) [GF-68](results.md#gf-68) | **Unbounded upward jumps exclusively from `k_Pell = 1`:** for every `k' ≥ 1`, there exists `M > 0` with `k_Pell(M) = 1` and `k_Pell(2M) = k'`. |
 | [`PellOstrowski.pell_orbit_jump_sixty_four`](../NormalityChecker/PellOstrowskiOrbit.lean#L1792) [GF-68](results.md#gf-68) | Concrete doubling jump directly on the `2^n` orbit: `2^6 = 64 = P₁ + P₃ + 2 P₅` (`k_Pell = 1`) jumps to `2^7 = 128 = 2 P₅ + P₆` (`k_Pell = 5`). |
+
+### Phase100QuadraticSize
+
+[`NormalityChecker/Phase100QuadraticSize.lean`](../NormalityChecker/Phase100QuadraticSize.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase100QuadraticSize.d0_height`](../NormalityChecker/Phase100QuadraticSize.lean#L76) | Height of the very witness returned by D0, including its two rounded scales. |
+| [`Phase100QuadraticSize.QuadraticUnitData.strict_half_of_budget`](../NormalityChecker/Phase100QuadraticSize.lean#L149) | A fixed dyadic budget for the two rounded trace thresholds suffices for every N. |
+| [`Phase100QuadraticSize.QuadraticUnitData.strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L183) |  |
+| [`Phase100QuadraticSize.quadratic_irrational_strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L194) [GF-724](results.md#gf-724) | Both roots and arbitrary positive leading coefficients are allowed. |
+| [`Phase100QuadraticSize.sqrt_two_strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L208) [GF-724](results.md#gf-724) |  |
+| [`Phase100QuadraticSize.phi_strict_half_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L234) [GF-724](results.md#gf-724) |  |
+| [`Phase100QuadraticSize.NormNegOneUnitData.bounded_index`](../NormalityChecker/Phase100QuadraticSize.lean#L279) | An odd index with both the Phase 99 hit condition and an explicit power cap. |
+| [`Phase100QuadraticSize.NormNegOneUnitData.unsteered_of_budget`](../NormalityChecker/Phase100QuadraticSize.lean#L311) |  |
+| [`Phase100QuadraticSize.NormNegOneUnitData.unsteered_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L361) [GF-725](results.md#gf-725) |  |
+| [`Phase100QuadraticSize.sqrt_two_unsteered_three_quarters_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L371) [GF-725](results.md#gf-725) |  |
+| [`Phase100QuadraticSize.phi_unsteered_three_quarters_bounded`](../NormalityChecker/Phase100QuadraticSize.lean#L383) [GF-725](results.md#gf-725) |  |
+
+### Phase100SteeringClosure
+
+[`NormalityChecker/Phase100SteeringClosure.lean`](../NormalityChecker/Phase100SteeringClosure.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase100Steering.oppositeNorm_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L35) [GF-723](results.md#gf-723) | The opposite-norm polynomial has negative fourth central coefficient. |
+| [`Phase100Steering.normNegTwo_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L45) [GF-723](results.md#gf-723) | The norm −2 autocorrelation has positive fourth central coefficient. |
+| [`Phase100Steering.sqrt34_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L61) [GF-723](results.md#gf-723) | The element 3 + √34 has norm −25. |
+| [`Phase100Steering.sqrt34_strict_three`](../NormalityChecker/Phase100SteeringClosure.lean#L66) [GF-723](results.md#gf-723) | A second proof for √34 using 5 + √34 of norm −9. |
+| [`Phase100Steering.sqrt3_strict`](../NormalityChecker/Phase100SteeringClosure.lean#L71) [GF-723](results.md#gf-723) | The element 1 + √3 has norm −2. |
+| [`Phase100Steering.exists_sqrt_order`](../NormalityChecker/Phase100SteeringClosure.lean#L84) | Construct compatible unit and order data, retaining the generator for norm witnesses. |
+| [`Phase100Steering.quadratic_strict_of_norm_neg_one`](../NormalityChecker/Phase100SteeringClosure.lean#L145) [GF-723](results.md#gf-723) | Rational norm −1, with both the target and the norm witness in explicit coordinates. |
+| [`Phase100Steering.quadratic_strict_of_norm_neg_two`](../NormalityChecker/Phase100SteeringClosure.lean#L210) [GF-723](results.md#gf-723) | Rational norm −2, with no separate assumption about the autocorrelation coefficients. |
+| [`Phase100Steering.sqrt_strict_of_norm_neg_one`](../NormalityChecker/Phase100SteeringClosure.lean#L223) [GF-723](results.md#gf-723) | Square-root specialization of the rational norm −1 criterion. |
+| [`Phase100Steering.sqrt_strict_of_norm_neg_two`](../NormalityChecker/Phase100SteeringClosure.lean#L230) [GF-723](results.md#gf-723) | Square-root specialization of the rational norm −2 criterion. |
 
 ### Phase54ArithmeticCertificates
 

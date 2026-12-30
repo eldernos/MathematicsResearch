@@ -2405,3 +2405,15 @@ folders = ["notes/phase99", "reviews/phase99"]
 receipts = ["reviews/phase99/Verification.md"]
 lean_modules = ["Phase99StrictHalf", "Phase99WeylSteering", "Phase99MixedTraces", "Phase99OppositeNorms", "Phase99PrintClosure"]
 results = ["GF-717", "GF-718", "GF-719", "GF-720", "GF-721", "GF-722"]
+
+[[phase]]
+key = "phase-100"
+kind = "phase"
+number = 100
+title = "Phase 100"
+headline = "Quadratic norm criteria remove steering premises for √34 and √3. Explicit base heights for strict half and unsteered mixed traces accompany a 48-headline replay, the remaining 97 historical evidence decisions and a retrospective."
+review = "review/phases/100.html"
+folders = ["notes/phase100", "reviews/phase100"]
+receipts = ["reviews/phase100/A-review.md", "reviews/phase100/C1-review.md"]
+lean_modules = ["Phase100SteeringClosure", "Phase100QuadraticSize"]
+results = ["GF-723", "GF-724", "GF-725"]

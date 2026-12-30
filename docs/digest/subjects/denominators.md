@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-167 registered results: Kernel-verified 22, Lean-supported paper proof 21, Paper proof 124. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+170 registered results: Kernel-verified 25, Lean-supported paper proof 21, Paper proof 124. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1343,3 +1343,27 @@ A norm-(-1) unit is unnecessary: rational norm-(-1) fields admit search-free O(N
 Short conjugate autocorrelations require rational field norm −1 (two terms) or −2 (three contiguous zero-first-lag terms), excluding Q(√7) mod 7, while reciprocal four-term and extended paired/decoupled families stay capped at 3/4.
 
 **Paper proof** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-721) · proof: [phase99/TraceClassification](../../../notes/phase99/TraceClassification/README.md), [reviews/phase99/D0-blind.md](../../../reviews/phase99/D0-blind.md), [reviews/phase99/D-review.md](../../../reviews/phase99/D-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md)
+
+<a id="gf-723"></a>
+
+### GF-723 · Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes
+
+For √34 or √3 and each N ≥ 5, some integer base gives extreme discrepancy above 3/4 + 1/(8N). A rational element of norm −1 or −2 suffices for the same conclusion throughout a real quadratic field, for irrational targets.
+
+**Kernel-verified** · [Phase 100](../phases-3.md#phase-100) · [statement, scope and proofs](../id/gf-701-725.md#gf-723) · proof: [phase100/SteeringClosure](../../../notes/phase100/SteeringClosure/README.md), [phase100/OwnerReplay](../../../notes/phase100/OwnerReplay/README.md) · benchmark: [BC-02 √3](../../constants/bc-02.md)
+
+<a id="gf-724"></a>
+
+### GF-724 · Base height for strict half star discrepancy of real quadratic irrationals
+
+For each real quadratic irrational, a base with at most KN(⌈log₂(N + 1)⌉ + 1) + 1 bits gives star discrepancy above 1/2 for every N ≥ 3. One can take K = 24 for √2 and K = 60 for the golden ratio.
+
+**Kernel-verified** · [Phase 100](../phases-3.md#phase-100) · [statement, scope and proofs](../id/gf-701-725.md#gf-724) · proof: [phase100/QuadraticSize](../../../notes/phase100/QuadraticSize/README.md), [phase100/OwnerReplay](../../../notes/phase100/OwnerReplay/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-725"></a>
+
+### GF-725 · Base height for unsteered mixed traces of norm −1 units
+
+With compatible norm −1 unit data, each N ≥ 2 admits a base at most 2 raised to KN² giving extreme discrepancy above 3/4 − 13/(16N). One may take K = 13 for √2 and K = 12 for the golden ratio.
+
+**Kernel-verified** · [Phase 100](../phases-3.md#phase-100) · [statement, scope and proofs](../id/gf-701-725.md#gf-725) · proof: [phase100/QuadraticSize](../../../notes/phase100/QuadraticSize/README.md), [phase100/OwnerReplay](../../../notes/phase100/OwnerReplay/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)

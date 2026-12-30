@@ -275,4 +275,16 @@ Algebraic trace geometry and formal closure (1,026 statements, 384 barriers, 7,5
 - [GF-721](id/gf-701-725.md#gf-721) · Classification of short quadratic trace autocorrelations, √7 local conic obstruction, and reciprocal four-term 3/4 ceiling · *Paper proof* — Short conjugate autocorrelations require rational field norm −1 (two terms) or −2 (three contiguous zero-first-lag terms), excluding Q(√7) mod 7, while reciprocal four-term and extended paired/decoupled families stay capped at 3/4.
 - [GF-722](id/gf-701-725.md#gf-722) · Printed-core Lean 4 closure for base ranges, countable lists, concrete literal machine, bit caps, repeated trials, and owner replay · *Kernel-verified* — Lean 4 closes printed consecutive base-range and description-cost bridges (countable predetermined lists, concrete literal machine, bit-cap dichotomy, repeated-trial bounds) with a single-command 37-headline owner replay and 10 negative controls.
 
+<a id="phase-100"></a>
+
+## Phase 100
+
+Quadratic norm criteria remove steering premises for √34 and √3. Explicit base heights for strict half and unsteered mixed traces accompany a 48-headline replay, the remaining 97 historical evidence decisions and a retrospective.
+
+3 registered results first proved here:
+
+- [GF-723](id/gf-701-725.md#gf-723) · Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes · *Kernel-verified* — For √34 or √3 and each N ≥ 5, some integer base gives extreme discrepancy above 3/4 + 1/(8N). A rational element of norm −1 or −2 suffices for the same conclusion throughout a real quadratic field, for irrational targets.
+- [GF-724](id/gf-701-725.md#gf-724) · Base height for strict half star discrepancy of real quadratic irrationals · *Kernel-verified* — For each real quadratic irrational, a base with at most KN(⌈log₂(N + 1)⌉ + 1) + 1 bits gives star discrepancy above 1/2 for every N ≥ 3. One can take K = 24 for √2 and K = 60 for the golden ratio.
+- [GF-725](id/gf-701-725.md#gf-725) · Base height for unsteered mixed traces of norm −1 units · *Kernel-verified* — With compatible norm −1 unit data, each N ≥ 2 admits a base at most 2 raised to KN² giving extreme discrepancy above 3/4 − 13/(16N). One may take K = 13 for √2 and K = 12 for the golden ratio.
+
 Part 3 of 3 · [previous part](phases-2.md) · parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md)

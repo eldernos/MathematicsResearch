@@ -22,7 +22,7 @@ MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
-MANIFEST_SHA = "64913fcca37a623f52fc20b4a48d8b2ed81adc4c7ddbfe4497a8f159a137ca60"
+MANIFEST_SHA = "87e137daa62cef9369a5d1fff997fc4a1893c6791b0df264c4ee24b15c10ee53"
 CONSUMER_SHA = "43ac6fd0b525afc245bd5287fe12ff2cf3b5fe9d8c56ba57b0c1d94a5ed2c316"
 HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 49)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
@@ -216,6 +216,7 @@ axiom fake_ax : False
 theorem tainted : False := fake_ax
 run_cmd OwnerReplay.audit "fixture" `tainted
 """,
+        "steering-horizon": in_claim("H-38", "5 ≤ N → ", ""),
         "norm-sign": in_claim("H-39", "= -(d ^ 2)", "= d ^ 2"),
         "one-sided-vs-circular": in_claim("H-36", "radixDiscrepancy", "starDiscrepancy"),
         "num-vs-bit-cap": in_claim("H-44", "b ≤ 2 ^ (24 * N * (Nat.clog 2 (N + 1) + 1))",

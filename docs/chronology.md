@@ -106,6 +106,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 97](#phase-97) |  | 9 | 2 |
 | [Phase 98](#phase-98) |  | 5 | 5 |
 | [Phase 99](#phase-99) |  | 6 | 5 |
+| [Phase 100](#phase-100) |  | 3 | 2 |
 
 <a id="checkpoint-1"></a>
 
@@ -1285,3 +1286,15 @@ Algebraic trace geometry and formal closure (1,026 statements, 384 barriers, 7,5
 **Results:** [GF-717](results.md#gf-717) · [GF-718](results.md#gf-718) · [GF-719](results.md#gf-719) · [GF-720](results.md#gf-720) · [GF-721](results.md#gf-721) · [GF-722](results.md#gf-722)
 
 **Lean modules first added:** [Phase99StrictHalf](../NormalityChecker/Phase99StrictHalf.lean) · [Phase99WeylSteering](../NormalityChecker/Phase99WeylSteering.lean) · [Phase99MixedTraces](../NormalityChecker/Phase99MixedTraces.lean) · [Phase99OppositeNorms](../NormalityChecker/Phase99OppositeNorms.lean) · [Phase99PrintClosure](../NormalityChecker/Phase99PrintClosure.lean)
+
+<a id="phase-100"></a>
+
+## Phase 100
+
+Quadratic norm criteria remove steering premises for √34 and √3. Explicit base heights for strict half and unsteered mixed traces accompany a 48-headline replay, the remaining 97 historical evidence decisions and a retrospective.
+
+[notes/phase100](../notes/phase100) · [reviews/phase100](../reviews/phase100) · [receipt A-review.md](../reviews/phase100/A-review.md) · [receipt C1-review.md](../reviews/phase100/C1-review.md)
+
+**Results:** [GF-723](results.md#gf-723) · [GF-724](results.md#gf-724) · [GF-725](results.md#gf-725)
+
+**Lean modules first added:** [Phase100SteeringClosure](../NormalityChecker/Phase100SteeringClosure.lean) · [Phase100QuadraticSize](../NormalityChecker/Phase100QuadraticSize.lean)

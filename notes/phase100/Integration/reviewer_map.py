@@ -66,18 +66,26 @@ def render(base, pin):
     for name in sorted(declarations.keys() - existing):
         d = declarations[name]
         pages["lean-" + d["module"].split(".")[-1] + ".md"].append("- " + lean(name))
-    index = ["# Reviewer map", "", f"Base `{base}`", "", f"Research tip `{pin}`", "",
+    receipt_only = git("diff", "--name-only", pin + "^", pin) == "reviews/phase100/Verification.md"
+    proof = git("rev-parse", pin + "^") if receipt_only else pin
+    role = "Receipt R" if receipt_only else "Research tip"
+    counts = git("rev-list", "--left-right", "--count", base + "..." + pin).split()
+    index = ["# Reviewer map", "", f"Base `{base}`", "", f"{role} `{pin}`", "",
+             f"Commits unique to the base and tip respectively: {counts[0]} and {counts[1]}.",
+             f"Changed paths between the two trees: {len(git('diff', '--name-only', base, pin).splitlines())}.", "",
              f"{len(added)} added results and {len(declarations.keys() - existing)} added public theorems and lemmas.",
              "Source links need network access. Each link names the exact revision used here.", "",
              "## Reproduce the checks", "", "Use a full-history clone with the release tags and pinned Lean toolchain.", "",
-             "```sh", f"git switch --detach {pin}", "python3 scripts/lean_units.py check",
+             "```sh", f"git switch --detach {proof}", "python3 scripts/lean_units.py check",
              "VERIFY_JOBS=6 bash scripts/verify.sh --tier full --no-cache",
+             f"bash scripts/owner_replay.sh --expected-rev {proof} --run-negative-fixtures",
              "python3 -B -m unittest discover -s scripts -p 'test_*.py'", "```", "",
              "For exact verification pins, use the linked phase receipts.", "", "## Results by phase", ""]
     for group in ("phase-", "lean-"):
         if group == "lean-":
             index.extend(["", "## New Lean declarations by module", ""])
-        for filename in sorted(k for k in pages if k.startswith(group)):
+        order = (lambda name: int(Path(name).stem[6:])) if group == "phase-" else str
+        for filename in sorted((k for k in pages if k.startswith(group)), key=order):
             label = filename[len(group):-3]
             item = f"- [{label}]({quote(filename)})"
             receipt = f"reviews/phase{label}/Verification.md"

@@ -37,7 +37,7 @@ To repeat a run using a separately obtained successful report, pass its path to 
 
 The trusted inputs include the operating system, Git, Python, Lean, Lake, `leanchecker`, and the toolchain and dependency binaries. The project-module replay relies on that dependency environment. The digest and pin checks detect input drift. Readers still need to check that the shared definitions describe the intended mathematics and that the complete prose claims follow from the formal statements and any written deductions. The comparator checks identity, so it can reject a differently formulated claim even when that claim is mathematically true.
 
-Track E adjudicated all 97 remaining historical pre-Phase-93 mixed rows. Its classes were 8 retained, 1 retained with wording repair (CC-35), 56 downgraded to paper and 32 downgraded to paper with wording repair. The cumulative queue of 225 closes with 33 retained, 192 downgraded with Lean links preserved, and zero unassessed historical mixed rows, pending Track I registry application at the time of this bundle’s preparation. Paper-only records, held claims and the paper portions of mixed records remain outside the kernel replay. The changing-base and machine-model results supply no fixed-base irrationality or normality proof for classical constants and no universal-machine or bit-time proof. Cross-model review and kernel verification have distinct roles from independent human peer review. [Track E ledger](../Coverage/README.md)
+Track E adjudicated all 97 remaining historical pre-Phase-93 mixed rows. Its classes were 7 retained, 2 retained with wording repairs (CC-35 and GF-199), 55 downgraded to paper and 33 downgraded to paper with wording repair. The cumulative queue of 225 closes with 33 retained, 192 downgraded with Lean links preserved, and zero unassessed historical mixed rows. Paper-only records, held claims and the paper portions of mixed records remain outside the kernel replay. The changing-base and machine-model results supply no fixed-base irrationality or normality proof for classical constants and no universal-machine or bit-time proof. Cross-model review and kernel verification have distinct roles from independent human peer review. [Track E ledger](../Coverage/README.md)
 
 ## Phase 99 to Phase 100 ID map
 
@@ -105,10 +105,11 @@ H-36 through H-38 establish the strict bounds for the two roots from the horizon
 
 ## Negative controls
 
-The optional fixture run requires rejection of all 15 mutations with their expected diagnostics. It retains the Phase 99 controls `inequality`, `hypothesis`, `clock`, `quantifiers`, `surrogate`, `axiom`, `promotion`, `omission`, `swap` and `stale-pin`.
+The optional fixture run requires rejection of all 16 fixture groups with their expected diagnostics. It retains the Phase 99 controls `inequality`, `hypothesis`, `clock`, `quantifiers`, `surrogate`, `axiom`, `promotion`, `omission`, `swap` and `stale-pin`.
 
 | New control | Rejected mutation |
 | --- | --- |
+| `steering-horizon` | H-38 drops the hypothesis *N* ≥ 5 for √3. |
 | `norm-sign` | H-39 takes a positive instead of negative norm witness. |
 | `one-sided-vs-circular` | H-36 tests star instead of extreme discrepancy. |
 | `num-vs-bit-cap` | H-44 changes a numerical upper bound into a bound on bit length. |

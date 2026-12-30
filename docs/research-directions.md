@@ -1,4 +1,14 @@
-# Research directions after Phase 99
+# Research directions after Phase 100
+
+[Results](../notes/phase100/Results.md) · [One hundred phases](retrospective/retrospective-100.md) · [Replay](../notes/phase100/OwnerReplay/README.md) · [Audit decisions](../notes/phase100/Coverage/ChangeLedger.md)
+
+The new [norm criteria](../notes/phase100/SteeringClosure/README.md) give a strict extreme-discrepancy margin for √34 and √3. The [size estimates](../notes/phase100/QuadraticSize/README.md) place an explicit ceiling on the base in two other constructions. They leave a concrete question. Can a comparable bound be proved for the same base that gives the strict three-quarter margin? A qualitative recurrence theorem does not estimate its first return.
+
+Two distinctions matter for future work. A changing-base result gives no digit frequency at a fixed base, and an upper bound on the number of bits in a witness gives no algorithm for finding it in that many steps. For fixed-base normality and nonnormality, a useful new input would have to control one orbit across arbitrarily long prefixes. For quantitative distribution and limitations, one can ask which height bounds survive a restriction on the trace family, and which obstructions apply to all constructions.
+
+The historical mixed-evidence audit now covers all 225 entries. Of those, 33 have a formal core followed by a short deduction and 192 require substantial written arguments. No benchmark mathematical status changed.
+
+## Earlier directions after Phase 99
 
 **[Phase 100 dispatch](phase100-dispatch.md)** · Complete the steering proofs, assemble two private flagship articles, verify statement correspondence and public replay, finish the historical evidence audit and prepare a retrospective. This is a freeze decision. Publication remains a separate owner-directed step after Phase 100.
 
