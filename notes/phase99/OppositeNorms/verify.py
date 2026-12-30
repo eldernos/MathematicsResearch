@@ -8,10 +8,12 @@ Independently checks:
       recurrences and direct dyadic isqrt orbit bracketing (measuring both D_N and D_N^*)
   [4] C0-blind reconciliation: minimal denominator d = 3, search-free quartic steering (N = 5..9),
       unsteered q = 1 concentration, and negative non-monic -sqrt(34)/2
-  [5] C1-blind star-discrepancy challenge (-S_r vs +S_r), negative non-monic Q(sqrt(3)) sources,
-      rational norm-(-2) denominator witness Q(sqrt(219)) (d = 25), and GF-697 s4 slot bijection
-  [6] Seven fail-closed negative controls (time-4 sign, time-4 scale, unmatched norms, wrong parity,
-      inadequate frequency m, conjugating without reversing Y, reversing Y without conjugating)
+  [5] C1-blind star-discrepancy challenge (-S_r vs +S_r) on horizons 5,6,7,8,9,12,16,24,32,
+      negative non-monic Q(sqrt(3)) sources, rational norm-(-2) denominator witness Q(sqrt(219))
+      (d = 25), and GF-697 s4 slot bijection with four synthetic requests at N = 5..8
+  [6] Seven fail-closed negative controls (time-4 sign with |12| and opposite side, time-4 scale,
+      unmatched norms, odd-parity guard r_must_be_odd, inadequate frequency m, conjugating without
+      reversing Y, reversing Y without conjugating). Stdout is UTF-8 with LF line endings.
 """
 
 import ast
@@ -21,6 +23,11 @@ from hashlib import sha256
 from math import comb, gcd, isqrt
 from pathlib import Path
 import sys
+
+
+def emit(line=""):
+    sys.stdout.buffer.write((str(line) + "\n").encode("utf-8"))
+    sys.stdout.buffer.flush()
 
 
 class Failure(Exception):
@@ -260,11 +267,14 @@ def stage1_norm_hierarchy():
     require(q_norm(3, u3) == 1 and q_norm(3, t3) == -2, "sqrt3_unit_and_norm_minus2")
     require(q_mul(3, t3, t3) == (4, 2), "pi3_sq_eq_2u")
 
-    # Tier 3b: Q(sqrt(219)) has no rational norm -1, no integral norm +-1 or +-2 (< u219),
-    # yet t = (13 + sqrt(219))/5 has rational field norm -2 (d = 25 clears 1, t, h).
+    # Tier 3b: Q(sqrt(219)) has no rational norm -1 and no integral norm -1 or +-2.
+    # Norm +1 occurs: 1 and 74 + 5*sqrt(219) both satisfy  a^2 - 219 b^2 = 1.
+    # The rational witness t = (13 + sqrt(219))/5 has field norm -2 (d = 25 clears 1, t, h).
     require(219 % 4 == 3 and 219 % 3 == 0, "219_mod_12")
     u219 = (74, 5)
+    require(q_norm(219, (1, 0)) == 1, "one_norm_1")
     require(q_norm(219, u219) == 1, "u219_norm_1")
+    require(74 * 74 - 219 * 5 * 5 == 1, "u219_norm_explicit")
     for b in range(1, 5):
         for delta in (-2, -1, 1, 2):
             val = 219 * b * b + delta
@@ -283,7 +293,7 @@ def stage1_norm_hierarchy():
             require((a * a + r * r) % 7 != 0 or (a == 0 and r == 0), "sqrt7_no_norm_minus1")
             require((a * a + 2 * r * r) % 7 != 0 or (a == 0 and r == 0), "sqrt7_no_norm_minus2")
 
-    print("[1] NORM_HIERARCHY_OK tiers=4 D_checked=2,34,3,219,7 u34=35+6s34 u3=2+s3 u219=74+5s219")
+    emit("[1] NORM_HIERARCHY_OK tiers=4 D_checked=2,34,3,219,7 u34=35+6s34 u3=2+s3 u219=74+5s219")
 
 
 # Stage [2]: Formal Laurent constant terms, search-free quartic R(X), and C1 autocorrelation.
@@ -408,7 +418,7 @@ def stage2_formal_identities():
         else:
             require(e_min == 2 and c_lead == (comb(4 * q_idx, 2 * q_idx + 1) * comb(2 * q_idx, q_idx), 0), "c1b_r0")
 
-    print("[2] FORMAL_IDENTITIES_OK c0_time4=-7500,-972 search_free_R0=0 c1_time4=+12,+4687500 c1_lead_pos=True")
+    emit("[2] FORMAL_IDENTITIES_OK c0_time4=-7500,-972 search_free_R0=0 c1_time4=+12,+4687500 c1_lead_pos=True")
 
 
 # Stage [3]: Recompute all 30 original examples by Lucas recurrences & direct dyadic orbit bracketing.
@@ -417,8 +427,8 @@ ORIGINAL_HORIZONS = (5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 21, 24, 25, 32)
 
 def stage3_recompute_30():
     digest = sha256()
-    print("[3] RECOMPUTED_30_ORIGINAL_EXAMPLES")
-    print("D N q k bits hits D_N_ppm D_N_star_ppm")
+    emit("[3] RECOMPUTED_30_ORIGINAL_EXAMPLES")
+    emit("D N q k bits hits D_N_ppm D_N_star_ppm")
 
     # 15 examples for D = 34: alpha = 3 + sqrt(34), d = 5, u = 35 + 6*sqrt(34).
     u34, alpha34 = (35, 6), (3, 1)
@@ -449,7 +459,7 @@ def stage3_recompute_30():
         require(star_num[1] * 4 < 3 * n * sc, f"d34_star_below_three_quarters:{n}")
         if n == 8:
             require(star_num[1] * 2 < n * sc, "d34_N8_star_below_half")
-        print(f"34 {n} {q} {k} {b.bit_length()} {hits} {ppm_str(ext_num, n * sc)} {ppm_str(star_num, n * sc)}")
+        emit(f"34 {n} {q} {k} {b.bit_length()} {hits} {ppm_str(ext_num, n * sc)} {ppm_str(star_num, n * sc)}")
 
     # 15 examples for D = 3: t = 1 + sqrt(3), h = u = 2 + sqrt(3), d = 1.
     u3, t3 = (2, 1), (1, 1)
@@ -484,9 +494,30 @@ def stage3_recompute_30():
         # Both D_N and D_N^* strictly exceed 3/4 + 3/(16N) > 3/4 + 1/(8N)!
         require(star_num[0] * 16 * n > (12 * n + 3) * n * sc, f"d3_star_bound:{n}")
         require(ext_num[0] >= star_num[0], f"d3_ext_ge_star:{n}")
-        print(f"3 {n} {q} {k} {b.bit_length()} {hits} {ppm_str(ext_num, n * sc)} {ppm_str(star_num, n * sc)}")
+        # Opposite conjugate x = -sqrt(3): same |12| steering lands on the terminal arc.
+        rows_neg, sc_neg, ext_neg, star_neg = orbit_enclosure(0, -1, 3, 1, b, n)
+        for i in range(n):
+            if i % 4 != 0 or i == 4:
+                require(classify_arc(rows_neg[i], sc_neg, 16 * n if i == 4 else 32 * n) == "-", f"d3_neg_not_terminal_arc:{n}:{i}")
+        require(star_neg[0] * 16 * n > (12 * n + 3) * n * sc_neg, f"d3_neg_star_bound:{n}")
+        require(ext_neg[0] >= star_neg[0], f"d3_neg_ext_ge_star:{n}")
+        emit(f"3 {n} {q} {k} {b.bit_length()} {hits} {ppm_str(ext_num, n * sc)} {ppm_str(star_num, n * sc)}")
 
-    print(f"[3] DIGEST_30_FLOORS sha256={digest.hexdigest()}")
+    # M1 size guard on the retained sqrt(3) certificate: H = 22, B = 12, A = 1, q = 47, N = 5.
+    # k = 10 exceeds 10^5 but fails the guard and misses the star threshold; k = 33 is retained.
+    n_m1, q_m1, H_m1, B_m1 = 5, 47, 22, 12
+    guard_m1 = 32 * n_m1 * B_m1 * ((q_m1 * H_m1) ** n_m1)
+    require(pair_seq(4, 2, 4, 10) - 1 <= guard_m1, "m1_k10_fails_size_guard")
+    require(pair_seq(4, 2, 4, 33) - 1 > guard_m1, "m1_k33_meets_size_guard")
+    b_k10 = 47 * (
+        pair_seq(4, 2, 4, 10)
+        + trace_elem_unit_pow(3, (1, 1), (2, 1), 10 * (n_m1 + 1))
+        + pair_seq(4, 2, 4, 10 * (2 * n_m1 + 1) + 1)
+    )
+    _, sc_k10, _, star_k10 = orbit_enclosure(0, 1, 3, 1, b_k10, n_m1)
+    require(star_k10[1] * 16 * n_m1 <= (12 * n_m1 + 3) * n_m1 * sc_k10, "m1_k10_star_miss")
+
+    emit(f"[3] DIGEST_30_FLOORS sha256={digest.hexdigest()}")
 
 
 # Stage [4]: C0-blind reconciliation (minimal d=3, search-free quartic steering, unsteered q=1, non-monic).
@@ -551,8 +582,8 @@ def stage4_c0_blind_reconciliation():
         _, sc, ext_num, _ = orbit_enclosure(0, -1, 34, 2, b_nm, n)
         require(ext_num[0] * 8 * n > (6 * n + 1) * n * sc, f"c0_nonmonic:{n}")
 
-    print("[4] C0_BLIND_D3_OK " + " ".join(d3_summaries))
-    print("[4] C0_SEARCH_FREE_OK " + " ".join(sf_summaries))
+    emit("[4] C0_BLIND_D3_OK " + " ".join(d3_summaries))
+    emit("[4] C0_SEARCH_FREE_OK " + " ".join(sf_summaries))
 
 
 # Stage [5]: C1-blind star-discrepancy challenge, rational norm -2 (D=219), and GF-697 s4 schedule.
@@ -562,8 +593,8 @@ def s_odd_sqrt3(r):
 
 
 def stage5_c1_blind_and_extensions():
-    # 5a. C1-blind coupled -S_r star-discrepancy verification across N in (5,6,7,8,9,12,16,24,32),
-    # plus +S_r contrast at N = 16.
+    # 5a. C1-blind coupled -S_r star-discrepancy verification on the checked horizons
+    # N in {5, 6, 7, 8, 9, 12, 16, 24, 32}, plus +S_r contrast at N = 16.
     c1b_summaries = []
     for n in (5, 6, 7, 8, 9, 12, 16, 24, 32):
         q = steer_quartic(0, 1, 3, 1, 12, 32 * n, "init")
@@ -632,7 +663,8 @@ def stage5_c1_blind_and_extensions():
         ceil_sqrt = isqrt(n - 1) + 1
         slot = 2 * u_req * (1 << ceil_sqrt)
         require(slot >= 4 * u_req and slot % 2 == 0, "gf697_slot_rule")
-        # Use distinct large active targets t_u = b_N - 1 > slot.
+        # Four synthetic slot requests for N = 5,6,7,8: artificial targets t_N = 2^(20+N) - 1,
+        # not the emitted discrepancy bases b_N.
         t_target = (1 << (20 + n)) - 1
         require(2 * t_target > slot, "gf697_active_condition")
         requests.append((slot, t_target))
@@ -672,27 +704,41 @@ def stage5_c1_blind_and_extensions():
         require(pi_fwd(s_slot) == t_targ + 1 and pi_inv(t_targ + 1) == s_slot, "gf697_active_hit")
         require(pi_inv(t_targ + 1) <= 2 * t_targ, "gf697_linear_inv_bound")
 
-    print("[5] C1_BLIND_STAR_OK " + " ".join(c1b_summaries))
-    print("[5] EXTENSIONS_OK neg_nonmonic=4 D219_denom25=ok gf697_slots=5..8_checked_256")
+    emit("[5] C1_BLIND_STAR_OK " + " ".join(c1b_summaries))
+    emit("[5] EXTENSIONS_OK neg_nonmonic=4 D219_denom25=ok gf697_slots=5..8_checked_256")
 
 
 # Stage [6]: Seven explicit fail-closed negative controls.
 def stage6_negative_controls():
     u34, u3 = (35, 6), (2, 1)
 
-    # Control 1: Wrong time-4 sign (reusing C0's negative -7500 / 'term' side on sqrt(3) instead of +12).
-    def bad_time4_sign():
-        n = 5
-        q_bad = steer_quartic(0, 1, 3, 1, 7500, 32 * n, "term")
-        k = 35
-        b = q_bad * (
+    # Control 1: Wrong time-4 sign. Keep magnitude |12| and the same C1 base formula on sqrt(3);
+    # switch only the steering side. Terminal steering yields q = 75 and fails the one-sided
+    # initial-arc test, while q = 47 on the initial arc passes.
+    def c1_sqrt3_base(q, n):
+        bound = 2 * (32 * n * 12 * ((22 * q) ** n))
+        k = 1
+        while pair_seq(4, 2, 4, k) <= bound:
+            k += 1
+        return q * (
             pair_seq(4, 2, 4, k)
             + trace_elem_unit_pow(3, (1, 1), u3, k * (n + 1))
             + pair_seq(4, 2, 4, k * (2 * n + 1) + 1)
         )
+
+    def time4_initial_mark(q, n):
+        b = c1_sqrt3_base(q, n)
         rows, sc, _, _ = orbit_enclosure(0, 1, 3, 1, b, n)
-        mark4 = classify_arc(rows[4], sc, 16 * n)
-        require(mark4 in ("+", "-"), "wrong_time4_sign")
+        return classify_arc(rows[4], sc, 16 * n)
+
+    def bad_time4_sign():
+        n = 5
+        q_init = steer_quartic(0, 1, 3, 1, 12, 32 * n, "init")
+        q_term = steer_quartic(0, 1, 3, 1, 12, 32 * n, "term")
+        require(q_init == 47, "time4_init_q47")
+        require(q_term == 75, "time4_term_q75")
+        require(time4_initial_mark(q_init, n) == "+", "time4_init_passes")
+        require(time4_initial_mark(q_term, n) == "+", "wrong_time4_sign")
 
     reject("wrong_time4_sign", bad_time4_sign)
 
@@ -721,19 +767,20 @@ def stage6_negative_controls():
 
     reject("unmatched_norms", bad_unmatched_norms)
 
-    # Control 4: Wrong parity (even r = 2 in C1-blind w^r substitution loses odd-exponent sign flip,
-    # making [Z^0] at i = 2 positive instead of zero and missing the i = 2 arc).
+    # Control 4: Wrong parity. The odd-mode evaluator must reject even r.
+    # Removing the parity guard lets s_odd_sqrt3(2) return, so Stage 6 then accepts bad input.
     def bad_wrong_parity():
-        n, r_even, m_odd = 6, 2, 9
-        # At even r = 2, w^r = u^1 has norm +1, so replacing S_r by (1+sqrt(3)) u + (1-sqrt(3)) u^-1 = S_3
-        # does NOT match (\sqrt{2}(w^r - w^-r)); evaluating the actual even-power substitution w^2 = u
-        # in (W_1 + W_1^-1)(W_2 + W_2^-1) + 2(W_1 + W_1^-1) is purely symmetric (BA-381) with c_{2,0} > 0!
-        b_sym = pair_seq(4, 2, 4, (m_odd + 1)) + pair_seq(4, 2, 4, (m_odd - 1)) + 2 * pair_seq(4, 2, 4, 10)
-        rows, sc, _, _ = orbit_enclosure(0, 1, 3, 1, b_sym, n)
-        mark2 = classify_arc(rows[2], sc, 32 * n)
-        require(mark2 in ("+", "-"), "wrong_parity")
+        require(s_odd_sqrt3(1) == 2, "odd_neighbor_1")
+        require(s_odd_sqrt3(3) == 10, "odd_neighbor_3")
+        s_odd_sqrt3(2)
 
-    reject("wrong_parity", bad_wrong_parity)
+    reject("r_must_be_odd", bad_wrong_parity)
+
+    # Separately labelled even-power symmetric surrogate (BA-381); not the parity-guard control.
+    n_sym, m_sym = 6, 9
+    b_sym = pair_seq(4, 2, 4, (m_sym + 1)) + pair_seq(4, 2, 4, (m_sym - 1)) + 2 * pair_seq(4, 2, 4, 10)
+    rows_sym, sc_sym, _, _ = orbit_enclosure(0, 1, 3, 1, b_sym, n_sym)
+    require(classify_arc(rows_sym[2], sc_sym, 32 * n_sym) not in ("+", "-"), "symmetric_even_power_example")
 
     # Control 5: Inadequate frequency m < N (m = 6 at N = 8 in C0 aliases at i = 7 and misses arc).
     def bad_inadequate_frequency():
@@ -742,8 +789,12 @@ def stage6_negative_controls():
         cur = {0: (1, 0)}
         for _ in range(7):
             cur = laurent_mul(34, cur, p_alias)
-        # At i = 7, m = 6: 6 steps of +-1 and 1 step of +-6 gives 7 * (a^6 + \bar a^6) != 0 (plus 3*7?... = 21? Wait: C(7,1)=7!).
-        require(cur.get(0, (0, 0)) != (0, 0), "expected_alias_nonzero")
+        # At i = 7, m = 6: two resonant arrangements with seven placements each and factor d = 3
+        # contribute 21(a^6 + \bar a^6). For a = 5 + sqrt(34) this equals 33901518.
+        alias_c0 = cur.get(0, (0, 0))
+        require(alias_c0 != (0, 0), "expected_alias_nonzero")
+        a6 = q_pow(34, (5, 1), 6)
+        require(alias_c0 == (21 * 2 * a6[0], 0) and 21 * 2 * a6[0] == 33901518, "alias_resonant_coefficient")
         b = trace_elem_unit_pow(34, (5, 1), u34, k) + 3 * pair_seq(70, 2, 70, k * m_small)
         rows, sc, _, _ = orbit_enclosure(0, 1, 34, 1, b, n)
         mark7 = classify_arc(rows[7], sc, 32 * n)
@@ -769,7 +820,7 @@ def stage6_negative_controls():
 
     reject("reverse_without_conjugate", bad_reverse_without_conjugate)
 
-    print("[6] NEGATIVE_CONTROLS_OK rejected=7/7 (sign,scale,norm_mismatch,parity,m_lt_N,conj_no_rev,rev_no_conj)")
+    emit("[6] NEGATIVE_CONTROLS_OK rejected=7/7 (sign,scale,norm_mismatch,parity,m_lt_N,conj_no_rev,rev_no_conj)")
 
 
 def main():
@@ -781,7 +832,7 @@ def main():
     stage4_c0_blind_reconciliation()
     stage5_c1_blind_and_extensions()
     stage6_negative_controls()
-    print("ALL_PHASE99_OPPOSITE_NORMS_CHECKS_PASSED")
+    emit("ALL_PHASE99_OPPOSITE_NORMS_CHECKS_PASSED")
 
 
 if __name__ == "__main__":
