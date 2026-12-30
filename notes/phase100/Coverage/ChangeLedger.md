@@ -1043,3 +1043,9 @@ The [integration review](../../../reviews/phase100/E-integration.md) identified 
 
 * BA-28 now gives the hypotheses of [Gram determinant positivity](../../../NormalityChecker/ToeplitzDeterminants.lean#L1701), including nonzero frequency, base at least two and positive sample size. At zero frequency the matrix of ones has rank at most one.
 * BA-83 now requires a sign-symmetric subadditive cost and pairwise separation, as in [the packing argument](../../../NormalityChecker/RepresentationSynthesis.lean#L194). There is at most one exception for each of the two costs in GF-199. The statement does not identify their exceptional sets.
+
+## Follow-up to the integrated review
+
+The [recheck](../../../reviews/phase100/E-recheck.md) confirmed the 97 decisions and identified two further wording changes. LS-35 now distinguishes countably many stages from the cardinality of the extension. The title now says “countable-stage (exp, ln)-closed extensions”. For GF-684, one of the 24 previously retained records, the Phase 99 countable intersection was already recorded under inputs. Its scope now attributes the intersection to GF-722 and leaves the short deductions in part (3) on paper. The historical comparison of the opening files with the earlier snapshot is unchanged.
+
+These two fields are part of the approved projection. Separate negative controls reverse each correction and mutate each of the two additional benchmark rosters. Integrated mode compares the complete open-problem and occurrence TOML objects with the dispatch baseline.

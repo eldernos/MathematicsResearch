@@ -41,7 +41,7 @@ REPO = THIS_FILE.parents[3]
 OPENING_REV = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
 # The ledger fixes both the edits and their explanations. Pin the whole UTF-8
 # file so a changed After value cannot authorize its own matching TOML change.
-LEDGER_SHA256 = "98ac837cecae96e782cab7da363f80aaaae0be6918bf0c3dd849de21537e9ac4"
+LEDGER_SHA256 = "88d4c12aa25e9d2ba93dbe43a27bfaa8d32a4991e36aad3217691f9e76897045"
 
 EXPECTED_OPENING_TOTAL = 1026
 EXPECTED_OPENING_STATUS_COUNTS = {
@@ -360,7 +360,13 @@ def load_opening_bundle() -> dict:
     return bundle
 
 
+def compare_fixed_roster(path: str, actual: dict) -> None:
+    require(actual == load_toml_bytes(git_show(path)), path + " differs from the opening roster")
+
+
 def load_live_bundle() -> dict:
+    for path in ("docs/benchmarks/open-problems.toml", "docs/benchmarks/occurrence-benchmarks.toml"):
+        compare_fixed_roster(path, tomllib.loads(REPO.joinpath(path).read_text(encoding="utf-8")))
     records, locators = load_live_registry()
     return {
         "registry": records,
@@ -737,6 +743,15 @@ def apply_projection(opening: dict, parsed: dict[str, dict], repair_pack: dict) 
                     projected_records[rid].get(field) == opening["registry"][rid].get(field),
                     rid + ": unedited field changed: " + field,
                 )
+
+    # Follow-up corrections from the independent integrated review.
+    for rid, field, before, after in (
+        ('LS-35', 'title', 'Real-closed and countable (exp, ln)-closed extensions', 'Real-closed and countable-stage (exp, ln)-closed extensions'),
+        ('GF-684', 'scope', 'in part (3) and countable-collection intersection remain on paper.', 'in part (3) remain on paper. Phase99PrintClosure proves the countable intersection for predetermined lists (GF-722).'),
+    ):
+        text = projected_records[rid][field]
+        require(text.count(before) == 1, rid + " follow-up phrase mismatch")
+        projected_records[rid][field] = text.replace(before, after)
 
     classical = copy.deepcopy(opening["classical"])
     families = copy.deepcopy(opening["families"])
@@ -1215,6 +1230,20 @@ def run_self_tests(ctx: dict) -> list[str]:
     bad["registry"]["GF-112"]["lean"].reverse()
     require(detect_mode(bad, opening) == "integrated", "automatic mode ignored changed links")
     results.append("PASS control_30_opening_link_drift")
+    for key, field in (
+        ("LS-35", "title"),
+        ("GF-684", "scope"),
+    ):
+        bad = copy.deepcopy(live_proj)
+        bad["registry"][key][field] = opening["registry"][key][field]
+        expect_fail(results, "control_reverted_" + key, lambda: run_integrated_mode(ctx, bad),
+                    "integrated field mismatch on " + key + "." + field)
+    for path, kind in (("docs/benchmarks/open-problems.toml", "problem"),
+                       ("docs/benchmarks/occurrence-benchmarks.toml", "occurrence")):
+        mutated = load_toml_bytes(git_show(path))
+        mutated[kind][0]["status"] = "changed"
+        expect_fail(results, "control_changed_" + kind, lambda: compare_fixed_roster(path, mutated),
+                    path + " differs from the opening roster")
     return results
 
 
@@ -1340,7 +1369,7 @@ def main(argv: list[str] | None = None) -> int:
         run_integrated_mode(ctx, live)
 
     self_test_lines = run_self_tests(ctx)
-    require(len(self_test_lines) == 30, "expected 30 self-tests, got " + str(len(self_test_lines)))
+    require(len(self_test_lines) == 34, "expected 34 self-tests, got " + str(len(self_test_lines)))
 
     if args.self_test:
         print("PHASE 100 TRACK E COVERAGE SELF-TESTS")

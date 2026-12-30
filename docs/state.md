@@ -1968,7 +1968,7 @@ For any lists of real translations and bounded integer patterns, one partition a
 - [LS-38](results.md#ls-38) One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward (Written proof · Phase 83)
 - [LS-37](results.md#ls-37) Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S') (Written proof · Phase 83)
 - [LS-36](results.md#ls-36) Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness (Written proof · Phase 83)
-- [LS-35](results.md#ls-35) Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination (Written proof · Phase 83)
+- [LS-35](results.md#ls-35) Real-closed and countable-stage (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination (Written proof · Phase 83)
 - [LS-34](results.md#ls-34) Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition (Written proof · Phase 83)
 - [LS-33](results.md#ls-33) Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1: scalar equivalences, joint lattice classification, and exclusion of ln 2 (Written proof · Phase 83)
 - [LS-32](results.md#ls-32) Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S') (Written proof · Phase 82)

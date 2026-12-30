@@ -1,5 +1,8 @@
 # Phase 100 · Integration of the historical evidence audit
 
+> **Version note.** The receipts below describe the original integration input. After the [independent recheck](E-recheck.md), the closing comparison also checks the two atlas qualifications, LS-35’s title, GF-684’s scope and all four rosters. The [integrated reference output](../../notes/phase100/Coverage/expected.txt) is 23,850 bytes, SHA-256 `30ed8e4e2802ca53bb88054f36cca065535434e66f991980415599a98e6c6eef`. The 34-control self-test is 1,328 bytes, SHA-256 `540b2d633969d78177d97c37cc509d7ece998bc057f39a2227eee6bb2389ed52`. Each pair of isolated Python runs matched with and without optimization.
+
+
 The [corrected ledger](../../notes/phase100/Coverage/ChangeLedger.md) accounts for all 97 remaining historical mixed records. The 1,026 historical results now comprise 183 kernel-verified, 33 Lean-supported paper proofs, 787 paper proofs and 23 computations. New Phase 100 registrations are counted separately.
 
 ## Comparison with the proposal

@@ -1,5 +1,5 @@
 PHASE 100 TRACK E TWO-READER HISTORICAL LEAN+PAPER REMAINDER ADJUDICATION
-APPROVED_LEDGER_SHA256=98ac837cecae96e782cab7da363f80aaaae0be6918bf0c3dd849de21537e9ac4
+APPROVED_LEDGER_SHA256=88d4c12aa25e9d2ba93dbe43a27bfaa8d32a4991e36aad3217691f9e76897045
 OPENING_BASELINE=e974bf7a27416ba63e4e3ad98462f9352af0c045
 MODE=integrated
 OPENING_REGISTRY_TOTAL=1026
@@ -22,8 +22,8 @@ OPENING_SOURCE_FINGERPRINTS_LF_SHA256:
   notes/phase99/Coverage/ChangeLedger.md=4308afcf4e61aec5
 LIVE_DECLARATIONS_JSON=89e89eea5fffeb8a
 COVERAGE_FINGERPRINTS_LF_SHA256:
-  notes/phase100/Coverage/README.md=e2266ff6bfe2ee16
-  notes/phase100/Coverage/ChangeLedger.md=98ac837cecae96e7
+  notes/phase100/Coverage/README.md=3917150145692e0c
+  notes/phase100/Coverage/ChangeLedger.md=88d4c12aa25e9d2b
 TWO_READER_VOTE_MATRIX_97:
   AGREEMENTS_TOTAL=63
   DIFFERENCES_TOTAL=34
@@ -183,5 +183,9 @@ MUTATION_SELF_TESTS:
   PASS control_28_lost_link
   PASS control_29_changed_companion
   PASS control_30_opening_link_drift
-SELF_TESTS_PASSED=30
+  PASS control_reverted_LS-35
+  PASS control_reverted_GF-684
+  PASS control_changed_problem
+  PASS control_changed_occurrence
+SELF_TESTS_PASSED=34
 STATUS=OK
