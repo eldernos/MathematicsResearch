@@ -413,8 +413,12 @@ class DesignSystemTests(unittest.TestCase):
             route = directory + name
             self.assertEqual((self.out / route).read_bytes(), (portal.ROOT / "docs" / route).read_bytes(), route)
             self.assertIn(f'href="../{route}"', self.pages["history/index.html"])
+        retrospective = self.pages[directory + "index.html"]
         for name in editions[1:]:
-            self.assertIn(f'href="{name}"', self.pages[directory + "index.html"])
+            self.assertIn(f'href="{name}"', retrospective)
+        self.assertRegex(retrospective, r'companion Lean module <a href="[^"]+/Phase89SparseDistance\.lean" '
+                                       r'rel="noopener noreferrer">Phase89SparseDistance\.lean</a>')
+        self.assertIn("<strong><code>BC-16</code> · <em>e</em></strong>", retrospective)
 
     def test_stylesheet_is_privacy_conscious_and_accessible(self):
         css = research_site.STYLE

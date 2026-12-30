@@ -336,14 +336,14 @@ def render_inline(text: str) -> str:
             extra = ' rel="noopener noreferrer"'
         return stash(f'<a href="{html.escape(href, quote=True)}"{extra}>{label_html}</a>')
 
-    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, s)
+    s = re.sub(r"\[([^\[\]]+)\]\(([^)]+)\)", repl_link, s)
 
     for tag in ("sub", "sup"):
         s = re.sub(rf"<{tag}>", lambda _m, t=tag: stash(f"<{t}>"), s)
         s = re.sub(rf"</{tag}>", lambda _m, t=tag: stash(f"</{t}>"), s)
 
     s = html.escape(s, quote=False)
-    s = re.sub(r"\*\*((?:(?!\*\*).)+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*\*(.+?)\*\*(?!\*)", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
 
     for _ in range(3):
@@ -1701,7 +1701,7 @@ def run_checks() -> list[str]:
         item["slug"]: item
         for item in json.loads((ROOT / "assets" / "figures" / "figures.json").read_text(encoding="utf-8"))
     }
-    for m in re.finditer(r"(!?)\[([^\]]+)\]\(([^)]+)\)", md_text):
+    for m in re.finditer(r"(!?)\[([^\[\]]+)\]\(([^)]+)\)", md_text):
         is_img, _label, href = m.group(1), m.group(2), m.group(3)
         if href.startswith("#"):
             if href[1:] not in heading_ids:
