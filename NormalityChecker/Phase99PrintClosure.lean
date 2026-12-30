@@ -24,8 +24,8 @@ printed consecutive-base, order-free trial-index, and abstract description-cost 
      (`L / log 2`, `binaryRateA ε = bernoulliRateI ε / log 2`) equivalences when `0 < L`.
    - Printed integer-frequency Fourier tail `fourierTail μ H = sup_{|h| ≥ H, h ≠ 0} ‖μ̂(h)‖`,
      logical equivalences with pointwise subexponential (`∀ A > 0`) and one-constant (`∃ A > 0`)
-     decay, printed-notation two-sided consecutive-bases laws (subexponential, polynomial, and
-     zero-hypothesis Lebesgue on `[0, 1)`), one-constant positive lower-rate corollary, Phase 97
+     decay, printed-notation two-sided consecutive-base laws under subexponential decay and for Lebesgue
+     measure on `[0, 1)`, and the polynomial countable-list law (see `Phase98Headlines.ae_polyDecay_twoSided_laws` for polynomial single-list and consecutive-base passage), one-constant positive lower-rate corollary, Phase 97
      shifted-blocks `s ≤ r` start-index necessity control (`r = s - 1` violates the `b^s` nonzero
      frequency floor), and strict quartic relative-entropy lower bound
      `2 * ε^2 + (4 / 9) * ε^4 ≤ bernoulliRateI ε` (`2 * ε^2 < bernoulliRateI ε`,
