@@ -1280,7 +1280,7 @@ Formal foundations and arithmetic synchronization (1,020 statements, 382 barrier
 
 Algebraic trace geometry and formal closure (1,026 statements, 384 barriers, 7,586 Lean 4 theorems across 486 modules): Lean 4 proofs of strict half discrepancy for every real quadratic irrational, qualitative Weyl steering and strict 3/4 mixed traces, opposite-norm √34 and norm-(-2) √3 extensions, printed-core range/list/machine/bit-cap bridges, single-command owner replay, 128-row two-reader audit, and five private manuscript rehearsals.
 
-[notes/phase99](../notes/phase99) · [reviews/phase99](../reviews/phase99)
+[notes/phase99](../notes/phase99) · [reviews/phase99](../reviews/phase99) · [receipt Verification.md](../reviews/phase99/Verification.md)
 
 **Results:** [GF-717](results.md#gf-717) · [GF-718](results.md#gf-718) · [GF-719](results.md#gf-719) · [GF-720](results.md#gf-720) · [GF-721](results.md#gf-721) · [GF-722](results.md#gf-722)
 
