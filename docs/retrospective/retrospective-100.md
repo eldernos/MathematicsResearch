@@ -363,7 +363,7 @@ bash scripts/owner_replay.sh --expected-rev "$REV" --run-negative-fixtures
 
 ---
 
-## 9. Complete Phase-to-Topic Navigation Index (Phases 1–100)
+## 9. Complete Phase-to-Topic Navigation Index (Phases 1-100)
 
 The table below is derived programmatically from [docs/data/phases.toml](../data/phases.toml) (Phase 99 closing / Phase 100 opening baseline `e974bf7a`) plus a separately dated Phase 100 snapshot entry. Historical gaps and structural conventions are recorded honestly rather than smoothed over:
 

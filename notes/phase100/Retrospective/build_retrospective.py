@@ -39,8 +39,8 @@ GITATTR_DOCS = ROOT / "docs" / "retrospective" / ".gitattributes"
 BASELINE_PIN_SHA = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
 # Dated Phase 100 wiring, replay manifest, and audit decisions.
 PHASE100_SNAPSHOT_SHA = "0bcb55957aae69603ea3903680ade8a6c4da7f21"
-# Immutable evidence targets for this edition.
-LINK_PIN_SHA = PHASE100_SNAPSHOT_SHA
+# Reachable pre-lock snapshot containing the repaired editions and their source evidence.
+LINK_PIN_SHA = "a1b40c4f3d9daa6019acaff8293712a232158dd2"
 REPO_URL = "https://github.com/eldernos/MathematicsResearch"
 WEIGHT_LIMIT = 512 * 1024
 
@@ -1148,6 +1148,7 @@ def build_html_document(
         '      <p class="editions"><span class="screen-editions">'
         '<a href="retrospective-100.md">Markdown source</a> · '
         '<a href="retrospective-100.pdf">Print PDF</a> · </span>'
+        f'<a href="{REPO_URL}/tree/{LINK_PIN_SHA}/docs/retrospective" rel="noopener noreferrer">Edition archive on GitHub</a> · '
         f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/Retrospective/README.md" rel="noopener noreferrer">Build &amp; verification guide</a>.</p>\n'
         "    </div>\n"
         "  </header>\n"
@@ -1611,6 +1612,22 @@ def check_phase100_snapshot(md_text: str) -> list[str]:
     return [f"Phase 100 snapshot is missing {snippet}." for snippet in expected if snippet not in md_text]
 
 
+def check_pinned_editions(md_bytes: bytes) -> list[str]:
+    paths = ("retrospective-100.md", "index.html", "retrospective-100.pdf")
+    targets = [f"docs/retrospective/{name}" for name in paths]
+    missing = [path for path in targets if not git_blob_exists(LINK_PIN_SHA, path)]
+    if missing:
+        return [f"Pinned edition is missing at {LINK_PIN_SHA[:8]}:{path}" for path in missing]
+    pinned_md, pinned_html, pinned_pdf = (git_read_blob(LINK_PIN_SHA, path) for path in targets)
+    if pinned_md != md_bytes:
+        return ["Pinned Markdown differs from the current retrospective source."]
+    for suffix, data in (("md", pinned_md), ("html", pinned_html)):
+        digest = hashlib.sha256(data).hexdigest()
+        if f"retrospective-{suffix}-sha256={digest}".encode("ascii") not in pinned_pdf:
+            return [f"Pinned PDF freshness stamp does not match the pinned {suffix} edition."]
+    return []
+
+
 def extract_pdf_streams_and_uris(pdf_bytes: bytes) -> tuple[list[bytes], list[str]]:
     streams: list[bytes] = []
     for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.DOTALL):
@@ -1679,6 +1696,7 @@ def run_checks() -> list[str]:
     # 3. Check the displayed inventories against their dated Git objects.
     problems.extend(check_scorecard(md_text))
     problems.extend(check_phase100_snapshot(md_text))
+    problems.extend(check_pinned_editions(md_bytes))
 
     # 4. Verify programmatic phase index matches docs/data/phases.toml + Phase 100.
     if BEGIN_PHASE_INDEX not in md_text or END_PHASE_INDEX not in md_text:
