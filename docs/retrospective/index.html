@@ -427,7 +427,7 @@ footer.site-footer {
   figure.retro-figure figcaption p.fig-title { margin: 0 0 3px; }
   ul.figure-meta { font-size: 8pt; line-height: 1.3; margin: 4px 0 10px; }
   a { color: var(--accent-strong); text-decoration: none; }
-  footer.site-footer { background: #ffffff; padding: 10px 0 0; font-size: 8pt; }
+  footer.site-footer { display: none; }
 }
   </style>
 </head>
@@ -476,12 +476,12 @@ footer.site-footer {
 <section id="1-the-original-question-and-a-five-minute-route" aria-labelledby="1-the-original-question-and-a-five-minute-route-h">
 <h2 id="1-the-original-question-and-a-five-minute-route-h">1. The Original Question and a Five-Minute Route</h2>
 <p>Pick a familiar irrational constant — ln 2, π, <em>e</em>, √2, the golden ratio φ = (1 + √5)/2, Euler's product <em>E</em><sub>2</sub> = ∏<sub><em>k</em>≥1</sub> (1 − 2<sup>−<em>k</em></sup>), or the Erdős–Borwein Lambert series <em>E</em>(2) = ∑<sub><em>n</em>≥1</sub> 1/(2<sup><em>n</em></sup> − 1) — and expand it in an integer base <em>b</em> ≥ 2. Does every digit occur with limiting frequency 1/<em>b</em>, and every length-<em>L</em> word with limiting frequency <em>b</em><sup>−<em>L</em></sup>? Émile Borel proved in 1909 that almost every real number is normal in every integer base, yet more than a century later no natural algebraic irrational (such as √2 or φ) and none of π, <em>e</em>, ln 2, or ζ(3) is known to be normal—or even to have asymptotic discrepancy strictly below 1—in a single fixed integer base.</p>
-<p>This repository began on 23 November 2026 with a single concrete experiment on the binary expansion of ln 2 = ∑<sub><em>n</em>≥1</sub> 1/(<em>n</em> 2<sup><em>n</em></sup>): could the reduced denominators of its shifted rational prefixes be kept small enough to drive a Stoneham-style normality certificate? Within the first checkpoint that question already yielded a sharp arithmetic fact—the odd-part denominators grow exponentially at exact rate log <em>Q</em><sub><em>n</em></sub>/<em>n</em> → 1, placing ln 2 far outside polynomial-denominator certificates—and over one hundred numbered research phases the programme expanded into a systematic study of <strong>when arithmetic structure forces normality, when it forces nonnormality, what digit distributions are attainable, and where proof methods provably stop</strong> (<a href="https://github.com/eldernos/MathematicsResearch/blob/0bcb55957aae69603ea3903680ade8a6c4da7f21/docs/research-objectives.md" rel="noopener noreferrer">Research objectives</a>).</p>
+<p>This repository began on 23 November 2026 with a single concrete experiment on the binary expansion of ln 2 = ∑<sub><em>n</em>≥1</sub> 1/(<em>n</em> 2<sup><em>n</em></sup>): could the reduced denominators of its shifted rational prefixes be kept small enough to drive a Stoneham-style normality certificate? Within the first checkpoint that question already yielded a sharp arithmetic fact—the odd-part denominators grow exponentially at exact rate log <em>Q</em><sub><em>n</em></sub>/<em>n</em> → 1, placing ln 2 far outside polynomial-denominator certificates—and across one hundred chronology slots the programme expanded into a systematic study of <strong>when arithmetic structure forces normality, when it forces nonnormality, what digit distributions are attainable, and where proof methods provably stop</strong> (<a href="https://github.com/eldernos/MathematicsResearch/blob/0bcb55957aae69603ea3903680ade8a6c4da7f21/docs/research-objectives.md" rel="noopener noreferrer">Research objectives</a>).</p>
 <h3 id="short-route-for-a-mathematician-opening-the-repository-for-the-first-time">Short route for a mathematician opening the repository for the first time</h3>
 <ul>
 <li><strong>Five minutes:</strong> Read the <a href="#2-one-page-scorecard">One-Page Scorecard</a> below, the <a href="#4-three-worked-examples-before-specialist-details">Three Worked Examples</a>, and the <a href="#6-named-constants-versus-constructed-witnesses-and-metric-laws">Named-Constant Table</a> to see exactly what is proved, what remains open, and what changing-base or metric theorems do <em>not</em> say about fixed bases.</li>
 <li><strong>Twenty minutes:</strong> Follow the <a href="#5-one-hundred-phases-across-eight-eras">Eight-Era Programme Arc</a> together with the <a href="#7-selected-original-project-figures">Selected Project Figures</a> and the <a href="#10-closing-assessment-and-future-research-lines">Closing Assessment</a>.</li>
-<li><strong>Independent verification:</strong> Jump directly to the <a href="#8-verified-core-proof-map-and-single-command-owner-replay">Verified-Core Proof Map and Owner Replay</a> to replay 37 selected Lean 4 propositions (<code>33</code> headlines <code>H-01</code>–<code>H-33</code>, <code>1</code> <code>LS-85</code> control <code>C-01</code>, and <code>3</code> counterexample/conditional controls <code>X-01</code>–<code>X-03</code>) and 122 project modules from one command on a clean Linux checkout, or browse the complete <a href="#9-complete-phase-to-topic-navigation-index-phases-1-100">Phase 1–100 Navigation Index</a>.</li>
+<li><strong>Independent verification:</strong> Open the <a href="#8-verified-core-proof-map-and-single-command-owner-replay">Verified-Core Proof Map and Owner Replay</a> for the Phase 100 replay selection of 48 headlines and four controls, the Phase 99 verification receipt, and the clean Linux replay command. The <a href="#9-complete-phase-to-topic-navigation-index-phases-1-100">Phase 1–100 Navigation Index</a> links the historical records.</li>
 </ul>
 <blockquote class="callout"><p><strong>Standing disclaimers.</strong> Finite digit, frequency, and discrepancy computations certify only their tested finite inputs and never establish asymptotic normality or nonnormality. Lean 4 kernel checking, automated audit scripts, and cross-model reviews are <strong>not</strong> independent human peer review. AI Track screening is <strong>not</strong> peer review. Conclusions resting on unrefereed external preprints are marked provisional and revisited if those preprints change.</p></blockquote>
 </section>
@@ -2076,7 +2076,7 @@ footer.site-footer {
 <defs><pattern id="fig08-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8a929b" stroke-width="1.4"/></pattern></defs>
 <rect width="740" height="476" rx="10" fill="#ffffff"/>
 <text x="24" y="34" font-size="18" fill="#1f2328" font-weight="600">Computational depth on one point and P versus NP base-search arrows</text>
-<text x="24" y="56" font-size="13.5" fill="#59636e">Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction vs. non-implications</text>
+<text x="24" y="56" font-size="13.5" fill="#59636e">Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction and an open converse</text>
 <rect x="553.3" y="64" width="162.7" height="22" rx="11" fill="#f6f8fa" stroke="#c7ccd1" stroke-width="1"/>
 <text x="634.65" y="79.5" font-size="12.5" fill="#59636e" text-anchor="middle">Theorem consequence</text>
 <rect x="24" y="98" width="12" height="10" rx="2" fill="#2a78d6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
@@ -2084,7 +2084,7 @@ footer.site-footer {
 <rect x="236" y="98" width="12" height="10" rx="2" fill="#1baf7a" stroke="none" stroke-width="1" fill-opacity="0.85"/>
 <text x="254" y="107" font-size="11" fill="#59636e">intermediate or zero rate</text>
 <rect x="424" y="98" width="12" height="10" rx="2" fill="#eb6834" stroke="none" stroke-width="1" fill-opacity="0.85"/>
-<text x="442" y="107" font-size="11" fill="#59636e">cap-fixed / unavailable / blocked arrow</text>
+<text x="442" y="107" font-size="11" fill="#59636e">cap-fixed / unavailable / open implication</text>
 <rect x="24" y="128" width="360" height="314" rx="6" fill="#f6f8fa" stroke="#e3e6ea" stroke-width="1"/>
 <text x="36" y="145" font-size="12.8" fill="#1f2328" font-weight="600">Same-point &amp; equal-cap rates (ε = 1/2)</text>
 <line x1="172" y1="158" x2="172" y2="400" stroke="#e3e6ea" stroke-width="0.8"/>
@@ -3062,7 +3062,7 @@ footer.site-footer {
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p><strong>One Hundred Phases in the Arithmetic of Normality</strong> · <span class="screen-editions"><a href="retrospective-100.md">Markdown source</a> · <a href="retrospective-100.pdf">Print PDF</a> · </span>Opening baseline: <code>e974bf7a27416ba63e4e3ad98462f9352af0c045</code> · Source snapshot: <code>0bcb55957aae69603ea3903680ade8a6c4da7f21</code> · Source SHA-256 prefix: <code>cf6a0c3a89f6</code> · Dated 30 December 2026.</p>
+      <p><strong>One Hundred Phases in the Arithmetic of Normality</strong> · <span class="screen-editions"><a href="retrospective-100.md">Markdown source</a> · <a href="retrospective-100.pdf">Print PDF</a> · </span>Opening baseline: <code>e974bf7a27416ba63e4e3ad98462f9352af0c045</code> · Source snapshot: <code>0bcb55957aae69603ea3903680ade8a6c4da7f21</code> · Source SHA-256 prefix: <code>ededf01616c7</code> · Dated 30 December 2026.</p>
       <p>Standing disclaimers: finite checks cover tested inputs only; Lean 4 kernel checking and cross-model review are not independent human peer review; AI Track screening is not peer review.</p>
     </div>
   </footer>

@@ -1100,7 +1100,7 @@ footer.site-footer {
   figure.retro-figure figcaption p.fig-title { margin: 0 0 3px; }
   ul.figure-meta { font-size: 8pt; line-height: 1.3; margin: 4px 0 10px; }
   a { color: var(--accent-strong); text-decoration: none; }
-  footer.site-footer { background: #ffffff; padding: 10px 0 0; font-size: 8pt; }
+  footer.site-footer { display: none; }
 }
 """.strip()
 

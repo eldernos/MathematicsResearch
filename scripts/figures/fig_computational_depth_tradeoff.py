@@ -101,7 +101,7 @@ def render(data, t):
     s = Svg(W, H, t, META["title"], META["alt"])
     s.heading(
         "Computational depth on one point and P versus NP base-search arrows",
-        "Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction vs. non-implications",
+        "Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction and an open converse",
     )
     s.badge("theorem", y=64)
 
@@ -112,7 +112,7 @@ def render(data, t):
     s.rect(236, ly - 10, 12, 10, fill=t.normal, opacity=0.85, rx=2)
     s.text(254, ly - 1, "intermediate or zero rate", size=11.0, fill=t.ink2)
     s.rect(424, ly - 10, 12, 10, fill=t.resonance, opacity=0.85, rx=2)
-    s.text(442, ly - 1, "cap-fixed / unavailable / blocked arrow", size=11.0, fill=t.ink2)
+    s.text(442, ly - 1, "cap-fixed / unavailable / open implication", size=11.0, fill=t.ink2)
 
     # ---------------- Left panel: Same-point & Equal-cap rates ----------------
     lx0, lx1 = 24, 384

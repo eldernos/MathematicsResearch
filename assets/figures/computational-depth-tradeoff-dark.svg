@@ -4,7 +4,7 @@
 <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#7d8590" stroke-width="1.4"/></pattern></defs>
 <rect width="740" height="476" rx="10" fill="#0d1117"/>
 <text x="24" y="34" font-size="18" fill="#f0f6fc" font-weight="600">Computational depth on one point and P versus NP base-search arrows</text>
-<text x="24" y="56" font-size="13.5" fill="#b7bdc8">Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction vs. non-implications</text>
+<text x="24" y="56" font-size="13.5" fill="#b7bdc8">Left: proved rates at ε = 1/2 separating clocks from caps · Right: conditional reduction and an open converse</text>
 <rect x="553.3" y="64" width="162.7" height="22" rx="11" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
 <text x="634.65" y="79.5" font-size="12.5" fill="#b7bdc8" text-anchor="middle">Theorem consequence</text>
 <rect x="24" y="98" width="12" height="10" rx="2" fill="#3987e5" stroke="none" stroke-width="1" fill-opacity="0.85"/>
@@ -12,7 +12,7 @@
 <rect x="236" y="98" width="12" height="10" rx="2" fill="#199e70" stroke="none" stroke-width="1" fill-opacity="0.85"/>
 <text x="254" y="107" font-size="11" fill="#b7bdc8">intermediate or zero rate</text>
 <rect x="424" y="98" width="12" height="10" rx="2" fill="#d95926" stroke="none" stroke-width="1" fill-opacity="0.85"/>
-<text x="442" y="107" font-size="11" fill="#b7bdc8">cap-fixed / unavailable / blocked arrow</text>
+<text x="442" y="107" font-size="11" fill="#b7bdc8">cap-fixed / unavailable / open implication</text>
 <rect x="24" y="128" width="360" height="314" rx="6" fill="#151b23" stroke="#262c36" stroke-width="1"/>
 <text x="36" y="145" font-size="12.8" fill="#f0f6fc" font-weight="600">Same-point &amp; equal-cap rates (ε = 1/2)</text>
 <line x1="172" y1="158" x2="172" y2="400" stroke="#262c36" stroke-width="0.8"/>
