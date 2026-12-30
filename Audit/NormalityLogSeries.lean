@@ -125,7 +125,12 @@ run_cmd do
     `NormalityChecker.Phase98HeadlineClosures,
     `NormalityChecker.Phase98QuadraticTrace,
     `NormalityChecker.Phase98UpperTaper,
-    `NormalityChecker.Phase98UpperTest]
+    `NormalityChecker.Phase98UpperTest,
+    `NormalityChecker.Phase99MixedTraces,
+    `NormalityChecker.Phase99OppositeNorms,
+    `NormalityChecker.Phase99PrintClosure,
+    `NormalityChecker.Phase99StrictHalf,
+    `NormalityChecker.Phase99WeylSteering]
   let mut checked : Nat := 0
   for m in modules do
     let some idx := env.getModuleIdx? m | throwError "Missing module {m}"

@@ -334,9 +334,9 @@ def literal := "import Invisible"
                 "Audit.lean:10:0: info: theorem_name: [propext,\n Classical.choice,\n Quot.sound]\n")
         with self.assertRaisesRegex(ValueError, "incomplete Phase"):
             runner.validate_axiom_output(full, mode="axioms-full")
-        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(132))
-        full += "Phases 73–98: 132 declarations including generated names.\n"
-        for invalid in (full.replace("Test15.", "Test14."), full.replace("98: 132", "98: 133")):
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(137))
+        full += "Phases 73–99: 137 declarations including generated names.\n"
+        for invalid in (full.replace("Test15.", "Test14."), full.replace("99: 137", "99: 138")):
             with self.assertRaisesRegex(ValueError, "incomplete Phase"):
                 runner.validate_axiom_output(invalid, mode="axioms-full")
         runner.validate_axiom_output(full, mode="axioms-full")

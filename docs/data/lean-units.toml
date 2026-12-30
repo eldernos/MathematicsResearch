@@ -145,6 +145,11 @@ modules = [
   "Phase98UpperTest",
   "Phase98HeadlineClosures",
   "Phase98QuadraticTrace",
+  "Phase99StrictHalf",
+  "Phase99WeylSteering",
+  "Phase99MixedTraces",
+  "Phase99OppositeNorms",
+  "Phase99PrintClosure",
 ]
 
 [[unit]]

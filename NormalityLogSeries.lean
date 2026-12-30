@@ -93,3 +93,8 @@ import NormalityChecker.Phase98HeadlineClosures
 import NormalityChecker.Phase98QuadraticTrace
 import NormalityChecker.Phase98UpperTaper
 import NormalityChecker.Phase98UpperTest
+import NormalityChecker.Phase99MixedTraces
+import NormalityChecker.Phase99OppositeNorms
+import NormalityChecker.Phase99PrintClosure
+import NormalityChecker.Phase99StrictHalf
+import NormalityChecker.Phase99WeylSteering

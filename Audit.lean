@@ -3223,7 +3223,12 @@ run_cmd do
     `NormalityChecker.Phase98BinomialTensor,
     `NormalityChecker.Phase98UpperTest,
     `NormalityChecker.Phase98HeadlineClosures,
-    `NormalityChecker.Phase98QuadraticTrace]
+    `NormalityChecker.Phase98QuadraticTrace,
+    `NormalityChecker.Phase99StrictHalf,
+    `NormalityChecker.Phase99WeylSteering,
+    `NormalityChecker.Phase99MixedTraces,
+    `NormalityChecker.Phase99OppositeNorms,
+    `NormalityChecker.Phase99PrintClosure]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
@@ -3235,7 +3240,7 @@ run_cmd do
         throwError "Unexpected dependency for {n}: {axs}"
     added := added + names.size
     logInfo m!"Checked {names.size} declarations in {m}."
-  logInfo m!"Phases 73–98: {added} declarations including generated names."
+  logInfo m!"Phases 73–99: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]
