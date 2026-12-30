@@ -27,8 +27,8 @@ META = {
         "`Phase97DepthBounds`). Right: exact direction of the `GF-705` two-gap conditional arrows "
         "(precision *N*(*N* − 1) + 5, strict *D*_*N* > 3/8 surrogate separating true > 1/2 from ≤ 1/4 "
         "with zero Diophantine separation, *N* + 2 prefix queries, and `Phase97Complexity` finite core) "
-        "contrasted with unsupported reverse arrows (`P ≠ NP` does not force hard base search, and "
-        "`GF-708` defeats √2 and φ below 1/2 in polynomial time). Both `P` vs. `NP` and existence of a "
+        "with the reverse existential implication still open. "
+        "`GF-708` defeats √2 and φ below 1/2 in polynomial time. Both `P` vs. `NP` and existence of a "
         "resistant polynomial-time approximable real remain Open."
     ),
     "alt": (
@@ -40,9 +40,8 @@ META = {
         "The right panel shows a directed logic diagram of the two-gap extreme-discrepancy search reduction "
         "at precision N(N-1)+5 and threshold 3/8: P = NP implies an (N+2)-query prefix search compiling into "
         "a fast reversible base order, while a polynomial-time real with infinitely many above-1/2 bases in "
-        "[2, 2^N] and positive exponential resistance at 1/4 implies P != NP; a crossed dashed arrow marks "
-        "that P != NP does not imply hard base search (quadratic irrationals are defeated in polynomial time) "
-        "and that P vs. NP remains open."
+        "[2, 2^N] and positive exponential resistance at 1/4 implies P != NP. The reverse existential implication "
+        "and P vs. NP remain open. GF-708 defeats sqrt(2) and phi in polynomial time."
     ),
     "provenance": "theorem",
     "results": ["GF-703", "GF-704", "GF-705", "GF-708"],
@@ -190,9 +189,9 @@ def render(data, t):
     s.text(bx + 10, 347, "poly-time x + i.o. >1/2 + liminf ln J/N > 0", size=9.3, fill=t.ink)
     s.text(bx + 10, 362, "⇒  P ≠ NP   (eventual ⇒ TFNP ≠ FP)", size=9.8, weight="600", fill=t.ink)
 
-    # Blocked reverse arrow box
+    # Open reverse implication
     s.rect(bx, 384, bw, 50, fill=t.surface, stroke=t.resonance, sw=1.5, rx=5)
-    s.text(bx + 10, 400, "NO reverse arrow: P ≠ NP  ⇏  hard search", size=10.0, weight="600", fill=t.resonance)
+    s.text(bx + 10, 400, "Reverse existential implication: OPEN", size=10.0, weight="600", fill=t.resonance)
     s.text(bx + 10, 415, "√2, φ defeated in poly-time (GF-708);", size=9.3, fill=t.ink2)
     s.text(bx + 10, 428, "advice, BPP, fixed-base normality separate", size=9.2, fill=t.muted)
 

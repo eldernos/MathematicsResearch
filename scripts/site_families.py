@@ -401,6 +401,9 @@ def history_page(results, base) -> dict:
             "headline, dates, commits, receipt and results.</p>\n"
             f'<p>{repo_link("docs/data/phases.toml", "Chronology data")} · '
             f'{repo_link("docs/chronology.md", "repository page")} · <a href="../about/index.html">About the project</a></p>'
+            '<p><a href="../retrospective/index.html">One Hundred Phases in the Arithmetic of Normality</a> '
+            '· <a href="../retrospective/retrospective-100.pdf">Print PDF</a> '
+            '· <a href="../retrospective/retrospective-100.md">Markdown source</a></p>'
             f'<ol class="timeline">{"".join(items)}</ol>')
     return {"history/index.html": page("History", body, depth=1, current="history",
                                        description="The research history: every checkpoint and phase with its results.",

@@ -406,6 +406,16 @@ class DesignSystemTests(unittest.TestCase):
             for frag in re.findall(r'href="#([^"]+)"', text):
                 self.assertIn(frag, ids, f"{rel}: missing #{frag}")
 
+    def test_retrospective_routes_serve_the_standalone_editions(self):
+        directory = "retrospective/"
+        editions = ("index.html", "retrospective-100.md", "retrospective-100.pdf")
+        for name in editions:
+            route = directory + name
+            self.assertEqual((self.out / route).read_bytes(), (portal.ROOT / "docs" / route).read_bytes(), route)
+            self.assertIn(f'href="../{route}"', self.pages["history/index.html"])
+        for name in editions[1:]:
+            self.assertIn(f'href="{name}"', self.pages[directory + "index.html"])
+
     def test_stylesheet_is_privacy_conscious_and_accessible(self):
         css = research_site.STYLE
         for needle in ("prefers-color-scheme:dark", ":focus-visible", "@media print", "max-width:40em", "overflow-x:auto"):

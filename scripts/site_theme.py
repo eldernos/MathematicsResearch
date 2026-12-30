@@ -221,7 +221,8 @@ LANDING = {"start": "start", "results": "results", "constants": "constants", "me
            "papers": "papers", "open": "open", "verify": "verification"}
 SITE_MAP = (
     ("Start", (("Where to begin", "start/index.html"), ("Eight digits", "learn/index.html"),
-               ("Glossary", "glossary/index.html"), ("About", "about/index.html"), ("History", "history/index.html"))),
+               ("Glossary", "glossary/index.html"), ("About", "about/index.html"), ("History", "history/index.html"),
+               ("Retrospective", "retrospective/index.html"))),
     ("Results", (("Results", "results/index.html"), ("Catalogue", "catalogue/index.html"),
                  ("Subjects", "groups/index.html"), ("Families", "families/index.html"), ("Proofs", "proofs/index.html"),
                  ("Progress", "progress/index.html"),

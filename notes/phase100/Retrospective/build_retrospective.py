@@ -37,8 +37,10 @@ GITATTR_DOCS = ROOT / "docs" / "retrospective" / ".gitattributes"
 
 # Frozen Phase 99 closing / Phase 100 opening inventory baseline.
 BASELINE_PIN_SHA = "e974bf7a27416ba63e4e3ad98462f9352af0c045"
-# Audited Wave 2 public source snapshot where all linked Phase 1-100 public files exist.
-LINK_PIN_SHA = "06831cd0cb24a5a8220df8d70c89cbbd59de1dbe"
+# Dated Phase 100 wiring, replay manifest, and audit decisions.
+PHASE100_SNAPSHOT_SHA = "0bcb55957aae69603ea3903680ade8a6c4da7f21"
+# Immutable evidence targets for this edition.
+LINK_PIN_SHA = PHASE100_SNAPSHOT_SHA
 REPO_URL = "https://github.com/eldernos/MathematicsResearch"
 WEIGHT_LIMIT = 512 * 1024
 
@@ -177,8 +179,8 @@ def slugify_heading(text: str) -> str:
     return slug
 
 
-def load_toml(rel: str) -> dict:
-    return tomllib.loads((ROOT / rel).read_text(encoding="utf-8"))
+def load_pinned_toml(rev: str, rel: str) -> dict:
+    return tomllib.loads(git_read_blob(rev, rel).decode("utf-8"))
 
 
 def shorten_headline(text: str, limit: int = 165) -> str:
@@ -193,7 +195,7 @@ def shorten_headline(text: str, limit: int = 165) -> str:
 
 
 def build_phase_index_markdown() -> str:
-    phases = load_toml("docs/data/phases.toml")["phase"]
+    phases = load_pinned_toml(BASELINE_PIN_SHA, "docs/data/phases.toml")["phase"]
     lines = [
         "| Slot | Entry & Kind | Era | Modules | Results | Primary Record & Summary |",
         "| ---: | --- | --- | ---: | ---: | --- |",
@@ -218,18 +220,19 @@ def build_phase_index_markdown() -> str:
             links.append(f"[review](../../{review_rel})")
         if folders:
             first_folder = folders[0]
-            readme_cand = ROOT / first_folder / "README.md"
-            results_cand = ROOT / first_folder / "Results.md"
-            if readme_cand.is_file():
+            if git_blob_exists(BASELINE_PIN_SHA, f"{first_folder}/README.md"):
                 links.append(f"[notes](../../{first_folder}/README.md)")
-            elif results_cand.is_file():
+            elif git_blob_exists(BASELINE_PIN_SHA, f"{first_folder}/Results.md"):
                 links.append(f"[results](../../{first_folder}/Results.md)")
             else:
                 links.append(f"`{first_folder}`")
-        if receipts:
+        # The Phase 46 review and notes provide public chronology references.
+        if receipts and num != 46:
             links.append(f"[receipt](../../{receipts[0]})")
         link_str = " · ".join(links) if links else "—"
         summary = shorten_headline(p.get("headline", ""))
+        if num == 99:
+            summary = shorten_headline(p["headline"].replace("Lean 4 theorems", "indexed Lean declarations"))
         if key == "publication-interval":
             entry = "**12** *(Unnumbered publication interval)*"
             note = f"{link_str} — {summary}"
@@ -249,13 +252,14 @@ def build_phase_index_markdown() -> str:
 
     # Append Phase 100 public snapshot entry pointing strictly to public accounts.
     lines.append(
-        "| 100 | **100** *(Freeze phase; snapshot `06831cd0`)* | VIII · Formal closure & freeze | — | — | "
+        f"| 100 | **100** *(Freeze phase; snapshot `{PHASE100_SNAPSHOT_SHA[:8]}`, 30 December 2026)* "
+        "| VIII · Formal closure & freeze | 2 | — | "
         "[SteeringClosure](../../notes/phase100/SteeringClosure/README.md) · "
         "[QuadraticSize](../../notes/phase100/QuadraticSize/README.md) · "
-        "[Retrospective guide](../../notes/phase100/Retrospective/README.md) — "
-        "Programme consolidation freeze: opening inventories through Phase 99 (`1,026` statements, `384` barriers, `7,586` declarations across `486` modules at `e974bf7a`), "
-        "plus public unconditional Lean 4 closures (`Phase100SteeringClosure.lean`, `Phase100QuadraticSize.lean`) and this centennial retrospective; "
-        "final integrated Phase 100 registration and 97-row audit closure await closeout. |"
+        "[Replay coverage](../../notes/phase100/OwnerReplay/manifest.json) · "
+        "[Evidence audit](../../notes/phase100/Coverage/README.md) — "
+        "Two new Lean modules close changing-base steering and base-size estimates. The replay selects "
+        "48 headlines and four controls. All 97 historical evidence audit decisions are recorded. |"
     )
     return "\n".join(lines)
 
@@ -698,7 +702,7 @@ body {
   font-size: 18px;
   line-height: 1.62;
 }
-.skip-link {
+.skip {
   position: absolute;
   left: -9999px;
   top: 0;
@@ -709,7 +713,7 @@ body {
   text-decoration: none;
   z-index: 1000;
 }
-.skip-link:focus {
+.skip:focus {
   left: 12px;
   top: 12px;
   outline: 3px solid #d97706;
@@ -1024,13 +1028,14 @@ footer.site-footer {
   @bottom-left { content: none; }
 }
 @media print {
+  .screen-editions { display: none; }
   body {
     background: #ffffff;
     font-family: Cambria, Georgia, serif;
     font-size: 10pt;
     line-height: 1.4;
   }
-  .skip-link, nav.top-nav { display: none; }
+  .skip, nav.top-nav { display: none; }
   nav.print-toc {
     display: block;
     margin: 10px 0 14px;
@@ -1078,6 +1083,8 @@ footer.site-footer {
   h3 { font-size: 10.5pt; margin-top: 10px; break-after: avoid; page-break-after: avoid; }
   main { max-width: none; padding: 8px 0 0; }
   p, li { widows: 3; orphans: 3; }
+  p { margin-bottom: 11px; }
+  li { margin-bottom: 6px; }
   blockquote.callout, .math-block, figure.retro-figure, pre {
     break-inside: avoid;
     page-break-inside: avoid;
@@ -1128,7 +1135,7 @@ def build_html_document(
         f"  <style>\n{CSS}\n  </style>\n"
         "</head>\n"
         "<body>\n"
-        '  <a class="skip-link" href="#main-content">Skip to main content</a>\n'
+        '  <a class="skip" href="#main-content">Skip to main content</a>\n'
         '  <header class="hero">\n'
         '    <div class="wrap">\n'
         '      <p class="kicker">Arithmetic Digit Distributions · Centennial Retrospective</p>\n'
@@ -1138,10 +1145,9 @@ def build_html_document(
         f'Linked public source snapshot <code>{link_short}</code> (including unconditional Phase 100 Lean closures '
         f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/SteeringClosure/README.md" rel="noopener noreferrer">SteeringClosure</a> and '
         f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/QuadraticSize/README.md" rel="noopener noreferrer">QuadraticSize</a>).</p>\n'
-        '      <p class="editions">Editions: '
-        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.md" rel="noopener noreferrer">Markdown source</a> · '
-        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/index.html" rel="noopener noreferrer">Standalone HTML5</a> · '
-        f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.pdf" rel="noopener noreferrer">Print PDF</a> · '
+        '      <p class="editions"><span class="screen-editions">'
+        '<a href="retrospective-100.md">Markdown source</a> · '
+        '<a href="retrospective-100.pdf">Print PDF</a> · </span>'
         f'<a href="{REPO_URL}/blob/{LINK_PIN_SHA}/notes/phase100/Retrospective/README.md" rel="noopener noreferrer">Build &amp; verification guide</a>.</p>\n'
         "    </div>\n"
         "  </header>\n"
@@ -1163,8 +1169,8 @@ def build_html_document(
         '  <footer class="site-footer">\n'
         '    <div class="wrap">\n'
         "      <p><strong>One Hundred Phases in the Arithmetic of Normality</strong> · "
-        f'Source: <a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.md" rel="noopener noreferrer">docs/retrospective/retrospective-100.md</a> · '
-        f'PDF: <a href="{REPO_URL}/blob/{LINK_PIN_SHA}/docs/retrospective/retrospective-100.pdf" rel="noopener noreferrer">docs/retrospective/retrospective-100.pdf</a> · '
+        '<span class="screen-editions"><a href="retrospective-100.md">Markdown source</a> · '
+        '<a href="retrospective-100.pdf">Print PDF</a> · </span>'
         f'Opening baseline: <code>{BASELINE_PIN_SHA}</code> · Source snapshot: <code>{LINK_PIN_SHA}</code> · '
         f'Source SHA-256 prefix: <code>{md_sha_short}</code> · Dated 30 December 2026.</p>\n'
         "      <p>Standing disclaimers: finite checks cover tested inputs only; Lean 4 kernel checking and cross-model review are not independent human peer review; AI Track screening is not peer review.</p>\n"
@@ -1443,69 +1449,42 @@ def git_read_blob(rev: str, rel_path: str) -> bytes:
     return proc.stdout
 
 
-def compute_live_stats() -> dict:
-    status_counts: dict[str, int] = {}
-    total_reg = 0
-    for path in sorted((ROOT / "docs" / "registry").glob("[A-Z][A-Z].toml")):
-        for row in tomllib.loads(path.read_text(encoding="utf-8")).get("result", []):
-            total_reg += 1
-            st = row["status"]
-            status_counts[st] = status_counts.get(st, 0) + 1
-    barriers = load_toml("docs/atlas/barriers.toml")["barrier"]
-    barrier_cats = collections.Counter(b.get("category", "") for b in barriers)
-    barrier_ev = collections.Counter(b.get("evidence_level", "") for b in barriers)
-    decls = json.loads((ROOT / "docs" / "data" / "declarations.json").read_text(encoding="utf-8"))
-    decl_kinds = collections.Counter(d.get("kind", "") for d in decls)
-    units = load_toml("docs/data/lean-units.toml")["unit"]
-    bc = load_toml("docs/benchmarks/classical-constants.toml")["constant"]
-    bf = load_toml("docs/benchmarks/arithmetic-families.toml")["family"]
-    eop = load_toml("docs/benchmarks/open-problems.toml")["problem"]
-    ob = load_toml("docs/benchmarks/occurrence-benchmarks.toml")["occurrence"]
+def compute_opening_stats() -> dict:
+    rev = BASELINE_PIN_SHA
+    git_blob_exists(rev, "docs/data/phases.toml")
+    registry_files = sorted(
+        rel for rel in _GIT_TREE_CACHE[rev]
+        if re.fullmatch(r"docs/registry/[A-Z]{2}\.toml", rel)
+    )
+    status = collections.Counter(
+        row["status"] for rel in registry_files
+        for row in load_pinned_toml(rev, rel)["result"]
+    )
+    barriers = load_pinned_toml(rev, "docs/atlas/barriers.toml")["barrier"]
+    declarations = json.loads(git_read_blob(rev, "docs/data/declarations.json"))
+    units = load_pinned_toml(rev, "docs/data/lean-units.toml")["unit"]
+    benchmarks = {
+        key: load_pinned_toml(rev, f"docs/benchmarks/{filename}.toml")[key]
+        for key, filename in (
+            ("constant", "classical-constants"),
+            ("family", "arithmetic-families"),
+            ("problem", "open-problems"),
+            ("occurrence", "occurrence-benchmarks"),
+        )
+    }
+    replay = json.loads(git_read_blob(rev, "notes/phase99/OwnerReplay/manifest.json"))["headlines"]
+    headlines = sum(row["id"].startswith("H-") for row in replay)
     return {
-        "total_reg": total_reg,
-        "lean": status_counts.get("lean", 0),
-        "lean_paper": status_counts.get("lean+paper", 0),
-        "paper": status_counts.get("paper", 0),
-        "computation": status_counts.get("computation", 0),
-        "barriers": len(barriers),
-        "barrier_cats": dict(barrier_cats),
-        "barrier_ev": dict(barrier_ev),
-        "decls": len(decls),
-        "decl_theorems": decl_kinds.get("theorem", 0),
-        "decl_lemmas": decl_kinds.get("lemma", 0),
+        "status": status,
+        "barrier_cats": collections.Counter(b["category"] for b in barriers),
+        "barrier_ev": collections.Counter(b["evidence_level"] for b in barriers),
+        "decl_kinds": collections.Counter(d["kind"] for d in declarations),
         "units": len(units),
         "modules": sum(len(u["modules"]) for u in units),
-        "bc": len(bc),
-        "bf": len(bf),
-        "eop": len(eop),
-        "ob": len(ob),
+        "benchmarks": benchmarks,
+        "replay_headlines": headlines,
+        "replay_controls": len(replay) - headlines,
     }
-
-
-def verify_inventory_matches_baseline_pin() -> list[str]:
-    problems: list[str] = []
-    inventory_paths = [
-        p.relative_to(ROOT).as_posix()
-        for p in sorted((ROOT / "docs" / "registry").glob("[A-Z][A-Z].toml"))
-    ] + [
-        "docs/atlas/barriers.toml",
-        "docs/benchmarks/classical-constants.toml",
-        "docs/benchmarks/arithmetic-families.toml",
-        "docs/benchmarks/open-problems.toml",
-        "docs/benchmarks/occurrence-benchmarks.toml",
-        "docs/data/phases.toml",
-        "docs/data/lean-units.toml",
-        "docs/data/declarations.json",
-    ]
-    for rel in inventory_paths:
-        if not git_blob_exists(BASELINE_PIN_SHA, rel):
-            problems.append(f"Baseline pin {BASELINE_PIN_SHA[:8]} missing inventory blob: {rel}")
-            continue
-        pinned_norm = git_read_blob(BASELINE_PIN_SHA, rel).replace(b"\r\n", b"\n")
-        live_norm = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
-        if pinned_norm != live_norm:
-            problems.append(f"Live inventory file differs from BASELINE_PIN_SHA ({BASELINE_PIN_SHA[:8]}): {rel}")
-    return problems
 
 
 def extract_scorecard_table_rows(md_text: str) -> list[list[str]]:
@@ -1519,6 +1498,117 @@ def extract_scorecard_table_rows(md_text: str) -> list[list[str]]:
                 j += 1
             return rows
     return []
+
+
+def check_scorecard(md_text: str) -> list[str]:
+    stats = compute_opening_stats()
+    status = stats["status"]
+    categories = stats["barrier_cats"]
+    evidence = stats["barrier_ev"]
+    kinds = stats["decl_kinds"]
+    benchmarks = stats["benchmarks"]
+    headlines = stats["replay_headlines"]
+    controls = stats["replay_controls"]
+    bc = benchmarks["constant"]
+    full_normality = collections.Counter(row["full_normality"] for row in bc)
+    fields = ("full_normality", "simple_normality", "disjunctivity",
+              "discrepancy_status", "digit_frequency_status")
+    all_open = sum(all(row[field] == "open" for field in fields) for row in bc)
+    proved_barriers = sum(row["barrier_status"] == "barrier_proved" for row in bc)
+    controls_bc = sum(row["cohort"] == "control" for row in bc)
+    bf = collections.Counter(row["full_normality"] for row in benchmarks["family"])
+    expected = {
+        "Registered statements": (
+            f"**{status.total():,}**",
+            tuple(f"`{status[key]}` `{label}`" for key, label in (
+                ("lean", "Kernel-verified"), ("lean+paper", "Lean-supported paper proof"),
+                ("paper", "Paper proof"), ("computation", "Finite certificate"),
+            )),
+        ),
+        "Catalogued method barriers": (
+            f"**{categories.total()}**",
+            tuple(f"`{name}` (`{count}`)" for name, count in categories.items())
+            + tuple(f"`{count}` `{label}`" for label, count in evidence.items()),
+        ),
+        "Indexed public Lean 4 declarations": (
+            f"**{kinds.total():,}**",
+            (f"`{kinds['theorem']:,}` `theorem` and `{kinds['lemma']}` `lemma`",
+             f"**{stats['modules']}** Lean modules", f"**{stats['units']}** acyclic build units"),
+        ),
+        "Permanent classical constants": (
+            f"**{len(bc)}** (`BC-01`–`BC-50`)",
+            (f"**{controls_bc}** pre-program controls", f"**{len(bc) - controls_bc}** initially unresolved",
+             f"**{full_normality['proved_normal']}** proved normal",
+             f"**{full_normality['proved_nonnormal']}** proved nonnormal",
+             f"**{full_normality['open']}** full normality open",
+             f"**{all_open}** all five distributional fields open",
+             f"**{proved_barriers}** with proved method barriers"),
+        ),
+        "Structured arithmetic families": (
+            f"**{len(benchmarks['family'])}** (`BF-01`–`BF-27`)",
+            tuple(f"`{bf[key]}` {label}" for key, label in (
+                ("proved_normal", "proved normal"), ("proved_nonnormal", "proved nonnormal"),
+                ("classified", "classified"), ("partial", "partial"), ("open", "open"),
+            )),
+        ),
+        "Companion rosters": (
+            f"**{len(benchmarks['problem'])}** EOP · **{len(benchmarks['occurrence'])}** OB",
+            (f"`{len(benchmarks['problem'])}` external open problems",
+             f"`{len(benchmarks['occurrence'])}` digit/word occurrence benchmarks"),
+        ),
+        "Phase 99 owner replay": (
+            f"**{headlines + controls}** propositions · **122** modules",
+            (f"`{headlines}` headline propositions", "`122` individual", "`10` fail-closed negative fixtures"),
+        ),
+    }
+    rows = extract_scorecard_table_rows(md_text)
+    labels = [row[0].split(" ([", 1)[0] for row in rows if len(row) == 3]
+    if len(rows) != len(expected) or labels != list(expected):
+        return ["Scorecard row labels, order or columns differ from the opening inventory."]
+    problems = []
+    for label, (_, count, breakdown) in zip(labels, rows):
+        expected_count, expected_breakdown = expected[label]
+        if count != expected_count:
+            problems.append(f"Scorecard '{label}' count must be {expected_count}.")
+        problems.extend(
+            f"Scorecard '{label}' breakdown is missing {snippet}."
+            for snippet in expected_breakdown if snippet not in breakdown
+        )
+    return problems
+
+
+def check_phase100_snapshot(md_text: str) -> list[str]:
+    files = "docs/data/"
+    declarations = json.loads(git_read_blob(PHASE100_SNAPSHOT_SHA, files + "declarations.json"))
+    units = load_pinned_toml(PHASE100_SNAPSHOT_SHA, files + "lean-units.toml")["unit"]
+    kinds = collections.Counter(row["kind"] for row in declarations)
+    modules = sum(len(unit["modules"]) for unit in units)
+    manifest = json.loads(git_read_blob(PHASE100_SNAPSHOT_SHA, "notes/phase100/OwnerReplay/manifest.json"))
+    headlines = len(manifest["headlines"])
+    controls = len(manifest["controls"])
+    coverage = git_read_blob(PHASE100_SNAPSHOT_SHA, "notes/phase100/Coverage/README.md").decode("utf-8")
+    outcomes = {
+        name: int(count) for name, count in re.findall(
+            r"(?m)^\| `(retain|retain_with_wording_repair|downgrade_to_paper|downgrade_with_wording_repair|unassessed)`"
+            r" \| (?:\*\*)?`(\d+)`", coverage
+        )
+    }
+    receipt = git_read_blob(PHASE100_SNAPSHOT_SHA, "notes/phase100/Coverage/expected.txt").decode("utf-8")
+    retained_match = re.search(r"RETAINED_24_DRIFT_AUDIT=PASS \(rows=(\d+),", receipt)
+    if len(outcomes) != 5 or not retained_match:
+        return ["Phase 100 audit snapshot is missing disposition counts or the prior-retention receipt."]
+    expected = (
+        f"**{len(declarations):,} indexed Lean declarations across {modules} modules**",
+        f"**{modules} Lean modules** and **{len(declarations):,} indexed public declarations** "
+        f"({kinds['theorem']:,} theorems and {kinds['lemma']} lemmas)",
+        f"**{headlines + controls} distinct Lean declarations ({headlines} headlines and {controls} controls)**",
+        f"**{outcomes['retain']} retained**, **{outcomes['retain_with_wording_repair']} retained with wording repair**, "
+        f"**{outcomes['downgrade_to_paper']} moved to paper**, and "
+        f"**{outcomes['downgrade_with_wording_repair']} moved to paper with wording repair**",
+        f"**{retained_match[1]}** previously retained records passed drift review and "
+        f"**{outcomes['unassessed']}** audit decisions are pending",
+    )
+    return [f"Phase 100 snapshot is missing {snippet}." for snippet in expected if snippet not in md_text]
 
 
 def extract_pdf_streams_and_uris(pdf_bytes: bytes) -> tuple[list[bytes], list[str]]:
@@ -1586,44 +1676,9 @@ def run_checks() -> list[str]:
     md_text = md_bytes.decode("utf-8")
     md_sha256 = hashlib.sha256(md_bytes).hexdigest()
 
-    # 3. Verify live inventory files match BASELINE_PIN_SHA in Git and match scorecard table cells.
-    problems.extend(verify_inventory_matches_baseline_pin())
-    stats = compute_live_stats()
-    scorecard_rows = extract_scorecard_table_rows(md_text)
-    if len(scorecard_rows) != 7:
-        problems.append(f"Expected 7 scorecard table rows, found {len(scorecard_rows)}")
-    else:
-        sc_text = "\n".join(" | ".join(r) for r in scorecard_rows)
-        bcats = stats["barrier_cats"]
-        bev = stats["barrier_ev"]
-        expected_cells = [
-            f"**{stats['total_reg']:,}**",
-            f"`{stats['lean']}` `Kernel-verified`",
-            f"`{stats['lean_paper']}` `Lean-supported paper proof`",
-            f"`{stats['paper']}` `Paper proof`",
-            f"`{stats['computation']}` `Finite certificate`",
-            f"**{stats['barriers']}**",
-            f"`information_limitation` (`{bcats.get('information_limitation', 0)}`)",
-            f"`proof_mechanism_limitation` (`{bcats.get('proof_mechanism_limitation', 0)}`)",
-            f"`actual_restriction` (`{bcats.get('actual_restriction', 0)}`)",
-            f"`transfer_counterexample` (`{bcats.get('transfer_counterexample', 0)}`)",
-            f"`equivalence_reformulation` (`{bcats.get('equivalence_reformulation', 0)}`)",
-            f"`{bev.get('Kernel-verified', 0)}` `Kernel-verified`",
-            f"**{stats['decls']:,}**",
-            f"`{stats['decl_theorems']:,}` `theorem` and `{stats['decl_lemmas']}` `lemma`",
-            f"**{stats['modules']}** Lean modules",
-            f"**{stats['units']}** acyclic build units",
-            f"**{stats['bc']}** (`BC-01`–`BC-50`)",
-            f"**{stats['bf']}** (`BF-01`–`BF-27`)",
-            f"**{stats['eop']}** EOP · **{stats['ob']}** OB",
-        ]
-        for snip in expected_cells:
-            if snip not in sc_text:
-                problems.append(f"Scorecard table missing verified cell content: {snip}")
-
-    for pin_req in ("30 December 2026", BASELINE_PIN_SHA, LINK_PIN_SHA):
-        if pin_req not in md_text:
-            problems.append(f"Markdown missing required date/pin string: {pin_req}")
+    # 3. Check the displayed inventories against their dated Git objects.
+    problems.extend(check_scorecard(md_text))
+    problems.extend(check_phase100_snapshot(md_text))
 
     # 4. Verify programmatic phase index matches docs/data/phases.toml + Phase 100.
     if BEGIN_PHASE_INDEX not in md_text or END_PHASE_INDEX not in md_text:

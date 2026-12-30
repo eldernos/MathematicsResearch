@@ -557,7 +557,7 @@ NOT_FOUND = f"""<!doctype html>
 
 SECTION_PAGES = ("start/", "results/", "constants/", "progress/", "tools/", "framework/", "glossary/", "papers/",
                  "verification/", "open/", "open-problems/", "about/",
-                 "groups/", "families/", "proofs/", "barriers/", "history/")
+                 "groups/", "families/", "proofs/", "barriers/", "history/", "retrospective/")
 
 
 def sitemap_xml(papers, base, extra=()) -> str:
@@ -682,6 +682,9 @@ def build_site(papers, out: pathlib.Path, base: str = BASE_URL, strict: bool = F
     write("results/index.html", site_pages.results_page(results, base))
     write("start/index.html", site_frame.start_page(results, base))
     write("about/index.html", site_frame.about_page(results, base))
+    for name in ("index.html", "retrospective-100.md", "retrospective-100.pdf"):
+        route = f"retrospective/{name}"
+        copy(route, portal.ROOT / "docs" / route)
     write("constants/index.html", site_frame.constants_page(results, base))
     for rel, text in site_families.all_pages(results, base).items():
         write(rel, text)
