@@ -43,6 +43,8 @@ run_cmd do
     `NormalityChecker.LocalizedDenominatorPrimes,
     `NormalityChecker.LocalizedSignedAxis,
     `NormalityChecker.PeriodicClassification,
+    `NormalityChecker.Phase100QuadraticSize,
+    `NormalityChecker.Phase100SteeringClosure,
     `NormalityChecker.Phase74Bessel,
     `NormalityChecker.Phase75Diagonal,
     `NormalityChecker.Phase76Adversary,

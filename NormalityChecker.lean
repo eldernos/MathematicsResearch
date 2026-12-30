@@ -370,3 +370,5 @@ public import NormalityChecker.Phase99WeylSteering
 public import NormalityChecker.Phase99MixedTraces
 public import NormalityChecker.Phase99OppositeNorms
 public import NormalityChecker.Phase99PrintClosure
+public import NormalityChecker.Phase100SteeringClosure
+public import NormalityChecker.Phase100QuadraticSize

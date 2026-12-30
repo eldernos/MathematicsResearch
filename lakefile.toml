@@ -311,6 +311,8 @@ roots = [
   "NormalityChecker.Phase99MixedTraces",
   "NormalityChecker.Phase99OppositeNorms",
   "NormalityChecker.Phase99PrintClosure",
+  "NormalityChecker.Phase100SteeringClosure",
+  "NormalityChecker.Phase100QuadraticSize",
 ]
 
 [[lean_lib]]

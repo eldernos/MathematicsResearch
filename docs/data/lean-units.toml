@@ -150,6 +150,8 @@ modules = [
   "Phase99MixedTraces",
   "Phase99OppositeNorms",
   "Phase99PrintClosure",
+  "Phase100SteeringClosure",
+  "Phase100QuadraticSize",
 ]
 
 [[unit]]

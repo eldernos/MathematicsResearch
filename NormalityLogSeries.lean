@@ -10,6 +10,8 @@ import NormalityChecker.LocalizedCertificateModulus
 import NormalityChecker.LocalizedDenominatorPrimes
 import NormalityChecker.LocalizedSignedAxis
 import NormalityChecker.PeriodicClassification
+import NormalityChecker.Phase100QuadraticSize
+import NormalityChecker.Phase100SteeringClosure
 import NormalityChecker.Phase74Bessel
 import NormalityChecker.Phase75Diagonal
 import NormalityChecker.Phase76Adversary
