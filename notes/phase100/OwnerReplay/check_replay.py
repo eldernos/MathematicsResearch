@@ -1,0 +1,446 @@
+"""Replay a reviewed set of types from a pinned, isolated Git snapshot (Linux)."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+import time
+
+HERE = Path("notes/phase100/OwnerReplay")
+CONSUMER = HERE / "OwnerReplay.lean"
+MANIFEST = HERE / "manifest.json"
+STRICT = ["lake", "env", "lean", "-DwarningAsError=true"]
+MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+TOOLCHAIN = "leanprover/lean4:v4.36.0"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+# Review locks cover the translations and holds as well as the independent formulas.
+MANIFEST_SHA = "64913fcca37a623f52fc20b4a48d8b2ed81adc4c7ddbfe4497a8f159a137ca60"
+CONSUMER_SHA = "43ac6fd0b525afc245bd5287fe12ff2cf3b5fe9d8c56ba57b0c1d94a5ed2c316"
+HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 49)]
+CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
+PREMISES = {"H-24": "steer", "H-25": "steer", "H-29": "steer", "X-01": "SchanuelStatement"}
+STATEMENT = re.compile(r'^replay "([^"]+)" (\S+) :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
+DEFINITION = re.compile(r'^compare_definition "([^"]+)" :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def capture(args, cwd=None):
+    proc = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, encoding="utf-8")
+    require(proc.returncode == 0, f"{shlex.join(args)} failed\n{proc.stdout[-2000:]}")
+    return proc.stdout.strip()
+
+
+def git(*args, cwd=None):
+    return capture(["git", *args], cwd)
+
+
+def preflight(expected):
+    require(Path(git("rev-parse", "--show-toplevel")).resolve() == Path.cwd() and
+            Path(__file__).resolve() == Path.cwd() / HERE / "check_replay.py",
+            "run from the root of this checkout")
+    require(re.fullmatch("[0-9a-f]{40}", expected) and git("rev-parse", "HEAD") == expected,
+            "revision mismatch")
+    dirty = git("status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none")
+    require(not dirty, f"dirty checkout\n{dirty[:500]}")
+    ignored = git("ls-files", "--others", "--ignored", "--exclude-standard", "--",
+                  "NormalityChecker", str(HERE), "scripts/owner_replay.sh",
+                  "lakefile.*", "lean-toolchain", "lake-manifest.json")
+    require(not ignored, f"ignored replay inputs\n{ignored[:500]}")
+    require(Path("lean-toolchain").read_text().strip() == TOOLCHAIN, "wrong toolchain pin")
+    packages = json.loads(Path("lake-manifest.json").read_bytes())["packages"]
+    require([p["rev"] for p in packages if p["name"] == "mathlib"] == [MATHLIB],
+            "wrong Mathlib pin")
+    return git("rev-parse", "HEAD^{tree}")
+
+
+def claims(doc):
+    return doc["headlines"] + doc["controls"]
+
+
+def validate_statements(doc, source):
+    require(doc["schema"] == 2, "wrong replay manifest schema")
+    require([row["id"] for row in doc["headlines"]] == HEADLINE_IDS and
+            [row["id"] for row in doc["controls"]] == CONTROL_IDS, "replay ID roster mismatch")
+    statements = STATEMENT.findall(source)
+    pairs = [(row["id"], row["lean_declaration"]) for row in claims(doc)]
+    require(pairs == [(id, target) for id, target, _ in statements],
+            "replay ID or declaration target differs from consumer")
+    require(len({target for _, target in pairs}) == len(pairs), "duplicate replay declaration")
+    for row, (_, _, formula) in zip(claims(doc), statements, strict=True):
+        id = row["id"]
+        expected = "Conditional" if id in PREMISES else "Kernel-verified"
+        require(row["epistemic_label"] == expected, f"conditional label mismatch for {id}")
+        if id in PREMISES:
+            require(re.search(rf"\b{PREMISES[id]}\b", formula), f"missing conditional premise for {id}")
+        row["formula"] = textwrap.dedent(formula.strip("\n")).strip()
+    doc["definition_checks"] = [
+        {"id": id, "formula": textwrap.dedent(formula.strip("\n")).strip(), "status": "unchecked"}
+        for id, formula in DEFINITION.findall(source)
+    ]
+    require(doc["definition_checks"], "missing shared definition comparisons")
+
+
+def validate_article_claims(doc):
+    article = doc["article_claims"]
+    require(article["unique_declarations"] == len(claims(doc)) and
+            article["headlines"] == len(doc["headlines"]) and
+            article["explicit_controls"] == CONTROL_IDS, "article map totals or controls mismatch")
+    topics = set()
+    covered = set()
+    for group in article["groups"]:
+        topic, ids = group["topic"], group["replay_ids"]
+        require(topic and topic not in topics, f"empty or repeated article topic {topic!r}")
+        require(ids and len(ids) == len(set(ids)), f"empty or duplicate replay IDs in article topic {topic!r}")
+        for id in ids:
+            require(id in HEADLINE_IDS, f"article map references unknown headline replay ID {id!r}")
+        topics.add(topic)
+        covered.update(ids)
+    require(covered == set(HEADLINE_IDS), "article map does not cover all headlines")
+
+
+def manifest(path=MANIFEST):
+    data = path.read_bytes()
+    require(hashlib.sha256(data).hexdigest() == MANIFEST_SHA, "manifest integrity mismatch")
+    source = CONSUMER.read_bytes()
+    require(hashlib.sha256(source).hexdigest() == CONSUMER_SHA, "consumer integrity mismatch")
+    doc = json.loads(data)
+    validate_statements(doc, source.decode("utf-8"))
+    validate_article_claims(doc)
+    return doc
+
+
+def record_output(report, output, work):
+    rows = [json.loads(s[6:]) for s in output.splitlines() if s.startswith("CLAIM ")]
+    modules = [s[7:] for s in output.splitlines() if s.startswith("MODULE ")]
+    built = {p.relative_to(work / ".lake/build/lib/lean").with_suffix("").as_posix().replace("/", ".")
+             for p in (work / ".lake/build/lib/lean/NormalityChecker").rglob("*.olean")}
+    require(built and built == set(modules) and len(modules) == len(built),
+            f"compiled/imported project closure mismatch {built.symmetric_difference(modules)}")
+    definitions = [s[11:] for s in output.splitlines() if s.startswith("DEFINITION ")]
+    require(definitions == [d["id"] for d in report["definition_checks"]] and
+            len(definitions) == len(set(definitions)), "shared definition comparisons differ from consumer")
+    for definition in report["definition_checks"]:
+        definition["status"] = "PASS (definitional equality)"
+    require(len(rows) == len(claims(report)), "missing or extra claim output")
+    for h, row in zip(claims(report), rows, strict=True):
+        require(all(h[k] == row[k] for k in ("id", "lean_declaration")), "claim order or target mismatch")
+        require(row["module"] in built and set(row["axioms"]) <= ALLOWED, "bad module or axioms")
+        source = Path(*row["module"].split(".")).with_suffix(".lean")
+        lines = (work / source).read_text(encoding="utf-8").splitlines()
+        require(1 <= row["line"] <= len(lines) and
+                h["lean_declaration"].split(".")[-1] in lines[row["line"] - 1],
+                "source location mismatch for " + h["id"])
+        h.update(row, source=str(source), type_comparison="PASS (definitional equality)")
+    return modules
+
+
+def run_logged(args, work, log):
+    start = time.monotonic()
+    with log.open("w", encoding="utf-8") as f:
+        rc = subprocess.run(args, cwd=work, stdout=f, stderr=subprocess.STDOUT).returncode
+    elapsed = round(time.monotonic() - start, 3)
+    require(rc == 0, f"{shlex.join(args)} exited {rc}\n{log.read_text(encoding='utf-8')[-1800:]}")
+    return elapsed
+
+
+def kernel(work, out, modules):
+    def replay(m):
+        log = out / (m + ".log")
+        seconds = run_logged(["lake", "env", "leanchecker", "-v", m], work, log)
+        require(f"replaying {m}" in log.read_text(encoding="utf-8").splitlines(),
+                "missing replay evidence for " + m)
+        return m, seconds
+
+    # A single module per process, even when independent processes overlap.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return dict(pool.map(replay, modules))
+
+
+def negative(work, tmp, out, results):
+    source = (work / CONSUMER).read_text(encoding="utf-8")
+
+    def reject(name, cmd, diagnostic, *, check=None):
+        proc = subprocess.run(cmd, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, encoding="utf-8")
+        log = f"negative-{check or name}.log"
+        (out / log).write_text(proc.stdout, encoding="utf-8")
+        require(proc.returncode > 0 and diagnostic in proc.stdout,
+                f"{name} did not fail as intended ({proc.returncode})\n{proc.stdout[-1200:]}")
+        record = {"exit": proc.returncode, "diagnostic": diagnostic, "log": log}
+        if check:
+            results.setdefault(name, {})[check] = record
+        else:
+            results[name] = record
+
+    def change(s, old, new):
+        require(s.count(old) == 1, "fixture anchor changed: " + old)
+        return s.replace(old, new)
+
+    def in_claim(id, old, new):
+        block = next(match for match in STATEMENT.finditer(source) if match[1] == id)
+        return source[:block.start()] + change(block[0], old, new) + source[block.end():]
+
+    def reject_lean(name, variant, diagnostic="Type mismatch", *, check=None):
+        path = tmp / ((check or name) + ".lean")
+        path.write_text(variant, encoding="utf-8")
+        reject(name, [*STRICT, str(path)], diagnostic, check=check)
+
+    wrong_order = in_claim(
+        "H-04", "∀ L : ℕ → ℕ,", "full μ fun x => ∀ L : ℕ → ℕ,")
+    wrong_order = change(wrong_order,
+                         "    full μ fun x => ∀ ε ∈ Set.Ioo (0 : ℝ) 1,\n      rate ε",
+                         "    ∀ ε ∈ Set.Ioo (0 : ℝ) 1,\n      rate ε")
+    variants = {
+        "inequality": change(source, "2 ≤ b ∧ 1 / 2 < starDiscrepancy b x N ∧",
+                             "2 ≤ b ∧ 1 / 2 ≤ starDiscrepancy b x N ∧"),
+        "hypothesis": change(source, "def half (x : ℝ) : Prop :=\n  ∀ N : ℕ, 3 ≤ N →",
+                             "def half (x : ℝ) : Prop :=\n  ∀ N : ℕ,"),
+        "clock": change(source, "binaryRateA ε < C →", "C < binaryRateA ε →"),
+        "quantifiers": wrong_order,
+        "surrogate": change(source, "1 / 2 < radixDiscrepancy b x N", "AcceptsTwoGap N b x"),
+        "axiom": source + """
+axiom fake_ax : False
+theorem tainted : False := fake_ax
+run_cmd OwnerReplay.audit "fixture" `tainted
+""",
+        "norm-sign": in_claim("H-39", "= -(d ^ 2)", "= d ^ 2"),
+        "one-sided-vs-circular": in_claim("H-36", "radixDiscrepancy", "starDiscrepancy"),
+        "num-vs-bit-cap": in_claim("H-44", "b ≤ 2 ^ (24 * N * (Nat.clog 2 (N + 1) + 1))",
+                                  "bitLen b ≤ 24 * N * (Nat.clog 2 (N + 1) + 1)"),
+    }
+    for name, variant in variants.items():
+        reject_lean(name, variant, "Unauthorized axiom fake_ax" if name == "axiom" else "Type mismatch")
+        print(f"REJECTED {name}", flush=True)
+
+    def read_manifest():
+        return json.loads((work / MANIFEST).read_bytes())
+
+    def reject_manifest(name, doc, invocation, diagnostic, *, check=None):
+        path = tmp / ((check or name) + ".json")
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        code = ("import json, pathlib, runpy, sys; "
+                "namespace = runpy.run_path(sys.argv[1]); path = pathlib.Path(sys.argv[2]); "
+                "doc = json.loads(path.read_bytes()); " + invocation)
+        reject(name, [sys.executable, "-I", "-B", "-c", code, str(HERE / "check_replay.py"),
+                      str(path)], diagnostic, check=check)
+
+    for name in ["promotion", "omission", "swap"]:
+        doc = read_manifest()
+        rows = doc["headlines"]
+        if name == "promotion":
+            rows.append(dict(rows[0], id="paper", title="GF-697 bit complexity"))
+        elif name == "omission":
+            rows.pop(0)
+        else:
+            a, b = rows[:2]
+            a["lean_declaration"], b["lean_declaration"] = b["lean_declaration"], a["lean_declaration"]
+        reject_manifest(name, doc, "namespace['manifest'](path)", "manifest integrity mismatch")
+        print(f"REJECTED {name}", flush=True)
+    reject("stale-pin", ["bash", "scripts/owner_replay.sh", "--expected-rev", "0" * 40],
+           "revision mismatch")
+    print("REJECTED stale-pin", flush=True)
+
+    # Exercise both the proposition comparator and the metadata check beneath the digest gate.
+    def validate_consumer():
+        return "namespace['validate_statements'](doc, namespace['CONSUMER'].read_text(encoding='utf-8'))"
+
+    name = "stale-conditional-summary"
+    reject_lean(name, in_claim("X-01", "Phase65JointDigits.SchanuelStatement → ", ""),
+                check="remove-Schanuel-premise")
+    reject_lean(name, in_claim("H-29", "steer (12 * Real.sqrt 3) N q → ", ""),
+                check="remove-steering-premise")
+    doc = read_manifest()
+    doc["controls"][1]["epistemic_label"] = "Kernel-verified"
+    reject_manifest(name, doc, validate_consumer(), "conditional label mismatch for X-01",
+                    check="unconditional-label")
+    print(f"REJECTED {name}", flush=True)
+
+    name = "broken-article-map"
+    doc = read_manifest()
+    doc["article_claims"]["groups"][0]["replay_ids"][0] = "H-99"
+    reject_manifest(name, doc, "namespace['validate_article_claims'](doc)",
+                    "article map references unknown headline replay ID 'H-99'", check="unknown-replay-id")
+    doc = read_manifest()
+    doc["headlines"][0]["lean_declaration"] = doc["headlines"][0]["lean_declaration"][:-1]
+    reject_manifest(name, doc, validate_consumer(),
+                    "replay ID or declaration target differs from consumer", check="truncated-target")
+    print(f"REJECTED {name}", flush=True)
+
+
+def verify(report, out, tmp, fixtures):
+    meta = report["metadata"]
+    work = tmp / "checkout"
+    times = report["seconds"]
+    start = time.monotonic()
+    capture(["git", "clone", "-q", "--shared", "--no-checkout", ".", str(work)])
+    git("checkout", "-q", "--detach", meta["git_rev"], cwd=work)
+    require(git("rev-parse", "HEAD^{tree}", cwd=work) == meta["git_tree"], "snapshot differs")
+    require(not (work / ".lake").exists(), "snapshot contains Lake artifacts")
+    times["checkout"] = round(time.monotonic() - start, 3)
+    start = time.monotonic()
+    cache = Path(".lake/packages")
+    if (cache / "mathlib/.lake/build/lib/lean/Mathlib").is_dir():
+        meta["dependencies"] = "Copy of cached dependency sources and build products"
+        shutil.copytree(cache, work / cache, symlinks=True)
+    else:
+        meta["dependencies"] = "Cold dependencies prepared with lake exe cache get"
+        run_logged(["lake", "exe", "cache", "get"], work, out / "cache.log")
+    packages = json.loads((work / "lake-manifest.json").read_bytes())["packages"]
+    meta["packages"] = {}
+    for package in packages:
+        name, revision = package["name"], package["rev"]
+        checkout = work / cache / name
+        require(checkout.is_dir() and
+                Path(git("rev-parse", "--show-toplevel", cwd=checkout)).resolve() == checkout.resolve() and
+                git("rev-parse", "HEAD", cwd=checkout) == revision and
+                not git("status", "--porcelain=v1", "--untracked-files=all", cwd=checkout),
+                f"dirty or wrong dependency checkout for {name}")
+        meta["packages"][name] = revision
+    times["dependencies"] = round(time.monotonic() - start, 3)
+    meta["lean"] = capture(["lake", "env", "lean", "--version"], work)
+    require("Lean (version 4.36.0," in meta["lean"], "wrong active Lean")
+    roots = re.findall(r"^import (NormalityChecker\.\w+)$", (work / CONSUMER).read_text(), re.M)
+    require(roots and not (work / ".lake/build").exists(),
+            "expected fresh project build")
+    build = ["lake", "build", "--wfail", *roots]
+    meta["build"] = shlex.join(build)
+    print("Building fresh project modules using " + meta["dependencies"], flush=True)
+    times["project_build"] = run_logged(build, work, out / "build.log")
+    report["build_status"] = "PASS"
+    times["consumer"] = run_logged([*STRICT, str(CONSUMER)], work, out / "consumer.log")
+    modules = record_output(report, (out / "consumer.log").read_text(encoding="utf-8"), work)
+    report["axiom_audit"] = {"status": "PASS", "allowed": sorted(ALLOWED), "unauthorized": 0}
+    print(f"Replaying {len(modules)} project modules individually", flush=True)
+    start = time.monotonic()
+    report["kernel_seconds"] = kernel(work, out, modules)
+    times["kernel"] = round(time.monotonic() - start, 3)
+    for h in claims(report):
+        h.update(status="PASS", kernel_replay="PASS", kernel_log=h["module"] + ".log")
+    if fixtures:
+        start = time.monotonic()
+        negative(work, tmp, out, report["negative_fixtures"])
+        times["fixtures"] = round(time.monotonic() - start, 3)
+    require(not git("status", "--porcelain", cwd=work), "scratch project inputs changed")
+    preflight(meta["git_rev"])
+
+
+def publish(report, out):
+    meta = report["metadata"]
+    article = report["article_claims"]
+    modules = report.get("kernel_seconds", {})
+    audited = report.get("axiom_audit")
+    report["summary"] = {
+        "passed_propositions": sum(h["status"] == "PASS" for h in claims(report)),
+        "project_modules_replayed": len(modules),
+        "negative_controls_rejected": len(report["negative_fixtures"]),
+        "negative_controls_requested": meta["run_negative_fixtures"],
+    }
+    (out / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = [f"Phase 100 owner replay, report schema {report['schema']} — {report['overall_status']}",
+             f"Commit {meta['git_rev']}  tree {meta['git_tree']}",
+             f"Lean toolchain {meta['toolchain']}  Mathlib {meta['mathlib']}",
+             meta.get("lean", "Lean version unchecked"),
+             f"Manifest SHA-256 {meta['manifest_sha256']}  Consumer SHA-256 {meta['consumer_sha256']}",
+             "Trusted binaries and inputs — " + meta["trusted"],
+             meta.get("dependencies", "Dependencies unchecked"),
+             f"Project build {report['build_status']} — {meta.get('build', 'unchecked')}",
+             f"Project modules replayed individually — {len(modules)}",
+             ("Unauthorized axioms — 0" if audited else "Axiom audit unchecked"),
+             "Seconds " + json.dumps(report["seconds"]), report["notation"], "",
+             f"Unique declarations — {article['unique_declarations']}",
+             f"Passed propositions — {report['summary']['passed_propositions']}",
+             f"Headlines — {article['headlines']}",
+             f"Explicit controls — {len(article['explicit_controls'])} ({', '.join(article['explicit_controls'])})",
+             f"Grouped public claims — {len(article['groups'])} topics"]
+    lines.extend(f"{group['topic']} — {', '.join(group['replay_ids'])}" for group in article["groups"])
+    lines.extend(["", "Unverified scope and holds", *report["unverified_scope"], ""])
+    if "error" in report:
+        lines.append(report["error"])
+    lines.append(f"Shared definition comparisons — {len(report['definition_checks'])}")
+    for definition in report["definition_checks"]:
+        lines.extend([f"{definition['status']} {definition['id']}", definition["formula"]])
+    for section in ("headlines", "controls"):
+        lines.extend(["", section.capitalize()])
+        for h in report[section]:
+            lines.extend([f"{h['status']} {h['id']} [{h['epistemic_label']}] {h['title']}",
+                          h["lean_declaration"], f"{h.get('source', 'unresolved')}:{h.get('line', '?')}",
+                          "Assumptions — " + h["assumptions"], "Boundary — " + h["proof_boundary"],
+                          "Type — " + h["type_comparison"], h["formula"],
+                          "Axioms — " + str(h.get("axioms", "unchecked")),
+                          "Kernel replay — " + h["kernel_replay"], h["test_command"], ""])
+    lines.append("Negative controls " + ("requested" if meta["run_negative_fixtures"] else "skipped"))
+    for name, receipt in report["negative_fixtures"].items():
+        checks = {name: receipt} if "exit" in receipt else receipt
+        for check, r in checks.items():
+            lines.append(f"Rejected {name} [{check}] (exit {r['exit']}) — {r['diagnostic']}")
+    text = "\n".join(lines) + "\n"
+    (out / "report.txt").write_text(text, encoding="utf-8")
+    print(f"{report['overall_status']} — {report['summary']['passed_propositions']}/{len(claims(report))} propositions, "
+          f"{len(modules)} project modules, {len(report['negative_fixtures'])} rejected negative controls")
+    print(f"Reports in {out}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    pin = parser.add_mutually_exclusive_group(required=True)
+    pin.add_argument("--expected-rev")
+    pin.add_argument("--receipt-mode", type=Path, metavar="REPORT.json")
+    parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--run-negative-fixtures", action="store_true")
+    args = parser.parse_args()
+    start = time.monotonic()
+    expected = args.expected_rev
+    if args.receipt_mode:
+        prior = json.loads(args.receipt_mode.read_bytes())
+        require(prior["overall_status"] == "PASS", "receipt was not successful")
+        expected = prior["metadata"]["git_rev"]
+    tree = preflight(expected)
+    if args.receipt_mode:
+        require(prior["metadata"]["git_tree"] == tree, "receipt tree mismatch")
+        require(prior["schema"] == 2 and prior["metadata"]["manifest_sha256"] == MANIFEST_SHA and
+                prior["metadata"]["consumer_sha256"] == CONSUMER_SHA, "receipt replay inputs mismatch")
+    report = manifest()
+    out = (args.out_dir or Path(f"/tmp/owner-replay-{expected[:10]}-{os.getpid()}")).resolve()
+    for root in [Path.cwd(), Path(git("rev-parse", "--absolute-git-dir")).resolve(),
+                 Path(git("rev-parse", "--git-common-dir")).resolve()]:
+        require(not out.is_relative_to(root), "output must be outside the repository")
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    print(f"Logs in {out}", flush=True)
+    report.update(overall_status="FAIL", build_status="unchecked", seconds={}, negative_fixtures={}, metadata={
+        "git_rev": expected, "git_tree": tree, "mathlib": MATHLIB, "toolchain": TOOLCHAIN,
+        "manifest_sha256": MANIFEST_SHA, "consumer_sha256": CONSUMER_SHA,
+        "run_negative_fixtures": args.run_negative_fixtures,
+        "trusted": "lean, lake, leanchecker, python3, git, bash, toolchain and dependency binaries"})
+    for h in claims(report):
+        h.update(status="FAIL", type_comparison="unchecked", kernel_replay="unchecked",
+                 test_command=shlex.join([*STRICT, str(CONSUMER)]))
+    try:
+        with tempfile.TemporaryDirectory(dir=out, prefix="scratch-") as temp:
+            verify(report, out, Path(temp), args.run_negative_fixtures)
+        report["overall_status"] = "PASS"
+    except Exception as error:
+        report["error"] = str(error)
+        raise
+    finally:
+        report["seconds"]["total"] = round(time.monotonic() - start, 3)
+        publish(report, out)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        sys.exit(f"Owner replay FAIL — {exc}")
