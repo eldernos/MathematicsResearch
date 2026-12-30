@@ -105,6 +105,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 96](#phase-96) |  | 9 | 2 |
 | [Phase 97](#phase-97) |  | 9 | 2 |
 | [Phase 98](#phase-98) |  | 5 | 5 |
+| [Phase 99](#phase-99) |  | 6 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1272,3 +1273,15 @@ Formal foundations and arithmetic synchronization (1,020 statements, 382 barrier
 **Results:** [GF-712](results.md#gf-712) · [GF-713](results.md#gf-713) · [GF-714](results.md#gf-714) · [GF-715](results.md#gf-715) · [GF-716](results.md#gf-716)
 
 **Lean modules first added:** [Phase98UpperTaper](../NormalityChecker/Phase98UpperTaper.lean) · [Phase98BinomialTensor](../NormalityChecker/Phase98BinomialTensor.lean) · [Phase98UpperTest](../NormalityChecker/Phase98UpperTest.lean) · [Phase98HeadlineClosures](../NormalityChecker/Phase98HeadlineClosures.lean) · [Phase98QuadraticTrace](../NormalityChecker/Phase98QuadraticTrace.lean)
+
+<a id="phase-99"></a>
+
+## Phase 99
+
+Algebraic trace geometry and formal closure (1,026 statements, 384 barriers, 7,586 Lean 4 theorems across 486 modules): Lean 4 proofs of strict half discrepancy for every real quadratic irrational, qualitative Weyl steering and strict 3/4 mixed traces, opposite-norm √34 and norm-(-2) √3 extensions, printed-core range/list/machine/bit-cap bridges, single-command owner replay, 128-row two-reader audit, and five private manuscript rehearsals.
+
+[notes/phase99](../notes/phase99) · [reviews/phase99](../reviews/phase99)
+
+**Results:** [GF-717](results.md#gf-717) · [GF-718](results.md#gf-718) · [GF-719](results.md#gf-719) · [GF-720](results.md#gf-720) · [GF-721](results.md#gf-721) · [GF-722](results.md#gf-722)
+
+**Lean modules first added:** [Phase99StrictHalf](../NormalityChecker/Phase99StrictHalf.lean) · [Phase99WeylSteering](../NormalityChecker/Phase99WeylSteering.lean) · [Phase99MixedTraces](../NormalityChecker/Phase99MixedTraces.lean) · [Phase99OppositeNorms](../NormalityChecker/Phase99OppositeNorms.lean) · [Phase99PrintClosure](../NormalityChecker/Phase99PrintClosure.lean)

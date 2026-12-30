@@ -6,7 +6,7 @@
 
 Two normal numbers can add to a number with any limiting discrepancy from 0 to 1. The same theorem gives the exact range when neither summand is normal.
 
-12 registered results: Kernel-verified 3, Lean-supported paper proof 3, Paper proof 6. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+12 registered results: Kernel-verified 3, Lean-supported paper proof 1, Paper proof 8. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="op-01"></a>
 
@@ -86,7 +86,7 @@ Strong finite-state dimension of x−y defines a translation-invariant pseudomet
 
 In a fixed base, a real is normal if each fixed head of a series for it has discrepancy tending to zero and the tails’ upper translation costs tend to zero as the cutoff grows. The translation cost is 1 minus orbit discrepancy.
 
-**Lean-supported paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-176-200.md#gf-200) · proof: [phase38/w1-discrepancy-remainder-sol.md](../../../notes/phase38/w1-discrepancy-remainder-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md)
+**Paper proof** · [Phase 38](../phases.md#phase-38) · [statement, scope and proofs](../id/gf-176-200.md#gf-200) · proof: [phase38/w1-discrepancy-remainder-sol.md](../../../notes/phase38/w1-discrepancy-remainder-sol.md), [phase38/formal-phase38.md](../../../notes/phase38/formal-phase38.md)
 
 <a id="gf-217"></a>
 
@@ -94,7 +94,7 @@ In a fixed base, a real is normal if each fixed head of a series for it has disc
 
 For m decompositions of the same real into a head and a tail, take r integer linear combinations of the heads whose coefficient rows sum to zero. If the combinations are jointly uniform, the tails’ strong finite-state dimensions sum to at least r.
 
-**Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-217) · proof: [phase39/w1-entropy-rank-sonnet.md](../../../notes/phase39/w1-entropy-rank-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md)
+**Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-217) · proof: [phase39/w1-entropy-rank-sonnet.md](../../../notes/phase39/w1-entropy-rank-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md)
 
 <a id="gf-218"></a>
 

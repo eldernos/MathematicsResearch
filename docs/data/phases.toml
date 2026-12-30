@@ -2393,3 +2393,15 @@ folders = ["notes/phase98", "reviews/phase98"]
 receipts = ["reviews/phase98/Verification.md"]
 lean_modules = ["Phase98UpperTaper", "Phase98BinomialTensor", "Phase98UpperTest", "Phase98HeadlineClosures", "Phase98QuadraticTrace"]
 results = ["GF-712", "GF-713", "GF-714", "GF-715", "GF-716"]
+
+[[phase]]
+key = "phase-99"
+kind = "phase"
+number = 99
+title = "Phase 99"
+headline = "Algebraic trace geometry and formal closure (1,026 statements, 384 barriers, 7,586 Lean 4 theorems across 486 modules): Lean 4 proofs of strict half discrepancy for every real quadratic irrational, qualitative Weyl steering and strict 3/4 mixed traces, opposite-norm √34 and norm-(-2) √3 extensions, printed-core range/list/machine/bit-cap bridges, single-command owner replay, 128-row two-reader audit, and five private manuscript rehearsals."
+review = "review/phases/99.html"
+folders = ["notes/phase99", "reviews/phase99"]
+receipts = []
+lean_modules = ["Phase99StrictHalf", "Phase99WeylSteering", "Phase99MixedTraces", "Phase99OppositeNorms", "Phase99PrintClosure"]
+results = ["GF-717", "GF-718", "GF-719", "GF-720", "GF-721", "GF-722"]

@@ -6,7 +6,7 @@
 
 Euler’s cubed binary product contains all 32 five-bit words by digit 251, but not by digit 250. It has equal limiting bit frequencies and maximal discrepancy.
 
-20 registered results: Kernel-verified 1, Lean-supported paper proof 7, Paper proof 12. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+20 registered results: Kernel-verified 1, Lean-supported paper proof 1, Paper proof 18. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-442"></a>
 
@@ -22,7 +22,7 @@ For the cube of Euler’s product at 1/2, Lean verifies that the longest length 
 
 For Euler’s product ∏(1−b⁻ᵏ) over positive k, the all-zero word and the word repeating the largest digit each have limiting frequency 1/2 at every length in base b. Other words have frequency zero, and some never occur.
 
-**Lean-supported paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-03) · proof: [phase20/euler-product.md](../../../notes/phase20/euler-product.md) · benchmark: [BC-27 Euler's product E\_2](../../constants/bc-27.md), [BC-28 Euler's product E\_3](../../constants/bc-28.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-03) · proof: [phase20/euler-product.md](../../../notes/phase20/euler-product.md) · benchmark: [BC-27 Euler's product E\_2](../../constants/bc-27.md), [BC-28 Euler's product E\_3](../../constants/bc-28.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-04"></a>
 
@@ -30,7 +30,7 @@ For Euler’s product ∏(1−b⁻ᵏ) over positive k, the all-zero word and th
 
 In every integer base b ≥ 2, the cube of Euler’s product ∏(1−b⁻ᵏ) contains every base-b word, although the all-zero word and the word repeating the largest digit each have limiting frequency 1/2 at every length.
 
-**Lean-supported paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-04) · proof: [phase20/euler-product.md](../../../notes/phase20/euler-product.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-30 Euler's cube E\_2³](../../constants/bc-30.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-04) · proof: [phase20/euler-product.md](../../../notes/phase20/euler-product.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-30 Euler's cube E\_2³](../../constants/bc-30.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-16"></a>
 
@@ -38,7 +38,7 @@ In every integer base b ≥ 2, the cube of Euler’s product ∏(1−b⁻ᵏ) co
 
 In an odd base b, multiplying the square of Euler’s product ∏(1−b⁻ᵏ) by half an odd integer gives base-b discrepancy tending to 2/3.
 
-**Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-16) · proof: [phase21/euler-scalings-and-reciprocals.md](../../../notes/phase21/euler-scalings-and-reciprocals.md) · benchmark: [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-16) · proof: [phase21/euler-scalings-and-reciprocals.md](../../../notes/phase21/euler-scalings-and-reciprocals.md) · benchmark: [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-450"></a>
 
@@ -54,7 +54,7 @@ For real q strictly between minus one and one, the cube of the product of 1−q�
 
 For positive integers D and m with D dividing bᵐ−1, the multiplicative order of b modulo D(bᵐ−1) is mD when the modulus exceeds 1. The corresponding order modulo D(bᵐ+1) is 2m.
 
-**Lean-supported paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-26-50.md#gf-26) · proof: [phase22/normal-reciprocals-and-signs.md](../../../notes/phase22/normal-reciprocals-and-signs.md) · benchmark: [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-26-50.md#gf-26) · proof: [phase22/normal-reciprocals-and-signs.md](../../../notes/phase22/normal-reciprocals-and-signs.md) · benchmark: [BF-10 Normal reciprocals of kernel elements](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-27"></a>
 
@@ -70,7 +70,7 @@ For every integer base b ≥ 2, some sets M of positive integers have upper dens
 
 Using a Matomäki–Radziwiłł preprint for carry control, both binary digits of the square of Euler’s product ∏(1−2⁻ᵏ) have lower limiting frequency at least 1/40000.
 
-**Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-29) · proof: [phase23/euler-square-and-higher-order-tower.md](../../../notes/phase23/euler-square-and-higher-order-tower.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-29) · proof: [phase23/euler-square-and-higher-order-tower.md](../../../notes/phase23/euler-square-and-higher-order-tower.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-30"></a>
 
@@ -78,7 +78,7 @@ Using a Matomäki–Radziwiłł preprint for carry control, both binary digits o
 
 When Euler’s product is scaled by a rational with denominator coprime to the base, the nonzero atoms of its limiting orbit distribution pair under reflection modulo one. In base 2 the digits balance exactly when the mass at zero splits evenly between the two sides.
 
-**Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-30) · proof: [phase23/rational-scalings-and-signed-special.md](../../../notes/phase23/rational-scalings-and-signed-special.md) · benchmark: [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-30) · proof: [phase23/rational-scalings-and-signed-special.md](../../../notes/phase23/rational-scalings-and-signed-special.md) · benchmark: [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-43"></a>
 

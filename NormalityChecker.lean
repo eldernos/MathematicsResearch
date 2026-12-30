@@ -365,3 +365,8 @@ public import NormalityChecker.Phase98BinomialTensor
 public import NormalityChecker.Phase98UpperTest
 public import NormalityChecker.Phase98HeadlineClosures
 public import NormalityChecker.Phase98QuadraticTrace
+public import NormalityChecker.Phase99StrictHalf
+public import NormalityChecker.Phase99WeylSteering
+public import NormalityChecker.Phase99MixedTraces
+public import NormalityChecker.Phase99OppositeNorms
+public import NormalityChecker.Phase99PrintClosure

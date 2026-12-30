@@ -1043,7 +1043,7 @@ blurb = "At binary cutoff N, rational formulas for ln 2 using real and Gaussian 
 topic = "classical"
 group = "denominators"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 At each cutoff *N*, choose any rational combination *S*<sup>(*N*)</sup> of the real and Gaussian dyadic logarithm sources (or flat trace sources of CC-41) with *S*<sup>(*N*)</sup>(∞) = ln 2, collapsing to a parameter vector θ<sub>*N*</sub> ∈ ℚ⁴ of height *H*<sub>*N*</sub>. Write *q*<sub>*N*</sub> for the reduced denominator of 2<sup>*N*</sup>*S*<sup>(*N*)</sup>(*N*) at homogeneous cutoffs. If log *H*<sub>*N*</sub> = *o*(*N*), then (log *q*<sub>*N*</sub>)/*N* − ρ(θ<sub>*N*</sub>) → 0, where ρ is the fixed-formula rate of CC-23. In particular liminf (log *q*<sub>*N*</sub>)/*N* ≥ 5/12, no limit point lies strictly between 5/12 and 13/30, and staying away from (0, 0, 0, −5) gives liminf ≥ 13/30.
 
@@ -1146,7 +1146,7 @@ blurb = "For any nonprincipal real Dirichlet character χ, sum χ(m)/(2ᵐ−1) 
 topic = "classical"
 group = "character-lambert"
 quantifiers = ["eventually", "moving-window", "limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let χ be a nonprincipal real Dirichlet character (such as χ₄, where (χ₄ ∗ 1)(*n*) = *r*₂(*n*)/4) and set *L*<sub>χ</sub> = Σ<sub>*m*≥1</sub> χ(*m*)/(2<sup>*m*</sup> − 1). The limiting frequency of ones in the binary expansion of *L*<sub>χ</sub> is zero, with at most *O*<sub>χ</sub>(*N*/√log *N*) ones in the first *N* bits; hence *L*<sub>χ</sub> is unconditionally not simply normal in base two. Conversely, for every fixed binary word *w* and every 7/12 < *a* ≤ 1, *w* occurs at least *c*<sub>*a*,*w*,χ</sub> *H*/√log *N* times in every sufficiently late window [*N*, *N* + *H*) with *N*<sup>*a*</sup> ≤ *H* ≤ *N*. In particular *L*<sub>χ</sub> is base-2 disjunctive, and every binary word containing a one occurs Θ<sub>*w*,χ</sub>(*N*/√log *N*) times in the first *N* bits.
 '''
@@ -1188,9 +1188,9 @@ blurb = "For every odd Dirichlet character χ, including imprimitive ones, the s
 topic = "classical"
 group = "character-lambert"
 quantifiers = ["eventually", "moving-window", "limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = '''
-Let *q*₀ ≥ 3, let *S* be a set of primes coprime to *q*₀ containing all primes in at least one reduced residue class modulo *q*₀ with reciprocal-sum density δ ∈ (0, 1), and let *c*(*n*) be a nonnegative integer multiplicative function with *c*(*p*ᵉ) ≤ *e* + 1, *c*(*p*) = 2 on *S*, and *c*(*p*) = 0 on other primes coprime to *q*₀ (for example *L*<sub>χ</sub> = Σ χ(*m*)/(2ᵐ − 1) for any nonprincipal real Dirichlet character χ, where δ = 1/2, or the index-four family supported on *p* ≡ 1 (mod 5), where δ = 1/4). Set *L*<sub>*f*</sub> = Σ<sub>*n*≥1</sub> *c*(*n*) 2⁻ⁿ.
+Let *q*₀ ≥ 3, let *S* be a set of primes coprime to *q*₀ containing all primes in at least one reduced residue class *a*₀ modulo *q*₀ and satisfying the bounded-error reciprocal sum Σ<sub>*p*≤*x*, *p*∈*S*</sub> 1/*p* = δ log log *x* + *O*(1) (*x* ≥ 3) for some δ ∈ (0, 1), and let *c*(*n*) be a nonnegative integer multiplicative function with *c*(1) = 1, *c*(*p*ᵉ) ≤ *e* + 1 for every prime power *p*ᵉ, *c*(*p*) = 2 on *S*, *c*(*p*) = 0 on other primes coprime to *q*₀, and one fixed prime *p*₀ ∈ *S* with *c*(*p*₀<sup>2*u*</sup>) = 2*u* + 1 for every integer *u* ≥ 0 (for example *L*<sub>χ</sub> = Σ χ(*m*)/(2ᵐ − 1) for any nonprincipal real Dirichlet character χ, where δ = 1/2, or the index-four family supported on *p* ≡ 1 (mod 5), where δ = 1/4). Set *L*<sub>*f*</sub> = Σ<sub>*n*≥1</sub> *c*(*n*) 2⁻ⁿ. Implied constants and thresholds may depend on the fixed arithmetic data (*c*, *S*, *q*₀, *p*₀, δ) and on displayed parameters (*w*, *k*, *a*), but never on *N* or *H*.
 
 For every fixed binary word *w* ≠ 0ᵏ of length *k* and every 7/12 < *a* ≤ 1, the occurrence count #<sub>*w*</sub>(*N*, *H*) in [*N*, *N* + *H*) satisfies
 ```math
@@ -1231,7 +1231,7 @@ blurb = "In the Erdős–Borwein carry model, matching the independent compariso
 topic = "classical"
 group = "erdos-borwein-lambert"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 For the Erdős–Borwein constant *E* = Σ τ(*m*) 2⁻ᵐ, define the bounded 16-column statistic Ψ₁₆(*R*₁₆) = **1**[*R*₁₆ ≥ 2¹⁵] + Σ<sub>*k*=1..556</sub> (1 − *k*/557) **1**[*R*₁₆ = 2¹⁵ − *k*]. Combined with Phase 14's unconditional tail-mean bound μ ∈ [2.0762592, 2.0763285], limsup 𝔼<sub>*I*</sub>[Ψ₁₆(*R*₁₆)] < 0.4962723 along any sequence of dyadic shells implies limsup *f*<sub>*I*</sub>(1) < 1/2 (hence *E* is not simply normal); the comparison law *Q*<sub>∞</sub> gives 𝔼<sub>*Q*₁₆</sub>[Ψ₁₆] ≤ 0.4960081 and *p*<sub>∗</sub> ∈ [0.492450290, 0.492460864]. Conversely, every truncation *D* ≤ 15 admits an exact countermodel with *R*<sub>*D*</sub> ~ *Q*<sub>*D*</sub>, tail mean ≤ μ, and *f*(1) ≥ 1/2.
 
@@ -1878,7 +1878,7 @@ blurb = "Among the first N binary shifts of ln 2, many visits to the interval fr
 topic = "classical"
 group = "pi-log2-discrepancy"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = "For any fixed nonzero rational logarithm x and all large N, N(1−D_N(x,2)) is at least a positive constant times (log N)^(9/4)/(log log N)^(3/4)."
 scope = "The interval is [106/257,151/257]. The analytic input is the all-prefix excess estimate in CC-79 and its rational extension. The transfer is formal. This weaker rate isolates the gain from spacing alone."
 lean = ["NormalityChecker.Phase88Discrepancy.eventually_radix_deficit_log_squared"]

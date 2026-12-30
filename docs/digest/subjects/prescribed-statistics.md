@@ -6,7 +6,7 @@
 
 An explicit positive series can be programmed to have any limiting discrepancy, including intermediate values. Fast rational approximation can coexist with normality.
 
-51 registered results: Kernel-verified 4, Lean-supported paper proof 7, Paper proof 40. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+51 registered results: Kernel-verified 4, Lean-supported paper proof 1, Paper proof 46. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="sy-02"></a>
 
@@ -62,7 +62,7 @@ Finitely many series on one prime, with rationally independent depth-growth weig
 
 Fix an integer base b ≥ 2. There is a real W whose shifted prefix denominators eventually retain each prime coprime to b, and every nonconstant rational polynomial in W is both Liouville and normal in base b.
 
-**Lean-supported paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-10) · proof: [phase20/all-prime-polynomials.md](../../../notes/phase20/all-prime-polynomials.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-10) · proof: [phase20/all-prime-polynomials.md](../../../notes/phase20/all-prime-polynomials.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-11"></a>
 
@@ -198,7 +198,7 @@ In every dimension d ≥ 2, computable positive rational-coefficient series on a
 
 Let t be the order of base b modulo an odd prime p coprime to b, and v the exponent of p in i. For base-b sums with coefficients p⁻ˢᵛ at positions t·iᵈ for distinct positive integers s, any rational polynomial of total degree 1 to d−1 in them is normal in base b.
 
-**Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-14) · proof: [phase21/nonlinear-boundary.md](../../../notes/phase21/nonlinear-boundary.md), [phase21/multivariate-and-dense-allprime.md](../../../notes/phase21/multivariate-and-dense-allprime.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-14) · proof: [phase21/nonlinear-boundary.md](../../../notes/phase21/nonlinear-boundary.md), [phase21/multivariate-and-dense-allprime.md](../../../notes/phase21/multivariate-and-dense-allprime.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-15"></a>
 
@@ -214,7 +214,7 @@ In every integer base, a quasi-polynomial series can have consecutive position r
 
 Scale the square of a valuation-weighted series on a quadratic schedule by a fixed prime power and split by total denominator depth. The low-depth part preserves asymptotic discrepancy in the construction base, so the scaled square shares the tail’s discrepancy limit points.
 
-**Lean-supported paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-24) · proof: [phase22/nonlinear-equality-boundary.md](../../../notes/phase22/nonlinear-equality-boundary.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-24) · proof: [phase22/nonlinear-equality-boundary.md](../../../notes/phase22/nonlinear-equality-boundary.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-25"></a>
 
@@ -230,7 +230,7 @@ Let t be the order of base b modulo an odd prime p coprime to b, and v the expon
 
 For any integer base b ≥ 2 and odd prime p not dividing b, weight the terms at positions t times i squared by the reciprocal p-part of i, with t the order of b modulo p. The square of the resulting series is irrational.
 
-**Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-33) · proof: [phase23/nonlinear-multivariate-and-denser-mu.md](../../../notes/phase23/nonlinear-multivariate-and-denser-mu.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-33) · proof: [phase23/nonlinear-multivariate-and-denser-mu.md](../../../notes/phase23/nonlinear-multivariate-and-denser-mu.md) · benchmark: [BF-19 Valuation-weighted power schedules](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-34"></a>
 
@@ -292,9 +292,9 @@ One binary expansion obeys the uniform approximation restriction while every sta
 
 ### GF-651 · Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality
 
-Lean checks the 2-adic shortcut Collatz cut lift, prefix bijection, word reversal and finite window equivalence. On paper, conditional-bit joint normality holds uniformly in the incoming state and drives polynomial-time short-block editing in either direction.
+A Lean core covers the 2-adic shortcut Collatz cut lift, prefix bijection, word reversal and finite window equivalence. On paper, conditional-bit joint normality holds uniformly in the incoming state and drives polynomial-time short-block editing in either direction.
 
-**Lean-supported paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-651) · proof: [phase91/Collatz/Core](../../../notes/phase91/Collatz/Core/README.md), [phase91/Collatz/Core/Provenance.md](../../../notes/phase91/Collatz/Core/Provenance.md), [phase91/Collatz/Core/LeanReplay.md](../../../notes/phase91/Collatz/Core/LeanReplay.md), [reviews/phase91/B1-review.md](../../../reviews/phase91/B1-review.md), [reviews/phase91/B1-recheck.md](../../../reviews/phase91/B1-recheck.md)
+**Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/gf-651-675.md#gf-651) · proof: [phase91/Collatz/Core](../../../notes/phase91/Collatz/Core/README.md), [phase91/Collatz/Core/Provenance.md](../../../notes/phase91/Collatz/Core/Provenance.md), [phase91/Collatz/Core/LeanReplay.md](../../../notes/phase91/Collatz/Core/LeanReplay.md), [reviews/phase91/B1-review.md](../../../reviews/phase91/B1-review.md), [reviews/phase91/B1-recheck.md](../../../reviews/phase91/B1-recheck.md)
 
 <a id="gf-653"></a>
 
@@ -318,7 +318,7 @@ Every 2-adic map sending odd y to (ay + c)/2 for odd multiplier a outside ±1 sa
 
 Any lossless binary encoder producing only simply normal outputs needs worst-case decoding overhead tending to infinity, and every nondecreasing uniform allowance g has convergent dyadic sum of 2 to the minus g at powers of 2, even without continuity.
 
-**Lean-supported paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-657) · proof: [phase92/Converse](../../../notes/phase92/Converse/README.md), [phase92/Converse/Nonmonotone.md](../../../notes/phase92/Converse/Nonmonotone.md), [phase92/Converse/LeanReplay.md](../../../notes/phase92/Converse/LeanReplay.md), [reviews/phase92/A1-blind.md](../../../reviews/phase92/A1-blind.md), [reviews/phase92/A1-review.md](../../../reviews/phase92/A1-review.md)
+**Paper proof** · [Phase 92](../phases-3.md#phase-92) · [statement, scope and proofs](../id/gf-651-675.md#gf-657) · proof: [phase92/Converse](../../../notes/phase92/Converse/README.md), [phase92/Converse/Nonmonotone.md](../../../notes/phase92/Converse/Nonmonotone.md), [phase92/Converse/LeanReplay.md](../../../notes/phase92/Converse/LeanReplay.md), [reviews/phase92/A1-blind.md](../../../reviews/phase92/A1-blind.md), [reviews/phase92/A1-review.md](../../../reviews/phase92/A1-review.md)
 
 <a id="gf-658"></a>
 

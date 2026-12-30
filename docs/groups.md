@@ -10,31 +10,31 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 
 | Subject | Results | Kernel-verified | Lean-supported | Paper | Finite computation |
 | --- | --- | --- | --- | --- | --- |
-| [01 · Addition and the geometry of discrepancy](#addition) | 12 | 3 | 3 | 6 | 0 |
-| [02 · Stoneham numbers and polynomial images](#stoneham) | 20 | 11 | 5 | 4 | 0 |
-| [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 13 | 31 | 0 |
+| [01 · Addition and the geometry of discrepancy](#addition) | 12 | 3 | 1 | 8 | 0 |
+| [02 · Stoneham numbers and polynomial images](#stoneham) | 20 | 11 | 3 | 6 | 0 |
+| [03 · The exceptional parameter, products and other radices](#stoneham-products) | 55 | 11 | 5 | 39 | 0 |
 | [04 · Localized logarithms and weighted supports](#localized-logarithms) | 21 | 19 | 0 | 2 | 0 |
-| [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 9 | 14 | 0 |
-| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 51 | 4 | 7 | 40 | 0 |
-| [07 · Bounded partial quotients and absolute normality](#bounded-quotients) | 18 | 1 | 2 | 15 | 0 |
-| [08 · Sparse coefficients, carries and the translation kernel](#sparse-carries) | 15 | 3 | 5 | 7 | 0 |
-| [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 7 | 12 | 0 |
-| [10 · Theta series, modular forms and partition products](#theta-modular) | 22 | 1 | 6 | 12 | 3 |
-| [11 · Character Lambert series](#character-lambert) | 11 | 0 | 7 | 4 | 0 |
-| [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 27 | 65 | 0 |
+| [05 · Signed expansions, cancellation and spectra](#signed-resonance) | 39 | 16 | 6 | 17 | 0 |
+| [06 · Designing numbers with prescribed statistics](#prescribed-statistics) | 51 | 4 | 1 | 46 | 0 |
+| [07 · Bounded partial quotients and absolute normality](#bounded-quotients) | 18 | 1 | 1 | 16 | 0 |
+| [08 · Sparse coefficients, carries and the translation kernel](#sparse-carries) | 15 | 3 | 3 | 9 | 0 |
+| [09 · Euler’s product, its cube and the last missing word](#euler-product) | 20 | 1 | 1 | 18 | 0 |
+| [10 · Theta series, modular forms and partition products](#theta-modular) | 22 | 1 | 1 | 17 | 3 |
+| [11 · Character Lambert series](#character-lambert) | 11 | 0 | 3 | 8 | 0 |
+| [12 · Erdős–Borwein and five dense Lambert laws](#erdos-borwein-lambert) | 97 | 5 | 13 | 79 | 0 |
 | [13 · Rational shifts, entropy and the word-length transition](#rational-shifts) | 10 | 2 | 1 | 7 | 0 |
-| [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 6 | 9 | 2 |
-| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 51 | 5 | 10 | 33 | 3 |
-| [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 7 | 13 | 0 |
-| [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 15 | 12 | 0 |
+| [14 · Divisibility chains and the reciprocal Fermat constant](#divisibility-chains) | 20 | 3 | 4 | 11 | 2 |
+| [15 · Extremal measures, memory and explicit normal examples](#extremal-measures) | 51 | 5 | 5 | 38 | 3 |
+| [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 6 | 14 | 0 |
+| [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 11 | 16 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 6 | 18 | 2 |
-| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 9 | 29 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 162 | 19 | 31 | 112 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 46 | 2 | 11 | 33 | 0 |
-| [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 7 | 11 | 11 |
-| [23 · Computability and excluded methods](#computability-barriers) | 33 | 0 | 7 | 26 | 0 |
-| [24 · Beyond the main families](#beyond-families) | 42 | 3 | 10 | 29 | 0 |
-| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 87 | 24 | 14 | 49 | 0 |
+| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 3 | 35 | 2 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 167 | 22 | 21 | 124 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 47 | 3 | 9 | 35 | 0 |
+| [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
+| [23 · Computability and excluded methods](#computability-barriers) | 33 | 0 | 5 | 28 | 0 |
+| [24 · Beyond the main families](#beyond-families) | 42 | 3 | 4 | 35 | 0 |
+| [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 87 | 24 | 2 | 61 | 0 |
 
 <a id="addition"></a>
 
@@ -53,8 +53,8 @@ Two normal numbers can add to a number with any limiting discrepancy from 0 to 1
 | [OP-07](results.md#op-07) | Boundary spectrum and inverse inequality for integer dilation | Written proof | eventually |
 | [GF-197](results.md#gf-197) † | Finite-window entropy triangle and entropy approximation with quantitative floors | Written proof | eventually, limit law |
 | [GF-198](results.md#gf-198) † | Information pseudometric d_b, abstract information geometry and comparison with the discrepancy pseudometric | Lean + written deduction |  |
-| [GF-200](results.md#gf-200) ★ | Finite and moving-cutoff discrepancy approximation budgets and sharp countable-aggregation criteria | Lean + written deduction | every prefix, eventually |
-| [GF-217](results.md#gf-217) ★ | General entropy-rank theorem, integer-linear carry recursion, Hall/matroid bounds and base-polytope sharpness | Lean + written deduction |  |
+| [GF-200](results.md#gf-200) ★ | Finite and moving-cutoff discrepancy approximation budgets and sharp countable-aggregation criteria | Written proof | every prefix, eventually |
+| [GF-217](results.md#gf-217) ★ | General entropy-rank theorem, integer-linear carry recursion, Hall/matroid bounds and base-polytope sharpness | Written proof |  |
 | [GF-218](results.md#gf-218) † | Isometric Hamming-cube slice heads, continuum non-separability of (ℝ/D_b, d_b), splice convergence and cyclic-tiling barrier | Written proof |  |
 
 <a id="stoneham"></a>
@@ -75,8 +75,8 @@ In the construction base, a whole rational polynomial algebra inherits normality
 | [ST-11](results.md#st-11) | Polynomial images for every coprime Stoneham parameter above two | Lean | limit law |
 | [ST-16](results.md#st-16) | Tied leading degrees with divisible coefficients | Lean | limit law |
 | [ST-17](results.md#st-17) | Alternate radices for polynomial images and excess zeros in radix 48 | Lean | limit law |
-| [ST-18](results.md#st-18) | Power-saving discrepancy for odd-prime Stoneham polynomials | Lean + written deduction | every prefix |
-| [ST-28](results.md#st-28) | Power-saving discrepancy for coprime Stoneham parameters | Lean + written deduction | every prefix |
+| [ST-18](results.md#st-18) | Power-saving discrepancy for odd-prime Stoneham polynomials | Written proof | every prefix |
+| [ST-28](results.md#st-28) | Power-saving discrepancy for coprime Stoneham parameters | Written proof | every prefix |
 | [GF-61](results.md#gf-61) ★ | Reciprocal Stoneham coefficient theorem, 1/α(2, 3) linear run bound, normalized reciprocal C_{p,b} Lambert law, transformation closure matrix, and algebraic-function extension of GF-54 | Lean + written deduction | eventually |
 | [GF-67](results.md#gf-67) ★ | Kernel-verified exact prime-power and composite eventual periodicity and minimal onsets of reciprocal Stoneham and normalized Lambert coefficients | Lean |  |
 | [GF-71](results.md#gf-71) ★ | Exact reciprocal Stoneham & normalized Lambert periodicity, natural boundary |z| = 1, 116-digit C_{3,2} exclusion, 1/α(2, 3) binary run bound N/2 + O((log N)²), and ST-11 obstruction | Lean + written deduction | eventually |
@@ -106,17 +106,17 @@ Multiplying Stoneham numbers from different prime families can leave long stretc
 | [ST-21](results.md#st-21) | The exact upper discrepancy in terms of rational cycles | Lean + written deduction | eventually |
 | [ST-22](results.md#st-22) | Two resonant radix classes for the shifted Stoneham square | Lean |  |
 | [ST-23](results.md#st-23) | Normality of all quartics at parameter two | Lean | limit law |
-| [ST-24](results.md#st-24) | Parameter-two polynomial normality in degrees three through fifteen | Lean + written deduction | limit law |
+| [ST-24](results.md#st-24) | Parameter-two polynomial normality in degrees three through fifteen | Written proof | limit law |
 | [ST-25](results.md#st-25) | A discrepancy bound of 143881/250000 for the two-prime product | Lean | every prefix, eventually |
 | [ST-26](results.md#st-26) | The ordinary upper density of simultaneous top-power failures | Written proof | eventually |
 | [ST-27](results.md#st-27) | Joint denominator losses at arbitrary depths in the two-prime product | Lean + written deduction | density one |
 | [ST-29](results.md#st-29) | Removing full rectangles from the mixed-product discrepancy bound | Lean + written deduction | eventually |
-| [ST-30](results.md#st-30) | Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics | Lean + written deduction |  |
-| [ST-31](results.md#st-31) | Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families | Lean + written deduction | limit law |
-| [ST-32](results.md#st-32) | Discrepancy within 2.85 × 10⁻¹⁰ of 4/11 and iterated-logarithmic sparsity for α(2, 3) α(2, 5) | Lean + written deduction | eventually |
-| [ST-33](results.md#st-33) | Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families | Lean + written deduction | limit law |
+| [ST-30](results.md#st-30) | Functional equation, transcendence, isometry and integer recurrence for parameter-two quadratics | Written proof |  |
+| [ST-31](results.md#st-31) | Parameter-two polynomial normality in degrees 3 through 120 and seven infinite cyclic-descent families | Written proof | limit law |
+| [ST-32](results.md#st-32) | Discrepancy within 2.85 × 10⁻¹⁰ of 4/11 and iterated-logarithmic sparsity for α(2, 3) α(2, 5) | Written proof | eventually |
+| [ST-33](results.md#st-33) | Least orbit order, p-adic cyclic descent, degree 128 and sixteen infinite parameter-two families | Written proof | limit law |
 | [ST-34](results.md#st-34) | Exact plateau-cycle spectra and unconditional sub-quarter bounds for parameter-two quadratics | Written proof | eventually |
-| [ST-35](results.md#st-35) | Empirical-mixture cycle discrepancy, zero-slack 4/11 reduction and infinite family of mixed-prime products | Lean + written deduction | eventually |
+| [ST-35](results.md#st-35) | Empirical-mixture cycle discrepancy, zero-slack 4/11 reduction and infinite family of mixed-prime products | Written proof | eventually |
 | [GF-154](results.md#gf-154) | Fixed-frequency reciprocal Stoneham shadows at moving moduli | Written proof | every prefix |
 | [GF-155](results.md#gf-155) | Limits of reciprocal coefficient recovery and exact modular depth controls | Written proof |  |
 | [GF-170](results.md#gf-170) | Exact 3-adic contact of normalized reciprocal Lambert coefficients | Written proof |  |
@@ -126,8 +126,8 @@ Multiplying Stoneham numbers from different prime families can leave long stretc
 | [GF-338](results.md#gf-338) | Stoneham retention in degree 256 and two infinite degree-four descents | Written proof | limit law |
 | [GF-339](results.md#gf-339) | Distinct reciprocal packet residues can have Weyl means tending to one | Written proof |  |
 | [GF-363](results.md#gf-363) | Exact ternary carry formula for the binary Stoneham number | Lean | every prefix |
-| [GF-364](results.md#gf-364) | Density-one ternary Stoneham reproduction and a two-pair test | Lean + written deduction | density one, limit law |
-| [GF-365](results.md#gf-365) | Power-saving discrepancy in cross-radix Stoneham windows | Lean + written deduction | eventually |
+| [GF-364](results.md#gf-364) | Density-one ternary Stoneham reproduction and a two-pair test | Written proof | density one, limit law |
+| [GF-365](results.md#gf-365) | Power-saving discrepancy in cross-radix Stoneham windows | Written proof | eventually |
 | [GF-388](results.md#gf-388) | Three infinite families of dyadic Stoneham retention degrees | Written proof | limit law |
 | [GF-395](results.md#gf-395) | Walsh cancellation for Stoneham and stationary exact-order models | Written proof | eventually |
 | [GF-396](results.md#gf-396) | Full-clearance Stoneham zero windows with discrepancy lower bounds | Written proof | eventually |
@@ -208,7 +208,7 @@ Even positive combinations of normal series can resonate. A finite polynomial te
 | [DS-11](results.md#ds-11) | Hausdorff dimension of the discrepancy spectrum | Written proof |  |
 | [GF-160](results.md#gf-160) ★ | All-prefix digit laws and exact dimensions of the seventh cyclotomic triple | Lean + written deduction | eventually, limit law |
 | [GF-161](results.md#gf-161) | Exact dimension spectrum for Euler translates of the resonant triple | Written proof | eventually |
-| [GF-177](results.md#gf-177) ★ | Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness | Lean + written deduction | limit law |
+| [GF-177](results.md#gf-177) ★ | Exact classification of cyclotomic finite-state dimension pairs and order-2-normal nonnormal witness | Written proof | limit law |
 | [GF-190](results.md#gf-190) ★ | Arbitrary-order normality with prescribed rational cyclotomic dimensions, discrepancy locking and p∣d affine residues | Lean + written deduction | eventually, limit law |
 | [GF-199](results.md#gf-199) ★ | Nested-decomposition tail packing and unconditional power-of-two CR-07 tail separation | Lean + written deduction | eventually, limit law |
 | [GF-201](results.md#gf-201) | Dense zero-entropy remainders and the fixed-denominator-lattice obstruction for chronological CR-07 tails | Written proof | eventually |
@@ -216,9 +216,9 @@ Even positive combinations of normal series can resonate. A finite polynomial te
 | [GF-211](results.md#gf-211) ★ | Unconditional real and equal finite-state dimension pairs and non-grid dense weighted transfer | Written proof | eventually, limit law |
 | [GF-216](results.md#gf-216) ★ | q-adic unique-minimum CR-01 normality criterion, protected-prime ordered heads and native ternary heads of ln 2 | Lean + written deduction | limit law |
 | [GF-226](results.md#gf-226) ★ | Dense cyclotomic equal-dimension realization (threshold 13), two-prime NN-cell Haar law, individual cap-two windows and cubic packet obstructions | Written proof | moving window, limit law |
-| [GF-233](results.md#gf-233) ★ | Packet defect calculus, natural cyclotomic Teichmüller resets with Dim_FS < 1, positive binomial √2 resets, square-index Lambert Dim_FS = 0 and classical tail barriers | Lean + written deduction | eventually |
+| [GF-233](results.md#gf-233) ★ | Packet defect calculus, natural cyclotomic Teichmüller resets with Dim_FS < 1, positive binomial √2 resets, square-index Lambert Dim_FS = 0 and classical tail barriers | Written proof | eventually |
 | [GF-234](results.md#gf-234) | Hall polymatroid direction obstruction, single-prime ray joint-normality rank φ(d), arithmetic correlated normal pair (T_1, T_2) and half-dimension triple budget | Written proof | limit law |
-| [GF-236](results.md#gf-236) ★ † | Complete consecutive CR-07 and native ternary block normality, exact 2-adic window theorem, CC-01 protected heads (K ≥ 58) and exponentially weighted ray dichotomy | Lean + written deduction | limit law |
+| [GF-236](results.md#gf-236) ★ † | Complete consecutive CR-07 and native ternary block normality, exact 2-adic window theorem, CC-01 protected heads (K ≥ 58) and exponentially weighted ray dichotomy | Written proof | limit law |
 | [GF-240](results.md#gf-240) ★ | Arbitrary finite off-radix prime sparse cyclotomic word/dimension laws on the actual log-phase subgroup, sharp dense threshold K_*(b, p) and computable equal-dimension realization | Written proof | limit law |
 | [GF-258](results.md#gf-258) | Exact joint law of the ternary ray pair (T₁, T₂), the finite-state dimension pairs (1/2, 3/4), (1/4, 1/2), (7/10, 7/8) and the same-prime reconciliation of GF-233 and GF-234 | Written proof | limit law |
 | [GF-259](results.md#gf-259) | Reset defects, exact natural resets for BC-01 to BC-05, the doubling-block pole obstruction for logarithmic rows, binomial √2 footprint concurrency and sparse Lambert rows of finite-state dimension zero | Written proof | every prefix, finite range |
@@ -257,13 +257,13 @@ An explicit positive series can be programmed to have any limiting discrepancy, 
 | [OP-16](results.md#op-16) | Polynomial-normal algebras with separated pole depths | Written proof | limit law |
 | [OP-17](results.md#op-17) | A polynomial-normal algebra on distinct retained primes | Written proof | limit law |
 | [OP-18](results.md#op-18) | Quantitative joint box distribution from an algebraic direction | Written proof | every prefix |
-| [GF-10](results.md#gf-10) ★ | Universal all-prime polynomial normality and protected-pole algebras | Lean + written deduction | every prefix, limit law |
+| [GF-10](results.md#gf-10) ★ | Universal all-prime polynomial normality and protected-pole algebras | Written proof | every prefix, limit law |
 | [GF-11](results.md#gf-11) ★ | Higher-degree polynomial normality on power schedules below the schedule degree | Written proof | limit law |
-| [GF-14](results.md#gf-14) ★ | Effective nonlinear discrepancy rates, multivariate distinct-order normality, and the d = r boundary | Lean + written deduction | eventually, limit law |
+| [GF-14](results.md#gf-14) ★ | Effective nonlinear discrepancy rates, multivariate distinct-order normality, and the d = r boundary | Written proof | eventually, limit law |
 | [GF-15](results.md#gf-15) ★ | Denser all-prime polynomial normality on polynomial and quasi-polynomial schedules | Written proof | eventually, limit law |
-| [GF-24](results.md#gf-24) | Nonlinear equality-boundary retirement filtration, Hooley run barrier and cubic obstructions at d = r | Lean + written deduction | eventually |
+| [GF-24](results.md#gf-24) | Nonlinear equality-boundary retirement filtration, Hooley run barrier and cubic obstructions at d = r | Written proof | eventually |
 | [GF-25](results.md#gf-25) ★ | Uniform short-orbit cancellation for all d ≥ r + 1 and non-Liouville all-prime polynomial normality with exact irrationality exponents | Written proof | eventually, limit law |
-| [GF-33](results.md#gf-33) ★ | Irrationality of C_s(2)², full-range multivariate effective discrepancy rate for d ≥ r + 1, and explicit μ = 2 all-prime polynomial-normal series at n_j ≍ j √(log j) | Lean + written deduction | eventually |
+| [GF-33](results.md#gf-33) ★ | Irrationality of C_s(2)², full-range multivariate effective discrepancy rate for d ≥ r + 1, and explicit μ = 2 all-prime polynomial-normal series at n_j ≍ j √(log j) | Written proof | eventually |
 | [GF-34](results.md#gf-34) ★ | Dense convergent reciprocal discrepancies, unconditional per-base L-normal nonnormal reciprocals, anchored non-tetration normal reciprocals with O((ln N)^{−A}), and coprime CRT / R_k^{(E)} equidistribution | Written proof | eventually, limit law |
 | [GF-45](results.md#gf-45) ★ | Complete all-radix convergent reciprocal discrepancy spectrum A_conv(b) = [0, 1], incomplete-orbit cancellation, and transition bounds for X_{b,m} and P_b / R_k^{(E)} | Written proof | eventually |
 | [GF-133](results.md#gf-133) | Uniform short-window full support with zero strong finite-state dimension | Written proof | eventually, moving window, limit law |
@@ -271,10 +271,10 @@ An explicit positive series can be programmed to have any limiting discrepancy, 
 | [GF-162](results.md#gf-162) | Sharp normalized word floors and entropy | Written proof | moving window |
 | [GF-633](results.md#gf-633) | Normal and collapsing continuations with a common numerical onset | Written proof | every prefix, limit law |
 | [GF-634](results.md#gf-634) | A single computable orbit with every stationary binary law | Written proof | limit law |
-| [GF-651](results.md#gf-651) | Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality | Lean + written deduction | limit law |
+| [GF-651](results.md#gf-651) | Shortcut Collatz affine cut core in Lean and state-uniform conditional-bit joint normality | Written proof | limit law |
 | [GF-653](results.md#gf-653) | Lossless sparse deterministic Collatz encoding with near-synchronous N + o(N) exact recovery | Written proof | every prefix, limit law |
 | [GF-655](results.md#gf-655) | Uniform affine parity transfer and simultaneous multi-partner lossless editing for all odd multipliers |a| ≥ 3 | Written proof | limit law |
-| [GF-657](results.md#gf-657) | Quantitative dyadic summability converse for lossless normal-output encoders | Lean + written deduction | every prefix, limit law |
+| [GF-657](results.md#gf-657) | Quantitative dyadic summability converse for lossless normal-output encoders | Written proof | every prefix, limit law |
 | [GF-658](results.md#gf-658) | Sharp matching upper rates for lossless normal-output and sparse Collatz parity encoders | Written proof | every prefix, limit law |
 | [GF-659](results.md#gf-659) | Coupled continuing parity records: unconditional width-one mixed separation and conditional all-width bridge | Written proof | limit law |
 | [GF-668](results.md#gf-668) | Unconditional full stationary slope entropy for fair coupled continuing parity records | Written proof | eventually, limit law |
@@ -304,7 +304,7 @@ A computable continued fraction using just 1 and 2 can be chosen so that every t
 | [GF-78](results.md#gf-78) | Modular hyperbola strip counts and transfer-operator certificates | Lean |  |
 | [GF-94](results.md#gf-94) ★ | A computable cap-two generator with absolutely normal transcendental algebraic images | Written proof | limit law |
 | [GF-101](results.md#gf-101) ★ | Uniform relative cap-two selection and a computable real closed field tower | Written proof | limit law |
-| [GF-102](results.md#gf-102) | Joint uniformity and sharp continued-fraction bounds at cap two | Lean + written deduction | limit law |
+| [GF-102](results.md#gf-102) | Joint uniformity and sharp continued-fraction bounds at cap two | Written proof | limit law |
 | [GF-126](results.md#gf-126) | Quantitative joint discrepancy in a computable cap-two field | Written proof | eventually |
 | [GF-150](results.md#gf-150) | Higher-moment discrepancy bounds and computable coefficient type in cap-two fields | Written proof | every prefix |
 | [GF-152](results.md#gf-152) ★ | Direct rectangle moments remove the harmonic logarithms in a cap-two field | Written proof | every prefix |
@@ -328,8 +328,8 @@ Sparse integer coefficients can force maximal discrepancy even when the coeffici
 | [OP-12](results.md#op-12) | Sparse numerical preservers with visible product and sharp rates | Written proof | eventually |
 | [GF-01](results.md#gf-01) ★ | Finite sparse linear-mass coefficient transfer and composite-radix factorization | Lean | every prefix, eventually |
 | [GF-02](results.md#gf-02) | Sharp linear-mass rate, displaced-source width transfer and isolated-source constants | Written proof | every prefix, eventually |
-| [GF-19](results.md#gf-19) ★ | Universal simple-nonnormality dichotomy in K_b and signed coefficient digit-frequency transfer | Lean + written deduction | every prefix, eventually |
-| [GF-20](results.md#gf-20) ★ | Flagship digit laws, q-digamma sign bias, Euler-square non-congruence sign rule and rational-scaling binary simple normality | Lean + written deduction | eventually, limit law |
+| [GF-19](results.md#gf-19) ★ | Universal simple-nonnormality dichotomy in K_b and signed coefficient digit-frequency transfer | Written proof | every prefix, eventually |
+| [GF-20](results.md#gf-20) ★ | Flagship digit laws, q-digamma sign bias, Euler-square non-congruence sign rule and rational-scaling binary simple normality | Written proof | eventually, limit law |
 | [GF-23](results.md#gf-23) ★ | Complete radix-power kernel tower K_{b^k}/K_b and simple-normality characterization | Lean + written deduction | eventually |
 | [GF-192](results.md#gf-192) ★ | Weighted Cauchy–Schwarz translation bound past Morse–Hedlund, sharp floor stabilization and floor-free carry-hierarchy convergence | Lean + written deduction | every prefix, moving window |
 | [GF-219](results.md#gf-219) ★ | Rational-coefficient phase/delay-lattice entropy transfer, relation deficit theorem and unbounded-denominator rational packet discrepancy transfer | Written proof | eventually |
@@ -347,13 +347,13 @@ Euler’s cubed binary product contains all 32 five-bit words by digit 251, but 
 
 | ID | Result | Evidence | Asserts |
 | --- | --- | --- | --- |
-| [GF-03](results.md#gf-03) ★ | Exact base-b digits, word frequencies and sharp discrepancy gap of Euler's product | Lean + written deduction | eventually, limit law |
-| [GF-04](results.md#gf-04) ★ | Euler's cube, Euler's square, low-degree polynomials and rational scalings | Lean + written deduction | eventually, limit law |
-| [GF-16](results.md#gf-16) ★ | Exact rational-scaling discrepancy limits for Euler powers and base-b normal reciprocals of K_b elements | Lean + written deduction | eventually, limit law |
-| [GF-26](results.md#gf-26) ★ | Exact reciprocal periods, balanced-multiplier normality rates, relaxed Hull–Dobell classification, and cyclotomic realization on K_b reciprocals | Lean + written deduction | eventually, limit law |
+| [GF-03](results.md#gf-03) ★ | Exact base-b digits, word frequencies and sharp discrepancy gap of Euler's product | Written proof | eventually, limit law |
+| [GF-04](results.md#gf-04) ★ | Euler's cube, Euler's square, low-degree polynomials and rational scalings | Written proof | eventually, limit law |
+| [GF-16](results.md#gf-16) ★ | Exact rational-scaling discrepancy limits for Euler powers and base-b normal reciprocals of K_b elements | Written proof | eventually, limit law |
+| [GF-26](results.md#gf-26) ★ | Exact reciprocal periods, balanced-multiplier normality rates, relaxed Hull–Dobell classification, and cyclotomic realization on K_b reciprocals | Written proof | eventually, limit law |
 | [GF-27](results.md#gf-27) | Complete uniform Selberg sieve for (a/d)E_b^2, intermediate partition products and signed-digit NAF width wall | Written proof | eventually |
-| [GF-29](results.md#gf-29) ★ | Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} ∖ K_b | Lean + written deduction | eventually, limit law |
-| [GF-30](results.md#gf-30) ★ | Rational-scaling symmetry, Conjecture 5.5 verification, base-10 counterexample, Θ_3 simple normality across bases, (a/2)E_b² middle digit 2/3, and signed q-digamma reflections | Lean + written deduction | limit law |
+| [GF-29](results.md#gf-29) ★ | Explicit lower binary digit frequency for Euler's square E_2² and kernel-verified higher-order radix-power kernel tower K_{b^k} ∖ K_b | Written proof | eventually, limit law |
+| [GF-30](results.md#gf-30) ★ | Rational-scaling symmetry, Conjecture 5.5 verification, base-10 counterexample, Θ_3 simple normality across bases, (a/2)E_b² middle digit 2/3, and signed q-digamma reflections | Written proof | limit law |
 | [GF-43](results.md#gf-43) ★ † | Euler's square E_2² lower binary frequency 1/(3π) > 1/10, theta cube/fourth-power NAF growth barriers, and CM higher-weight prime subseries | Written proof | eventually, limit law |
 | [GF-53](results.md#gf-53) † | Sharpness of 1/(3π) and modular moment-positivity barriers for Euler's square E_2², theta cube/fourth-power inertness, K_2 = M_2, and higher Euler-power prime subseries D^+ < 1 | Written proof | eventually, density one |
 | [GF-74](results.md#gf-74) ★ | Unconditional β-sieve upgrade for Euler's square E_2² (BC-29: c_* > 0.114825295084), Jacobsthal doubling-map & Θ_3^{3,4} barriers, T_b-invariance defect conservation, P_b 3-param q-Padé barrier, and C_1(3)³ depth plateaus | Written proof | eventually |
@@ -376,12 +376,12 @@ The integers represented by a quadratic form leave a measurable signature in a t
 
 | ID | Result | Evidence | Asserts |
 | --- | --- | --- | --- |
-| [GF-05](results.md#gf-05) ★ | Exact leading discrepancy constant for multiplicative Lambert series and Θ_3(1/2)^2 | Lean + written deduction | eventually |
-| [GF-06](results.md#gf-06) ★ | Binary quadratic-form theta values and integer-coefficient weight-one modular forms in K_b | Lean + written deduction | eventually |
+| [GF-05](results.md#gf-05) ★ | Exact leading discrepancy constant for multiplicative Lambert series and Θ_3(1/2)^2 | Written proof | eventually |
+| [GF-06](results.md#gf-06) ★ | Binary quadratic-form theta values and integer-coefficient weight-one modular forms in K_b | Written proof | eventually |
 | [GF-08](results.md#gf-08) | Carry-window transfer, partition congruence wash-out, and multiplication/inversion obstructions in K_b | Written proof | every prefix, eventually |
-| [GF-12](results.md#gf-12) ★ | Exact radix-dependent discrepancy constants for Lambert series, Euler's square and binary quadratic forms | Lean + written deduction | eventually |
-| [GF-17](results.md#gf-17) ★ | Partition carry-window obstructions, iterated derivatives in K_b, and the weight-2 width-density wall | Lean + written deduction | every prefix |
-| [GF-32](results.md#gf-32) ★ | Mahler's binary partition constant X_b (tower transfer, 2-automaticity mod 2^L, signed Thue–Morse reciprocal 1/X_b) and carry-cancellation gauge/automaton complexity | Lean + written deduction | eventually |
+| [GF-12](results.md#gf-12) ★ | Exact radix-dependent discrepancy constants for Lambert series, Euler's square and binary quadratic forms | Written proof | eventually |
+| [GF-17](results.md#gf-17) ★ | Partition carry-window obstructions, iterated derivatives in K_b, and the weight-2 width-density wall | Written proof | every prefix |
+| [GF-32](results.md#gf-32) ★ | Mahler's binary partition constant X_b (tower transfer, 2-automaticity mod 2^L, signed Thue–Morse reciprocal 1/X_b) and carry-cancellation gauge/automaton complexity | Written proof | eventually |
 | [GF-37](results.md#gf-37) ★ | Complete cluster set of Mahler reciprocals Y_{b,m}, Euler's square E_2² lower binary digit frequency 1/26, Conjecture 5.5 obstructions, and sharp multi-radix kernel tower | Lean + written deduction | eventually, infinitely often |
 | [GF-38](results.md#gf-38) ★ | Dyadic convergent reciprocal density A_conv(2^e), universal doubly-exponential period-growth barrier, m-ary Mahler Cartier automaticity, and exact quadratic period asymptotic for P_b | Written proof | eventually |
 | [GF-55](results.md#gf-55) ★ | Logarithmic digit transitions and linear runs for Euler's partition constant P_b = 1/E_b, exact Θ(log N) reset thresholds for ln 2, and C_1(3)^3 finite exclusion and gap-exponent barrier | Written proof | every prefix, eventually |
@@ -407,14 +407,14 @@ A binary series can contain every word in long moving windows while the frequenc
 
 | ID | Result | Evidence | Asserts |
 | --- | --- | --- | --- |
-| [CC-46](results.md#cc-46) | Non-normality and exact disjunctive word order for character Lambert series | Lean + written deduction | eventually, moving window, limit law |
-| [CC-48](results.md#cc-48) | Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series | Lean + written deduction | eventually, moving window, limit law |
+| [CC-46](results.md#cc-46) | Non-normality and exact disjunctive word order for character Lambert series | Written proof | eventually, moving window, limit law |
+| [CC-48](results.md#cc-48) | Moving-window word counts, exact discrepancy gap and transcendence for multiplicative Lambert series | Written proof | eventually, moving window, limit law |
 | [SY-24](results.md#sy-24) | Sharp translation rates for the multiplicative Lambert families | Written proof | every prefix, eventually |
 | [GF-07](results.md#gf-07) | Deterministic residue-class Lambert transfers for 2-elementary character quotients | Lean + written deduction | eventually |
-| [GF-13](results.md#gf-13) ★ | Polynomial-mass and logarithmic-mass transfers, even-order character Lambert series and q-digamma reflections in K_b | Lean + written deduction | eventually |
+| [GF-13](results.md#gf-13) ★ | Polynomial-mass and logarithmic-mass transfers, even-order character Lambert series and q-digamma reflections in K_b | Written proof | eventually |
 | [GF-21](results.md#gf-21) ★ | Even-composite radix threshold jumps, general fundamental class-group constants and unconditional proof of (V_q) | Written proof | eventually |
 | [GF-22](results.md#gf-22) ★ | Universal character-Lambert disjunctivity in every radix and odd-order character support laws | Written proof | infinitely often |
-| [GF-31](results.md#gf-31) ★ | Simple nonnormality and D^− > 0 for dense cubic-character Lambert series L_±(2^k) and exact leading discrepancy constants for all non-fundamental and imprimitive binary quadratic forms | Lean + written deduction | eventually |
+| [GF-31](results.md#gf-31) ★ | Simple nonnormality and D^− > 0 for dense cubic-character Lambert series L_±(2^k) and exact leading discrepancy constants for all non-fundamental and imprimitive binary quadratic forms | Written proof | eventually |
 | [GF-48](results.md#gf-48) | Window discrepancy gap for multiplicative Lambert series, unconditional near-full GF-22 windows, additivity counterexamples, and conditional Dirichlet GRH a > 1/2 extensions | Lean + written deduction | eventually, moving window |
 | [GF-56](results.md#gf-56) † | Primary-source verification of external Dirichlet GRH Lean proofs, unconditional moving-window upgrades (7/12 all, 1/6 almost-all), universal Shiu halving and zero-block barrier, and conditional GRH windows | Lean + written deduction | density one, moving window |
 | [GF-212](results.md#gf-212) | Cubic-character regrouping limitation, cap-two two-window Ω(log T) lower bound, reciprocal first-half reduction and 150-column C₁(3)³ gap | Written proof | moving window |
@@ -435,7 +435,7 @@ Five related Lambert sums have a positive limiting frequency for every binary wo
 | [CC-30](results.md#cc-30) | A 32-position obstruction to the independent Poisson model for Erdős–Borwein | Lean + written deduction | eventually |
 | [CC-35](results.md#cc-35) | Short-window radial growth deficit for the Erdős–Borwein orbit | Lean + written deduction | eventually, moving window |
 | [CC-47](results.md#cc-47) | Two-source local Euler factors and mesoscopic Poisson correlations for Erdős–Borwein | Written proof | limit law |
-| [CC-49](results.md#cc-49) | Sharp 16-column statistic, parity Bonferroni threshold and trigonometric degree barrier for Erdős–Borwein | Lean + written deduction | eventually |
+| [CC-49](results.md#cc-49) | Sharp 16-column statistic, parity Bonferroni threshold and trigonometric degree barrier for Erdős–Borwein | Written proof | eventually |
 | [CC-51](results.md#cc-51) † | Word probabilities for five Lambert series | Written proof | limit law |
 | [CC-52](results.md#cc-52) † | Binary zero bias in all five dyadic families | Written proof | limit law |
 | [CC-53](results.md#cc-53) † | Limiting binary discrepancy and the squarefree carry | Written proof | eventually, limit law |
@@ -451,9 +451,9 @@ Five related Lambert sums have a positive limiting frequency for every binary wo
 | [CC-72](results.md#cc-72) | Effective Lambert observable ledgers, universal word-TV and W_1 floors, coarse-modulus aliasing, and strided CC-71 transfer for CC-69 | Lean + written deduction | every prefix, limit law |
 | [CC-73](results.md#cc-73) † | Feasible synthetic Lambert onset below 10¹² via pushed score-TV transfer and primary-source Ding–Li–Zhang prime-gap doubling | Lean + written deduction | every prefix, limit law |
 | [CC-74](results.md#cc-74) † | Primary-source verification of Ringer v1, Ding-Li-Zhang v2, and OpenAI2026, two-point barrier for pushed Lambert onsets, and prime-subseries notation audit | Written proof | every prefix, limit law |
-| [GF-28](results.md#gf-28) | Certified Erdős–Borwein correlation-order lower bound, plus Erdős–Borwein E_+, badly-approximable K_2 barrier and five-constant reconnaissance | Lean + written deduction | finite range |
-| [GF-35](results.md#gf-35) | Arithmetic correlations, elementary uniform divisor bound, iterated 2-adic peeling and Liouville mod-4 law for E and E_+, ln 2 BBP band law & Glaisher–Wieferich congruence, and 35-constant missing-estimate map | Lean + written deduction | eventually |
-| [GF-36](results.md#gf-36) ★ | Kernel-verified dense digit-mass transfer, simple nonnormality of E(2^k) for k ≥ 3, Senge–Straus non-dyadic barrier, and signed transition-count transfer for E_+(2^k) and cubic L_±(2^k) | Lean + written deduction | eventually |
+| [GF-28](results.md#gf-28) | Certified Erdős–Borwein correlation-order lower bound, plus Erdős–Borwein E_+, badly-approximable K_2 barrier and five-constant reconnaissance | Written proof | finite range |
+| [GF-35](results.md#gf-35) | Arithmetic correlations, elementary uniform divisor bound, iterated 2-adic peeling and Liouville mod-4 law for E and E_+, ln 2 BBP band law & Glaisher–Wieferich congruence, and 35-constant missing-estimate map | Written proof | eventually |
+| [GF-36](results.md#gf-36) ★ | Kernel-verified dense digit-mass transfer, simple nonnormality of E(2^k) for k ≥ 3, Senge–Straus non-dyadic barrier, and signed transition-count transfer for E_+(2^k) and cubic L_±(2^k) | Written proof | eventually |
 | [GF-41](results.md#gf-41) ★ | Arithmetic carry correlations for E(4) and E^*(4), shift-invariant column criteria, base-4 digit identities, and locality barrier | Written proof | eventually |
 | [GF-42](results.md#gf-42) ★ | Double-sided discrepancy 0 < D^− ≤ D^+ < 1 and non-K_2 membership for dense Lambert series, construction-radix D^− → 1, E_+(4) carry barrier, and Fermat-product GF-07 extensions | Written proof | eventually |
 | [GF-44](results.md#gf-44) ★ | Kernel-verified NAF geometric transfer, end-to-end E_+(2^k) order-4 nonnormality (k ≥ 3), exact signed-digit orbit identity, LP ceiling, sharp L-normal law, and cubic L_−(4) nonnormality | Lean + written deduction | eventually |
@@ -466,21 +466,21 @@ Five related Lambert sums have a positive limiting frequency for every binary wo
 | [GF-79](results.md#gf-79) | Carry transfer from averaged collisions for the distinct-prime-factor Lambert series | Lean | infinitely often |
 | [GF-93](results.md#gf-93) | A lower four-zero frequency for ordinary Erdős–Borwein Lambert values | Lean + written deduction | eventually |
 | [GF-103](results.md#gf-103) | Guarded word frequencies for Stoneham–Lambert translates | Lean + written deduction | every prefix |
-| [GF-106](results.md#gf-106) ★ | Strict upper discrepancy of the ordinary Erdős–Borwein value E(4) | Lean + written deduction | eventually |
+| [GF-106](results.md#gf-106) ★ | Strict upper discrepancy of the ordinary Erdős–Borwein value E(4) | Written proof | eventually |
 | [GF-107](results.md#gf-107) | All-alignment zero-word bounds for ordinary Lambert values | Written proof | eventually |
-| [GF-113](results.md#gf-113) | Shorter arrival windows sharpen ordinary E(4) discrepancy | Lean + written deduction | eventually |
+| [GF-113](results.md#gf-113) | Shorter arrival windows sharpen ordinary E(4) discrepancy | Written proof | eventually |
 | [GF-114](results.md#gf-114) | Period-breaking words bound discrepancy in power radices | Written proof | eventually |
 | [GF-115](results.md#gf-115) | Positive lower density of signed Lambert midpoint sites | Written proof | density one |
-| [GF-116](results.md#gf-116) | Fixed all-prefix binary digit deficit for squarefree-index E*(4) | Lean + written deduction | eventually |
-| [GF-117](results.md#gf-117) | Fixed-multiplicity Lambert collisions and a ternary digit deficit | Lean + written deduction | eventually |
-| [GF-118](results.md#gf-118) | Charged run lengths sharpen binary discrepancy of ordinary E(4) | Lean + written deduction | eventually |
+| [GF-116](results.md#gf-116) | Fixed all-prefix binary digit deficit for squarefree-index E*(4) | Written proof | eventually |
+| [GF-117](results.md#gf-117) | Fixed-multiplicity Lambert collisions and a ternary digit deficit | Written proof | eventually |
+| [GF-118](results.md#gf-118) | Charged run lengths sharpen binary discrepancy of ordinary E(4) | Written proof | eventually |
 | [GF-119](results.md#gf-119) | Two positive-frequency words can exclude one periodic template | Written proof | eventually |
 | [GF-124](results.md#gf-124) | Absolute far-tail cleaning at signed Lambert midpoint sites | Written proof | density one |
 | [GF-127](results.md#gf-127) † | Reconstructed positive lower word frequencies for ordinary E(2) | Written proof | eventually, moving window |
 | [GF-128](results.md#gf-128) | Completed signed Lambert words from the reconstructed marked prime sieve | Written proof | eventually, moving window |
 | [GF-131](results.md#gf-131) | Complete-window spacer transfer for positive power-radix word frequencies | Lean + written deduction | eventually, moving window |
 | [GF-132](results.md#gf-132) | Fixed digit-sum deficit for weighted squarefree Lambert series | Lean + written deduction | eventually |
-| [GF-134](results.md#gf-134) ★ | Completed words in ordinary, signed and odd-index Lambert series at every dyadic stretch | Lean + written deduction | eventually, moving window |
+| [GF-134](results.md#gf-134) ★ | Completed words in ordinary, signed and odd-index Lambert series at every dyadic stretch | Written proof | eventually, moving window |
 | [GF-135](results.md#gf-135) | One-one words and strict power-radix discrepancy in squarefree Lambert series | Written proof | eventually, moving window |
 | [GF-136](results.md#gf-136) ★ | Many-source collisions for weighted prime counts and ordinary divisor bits | Written proof | eventually |
 | [GF-137](results.md#gf-137) | Truncated prime-count information and an obstruction to two exact marks | Written proof | eventually |
@@ -502,13 +502,13 @@ Five related Lambert sums have a positive limiting frequency for every binary wo
 | [GF-191](results.md#gf-191) ★ | Unified marked arithmetic point-process theorem, full real proportion spectrum [0,1], cubic-character arrival law and C₁(3)³ gap | Written proof | limit law |
 | [GF-209](results.md#gf-209) ★ | Signed Lambert simple nonnormality for E₊(2^k) (k ≥ 17), E₊*(2^k) (k ≥ 15), E₊*(8) in every base 2^ℓ (ℓ ≥ 2) and E₊(8) in every base 2^ℓ (ℓ ≥ 8) | Lean + written deduction | eventually |
 | [GF-210](results.md#gf-210) ★ | Ordinary E(4)/E(8)/E(16) binary discrepancy below 0.9 and quantitative critical E*(2) discrepancy gap and superpolynomial run/carry decay | Written proof | eventually |
-| [GF-222](results.md#gf-222) ★ | Critical squarefree Lambert E*(2): multi-scale discrepancy gap 1.918 × 10^(−5), effective carry recovery, physical-column laws and exact carry identities | Lean + written deduction | eventually |
+| [GF-222](results.md#gf-222) ★ | Critical squarefree Lambert E*(2): multi-scale discrepancy gap 1.918 × 10^(−5), effective carry recovery, physical-column laws and exact carry identities | Written proof | eventually |
 | [GF-223](results.md#gf-223) ★ | Ordinary Lambert E(16) below 0.80, sharpened E(4)/E(8) visible-footprint discrepancy bounds and stationary/de Bruijn barriers | Written proof | eventually |
-| [GF-224](results.md#gf-224) ★ | Position-weighted periodic NAF floors: unconditional simple nonnormality of E₊(8) in every base 2^ℓ (ℓ ≥ 5) and binary E₊(2^k) for every k ≥ 16 | Lean + written deduction | eventually |
+| [GF-224](results.md#gf-224) ★ | Position-weighted periodic NAF floors: unconditional simple nonnormality of E₊(8) in every base 2^ℓ (ℓ ≥ 5) and binary E₊(2^k) for every k ≥ 16 | Written proof | eventually |
 | [GF-228](results.md#gf-228) ★ | Critical squarefree E*(2): upper discrepancy 0.998422979, carry recovery width 297,500 and bounded-gap word 1 0^g 1 (g < 1,400) | Written proof | eventually, finite range |
-| [GF-229](results.md#gf-229) | Critical squarefree carry: optimal floor minorant, dither barrier, zero-run recovery sandwich and single-input arc ceiling | Lean + written deduction |  |
+| [GF-229](results.md#gf-229) | Critical squarefree carry: optimal floor minorant, dither barrier, zero-run recovery sandwich and single-input arc ceiling | Written proof |  |
 | [GF-230](results.md#gf-230) | Ordinary Lambert E(4), E(8), E(16): sharpened discrepancy ceilings, E(4) carry floor 6.637 × 10^(−12), packed-residue entropy and stationary barriers | Written proof | eventually |
-| [GF-231](results.md#gf-231) ★ | Ordinary signed Lambert E₊(8) is unconditionally simply nonnormal in base 16 (every 2^ℓ, ℓ ≥ 4) by asymmetric sign prices, with global base-8/16 cone obstructions and sharper binary ceilings | Lean + written deduction | eventually |
+| [GF-231](results.md#gf-231) ★ | Ordinary signed Lambert E₊(8) is unconditionally simply nonnormal in base 16 (every 2^ℓ, ℓ ≥ 4) by asymmetric sign prices, with global base-8/16 cone obstructions and sharper binary ceilings | Written proof | eventually |
 | [GF-252](results.md#gf-252) | All-period octal separate-source price obstruction: any universal separate-source lower test uses at most 98 percent of the arithmetic budget; pair matching saves more than 2.01 × 10⁻²⁸ per octal digit | Written proof |  |
 | [GF-253](results.md#gf-253) | Critical squarefree Lambert value E∗(2): upper binary discrepancy D⁺ ≤ 0.996864033, gap family 10^g 1 for g < 476, boundary-flux transport and growing-width total variation separation | Written proof | eventually, finite range |
 | [GF-273](results.md#gf-273) | Critical squarefree Lambert D^+(E∗(2); 2) ≤ 0.994440814, width-22,000 carry recovery, collision-entropy equality and ordinary E(4)/E(8)/E(16) high-plateau stationary exclusion | Written proof | eventually |
@@ -556,11 +556,11 @@ The sum of the reciprocals of the Fermat numbers contains every binary word, but
 | [GF-297](results.md#gf-297) | Increment-doubling words: the digits of Σ 1/(b^(c^n) − 1) follow a prefix recursion with increment in place of complement, a counter law, carry-free tails and an exact 2-adic ruler digit frequency | Written proof | every prefix, limit law |
 | [GF-298](results.md#gf-298) | Reciprocal Fermat constant 1 − R_(2,2): simple nonnormality with binary ones frequency 0.462989…, disjunctivity with positive limiting frequency of every word, atomless orbit measure and uniform d-fold quotient tiling with discrepancy D_∞/d | Written proof | infinitely often, limit law |
 | [GF-335](results.md#gf-335) | Increment-clock histograms, affine and joint laws | Written proof | limit law |
-| [GF-342](results.md#gf-342) | Divisibility-chain Lambert reflection, sparse word laws and nonnormality | Lean + written deduction | limit law |
+| [GF-342](results.md#gf-342) | Divisibility-chain Lambert reflection, sparse word laws and nonnormality | Written proof | limit law |
 | [GF-343](results.md#gf-343) | Outward exact discrepancies for divisibility-chain Lambert examples | Exact computation | finite range |
 | [GF-373](results.md#gf-373) | Factorial Lambert periods have computable word frequencies | Written proof | limit law |
 | [GF-384](results.md#gf-384) | Greedy Lambert reflection and kernel-verified simple nonnormality | Lean | every prefix, limit law |
-| [GF-385](results.md#gf-385) | Strict-chain Lambert word laws and simple nonnormality in every radix | Lean + written deduction | limit law |
+| [GF-385](results.md#gf-385) | Strict-chain Lambert word laws and simple nonnormality in every radix | Written proof | limit law |
 | [GF-387](results.md#gf-387) | Outward 27-digit reciprocal Fermat discrepancy replay | Exact computation | finite range |
 | [GF-425](results.md#gf-425) | Transcendence for strict Lambert chains and sparse supports | Written proof |  |
 | [GF-426](results.md#gf-426) | Limit laws for reciprocal-summable Lambert supports | Written proof | limit law |
@@ -582,7 +582,7 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | ID | Result | Evidence | Asserts |
 | --- | --- | --- | --- |
 | [CC-70](results.md#cc-70) † | First-order discrepancy of the prime decimal | Written proof | eventually |
-| [GF-389](results.md#gf-389) | Finite-cycle rational Markov discrepancy and exact-order disjunctivity | Lean + written deduction | eventually, limit law |
+| [GF-389](results.md#gf-389) | Finite-cycle rational Markov discrepancy and exact-order disjunctivity | Written proof | eventually, limit law |
 | [GF-390](results.md#gf-390) | Irrational Bernoulli discrepancy maximizers and effective enclosures | Written proof | eventually |
 | [GF-434](results.md#gf-434) | Rational Markov discrepancy with subunit edge multipliers | Written proof | eventually, limit law |
 | [GF-435](results.md#gf-435) | An exact octal Markov discrepancy of 23/56 | Exact computation |  |
@@ -591,12 +591,12 @@ Even when a binary bias is rational, an interval witnessing the largest discrepa
 | [GF-549](results.md#gf-549) ★ | Exact even-base parity-contrast threshold Π_crit(b) = (b − 2)/(2(b − 1)) (kernel-verified upper bound and algebraic core; Banach extremal measure, computable irrational witness, and two-sided beyond-P excess bounds, BA-301) | Lean + written deduction | eventually |
 | [GF-558](results.md#gf-558) ★ | Resolution of Phase 64 Q4.4: kernel-verified sharp parity excess law lim_{δ→0+} η_b(δ) log_b(1/δ)/δ = 1/(bm) (η'_b(0+) = 0), single-orbit = invariant-measure parity frontier, and strict base-4 one-step Markov ceiling (< 0.307) | Lean + written deduction | eventually |
 | [GF-564](results.md#gf-564) | Exact Takagi-type discrepancy profile Φ_{b,y} of Champernowne's constant (BC-47), exact limit interval [min F_b, max F_b], exact block-end constants β_b (2 ≤ b ≤ 16), and base-10 limsup/liminf enclosures | Written proof | eventually, limit law |
-| [GF-590](results.md#gf-590) | Normality of concatenated reciprocal-prime blocks and exponential-collision converse | Lean + written deduction | limit law |
-| [GF-591](results.md#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Lean + written deduction | eventually |
+| [GF-590](results.md#gf-590) | Normality of concatenated reciprocal-prime blocks and exponential-collision converse | Written proof | limit law |
+| [GF-591](results.md#gf-591) | Shifted reciprocal-prime blocks: nonnormality in every base at least three | Written proof | eventually |
 | [GF-593](results.md#gf-593) | Symmetric conditional transfer between the reciprocal-prime sum and discarded tails, and shortened binary transfer | Lean + written deduction | every prefix, limit law |
-| [GF-595](results.md#gf-595) | Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations | Lean + written deduction | limit law, almost every number |
+| [GF-595](results.md#gf-595) | Almost-sure absolute normality of continuing reciprocal-prime sums under full and sqrt-prefix intra-class permutations | Written proof | limit law, almost every number |
 | [GF-596](results.md#gf-596) † | Full-length binary prime-block gap-excess identity, 1/log 2 threshold audit, and conditional binary nonnormality of T_2 | Lean + written deduction | every prefix, eventually |
-| [GF-600](results.md#gf-600) | Prefix-pool prime permutations: exact 1 − α cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew | Lean + written deduction | every prefix, limit law, almost every number |
+| [GF-600](results.md#gf-600) | Prefix-pool prime permutations: exact 1 − α cylinder and dimension collapse, multi-radix finite-state lower bound, and classwise Haar skew | Written proof | every prefix, limit law, almost every number |
 | [GF-607](results.md#gf-607) | Eventual half-prefix prime-pool Fourier contraction, K(1/2) escape, decoupled dimension-1/2 control, and conditional base-2 normality of permuted prime reciprocals | Written proof | every prefix, eventually, limit law, almost every number |
 | [GF-612](results.md#gf-612) | Simultaneous odd-CRT obstruction through terminal width r_A(k), two-sided Parseval rarity, coupled partial-pool factorization, (2kappa-1)-shift escape, and three-level prime-pool entropy bridges | Written proof | every prefix, eventually, limit law, almost every number |
 | [GF-615](results.md#gf-615) | Full-permanent far-swap reduction across all shifts and abstract CRT short-orbit vs. full-period rarity barrier for half-prefix prime pools (paused under one-phase stop rule) | Written proof | every prefix, eventually, almost every number |
@@ -641,7 +641,7 @@ Every decimal window from places n + 1 through 2n of e changes digit for n ≥ 2
 
 | ID | Result | Evidence | Asserts |
 | --- | --- | --- | --- |
-| [GF-110](results.md#gf-110) | Factorial carries preserve Shannon and collision information rates | Lean + written deduction | limit law |
+| [GF-110](results.md#gf-110) | Factorial carries preserve Shannon and collision information rates | Written proof | limit law |
 | [GF-121](results.md#gf-121) | Growing factorial-block digit counts and common-lift obstruction for e | Written proof | eventually |
 | [GF-139](results.md#gf-139) | Strictly internal factorial pairs across two original power-radix schedules | Written proof | every prefix |
 | [GF-149](results.md#gf-149) | All-radix subword-complexity lower bounds for e and its reciprocal | Written proof | eventually, infinitely often |
@@ -689,9 +689,9 @@ For √2 and the golden ratio, the count of binary ones beats √(8N/π) by at l
 | [GF-486](results.md#gf-486) | True self-convolution Abel rigidity and N^(3/5−δ) saturation tail refuting BA-237, and quadratic complementary/Gray-copy ceilings (Subspace Theorem L < δ(n+p)) for √2 and φ | Written proof | eventually, infinitely often |
 | [GF-487](results.md#gf-487) | Convention, exact small-k enumeration (k ≤ 12), and literature priority audit for unrestricted nonnegative additive 2-bases and h-bases (Candidate Q v1 internal draft) | Written proof | finite range |
 | [GF-488](results.md#gf-488) ★ | Strict β₂ > 117/100 (406-row Jensen-shell certificate), A16 Lean 4 finite 2-basis bound 500000/1118609, higher-order h-basis bounds (β₃ > 231/200, β₄ > 117/100, inf_{h≥5} β_h ≥ 5667/5000), and exact N^(3/5) binary saturation endpoint | Lean + written deduction | eventually, infinitely often |
-| [GF-496](results.md#gf-496) ★ | Strict β₂ > 585561/500000 (435-leaf certificate), upgraded h ≥ 3 bases (β₃ > 289/250, β₄ > 117107/100000, inf_{h≥5} β_h ≥ 227/200), Lean 4 24-row 23/20 real wave bounds, two-cut quadratic norm identity, density-one empty reflected fiber, and balanced-ternary 1-equivalence | Lean + written deduction | eventually, density one |
-| [GF-500](results.md#gf-500) ★ | Unconditional Lean 4 kernel-verified 23/20 additive 2-basis and √(23/10) quadratic binary digit bounds, unconditional N^{1/10} binary 1-count overshoot above √(8N/π) for √2 and φ, degree-11 4-copy dual obstruction and degree-12 separator, and Candidate Q/P v4 drafts | Lean + written deduction | eventually, infinitely often |
-| [GF-506](results.md#gf-506) ★ | Universal monic and dyadic-leading quadratic binary N^{1/10} overshoot (K₀ > 1/480), kernel-verified binary √(8/π) and base-4 (√(8/π) + 17/200)/√2 parity bounds (Phase57QuadraticFamily, 37 theorems), strict higher-radix base-2^k leading improvements (2√(8/(7π)) base-4, 2√(12/(13π)) base-8, all k ≥ 2), and Candidate P v5 draft | Lean + written deduction | eventually, infinitely often |
+| [GF-496](results.md#gf-496) ★ | Strict β₂ > 585561/500000 (435-leaf certificate), upgraded h ≥ 3 bases (β₃ > 289/250, β₄ > 117107/100000, inf_{h≥5} β_h ≥ 227/200), Lean 4 24-row 23/20 real wave bounds, two-cut quadratic norm identity, density-one empty reflected fiber, and balanced-ternary 1-equivalence | Written proof | eventually, density one |
+| [GF-500](results.md#gf-500) ★ | Unconditional Lean 4 kernel-verified 23/20 additive 2-basis and √(23/10) quadratic binary digit bounds, unconditional N^{1/10} binary 1-count overshoot above √(8N/π) for √2 and φ, degree-11 4-copy dual obstruction and degree-12 separator, and Candidate Q/P v4 drafts | Written proof | eventually, infinitely often |
+| [GF-506](results.md#gf-506) ★ | Universal monic and dyadic-leading quadratic binary N^{1/10} overshoot (K₀ > 1/480), kernel-verified binary √(8/π) and base-4 (√(8/π) + 17/200)/√2 parity bounds (Phase57QuadraticFamily, 37 theorems), strict higher-radix base-2^k leading improvements (2√(8/(7π)) base-4, 2√(12/(13π)) base-8, all k ≥ 2), and Candidate P v5 draft | Written proof | eventually, infinitely often |
 | [GF-512](results.md#gf-512) ★ | Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6 | Lean + written deduction | eventually |
 | [GF-513](results.md#gf-513) ★ | Unconditional Lean 4 kernel-verification of SaturationEndpoint and strict binary N^{1/10} overshoot (K₀ > 1/480) plus aligned base-2^k excess (K₀ k^{−9/10}) across all monic and dyadic real quadratics (Phase58SaturationEndpoint, 29 Lean 4 theorems) | Lean | eventually |
 | [GF-518](results.md#gf-518) ★ | Kernel-verified non-monic and localized paired all-radix K_b^+ / 23/20 and common-cut binary N^{1/10}/w₂(m) quadratic digit bounds (Phase59NonMonicQuadratic, 41 Lean 4 theorems), D2 o(N^{3/5}) zero-carry reduction (BA-274), primary-text Dubickas/Adamczewski–Faverjon/Rivoal closures, and Candidate P v7 | Lean + written deduction | infinitely often |
@@ -699,7 +699,7 @@ For √2 and the golden ratio, the count of binary ones beats √(8N/π) by at l
 | [GF-527](results.md#gf-527) ★ | Floor-gcd place-dependent Subspace audit, Clokie/Rivoal/Kaneko (2010, 2012) primary-text classification (higher-radix minMulWeight < swm_b divergence & 47-vs-16 crossover), contiguous reflected zero-carry lemma (R − m₁ ≤ 3), single-gap bootstrap (N^{121/225}), and N^{3/4} modular-rounding obstruction (BA-279) | Written proof | eventually |
 | [GF-534](results.md#gf-534) ★ | Euler's e (sampling countermodel reaching θ → 1 with zero Phase 60 window coverage, signed edge reduction θ ≤ 1 − η/2, and 10,863 binary / 4,655 ternary certified ordinary departures) and reflected quadratics 2 − √2, 2 − φ (exact carry gate collapsing gap weights 4,084/4,147 → 1 and balanced mod-4M_i Θ(N^{3/4}) obstruction, BA-285) | Written proof | eventually, finite range |
 | [GF-539](results.md#gf-539) ★ | Reflected quadratics 2 − √2 and 2 − φ: Ridout-free cofinality of 87X/50 energy cuts N = 2X, BA-285 gating collapse to O_ε(N^{5/8+ε}), global carry consistency killing Wave I's modified Θ(N^{3/4}) local-carry adversary (BA-289), raised long-weight budget 11/200 for Candidate P propagation, and literal G(N) = 1 through cut 131,072 | Written proof | eventually, finite range |
-| [GF-542](results.md#gf-542) ★ | Kernel-verified unconditional n^{1/4}/44 binary-ones overshoot above √(8n/π) for √2, φ, every nonsquare √m, and every irrational dyadic quadratic (Phase63QuadraticOvershoot, 14 Lean 4 theorems), N^{3/4}/27 reflected contrary-envelope long-weight forcing, global carry-wall uniqueness, conditional ternary n^{1/4}/600 outer-digit overshoots, and moving-prime predecessor gcd (BA-291) | Lean + written deduction | eventually, infinitely often |
+| [GF-542](results.md#gf-542) ★ | Kernel-verified unconditional n^{1/4}/44 binary-ones overshoot above √(8n/π) for √2, φ, every nonsquare √m, and every irrational dyadic quadratic (Phase63QuadraticOvershoot, 14 Lean 4 theorems), N^{3/4}/27 reflected contrary-envelope long-weight forcing, global carry-wall uniqueness, conditional ternary n^{1/4}/600 outer-digit overshoots, and moving-prime predecessor gcd (BA-291) | Written proof | eventually, infinitely often |
 | [GF-548](results.md#gf-548) ★ | Kernel-verified uniform monic quadratic N^{1/4}/44 binary-ones overshoot (and conjugate binary-zeros companion), exact moving-window equivalence μ* = 1 ↔ W/log_b T → ∞, and all-base Euler moving-window bound (BA-300) | Lean | infinitely often, moving window |
 | [GF-551](results.md#gf-551) ★ | Reflected-quadratic clipped hole reduction and disjoint post-gap demand ≥ (2/3 − o(1)) G_long (Ridout upgrade 2 − o(1)), plus simultaneous ternary outer-digit runs for √2 and φ and one-trit precision obstruction (BA-296, BA-297) | Written proof | eventually, infinitely often |
 | [GF-554](results.md#gf-554) ★ | Higher-degree carry-reduction duality, universal 1/2 excess retention, d-fold Dirichlet–Abel & β_d > 1 bounds for BC-05/BC-06/BC-07, 63/63 Rivoal binary class-S quadratic crossover closure, and universal non-monic binary N^{1/4} overshoot | Written proof | eventually, infinitely often |
@@ -780,7 +780,7 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 | [CC-85](results.md#cc-85) † | Conditional linear exponents for shrinking binary targets | Written proof | eventually |
 | [CC-86](results.md#cc-86) | A sharp fixed-level limitation from the Kempner number | Written proof | eventually |
 | [CC-87](results.md#cc-87) | Spaced displacement hits bound extreme interval discrepancy | Lean | every prefix, eventually |
-| [CC-88](results.md#cc-88) | A discrepancy bound from the earlier binary count for ln 2 | Lean + written deduction | eventually |
+| [CC-88](results.md#cc-88) | A discrepancy bound from the earlier binary count for ln 2 | Written proof | eventually |
 | [CC-89](results.md#cc-89) | Full basis spread for logarithmic interpolation | Written proof | eventually |
 | [CC-90](results.md#cc-90) | Digit changes in every radix for logarithms, π and arctan(1/2) | Written proof | eventually |
 | [CC-91](results.md#cc-91) | A larger gap from maximal discrepancy for π and rational logarithms | Written proof | eventually |
@@ -793,20 +793,20 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 | [CC-98](results.md#cc-98) | Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2 | Written proof | eventually |
 | [CC-99](results.md#cc-99) | Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2 | Written proof | eventually |
 | [GF-322](results.md#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Lean + written deduction | eventually, density one |
-| [GF-348](results.md#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Lean + written deduction | eventually |
+| [GF-348](results.md#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Written proof | eventually |
 | [GF-402](results.md#gf-402) † | Restricted approximation forces more than squared-log unwrapped shifts | Written proof | eventually |
 | [GF-441](results.md#gf-441) † | Fixed-support and bounded-period consequences of restricted exponent one | Written proof | every prefix, eventually |
-| [GF-495](results.md#gf-495) ★ | Kernel-verified sharp finite displacement discrepancy inequality A_{N,h}(y) ≤ 1 − D_N(y; b) and return-to-x scaling, and (log N)²/N asymptotic hexadecimal discrepancy lower bound for π | Lean + written deduction | every prefix, eventually |
-| [GF-501](results.md#gf-501) ★ | Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π | Lean + written deduction | eventually |
+| [GF-495](results.md#gf-495) ★ | Kernel-verified sharp finite displacement discrepancy inequality A_{N,h}(y) ≤ 1 − D_N(y; b) and return-to-x scaling, and (log N)²/N asymptotic hexadecimal discrepancy lower bound for π | Written proof | every prefix, eventually |
+| [GF-501](results.md#gf-501) ★ | Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π | Written proof | eventually |
 | [GF-524](results.md#gf-524) ★ † | All-radix discrepancy gap divergence N(1 − D_N(x; b))/(log N)² → +∞ for ln 2, π, and their rational-affine classes in every base b ≥ 2 (Phase60AllRadixDiscrepancy, 34 Lean 4 theorems + pinned external Lean replays), superlogarithmic & proportional-window hit counts, and base-4 4/17 folded-lag waiting bound | Lean + written deduction | eventually |
-| [GF-530](results.md#gf-530) ★ † | Kernel-verified discrepancy-gap sharpness in bases 2 and 16 (Phase61DiscrepancySharpness), closed end-to-end Lean 4 compositions for π (4.36.0) and log 2 (4.34.1), and two-sided finite-prime Ridout sharpness across every power-of-two base 2^k (BA-282) | Lean + written deduction | eventually |
+| [GF-530](results.md#gf-530) ★ † | Kernel-verified discrepancy-gap sharpness in bases 2 and 16 (Phase61DiscrepancySharpness), closed end-to-end Lean 4 compositions for π (4.36.0) and log 2 (4.34.1), and two-sided finite-prime Ridout sharpness across every power-of-two base 2^k (BA-282) | Written proof | eventually |
 | [GF-531](results.md#gf-531) ★ † | Natural logarithm ln 2: superlogarithmic & proportional-window exact three-matching-shift counts, 4x sharper single-cell discrepancy transfer (4/3), odd-part pending-term peeling certifying all 9 comparisons with μ_2(ln 2 − S) = μ_2(ln 2 − 4S) = 1, 3-valued clock lift prefix iff test, and held-out falsification of all 37 carry/lag rules (BA-283) | Written proof | moving window, finite range |
 | [GF-533](results.md#gf-533) ★ † | Circle constant π: growing-lag signed BBP repetition bounds under two-sided Ridout with unrestricted odd denominators, raw BBP prime-band growth, weighted crossing-endpoint identity, and unadjusted Machin tail separation of the two-sided-Ridout BA-278 control | Written proof | eventually |
 | [GF-538](results.md#gf-538) ★ † | Natural logarithm ln 2: superlogarithmic lag-6 disjoint unequal-V pairs & separated simultaneous rounded-difference exceptions, sharpened native alternatives H_q + J_q ≥ ⌈T_q/3⌉ and J_{10} + R_9 + min(N_0, N_3) (sharp thresholds 8/9/10), direct discrepancy transfer 1 − D_N ≥ min(1/5, (C_q − 1)/(2N)), q = 6,561 certified native hits & 202223 witness, and fixed (K) native-avoiding controls (BA-288) | Written proof | moving window, finite range |
 | [GF-543](results.md#gf-543) ★ | Kernel-verified doubling-window discrepancy trichotomy & sharpened b(b − 1)/(2e ln b) floor transfer (Phase63DoublingWindowDiscrepancy, 41 Lean 4 theorems, zero external inputs), smooth-23 Euler/affine instantiations (bases 2, 3, 4, 6, 8, 9, 12; binary 1/4 prefix coefficient; base 10 excluded), and self-contained Euler CF + K ≥ 5 signed numerator cutoff (BA-292) | Lean + written deduction | eventually, moving window |
 | [GF-552](results.md#gf-552) † | Even-base rounded-increment vs. discrepancy equivalence W_N / F_N → 1 (Appendix C1), odd-base and no-lookahead obstructions (BA-298), and quantified common-share criterion for ln 2 and π | Written proof | every prefix, eventually |
 | [GF-563](results.md#gf-563) | Mode-by-mode D^- < 1 equivalence with zero-error bound (1.2''), odd-base pooled K = 2 and shifted K = 1 repairs, circle-limit D^-/D^+ < 1 criteria, Baker Theorem 1.6 replacement, and ln 2 / π perturbation barriers (BA-305) | Written proof | every prefix, eventually |
-| [GF-632](results.md#gf-632) | One sparse binary orbit at every approximation quality | Lean + written deduction | eventually, limit law |
+| [GF-632](results.md#gf-632) | One sparse binary orbit at every approximation quality | Written proof | eventually, limit law |
 | [GF-648](results.md#gf-648) | Fibonacci Sturmian all-quality exclusion and superlinear slow-gap obstruction | Written proof | every prefix, eventually |
 
 <a id="denominators"></a>
@@ -839,7 +839,7 @@ A rational approximation can determine many digits and still say little about th
 | [CC-39](results.md#cc-39) | Rational ambiguity in eventual upper-band data | Written proof |  |
 | [CC-40](results.md#cc-40) | Affine combinations of nearby Taylor cutoffs retain the odd-denominator rate | Written proof | eventually |
 | [CC-41](results.md#cc-41) | Cyclotomic trace sources with half-integral binary exponents | Written proof | eventually |
-| [CC-42](results.md#cc-42) | Adaptive 5/12 denominator obstruction, linear-height thresholds and sharpness | Lean + written deduction | eventually |
+| [CC-42](results.md#cc-42) | Adaptive 5/12 denominator obstruction, linear-height thresholds and sharpness | Written proof | eventually |
 | [CC-43](results.md#cc-43) | Universal balanced completeness for algebraic logarithmic trace sources | Written proof |  |
 | [CC-44](results.md#cc-44) | Explicit ln 2-free rounded Chebyshev-pole integrals below the 5/12 rate | Lean + written deduction | eventually |
 | [CC-45](results.md#cc-45) | Weighted Lambert series for ln 2 and structural failure of local isolation | Lean + written deduction | limit law |
@@ -899,7 +899,7 @@ A rational approximation can determine many digits and still say little about th
 | [GF-220](results.md#gf-220) | Ray transducer affine-cycle law, sparse CRT release locality and linear-height obstruction, and protected-prime valuation localization | Lean + written deduction |  |
 | [GF-221](results.md#gf-221) ★ | Subexponential global deadline M_N ≤ 2^(O(N / log log N)) for positive dyadic partitions of Σ 1/(n 2^n) | Written proof | every prefix |
 | [GF-225](results.md#gf-225) † | Order-two π² top-band-eliminating fibre, mixed-order BBP joint uniformity, γ/Padé shells, Cahen fixed-support obstruction and algebraic Newton orbits | Written proof | eventually, limit law |
-| [GF-235](results.md#gf-235) ★ | Multicutoff logarithm synthesis: per-node Fermat band law, four-node dyadic ln 2 breakthrough (< 5/32 nats/bit, depth < 3/4), Zsigmondy radix classification and zero-depth barrier 1/2 | Lean + written deduction | every prefix, eventually |
+| [GF-235](results.md#gf-235) ★ | Multicutoff logarithm synthesis: per-node Fermat band law, four-node dyadic ln 2 breakthrough (< 5/32 nats/bit, depth < 3/4), Zsigmondy radix classification and zero-depth barrier 1/2 | Written proof | every prefix, eventually |
 | [GF-243](results.md#gf-243) † | Classical constant denominators: repaired two-band π² elimination, ten-head mixed-order BBP uniformity and scale obstruction, Gaussian log/γ band cancellation, Padé progressions and Cahen congruences | Written proof | eventually |
 | [GF-249](results.md#gf-249) | Twelve-node dyadic product identity for ln 2: exact band cancellation, positive short band and the normalized values 1/10 and 3/5 (finite kernel statements) | Lean | finite range |
 | [GF-250](results.md#gf-250) | Twelve-node ln 2 prime-band cancellation: full odd rate 1/10 and shifted depth 3/5, exact schedule optimum on the fixed nodes, the unsplit-sum ray obstruction and the integer-window test with d₋ > 2/5 | Written proof | eventually |
@@ -916,20 +916,20 @@ A rational approximation can determine many digits and still say little about th
 | [GF-301](results.md#gf-301) | Exact Taylor wraps and integer carries for the binary logarithm | Lean | every prefix |
 | [GF-302](results.md#gf-302) | Separation and abundance bounds for positive Taylor-wrap starts | Lean | every prefix |
 | [GF-303](results.md#gf-303) | Protected primes exclude short-offset Taylor reflection | Written proof | eventually |
-| [GF-306](results.md#gf-306) | Finite native logarithm partitions and tagged source families | Lean + written deduction |  |
+| [GF-306](results.md#gf-306) | Finite native logarithm partitions and tagged source families | Written proof |  |
 | [GF-307](results.md#gf-307) | Collective carry, reflected seams and pair-complement sums | Lean + written deduction | every prefix, limit law |
-| [GF-308](results.md#gf-308) | A bounded-offset prime-seed obstruction for unweighted packets | Lean + written deduction | eventually |
+| [GF-308](results.md#gf-308) | A bounded-offset prime-seed obstruction for unweighted packets | Written proof | eventually |
 | [GF-309](results.md#gf-309) | Odd-period bias and cyclotomic balance of periodic models | Lean + written deduction |  |
-| [GF-311](results.md#gf-311) | Boundary wraps can defeat balanced circle models | Lean + written deduction | limit law |
-| [GF-318](results.md#gf-318) | Protected prime sections of actual classical digit windows | Lean + written deduction | moving window |
-| [GF-319](results.md#gf-319) | Actual logarithm transition windows from an odd-denominator Taylor recurrence | Lean + written deduction | infinitely often |
+| [GF-311](results.md#gf-311) | Boundary wraps can defeat balanced circle models | Written proof | limit law |
+| [GF-318](results.md#gf-318) | Protected prime sections of actual classical digit windows | Written proof | moving window |
+| [GF-319](results.md#gf-319) | Actual logarithm transition windows from an odd-denominator Taylor recurrence | Written proof | infinitely often |
 | [GF-320](results.md#gf-320) | Protected quadratic, logarithmic, Padé, Apéry and Cahen schedules | Written proof |  |
 | [GF-321](results.md#gf-321) | Hybrid full and smooth growing logarithm heads | Written proof | eventually |
 | [GF-323](results.md#gf-323) | Elementary sixth-power subset-sum banks and positive partition deadlines | Written proof | eventually |
-| [GF-324](results.md#gf-324) | Variable overlap needed for near-logarithmic deadlines | Lean + written deduction | eventually |
-| [GF-325](results.md#gf-325) | Simultaneous depth drops with any fixed even number of tied atoms | Lean + written deduction |  |
+| [GF-324](results.md#gf-324) | Variable overlap needed for near-logarithmic deadlines | Written proof | eventually |
+| [GF-325](results.md#gf-325) | Simultaneous depth drops with any fixed even number of tied atoms | Written proof |  |
 | [GF-327](results.md#gf-327) | Selective unsplit localization and the BC-26 radix distinction | Written proof |  |
-| [GF-347](results.md#gf-347) | Exit carries recover signed logarithm wrap durations | Lean + written deduction | every prefix |
+| [GF-347](results.md#gf-347) | Exit carries recover signed logarithm wrap durations | Written proof | every prefix |
 | [GF-349](results.md#gf-349) | Exact digit sums for radix forcings | Lean | every prefix |
 | [GF-351](results.md#gf-351) | Odd-denominator Taylor recurrence and guarded digit words | Lean + written deduction |  |
 | [GF-352](results.md#gf-352) | Protected odd residues permit every short cylinder | Written proof | eventually |
@@ -979,6 +979,11 @@ A rational approximation can determine many digits and still say little about th
 | [GF-713](results.md#gf-713) | Unconditional Lean 4 formalization of quadratic conjugate-trace changing-base discrepancy below one half and height-capped surrogate acceptance | Lean | every prefix, eventually, finite range |
 | [GF-714](results.md#gf-714) | Strictly above one-half changing-base star discrepancy for every real quadratic irrational via Weyl steering | Written proof | every prefix, eventually, limit law |
 | [GF-715](results.md#gf-715) | Mixed-norm quadratic changing-base extreme discrepancy above three quarters and paired-family ceiling | Written proof | every prefix, eventually, limit law |
+| [GF-717](results.md#gf-717) | Unconditional Lean 4 strict half changing-base star discrepancy for every real quadratic irrational | Lean | every prefix, eventually |
+| [GF-718](results.md#gf-718) | Qualitative Lean 4 monomial Weyl steering and unconditional norm-minus-one three-quarter mixed-trace discrepancy | Lean | every prefix, eventually |
+| [GF-719](results.md#gf-719) | Lean 4 conjugate-Laurent opposite-norm and norm-minus-two autocorrelation identities for √34 and √3 | Lean | every prefix, eventually |
+| [GF-720](results.md#gf-720) | Opposite-norm search-free quartic steering and norm-minus-two one-sided star discrepancy above three quarters | Written proof | every prefix, eventually, limit law |
+| [GF-721](results.md#gf-721) | Classification of short quadratic trace autocorrelations, √7 local conic obstruction, and reciprocal four-term 3/4 ceiling | Written proof | every prefix, eventually |
 
 <a id="several-bases"></a>
 
@@ -995,9 +1000,9 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-490](results.md#gf-490) ★ | Kernel-verified universal base-4 (x, 9x) three-recurrent-digit disjunction (for e, π, √2, φ), minimal multipliers in bases 4–12, Zeilberger–Zudilin logarithmic π/(9π) count, and linked BBP + π² cofactor theorems | Lean + written deduction | infinitely often |
 | [GF-491](results.md#gf-491) ★ | Universal base-3 triple (x, 4x, 7x) three-digit recurrence, Marcovecchio logarithmic bounds for ln 2, anchored (L_q, S_{q−1}) Theorem A steering exclusion through q = 243, linear O(D) joint-word collapse, and paired-log engine scorer | Written proof | infinitely often |
 | [GF-492](results.md#gf-492) ★ | Universal all-base pair constant 1/2 (1/m for m shifts), cross-radix shift 1/19, K_b-isometry and rational-division transfers, pinned β_{b,k}, exact m ∈ {5,7,9,11} A₁/A₂ minimax constants, and base-3 p = 7 exclusion | Written proof | eventually |
-| [GF-497](results.md#gf-497) ★ | Kernel-verified all-base Farey word-recurrence theorem (m ≤ bQ − 1 for b ≥ 3, ⌈16Q/7⌉ − 1 for b = 2), full-alphabet multiple recurrence in every base, sharp asymptotic M_opt(b, L) ~ b^{L+1}, and Mahler / Berend–Boshernitzan / Vandehey / Alzahrani priority audit | Lean + written deduction | infinitely often |
+| [GF-497](results.md#gf-497) ★ | Kernel-verified all-base Farey word-recurrence theorem (m ≤ bQ − 1 for b ≥ 3, ⌈16Q/7⌉ − 1 for b = 2), full-alphabet multiple recurrence in every base, sharp asymptotic M_opt(b, L) ~ b^{L+1}, and Mahler / Berend–Boshernitzan / Vandehey / Alzahrani priority audit | Written proof | infinitely often |
 | [GF-499](results.md#gf-499) ★ | Base-3 additive dichotomy ((x, x+1/5, x+2/5) and sharp p = 7 prefix minimax 1/8, 1/18), universal all-weights quadratic Fourier obstruction μ** on BA-251, exact C_17^(A₂) = 1/2, universal L¹ pair contrast (r ∈ {1/15, 7/15}), order-2 nonnormal E(2^k)+j/7 (k ≥ 18), and minimal base-4 pair (x, x+1/9) | Written proof | infinitely often |
-| [GF-505](results.md#gf-505) ★ | Kernel-verified sharp all-base Farey word recurrence (M_opt(b, L) ≤ b^{L+1} − b − 1 < b^{L+1} for every b ≥ 2), universal Ping-Pong Farey Bridge asymptotic M_opt(b, L) ~ b^{L+1} across all bases including primes, exact binary catalog through L = 6 (M_opt(2, 6) = 89) and code-0 through L = 8, and sharp discrete T-point LeVeque–Jensen inequality | Lean + written deduction | infinitely often |
+| [GF-505](results.md#gf-505) ★ | Kernel-verified sharp all-base Farey word recurrence (M_opt(b, L) ≤ b^{L+1} − b − 1 < b^{L+1} for every b ≥ 2), universal Ping-Pong Farey Bridge asymptotic M_opt(b, L) ~ b^{L+1} across all bases including primes, exact binary catalog through L = 6 (M_opt(2, 6) = 89) and code-0 through L = 8, and sharp discrete T-point LeVeque–Jensen inequality | Written proof | infinitely often |
 | [GF-535](results.md#gf-535) ★ | Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy | Written proof | eventually, infinitely often |
 | [GF-536](results.md#gf-536) ★ | Kernel-verified multi-base two-tier discrepancy dichotomies (liminf > 0 iff gcd = 1 in Phase62MultiBaseDiscrepancy with (6, 10, 15); limsup > 0 iff multiplicative independence in Phase62MultiBaseLimsup with (6, 12) and explicit sparse converse), Bugeaud (2012) §5 eq. (5.3) audit/repair, Schlickewei uniform-gauge divergence ω_B(N) → ∞ for all irrationals, and initial-burst clustering obstruction (BA-286) | Lean + written deduction | eventually, infinitely often |
 | [GF-544](results.md#gf-544) ★ † | Multi-base explicit log log N discrepancy lower rates via Evertse–Ferretti (max(R_2, R_3) ≫ log log N eventually, max(R_6, R_{12}) ≫ log log N cofinally; > 30.5x / > 58x tightened; Yaroshevskaya Dec 2026 primary-text audit with priority strictly withheld), zero-external-input trough-depth desert & forced desert-left-edge peaks, (6, 12) terminal-burst countermodels, and Diophantine transfer vs. stretched-exponential countermodel (BA-293) | Written proof | eventually, infinitely often |
@@ -1034,6 +1039,7 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-707](results.md#gf-707) | Universal square-root-log Fourier-decay transfer of all six first-failure fluctuation laws, persistent small-base cones, and very-late bounds | Written proof | eventually, limit law, almost every number |
 | [GF-708](results.md#gf-708) | Quadratic conjugate-trace polynomial-time permutation defeat below one half, two-gap solver on √2 and φ, and transcendental search obstructions | Written proof | eventually, limit law, finite range |
 | [GF-712](results.md#gf-712) | Unconditional Lean 4 closure of the upper taper test and two-sided base-range, trial-index, and abstract description-cost laws | Lean | eventually, limit law, almost every number |
+| [GF-722](results.md#gf-722) | Printed-core Lean 4 closure for base ranges, countable lists, concrete literal machine, bit caps, repeated trials, and owner replay | Lean | every prefix, eventually, limit law, almost every number |
 
 <a id="certificates"></a>
 
@@ -1075,7 +1081,7 @@ Two incomplete views of the same expansion can force an exact word frequency eve
 | [GF-263](results.md#gf-263) | Phase 41 exact-arithmetic synthesis toolbox extension: structured-reservoir, signed-matching, packed-residue-audit, cellwise-annihilator, qseries-automaton and cross-app-sweep actions | Exact computation | finite range |
 | [GF-281](results.md#gf-281) | Phase 42 exact-arithmetic synthesis toolbox extension: log-identity, log-pareto, log-dual, dyadic-packet, quadratic-word-law, coupled-recoding, stern-residues and kempner-mahler actions | Exact computation | finite range |
 | [GF-299](results.md#gf-299) | Offline arithmetic research engine and its Phase 43 discovery example: exact adapters, certificate replay, snapshot ingestion and schema-2 migration | Exact computation | finite range |
-| [GF-304](results.md#gf-304) | Two independent complement budgets and arithmetic digit-frequency examples | Lean + written deduction | every prefix, limit law |
+| [GF-304](results.md#gf-304) | Two independent complement budgets and arithmetic digit-frequency examples | Written proof | every prefix, limit law |
 | [GF-305](results.md#gf-305) | Digit transfer from guarded local models | Lean + written deduction | every prefix, limit law |
 | [GF-344](results.md#gf-344) | Offline proof-accessibility frontiers, exact adapters and resource recovery | Exact computation | finite range |
 | [GF-346](results.md#gf-346) | Dependency-aware verification and Hail execution receipts | Exact computation | finite range |
@@ -1101,7 +1107,7 @@ Even a promise that the answer is either perfect uniformity or maximal discrepan
 | ID | Result | Evidence | Asserts |
 | --- | --- | --- | --- |
 | [AC-10](results.md#ac-10) | Accurate polynomial-denominator models are rare on a fixed schedule | Lean + written deduction | almost every number |
-| [AC-11](results.md#ac-11) | Method-obstruction taxonomy, computable undecidability on digit-oracle codes and Rosser independence | Lean + written deduction |  |
+| [AC-11](results.md#ac-11) | Method-obstruction taxonomy, computable undecidability on digit-oracle codes and Rosser independence | Written proof |  |
 | [CC-32](results.md#cc-32) | A moving product parameter can miss maximal discrepancy | Written proof | eventually |
 | [CC-36](results.md#cc-36) | Multiplier height and escape from a sparse binary orbit | Written proof | eventually |
 | [CC-37](results.md#cc-37) | Normal fixed-width projections of the logarithm | Written proof | limit law |
@@ -1112,7 +1118,7 @@ Even a promise that the answer is either perfect uniformity or maximal discrepan
 | [GF-196](results.md#gf-196) | Phase 37 structural barriers: signed marginal relaxation, dyadic harmonic top-shell, Cahen doubling, GGPY non-transfer and seam-run necessity | Written proof |  |
 | [GF-205](results.md#gf-205) | Factorial odd-part obstruction, complete closure of 1/e signed dyadic subsets and regrouping obstructions for Lambert, BBP and Vacca series | Lean + written deduction |  |
 | [GF-206](results.md#gf-206) | Sixteen-rule rewrite grammar invariance and Zsigmondy–Bang rank-2 closure of dyadic logarithm identities | Written proof |  |
-| [GF-326](results.md#gf-326) | Cap-two profiles and packet popcounts allow opposite digit bias | Lean + written deduction | limit law |
+| [GF-326](results.md#gf-326) | Cap-two profiles and packet popcounts allow opposite digit bias | Written proof | limit law |
 | [GF-350](results.md#gf-350) | Constant-block escape and the Wiener–Fejér atom test | Written proof | eventually, limit law |
 | [GF-391](results.md#gf-391) | Borel completeness of binary discrepancy classes | Written proof |  |
 | [GF-392](results.md#gf-392) | Effective limits of discrepancy on valid digit-program indices | Written proof |  |
@@ -1156,21 +1162,21 @@ Some arithmetic patterns become visible only after changing the question, from o
 | [GF-313](results.md#gf-313) | Anchored binary Walsh coordinates and order-two correlation | Lean | limit law |
 | [GF-314](results.md#gf-314) | Conditional zero-mean contrasts for arbitrary radix | Lean + written deduction |  |
 | [GF-315](results.md#gf-315) | Finite-order transfer through powers, affine maps and quotient tiling | Written proof | limit law |
-| [GF-316](results.md#gf-316) | An irrational automatic example upgraded by multiplication by thirteen | Lean + written deduction | limit law |
+| [GF-316](results.md#gf-316) | An irrational automatic example upgraded by multiplication by thirteen | Written proof | limit law |
 | [GF-317](results.md#gf-317) | Exact order steps at every order and linear decision certificates | Written proof | every prefix, limit law |
 | [GF-332](results.md#gf-332) | Minimal polynomials and joint laws of mixed-clock frequencies | Written proof | limit law |
 | [GF-336](results.md#gf-336) | Composite Kempner ladders and periodic Stern or Gould weights | Written proof | limit law |
-| [GF-337](results.md#gf-337) | Exact discrepancy of the positive Gould clock at every odd denominator | Lean + written deduction | eventually, limit law |
-| [GF-341](results.md#gf-341) | Exact digit laws of polynomial phases and ternary cubic order four | Lean + written deduction | limit law |
-| [GF-357](results.md#gf-357) | Minimal endpoint obligations for extending a digit law | Lean + written deduction |  |
+| [GF-337](results.md#gf-337) | Exact discrepancy of the positive Gould clock at every odd denominator | Written proof | eventually, limit law |
+| [GF-341](results.md#gf-341) | Exact digit laws of polynomial phases and ternary cubic order four | Written proof | limit law |
+| [GF-357](results.md#gf-357) | Minimal endpoint obligations for extending a digit law | Written proof |  |
 | [GF-358](results.md#gf-358) | Irrational binary order lift by multiplication by five | Lean |  |
 | [GF-359](results.md#gf-359) | Sparse periodic templates give nonlinear exact-order lifts | Written proof |  |
-| [GF-366](results.md#gf-366) | One-sided factorial carry corridor for Erdős problem 68 | Lean + written deduction | every prefix |
+| [GF-366](results.md#gf-366) | One-sided factorial carry corridor for Erdős problem 68 | Written proof | every prefix |
 | [GF-367](results.md#gf-367) | Adjustable factorial lookahead characterizes rationality | Written proof | eventually |
 | [GF-368](results.md#gf-368) | Full-support factorial sums with computable independent signs | Written proof |  |
 | [GF-369](results.md#gf-369) | Signed factorial perturbation decoding and separation | Written proof | eventually |
 | [GF-374](results.md#gf-374) | A fixed-pole and lattice-truncation obstruction for problem 68 | Written proof |  |
-| [GF-379](results.md#gf-379) | Polynomial-phase orders in quadratic and ternary cubic cases | Lean + written deduction | limit law |
+| [GF-379](results.md#gf-379) | Polynomial-phase orders in quadratic and ternary cubic cases | Written proof | limit law |
 | [GF-380](results.md#gf-380) | Exact prime-radix orders for an infinite polynomial degree family | Written proof | limit law |
 | [GF-381](results.md#gf-381) | Rational discrepancy for oriented mixed-clock laws | Written proof | eventually, limit law |
 | [GF-386](results.md#gf-386) | Collapsed Stern and Gould clocks and aligned Kempner limit segments | Written proof | eventually, limit law |
@@ -1204,22 +1210,22 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-20](results.md#ls-20) | Exchangeable color orderings and moments over the remaining pool | Lean |  |
 | [LS-21](results.md#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | limit law |
 | [LS-22](results.md#ls-22) | Growing-gap thin repair and limitation of size-only obstructions | Written proof | limit law, almost every number |
-| [LS-23](results.md#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Lean + written deduction | every prefix, limit law |
-| [LS-24](results.md#ls-24) | Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion | Lean + written deduction | limit law |
-| [LS-25](results.md#ls-25) | Uniform base-3 and powers-of-3 normality over any compact zero-box-dimension background via one zero-density selector | Lean + written deduction | limit law |
-| [LS-26](results.md#ls-26) | All-integer-bases moving-window uniform zero-density selector and effectivity dichotomy for compact zero-box-dimension backgrounds | Lean + written deduction | limit law |
+| [LS-23](results.md#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | every prefix, limit law |
+| [LS-24](results.md#ls-24) | Uniform normality under sparse ternary perturbations and o(X) digit-mass criterion | Written proof | limit law |
+| [LS-25](results.md#ls-25) | Uniform base-3 and powers-of-3 normality over any compact zero-box-dimension background via one zero-density selector | Written proof | limit law |
+| [LS-26](results.md#ls-26) | All-integer-bases moving-window uniform zero-density selector and effectivity dichotomy for compact zero-box-dimension backgrounds | Written proof | limit law |
 | [LS-27](results.md#ls-27) | Selection-cost laws for {0}, Q + Z, C_gamma and the LS-22 residual image, A-route floors, and carry-over thin grouping | Written proof | every prefix, limit law |
-| [LS-28](results.md#ls-28) | One-slot-per-block moving-window selector: Θ(X/log X) cost on C_gamma and o(X/L) conditional second-moment cost on Psi in all bases | Lean + written deduction | every prefix, limit law |
-| [LS-29](results.md#ls-29) | Uniform-density-zero block-permutation partition normal on every proper union, bounded nonconstant pattern, and finite joint tuple in all bases | Lean + written deduction | every prefix, limit law |
-| [LS-30](results.md#ls-30) | Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition | Lean + written deduction | every prefix, limit law |
-| [LS-31](results.md#ls-31) | Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S) | Lean + written deduction | every prefix, limit law |
-| [LS-32](results.md#ls-32) | Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S') | Lean + written deduction | every prefix, limit law |
-| [LS-33](results.md#ls-33) | Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1: scalar equivalences, joint lattice classification, and exclusion of ln 2 | Lean + written deduction | every prefix, limit law |
+| [LS-28](results.md#ls-28) | One-slot-per-block moving-window selector: Θ(X/log X) cost on C_gamma and o(X/L) conditional second-moment cost on Psi in all bases | Written proof | every prefix, limit law |
+| [LS-29](results.md#ls-29) | Uniform-density-zero block-permutation partition normal on every proper union, bounded nonconstant pattern, and finite joint tuple in all bases | Written proof | every prefix, limit law |
+| [LS-30](results.md#ls-30) | Simultaneous transcendence, class-sum algebraic independence, and exact affine-rank classification of adaptive bounded patterns on one log-2 partition | Written proof | every prefix, limit law |
+| [LS-31](results.md#ls-31) | Simultaneous all-base absolute normality of polynomials, rational functions off poles, and joint tuples on one log-2 partition under schedule (S) | Written proof | every prefix, limit law |
+| [LS-32](results.md#ls-32) | Sub-(X/L) linear partition costs O(X/(L(ln L)^theta)) on grouped images via chunk-variance exponential-moment concentration under slower-width schedule (S') | Written proof | every prefix, limit law |
+| [LS-33](results.md#ls-33) | Dimension-zero normal partition fields K_0 = Q(P_omega) and K_1: scalar equivalences, joint lattice classification, and exclusion of ln 2 | Written proof | every prefix, limit law |
 | [LS-34](results.md#ls-34) | Simultaneous all-base absolute normality of countable real-analytic images and derivative-descent critical-point removal on one log-2 partition | Lean + written deduction | every prefix, limit law |
 | [LS-35](results.md#ls-35) | Real-closed and countable (exp, ln)-closed extensions of normal partition fields via first-order Sylvester resultant elimination | Lean + written deduction | every prefix, limit law |
 | [LS-36](results.md#ls-36) | Blind reconstruction of uncountable background-generated coefficient field F(C) normality under the original schedule (S) and S_0 entropy sharpness | Written proof | every prefix, limit law |
 | [LS-37](results.md#ls-37) | Blind reconstruction of simultaneous countable-field polynomial and rational normality under slower-width schedule (S') | Written proof | every prefix, limit law |
-| [LS-38](results.md#ls-38) | One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward | Lean + written deduction | every prefix, limit law |
+| [LS-38](results.md#ls-38) | One odd log-series factor for every prescribed classical constant: multiplicative, additive, and quotient joint normality laws and exact orbit-measure pushforward | Written proof | every prefix, limit law |
 | [LS-39](results.md#ls-39) | Computable simultaneous block-permutation partition of the odd log 2 series: all-base linear normality, Q(ln 2) rational images, deterministic descent, and effective fixed-stratum moduli | Written proof | every prefix, eventually, limit law |
 | [LS-40](results.md#ls-40) | Kernel-verified concrete hmean and end-to-end real-series Weyl vanishing for the odd log 2 block-permutation law at base 3, frequency -1, and label 0 | Lean | every prefix, almost every number |
 | [LS-41](results.md#ls-41) | Binary carry and every-prefix agreement equivalences on complementary odd log 2 pairs and exact 3-adic valuation v_3(Q) = M + j of odd Taylor heads (no advance on unchanged ln 2) | Written proof | every prefix, limit law |
@@ -1267,7 +1273,7 @@ One sparse subsum of the series for log 2 can make a whole countable family of t
 | [LS-83](results.md#ls-83) | Perturbed all-degree normality and rational-image exponent two on one kernel-verified selector | Lean | eventually, limit law |
 | [LS-84](results.md#ls-84) | Kernel-verified bivariate rational-field normality and exponent-two guards on one computable selector | Lean | eventually, limit law |
 | [LS-85](results.md#ls-85) | Uniform finite-dimensional rational-field normality, joint criterion and exact exponent two on one Lean selector | Lean | eventually, limit law |
-| [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Lean + written deduction | every prefix |
+| [GF-232](results.md#gf-232) ★ | Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier | Written proof | every prefix |
 | [GF-245](results.md#gf-245) | Subpower positive dyadic partition of log 2 with closing index N^(1+o(1)) and coefficient 2 log 2, with native radix-6 and dyadic partitions for BC-10, BC-24 and BC-25 | Written proof | eventually |
 | [GF-246](results.md#gf-246) | Sub-quadratic positive dyadic partition with M_N < 64 N^(3/2) + 64 N, the conditional reduction M_N ≤ 16 N ρ̂(4N), general-radix deadlines and the counting-only 3/2 window limit | Written proof | every prefix |
 | [GF-247](results.md#gf-247) | Factorial positive-partition impossibility in every radix: no positive partition completes the rows of the sum of 1/(n! b^n) | Written proof |  |

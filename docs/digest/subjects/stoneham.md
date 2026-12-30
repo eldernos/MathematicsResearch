@@ -6,7 +6,7 @@
 
 In the construction base, a whole rational polynomial algebra inherits normality from a Stoneham number when the coprime parameter exceeds two.
 
-20 registered results: Kernel-verified 11, Lean-supported paper proof 5, Paper proof 4. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+20 registered results: Kernel-verified 11, Lean-supported paper proof 3, Paper proof 6. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="st-01"></a>
 
@@ -38,7 +38,7 @@ For coprime integers b ≥ 2 and c greater than 2, sum 1/(m·bᵐ) over positive
 
 For coprime integers b ≥ 2 and c ≥ 3, a rational polynomial of degree d ≥ 1 in the base-b Stoneham number with parameter c has a computable power-saving bound for base-b discrepancy. The saving exponent is the reciprocal of twice the difference between 2ᵈ⁺¹ and 2.
 
-**Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-28) · proof: [phase14/quantitative-composites.md](../../../notes/phase14/quantitative-composites.md), [phase14/reviews/quantitative-composites.md](../../../notes/phase14/reviews/quantitative-composites.md) · benchmark: [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-26-50.md#st-28) · proof: [phase14/quantitative-composites.md](../../../notes/phase14/quantitative-composites.md), [phase14/reviews/quantitative-composites.md](../../../notes/phase14/reviews/quantitative-composites.md) · benchmark: [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="st-02"></a>
 
@@ -102,7 +102,7 @@ The square of the binary Stoneham number with parameter 3 fails simple normality
 
 A rational sum of Stoneham products on powers of base b and one odd prime not dividing b has a computable power-saving discrepancy bound in base b when one term alone has highest degree d ≥ 1. The saving exponent is the reciprocal of twice the difference between 2ᵈ⁺¹ and 2.
 
-**Lean-supported paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/st-01-25.md#st-18) · proof: [phase13/quantitative-normality.md](../../../notes/phase13/quantitative-normality.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 13](../phases.md#phase-13) · [statement, scope and proofs](../id/st-01-25.md#st-18) · proof: [phase13/quantitative-normality.md](../../../notes/phase13/quantitative-normality.md) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-61"></a>
 

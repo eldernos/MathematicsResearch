@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-33 registered results: Lean-supported paper proof 7, Paper proof 26. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+33 registered results: Lean-supported paper proof 5, Paper proof 28. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -22,7 +22,7 @@ On the prescribed geometric block schedule, for Lebesgue-almost every real only 
 
 Binary normality of digit-oracle programs is neither decidable nor semidecidable in either direction, even when the program is promised to name a transcendental real whose binary discrepancy has limit 0 or 1.
 
-**Lean-supported paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/ac-01-25.md#ac-11) · proof: [phase17/limitations-and-undecidability.md](../../../notes/phase17/limitations-and-undecidability.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
+**Paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/ac-01-25.md#ac-11) · proof: [phase17/limitations-and-undecidability.md](../../../notes/phase17/limitations-and-undecidability.md) · benchmark: [BC-16 e](../../constants/bc-16.md)
 
 <a id="cc-37"></a>
 
@@ -38,7 +38,7 @@ In the binary Taylor series for ln two, strip all factors from a fixed finite se
 
 Repeat coefficient blocks consisting of 2, then a ones, a zero and b ones, with a,b ≥ 1, in a binary series. After carries the ones frequency is (a+1)/(a+b+2), and swapping a and b keeps the nonzero positions and individual coefficient bit counts while reversing a strict bias.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-326) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-326) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="cc-32"></a>
 

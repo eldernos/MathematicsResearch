@@ -6,7 +6,7 @@
 
 A computable continued fraction using just 1 and 2 can be chosen so that every transcendental real algebraic over its field is normal in every integer base.
 
-18 registered results: Kernel-verified 1, Lean-supported paper proof 2, Paper proof 15. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+18 registered results: Kernel-verified 1, Lean-supported paper proof 1, Paper proof 16. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-39"></a>
 
@@ -100,9 +100,9 @@ Lean checks elementary counts of modular inverse pairs in a horizontal strip and
 
 ### GF-102 · Joint uniformity and sharp continued-fraction bounds at cap two
 
-In the constructed computable fields with generators of partial quotients at most 2, tuples linearly independent over the rationals modulo real algebraic numbers are jointly uniform in every integer base. Lean checks the transfer and independence steps.
+In the constructed computable fields with generators of partial quotients at most 2, tuples linearly independent over the rationals modulo real algebraic numbers are jointly uniform in every integer base. A Lean core covers the transfer and independence steps.
 
-**Lean-supported paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-102) · proof: [phase31/cap-two-fields.md](../../../notes/phase31/cap-two-fields.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-102) · proof: [phase31/cap-two-fields.md](../../../notes/phase31/cap-two-fields.md) · benchmark: [BF-20 All-prime protected-pole algebras](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-150"></a>
 

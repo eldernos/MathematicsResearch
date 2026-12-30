@@ -6,7 +6,7 @@
 
 Some arithmetic patterns become visible only after changing the question, from ordinary bases to greedy expansions, from single digits to adjacent pairs, or from limits to waiting times.
 
-42 registered results: Kernel-verified 3, Lean-supported paper proof 10, Paper proof 29. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+42 registered results: Kernel-verified 3, Lean-supported paper proof 4, Paper proof 35. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-336"></a>
 
@@ -166,7 +166,7 @@ If every length-k word in base bᵐ has the same limiting frequency, the same ho
 
 Concatenate twelve-bit blocks encoding 63 and 126 in Thue–Morse order to form an irrational number with balanced bits but unequal pair frequencies. Multiplying by thirteen balances all overlapping pairs, while the word of three ones never occurs.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-316) · proof: [phase44/w1-order-extension-sol.md](../../../notes/phase44/w1-order-extension-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-316) · proof: [phase44/w1-order-extension-sol.md](../../../notes/phase44/w1-order-extension-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
 
 <a id="gf-317"></a>
 
@@ -190,7 +190,7 @@ For the mixed polynomial-clock laws, a finite linear-dependence calculation find
 
 For odd d=3ᵉm with 3 coprime to m, let o be the order of 2 modulo d, taking o=1 for d=1. The positive Gould series with exponents o·nᵏ for integer k≥2, divided by d, has binary limiting discrepancy 1/(2ᵉm) and zero frequency 1/2 plus half that discrepancy.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-337) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-337) · proof: [phase44/w1-general-discovery-sol.md](../../../notes/phase44/w1-general-discovery-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
 
 <a id="gf-341"></a>
 
@@ -198,7 +198,7 @@ For odd d=3ᵉm with 3 coprime to m, let o be the order of 2 modulo d, taking o=
 
 For any real cubic polynomial with irrational leading coefficient, take the first ternary digit of each fractional part at consecutive integer arguments. The resulting sequence has uniform limiting frequencies for words of length four, but fails at length five.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-341) · proof: [phase44/w1-wildcard-sol.md](../../../notes/phase44/w1-wildcard-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-341) · proof: [phase44/w1-wildcard-sol.md](../../../notes/phase44/w1-wildcard-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
 
 <a id="gf-357"></a>
 
@@ -206,7 +206,7 @@ For any real cubic polynomial with irrational leading coefficient, take the firs
 
 If base-b words of length k already have uniform limiting frequencies, testing (b−1)² endpoint cells per middle word of length k−1 suffices for uniformity at length k+1. This number of independent linear tests is minimal.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-357) · proof: [phase45/w1-de-order-classical-sol.md](../../../notes/phase45/w1-de-order-classical-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-357) · proof: [phase45/w1-de-order-classical-sol.md](../../../notes/phase45/w1-de-order-classical-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
 <a id="gf-358"></a>
 
@@ -230,7 +230,7 @@ Given suitable cyclic rational templates of exact orders k and k+1, sparse radix
 
 Sum the reciprocals of n factorial minus one over n ≥ 2. The sum is rational exactly when, for every large N, it equals the smallest multiple of the reciprocal of N factorial strictly greater than the partial sum through N.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-366) · proof: [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-366) · proof: [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
 <a id="gf-367"></a>
 
@@ -270,7 +270,7 @@ Among factorials minus one starting at n = 2, only the denominator at n = 3 is d
 
 Read the first binary digit of the fractional part of a quadratic polynomial at successive integers. With irrational leading coefficient α, the longest uniform word length is three, except when the fractional part of 4α is 1/√12 or 1−1/√12, when it is four.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-379) · proof: [phase45/w1-hj-phases-chains-sol.md](../../../notes/phase45/w1-hj-phases-chains-sol.md), [phase45/w1-p-manuscripts-priority-sonnet.md](../../../notes/phase45/w1-p-manuscripts-priority-sonnet.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r6-review-p-manuscripts-sol.md](../../../notes/phase45/r6-review-p-manuscripts-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [papers/candidate-m-polynomial-phase-v1/paper.tex](../../../papers/candidate-m-polynomial-phase-v1/paper.tex), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-379) · proof: [phase45/w1-hj-phases-chains-sol.md](../../../notes/phase45/w1-hj-phases-chains-sol.md), [phase45/w1-p-manuscripts-priority-sonnet.md](../../../notes/phase45/w1-p-manuscripts-priority-sonnet.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r6-review-p-manuscripts-sol.md](../../../notes/phase45/r6-review-p-manuscripts-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [papers/candidate-m-polynomial-phase-v1/paper.tex](../../../papers/candidate-m-polynomial-phase-v1/paper.tex), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
 <a id="gf-380"></a>
 

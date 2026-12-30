@@ -81,7 +81,7 @@ status_basis = "The sum starts at n = 2, as in the tracker, in Kovač and Tao 20
 resolved_part = ""
 open_part = "Irrationality or rationality of the sum. In the factorial question of EOP-04, take b_1 = 1 and b_n = −1 for n ≥ 2. The sum over n ≥ 1 of 1/(n! + b_n) is then this sum plus the rational term 1/2, so irrationality of this sum is exactly the corresponding instance of EOP-04."
 internal_progress = "No registered result decides irrationality of this series. BC-16, GF-247 and BA-120 concern factorial structure for the series for e, a different series. GF-366 and GF-367 give exact rationality tests and a bounded carry corridor. GF-368 and GF-398 establish other factorial perturbation examples. BA-170 and BA-171 explain the prime-reset and factorial-lattice limits for the literal series. The literal every-index minus-one sum is undecided."
-internal_evidence = "Lean-supported paper proof"
+internal_evidence = "Paper proof"
 sources = [
   "V. Kovač and T. Tao, On several irrationality problems for Ahmes series, Acta Mathematica Hungarica 175 (2025), 572–608",
 ]

@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-48 registered results: Kernel-verified 8, Lean-supported paper proof 9, Paper proof 29, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+48 registered results: Kernel-verified 8, Lean-supported paper proof 3, Paper proof 35, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -14,7 +14,7 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 
 For every real algebraic irrational in every integer base, multiply the gap between 1 and the discrepancy of the first N shifts by N and divide by (log N)². Ridout’s theorem implies that the result tends to infinity.
 
-**Lean-supported paper proof** · [Phase 56](../phases-2.md#phase-56) · [statement, scope and proofs](../id/gf-501-525.md#gf-501) · proof: [phase56/w1-allbase-discrepancy-astra.md](../../../notes/phase56/w1-allbase-discrepancy-astra.md), [phase56/w3-lean-recurrence-sol.md](../../../notes/phase56/w3-lean-recurrence-sol.md), [phase56/r1-disc-review-grok.md](../../../notes/phase56/r1-disc-review-grok.md), [phase56/r3-lean-recurrence-review-grok.md](../../../notes/phase56/r3-lean-recurrence-review-grok.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 56](../phases-2.md#phase-56) · [statement, scope and proofs](../id/gf-501-525.md#gf-501) · proof: [phase56/w1-allbase-discrepancy-astra.md](../../../notes/phase56/w1-allbase-discrepancy-astra.md), [phase56/w3-lean-recurrence-sol.md](../../../notes/phase56/w3-lean-recurrence-sol.md), [phase56/r1-disc-review-grok.md](../../../notes/phase56/r1-disc-review-grok.md), [phase56/r3-lean-recurrence-review-grok.md](../../../notes/phase56/r3-lean-recurrence-review-grok.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-03 √5](../../constants/bc-03.md), [BC-04 Golden ratio φ](../../constants/bc-04.md), [BC-05 ∛2](../../constants/bc-05.md), [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-16 e](../../constants/bc-16.md), [BF-22 Algebraic irrationals](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-524"></a>
 
@@ -28,9 +28,9 @@ Using Krisman’s unrefereed preprint for ln 2 and Yu’s for π, the gap betwee
 
 ### GF-530 · Kernel-verified discrepancy-gap sharpness in bases 2 and 16 (Phase61DiscrepancySharpness), closed end-to-end Lean 4 compositions for π (4.36.0) and log 2 (4.34.1), and two-sided finite-prime Ridout sharpness across every power-of-two base 2^k (BA-282)
 
-Assuming Yu’s unrefereed bound for π and Krisman’s for ln 2, Lean verifies that for each constant in every integer base b ≥ 2, N(1 − D)/(log N)² tends to infinity, where D is the discrepancy of the first N shifts.
+Assuming Yu’s unrefereed bound for π and Krisman’s for ln 2, A Lean core establishes that for each constant in every integer base b ≥ 2, N(1 − D)/(log N)² tends to infinity, where D is the discrepancy of the first N shifts.
 
-**Lean-supported paper proof** · [Phase 61](../phases-2.md#phase-61) · [statement, scope and proofs](../id/gf-526-550.md#gf-530) · proof: [phase61/w1-p1-sharpness-twosided-astra.md](../../../notes/phase61/w1-p1-sharpness-twosided-astra.md), [phase61/r1-p1-sharpness-review-neon.md](../../../notes/phase61/r1-p1-sharpness-review-neon.md), [phase61/w1-f1-lean-compositions-sol.md](../../../notes/phase61/w1-f1-lean-compositions-sol.md), [phase61/r1-f1-lean-comp-review-neon.md](../../../notes/phase61/r1-f1-lean-comp-review-neon.md), [phase61/w1-f2-lean-sharpness-sol.md](../../../notes/phase61/w1-f2-lean-sharpness-sol.md), [phase61/r1-f2-lean-sharpness-review-neon.md](../../../notes/phase61/r1-f2-lean-sharpness-review-neon.md), [phase61/w1-l-lit-novelty-neon.md](../../../notes/phase61/w1-l-lit-novelty-neon.md), [phase61/r1-l-lit-novelty-review-sol.md](../../../notes/phase61/r1-l-lit-novelty-review-sol.md), [phase61/r1-l-recheck-sol.md](../../../notes/phase61/r1-l-recheck-sol.md), [phase61/r3-paper-positive-review-neon.md](../../../notes/phase61/r3-paper-positive-review-neon.md), [phase61/r3-paper-sharpness-meta-review-neon.md](../../../notes/phase61/r3-paper-sharpness-meta-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 61](../phases-2.md#phase-61) · [statement, scope and proofs](../id/gf-526-550.md#gf-530) · proof: [phase61/w1-p1-sharpness-twosided-astra.md](../../../notes/phase61/w1-p1-sharpness-twosided-astra.md), [phase61/r1-p1-sharpness-review-neon.md](../../../notes/phase61/r1-p1-sharpness-review-neon.md), [phase61/w1-f1-lean-compositions-sol.md](../../../notes/phase61/w1-f1-lean-compositions-sol.md), [phase61/r1-f1-lean-comp-review-neon.md](../../../notes/phase61/r1-f1-lean-comp-review-neon.md), [phase61/w1-f2-lean-sharpness-sol.md](../../../notes/phase61/w1-f2-lean-sharpness-sol.md), [phase61/r1-f2-lean-sharpness-review-neon.md](../../../notes/phase61/r1-f2-lean-sharpness-review-neon.md), [phase61/w1-l-lit-novelty-neon.md](../../../notes/phase61/w1-l-lit-novelty-neon.md), [phase61/r1-l-lit-novelty-review-sol.md](../../../notes/phase61/r1-l-lit-novelty-review-sol.md), [phase61/r1-l-recheck-sol.md](../../../notes/phase61/r1-l-recheck-sol.md), [phase61/r3-paper-positive-review-neon.md](../../../notes/phase61/r3-paper-positive-review-neon.md), [phase61/r3-paper-sharpness-meta-review-neon.md](../../../notes/phase61/r3-paper-sharpness-meta-review-neon.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-533"></a>
 
@@ -206,7 +206,7 @@ Each visit away from an integer forces some earlier positions outside any very s
 
 Among the first N binary shifts of ln 2, many visits to the interval from 106/257 to 151/257 can be chosen about half a binary logarithm apart. This spacing strengthens the discrepancy bound.
 
-**Lean-supported paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-88) · proof: [phase88/Discrepancy](../../../notes/phase88/Discrepancy/README.md), [phase88/Discrepancy/Lean.md](../../../notes/phase88/Discrepancy/Lean.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 88](../phases-3.md#phase-88) · [statement, scope and proofs](../id/cc-76-100.md#cc-88) · proof: [phase88/Discrepancy](../../../notes/phase88/Discrepancy/README.md), [phase88/Discrepancy/Lean.md](../../../notes/phase88/Discrepancy/Lean.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-11 ln 10](../../constants/bc-11.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-89"></a>
 
@@ -310,7 +310,7 @@ For every real number, its upper limit of binary discrepancy is below one exactl
 
 For binary ln 2, the lower limit of the count of shifts avoiding both native Taylor wraps, divided by (ln N)², is at least a constant of approximately 0.5928. Using only Marcovecchio’s published irrationality bound gives approximately 0.5663.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-326-350.md#gf-348) · proof: [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-326-350.md#gf-348) · proof: [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
 <a id="gf-402"></a>
 
@@ -334,7 +334,7 @@ If a real has restricted approximation exponent one in a base, with the needed f
 
 Using the Bailey–Borwein–Plouffe series and Zeilberger and Zudilin’s irrationality bound, for π in base 16 the gap between 1 and the discrepancy of the first N shifts is eventually at least a positive constant times (log N)²/N. A fixed positive gap remains open.
 
-**Lean-supported paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-495) · proof: [phase55/w1-pi-discrepancy-astra.md](../../../notes/phase55/w1-pi-discrepancy-astra.md), [phase55/w2-ex-pi-bbp-exchange-astra.md](../../../notes/phase55/w2-ex-pi-bbp-exchange-astra.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-pib-review-grok.md](../../../notes/phase55/r1-pib-review-grok.md), [phase55/r2-ex-pi-review-grok.md](../../../notes/phase55/r2-ex-pi-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-495) · proof: [phase55/w1-pi-discrepancy-astra.md](../../../notes/phase55/w1-pi-discrepancy-astra.md), [phase55/w2-ex-pi-bbp-exchange-astra.md](../../../notes/phase55/w2-ex-pi-bbp-exchange-astra.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-pib-review-grok.md](../../../notes/phase55/r1-pib-review-grok.md), [phase55/r2-ex-pi-review-grok.md](../../../notes/phase55/r2-ex-pi-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BF-24 BBP-type polylogarithmic constants](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-531"></a>
 
@@ -382,7 +382,7 @@ In even base b, round bⁱx to integers aᵢ and form the increments aᵢ₊₁�
 
 One computable irrational meets the numerical exclusion at all qualities and still has change density zero with discrepancy tending to one. The exceptional logarithmic lengths attain the predicted order.
 
-**Lean-supported paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-632) · proof: [phase89/Sparse](../../../notes/phase89/Sparse/README.md), [phase89/Sparse/Replay.md](../../../notes/phase89/Sparse/Replay.md), [phase89/Sparse/Lean.md](../../../notes/phase89/Sparse/Lean.md)
+**Paper proof** · [Phase 89](../phases-3.md#phase-89) · [statement, scope and proofs](../id/gf-626-650.md#gf-632) · proof: [phase89/Sparse](../../../notes/phase89/Sparse/README.md), [phase89/Sparse/Replay.md](../../../notes/phase89/Sparse/Replay.md), [phase89/Sparse/Lean.md](../../../notes/phase89/Sparse/Lean.md)
 
 <a id="gf-648"></a>
 

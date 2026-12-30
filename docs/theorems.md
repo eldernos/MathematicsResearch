@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7328 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7586 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -11,10 +11,10 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Localized logarithms and polylogarithms](#localized-logarithms-and-polylogarithms) · 1616 declarations
 - [Polynomial weights and masked supports](#polynomial-weights-and-masked-supports) · 100 declarations
 - [Cyclotomic resonance and finite combinations](#cyclotomic-resonance-and-finite-combinations) · 61 declarations
-- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1353 declarations
+- [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2438 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2649 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -6626,6 +6626,60 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase98Upper.not_upperTaperTestHypothesis_of_one_le`](../NormalityChecker/Phase98UpperTest.lean#L109) [GF-712](results.md#gf-712) | **Negative control.** For `1 ≤ ε` every point passes, so the test would have to be uniformly small, whereas its mean is the constant coefficient. |
 | [`Phase98Upper.rate_inequalities_alone_insufficient`](../NormalityChecker/Phase98UpperTest.lean#L129) | The strict inequalities `I(ε) < lam' < lam` alone do not imply the upper test. |
 
+### Phase99PrintClosure
+
+[`NormalityChecker/Phase99PrintClosure.lean`](../NormalityChecker/Phase99PrintClosure.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase99PrintClosure.PrintedRangeKind.ofScan_toScan`](../NormalityChecker/Phase99PrintClosure.lean#L109) |  |
+| [`Phase99PrintClosure.PrintedRangeKind.toScan_ofScan`](../NormalityChecker/Phase99PrintClosure.lean#L113) |  |
+| [`Phase99PrintClosure.scanPlainDescCost_eq_plainDescCost_fails`](../NormalityChecker/Phase99PrintClosure.lean#L155) |  |
+| [`Phase99PrintClosure.scanTimedDescCost_eq_timedDescCost_fails`](../NormalityChecker/Phase99PrintClosure.lean#L160) |  |
+| [`Phase99PrintClosure.one_le_scanTrialIndex`](../NormalityChecker/Phase99PrintClosure.lean#L165) |  |
+| [`Phase99PrintClosure.scanTrialIndex_sandwich`](../NormalityChecker/Phase99PrintClosure.lean#L173) |  |
+| [`Phase99PrintClosure.printedBaseRange_correspondence`](../NormalityChecker/Phase99PrintClosure.lean#L198) [GF-722](results.md#gf-722) | **Exact definitional correspondence for the four printed consecutive-base endpoints** (`GF-663`, `GF-674`, `GF-684`): 1. |
+| [`Phase99PrintClosure.gt_printedBaseRange_of_fails`](../NormalityChecker/Phase99PrintClosure.lean#L271) | No failing base exists on or below `printedBaseRange k x N ε`: every failing base in `Phase97Depth.fails scan x N ε` strictly exceeds `printedBaseRange… |
+| [`Phase99PrintClosure.tendsto_scaledLogRange_coe_iff`](../NormalityChecker/Phase99PrintClosure.lean#L308) [GF-722](results.md#gf-722) | **Exact `EReal`-to-`ℝ` log-rate & eventual-finiteness equivalence**: `scaledLogRange R` converges to a finite real limit `(L : EReal)` iff `R N ≠ ⊤`… |
+| [`Phase99PrintClosure.tendsto_scaledDescCost_coe_iff`](../NormalityChecker/Phase99PrintClosure.lean#L355) | **Exact `EReal`-to-`ℝ` description-cost rate & eventual-finiteness equivalence**: `scaledDescCost C` converges to `(L : EReal)` iff `C N ≠ ⊤` eventually and… |
+| [`Phase99PrintClosure.positive_logRate_offByOne_and_bitRate_conversions`](../NormalityChecker/Phase99PrintClosure.lean#L406) [GF-722](results.md#gf-722) | **Positive-rate off-by-one (`R ± 1`) and base-2 `bitLen` conversion (`L / log 2`)**: Whenever `0 < L` and `scaledLogRange R → (L : EReal)`: 1. |
+| [`Phase99PrintClosure.fourierTail_eq_sSup_of_pos`](../NormalityChecker/Phase99PrintClosure.lean#L623) | When `0 < H`, `\|h\| ≥ H` automatically excludes `h = 0`, matching `sup_{\|h\| ≥ H} \|μ̂(h)\|`. |
+| [`Phase99PrintClosure.fourierTail_bounds_and_le_iff`](../NormalityChecker/Phase99PrintClosure.lean#L638) |  |
+| [`Phase99PrintClosure.fourierTail_antitone`](../NormalityChecker/Phase99PrintClosure.lean#L656) |  |
+| [`Phase99PrintClosure.fourierTail_lebesgue_unitInterval_eq_zero`](../NormalityChecker/Phase99PrintClosure.lean#L664) | Lebesgue measure on `[0, 1)` has `fourierTail = 0` at every threshold `H`. |
+| [`Phase99PrintClosure.printedSubexpTailDecay_iff_pointwise`](../NormalityChecker/Phase99PrintClosure.lean#L685) | Exact equivalence between `PrintedSubexpTailDecay μ` and the pointwise Fourier decay hypothesis of `Phase98HeadlineClosures`. |
+| [`Phase99PrintClosure.printedFixedConstTailDecay_iff_pointwise`](../NormalityChecker/Phase99PrintClosure.lean#L725) | Exact equivalence between `PrintedFixedConstTailDecay μ A` and the pointwise one-constant Fourier decay hypothesis of… |
+| [`Phase99PrintClosure.baseRange_printed_consecutive_bases_law`](../NormalityChecker/Phase99PrintClosure.lean#L765) [GF-722](results.md#gf-722) | **Printed consecutive-bases two-sided law under universal subexponential tail decay** (`GF-663`, `GF-674`, `GF-712`), including eventual finiteness `R ≠ ⊤`,… |
+| [`Phase99PrintClosure.baseRange_printed_lebesgue_consecutive_bases_law`](../NormalityChecker/Phase99PrintClosure.lean#L809) [GF-722](results.md#gf-722) | **Printed consecutive-bases zero-hypothesis Lebesgue corollary on `[0, 1)`** (`GF-663`, `GF-712`). |
+| [`Phase99PrintClosure.baseRange_printed_fixed_const_positive_lower_rate`](../NormalityChecker/Phase99PrintClosure.lean#L833) [GF-722](results.md#gf-722) | **Printed consecutive-bases one-constant positive lower-rate corollary** (`GF-663`, `GF-674`): under `PrintedFixedConstTailDecay μ A` at one fixed `A > 0`, on… |
+| [`Phase99PrintClosure.shifted_blocks_start_index_bridge_and_necessity`](../NormalityChecker/Phase99PrintClosure.lean#L861) [GF-722](results.md#gf-722) | **Shifted-blocks start-index (`s ≤ r`) bridge and `r = s - 1` necessity control** (`GF-663`, `GF-674`): 1. |
+| [`Phase99PrintClosure.bernoulliKL_ge_quadratic_add_quartic`](../NormalityChecker/Phase99PrintClosure.lean#L914) | **Quartic Pinsker improvement for Bernoulli relative entropy**: `2 * ε^2 + (4 / 9) * ε^4 ≤ bernoulliKL (p + ε) p` whenever `0 < ε`, `0 < p`, and `p + ε < 1`. |
+| [`Phase99PrintClosure.bernoulliRateI_quartic_and_printed_thresholds`](../NormalityChecker/Phase99PrintClosure.lean#L979) [GF-722](results.md#gf-722) | **Quartic lower bound, strict Pinsker inequality `2 * ε^2 < I(ε)`, and printed numerical thresholds** (`GF-663` `I(1 / 16) > 1 / 128 > 1 / 256` and `GF-696`… |
+| [`Phase99PrintClosure.isAdmissibleBaseList_of_injective`](../NormalityChecker/Phase99PrintClosure.lean#L1021) |  |
+| [`Phase99PrintClosure.ae_subexponential_countable_admissible_lists_twoSided_law`](../NormalityChecker/Phase99PrintClosure.lean#L1033) | **Master countable predetermined-list simultaneous trial-index law (`GF-684`)**: For any Borel probability measure `μ` with universal subexponential Fourier… |
+| [`Phase99PrintClosure.ae_subexponential_countable_injective_lists_twoSided_law`](../NormalityChecker/Phase99PrintClosure.lean#L1097) [GF-722](results.md#gf-722) | **Countable injective base-list simultaneous law under subexponential Fourier decay (`GF-684`)** with `∀ m, Function.Injective (L m) ∧ ∀ j, 2 ≤ L m j`. |
+| [`Phase99PrintClosure.ae_polyDecay_countable_injective_lists_twoSided_law`](../NormalityChecker/Phase99PrintClosure.lean#L1118) | **Countable injective base-list simultaneous law under polynomial Fourier decay (`GF-684`)**. |
+| [`Phase99PrintClosure.ae_lebesgue_countable_injective_lists_twoSided_law`](../NormalityChecker/Phase99PrintClosure.lean#L1138) [GF-722](results.md#gf-722) | **Zero-hypothesis Lebesgue countable injective base-list simultaneous law on `[0, 1)` (`GF-684`)**. |
+| [`Phase99PrintClosure.concreteLiteralMachine_invalid_programs`](../NormalityChecker/Phase99PrintClosure.lean#L1180) | Explicit rejection (`none`) of all malformed, unassigned-opcode, non-canonical, or base-`< 2` programs on `concreteLiteralMachine`. |
+| [`Phase99PrintClosure.concreteLiteralMachine_run_eq_some_iff`](../NormalityChecker/Phase99PrintClosure.lean#L1190) | Exact halting specification of `concreteLiteralMachine`: `run N p = some r` iff `2 ≤ r.base`, `p = false :: natToBits r.base`, and `r.steps = bitLen N +… |
+| [`Phase99PrintClosure.concreteLiteralMachine_chargesOutputBits`](../NormalityChecker/Phase99PrintClosure.lean#L1240) |  |
+| [`Phase99PrintClosure.concreteLiteralMachine_plainEval_iff`](../NormalityChecker/Phase99PrintClosure.lean#L1259) |  |
+| [`Phase99PrintClosure.concreteLiteralMachine_forward_and_inverse_cost`](../NormalityChecker/Phase99PrintClosure.lean#L1288) [GF-722](results.md#gf-722) | **Forward and exact inverse literal cost bounds on `concreteLiteralMachine`**: 1. |
+| [`Phase99PrintClosure.concreteLiteralBranch_adequate_of_linear_clock`](../NormalityChecker/Phase99PrintClosure.lean#L1423) | **Explicit linear clock-adequacy check for `concreteLiteralBranch` (`C > a(ε)`)**: whenever `scaledLogRange (starBaseRange x · ε) → I(ε)` (`ε ∈ (0, 1)`),… |
+| [`Phase99PrintClosure.timedDescCost_eventually_top_of_linear_clock_lt`](../NormalityChecker/Phase99PrintClosure.lean#L1488) | **Sharp sub-threshold linear-clock collapse (`C < a(ε)`)**: for any `U : DescriptionMachine` satisfying `ChargesOutputBits U` (in particular… |
+| [`Phase99PrintClosure.ae_subexponential_concreteLiteralMachine_twoSided_law`](../NormalityChecker/Phase99PrintClosure.lean#L1541) [GF-722](results.md#gf-722) | **Concrete `concreteLiteralMachine` instantiation of the subexponential two-sided description-cost law (`GF-694`)**, with sharp linear-clock threshold at `C =… |
+| [`Phase99PrintClosure.ae_lebesgue_concreteLiteralMachine_twoSided_law`](../NormalityChecker/Phase99PrintClosure.lean#L1605) [GF-722](results.md#gf-722) | **Zero-hypothesis Lebesgue `concreteLiteralMachine` two-sided description-cost law on `[0, 1)` (`GF-694`)**. |
+| [`Phase99PrintClosure.bitCap_vs_numericCap_exact_bridge`](../NormalityChecker/Phase99PrintClosure.lean#L1664) [GF-722](results.md#gf-722) | **Exact bit-cap vs. |
+| [`Phase99PrintClosure.ae_subexponential_bitCapped_descCost_dichotomy`](../NormalityChecker/Phase99PrintClosure.lean#L1728) [GF-722](results.md#gf-722) | **Sharp measure-theoretic bit-cap threshold dichotomy (`GF-704`)**: Under subexponential Fourier decay (and zero-hypothesis Lebesgue measure via… |
+| [`Phase99PrintClosure.distinctBaseCount_zero`](../NormalityChecker/Phase99PrintClosure.lean#L1975) |  |
+| [`Phase99PrintClosure.distinctBaseCount_mono`](../NormalityChecker/Phase99PrintClosure.lean#L1979) |  |
+| [`Phase99PrintClosure.distinctBaseCount_le_self`](../NormalityChecker/Phase99PrintClosure.lean#L1984) |  |
+| [`Phase99PrintClosure.distinctBaseCount_succ`](../NormalityChecker/Phase99PrintClosure.lean#L1988) |  |
+| [`Phase99PrintClosure.distinctBaseCount_succ_le`](../NormalityChecker/Phase99PrintClosure.lean#L2000) |  |
+| [`Phase99PrintClosure.bounded_distinctBaseCount_trialIndex_eventually_top`](../NormalityChecker/Phase99PrintClosure.lean#L2009) | **Bounded distinct-base lists collapse to `⊤` (`GF-684(3)`)**: if `L` (`∀ j ≥ 1, 2 ≤ L j`) visits only boundedly many distinct bases (`∃ M₀, ∀ m, d(m) ≤ M₀`),… |
+| [`Phase99PrintClosure.repeatedTrial_dedup_exact_bridge`](../NormalityChecker/Phase99PrintClosure.lean#L2115) | **Exact structural & Galois deduplication bridge for repeated-trial base lists (`GF-684(3)`)**: for any `L : ℕ → ℕ` with `∀ j ≥ 1, 2 ≤ L j` and… |
+| [`Phase99PrintClosure.repeatedTrial_asymptotic_rate_conversion`](../NormalityChecker/Phase99PrintClosure.lean#L2302) [GF-722](results.md#gf-722) | **Repeated-trial asymptotic rate conversion (`GF-684(3)`, `I(ε) / θ_+` and `I(ε) / θ_-`)**: Let `L : ℕ → ℕ` (`∀ j ≥ 1, 2 ≤ L j`) have… |
+
 ### RepresentationSynthesis
 
 [`NormalityChecker/RepresentationSynthesis.lean`](../NormalityChecker/RepresentationSynthesis.lean)
@@ -10478,6 +10532,245 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase98Quadratic.phi_hundred`](../NormalityChecker/Phase98QuadraticTrace.lean#L1091) [GF-713](results.md#gf-713) | **`φ` at `N = 100`.** The selected index is `72`. |
 | [`Phase98Quadratic.sqrt_two_schedule`](../NormalityChecker/Phase98QuadraticTrace.lean#L1116) | What the finite schedule of Phase 97 adds. |
 | [`Phase98Quadratic.phi_schedule`](../NormalityChecker/Phase98QuadraticTrace.lean#L1128) | The same schedule statement for `φ`. |
+
+### Phase99MixedTraces
+
+[`NormalityChecker/Phase99MixedTraces.lean`](../NormalityChecker/Phase99MixedTraces.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase99Mixed.steps_succ`](../NormalityChecker/Phase99MixedTraces.lean#L34) |  |
+| [`Phase99Mixed.c_succ`](../NormalityChecker/Phase99MixedTraces.lean#L42) |  |
+| [`Phase99Mixed.c_zero`](../NormalityChecker/Phase99MixedTraces.lean#L48) |  |
+| [`Phase99Mixed.reflection`](../NormalityChecker/Phase99MixedTraces.lean#L51) |  |
+| [`Phase99Mixed.support_bound`](../NormalityChecker/Phase99MixedTraces.lean#L67) |  |
+| [`Phase99Mixed.sum_abs_le`](../NormalityChecker/Phase99MixedTraces.lean#L89) | Bound on arbitrary finite sets, so translations need no padded supports. |
+| [`Phase99Mixed.l1Norm_le`](../NormalityChecker/Phase99MixedTraces.lean#L115) |  |
+| [`Phase99Mixed.alias_control`](../NormalityChecker/Phase99MixedTraces.lean#L129) |  |
+| [`Phase99Mixed.odd_scale_control`](../NormalityChecker/Phase99MixedTraces.lean#L133) |  |
+| [`Phase99Mixed.even_index_control`](../NormalityChecker/Phase99MixedTraces.lean#L137) |  |
+| [`Phase99Mixed.controls_nonzero`](../NormalityChecker/Phase99MixedTraces.lean#L141) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.separate_balance`](../NormalityChecker/Phase99MixedTraces.lean#L148) |  |
+| [`Phase99Mixed.balance_iff`](../NormalityChecker/Phase99MixedTraces.lean#L161) | With k positive steps, r of them small, and t small negative steps, the zero-exponent condition determines both k and t. |
+| [`Phase99Mixed.central_odd`](../NormalityChecker/Phase99MixedTraces.lean#L192) |  |
+| [`Phase99Mixed.central_binomial`](../NormalityChecker/Phase99MixedTraces.lean#L199) |  |
+| [`Phase99Mixed.signed_squares`](../NormalityChecker/Phase99MixedTraces.lean#L227) |  |
+| [`Phase99Mixed.central_generating`](../NormalityChecker/Phase99MixedTraces.lean#L241) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.central_vanish`](../NormalityChecker/Phase99MixedTraces.lean#L245) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.central_four`](../NormalityChecker/Phase99MixedTraces.lean#L253) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.central_multiple_four`](../NormalityChecker/Phase99MixedTraces.lean#L257) |  |
+| [`Phase99Mixed.evaluate_single`](../NormalityChecker/Phase99MixedTraces.lean#L274) |  |
+| [`Phase99Mixed.evaluate_mixed`](../NormalityChecker/Phase99MixedTraces.lean#L279) |  |
+| [`Phase99Mixed.paired_evaluation`](../NormalityChecker/Phase99MixedTraces.lean#L285) |  |
+| [`Phase99Mixed.ConjugateLaurent.trace_expansion`](../NormalityChecker/Phase99MixedTraces.lean#L334) |  |
+| [`Phase99Mixed.ConjugateLaurent.tail_bound`](../NormalityChecker/Phase99MixedTraces.lean#L347) |  |
+| [`Phase99Mixed.plusSeq_eq`](../NormalityChecker/Phase99MixedTraces.lean#L366) |  |
+| [`Phase99Mixed.NormNegOneUnitData.u_pos`](../NormalityChecker/Phase99MixedTraces.lean#L413) |  |
+| [`Phase99Mixed.NormNegOneUnitData.unit_power_trace`](../NormalityChecker/Phase99MixedTraces.lean#L415) |  |
+| [`Phase99Mixed.NormNegOneUnitData.base_spec`](../NormalityChecker/Phase99MixedTraces.lean#L424) |  |
+| [`Phase99Mixed.NormNegOneUnitData.negative_mass`](../NormalityChecker/Phase99MixedTraces.lean#L464) |  |
+| [`Phase99Mixed.NormNegOneUnitData.trace_error`](../NormalityChecker/Phase99MixedTraces.lean#L475) |  |
+| [`Phase99Mixed.NormNegOneUnitData.choose_index`](../NormalityChecker/Phase99MixedTraces.lean#L512) | Choose one odd k after q, with uniform control through time N. |
+| [`Phase99Mixed.NearInt.mono`](../NormalityChecker/Phase99MixedTraces.lean#L525) |  |
+| [`Phase99Mixed.shrink_hits`](../NormalityChecker/Phase99MixedTraces.lean#L529) |  |
+| [`Phase99Mixed.discrepancy_of_hits`](../NormalityChecker/Phase99MixedTraces.lean#L544) |  |
+| [`Phase99Mixed.scale_even`](../NormalityChecker/Phase99MixedTraces.lean#L575) |  |
+| [`Phase99Mixed.scale_ge`](../NormalityChecker/Phase99MixedTraces.lean#L577) |  |
+| [`Phase99Mixed.hits_card`](../NormalityChecker/Phase99MixedTraces.lean#L582) |  |
+| [`Phase99Mixed.extraHits_card`](../NormalityChecker/Phase99MixedTraces.lean#L600) |  |
+| [`Phase99Mixed.residue_count`](../NormalityChecker/Phase99MixedTraces.lean#L603) |  |
+| [`Phase99Mixed.tight_charge`](../NormalityChecker/Phase99MixedTraces.lean#L610) | In residue one the count alone, after charging the full radius, gives equality at the requested margin. |
+| [`Phase99Mixed.first_horizon`](../NormalityChecker/Phase99MixedTraces.lean#L618) |  |
+| [`Phase99Mixed.extraHits_subset`](../NormalityChecker/Phase99MixedTraces.lean#L620) |  |
+| [`Phase99Mixed.NormNegOneUnitData.ordinary_hits`](../NormalityChecker/Phase99MixedTraces.lean#L628) |  |
+| [`Phase99Mixed.NormNegOneUnitData.unsteered_index`](../NormalityChecker/Phase99MixedTraces.lean#L642) |  |
+| [`Phase99Mixed.NormNegOneUnitData.unsteered`](../NormalityChecker/Phase99MixedTraces.lean#L660) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.NormNegOneUnitData.eventually_three_quarters`](../NormalityChecker/Phase99MixedTraces.lean#L665) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.NormNegOneUnitData.steered_hits`](../NormalityChecker/Phase99MixedTraces.lean#L678) |  |
+| [`Phase99Mixed.NormNegOneUnitData.steered_index`](../NormalityChecker/Phase99MixedTraces.lean#L701) |  |
+| [`Phase99Mixed.NormNegOneUnitData.steered`](../NormalityChecker/Phase99MixedTraces.lean#L720) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.NormNegOneUnitData.strict_three_quarters`](../NormalityChecker/Phase99MixedTraces.lean#L729) [GF-718](results.md#gf-718) | The multiplier is selected before the common odd index. |
+| [`Phase99Mixed.sqrt_two_strict_three_quarters`](../NormalityChecker/Phase99MixedTraces.lean#L758) [GF-718](results.md#gf-718) |  |
+| [`Phase99Mixed.phi_strict_three_quarters`](../NormalityChecker/Phase99MixedTraces.lean#L762) [GF-718](results.md#gf-718) |  |
+
+### Phase99OppositeNorms
+
+[`NormalityChecker/Phase99OppositeNorms.lean`](../NormalityChecker/Phase99OppositeNorms.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase99OppositeNorms.pconjHom_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L69) |  |
+| [`Phase99OppositeNorms.pconjHom_idem`](../NormalityChecker/Phase99OppositeNorms.lean#L71) |  |
+| [`Phase99OppositeNorms.pconjHom_intCast`](../NormalityChecker/Phase99OppositeNorms.lean#L74) |  |
+| [`Phase99OppositeNorms.pconjHom_natCast`](../NormalityChecker/Phase99OppositeNorms.lean#L76) |  |
+| [`Phase99OppositeNorms.pnorm_mul`](../NormalityChecker/Phase99OppositeNorms.lean#L83) |  |
+| [`Phase99OppositeNorms.InOrder.zero`](../NormalityChecker/Phase99OppositeNorms.lean#L90) |  |
+| [`Phase99OppositeNorms.InOrder.one`](../NormalityChecker/Phase99OppositeNorms.lean#L93) |  |
+| [`Phase99OppositeNorms.InOrder.intCast`](../NormalityChecker/Phase99OppositeNorms.lean#L96) |  |
+| [`Phase99OppositeNorms.InOrder.natCast`](../NormalityChecker/Phase99OppositeNorms.lean#L99) |  |
+| [`Phase99OppositeNorms.InOrder.add`](../NormalityChecker/Phase99OppositeNorms.lean#L102) |  |
+| [`Phase99OppositeNorms.InOrder.neg`](../NormalityChecker/Phase99OppositeNorms.lean#L109) |  |
+| [`Phase99OppositeNorms.InOrder.sub`](../NormalityChecker/Phase99OppositeNorms.lean#L115) |  |
+| [`Phase99OppositeNorms.InOrder.mul`](../NormalityChecker/Phase99OppositeNorms.lean#L119) |  |
+| [`Phase99OppositeNorms.InOrder.pow`](../NormalityChecker/Phase99OppositeNorms.lean#L129) |  |
+| [`Phase99OppositeNorms.InOrder.pconj`](../NormalityChecker/Phase99OppositeNorms.lean#L135) |  |
+| [`Phase99OppositeNorms.InOrder.trace_int`](../NormalityChecker/Phase99OppositeNorms.lean#L141) |  |
+| [`Phase99OppositeNorms.InOrder.fixed_int`](../NormalityChecker/Phase99OppositeNorms.lean#L147) |  |
+| [`Phase99OppositeNorms.coeff_add_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L160) |  |
+| [`Phase99OppositeNorms.coeff_sub_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L163) |  |
+| [`Phase99OppositeNorms.coeff_sum_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L166) |  |
+| [`Phase99OppositeNorms.coeff_single_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L173) |  |
+| [`Phase99OppositeNorms.lcoeff_add_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L177) |  |
+| [`Phase99OppositeNorms.lcoeff_sum_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L180) |  |
+| [`Phase99OppositeNorms.lcoeff_single_apply`](../NormalityChecker/Phase99OppositeNorms.lean#L187) |  |
+| [`Phase99OppositeNorms.single_pow`](../NormalityChecker/Phase99OppositeNorms.lean#L191) |  |
+| [`Phase99OppositeNorms.lsingle_pow`](../NormalityChecker/Phase99OppositeNorms.lean#L200) |  |
+| [`Phase99OppositeNorms.evalFirst_single`](../NormalityChecker/Phase99OppositeNorms.lean#L217) |  |
+| [`Phase99OppositeNorms.evalFirst_expansion`](../NormalityChecker/Phase99OppositeNorms.lean#L226) |  |
+| [`Phase99OppositeNorms.conjRev_single`](../NormalityChecker/Phase99OppositeNorms.lean#L259) |  |
+| [`Phase99OppositeNorms.conjRev_idem`](../NormalityChecker/Phase99OppositeNorms.lean#L265) |  |
+| [`Phase99OppositeNorms.coeff_conjRev`](../NormalityChecker/Phase99OppositeNorms.lean#L270) |  |
+| [`Phase99OppositeNorms.substPow_single`](../NormalityChecker/Phase99OppositeNorms.lean#L292) |  |
+| [`Phase99OppositeNorms.conjRev_substPow`](../NormalityChecker/Phase99OppositeNorms.lean#L298) |  |
+| [`Phase99OppositeNorms.conjNoRev_single`](../NormalityChecker/Phase99OppositeNorms.lean#L308) |  |
+| [`Phase99OppositeNorms.revNoConj_single`](../NormalityChecker/Phase99OppositeNorms.lean#L317) |  |
+| [`Phase99OppositeNorms.conjReflected_iff`](../NormalityChecker/Phase99OppositeNorms.lean#L327) |  |
+| [`Phase99OppositeNorms.ConjReflected.pow`](../NormalityChecker/Phase99OppositeNorms.lean#L340) |  |
+| [`Phase99OppositeNorms.ConjReflected.mem_neg`](../NormalityChecker/Phase99OppositeNorms.lean#L345) |  |
+| [`Phase99OppositeNorms.IntegralCoeffs.one`](../NormalityChecker/Phase99OppositeNorms.lean#L359) |  |
+| [`Phase99OppositeNorms.IntegralCoeffs.add`](../NormalityChecker/Phase99OppositeNorms.lean#L367) |  |
+| [`Phase99OppositeNorms.IntegralCoeffs.mul`](../NormalityChecker/Phase99OppositeNorms.lean#L373) |  |
+| [`Phase99OppositeNorms.IntegralCoeffs.pow`](../NormalityChecker/Phase99OppositeNorms.lean#L387) |  |
+| [`Phase99OppositeNorms.IntegralCoeffs.single`](../NormalityChecker/Phase99OppositeNorms.lean#L394) |  |
+| [`Phase99OppositeNorms.l1First_nonneg`](../NormalityChecker/Phase99OppositeNorms.lean#L406) |  |
+| [`Phase99OppositeNorms.sum_abs_first_le`](../NormalityChecker/Phase99OppositeNorms.lean#L409) |  |
+| [`Phase99OppositeNorms.l1First_mul_le`](../NormalityChecker/Phase99OppositeNorms.lean#L419) |  |
+| [`Phase99OppositeNorms.l1First_pow_le`](../NormalityChecker/Phase99OppositeNorms.lean#L442) |  |
+| [`Phase99OppositeNorms.paired_first_expansion`](../NormalityChecker/Phase99OppositeNorms.lean#L473) |  |
+| [`Phase99OppositeNorms.abs_negTail_le`](../NormalityChecker/Phase99OppositeNorms.lean#L509) |  |
+| [`Phase99OppositeNorms.evalFirst_ge_two`](../NormalityChecker/Phase99OppositeNorms.lean#L537) | Leading-term dominance: if `c_L > 0` at `L ≥ 1`, all higher positive coefficients vanish, and `z ≥ (‖P‖₁ + 2) / c_L` (`z > 1`), then `P(z) ≥ 2`. |
+| [`Phase99OppositeNorms.abs_conjugate_error_le`](../NormalityChecker/Phase99OppositeNorms.lean#L582) | **Uniform-in-`N` conjugate error bound** for `1 ≤ i < N` and `H ≥ max 1 ‖P‖₁`. |
+| [`Phase99OppositeNorms.QuadraticOrderData.unit_pow_inOrder`](../NormalityChecker/Phase99OppositeNorms.lean#L636) |  |
+| [`Phase99OppositeNorms.QuadraticOrderData.eval_int`](../NormalityChecker/Phase99OppositeNorms.lean#L641) | `P(u^k)` is always a rational integer when `P` is conjugate-reflected and order-integral. |
+| [`Phase99OppositeNorms.QuadraticOrderData.conjugate_trace_expansion`](../NormalityChecker/Phase99OppositeNorms.lean#L664) [GF-719](results.md#gf-719) | **General conjugate-Laurent trace expansion.** Subtracting the exact integer traces leaves the central term `(A q)^i c_{i,0} x` plus `(A q)^i (x - x̄) ∑_{j>0}… |
+| [`Phase99OppositeNorms.coeff_single_mul_substPow_zero`](../NormalityChecker/Phase99OppositeNorms.lean#L727) |  |
+| [`Phase99OppositeNorms.strict_circular_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L773) | Strict circular clustering bound: if `S ⊆ range N` is nonempty and every `i ∈ S` satisfies `\|(b : ℝ)^i * x - M_i\| < r` with `0 < r ≤ 1/2`, shrinking `r`… |
+| [`Phase99OppositeNorms.card_multFour`](../NormalityChecker/Phase99OppositeNorms.lean#L826) | Multiples of four below `N` have cardinality `(N + 3) / 4 = ⌈N / 4⌉`. |
+| [`Phase99OppositeNorms.card_nonMultFour`](../NormalityChecker/Phase99OppositeNorms.lean#L838) |  |
+| [`Phase99OppositeNorms.nonMultFour_nonempty`](../NormalityChecker/Phase99OppositeNorms.lean#L848) |  |
+| [`Phase99OppositeNorms.mem_nonMultFour`](../NormalityChecker/Phase99OppositeNorms.lean#L851) |  |
+| [`Phase99OppositeNorms.unsteered_margin_ge`](../NormalityChecker/Phase99OppositeNorms.lean#L860) |  |
+| [`Phase99OppositeNorms.card_steeredHits`](../NormalityChecker/Phase99OppositeNorms.lean#L874) |  |
+| [`Phase99OppositeNorms.steeredHits_subset`](../NormalityChecker/Phase99OppositeNorms.lean#L879) |  |
+| [`Phase99OppositeNorms.steered_margin_ge`](../NormalityChecker/Phase99OppositeNorms.lean#L885) |  |
+| [`Phase99OppositeNorms.oneSubSq_pow_coeff`](../NormalityChecker/Phase99OppositeNorms.lean#L931) |  |
+| [`Phase99OppositeNorms.sum_alt_sq_choose_eq_oneSubSq`](../NormalityChecker/Phase99OppositeNorms.lean#L963) |  |
+| [`Phase99OppositeNorms.c0Poly_conjReflected`](../NormalityChecker/Phase99OppositeNorms.lean#L1006) |  |
+| [`Phase99OppositeNorms.c0Poly_odd_central_zero`](../NormalityChecker/Phase99OppositeNorms.lean#L1050) | Odd powers below `m` have zero central coefficient in C0. |
+| [`Phase99OppositeNorms.c0Poly_even_central`](../NormalityChecker/Phase99OppositeNorms.lean#L1093) [GF-719](results.md#gf-719) | **Exact C0 even constant-term theorem**: `[Z^0] P^{2s} = d^{2s} C(2s, s) [v^s] (1 - v^2)^s`. |
+| [`Phase99OppositeNorms.c0Poly_central_zero_of_not_dvd`](../NormalityChecker/Phase99OppositeNorms.lean#L1229) [GF-719](results.md#gf-719) | Vanishing of `[Z^0] P^i` across all `0 ≤ i < m` with `4 ∤ i`. |
+| [`Phase99OppositeNorms.c0Poly_central_four`](../NormalityChecker/Phase99OppositeNorms.lean#L1244) [GF-719](results.md#gf-719) | Exact time-four constant term `[Z^0] P^4 = -12 d^4` when `4 < m`. |
+| [`Phase99OppositeNorms.coeff_mul_conjRev_zero`](../NormalityChecker/Phase99OppositeNorms.lean#L1261) |  |
+| [`Phase99OppositeNorms.searchFree_quartic_central_zero`](../NormalityChecker/Phase99OppositeNorms.lean#L1267) [GF-719](results.md#gf-719) |  |
+| [`Phase99OppositeNorms.OppositeNormData.c0Poly_explicit`](../NormalityChecker/Phase99OppositeNorms.lean#L1336) |  |
+| [`Phase99OppositeNorms.OppositeNormData.c0Poly_integral`](../NormalityChecker/Phase99OppositeNorms.lean#L1343) |  |
+| [`Phase99OppositeNorms.OppositeNormData.c0Poly_lead`](../NormalityChecker/Phase99OppositeNorms.lean#L1351) |  |
+| [`Phase99OppositeNorms.OppositeNormData.unsteered_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L1371) | **Unsteered C0 discrepancy (`q = 1`, `N ≥ 2`)**: `D_N(x; b) > 3/4 - 13/(16N)`. |
+| [`Phase99OppositeNorms.OppositeNormData.conditional_steered_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L1433) | **Conditional-steered C0 discrepancy (`N ≥ 5`)**: given `q ≥ 1` steering `-12 d^4 A^4 x q^4` into `(0, 1/(32N))`, emits `b ≥ 2` with `D_N(x; b) > 3/4 + 1/(8N)`. |
+| [`Phase99OppositeNorms.c1G_autocorrelation`](../NormalityChecker/Phase99OppositeNorms.lean#L1537) [GF-719](results.md#gf-719) | **Exact norm-`(-2)` autocorrelation identity**: for `t t̄ = -2` and `h = -t / t̄` (equivalently `t + h t̄ = 0` and `h h̄ = 1`), `g(Y) ḡ(Y⁻¹) = h Y^2 + h̄… |
+| [`Phase99OppositeNorms.c1G_autocorrelation_of_div`](../NormalityChecker/Phase99OppositeNorms.lean#L1571) | Variant accepting `h = (-t.1 / t.2, -t.2 / t.1)` directly from `t.1 * t.2 = -2`. |
+| [`Phase99OppositeNorms.c1Poly_conjReflected`](../NormalityChecker/Phase99OppositeNorms.lean#L1590) |  |
+| [`Phase99OppositeNorms.autoTwo_pow_coeff_zero`](../NormalityChecker/Phase99OppositeNorms.lean#L1598) |  |
+| [`Phase99OppositeNorms.c1Poly_odd_central_zero`](../NormalityChecker/Phase99OppositeNorms.lean#L1653) | Odd powers below `m` vanish at `[Z^0]` in C1 by separate balance. |
+| [`Phase99OppositeNorms.c1Poly_even_central`](../NormalityChecker/Phase99OppositeNorms.lean#L1697) [GF-719](results.md#gf-719) | **Exact C1 even constant-term theorem**: `[Z^0] P^{2s} = d^{2s} C(2s, s) [Y^0] (h Y^2 + h̄ Y⁻^2)^s`. |
+| [`Phase99OppositeNorms.c1Poly_central_zero_of_not_dvd`](../NormalityChecker/Phase99OppositeNorms.lean#L1772) [GF-719](results.md#gf-719) | Vanishing of `[Z^0] P^i` across all `0 ≤ i < m` with `4 ∤ i` in C1. |
+| [`Phase99OppositeNorms.c1Poly_central_four`](../NormalityChecker/Phase99OppositeNorms.lean#L1787) [GF-719](results.md#gf-719) | Exact time-four constant term `[Z^0] P^4 = +12 d^4` in C1 (`4 < m`). |
+| [`Phase99OppositeNorms.NormNegTwoData.c1Poly_explicit`](../NormalityChecker/Phase99OppositeNorms.lean#L1818) |  |
+| [`Phase99OppositeNorms.NormNegTwoData.c1Poly_integral`](../NormalityChecker/Phase99OppositeNorms.lean#L1843) |  |
+| [`Phase99OppositeNorms.NormNegTwoData.c1Poly_lead`](../NormalityChecker/Phase99OppositeNorms.lean#L1853) |  |
+| [`Phase99OppositeNorms.NormNegTwoData.unsteered_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L1880) | **Unsteered C1 discrepancy (`q = 1`, `N ≥ 2`)**: `D_N(x; b) > 3/4 - 13/(16N)`. |
+| [`Phase99OppositeNorms.NormNegTwoData.conditional_steered_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L1946) | **Conditional-steered C1 discrepancy (`N ≥ 5`)**: given `q ≥ 1` steering `+12 d^4 A^4 x q^4` into `(0, 1/(32N))`, emits `b ≥ 2` with `D_N(x; b) > 3/4 + 1/(8N)`. |
+| [`Phase99OppositeNorms.sqrt34_unit_inv`](../NormalityChecker/Phase99OppositeNorms.lean#L2056) |  |
+| [`Phase99OppositeNorms.sqrt3_unit_inv`](../NormalityChecker/Phase99OppositeNorms.lean#L2059) |  |
+| [`Phase99OppositeNorms.sqrt34_unsteered_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L2105) [GF-719](results.md#gf-719) | Zero-hypothesis unsteered three-quarter concentration for `√34` (`N ≥ 2`). |
+| [`Phase99OppositeNorms.sqrt34_conditional_steered_five`](../NormalityChecker/Phase99OppositeNorms.lean#L2110) [GF-719](results.md#gf-719) | Zero-hypothesis conditional-steered `> 3/4 + 1/(8N)` theorem for `√34` (`d = 5`, `-7500`). |
+| [`Phase99OppositeNorms.sqrt34_conditional_steered_three`](../NormalityChecker/Phase99OppositeNorms.lean#L2122) [GF-719](results.md#gf-719) | Zero-hypothesis conditional-steered `> 3/4 + 1/(8N)` theorem for `√34` (`d = 3`, `-972`). |
+| [`Phase99OppositeNorms.sqrt3_unsteered_discrepancy`](../NormalityChecker/Phase99OppositeNorms.lean#L2176) [GF-719](results.md#gf-719) | Zero-hypothesis unsteered three-quarter concentration for `√3` (`N ≥ 2`). |
+| [`Phase99OppositeNorms.sqrt3_conditional_steered`](../NormalityChecker/Phase99OppositeNorms.lean#L2181) [GF-719](results.md#gf-719) | Zero-hypothesis conditional-steered `> 3/4 + 1/(8N)` theorem for `√3` (`d = 1`, `+12`). |
+| [`Phase99OppositeNorms.sqrt3_no_rational_norm_neg_one`](../NormalityChecker/Phase99OppositeNorms.lean#L2205) [GF-719](results.md#gf-719) | **`ℚ(√3)` has no rational element of norm `-1`** (including arbitrary denominators `r ≠ 0`). |
+| [`Phase99OppositeNorms.sqrt34_no_norm_neg_one_unit`](../NormalityChecker/Phase99OppositeNorms.lean#L2243) [GF-719](results.md#gf-719) | **`ℤ[√34]` has no unit of norm `-1`** (`a^2 - 34 b^2 ≠ -1`), contrasting `√34` with `GF-715`. |
+| [`Phase99OppositeNorms.conjugate_without_reverse_control`](../NormalityChecker/Phase99OppositeNorms.lean#L2277) [GF-719](results.md#gf-719) | **Negative control (a)**: conjugating `g(Y)` without reversing `Y` leaves nonzero constant term `[Y^0] (g(Y) ḡ(Y)) = 1 ≠ 0` and fails the two-term… |
+| [`Phase99OppositeNorms.reverse_without_conjugate_control`](../NormalityChecker/Phase99OppositeNorms.lean#L2299) [GF-719](results.md#gf-719) | **Negative control (b)**: reversing `Y` without conjugating `g(Y)` leaves nonzero constant term `[Y^0] (g(Y) g(Y⁻¹)) = 12 + 6√3 > 0` and fails the two-term… |
+| [`Phase99OppositeNorms.unmatched_norms_control`](../NormalityChecker/Phase99OppositeNorms.lean#L2322) | **Negative control (c)**: unmatched norms (`α = 3 + √34` of norm `-25` paired with `d = 4` of norm `+16`) leave `[Z^0] P^2 = -18 ≠ 0` (`m ≥ 3`). |
+
+### Phase99StrictHalf
+
+[`NormalityChecker/Phase99StrictHalf.lean`](../NormalityChecker/Phase99StrictHalf.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase99StrictHalf.eval_single`](../NormalityChecker/Phase99StrictHalf.lean#L31) |  |
+| [`Phase99StrictHalf.expansion`](../NormalityChecker/Phase99StrictHalf.lean#L40) |  |
+| [`Phase99StrictHalf.sum_abs_le`](../NormalityChecker/Phase99StrictHalf.lean#L51) |  |
+| [`Phase99StrictHalf.l1Norm_mul_le`](../NormalityChecker/Phase99StrictHalf.lean#L61) |  |
+| [`Phase99StrictHalf.Symmetric.mem_neg`](../NormalityChecker/Phase99StrictHalf.lean#L79) |  |
+| [`Phase99StrictHalf.Symmetric.mul`](../NormalityChecker/Phase99StrictHalf.lean#L83) |  |
+| [`Phase99StrictHalf.Symmetric.pow`](../NormalityChecker/Phase99StrictHalf.lean#L92) |  |
+| [`Phase99StrictHalf.paired_expansion`](../NormalityChecker/Phase99StrictHalf.lean#L99) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.OddShape.power`](../NormalityChecker/Phase99StrictHalf.lean#L136) |  |
+| [`Phase99StrictHalf.OddShape.l1Norm_pow`](../NormalityChecker/Phase99StrictHalf.lean#L164) |  |
+| [`Phase99StrictHalf.OddShape.odd_central`](../NormalityChecker/Phase99StrictHalf.lean#L171) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.poly_succ`](../NormalityChecker/Phase99StrictHalf.lean#L184) |  |
+| [`Phase99StrictHalf.poly_shape`](../NormalityChecker/Phase99StrictHalf.lean#L189) |  |
+| [`Phase99StrictHalf.square_step`](../NormalityChecker/Phase99StrictHalf.lean#L217) |  |
+| [`Phase99StrictHalf.poly_square`](../NormalityChecker/Phase99StrictHalf.lean#L225) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.central_zero_control`](../NormalityChecker/Phase99StrictHalf.lean#L237) |  |
+| [`Phase99StrictHalf.unit_pos`](../NormalityChecker/Phase99StrictHalf.lean#L244) |  |
+| [`Phase99StrictHalf.paired_trace`](../NormalityChecker/Phase99StrictHalf.lean#L246) |  |
+| [`Phase99StrictHalf.trace_expansion`](../NormalityChecker/Phase99StrictHalf.lean#L255) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.tail_bounds`](../NormalityChecker/Phase99StrictHalf.lean#L268) |  |
+| [`Phase99StrictHalf.eval_one_ge`](../NormalityChecker/Phase99StrictHalf.lean#L288) |  |
+| [`Phase99StrictHalf.side_gap`](../NormalityChecker/Phase99StrictHalf.lean#L298) |  |
+| [`Phase99StrictHalf.observation`](../NormalityChecker/Phase99StrictHalf.lean#L305) | One choice of k pays for every power, including the final observation. |
+| [`Phase99StrictHalf.hits_card`](../NormalityChecker/Phase99StrictHalf.lean#L336) |  |
+| [`Phase99StrictHalf.hits_spec`](../NormalityChecker/Phase99StrictHalf.lean#L340) |  |
+| [`Phase99StrictHalf.initial_control`](../NormalityChecker/Phase99StrictHalf.lean#L345) |  |
+| [`Phase99StrictHalf.strict_count`](../NormalityChecker/Phase99StrictHalf.lean#L349) |  |
+| [`Phase99StrictHalf.cluster`](../NormalityChecker/Phase99StrictHalf.lean#L377) |  |
+| [`Phase99StrictHalf.scale_spec`](../NormalityChecker/Phase99StrictHalf.lean#L402) |  |
+| [`Phase99StrictHalf.halfScale_spec`](../NormalityChecker/Phase99StrictHalf.lean#L415) |  |
+| [`Phase99StrictHalf.half_lt_margin`](../NormalityChecker/Phase99StrictHalf.lean#L425) |  |
+| [`Phase99StrictHalf.exists_pell_data`](../NormalityChecker/Phase99StrictHalf.lean#L447) [GF-717](results.md#gf-717) | Strengthening of Phase 98's existence proof, exposing its local Pell witnesses. |
+| [`Phase99StrictHalf.pell_power`](../NormalityChecker/Phase99StrictHalf.lean#L522) |  |
+| [`Phase99StrictHalf.square_trace`](../NormalityChecker/Phase99StrictHalf.lean#L543) |  |
+| [`Phase99StrictHalf.polyBase_ge`](../NormalityChecker/Phase99StrictHalf.lean#L557) |  |
+| [`Phase99StrictHalf.eval_pair`](../NormalityChecker/Phase99StrictHalf.lean#L563) |  |
+| [`Phase99StrictHalf.polyBase_cast`](../NormalityChecker/Phase99StrictHalf.lean#L569) |  |
+| [`Phase99StrictHalf.middle_residual`](../NormalityChecker/Phase99StrictHalf.lean#L582) |  |
+| [`Phase99StrictHalf.d0_generator`](../NormalityChecker/Phase99StrictHalf.lean#L598) [GF-717](results.md#gf-717) | The D0 generator. |
+| [`Phase99StrictHalf.quadratic_irrational_strict_half`](../NormalityChecker/Phase99StrictHalf.lean#L627) [GF-717](results.md#gf-717) | Unconditional changing-base theorem for either root, including nonmonic inputs. |
+| [`Phase99StrictHalf.sqrt_two_strict_half`](../NormalityChecker/Phase99StrictHalf.lean#L640) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.phi_strict_half`](../NormalityChecker/Phase99StrictHalf.lean#L647) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.neg_sqrt_two_control`](../NormalityChecker/Phase99StrictHalf.lean#L660) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.negative_side_control`](../NormalityChecker/Phase99StrictHalf.lean#L667) |  |
+| [`Phase99StrictHalf.nonmonic_control`](../NormalityChecker/Phase99StrictHalf.lean#L673) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.short_horizon_control`](../NormalityChecker/Phase99StrictHalf.lean#L682) [GF-717](results.md#gf-717) |  |
+| [`Phase99StrictHalf.steering_ne`](../NormalityChecker/Phase99StrictHalf.lean#L694) |  |
+| [`Phase99StrictHalf.conditional_steering`](../NormalityChecker/Phase99StrictHalf.lean#L710) [GF-717](results.md#gf-717) | Given a steering multiplier, the two-term trace recovers the sharper D2 margin. |
+
+### Phase99WeylSteering
+
+[`NormalityChecker/Phase99WeylSteering.lean`](../NormalityChecker/Phase99WeylSteering.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase99Weyl.exists_near_integer_pow`](../NormalityChecker/Phase99WeylSteering.lean#L81) |  |
+| [`Phase99Weyl.exists_small_fract_pow`](../NormalityChecker/Phase99WeylSteering.lean#L118) [GF-718](results.md#gf-718) |  |
+| [`Phase99Weyl.exists_large_fract_pow`](../NormalityChecker/Phase99WeylSteering.lean#L155) [GF-718](results.md#gf-718) |  |
+| [`Phase99Weyl.exists_small_fract_sq`](../NormalityChecker/Phase99WeylSteering.lean#L163) |  |
+| [`Phase99Weyl.exists_small_fract_fourth`](../NormalityChecker/Phase99WeylSteering.lean#L167) |  |
+| [`Phase99Weyl.exists_d2`](../NormalityChecker/Phase99WeylSteering.lean#L172) [GF-718](results.md#gf-718) | The signed quadratic input of the strict half-threshold bridge. |
+| [`Phase99Weyl.exists_gf715`](../NormalityChecker/Phase99WeylSteering.lean#L185) [GF-718](results.md#gf-718) | Exact coefficient and window of the mixed three-quarter bridge. |
 
 ### PositivePowerRadix
 

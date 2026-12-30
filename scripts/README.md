@@ -81,6 +81,7 @@ Exact-arithmetic checks, generators and the verification harness. The shared too
 | [middle_gap_counts.py](middle_gap_counts.py) | Certify middle-third visits of R_n at dyadic prefix lengths using integers. |
 | [occurrence_benchmarks.py](occurrence_benchmarks.py) | Load, validate and summarize the occurrence benchmark registry. |
 | [overlap_certificate.py](overlap_certificate.py) | Exact enclosures of joint upper density for two geometric cell tests. |
+| [owner_replay.sh](owner_replay.sh) |  |
 | [reader.css](reader.css) | reader form { padding: 1rem; border: 1px solid currentColor; border-radius: .5rem } |
 | [reader.js](reader.js) |  |
 | [reader_bundle.py](reader_bundle.py) | Build an offline site from a clean, detached copy of HEAD, outside the worktree. |

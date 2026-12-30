@@ -6,7 +6,7 @@
 
 Multiplying Stoneham numbers from different prime families can leave long stretches of uniformity. The remaining obstruction is concentrated in rational cycles.
 
-55 registered results: Kernel-verified 11, Lean-supported paper proof 13, Paper proof 31. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+55 registered results: Kernel-verified 11, Lean-supported paper proof 5, Paper proof 39. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="st-10"></a>
 
@@ -30,7 +30,7 @@ In any odd construction base, a rational quadratic in the parameter-two Stoneham
 
 In any odd base b ≥ 3, all rational polynomial images of the parameter-two Stoneham number in degrees 3 through 120 are normal in base b. Exact finite certificates and a descent argument also cover seven infinite degree families, including 4 times any nonnegative power of 8191.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/st-26-50.md#st-31) · proof: [phase16/dyadic-stoneham.md](../../../notes/phase16/dyadic-stoneham.md) · benchmark: [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/st-26-50.md#st-31) · proof: [phase16/dyadic-stoneham.md](../../../notes/phase16/dyadic-stoneham.md) · benchmark: [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="st-35"></a>
 
@@ -38,7 +38,7 @@ In any odd base b ≥ 3, all rational polynomial images of the parameter-two Sto
 
 For the binary Stoneham product with parameters 3 and 5, its upper limiting binary discrepancy is at most 4/11 exactly when the positions with integer shifted rational prefixes have ordinary upper density at most 4/11.
 
-**Lean-supported paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/st-26-50.md#st-35) · proof: [phase17/mixed-product-orbits.md](../../../notes/phase17/mixed-product-orbits.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/st-26-50.md#st-35) · proof: [phase17/mixed-product-orbits.md](../../../notes/phase17/mixed-product-orbits.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-260"></a>
 
@@ -62,7 +62,7 @@ For the Stoneham series with parameter two in any odd base b, every rational pol
 
 Stitching ternary digits from rational partial sums of α(2,3) changes a vanishing fraction of digits. In any ternary expansion, upper discrepancy is below 1 exactly when both pair families, all pairs except 00 and 22 and all pairs except 11, have positive lower frequency.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-364) · proof: [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [NormalityChecker/DigitRecurrenceConsolidation.lean § L1062](../../../NormalityChecker/DigitRecurrenceConsolidation.lean#L1062), [phase46/w1-l2-lean-consolidation-sol.md](../../../notes/phase46/w1-l2-lean-consolidation-sol.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [papers/candidate-n-cross-radix-stoneham-v1/paper.tex](../../../papers/candidate-n-cross-radix-stoneham-v1/paper.tex) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-364) · proof: [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [NormalityChecker/DigitRecurrenceConsolidation.lean § L1062](../../../NormalityChecker/DigitRecurrenceConsolidation.lean#L1062), [phase46/w1-l2-lean-consolidation-sol.md](../../../notes/phase46/w1-l2-lean-consolidation-sol.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [papers/candidate-n-cross-radix-stoneham-v1/paper.tex](../../../papers/candidate-n-cross-radix-stoneham-v1/paper.tex) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-416"></a>
 
@@ -166,7 +166,7 @@ In any odd base b ≥ 3, every rational quartic evaluated at the parameter-two S
 
 For the parameter-two Stoneham number in any odd base, all rational polynomial images of degrees 3 through 15 are normal in that base. Its powers with exponents 3 through 15 together with either the first power or the square have jointly uniformly distributed base-b shifts.
 
-**Lean-supported paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-01-25.md#st-24) · proof: [phase14/higher-degrees.md](../../../notes/phase14/higher-degrees.md), [phase14/reviews/higher-degrees.md](../../../notes/phase14/reviews/higher-degrees.md)
+**Paper proof** · [Phase 14](../phases.md#phase-14) · [statement, scope and proofs](../id/st-01-25.md#st-24) · proof: [phase14/higher-degrees.md](../../../notes/phase14/higher-degrees.md), [phase14/reviews/higher-degrees.md](../../../notes/phase14/reviews/higher-degrees.md)
 
 <a id="st-25"></a>
 
@@ -206,7 +206,7 @@ For the product of the binary Stoneham numbers with parameters 3 and 5, Lean bou
 
 For the parameter-two Stoneham number α in an odd base b ≥ 3, an integer recurrence computes the reduced shifted prefix denominators of α² − 2α on the upper halves of the dyadic shells. Base-b normality of this quadratic is equivalent to those denominators tending to infinity.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/st-26-50.md#st-30) · proof: [phase16/dyadic-stoneham.md](../../../notes/phase16/dyadic-stoneham.md)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/st-26-50.md#st-30) · proof: [phase16/dyadic-stoneham.md](../../../notes/phase16/dyadic-stoneham.md)
 
 <a id="st-32"></a>
 
@@ -214,7 +214,7 @@ For the parameter-two Stoneham number α in an odd base b ≥ 3, an integer recu
 
 For the binary Stoneham product with parameters 3 and 5, upper limiting binary discrepancy is at most 4/11 + 2.85 × 10⁻¹⁰. For any fixed positive threshold, only O(log-star T) integer m up to T have a cutoff from eᵐ up to eᵐ⁺¹ with discrepancy above that threshold.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/st-26-50.md#st-32) · proof: [phase16/mixed-product-precision.md](../../../notes/phase16/mixed-product-precision.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/st-26-50.md#st-32) · proof: [phase16/mixed-product-precision.md](../../../notes/phase16/mixed-product-precision.md) · benchmark: [BC-50 Stoneham product α(2, 3) α(2, 5)](../../constants/bc-50.md), [BF-03 Mixed-prime Stoneham products](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="st-33"></a>
 
@@ -222,7 +222,7 @@ For the binary Stoneham product with parameters 3 and 5, upper limiting binary d
 
 For the parameter-two Stoneham number in every odd base, rational polynomial images of degree 128 are normal in that base. The same holds for degrees 3 through 120, odd prime-power degrees and sixteen listed infinite degree families.
 
-**Lean-supported paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/st-26-50.md#st-33) · proof: [phase17/dyadic-stoneham-classification.md](../../../notes/phase17/dyadic-stoneham-classification.md) · benchmark: [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/st-26-50.md#st-33) · proof: [phase17/dyadic-stoneham-classification.md](../../../notes/phase17/dyadic-stoneham-classification.md) · benchmark: [BF-02 Parameter-two Stoneham polynomials](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="st-34"></a>
 
@@ -294,7 +294,7 @@ Every nonempty partial sum of the binary Stoneham series α(2,3) has reduced num
 
 For the Stoneham number α(3,5) in base 6, the limit superior of discrepancy is at most (5/4) times the base-6 logarithm of 2, below 1/2. For α(2,3) in base B = 5·2ᵖ with integer p ≥ 2, it is at most (3/2) times the base-B logarithm of 5, below 1.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-365) · proof: [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean), [NormalityChecker/CrossRadixStoneham.lean](../../../NormalityChecker/CrossRadixStoneham.lean), [phase46/w1-l1-lean-stoneham-sol.md](../../../notes/phase46/w1-l1-lean-stoneham-sol.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [papers/candidate-n-cross-radix-stoneham-v1/paper.tex](../../../papers/candidate-n-cross-radix-stoneham-v1/paper.tex) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-351-375.md#gf-365) · proof: [phase45/w3-escalation-named-targets-sol.md](../../../notes/phase45/w3-escalation-named-targets-sol.md), [phase45/w1-o1-open-problems-sol.md](../../../notes/phase45/w1-o1-open-problems-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r8-review-w3-escalation-sonnet.md](../../../notes/phase45/r8-review-w3-escalation-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean), [NormalityChecker/CrossRadixStoneham.lean](../../../NormalityChecker/CrossRadixStoneham.lean), [phase46/w1-l1-lean-stoneham-sol.md](../../../notes/phase46/w1-l1-lean-stoneham-sol.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [papers/candidate-n-cross-radix-stoneham-v1/paper.tex](../../../papers/candidate-n-cross-radix-stoneham-v1/paper.tex) · benchmark: [BC-49 Binary Stoneham constant α(2, 3)](../../constants/bc-49.md), [BF-01 Stoneham numbers and their polynomial images](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-388"></a>
 

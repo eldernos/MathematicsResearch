@@ -2,15 +2,15 @@
 
 # Barrier atlas
 
-The 382 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 98; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 99; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 138 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 139 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
-| [Equivalent reformulations](#equivalence-reformulation) | 8 |
+| [Equivalent reformulations](#equivalence-reformulation) | 9 |
 
 <a id="proof-mechanism-limitation"></a>
 
@@ -2603,6 +2603,25 @@ The 382 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-714](results.md#gf-714) · [GF-715](results.md#gf-715)
 - **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-04](constants/bc-04.md)
 - **Sources:** [README.md](../notes/phase98/HalfThreshold/README.md) · [README.md](../notes/phase98/MixedTraces/README.md) · [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md)
+
+<a id="ba-383"></a>
+
+### BA-383 · Rational norm-minus-one/minus-two conic obstruction for short trace autocorrelations and reciprocal four-term positive even-moment ceiling
+
+**Evidence:** Paper proof · **Target:** Extend changing-base three-quarter trace concentration to fields lacking rational elements of norm -1 or -2 (such as Q(sqrt(7))), or push formal trace-zero proportion strictly past 3/4 by a fixed positive margin.
+
+**Blocked mechanism.** Use 1-, 2-, or contiguous 3-term autocorrelation polynomials g(Y) over a real quadratic field without rational norm -1 or -2, or use reciprocal 4-term autocorrelations, arbitrary-amplitude decoupled (r+s)-mode sums, 1+1 separable traces, or disjoint paired-block product sums to achieve formal density > 3/4.
+
+**Statement.** Exact classification of short conjugate autocorrelation polynomials A(Y) = g(Y) g_bar(Y^-1) over real quadratic fields establishes sharp algebraic ceilings: (1) 1-term polynomials never cancel odd moments; 2-term polynomials cancel odd moments iff the field has a rational element of norm -1; contiguous 3-term polynomials g = a + bY + cY^2 cancel both lag 0 and lags +/-1 iff the field has a rational element of norm -2 (with equal outer norms nu(a) = nu(c)), and even without killing first lags require rational norm -1 or -2 (while unequal 1:2 gap supports remain outside the all-moment classification); (2) modulo 7 infinite descent proves Q(sqrt(7)) contains neither a rational element of norm -1 nor of norm -2, excluding it from both 3/4 mechanisms (distinct from integral Pell unit equations); (3) for the reciprocal 4-term family every even autocorrelation moment is strictly positive, capping formal trace zeros at 3/4 (joined by extended D0-blind exclusions across arbitrary-amplitude decoupled, 1+1 separable, and disjoint paired-block sums, after repairing a signed 4-step Sidon resonance); and (4) no fixed positive margin 3/4 + eta, b <= 2^N height cap, uniform-in-discriminant cost, or fixed-base digit transfer follows.
+
+**Witness or bound.** Exact zero-float verifiers notes/phase99/TraceClassification/verify.py (871 B LF, 6/6 mutation controls, mod-7 descent and 4-term even moments) and notes/phase99/OppositeNorms/verify.py (2,532 B LF); Q(sqrt(3)) rational norm -1 exclusion kernel-verified in Phase99OppositeNorms.sqrt3_no_rational_norm_neg_one.
+
+**To bypass.** Find a higher-term or unequal-gap non-reciprocal autocorrelation or multi-scale cancellation identity breaking the 4-divides-i positive even-moment structure with polynomial bit growth, or supply a separate fixed-base arithmetic argument.
+
+- **Lean scope:** Q(sqrt(3)) rational norm -1 impossibility and Q(sqrt(34)) norm -1 unit absence kernel-verified in NormalityChecker/Phase99OppositeNorms.lean; 1/2/3-term classification, Q(sqrt(7)) mod-7 descent, and 4-term positive even-moment ceiling are paper proofs with zero-float verifier notes/phase99/TraceClassification/verify.py.
+- **Results:** [GF-719](results.md#gf-719) · [GF-720](results.md#gf-720) · [GF-721](results.md#gf-721)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-04](constants/bc-04.md)
+- **Sources:** [README.md](../notes/phase99/TraceClassification/README.md) · [README.md](../notes/phase99/OppositeNorms/README.md) · [Phase99OppositeNorms.lean](../NormalityChecker/Phase99OppositeNorms.lean) · [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md)
 
 <a id="information-limitation"></a>
 
@@ -7169,3 +7188,22 @@ The 382 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-716](results.md#gf-716)
 - **Benchmarks:** [BC-04](constants/bc-04.md)
 - **Sources:** [README.md](../notes/phase98/ComplexityClass/README.md) · [README.md](../notes/phase97/Complexity/README.md) · `Mahaney 1982` · `Megiddo-Papadimitriou 1991` · `Karp 1972`
+
+<a id="ba-384"></a>
+
+### BA-384 · Formal-to-printed evidence boundary separating kernel-verified closures from unformalized resource, shrinking-tolerance, and unassessed historical claims
+
+**Evidence:** Paper proof · **Target:** Treat an aggregate green Lean replay or build-pass receipt as complete formal verification of printed manuscripts, bit-complexity bounds, UTM optimality, shrinking-tolerance laws, or unassessed legacy registry records.
+
+**Blocked mechanism.** Conflate qualitative Lean existence with quantitative polynomial-time search ceilings, literal-only DescriptionMachine instances with optimal universal Turing machines, one-sided repeated-trial inequalities with printed liminf/limsup equalities, surrogate acceptance with true discrepancy > 1/2, or priority-set coverage with full-roster clearance.
+
+**Statement.** Even after Phase 98-99 closes 37 headline statements in Lean 4 with independent type-equivalence checking and 10 fail-closed negative controls (scripts/owner_replay.sh, 1,108 audited Phase 99 constants across 5 modules), explicit boundaries remain between kernel-verified Lean types and broader paper/manuscript assertions: (1) Phase99PrintClosure closes consecutive base ranges, countable predetermined lists, a concrete literal machine, bit-cap dichotomy, and one-sided repeated-trial bounds, while explicit Fejer degree/onset formulas, shrinking tolerances eps_N -> 0, UTM optimality, unbounded-base Lebesgue windows, and computable 1/16 witnesses remain paper proofs; (2) Phase99StrictHalf, Phase99WeylSteering, Phase99MixedTraces, and Phase99OppositeNorms verify changing-base discrepancy existence unconditionally (or conditional on q for C0/C1), while effective polynomial search ceilings, bit-time Turing accounting, GF-697 permutation compilation, C0 search-free scaling, C1 star discrepancy, and fixed-base normality stay outside Lean; and (3) two-reader audit of 128 priority mixed rows downgraded 104 bundled records to paper (preserving every Lean link) while leaving 97 pre-Phase-93 mixed rows explicitly unassessed.
+
+**Witness or bound.** Single-command owner replay scripts/owner_replay.sh (37/37 type matches, 122/122 leanchecker replays, 10/10 negative fixtures rejected), conditional controls (SchanuelStatement, surrogate_accepts_below_half, not_upperTaperTestHypothesis_of_one_le), and notes/phase99/Coverage/ChangeLedger.md (128 audited + 97 unassessed).
+
+**To bypass.** Formalize explicit effective bit-complexity, UTM simulation, shrinking-tolerance, or fixed-base arguments directly in Lean 4, and complete two-reader statement audits of the remaining 97 pre-Phase-93 mixed rows.
+
+- **Lean scope:** All 37 selected formal headlines and 3 counterexample controls kernel-verified and replayed via notes/phase99/OwnerReplay/OwnerReplay.lean; portfolio boundary and 128-row two-reader audit are verified by notes/phase99/Coverage/check_priority.py and notes/phase99/PrintClosure/README.md.
+- **Results:** [GF-717](results.md#gf-717) · [GF-718](results.md#gf-718) · [GF-719](results.md#gf-719) · [GF-722](results.md#gf-722)
+- **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-04](constants/bc-04.md)
+- **Sources:** [README.md](../notes/phase99/OwnerReplay/README.md) · [README.md](../notes/phase99/PrintClosure/README.md) · [ChangeLedger.md](../notes/phase99/Coverage/ChangeLedger.md)

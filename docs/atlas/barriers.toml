@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 98"
+status_as_of = "Phase 99"
 category_count = 5
-record_count = 382
+record_count = 384
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -6147,3 +6147,35 @@ bypass_conditions = "Prove an unconditional lower bound exhibiting a resistant p
 evidence_level = "Paper proof"
 lean_scope = "none (paper proof with exact zero-float verifier notes/phase98/ComplexityClass/verify.py; finite two-gap perturbation and prefix-query core separately formalized in Phase97Complexity.lean)"
 sources = ["notes/phase98/ComplexityClass/README.md", "notes/phase97/Complexity/README.md", "Mahaney 1982", "Megiddo-Papadimitriou 1991", "Karp 1972"]
+
+[[barrier]]
+id = "BA-383"
+name = "Rational norm-minus-one/minus-two conic obstruction for short trace autocorrelations and reciprocal four-term positive even-moment ceiling"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-719", "GF-720", "GF-721"]
+expansion_ids = []
+benchmarks = ["BC-01", "BC-02", "BC-04"]
+target_property = "Extend changing-base three-quarter trace concentration to fields lacking rational elements of norm -1 or -2 (such as Q(sqrt(7))), or push formal trace-zero proportion strictly past 3/4 by a fixed positive margin."
+blocked_mechanism = "Use 1-, 2-, or contiguous 3-term autocorrelation polynomials g(Y) over a real quadratic field without rational norm -1 or -2, or use reciprocal 4-term autocorrelations, arbitrary-amplitude decoupled (r+s)-mode sums, 1+1 separable traces, or disjoint paired-block product sums to achieve formal density > 3/4."
+statement = "Exact classification of short conjugate autocorrelation polynomials A(Y) = g(Y) g_bar(Y^-1) over real quadratic fields establishes sharp algebraic ceilings: (1) 1-term polynomials never cancel odd moments; 2-term polynomials cancel odd moments iff the field has a rational element of norm -1; contiguous 3-term polynomials g = a + bY + cY^2 cancel both lag 0 and lags +/-1 iff the field has a rational element of norm -2 (with equal outer norms nu(a) = nu(c)), and even without killing first lags require rational norm -1 or -2 (while unequal 1:2 gap supports remain outside the all-moment classification); (2) modulo 7 infinite descent proves Q(sqrt(7)) contains neither a rational element of norm -1 nor of norm -2, excluding it from both 3/4 mechanisms (distinct from integral Pell unit equations); (3) for the reciprocal 4-term family every even autocorrelation moment is strictly positive, capping formal trace zeros at 3/4 (joined by extended D0-blind exclusions across arbitrary-amplitude decoupled, 1+1 separable, and disjoint paired-block sums, after repairing a signed 4-step Sidon resonance); and (4) no fixed positive margin 3/4 + eta, b <= 2^N height cap, uniform-in-discriminant cost, or fixed-base digit transfer follows."
+witness_or_bound = "Exact zero-float verifiers notes/phase99/TraceClassification/verify.py (871 B LF, 6/6 mutation controls, mod-7 descent and 4-term even moments) and notes/phase99/OppositeNorms/verify.py (2,532 B LF); Q(sqrt(3)) rational norm -1 exclusion kernel-verified in Phase99OppositeNorms.sqrt3_no_rational_norm_neg_one."
+bypass_conditions = "Find a higher-term or unequal-gap non-reciprocal autocorrelation or multi-scale cancellation identity breaking the 4-divides-i positive even-moment structure with polynomial bit growth, or supply a separate fixed-base arithmetic argument."
+evidence_level = "Paper proof"
+lean_scope = "Q(sqrt(3)) rational norm -1 impossibility and Q(sqrt(34)) norm -1 unit absence kernel-verified in NormalityChecker/Phase99OppositeNorms.lean; 1/2/3-term classification, Q(sqrt(7)) mod-7 descent, and 4-term positive even-moment ceiling are paper proofs with zero-float verifier notes/phase99/TraceClassification/verify.py."
+sources = ["notes/phase99/TraceClassification/README.md", "notes/phase99/OppositeNorms/README.md", "NormalityChecker/Phase99OppositeNorms.lean", "notes/phase88/Radices/SharedFibre.md"]
+
+[[barrier]]
+id = "BA-384"
+name = "Formal-to-printed evidence boundary separating kernel-verified closures from unformalized resource, shrinking-tolerance, and unassessed historical claims"
+category = "equivalence_reformulation"
+registry_ids = ["GF-717", "GF-718", "GF-719", "GF-722"]
+expansion_ids = []
+benchmarks = ["BC-01", "BC-02", "BC-04"]
+target_property = "Treat an aggregate green Lean replay or build-pass receipt as complete formal verification of printed manuscripts, bit-complexity bounds, UTM optimality, shrinking-tolerance laws, or unassessed legacy registry records."
+blocked_mechanism = "Conflate qualitative Lean existence with quantitative polynomial-time search ceilings, literal-only DescriptionMachine instances with optimal universal Turing machines, one-sided repeated-trial inequalities with printed liminf/limsup equalities, surrogate acceptance with true discrepancy > 1/2, or priority-set coverage with full-roster clearance."
+statement = "Even after Phase 98-99 closes 37 headline statements in Lean 4 with independent type-equivalence checking and 10 fail-closed negative controls (scripts/owner_replay.sh, 1,108 audited Phase 99 constants across 5 modules), explicit boundaries remain between kernel-verified Lean types and broader paper/manuscript assertions: (1) Phase99PrintClosure closes consecutive base ranges, countable predetermined lists, a concrete literal machine, bit-cap dichotomy, and one-sided repeated-trial bounds, while explicit Fejer degree/onset formulas, shrinking tolerances eps_N -> 0, UTM optimality, unbounded-base Lebesgue windows, and computable 1/16 witnesses remain paper proofs; (2) Phase99StrictHalf, Phase99WeylSteering, Phase99MixedTraces, and Phase99OppositeNorms verify changing-base discrepancy existence unconditionally (or conditional on q for C0/C1), while effective polynomial search ceilings, bit-time Turing accounting, GF-697 permutation compilation, C0 search-free scaling, C1 star discrepancy, and fixed-base normality stay outside Lean; and (3) two-reader audit of 128 priority mixed rows downgraded 104 bundled records to paper (preserving every Lean link) while leaving 97 pre-Phase-93 mixed rows explicitly unassessed."
+witness_or_bound = "Single-command owner replay scripts/owner_replay.sh (37/37 type matches, 122/122 leanchecker replays, 10/10 negative fixtures rejected), conditional controls (SchanuelStatement, surrogate_accepts_below_half, not_upperTaperTestHypothesis_of_one_le), and notes/phase99/Coverage/ChangeLedger.md (128 audited + 97 unassessed)."
+bypass_conditions = "Formalize explicit effective bit-complexity, UTM simulation, shrinking-tolerance, or fixed-base arguments directly in Lean 4, and complete two-reader statement audits of the remaining 97 pre-Phase-93 mixed rows."
+evidence_level = "Paper proof"
+lean_scope = "All 37 selected formal headlines and 3 counterexample controls kernel-verified and replayed via notes/phase99/OwnerReplay/OwnerReplay.lean; portfolio boundary and 128-row two-reader audit are verified by notes/phase99/Coverage/check_priority.py and notes/phase99/PrintClosure/README.md."
+sources = ["notes/phase99/OwnerReplay/README.md", "notes/phase99/PrintClosure/README.md", "notes/phase99/Coverage/ChangeLedger.md"]

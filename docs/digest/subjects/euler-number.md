@@ -6,7 +6,7 @@
 
 Every decimal window from places n + 1 through 2n of e changes digit for n ≥ 2. In every fixed base, most block lengths also avoid an early repetition.
 
-23 registered results: Kernel-verified 3, Lean-supported paper proof 7, Paper proof 13. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+23 registered results: Kernel-verified 3, Lean-supported paper proof 6, Paper proof 14. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-469"></a>
 
@@ -62,7 +62,7 @@ For irrational z, the middle ternary digit recurs exactly when arbitrarily late 
 
 For e in any integer base, the factorial rational approximations and the true digit string have the same lower and upper finite-state dimensions. This transfers information rates but gives no positive lower rate for e’s digits.
 
-**Lean-supported paper proof** · [Phase 32](../phases.md#phase-32) · [statement, scope and proofs](../id/gf-101-125.md#gf-110) · proof: [phase32/factorial-information.md](../../../notes/phase32/factorial-information.md)
+**Paper proof** · [Phase 32](../phases.md#phase-32) · [statement, scope and proofs](../id/gf-101-125.md#gf-110) · proof: [phase32/factorial-information.md](../../../notes/phase32/factorial-information.md)
 
 <a id="gf-121"></a>
 

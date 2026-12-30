@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-46 registered results: Kernel-verified 2, Lean-supported paper proof 11, Paper proof 33. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+47 registered results: Kernel-verified 3, Lean-supported paper proof 9, Paper proof 35. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -102,7 +102,7 @@ In base 3 there is a real number, 1/4, for which adding any integer multiple of 
 
 For any irrational x and any prescribed word of length L in base b ≥ 3, some positive integer m strictly below b raised to L+1 makes that word recur infinitely often in the expansion of mx.
 
-**Lean-supported paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-497) · proof: [phase55/w1-q-allbase-priority-astra.md](../../../notes/phase55/w1-q-allbase-priority-astra.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-qall-review-grok.md](../../../notes/phase55/r1-qall-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md)
+**Paper proof** · [Phase 55](../phases-2.md#phase-55) · [statement, scope and proofs](../id/gf-476-500.md#gf-497) · proof: [phase55/w1-q-allbase-priority-astra.md](../../../notes/phase55/w1-q-allbase-priority-astra.md), [phase55/w3-lean-formalization-sol.md](../../../notes/phase55/w3-lean-formalization-sol.md), [phase55/r1-qall-review-grok.md](../../../notes/phase55/r1-qall-review-grok.md), [phase55/r3-lean-review-grok.md](../../../notes/phase55/r3-lean-review-grok.md)
 
 <a id="gf-499"></a>
 
@@ -118,7 +118,7 @@ For every irrational x, at least one of x, x + 1/5 and x + 2/5 has all three ter
 
 For every irrational x and every prescribed six-bit word, some positive integer m ≤ 89 makes the word recur infinitely often in the binary expansion of mx. No smaller uniform bound suffices.
 
-**Lean-supported paper proof** · [Phase 56](../phases-2.md#phase-56) · [statement, scope and proofs](../id/gf-501-525.md#gf-505) · proof: [phase56/w1-w-wildcard-neon.md](../../../notes/phase56/w1-w-wildcard-neon.md), [phase56/w3-lean-recurrence-sol.md](../../../notes/phase56/w3-lean-recurrence-sol.md), [phase56/r1-w-review-sol.md](../../../notes/phase56/r1-w-review-sol.md), [phase56/r1-w-recheck-sol.md](../../../notes/phase56/r1-w-recheck-sol.md), [phase56/r3-lean-recurrence-review-grok.md](../../../notes/phase56/r3-lean-recurrence-review-grok.md)
+**Paper proof** · [Phase 56](../phases-2.md#phase-56) · [statement, scope and proofs](../id/gf-501-525.md#gf-505) · proof: [phase56/w1-w-wildcard-neon.md](../../../notes/phase56/w1-w-wildcard-neon.md), [phase56/w3-lean-recurrence-sol.md](../../../notes/phase56/w3-lean-recurrence-sol.md), [phase56/r1-w-review-sol.md](../../../notes/phase56/r1-w-review-sol.md), [phase56/r1-w-recheck-sol.md](../../../notes/phase56/r1-w-recheck-sol.md), [phase56/r3-lean-recurrence-review-grok.md](../../../notes/phase56/r3-lean-recurrence-review-grok.md)
 
 <a id="gf-544"></a>
 
@@ -375,3 +375,11 @@ Single Lucas-trace bases give unconditional binary polynomial-time permutation d
 Lean 4 unconditionally proves the upper taper test and removes it from the two-sided order-free trial-index, natural-order four-range, and abstract description-cost laws, including a hypothesis-free Lebesgue four-range law.
 
 **Kernel-verified** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-712) · proof: [phase98/UpperTest](../../../notes/phase98/UpperTest/README.md), [phase98/UpperTest/Replay.md](../../../notes/phase98/UpperTest/Replay.md), [phase98/UpperTest/OwnerReplay.lean](../../../notes/phase98/UpperTest/OwnerReplay.lean), [reviews/phase98/A0-blind.md](../../../reviews/phase98/A0-blind.md), [reviews/phase98/AB-review.md](../../../reviews/phase98/AB-review.md)
+
+<a id="gf-722"></a>
+
+### GF-722 · Printed-core Lean 4 closure for base ranges, countable lists, concrete literal machine, bit caps, repeated trials, and owner replay
+
+Lean 4 closes printed consecutive base-range and description-cost bridges (countable predetermined lists, concrete literal machine, bit-cap dichotomy, repeated-trial bounds) with a single-command 37-headline owner replay and 10 negative controls.
+
+**Kernel-verified** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-722) · proof: [phase99/PrintClosure](../../../notes/phase99/PrintClosure/README.md), [phase99/OwnerReplay](../../../notes/phase99/OwnerReplay/README.md), [reviews/phase99/E-review.md](../../../reviews/phase99/E-review.md), [reviews/phase99/E-recheck.md](../../../reviews/phase99/E-recheck.md), [reviews/phase99/F-review.md](../../../reviews/phase99/F-review.md)

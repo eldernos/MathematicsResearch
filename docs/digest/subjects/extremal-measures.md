@@ -6,7 +6,7 @@
 
 Even when a binary bias is rational, an interval witnessing the largest discrepancy can require an irrational endpoint.
 
-51 registered results: Kernel-verified 5, Lean-supported paper proof 10, Paper proof 33, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+51 registered results: Kernel-verified 5, Lean-supported paper proof 5, Paper proof 38, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-390"></a>
 
@@ -54,7 +54,7 @@ Based on Anderson’s unrefereed manuscript, the decimal formed by concatenating
 
 For a stationary rational finite-state Markov law in base b, weight each edge by b times its probability. If every positive-probability cycle has weight product at least 1 and an edge of probability below 1, limiting extreme discrepancy and attaining endpoints are rational.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-389) · proof: [phase45/w1-wildcard-sol.md](../../../notes/phase45/w1-wildcard-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-389) · proof: [phase45/w1-wildcard-sol.md](../../../notes/phase45/w1-wildcard-sol.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
 <a id="gf-434"></a>
 
@@ -94,7 +94,7 @@ For the sum of 2 raised to −n² over all integers n, the binary discrepancy of
 
 Concatenate fractional digits k through 2k−1 of 1/p in base b ≥ 2 for each k-digit prime p, in increasing prime order, to obtain a base-b normal number. Exponentially many collisions can spoil simple normality in other block families.
 
-**Lean-supported paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-590) · proof: [phase78/Primes](../../../notes/phase78/Primes/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
+**Paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-590) · proof: [phase78/Primes](../../../notes/phase78/Primes/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
 
 <a id="gf-591"></a>
 
@@ -102,7 +102,7 @@ Concatenate fractional digits k through 2k−1 of 1/p in base b ≥ 2 for each k
 
 For each k-digit prime p in base b ≥ 3, place digits k through 2k−1 of 1/p at positions p+k through p+2k−1 and add the blocks. Every fixed all-zero word has lower frequency at least 1−1/log b, so the sum fails normality in that base, with base 2 still open.
 
-**Lean-supported paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-591) · proof: [phase78/Primes](../../../notes/phase78/Primes/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
+**Paper proof** · [Phase 78](../phases-2.md#phase-78) · [statement, scope and proofs](../id/gf-576-600.md#gf-591) · proof: [phase78/Primes](../../../notes/phase78/Primes/README.md), [phase78/Results.md](../../../notes/phase78/Results.md)
 
 <a id="gf-593"></a>
 
@@ -118,7 +118,7 @@ In base b ≥ 3 let P sum 1/(p·bᵖ) over primes p and obtain R by subtracting 
 
 Independently and uniformly permute primes within each base-b length class k, or within its groups sharing the first ⌊√k⌋ digits. The continuing reciprocal-prime sum is almost surely normal in every integer base, with normality in natural prime order still open.
 
-**Lean-supported paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-595) · proof: [phase80/Primes](../../../notes/phase80/Primes/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
+**Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/gf-576-600.md#gf-595) · proof: [phase80/Primes](../../../notes/phase80/Primes/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
 <a id="gf-596"></a>
 
@@ -134,7 +134,7 @@ Assuming the unrefereed theorem of Ding, Li and Zhang, in the binary sum of full
 
 Independently and uniformly permute k-digit primes in base b within groups sharing their first ⌊αk⌋ digits, for 0 ≤ α ≤ 1. The continuing reciprocal sum’s law and support have Hausdorff and packing dimension 1−α, with normality at α = 1, natural order, still open.
 
-**Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-576-600.md#gf-600) · proof: [phase81/Primes](../../../notes/phase81/Primes/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
+**Paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/gf-576-600.md#gf-600) · proof: [phase81/Primes](../../../notes/phase81/Primes/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
 
 <a id="gf-607"></a>
 

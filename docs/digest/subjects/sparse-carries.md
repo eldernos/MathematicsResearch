@@ -6,7 +6,7 @@
 
 Sparse integer coefficients can force maximal discrepancy even when the coefficients grow. The proof quantifies how far carries can disturb the digits.
 
-15 registered results: Kernel-verified 3, Lean-supported paper proof 5, Paper proof 7. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+15 registered results: Kernel-verified 3, Lean-supported paper proof 3, Paper proof 9. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-01"></a>
 
@@ -30,7 +30,7 @@ Put a unit coefficient at each prime position in a base-b series, leaving all ot
 
 In every integer base b ≥ 3, a real number whose discrepancy tends to 1 cannot have all single digits occurring with limiting frequency 1/b.
 
-**Lean-supported paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-19) · proof: [phase22/simple-normality-and-signed-transfer.md](../../../notes/phase22/simple-normality-and-signed-transfer.md) · benchmark: [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-12 Integer-coefficient weight-one modular forms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-19) · proof: [phase22/simple-normality-and-signed-transfer.md](../../../notes/phase22/simple-normality-and-signed-transfer.md) · benchmark: [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-12 Integer-coefficient weight-one modular forms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-20"></a>
 
@@ -38,7 +38,7 @@ In every integer base b ≥ 3, a real number whose discrepancy tends to 1 cannot
 
 For any positive definite integral binary quadratic form Q, sum b to the power −Q(m,n) over integer pairs. In base b ≥ 2 every fixed all-zero word has limiting frequency 1 in this sum.
 
-**Lean-supported paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-20) · proof: [phase22/flagship-digit-laws.md](../../../notes/phase22/flagship-digit-laws.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-01-25.md#gf-20) · proof: [phase22/flagship-digit-laws.md](../../../notes/phase22/flagship-digit-laws.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-09 Rational scalings of Euler powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="sy-12"></a>
 

@@ -313,7 +313,7 @@ blurb = "Binary normality of digit-oracle programs is neither decidable nor semi
 topic = "counterexamples"
 group = "computability-barriers"
 quantifiers = []
-status = "lean+paper"
+status = "paper"
 statement = '''
 Eight classes of existing normality-proof methods (fixed-support smooth models, overlapping models, nearby Taylor cutoffs, balanced algebraic trace sources, single-prime/single-band statistics, higher-rank density and fixed-width projections, complex product endpoints, and irrationality-exponent run bounds) each admit explicit obstructions and paired witnesses separating *D* = 0 from *D* = 1.
 

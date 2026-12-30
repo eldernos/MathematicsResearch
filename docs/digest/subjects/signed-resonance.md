@@ -6,7 +6,7 @@
 
 Even positive combinations of normal series can resonate. A finite polynomial test detects when cancellation destroys normality in a structured family.
 
-39 registered results: Kernel-verified 16, Lean-supported paper proof 9, Paper proof 14. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+39 registered results: Kernel-verified 16, Lean-supported paper proof 6, Paper proof 17. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cr-01"></a>
 
@@ -174,7 +174,7 @@ Adding rational multiples of Euler’s product E₂ to the integer-cleared seven
 
 For signed cyclotomic sums with exponent ratios avoiding powers of an odd prime p and base coprime to p, the finite-state dimension pairs are (1,1) and all rational pairs with α strictly between 0 and β, β strictly below 1, and β/(1−β)≤pα/(1−α).
 
-**Lean-supported paper proof** · [Phase 36](../phases.md#phase-36) · [statement, scope and proofs](../id/gf-176-200.md#gf-177) · proof: [phase36/w1-spectra-transfer-sonnet.md](../../../notes/phase36/w1-spectra-transfer-sonnet.md), [phase36/formal-phase36.md § cyclotomic odds and affine transfer](../../../notes/phase36/formal-phase36.md#cyclotomic-odds-and-affine-transfer) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 36](../phases.md#phase-36) · [statement, scope and proofs](../id/gf-176-200.md#gf-177) · proof: [phase36/w1-spectra-transfer-sonnet.md](../../../notes/phase36/w1-spectra-transfer-sonnet.md), [phase36/formal-phase36.md § cyclotomic odds and affine transfer](../../../notes/phase36/formal-phase36.md#cyclotomic-odds-and-affine-transfer) · benchmark: [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-190"></a>
 
@@ -238,7 +238,7 @@ For positive k coprime to 3, sum 3⁻ʲ times 4 raised to −k·3ʲ over j ≥ 0
 
 For a base-b series formed from successive blocks, a block’s scaled error with denominator dividing a power of b drops out of the fractional orbit once enough digits have shifted past it.
 
-**Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-233) · proof: [phase40/w1-packets-information-sonnet.md](../../../notes/phase40/w1-packets-information-sonnet.md), [phase40/w1-packets-partitions-astra.md](../../../notes/phase40/w1-packets-partitions-astra.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-233) · proof: [phase40/w1-packets-information-sonnet.md](../../../notes/phase40/w1-packets-information-sonnet.md), [phase40/w1-packets-partitions-astra.md](../../../notes/phase40/w1-packets-partitions-astra.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-05 Finite combinations of Stoneham-type components](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-234"></a>
 
@@ -254,7 +254,7 @@ For rays using one odd prime p coprime to the base and one common cyclotomic ord
 
 Using prime estimates from Dusart’s preprint, every nonempty finite consecutive block of rays in the binary ln 2 decomposition is normal in base 2. The rays group Taylor indices by their part coprime to 3.
 
-**Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-236) · proof: [phase40/w1-joint-log-rays-astra.md](../../../notes/phase40/w1-joint-log-rays-astra.md), [phase40/w1-joint-log-rays-sonnet.md](../../../notes/phase40/w1-joint-log-rays-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-236) · proof: [phase40/w1-joint-log-rays-astra.md](../../../notes/phase40/w1-joint-log-rays-astra.md), [phase40/w1-joint-log-rays-sonnet.md](../../../notes/phase40/w1-joint-log-rays-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-240"></a>
 

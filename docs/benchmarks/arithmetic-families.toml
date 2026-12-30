@@ -39,7 +39,7 @@ disjunctivity = "partial"
 discrepancy_status = "partial"
 digit_frequency_status = "partial"
 barrier_status = "no_barrier_recorded"
-evidence = "lean+paper"
+evidence = "paper"
 registry_ids = ["ST-12", "ST-13", "ST-19", "ST-20", "ST-23", "ST-31", "ST-33", "ST-34", "GF-241", "GF-260", "GF-276", "GF-338"]
 external_sources = ["Bailey–Crandall 2002: normality of α(b, 2) for odd b"]
 summary = "Normal: α(b, 2)² (ST-12), every polynomial of degree q^r for an odd prime q (ST-13), all quartics (ST-23), and every polynomial of degree 3 through 120, of degrees 128, 129 (GF-241) and 130 (GF-276), or in sixteen infinite cyclic-descent families (ST-31, ST-33), three Phase 41 families 3 · 2731^r, 4 · 43691^r, 4 · 262657^r (GF-260), and the Phase 42 cyclic-descent family 4 · 178481^r (r ≥ 0, GF-276). A rational quadratic image is normal exactly when its prefix-denominator sequence tends to infinity, and every rational quadratic image has D⁻ = 0, D⁺ ≤ 1/4 and logarithmic equidistribution (ST-20); exact plateau-cycle spectra are in ST-34."
@@ -202,7 +202,7 @@ disjunctivity = "partial"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 registry_ids = ["CC-46", "GF-05", "GF-06", "GF-12", "GF-19", "GF-20", "GF-21", "GF-30", "GF-31", "GF-238", "GF-254", "GF-255", "GF-257", "GF-272", "GF-289", "GF-290", "GF-333"]
 external_sources = []
 summary = "Θ_Q(1/b) ∈ K_b with f_{0^L} → 1 (not simply normal in its construction radix b, GF-19, GF-20) and 1 − D_N of exact order (log log N)/√(log N) (GF-06, GF-12). Unconditional exact leading constants are proved for EVERY positive definite integral binary quadratic form Q in every construction radix b ≥ 2 — both fundamental discriminants (GF-21) and all non-fundamental discriminants f² D and imprimitive forms k Q via exact conductor descent and ring-class Strassmann transfer, with (V_q) unconditional for all odd primes q even when q ∣ f (GF-31). For m² + n² in base 2 the constant is K/(2 log 2) and the number is disjunctive (GF-05, CC-46); rational scalings (a/d) Θ_3(1/2) (3 ∣ d odd) and (1/7) Θ_3(1/3) are simply normal in their construction radices (GF-30). Phase 40 adds GF-238: for every odd base b ≥ 3, θ₃(1/b)²/8 has exact limiting extreme discrepancy 1/2 (b ≡ 1 mod 4) and 1/4 (b ≡ 3 mod 4), and is never simply normal in base b. Phase 41 (GF-254, GF-255, GF-257, BA-124) proves an exact residue automaton for quadratic-exponent q-series, the sharp denominator bound b^k ≤ d + 1 (attained at d = b^k − 1 with every finite order k realized in one Jacobi theta family, including order-3 φ(−1/16)/15), and same-q joint laws with rectangle discrepancies 9/16 and 5/9. Phase 42 (GF-272, BA-134) establishes the universal multi-clock quadratic q-series algebraic word-frequency algorithm in ℚ(√(A_i/A_j)), a dense unbounded degree-2^r frequency spectrum, fixed ψ(1/2)/d order 0 for all d, fixed φ(−1/2)/d order 1 across infinite classes and exhaustively d ≤ 50,000, dilated order-4 minima 255 (free numerator) and 527 (unit numerator), denominator-7 exclusion (kernel-verified clock core), and exact polygonal partial-theta differences."
@@ -219,7 +219,7 @@ disjunctivity = "open"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "partial"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 registry_ids = ["GF-06", "GF-19", "GF-239", "GF-256", "GF-257"]
 external_sources = [
   "Deligne–Serre 1974: weight-one newforms correspond to two-dimensional odd Artin representations",
@@ -303,7 +303,7 @@ disjunctivity = "partial"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "partial"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 registry_ids = ["GF-13", "GF-19", "GF-20", "GF-22", "GF-30"]
 external_sources = []
 summary = "Every member lies in K_b with 1 − D_N ≪ (log log N)/(log N)^{1/h_max} (GF-13), hence none is simply normal in its construction radix b ≥ 3 or 2-normal in base 2 (GF-19). For general q-digamma reflections A_{r,M}(b) − A_{M−r,M}(b), τ_{r,M} − τ_{M−r,M} ≥ 0 everywhere iff r ∣ M and M/r ∈ {3, 4, 6, 8, 12, 24} (giving f_{0^L} → 1 in base b), while in signed cyclic/real cases both coefficient signs have positive lower density relative to the support (GF-20, GF-30). Single-character series F_b(Φ ∘ (1 ∗ χ)) are base-b disjunctive in every construction radix b ≥ 2 (GF-22)."

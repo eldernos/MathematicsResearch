@@ -6,7 +6,7 @@
 
 The integers represented by a quadratic form leave a measurable signature in a theta value’s digits. Their sparsity forces almost every fixed-length block to be all zeros.
 
-22 registered results: Kernel-verified 1, Lean-supported paper proof 6, Paper proof 12, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+22 registered results: Kernel-verified 1, Lean-supported paper proof 1, Paper proof 17, Finite certificate 3. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-06"></a>
 
@@ -14,7 +14,7 @@ The integers represented by a quadratic form leave a measurable signature in a t
 
 For any positive definite integral binary quadratic form Q, sum b to the power −Q(m,n) over all integer pairs. In base b ≥ 2 its discrepancy tends to 1, with a gap bounded by a constant times log log N divided by √(log N).
 
-**Lean-supported paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-06) · proof: [phase20/theta-and-modular.md](../../../notes/phase20/theta-and-modular.md), [phase20/euler-product.md](../../../notes/phase20/euler-product.md) · benchmark: [BC-31 Euler's fourth power E\_2⁴](../../constants/bc-31.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-35 Cubed theta value Θ\_3(1/2)³](../../constants/bc-35.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-12 Integer-coefficient weight-one modular forms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-06) · proof: [phase20/theta-and-modular.md](../../../notes/phase20/theta-and-modular.md), [phase20/euler-product.md](../../../notes/phase20/euler-product.md) · benchmark: [BC-31 Euler's fourth power E\_2⁴](../../constants/bc-31.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-35 Cubed theta value Θ\_3(1/2)³](../../constants/bc-35.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-12 Integer-coefficient weight-one modular forms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-12"></a>
 
@@ -22,7 +22,7 @@ For any positive definite integral binary quadratic form Q, sum b to the power �
 
 For a real nonprincipal Dirichlet character, the discrepancy gap of its Lambert sum in base b has order log log N divided by √(log N). After factoring out 1/log b, the leading constant outside powers of two is 1 + log 2 times its value for powers of two.
 
-**Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-12) · proof: [phase21/radix-lambert.md](../../../notes/phase21/radix-lambert.md), [phase21/euler-square-and-forms.md](../../../notes/phase21/euler-square-and-forms.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-12) · proof: [phase21/radix-lambert.md](../../../notes/phase21/radix-lambert.md), [phase21/euler-square-and-forms.md](../../../notes/phase21/euler-square-and-forms.md) · benchmark: [BC-29 Euler's square E\_2²](../../constants/bc-29.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-32"></a>
 
@@ -30,7 +30,7 @@ For a real nonprincipal Dirichlet character, the discrepancy gap of its Lambert 
 
 For each fixed L ≥ 1, the counts of partitions of n into powers of two, reduced modulo 2ᴸ, form a sequence computable by a finite automaton reading the binary digits of n.
 
-**Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-32) · proof: [phase23/binary-partition-and-carry-complexity.md](../../../notes/phase23/binary-partition-and-carry-complexity.md) · benchmark: [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-27 Mahler m-ary partition reciprocals Y\_{b,m} (m ≥ 3)](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-32) · proof: [phase23/binary-partition-and-carry-complexity.md](../../../notes/phase23/binary-partition-and-carry-complexity.md) · benchmark: [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-27 Mahler m-ary partition reciprocals Y\_{b,m} (m ≥ 3)](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-05"></a>
 
@@ -38,7 +38,7 @@ For each fixed L ≥ 1, the counts of partitions of n into powers of two, reduce
 
 For the binary Lambert sum with weights +1 and −1 on indices congruent to 1 and 3 modulo 4, respectively, the discrepancy gap below 1 is asymptotic to K/(2 log 2) times log log N divided by √(log N), where K is the Landau–Ramanujan constant.
 
-**Lean-supported paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-05) · proof: [phase20/lambert-leading-constant.md](../../../notes/phase20/lambert-leading-constant.md), [phase20/coefficient-transfer.md](../../../notes/phase20/coefficient-transfer.md) · benchmark: [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 20](../phases.md#phase-20) · [statement, scope and proofs](../id/gf-01-25.md#gf-05) · proof: [phase20/lambert-leading-constant.md](../../../notes/phase20/lambert-leading-constant.md), [phase20/coefficient-transfer.md](../../../notes/phase20/coefficient-transfer.md) · benchmark: [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-08"></a>
 
@@ -54,7 +54,7 @@ In base b ≥ 2 there are real numbers whose addition preserves asymptotic discr
 
 Truncate Euler’s pentagonal series at exponent m and take its reciprocal. Its base-b digits agree with the partition generating function at 1/b for at most O(√m) places beyond the denominator scale, while its period grows at least linearly in m.
 
-**Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-17) · proof: [phase21/partitions-and-higher-modular.md](../../../notes/phase21/partitions-and-higher-modular.md) · benchmark: [BC-31 Euler's fourth power E\_2⁴](../../constants/bc-31.md), [BC-32 Partition constant P\_2](../../constants/bc-32.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-35 Cubed theta value Θ\_3(1/2)³](../../constants/bc-35.md), [BC-36 Eisenstein value E\_4(1/2)](../../constants/bc-36.md), [BC-43 Divisor-sum Lambert value Σ σ(n) 2^{−n}](../../constants/bc-43.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-17) · proof: [phase21/partitions-and-higher-modular.md](../../../notes/phase21/partitions-and-higher-modular.md) · benchmark: [BC-31 Euler's fourth power E\_2⁴](../../constants/bc-31.md), [BC-32 Partition constant P\_2](../../constants/bc-32.md), [BC-33 Jacobi theta value Θ\_3(1/2)](../../constants/bc-33.md), [BC-35 Cubed theta value Θ\_3(1/2)³](../../constants/bc-35.md), [BC-36 Eisenstein value E\_4(1/2)](../../constants/bc-36.md), [BC-43 Divisor-sum Lambert value Σ σ(n) 2^{−n}](../../constants/bc-43.md), [BF-08 Powers of Euler's product](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-13 Higher-weight modular values and theta powers](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-14 Partition generating function](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-37"></a>
 

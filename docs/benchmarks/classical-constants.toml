@@ -25,7 +25,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Among the first N binary digits at least a constant times √N are ones; this lower bound gives no positive density. The Phase 89 binary envelope retains the first 40 shifts and adds a growing term from explicit run deadlines (CC-94 and CC-95). It gives no fixed gap from one."
-registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-527", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-562", "GF-565", "GF-567", "GF-570", "GF-571", "GF-572", "GF-576", "GF-579", "GF-582", "GF-583", "GF-588", "GF-592", "LS-35", "CC-83", "CC-84", "CC-94", "CC-95", "GF-630", "GF-708", "GF-713", "GF-714", "GF-715"]
+registry_ids = ["CC-04", "CC-50", "GF-18", "GF-40", "GF-47", "GF-58", "GF-62", "GF-68", "GF-73", "GF-184", "GF-259", "GF-261", "GF-320", "GF-322", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-527", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-562", "GF-565", "GF-567", "GF-570", "GF-571", "GF-572", "GF-576", "GF-579", "GF-582", "GF-583", "GF-588", "GF-592", "LS-35", "CC-83", "CC-84", "CC-94", "CC-95", "GF-630", "GF-708", "GF-713", "GF-714", "GF-715", "GF-717", "GF-718", "GF-721"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: an algebraic irrational of degree d has at least a constant times N^{1/d} ones among its first N binary digits",
   "Adamczewski–Bugeaud 2007: the subword complexity p(n) of an algebraic irrational in an integer base satisfies p(n)/n → ∞",
@@ -52,7 +52,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. At least a constant times √N ones occur among the first N binary digits."
-registry_ids = ["GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-470", "GF-474", "GF-478", "GF-501", "GF-506", "GF-512", "GF-513", "GF-554", "GF-714", "GF-715"]
+registry_ids = ["GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-470", "GF-474", "GF-478", "GF-501", "GF-506", "GF-512", "GF-513", "GF-554", "GF-714", "GF-715", "GF-719", "GF-720", "GF-721"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -104,7 +104,7 @@ digit_frequency_status = "open"
 barrier_status = "barrier_proved"
 evidence = "open"
 discrepancy_summary = "No bound D⁺ < 1 is known in any base. Binary D⁺(φ) < 1 holds exactly when, for some K, a positive lower density of n have least Zeckendorf index k(2ⁿ) ≤ K (CC-07). The Phase 89 binary envelope retains the first 40 shifts and adds a growing term from explicit run deadlines (CC-94 and CC-95). It gives no fixed gap from one."
-registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598", "GF-603", "GF-608", "GF-613", "CC-94", "CC-95", "GF-708", "GF-713", "GF-714", "GF-715", "GF-716"]
+registry_ids = ["CC-04", "CC-07", "CC-50", "GF-18", "GF-40", "GF-58", "GF-62", "GF-184", "GF-259", "GF-261", "GF-461", "GF-466", "GF-467", "GF-470", "GF-473", "GF-474", "GF-478", "GF-479", "GF-480", "GF-486", "GF-488", "GF-496", "GF-499", "GF-500", "GF-501", "GF-502", "GF-506", "GF-507", "GF-511", "GF-512", "GF-513", "GF-514", "GF-518", "GF-520", "GF-523", "GF-526", "GF-527", "GF-532", "GF-534", "GF-537", "GF-539", "GF-542", "GF-548", "GF-551", "GF-554", "GF-555", "GF-562", "GF-565", "GF-567", "GF-598", "GF-603", "GF-608", "GF-613", "CC-94", "CC-95", "GF-708", "GF-713", "GF-714", "GF-715", "GF-716", "GF-717", "GF-718"]
 external_sources = [
   "Bailey–Borwein–Crandall–Pomerance 2004: at least a constant times N^{1/d} ones among the first N binary digits of an algebraic irrational of degree d",
   "Adamczewski–Bugeaud 2007: superlinear subword complexity of algebraic irrationals in integer bases",
@@ -675,7 +675,7 @@ disjunctivity = "proved_non_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "E_2 ∈ K_2 with exact gap 1 − D_N = √(2/3) (log_2 N)/√N + O(1/√N). The words 0^L and 1^L each have frequency 1/2 with all-prefix error O_L(N^{−1/2}), and every other word occurs O_L(√N) times (GF-03)."
 registry_ids = ["GF-01", "GF-02", "GF-03", "GF-499", "GF-541"]
 external_sources = [
@@ -700,7 +700,7 @@ disjunctivity = "proved_non_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "E_3 ∈ K_3 with exact gap 1 − D_N = √(2/3) (log_3 N)/√N + O(1/√N). The digits 0 and 2 each have frequency 1/2 and the digit 1 has frequency 0 (GF-03)."
 registry_ids = ["GF-01", "GF-02", "GF-03", "GF-408"]
 external_sources = [
@@ -725,7 +725,7 @@ disjunctivity = "open"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "nontrivial_bound"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "E_2² ∈ K_2 with exact constant 1 − D_N ∼ (3 C_η/(4 log 2)) (log log N)/(log N)^{3/4}, where C_η = 2.41852914… (GF-12); the coefficient support has counting function ≍ X/(log X)^{3/4} (GF-04), both 0^L and 1^L have strictly positive lower asymptotic frequency (GF-20, GF-27), and each binary digit 0 and 1 (as well as every constant word 0^L, 1^L) has unconditional explicit lower frequency at least c_∗ ∈ [0.114825295084, 0.114825295086] > 0.114825293 (upper frequency at most 1 − c_∗), improving GF-43's 1/(3π) ≈ 0.106103 by 8.22%, GF-37's 1/26 by nearly 3×, and GF-29's 1/40000 by > 4,593× (GF-74 via primary-verified Iwaniec 1980 Acta Arith. 36 Thm 1)."
 registry_ids = ["GF-04", "GF-12", "GF-20", "GF-27", "GF-29", "GF-37", "GF-43", "GF-53", "GF-63", "GF-74", "GF-181", "GF-187", "GF-334", "GF-541"]
 external_sources = [
@@ -734,8 +734,8 @@ external_sources = [
 ]
 control_provenance = {}
 radix_results = [
-  { radix = "base 2", property = "full_normality", status = "proved_nonnormal", evidence = "lean+paper", source = "GF-04 and GF-12: E_2² ∈ K_2 (the Lean width-law core is in GF-12; the steps specific to E_2² are paper proofs in GF-04)" },
-  { radix = "base 2", property = "discrepancy_status", status = "maximal_K_b", evidence = "lean+paper", source = "GF-04 (order of 1 − D_N) and GF-12 (exact constant 3 C_η/(4 log 2))" },
+  { radix = "base 2", property = "full_normality", status = "proved_nonnormal", evidence = "paper", source = "GF-04 and GF-12: E_2² ∈ K_2 (the Lean width-law core is in GF-12; the steps specific to E_2² are paper proofs in GF-04)" },
+  { radix = "base 2", property = "discrepancy_status", status = "maximal_K_b", evidence = "paper", source = "GF-04 (order of 1 − D_N) and GF-12 (exact constant 3 C_η/(4 log 2))" },
   { radix = "base 2", property = "digit_frequency_status", status = "nontrivial_bound", evidence = "paper", source = "GF-20 part (4) with GF-27 (0^L and 1^L have positive lower frequency), GF-29 (1/40000), GF-37 (1/26), GF-43 (1/(3π) ≈ 0.106103), and GF-74 (unconditional explicit lower frequency ≥ c_∗ ∈ [0.114825295084, 0.114825295086] and upper frequency ≤ 1 − c_∗ for each binary digit 0 and 1 and constant word 0^L, 1^L via GF-43 linear remainder + primary-verified Iwaniec 1980 Acta Arith. 36 Thm 1 at κ = 3/4, s = 1 + M = 8 Boole/Cauchy zero-float certificate)" },
 ]
 notes = "The prime sign rule of η(12τ)² is x² + 36y² versus 4x² + 9y² (not a congruence condition by Bauer's theorem); completed uniform Selberg sieve GF-27 yields positive lower frequencies for both 0^L and 1^L (GF-20), GF-29 proves the preceding-gap signed imbalance identity and explicit lower binary digit frequency 1/40000, GF-37 tightens to 1/26, GF-43 tightens by >2.75× to 1/(3π) ≈ 0.106103 > 1/10 via sign-conditioned single-endpoint equidistribution, GF-53 proves 1/(3π) is exact/sharp for the entire first-order class and all multilinear sign, gap-Gram, and PSD/Lasserre/SOS inequalities on GF-43's inputs, and Phase 28 Stage 0.2 + GF-74 unconditionally resolve the β-sieve dispute directly from primary-text Iwaniec (1980, Acta Arith. 36, Thm 1) at κ = 3/4, z = D = X^{1/2−ε}, s = 1 (without bilinear remainder factoring or unverified Opera de Cribro numbering), upgrading the unconditional lower binary frequency by +8.22% to c_∗ ∈ [0.114825295084, 0.114825295086] while extending 1/(4K) sharpness to K > 7/4 and proving the Jacobsthal doubling-map barrier for local Palm-mean sign models; binary simple normality and disjunctivity remain open. The completed-tail transfer leaves a signed preceding-gap limit open. Existing discrepancy and nontrivial-frequency evidence remains in force."
@@ -754,7 +754,7 @@ disjunctivity = "proved_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "E_2³ ∈ K_2 with exact gap 1 − D_N = √2 (log_2 N)/√N + O(1/√N); the words 0^L and 1^L each have frequency 1/2, and every binary word occurs (GF-04)."
 registry_ids = ["GF-01", "GF-04", "GF-407", "GF-499", "GF-541"]
 external_sources = [
@@ -854,7 +854,7 @@ disjunctivity = "proved_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "1 − D_N ∼ (K/(2 log 2)) (log log N)/√(log N), with K = 0.76422365… the Landau–Ramanujan constant (GF-05). The digit 1 has frequency 0 and every binary word occurs (CC-46)."
 registry_ids = ["GF-05", "GF-06", "CC-46", "CC-48", "GF-483", "GF-499"]
 external_sources = [
@@ -863,7 +863,7 @@ external_sources = [
 ]
 control_provenance = { basis = "published_theorem", property = "simple_normality", status = "proved_not_simply_normal", source = "Bailey–Borwein–Crandall–Pomerance 2004, Theorem 9.4 and the paragraph after it: the number of ones among the first N binary digits of Θ_3(1/2)² is asymptotic to C_0 N/√(log N) with C_0 ≈ 0.7996, so the digit 1 has frequency 0" }
 radix_results = [
-  { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "lean+paper", source = "CC-46 (χ = χ_4): the binary digit 1 of L_{χ_4}(2) has frequency 0, with at most O(N/√(log N)) ones among the first N digits; Θ_3(1/2)² = 1 + 4 L_{χ_4}(2) has the same fractional digits shifted by two places" },
+  { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "paper", source = "CC-46 (χ = χ_4): the binary digit 1 of L_{χ_4}(2) has frequency 0, with at most O(N/√(log N)) ones among the first N digits; Θ_3(1/2)² = 1 + 4 L_{χ_4}(2) has the same fractional digits shifted by two places" },
 ]
 notes = "Its fractional binary digits are those of L_{χ_4}(2) (BC-40) shifted by two places. Disjunctive and in K_2 at once."
 
@@ -1020,7 +1020,7 @@ disjunctivity = "proved_disjunctive"
 discrepancy_status = "maximal_K_b"
 digit_frequency_status = "exact_law"
 barrier_status = "resolved"
-evidence = "lean+paper"
+evidence = "paper"
 discrepancy_summary = "1 − D_N ∼ (K/(2 log 2)) (log log N)/√(log N), with K the Landau–Ramanujan constant (GF-05). Each binary word containing a 1 occurs Θ(N/√(log N)) times among the first N digits, so the digit 1 has frequency 0 (CC-46, CC-48)."
 registry_ids = ["CC-46", "CC-48", "GF-05", "GF-12", "GF-13", "SY-24", "GF-48", "GF-56", "GF-483", "GF-499"]
 external_sources = [
@@ -1031,7 +1031,7 @@ external_sources = [
 ]
 control_provenance = { basis = "published_theorem", property = "simple_normality", status = "proved_not_simply_normal", source = "Bailey–Borwein–Crandall–Pomerance 2004, Theorem 9.4 and the paragraph after it: the number of ones among the first N binary digits of Θ_3(1/2)² is asymptotic to C_0 N/√(log N) with C_0 ≈ 0.7996, so the digit 1 has frequency 0; the fractional binary digits of L_{χ_4}(2) = (Θ_3(1/2)² − 1)/4 are those of Θ_3(1/2)² shifted by two places" }
 radix_results = [
-  { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "lean+paper", source = "CC-46 (χ = χ_4): the binary digit 1 of L_{χ_4}(2) has frequency 0, with at most O(N/√(log N)) ones among the first N digits" },
+  { radix = "base 2", property = "simple_normality", status = "proved_not_simply_normal", evidence = "paper", source = "CC-46 (χ = χ_4): the binary digit 1 of L_{χ_4}(2) has frequency 0, with at most O(N/√(log N)) ones among the first N digits" },
 ]
 notes = "Equals (Θ_3(1/2)² − 1)/4 and the normalized q-digamma reflection (ψ_q(1/4) − ψ_q(3/4))/log q at q = 2^{−4} (GF-13 with M = 4, r = 1). Disjunctive and in K_2 at once; GF-48 adds the unconditional short-window discrepancy gap 1 − D_{N,H} ≍ (log log N)/√(log N) for a > 0.53 (and conditionally for a > 1/2 under GRH(4)), and GF-56 upgrades this unconditionally to almost all windows at every 1/6 < a ≤ 1 plus exact GF-12 leading constants on all windows H ≥ N exp(−c_1 √(log N)) (and conditionally under GRH(4) to H = √N (log N)^C for C > 2)."
 

@@ -6,7 +6,7 @@
 
 Two incomplete views of the same expansion can force an exact word frequency even when each view alone allows that word to disappear.
 
-48 registered results: Kernel-verified 19, Lean-supported paper proof 7, Paper proof 11, Finite certificate 11. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+48 registered results: Kernel-verified 19, Lean-supported paper proof 6, Paper proof 12, Finite certificate 11. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-87"></a>
 
@@ -278,7 +278,7 @@ Eight further exact-arithmetic actions are added to a research software toolbox 
 
 For non-dyadic x between zero and one, upper bounds for the first N binary digit sums of x and 1−x bracket the ones frequency of x. If both bounds are asymptotic to half the prefix length, x is simply normal in binary.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-304) · proof: [phase44/w1-arithmetic-balance-sol.md](../../../notes/phase44/w1-arithmetic-balance-sol.md), [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-304) · proof: [phase44/w1-arithmetic-balance-sol.md](../../../notes/phase44/w1-arithmetic-balance-sol.md), [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-305"></a>
 

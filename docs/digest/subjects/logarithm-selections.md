@@ -6,7 +6,7 @@
 
 One sparse subsum of the series for log 2 can make a whole countable family of translates normal in every base divisible by three, at iterated-logarithm cost. The full sum is log 2 itself, and it remains open.
 
-87 registered results: Kernel-verified 24, Lean-supported paper proof 14, Paper proof 49. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+87 registered results: Kernel-verified 24, Lean-supported paper proof 2, Paper proof 61. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ls-12"></a>
 
@@ -110,7 +110,7 @@ On a fixed infinite zero-density set of odd indices m, draw weights independentl
 
 There is a compact binary subsum set of upper box dimension zero with coefficients asymptotic to 3 raised to minus the square of the index. Any odd ln 2 subsum whose subtraction makes every point of the set simply normal in base 3 needs Ω(log log X) indices up to X.
 
-**Lean-supported paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/ls-01-25.md#ls-23) · proof: [phase79/Selection](../../../notes/phase79/Selection/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
+**Paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/ls-01-25.md#ls-23) · proof: [phase79/Selection](../../../notes/phase79/Selection/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
 
 <a id="ls-24"></a>
 
@@ -118,7 +118,7 @@ There is a compact binary subsum set of upper box dimension zero with coefficien
 
 One log-star sparse subsum of the odd ln 2 series makes y minus that subsum normal in base 3 and its powers whenever y is a rational plus a number whose ternary shifts have average distance to the nearest integer tending to zero.
 
-**Lean-supported paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/ls-01-25.md#ls-24) · proof: [phase79/Selection](../../../notes/phase79/Selection/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
+**Paper proof** · [Phase 79](../phases-2.md#phase-79) · [statement, scope and proofs](../id/ls-01-25.md#ls-24) · proof: [phase79/Selection](../../../notes/phase79/Selection/README.md), [phase79/Results.md](../../../notes/phase79/Results.md)
 
 <a id="ls-25"></a>
 
@@ -126,7 +126,7 @@ One log-star sparse subsum of the odd ln 2 series makes y minus that subsum norm
 
 For every nonempty compact set of reals of upper box dimension zero, a single infinite subsum of the odd series for ln two uses indices of density zero. Subtracting it from each point gives normality in base 3 and its powers uniformly over the set.
 
-**Lean-supported paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/ls-01-25.md#ls-25) · proof: [phase80/Selector](../../../notes/phase80/Selector/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
+**Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/ls-01-25.md#ls-25) · proof: [phase80/Selector](../../../notes/phase80/Selector/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
 <a id="ls-26"></a>
 
@@ -134,7 +134,7 @@ For every nonempty compact set of reals of upper box dimension zero, a single in
 
 For any nonempty compact set of upper box dimension zero, subtracting one infinite zero-density subsum of the odd ln 2 series gives uniform normality over the set in every base. Some such sets defeat every computable selector even for simple ternary normality.
 
-**Lean-supported paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/ls-26-50.md#ls-26) · proof: [phase80/Selector](../../../notes/phase80/Selector/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
+**Paper proof** · [Phase 80](../phases-2.md#phase-80) · [statement, scope and proofs](../id/ls-26-50.md#ls-26) · proof: [phase80/Selector](../../../notes/phase80/Selector/README.md), [phase80/Results.md](../../../notes/phase80/Results.md)
 
 <a id="ls-27"></a>
 
@@ -150,7 +150,7 @@ For any nondecreasing unbounded budget on the number of selected terms, a subsum
 
 Fix a nonempty compact set of upper box dimension zero. Choose one odd ln 2 term independently and uniformly per complete block of suitable growing width, giving a zero-density selection whose subtraction almost surely gives uniform normality on the set in every base.
 
-**Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/ls-26-50.md#ls-28) · proof: [phase81/Selector](../../../notes/phase81/Selector/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
+**Paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/ls-26-50.md#ls-28) · proof: [phase81/Selector](../../../notes/phase81/Selector/README.md), [phase81/Results.md](../../../notes/phase81/Results.md)
 
 <a id="ls-29"></a>
 
@@ -158,7 +158,7 @@ Fix a nonempty compact set of upper box dimension zero. Choose one odd ln 2 term
 
 Fix a nonempty compact set of upper box dimension zero. Random block permutations of the odd ln 2 series, with widths fitted to the set’s covering numbers, almost surely make all bounded nonconstant integer weightings normal in every base after every shift from the set.
 
-**Lean-supported paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/ls-26-50.md#ls-29) · proof: [phase81/Partitions](../../../notes/phase81/Partitions/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 81](../phases-2.md#phase-81) · [statement, scope and proofs](../id/ls-26-50.md#ls-29) · proof: [phase81/Partitions](../../../notes/phase81/Partitions/README.md), [phase81/Results.md](../../../notes/phase81/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-30"></a>
 
@@ -166,7 +166,7 @@ Fix a nonempty compact set of upper box dimension zero. Random block permutation
 
 Use the prescribed random permutations of the odd ln 2 series with nondecreasing widths tending to infinity but small compared with the square root of the shell scale. Almost surely the class sums are algebraically independent over a fixed countable real field containing ln 2.
 
-**Lean-supported paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-30) · proof: [phase82/Independence](../../../notes/phase82/Independence/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-30) · proof: [phase82/Independence](../../../notes/phase82/Independence/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-31"></a>
 
@@ -174,7 +174,7 @@ Use the prescribed random permutations of the odd ln 2 series with nondecreasing
 
 With entropy-controlled random blocks of the odd ln 2 series, almost surely rational functions over a fixed countable field containing ln 2 give all-base normal values at bounded integer weighted sums if nonconstant, with nonzero denominator, on their affine space.
 
-**Lean-supported paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-31) · proof: [phase82/Nonlinear](../../../notes/phase82/Nonlinear/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-31) · proof: [phase82/Nonlinear](../../../notes/phase82/Nonlinear/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-32"></a>
 
@@ -182,7 +182,7 @@ With entropy-controlled random blocks of the odd ln 2 series, almost surely rati
 
 For two fixed compact sets of grouped leftover sums, or their union, a random partition of the odd ln 2 series uses o(X/log-star X) indices per class up to X. Almost surely every bounded nonconstant integer weighting is normal in every base after shifts from the set.
 
-**Lean-supported paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-32) · proof: [phase82/Costs](../../../notes/phase82/Costs/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [reviews/phase82/ABC-combined-review.md](../../../reviews/phase82/ABC-combined-review.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 82](../phases-2.md#phase-82) · [statement, scope and proofs](../id/ls-26-50.md#ls-32) · proof: [phase82/Costs](../../../notes/phase82/Costs/README.md), [phase82/Formal](../../../notes/phase82/Formal/README.md), [reviews/phase82/ABC-combined-review.md](../../../reviews/phase82/ABC-combined-review.md), [phase82/Results.md](../../../notes/phase82/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-33"></a>
 
@@ -190,7 +190,7 @@ For two fixed compact sets of grouped leftover sums, or their union, a random pa
 
 In the prescribed random partition of the odd ln 2 series, take the subsums indexed by paths in the binary tree. Almost surely the field they generate over the rationals has Hausdorff and packing dimension zero and every irrational element is normal in every integer base.
 
-**Lean-supported paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-33) · proof: [phase83/Fields](../../../notes/phase83/Fields/README.md), [phase83/Priority](../../../notes/phase83/Priority/README.md), [phase83/Formal](../../../notes/phase83/Formal/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-33) · proof: [phase83/Fields](../../../notes/phase83/Fields/README.md), [phase83/Priority](../../../notes/phase83/Priority/README.md), [phase83/Formal](../../../notes/phase83/Formal/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-34"></a>
 
@@ -230,7 +230,7 @@ Under the slower-width, entropy-controlled random law for the odd ln 2 series, a
 
 Fix a countable real field containing ln 2 and π. For an entropy-controlled random partition of the odd ln 2 series, almost surely each nonempty proper union sum z and nonzero a in the field give a jointly normal pair z, a/z in every base, with no digit law of a.
 
-**Lean-supported paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-38) · proof: [phase83/Factors](../../../notes/phase83/Factors/README.md), [phase83/Formal](../../../notes/phase83/Formal/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
+**Paper proof** · [Phase 83](../phases-2.md#phase-83) · [statement, scope and proofs](../id/ls-26-50.md#ls-38) · proof: [phase83/Factors](../../../notes/phase83/Factors/README.md), [phase83/Formal](../../../notes/phase83/Formal/README.md), [phase83/Results.md](../../../notes/phase83/Results.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="ls-39"></a>
 
@@ -612,9 +612,9 @@ One dimension-free Lean selector produces algebraically independent odd-logarith
 
 ### GF-232 · Subquadratic M_N ≤ 384 N^(3/2) and kernel-verified quadratic M_N ≤ 16 N² positive dyadic partitions of Σ 1/(n 2^n), plus Mersenne-ray quadratic barrier
 
-One partition of the Taylor series for ln 2 into finite groups with dyadic sums closes every group meeting the first N terms by index 384 N√N. Lean verifies a separate partition with deadline 16 N².
+One partition of the Taylor series for ln 2 into finite groups with dyadic sums closes every group meeting the first N terms by index 384 N√N. A Lean core verifies a separate partition with deadline 16 N².
 
-**Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-232) · proof: [phase40/w1-packets-partitions-astra.md](../../../notes/phase40/w1-packets-partitions-astra.md), [phase40/w3-cross-track-exploitation-astra.md](../../../notes/phase40/w3-cross-track-exploitation-astra.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md), [phase40/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase40/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-232) · proof: [phase40/w1-packets-partitions-astra.md](../../../notes/phase40/w1-packets-partitions-astra.md), [phase40/w3-cross-track-exploitation-astra.md](../../../notes/phase40/w3-cross-track-exploitation-astra.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md), [phase40/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase40/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-245"></a>
 

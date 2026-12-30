@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-162 registered results: Kernel-verified 19, Lean-supported paper proof 31, Paper proof 112. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+167 registered results: Kernel-verified 22, Lean-supported paper proof 21, Paper proof 124. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -246,7 +246,7 @@ When all roots of a monic integer polynomial after dyadic scaling are roots of u
 
 At binary cutoff N, rational formulas for ln 2 using real and Gaussian dyadic logarithms may vary with N. If the reduced parameter height is subexponential, the lower limit of the log reduced denominator divided by N after scaling by 2ᴺ is at least 5/12.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-42) · proof: [phase16/adaptive-logarithms.md](../../../notes/phase16/adaptive-logarithms.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-42) · proof: [phase16/adaptive-logarithms.md](../../../notes/phase16/adaptive-logarithms.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-45"></a>
 
@@ -686,7 +686,7 @@ In a family of base-4096 series for π² built using Broadhurst’s dilogarithm-
 
 A four-term dyadic logarithm identity for ln 2 with separate truncation cutoffs gives odd-denominator growth below 5/32 nats per precision bit and an upper limiting shifted 2-adic depth below 3/4 per bit.
 
-**Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-235) · proof: [phase40/w1-joint-log-rays-astra.md](../../../notes/phase40/w1-joint-log-rays-astra.md), [phase40/w1-joint-log-rays-sonnet.md](../../../notes/phase40/w1-joint-log-rays-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-235) · proof: [phase40/w1-joint-log-rays-astra.md](../../../notes/phase40/w1-joint-log-rays-astra.md), [phase40/w1-joint-log-rays-sonnet.md](../../../notes/phase40/w1-joint-log-rays-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r3-astra-log-part-klm-sonnet.md](../../../notes/phase40/reviews/r3-astra-log-part-klm-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-249"></a>
 
@@ -806,7 +806,7 @@ For the binary Taylor heads of ln 2 at shifts n and n+h, their scaled sum cannot
 
 The natural series for ln 2 in bases 2 and 3 each split into four infinite families. Each partition includes a Stoneham subsum, and the binary partition also has a separate normal subsum on smooth indices.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-306) · proof: [phase44/w1-finite-family-sol.md](../../../notes/phase44/w1-finite-family-sol.md), [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BC-26 L(1, χ\_{12}) = ln(2 + √3)/√3](../../constants/bc-26.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-306) · proof: [phase44/w1-finite-family-sol.md](../../../notes/phase44/w1-finite-family-sol.md), [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md), [BC-10 ln 3](../../constants/bc-10.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BC-26 L(1, χ\_{12}) = ln(2 + √3)/√3](../../constants/bc-26.md), [BF-06 Localized logarithms and polylogarithms](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-307"></a>
 
@@ -822,7 +822,7 @@ Concatenating pairs of complementary binary digits balances zeros and ones. All 
 
 Group the binary Taylor terms of the natural logarithm of two by their odd parts. With a fixed cap on layer offsets and aligned index ratio below 3, unweighted packets that clear factors of 3 from every layer exclude all sufficiently large prime seeds.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-308) · proof: [phase44/w1-finite-family-sol.md](../../../notes/phase44/w1-finite-family-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean), [phase45/s0-audit-phase44-sol.md](../../../notes/phase45/s0-audit-phase44-sol.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-308) · proof: [phase44/w1-finite-family-sol.md](../../../notes/phase44/w1-finite-family-sol.md), [phase44/r3-review-abc-w1-sonnet.md](../../../notes/phase44/r3-review-abc-w1-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean), [phase45/s0-audit-phase44-sol.md](../../../notes/phase45/s0-audit-phase44-sol.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-309"></a>
 
@@ -838,7 +838,7 @@ Any binary period of odd length T has ones frequency at least 1/(2T) away from o
 
 For each rational κ between 0 and 1/2, a constructed number has binary ones frequency 1/2−κ despite perfectly balanced limiting model means. The positive phase errors are below 1/(n+1), yet wraps occur with limiting frequency κ.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-311) · proof: [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/w1-arithmetic-balance-sol.md](../../../notes/phase44/w1-arithmetic-balance-sol.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-311) · proof: [phase44/w1-balance-families-sonnet.md](../../../notes/phase44/w1-balance-families-sonnet.md), [phase44/w1-arithmetic-balance-sol.md](../../../notes/phase44/w1-arithmetic-balance-sol.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
 
 <a id="gf-318"></a>
 
@@ -846,7 +846,7 @@ For each rational κ between 0 and 1/2, a constructed number has binary ones fre
 
 Along the protected prime-index approximations to ln 2 and L(1, χ₋₃), guarded windows in the actual binary expansions contain at least a positive constant times log₂ q distinct words with no complementary pair, where q is the reduced odd denominator.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-318) · proof: [phase44/w1-classical-intrinsic-sol.md](../../../notes/phase44/w1-classical-intrinsic-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-318) · proof: [phase44/w1-classical-intrinsic-sol.md](../../../notes/phase44/w1-classical-intrinsic-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-24 L(1, χ\_{−3}) = π/(3√3)](../../constants/bc-24.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-319"></a>
 
@@ -854,7 +854,7 @@ Along the protected prime-index approximations to ln 2 and L(1, χ₋₃), guard
 
 An odd-denominator Taylor calculation identifies binary digit changes of the natural logarithm of two at infinitely many shifts with bounded successive ratios. A finite replay certifies 1,044 of the 1,049 changes found by a longer Taylor prefix.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-319) · proof: [phase44/w1-classical-intrinsic-sol.md](../../../notes/phase44/w1-classical-intrinsic-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-319) · proof: [phase44/w1-classical-intrinsic-sol.md](../../../notes/phase44/w1-classical-intrinsic-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-320"></a>
 
@@ -886,7 +886,7 @@ A positive dyadic partition of the binary ln 2 series can close all packets with
 
 Partition the Taylor terms of ln 2 into finite groups whose sums have denominators supported on a fixed prime set containing 2. If every group meeting the first N terms closes by O(N log N), at least a constant times log log N groups are still open at each large cutoff.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-324) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-324) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-325"></a>
 
@@ -894,7 +894,7 @@ Partition the Taylor terms of ln 2 into finite groups whose sums have denominato
 
 A finite 17-atom packet in the binary logarithm series has native depth 2059 but its reduced denominator has binary depth 2058. The general construction realizes prescribed drops simultaneously across disjoint packets with any fixed positive even number of deepest atoms.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-325) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-301-325.md#gf-325) · proof: [phase44/w1-partitions-lambert-sol.md](../../../notes/phase44/w1-partitions-lambert-sol.md), [phase44/r4-review-defghj-sonnet.md](../../../notes/phase44/r4-review-defghj-sonnet.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-327"></a>
 
@@ -910,7 +910,7 @@ Divide the natural logarithm of (two plus √3) by √3. Its Taylor row of ratio
 
 Mark each binary Taylor head phase of ln 2 above 1−1/(n+1). Each maximal marked interval has one wrap sign and ends with carry 2 for positive sign or 1 for negative sign, so interval lengths give the exact duration of each sign.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-326-350.md#gf-347) · proof: [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/w1-abc-alternative-sonnet.md](../../../notes/phase45/w1-abc-alternative-sonnet.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r5-review-abc-w2-sol.md](../../../notes/phase45/r5-review-abc-w2-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-326-350.md#gf-347) · proof: [phase45/w1-ab-wrap-recurrence-sol.md](../../../notes/phase45/w1-ab-wrap-recurrence-sol.md), [phase45/w1-abc-alternative-sonnet.md](../../../notes/phase45/w1-abc-alternative-sonnet.md), [phase45/r1-review-abcde-sonnet.md](../../../notes/phase45/r1-review-abcde-sonnet.md), [phase45/r5-review-abc-w2-sol.md](../../../notes/phase45/r5-review-abc-w2-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean)
 
 <a id="gf-349"></a>
 
@@ -1303,3 +1303,43 @@ For every real quadratic irrational and every horizon N ≥ 3, polynomial-time W
 For every real quadratic irrational whose field has a norm minus-one unit (such as sqrt(2) and phi), polynomial-time mixed-trace bases achieve changing-base extreme discrepancy strictly above 3/4 for N ≥ 5 against a paired 3/4 ceiling.
 
 **Paper proof** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-715) · proof: [phase98/MixedTraces](../../../notes/phase98/MixedTraces/README.md), [reviews/phase98/E0-blind.md](../../../reviews/phase98/E0-blind.md), [reviews/phase98/E-review.md](../../../reviews/phase98/E-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-717"></a>
+
+### GF-717 · Unconditional Lean 4 strict half changing-base star discrepancy for every real quadratic irrational
+
+Lean 4 unconditionally proves that every real quadratic irrational and every horizon N ≥ 3 admit an integer base with star discrepancy strictly above 1/2, including zero-hypothesis √2 and φ theorems; fixed bases stay open.
+
+**Kernel-verified** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-717) · proof: [phase99/StrictHalf](../../../notes/phase99/StrictHalf/README.md), [reviews/phase99/A-review.md](../../../reviews/phase99/A-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-718"></a>
+
+### GF-718 · Qualitative Lean 4 monomial Weyl steering and unconditional norm-minus-one three-quarter mixed-trace discrepancy
+
+Lean 4 proves monomial Weyl steering for every irrational real and degree d ≥ 1, closing unconditional changing-base extreme discrepancy above 3/4 + 1/(8N) for norm-(-1) quadratic fields including √2 and φ from N = 5.
+
+**Kernel-verified** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-718) · proof: [phase99/ThreeQuartersLean](../../../notes/phase99/ThreeQuartersLean/README.md), [reviews/phase99/B-review.md](../../../reviews/phase99/B-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-719"></a>
+
+### GF-719 · Lean 4 conjugate-Laurent opposite-norm and norm-minus-two autocorrelation identities for √34 and √3
+
+Lean 4 verifies the conjugate-Laurent engine, opposite-norm denominator identities (√34), search-free quartic zero, norm-(-2) autocorrelation (√3), rational norm-(-1) exclusion for Q(√3), and unsteered/conditional-steered 3/4 bounds.
+
+**Kernel-verified** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-719) · proof: [phase99/OppositeNorms](../../../notes/phase99/OppositeNorms/README.md), [reviews/phase99/C-review.md](../../../reviews/phase99/C-review.md), [reviews/phase99/C-recheck.md](../../../reviews/phase99/C-recheck.md) · benchmark: [BC-02 √3](../../constants/bc-02.md)
+
+<a id="gf-720"></a>
+
+### GF-720 · Opposite-norm search-free quartic steering and norm-minus-two one-sided star discrepancy above three quarters
+
+A norm-(-1) unit is unnecessary: rational norm-(-1) fields admit search-free O(N⁴ log² N) steering for extreme discrepancy above 3/4 + 1/(8N) (√34), and rational norm-(-2) fields achieve star discrepancy above 3/4 + 3/(16N) (√3, √219).
+
+**Paper proof** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-720) · proof: [phase99/OppositeNorms](../../../notes/phase99/OppositeNorms/README.md), [reviews/phase99/C0-blind.md](../../../reviews/phase99/C0-blind.md), [reviews/phase99/C1-blind.md](../../../reviews/phase99/C1-blind.md), [reviews/phase99/C-review.md](../../../reviews/phase99/C-review.md), [reviews/phase99/C-recheck.md](../../../reviews/phase99/C-recheck.md) · benchmark: [BC-02 √3](../../constants/bc-02.md)
+
+<a id="gf-721"></a>
+
+### GF-721 · Classification of short quadratic trace autocorrelations, √7 local conic obstruction, and reciprocal four-term 3/4 ceiling
+
+Short conjugate autocorrelations require rational field norm −1 (two terms) or −2 (three contiguous zero-first-lag terms), excluding Q(√7) mod 7, while reciprocal four-term and extended paired/decoupled families stay capped at 3/4.
+
+**Paper proof** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-721) · proof: [phase99/TraceClassification](../../../notes/phase99/TraceClassification/README.md), [reviews/phase99/D0-blind.md](../../../reviews/phase99/D0-blind.md), [reviews/phase99/D-review.md](../../../reviews/phase99/D-review.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-02 √3](../../constants/bc-02.md)

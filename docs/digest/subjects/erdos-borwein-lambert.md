@@ -6,7 +6,7 @@
 
 Five related Lambert sums have a positive limiting frequency for every binary word, yet zeros win in all five. For the ordinary sum at 2 the zero share is about 50.7544%.
 
-97 registered results: Kernel-verified 5, Lean-supported paper proof 27, Paper proof 65. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+97 registered results: Kernel-verified 5, Lean-supported paper proof 13, Paper proof 79. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-51"></a>
 
@@ -150,7 +150,7 @@ For the shifts of divisor counts in the Erdős–Borwein series, each prime’s 
 
 In the Erdős–Borwein carry model, matching the independent comparison law through any depth up to 15 and respecting the discarded tail mean bound still permits a one-bit probability of at least 1/2. These constraints alone cannot certify a bias toward zero.
 
-**Lean-supported paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/cc-26-50.md#cc-49) · proof: [phase17/erdos-borwein-bias.md](../../../notes/phase17/erdos-borwein-bias.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/cc-26-50.md#cc-49) · proof: [phase17/erdos-borwein-bias.md](../../../notes/phase17/erdos-borwein-bias.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-58"></a>
 
@@ -206,7 +206,7 @@ For the Erdős–Borwein series at base 2 raised to 1000 translated by 3⁻⁷, 
 
 The binary Kempner number is badly approximable and has discrepancy tending to 1. Bounded continued-fraction coefficients therefore cannot rule out asymptotic discrepancy 1 in base 2.
 
-**Lean-supported paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-26-50.md#gf-28) · proof: [phase22/classical-targets-and-recon.md](../../../notes/phase22/classical-targets-and-recon.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-21 Continued-fraction constant \[0; 1, 2, 3, …\]](../../constants/bc-21.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BC-42 Reciprocal Fibonacci constant ψ](../../constants/bc-42.md), [BC-44 Cahen's constant](../../constants/bc-44.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 22](../phases.md#phase-22) · [statement, scope and proofs](../id/gf-26-50.md#gf-28) · proof: [phase22/classical-targets-and-recon.md](../../../notes/phase22/classical-targets-and-recon.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-21 Continued-fraction constant \[0; 1, 2, 3, …\]](../../constants/bc-21.md), [BC-22 Apéry's constant ζ(3)](../../constants/bc-22.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BC-42 Reciprocal Fibonacci constant ψ](../../constants/bc-42.md), [BC-44 Cahen's constant](../../constants/bc-44.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-35"></a>
 
@@ -214,7 +214,7 @@ The binary Kempner number is badly approximable and has discrepancy tending to 1
 
 The signed binary-power expansion of the sum of 1/(2ⁿ+1) over positive n has coefficients whose products at odd separations are nonpositive. The product of any four consecutive coefficients is zero.
 
-**Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-35) · proof: [phase23/classical-correlations-and-log2.md](../../../notes/phase23/classical-correlations-and-log2.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-35) · proof: [phase23/classical-correlations-and-log2.md](../../../notes/phase23/classical-correlations-and-log2.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-36"></a>
 
@@ -222,7 +222,7 @@ The signed binary-power expansion of the sum of 1/(2ⁿ+1) over positive n has c
 
 For B = 2ᵏ with k ≥ 3, the sum of 1/(Bⁿ−1) over positive n has upper binary 1-frequency at most 29/(20k), below 1/2. It also fails simple normality in every power-of-two base.
 
-**Lean-supported paper proof** · [Phase 24](../phases.md#phase-24) · [statement, scope and proofs](../id/gf-26-50.md#gf-36) · proof: [phase24/dense-digit-mass-and-lambert.md](../../../notes/phase24/dense-digit-mass-and-lambert.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 24](../phases.md#phase-24) · [statement, scope and proofs](../id/gf-26-50.md#gf-36) · proof: [phase24/dense-digit-mass-and-lambert.md](../../../notes/phase24/dense-digit-mass-and-lambert.md) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-41"></a>
 
@@ -326,7 +326,7 @@ For any binary normal number, adding or subtracting the Lambert sum in base 2 to
 
 In the binary expansion of the sum of 1/(4ⁿ−1), the words 01 and 10 each have lower frequency at least 2 to the minus 17, so upper discrepancy is below 1. The arithmetic estimates are written proofs; simple normality is open.
 
-**Lean-supported paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-106) · proof: [phase31/lambert-reciprocal.md](../../../notes/phase31/lambert-reciprocal.md), [phase31/reviews/ordinary-e4.md](../../../notes/phase31/reviews/ordinary-e4.md), [phase31/reviews/ordinary-e4-constants.md](../../../notes/phase31/reviews/ordinary-e4-constants.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 31](../phases.md#phase-31) · [statement, scope and proofs](../id/gf-101-125.md#gf-106) · proof: [phase31/lambert-reciprocal.md](../../../notes/phase31/lambert-reciprocal.md), [phase31/reviews/ordinary-e4.md](../../../notes/phase31/reviews/ordinary-e4.md), [phase31/reviews/ordinary-e4-constants.md](../../../notes/phase31/reviews/ordinary-e4-constants.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-107"></a>
 
@@ -342,7 +342,7 @@ For B = 2ᵏ and the sum of 1/(Bⁿ−1) over positive n with k ≥ L+1, the bin
 
 In the binary expansion of the sum of 1/(4ⁿ−1), each of the words 01 and 10 has lower frequency at least 1/2000, so the upper discrepancy is at most 999/1000. Sieve estimates are written proofs; simple normality is open.
 
-**Lean-supported paper proof** · [Phase 32](../phases.md#phase-32) · [statement, scope and proofs](../id/gf-101-125.md#gf-113) · proof: [phase32/lambert-power-radices.md § ordinary e4](../../../notes/phase32/lambert-power-radices.md#ordinary-e4) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 32](../phases.md#phase-32) · [statement, scope and proofs](../id/gf-101-125.md#gf-113) · proof: [phase32/lambert-power-radices.md § ordinary e4](../../../notes/phase32/lambert-power-radices.md#ordinary-e4) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-114"></a>
 
@@ -364,9 +364,9 @@ In the binary expansion of the sum of 1/(8ⁿ+1), the midpoints 3/8 and 5/8 each
 
 ### GF-116 · Fixed all-prefix binary digit deficit for squarefree-index E*(4)
 
-The sum of 1/(4ⁿ−1) over squarefree n has upper frequency of binary ones strictly below one half, so it is not simply normal in base two. The sieve argument is written; a finite carry inequality is checked in Lean.
+The sum of 1/(4ⁿ−1) over squarefree n has upper frequency of binary ones strictly below one half, so it is not simply normal in base two. The sieve argument is written, with a Lean finite carry core.
 
-**Lean-supported paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-116) · proof: [phase33/e-star.md](../../../notes/phase33/e-star.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-116) · proof: [phase33/e-star.md](../../../notes/phase33/e-star.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-117"></a>
 
@@ -374,15 +374,15 @@ The sum of 1/(4ⁿ−1) over squarefree n has upper frequency of binary ones str
 
 Positive proportions of indices can be grouped into disjoint tuples with a common value of kn − ω(n), where ω counts distinct prime factors. Hence the sum of 3 to the ω(n) over 3 to the n has ternary digit mean bounded below one, so it is not simply normal.
 
-**Lean-supported paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-117) · proof: [phase33/e-star.md](../../../notes/phase33/e-star.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-117) · proof: [phase33/e-star.md](../../../notes/phase33/e-star.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-118"></a>
 
 ### GF-118 · Charged run lengths sharpen binary discrepancy of ordinary E(4)
 
-The upper binary discrepancy of the sum of 1/(4ⁿ−1) over positive n is at most 0.9945. Lean checks one orbit inequality; the sieve inputs are written proofs using a certified coefficient bound, and simple normality remains open.
+The upper binary discrepancy of the sum of 1/(4ⁿ−1) over positive n is at most 0.9945. A Lean core gives one orbit inequality; the sieve inputs are written proofs using a certified coefficient bound, and simple normality remains open.
 
-**Lean-supported paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-118) · proof: [phase33/ordinary-lambert.md § a sharper binary bound for e4](../../../notes/phase33/ordinary-lambert.md#a-sharper-binary-bound-for-e4) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 33](../phases.md#phase-33) · [statement, scope and proofs](../id/gf-101-125.md#gf-118) · proof: [phase33/ordinary-lambert.md § a sharper binary bound for e4](../../../notes/phase33/ordinary-lambert.md#a-sharper-binary-bound-for-e4) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-119"></a>
 
@@ -438,7 +438,7 @@ Write ω(n) for the number of distinct prime factors of n. For k≥1, the sum of
 
 Using a reconstruction of an unrefereed claim, every fixed power-of-two word has positive lower frequency in the ordinary, signed and odd-index dyadic Lambert sums at each fixed stretch k≥1, uniformly on late windows Nᵃ≤H≤N for fixed a above 7/12 and at most 1.
 
-**Lean-supported paper proof** · [Phase 34](../phases.md#phase-34) · [statement, scope and proofs](../id/gf-126-150.md#gf-134) · proof: [phase34/marked-lambert.md](../../../notes/phase34/marked-lambert.md), [phase34/spacer-and-carry.md § word frequencies on aligned windows](../../../notes/phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 34](../phases.md#phase-34) · [statement, scope and proofs](../id/gf-126-150.md#gf-134) · proof: [phase34/marked-lambert.md](../../../notes/phase34/marked-lambert.md), [phase34/spacer-and-carry.md § word frequencies on aligned windows](../../../notes/phase34/spacer-and-carry.md#word-frequencies-on-aligned-windows) · benchmark: [BC-37 Erdős–Borwein constant E](../../constants/bc-37.md), [BC-38 Odd Erdős–Borwein constant E\_odd](../../constants/bc-38.md), [BC-39 Plus Erdős–Borwein constant E\_+](../../constants/bc-39.md), [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-135"></a>
 
@@ -614,7 +614,7 @@ The ordinary Lambert sum of 1/(4ⁿ−1) has upper binary interval discrepancy a
 
 For the squarefree-index sum of 1/(2ⁿ−1), upper binary interval discrepancy is at most 1−0.000019180188607. Each of 01 and 10 has lower prefix frequency at least 0.000000508024705.
 
-**Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-222) · proof: [phase39/w3-lambert-exploitation-sol.md](../../../notes/phase39/w3-lambert-exploitation-sol.md), [phase39/w1-critical-squarefree-sol.md](../../../notes/phase39/w1-critical-squarefree-sol.md), [phase39/w1-squarefree-closure-sonnet.md](../../../notes/phase39/w1-squarefree-closure-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r2-sol-lambert-sonnet.md](../../../notes/phase39/reviews/r2-sol-lambert-sonnet.md), [phase39/reviews/r5-w3-lambert-sonnet.md](../../../notes/phase39/reviews/r5-w3-lambert-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-222) · proof: [phase39/w3-lambert-exploitation-sol.md](../../../notes/phase39/w3-lambert-exploitation-sol.md), [phase39/w1-critical-squarefree-sol.md](../../../notes/phase39/w1-critical-squarefree-sol.md), [phase39/w1-squarefree-closure-sonnet.md](../../../notes/phase39/w1-squarefree-closure-sonnet.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase39/reviews/r1-sonnet-tracks-sol.md), [phase39/reviews/r2-sol-lambert-sonnet.md](../../../notes/phase39/reviews/r2-sol-lambert-sonnet.md), [phase39/reviews/r5-w3-lambert-sonnet.md](../../../notes/phase39/reviews/r5-w3-lambert-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-223"></a>
 
@@ -630,7 +630,7 @@ The Lambert sums of 1/(4ⁿ−1), 1/(8ⁿ−1) and 1/(16ⁿ−1) have upper bina
 
 The sum of 1/(8ⁿ+1) is simply nonnormal in every base 2ˡ with integer l ≥ 5. More generally the sum of 1/(Bⁿ+1) with B = 2ᵏ is simply nonnormal in binary for every integer k ≥ 16.
 
-**Lean-supported paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-224) · proof: [phase39/w3-lambert-exploitation-sol.md](../../../notes/phase39/w3-lambert-exploitation-sol.md), [phase39/w1-signed-lambert-sol.md](../../../notes/phase39/w1-signed-lambert-sol.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r2-sol-lambert-sonnet.md](../../../notes/phase39/reviews/r2-sol-lambert-sonnet.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md), [phase39/reviews/r5-w3-lambert-sonnet.md](../../../notes/phase39/reviews/r5-w3-lambert-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 39](../phases.md#phase-39) · [statement, scope and proofs](../id/gf-201-225.md#gf-224) · proof: [phase39/w3-lambert-exploitation-sol.md](../../../notes/phase39/w3-lambert-exploitation-sol.md), [phase39/w1-signed-lambert-sol.md](../../../notes/phase39/w1-signed-lambert-sol.md), [phase39/formal-phase39.md](../../../notes/phase39/formal-phase39.md), [phase39/reviews/r2-sol-lambert-sonnet.md](../../../notes/phase39/reviews/r2-sol-lambert-sonnet.md), [phase39/reviews/r4-lean-utility-sonnet.md](../../../notes/phase39/reviews/r4-lean-utility-sonnet.md), [phase39/reviews/r5-w3-lambert-sonnet.md](../../../notes/phase39/reviews/r5-w3-lambert-sonnet.md) · benchmark: [BF-18 Erdős–Borwein-type divisor series](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-228"></a>
 
@@ -646,7 +646,7 @@ The squarefree-index sum of 1/(2ⁿ−1) has upper binary interval discrepancy a
 
 Among stationary integer column-load models meeting the tested squarefree Lambert constraints, explicit examples have mean carry below, equal to and above 1/2. These constraints alone leave the mean carry of the actual series undecided.
 
-**Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-229) · proof: [phase40/w1-critical-squarefree-sonnet.md](../../../notes/phase40/w1-critical-squarefree-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-229) · proof: [phase40/w1-critical-squarefree-sonnet.md](../../../notes/phase40/w1-critical-squarefree-sonnet.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r1-sonnet-tracks-sol.md](../../../notes/phase40/reviews/r1-sonnet-tracks-sol.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-230"></a>
 
@@ -662,7 +662,7 @@ For the sums of the reciprocals of (Bⁿ minus one) over positive n with B = 4, 
 
 Every limiting base-16 prefix digit distribution of the sum of 1/(8ⁿ+1) has total variation distance from uniform greater than 0.009026563. The sum is simply nonnormal in every base 2ˡ with integer l ≥ 4.
 
-**Lean-supported paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-231) · proof: [phase40/w1-signed-lambert-astra.md](../../../notes/phase40/w1-signed-lambert-astra.md), [phase40/w3-cross-track-exploitation-astra.md](../../../notes/phase40/w3-cross-track-exploitation-astra.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r2-astra-lambert-euler-sonnet.md](../../../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md), [phase40/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase40/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 40](../phases.md#phase-40) · [statement, scope and proofs](../id/gf-226-250.md#gf-231) · proof: [phase40/w1-signed-lambert-astra.md](../../../notes/phase40/w1-signed-lambert-astra.md), [phase40/w3-cross-track-exploitation-astra.md](../../../notes/phase40/w3-cross-track-exploitation-astra.md), [phase40/formal-phase40.md](../../../notes/phase40/formal-phase40.md), [phase40/reviews/r2-astra-lambert-euler-sonnet.md](../../../notes/phase40/reviews/r2-astra-lambert-euler-sonnet.md), [phase40/reviews/r4-lean-utility-sonnet.md](../../../notes/phase40/reviews/r4-lean-utility-sonnet.md), [phase40/reviews/r5-w3-exploitation-sonnet.md](../../../notes/phase40/reviews/r5-w3-exploitation-sonnet.md) · benchmark: [BF-26 Dense arithmetic Lambert series in power-of-two and aligned bases](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-252"></a>
 

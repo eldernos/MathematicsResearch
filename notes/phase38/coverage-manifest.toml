@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1020
+total = 1026
 count_representation_synthesis = 253
-count_transfer_tool = 229
-count_cancellation_rationalization = 72
-count_limitation = 156
-count_target_constant = 305
+count_transfer_tool = 230
+count_cancellation_rationalization = 73
+count_limitation = 157
+count_target_constant = 308
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5117,3 +5117,32 @@ reason = "Polynomial-time mixed-norm O(N^2 log N)-bit quadratic trace bases achi
 id = "GF-716"
 category = "limitation"
 reason = "Seven-formulation bounded complexity classification of height-capped two-gap changing-base search reconciling Mahaney and Megiddo-Papadimitriou with a golden-ratio high-shell Lucas solver (general completion and P vs. NP open)."
+[[entry]]
+id = "GF-717"
+category = "target_constant"
+reason = "Kernel-verified unconditional strict half changing-base star discrepancy for every real quadratic irrational (Phase99StrictHalf)"
+
+[[entry]]
+id = "GF-718"
+category = "target_constant"
+reason = "Kernel-verified qualitative monomial Weyl steering and unconditional norm-(-1) strict 3/4 mixed-trace discrepancy (Phase99WeylSteering, Phase99MixedTraces)"
+
+[[entry]]
+id = "GF-719"
+category = "cancellation_rationalization"
+reason = "Kernel-verified conjugate-Laurent opposite-norm (sqrt(34)) and norm-(-2) autocorrelation (sqrt(3)) algebraic identities and discrepancy bounds"
+
+[[entry]]
+id = "GF-720"
+category = "target_constant"
+reason = "Search-free quartic steering for rational norm-(-1) fields and one-sided star discrepancy > 3/4 for rational norm-(-2) quadratic fields"
+
+[[entry]]
+id = "GF-721"
+category = "limitation"
+reason = "Short quadratic trace autocorrelation classification, Q(sqrt(7)) mod-7 conic obstruction, and reciprocal four-term positive even-moment 3/4 ceiling (BA-383)"
+
+[[entry]]
+id = "GF-722"
+category = "transfer_tool"
+reason = "Kernel-verified printed-core BaseRange and OrderCost closures (countable lists, concrete literal machine, bit caps, repeated trials) and 37-headline owner replay"

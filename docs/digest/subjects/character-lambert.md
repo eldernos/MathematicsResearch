@@ -6,7 +6,7 @@
 
 A binary series can contain every word in long moving windows while the frequency of zero tends to one. The rare words have a measurable order of growth.
 
-11 registered results: Lean-supported paper proof 7, Paper proof 4. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+11 registered results: Lean-supported paper proof 3, Paper proof 8. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-46"></a>
 
@@ -14,7 +14,7 @@ A binary series can contain every word in long moving windows while the frequenc
 
 For any nonprincipal real Dirichlet character χ, sum χ(m)/(2ᵐ−1) over positive m. Every fixed binary word containing a one occurs on the order of N/√log N times in the first N bits, so all words occur although ones have limiting frequency zero.
 
-**Lean-supported paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-46) · proof: [phase16/weighted-lambert.md](../../../notes/phase16/weighted-lambert.md) · benchmark: [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 16](../phases.md#phase-16) · [statement, scope and proofs](../id/cc-26-50.md#cc-46) · proof: [phase16/weighted-lambert.md](../../../notes/phase16/weighted-lambert.md) · benchmark: [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="cc-48"></a>
 
@@ -22,7 +22,7 @@ For any nonprincipal real Dirichlet character χ, sum χ(m)/(2ᵐ−1) over posi
 
 For every odd Dirichlet character χ, including imprimitive ones, the sum of χ(m)/(2ᵐ−1) over positive m is transcendental.
 
-**Lean-supported paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/cc-26-50.md#cc-48) · proof: [phase17/multiplicative-lambert.md](../../../notes/phase17/multiplicative-lambert.md) · benchmark: [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 17](../phases.md#phase-17) · [statement, scope and proofs](../id/cc-26-50.md#cc-48) · proof: [phase17/multiplicative-lambert.md](../../../notes/phase17/multiplicative-lambert.md) · benchmark: [BC-34 Squared theta value Θ\_3(1/2)²](../../constants/bc-34.md), [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BC-41 Multiplicative Lambert series L\_{χ\_{−3}}(2)](../../constants/bc-41.md), [BF-15 Multiplicative Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-13"></a>
 
@@ -30,7 +30,7 @@ For every odd Dirichlet character χ, including imprimitive ones, the sum of χ(
 
 A base-b integer series has discrepancy tending to 1 if its cumulative absolute coefficient mass grows at most polynomially and the number of nonzero coefficients through X is o(X/log X).
 
-**Lean-supported paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-13) · proof: [phase21/character-q-digamma.md](../../../notes/phase21/character-q-digamma.md) · benchmark: [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 21](../phases.md#phase-21) · [statement, scope and proofs](../id/gf-01-25.md#gf-13) · proof: [phase21/character-q-digamma.md](../../../notes/phase21/character-q-digamma.md) · benchmark: [BC-40 Multiplicative Lambert series L\_{χ\_4}(2)](../../constants/bc-40.md), [BF-16 Even-order character Lambert series and q-digamma reflections](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-48"></a>
 
@@ -78,7 +78,7 @@ Take the divisor sums of a nonprincipal Dirichlet character and apply any nonzer
 
 For cubic characters modulo 7, 9 and 13, the real-part Lambert series fails simple normality in its construction base 2ᵏ for k ≥ 4, and the imaginary-part integer projection does so for k ≥ 3. Both have positive lower discrepancy there.
 
-**Lean-supported paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-31) · proof: [phase23/dense-characters-and-nonfundamental-forms.md](../../../notes/phase23/dense-characters-and-nonfundamental-forms.md) · benchmark: [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+**Paper proof** · [Phase 23](../phases.md#phase-23) · [statement, scope and proofs](../id/gf-26-50.md#gf-31) · proof: [phase23/dense-characters-and-nonfundamental-forms.md](../../../notes/phase23/dense-characters-and-nonfundamental-forms.md) · benchmark: [BF-11 Binary quadratic-form theta values](../../benchmarks/progress.md#arithmetic-families-bf-01-), [BF-17 Odd-order character Lambert series](../../benchmarks/progress.md#arithmetic-families-bf-01-)
 
 <a id="gf-56"></a>
 

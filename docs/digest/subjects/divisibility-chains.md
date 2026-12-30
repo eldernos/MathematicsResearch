@@ -6,7 +6,7 @@
 
 The sum of the reciprocals of the Fermat numbers contains every binary word, but its limiting proportion of ones is about 46.299%. Its discrepancy is about 0.211807.
 
-20 registered results: Kernel-verified 3, Lean-supported paper proof 6, Paper proof 9, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+20 registered results: Kernel-verified 3, Lean-supported paper proof 4, Paper proof 11, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-55"></a>
 
@@ -38,7 +38,7 @@ In base b ≥ 2, sum the reciprocals of b raised to aⱼ minus 1 along strictly 
 
 Sum 1/(b raised to aⱼ minus 1) in base b ≥ 2 along strictly increasing integer periods starting at 2 or greater, each dividing the next. All limiting word frequencies are computable with access to the chain, and extreme discrepancy converges strictly between zero and one.
 
-**Lean-supported paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-385) · proof: [phase45/w1-hj-phases-chains-sol.md](../../../notes/phase45/w1-hj-phases-chains-sol.md), [phase45/w1-p-manuscripts-priority-sonnet.md](../../../notes/phase45/w1-p-manuscripts-priority-sonnet.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r6-review-p-manuscripts-sol.md](../../../notes/phase45/r6-review-p-manuscripts-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [papers/candidate-l-divisibility-chain-v2/paper.tex](../../../papers/candidate-l-divisibility-chain-v2/paper.tex), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean), [phase46/s0-audit-phase45-sol.md](../../../notes/phase46/s0-audit-phase45-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [NormalityChecker/DigitRecurrenceConsolidation.lean § L581](../../../NormalityChecker/DigitRecurrenceConsolidation.lean#L581)
+**Paper proof** · [Phase 45](../phases-2.md#phase-45) · [statement, scope and proofs](../id/gf-376-400.md#gf-385) · proof: [phase45/w1-hj-phases-chains-sol.md](../../../notes/phase45/w1-hj-phases-chains-sol.md), [phase45/w1-p-manuscripts-priority-sonnet.md](../../../notes/phase45/w1-p-manuscripts-priority-sonnet.md), [phase45/r2-review-ofghjw1-sonnet.md](../../../notes/phase45/r2-review-ofghjw1-sonnet.md), [phase45/r6-review-p-manuscripts-sol.md](../../../notes/phase45/r6-review-p-manuscripts-sol.md), [phase45/r9-review-lean-sonnet.md](../../../notes/phase45/r9-review-lean-sonnet.md), [papers/candidate-l-divisibility-chain-v2/paper.tex](../../../papers/candidate-l-divisibility-chain-v2/paper.tex), [NormalityChecker/DiscoveryIntegration.lean](../../../NormalityChecker/DiscoveryIntegration.lean), [phase46/s0-audit-phase45-sol.md](../../../notes/phase46/s0-audit-phase45-sol.md), [phase46/r3-review-fgos0-sonnet.md](../../../notes/phase46/r3-review-fgos0-sonnet.md), [phase46/r5-review-lean-sonnet.md](../../../notes/phase46/r5-review-lean-sonnet.md), [NormalityChecker/DigitRecurrenceConsolidation.lean § L581](../../../NormalityChecker/DigitRecurrenceConsolidation.lean#L581)
 
 <a id="gf-387"></a>
 
@@ -78,7 +78,7 @@ For a digit series built by repeating prefix blocks and incrementing the last co
 
 Sum 1/(b raised to aⱼ minus 1) over a chain starting at a₁ ≥ 2 in which each term is an integer multiple at least twice the preceding one. In base b the sum has exact limiting word frequencies and fails normality.
 
-**Lean-supported paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-342) · proof: [phase44/w1-wildcard-sonnet.md](../../../notes/phase44/w1-wildcard-sonnet.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
+**Paper proof** · [Phase 44](../phases-2.md#phase-44) · [statement, scope and proofs](../id/gf-326-350.md#gf-342) · proof: [phase44/w1-wildcard-sonnet.md](../../../notes/phase44/w1-wildcard-sonnet.md), [phase44/r5-review-sonnet-tracks-sol.md](../../../notes/phase44/r5-review-sonnet-tracks-sol.md), [phase44/r7-review-lean-sonnet.md](../../../notes/phase44/r7-review-lean-sonnet.md), [NormalityChecker/ArithmeticBalance.lean](../../../NormalityChecker/ArithmeticBalance.lean)
 
 <a id="gf-343"></a>
 

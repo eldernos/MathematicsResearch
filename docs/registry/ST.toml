@@ -497,7 +497,7 @@ blurb = "A rational sum of Stoneham products on powers of base b and one odd pri
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["every-prefix"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *x* be a rational linear combination as in ST-04 with a unique nonzero monomial of largest degree *d* ≥ 1. In particular *x* may be any degree-*d* polynomial in α<sub>*b*,*p*ᵉ</sub> for an odd prime *p* ∤ *b*. There is a computable constant *C* depending on the fixed data such that for every *N* ≥ 2 the base-*b* interval discrepancy satisfies
 
@@ -667,7 +667,7 @@ blurb = "For the parameter-two Stoneham number in any odd base, all rational pol
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). For every rational polynomial *P* of degree 3 through 15, *P*(α) is normal in base *b*. The powers with exponents 3 through 15 together with either α or α² have jointly uniformly distributed base-*b* shifts.
 '''
@@ -780,7 +780,7 @@ blurb = "For coprime integers b ≥ 2 and c ≥ 3, a rational polynomial of degr
 topic = "stoneham"
 group = "stoneham"
 quantifiers = ["every-prefix"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *b*, *c* ≥ 2 be coprime, let α = α(*b*, *c*) be the positive-index Stoneham number and let *P* be a rational polynomial of degree *d* ≥ 1. If *c* > 2, then for every *N* ≥ 2 the extreme interval discrepancy in base *b* satisfies
 
@@ -837,7 +837,7 @@ blurb = "For the parameter-two Stoneham number α in an odd base b ≥ 3, an int
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = []
-status = "lean+paper"
+status = "paper"
 statement = '''
 For the shifted parameter-two quadratic *X*² − 2*X* at odd radix *b* ≥ 3 with λ = −Log *b* ∈ 4ℤ₂ and *s* = *v*₂(*b*² − 1) − 1, the 2-adic intercept *C*(λ) and parameter κ₀(λ) = −*C*(λ)/λ satisfy the exact base-change functional equations *C*(2λ) − 2*C*(λ) = 2λ + 1 − *e*<sup>2λ</sup> and κ₀(2λ) − κ₀(λ) = (*e*<sup>2λ</sup> − 1 − 2λ)/(2λ). Both functions are transcendental over ℂ(λ, *e*<sup>λ/2ᵐ</sup> : *m* ≥ 0). The map λ ↦ κ₀(λ) is a bijective isometry of 4ℤ₂ onto −1 + 4ℤ₂ with derivative 1 + *O*(2<sup>*s*+2</sup>).
 
@@ -862,7 +862,7 @@ blurb = "In any odd base b ≥ 3, all rational polynomial images of the paramete
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *b* ≥ 3 be odd and let α = α(*b*, 2). The leading upper-set mass *M*<sub>*d*</sub>(*t*) is an ordinary integer for every real *t*, depends on [1, 2) only on *t* truncated after its *d*-th binary one, and is computed by a *d*(*d* + 1)/2-state digit automaton. For every degree 3 ≤ *d* ≤ 120, *M*<sub>*d*</sub>(*t*) ≠ 0 on all of [1, 2), with exact minimal certification precision *L*<sub>*d*</sub> = 1 + max<sub>*t*</sub> *v*₂(*M*<sub>*d*</sub>(*t*)).
 
@@ -888,7 +888,7 @@ blurb = "For the binary Stoneham product with parameters 3 and 5, upper limiting
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 For *x* = α(2, 3) α(2, 5), the binary extreme interval discrepancy satisfies
 
@@ -918,7 +918,7 @@ blurb = "For the parameter-two Stoneham number in every odd base, rational polyn
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["limit-law"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 Let *b* ≥ 3 be odd and α = α(*b*, 2). For every degree *d* ≥ 1, the minimum orbit order *F*(*d*) = min {Φ(*c*) : |*c*| = *d*, *K*(*c*) < 2} equals *G*(*d*) = Σ<sub>*k*=1..*d*</sub> ⌊log₂ *k*⌋, attained by exactly two multisets when *d* + 1 is not a power of two and one when it is. Consequently the minimum 2-adic valuation of the leading mass *M*<sub>*d*</sub>(*t*) on [1, 2) is *v*₂(*d*!) + *G*(*d*), attained on the explicit interval *J*<sub>*d*</sub>, where *M*<sub>*d*</sub> never vanishes. Here 2<sup>*r*</sup> − 1 ≤ *d* ≤ 2<sup>*r*+1</sup> − 2, and *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2) when *d* = 2<sup>*r*</sup> − 1, otherwise *J*<sub>*d*</sub> = [2 − 2<sup>1−*r*</sup>, 2 − 2<sup>−*r*</sup>); in both cases its length is at least 2<sup>−*r*</sup>.
 
@@ -971,7 +971,7 @@ blurb = "For the binary Stoneham product with parameters 3 and 5, its upper limi
 topic = "stoneham"
 group = "stoneham-products"
 quantifiers = ["eventually"]
-status = "lean+paper"
+status = "paper"
 statement = '''
 For a mixed-prime Stoneham product *x* = α(*B*, *p*) α(*B*, *q*) with distinct odd primes *p* < *q* not dividing *B*, the upper discrepancy *D*⁺(*x*) equals max<sub>*w* ∈ 𝒲</sub> Δ(σ(*w*)) over subsequential rational-cycle mixtures σ(*w*) = (1 − Σ *w*<sub>*c*</sub>)λ + Σ *w*<sub>*c*</sub> ν<sub>*c*</sub>. For *x* = α(2, 3) α(2, 5), every nonrectangular 3-adic and 5-adic root ζ<sub>*p*,*a*,*d*</sub> is non-integral (by Eisenstein linear independence), and
 ```math
