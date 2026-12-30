@@ -22,13 +22,14 @@ MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
-MANIFEST_SHA = "87e137daa62cef9369a5d1fff997fc4a1893c6791b0df264c4ee24b15c10ee53"
-CONSUMER_SHA = "43ac6fd0b525afc245bd5287fe12ff2cf3b5fe9d8c56ba57b0c1d94a5ed2c316"
+MANIFEST_SHA = "ead76eadd465325da56b45ba343b559d05a9f03a02b1d6f511fdaa17dbccd991"
+CONSUMER_SHA = "5a1ed1ce16fcc4d6b457584ab81edb680c66e45bfe40aadb7fa7943070df1829"
 HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 49)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
 PREMISES = {"H-24": "steer", "H-25": "steer", "H-29": "steer", "X-01": "SchanuelStatement"}
 STATEMENT = re.compile(r'^replay "([^"]+)" (\S+) :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
-DEFINITION = re.compile(r'^compare_definition "([^"]+)" :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
+DEFINITION = re.compile(r'^compare_(definition|proof) "([^"]+)" :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
+SCOPE = "Selected formal claims only"
 
 
 def require(ok, message):
@@ -87,8 +88,9 @@ def validate_statements(doc, source):
             require(re.search(rf"\b{PREMISES[id]}\b", formula), f"missing conditional premise for {id}")
         row["formula"] = textwrap.dedent(formula.strip("\n")).strip()
     doc["definition_checks"] = [
-        {"id": id, "formula": textwrap.dedent(formula.strip("\n")).strip(), "status": "unchecked"}
-        for id, formula in DEFINITION.findall(source)
+        {"id": id, "formula": textwrap.dedent(formula.strip("\n")).strip(), "status": "unchecked",
+         "method": "definitional equality" if kind == "definition" else "checked proof"}
+        for kind, id, formula in DEFINITION.findall(source)
     ]
     require(doc["definition_checks"], "missing shared definition comparisons")
 
@@ -96,6 +98,8 @@ def validate_statements(doc, source):
 def validate_article_claims(doc):
     article = doc["article_claims"]
     require(article["unique_declarations"] == len(claims(doc)) and
+            article["same_proposition"] == {"H-37": "H-36"} and
+            article["distinct_propositions"] == len(claims(doc)) - len(article["same_proposition"]) and
             article["headlines"] == len(doc["headlines"]) and
             article["explicit_controls"] == CONTROL_IDS, "article map totals or controls mismatch")
     topics = set()
@@ -133,7 +137,7 @@ def record_output(report, output, work):
     require(definitions == [d["id"] for d in report["definition_checks"]] and
             len(definitions) == len(set(definitions)), "shared definition comparisons differ from consumer")
     for definition in report["definition_checks"]:
-        definition["status"] = "PASS (definitional equality)"
+        definition["status"] = f"PASS ({definition['method']})"
     require(len(rows) == len(claims(report)), "missing or extra claim output")
     for h, row in zip(claims(report), rows, strict=True):
         require(all(h[k] == row[k] for k in ("id", "lean_declaration")), "claim order or target mismatch")
@@ -219,12 +223,17 @@ run_cmd OwnerReplay.audit "fixture" `tainted
         "steering-horizon": in_claim("H-38", "5 ≤ N → ", ""),
         "norm-sign": in_claim("H-39", "= -(d ^ 2)", "= d ^ 2"),
         "one-sided-vs-circular": in_claim("H-36", "radixDiscrepancy", "starDiscrepancy"),
-        "num-vs-bit-cap": in_claim("H-44", "b ≤ 2 ^ (24 * N * (Nat.clog 2 (N + 1) + 1))",
-                                  "bitLen b ≤ 24 * N * (Nat.clog 2 (N + 1) + 1)"),
     }
     for name, variant in variants.items():
         reject_lean(name, variant, "Unauthorized axiom fake_ax" if name == "axiom" else "Type mismatch")
         print(f"REJECTED {name}", flush=True)
+
+    name = "num-vs-bit-cap"
+    exponent = "24 * N * (Nat.clog 2 (N + 1) + 1)"
+    cap = f"b ≤ 2 ^ ({exponent})"
+    reject_lean(name, in_claim("H-44", cap, f"bitLen b ≤ {exponent}"), check="bit-length")
+    reject_lean(name, in_claim("H-44", cap, f"b ≤ {exponent}"), check="exponent-as-base")
+    print(f"REJECTED {name}", flush=True)
 
     def read_manifest():
         return json.loads((work / MANIFEST).read_bytes())
@@ -299,6 +308,10 @@ def verify(report, out, tmp, fixtures):
     else:
         meta["dependencies"] = "Cold dependencies prepared with lake exe cache get"
         run_logged(["lake", "exe", "cache", "get"], work, out / "cache.log")
+        # A cache tool may create root build artifacts. Keep only dependency products.
+        build_dir = work / ".lake/build"
+        if build_dir.exists():
+            build_dir.rename(tmp / "cache-build")
     packages = json.loads((work / "lake-manifest.json").read_bytes())["packages"]
     meta["packages"] = {}
     for package in packages:
@@ -343,14 +356,20 @@ def publish(report, out):
     article = report["article_claims"]
     modules = report.get("kernel_seconds", {})
     audited = report.get("axiom_audit")
+    passed = [h["id"] for h in claims(report) if h["status"] == "PASS"]
+    propositions = {article["same_proposition"].get(id, id) for id in passed}
+    negatives = (f"{len(report['negative_fixtures'])} rejected negative control groups"
+                 if meta["run_negative_fixtures"] else "negative controls skipped")
     report["summary"] = {
-        "passed_propositions": sum(h["status"] == "PASS" for h in claims(report)),
+        "scope": SCOPE,
+        "passed_declarations": len(passed),
+        "passed_propositions": len(propositions),
         "project_modules_replayed": len(modules),
         "negative_controls_rejected": len(report["negative_fixtures"]),
         "negative_controls_requested": meta["run_negative_fixtures"],
     }
     (out / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    lines = [f"Phase 100 owner replay, report schema {report['schema']} — {report['overall_status']}",
+    lines = [f"{SCOPE} — Phase 100 owner replay, report schema {report['schema']} — {report['overall_status']}",
              f"Commit {meta['git_rev']}  tree {meta['git_tree']}",
              f"Lean toolchain {meta['toolchain']}  Mathlib {meta['mathlib']}",
              meta.get("lean", "Lean version unchecked"),
@@ -361,8 +380,9 @@ def publish(report, out):
              f"Project modules replayed individually — {len(modules)}",
              ("Unauthorized axioms — 0" if audited else "Axiom audit unchecked"),
              "Seconds " + json.dumps(report["seconds"]), report["notation"], "",
-             f"Unique declarations — {article['unique_declarations']}",
-             f"Passed propositions — {report['summary']['passed_propositions']}",
+             f"Unique declarations passed — {len(passed)}/{article['unique_declarations']}",
+             f"Distinct propositions passed — {len(propositions)}/{article['distinct_propositions']} "
+             "(H-36 and H-37 prove the same proposition)",
              f"Headlines — {article['headlines']}",
              f"Explicit controls — {len(article['explicit_controls'])} ({', '.join(article['explicit_controls'])})",
              f"Grouped public claims — {len(article['groups'])} topics"]
@@ -389,8 +409,9 @@ def publish(report, out):
             lines.append(f"Rejected {name} [{check}] (exit {r['exit']}) — {r['diagnostic']}")
     text = "\n".join(lines) + "\n"
     (out / "report.txt").write_text(text, encoding="utf-8")
-    print(f"{report['overall_status']} — {report['summary']['passed_propositions']}/{len(claims(report))} propositions, "
-          f"{len(modules)} project modules, {len(report['negative_fixtures'])} rejected negative controls")
+    print(f"{SCOPE} — {report['overall_status']} — {len(passed)}/{article['unique_declarations']} declarations, "
+          f"{len(propositions)}/{article['distinct_propositions']} distinct propositions, "
+          f"{len(modules)} project modules, {negatives}")
     print(f"Reports in {out}")
 
 

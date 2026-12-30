@@ -45,6 +45,11 @@ macro "compare_definition " id:str " : " statement:term : command => `(
   run_cmd IO.println ("DEFINITION " ++ $id)
 )
 
+macro "compare_proof " id:str " : " statement:term " := " proof:term : command => `(
+  example : $statement := $proof
+  run_cmd IO.println ("DEFINITION " ++ $id)
+)
+
 open Lean in
 run_cmd do
   for mod in (← getEnv).header.moduleNames do
@@ -101,8 +106,25 @@ compare_definition "one-decay-constant" :
     0 < A ∧ ∃ J : ℕ, 1 ≤ J ∧ ∀ H : ℕ, J ≤ H →
       fourierTail μ H ≤ Real.exp (-A * Real.sqrt (Real.log (H : ℝ)))
 
+compare_definition "bernoulli-kl" :
+  bernoulliKL = fun q p : ℝ =>
+    q * Real.log (q / p) + (1 - q) * Real.log ((1 - q) / (1 - p))
+
+compare_definition "bernoulli-rate" :
+  bernoulliRateI = fun ε : ℝ =>
+    sInf {v : ℝ | ∃ p : ℝ, 0 < p ∧ p < 1 - ε ∧ v = bernoulliKL (p + ε) p}
+
 compare_definition "binary-rate" :
   binaryRateA = fun ε : ℝ => bernoulliRateI ε / Real.log 2
+
+compare_proof "bit-length" :
+  ∀ n : ℕ, bitLen n = if n = 0 then 0 else Nat.log2 n + 1
+:= by
+  intro n
+  split
+  · subst n
+    rfl
+  · exact (bitLen_spec_and_log2 (by omega : 0 < n)).2.2.2
 
 compare_definition "log-range-per-observation" :
   scaledLogRange = fun (R : ℕ → ℕ∞) (N : ℕ) =>
@@ -239,6 +261,9 @@ replay "H-11" NormalityChecker.Phase99PrintClosure.repeatedTrial_asymptotic_rate
 
 open Phase98Quadratic Phase97Complexity
 
+compare_definition "golden-ratio" :
+  phi = (1 + Real.sqrt 5) / 2
+
 replay "H-12" NormalityChecker.Phase98Quadratic.quadratic_irrational_discrepancy :
   ∀ {x : ℝ} {A : ℕ} {B C : ℤ}, 1 ≤ A → Irrational x → (A : ℝ) * x ^ 2 + B * x + C = 0 →
     ∃ t : ℤ, 3 ≤ t ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 2 → ∃ n : ℕ, ∀ N ≥ n,
@@ -297,6 +322,83 @@ replay "H-22" NormalityChecker.Phase99Mixed.phi_strict_three_quarters :
 
 open Phase99OppositeNorms AddMonoidAlgebra
 
+compare_definition "paired-conjugation" :
+  (fun c : ℝ × ℝ => pconjHom c) = fun c => (c.2, c.1)
+
+compare_definition "order-membership" :
+  InOrder = fun (τ : ℤ) (ω : ℝ) (c : ℝ × ℝ) =>
+    ∃ a b : ℤ, c = (a + b * ω, a + b * ((τ : ℝ) - ω))
+
+/-! Project every field, then supply the entire constructor explicitly. In particular,
+the reverse implications cannot draw on a record or an extra steering hypothesis. -/
+compare_proof "negative-unit-data" :
+  ∀ x : ℝ, Nonempty (Phase99Mixed.NormNegOneUnitData x) ↔
+    ∃ (A : ℕ) (y u : ℝ) (t : ℤ) (s : ℕ → ℤ),
+      1 ≤ A ∧ 1 < u ∧ 1 ≤ t ∧ u - u⁻¹ = (t : ℝ) ∧
+      ∀ n, (s n : ℝ) = A * (x * u ^ n + y * (-u⁻¹) ^ n)
+:= by
+  intro x
+  constructor
+  · rintro ⟨D⟩
+    exact ⟨D.A, D.xbar, D.u, D.t₁, D.trAx, D.one_le_A, D.one_lt_u,
+      D.one_le_t₁, D.unit_trace, D.trAx_eq⟩
+  · rintro ⟨A, y, u, t, s, hA, hu, ht, trace, seq⟩
+    exact ⟨@Phase99Mixed.NormNegOneUnitData.mk x A hA y u hu t ht trace s seq⟩
+
+compare_proof "quadratic-unit-data" :
+  ∀ x : ℝ, Nonempty (QuadraticUnitData x) ↔
+    ∃ (A : ℕ) (y u : ℝ) (t : ℤ) (s : ℕ → ℤ),
+      1 ≤ A ∧ 1 < u ∧ 3 ≤ t ∧ u + u⁻¹ = (t : ℝ) ∧
+      ∀ n, (s n : ℝ) = A * (x * u ^ n + y * u⁻¹ ^ n)
+:= by
+  intro x
+  constructor
+  · rintro ⟨D⟩
+    exact ⟨D.A, D.xbar, D.u, D.t₁, D.trAx, D.one_le_A, D.one_lt_u,
+      D.three_le_t₁, D.unit_trace, D.trAx_eq⟩
+  · rintro ⟨A, y, u, t, s, hA, hu, ht, trace, seq⟩
+    exact ⟨@QuadraticUnitData.mk x A hA y u hu t ht trace s seq⟩
+
+compare_proof "quadratic-order-data" :
+  ∀ (x : ℝ) (D : QuadraticUnitData x), Nonempty (QuadraticOrderData D) ↔
+    ∃ (τ ν : ℤ) (ω : ℝ), ω ^ 2 = τ * ω - ν ∧ 2 * ω ≠ (τ : ℝ) ∧
+      InOrder τ ω (D.u, D.u⁻¹) ∧ InOrder τ ω (D.A * x, D.A * D.xbar)
+:= by
+  intro x D
+  constructor
+  · rintro ⟨O⟩
+    exact ⟨O.τ, O.ν, O.ω, O.omega_sq, O.omega_nondeg, O.unit_inOrder, O.ax_inOrder⟩
+  · rintro ⟨τ, ν, ω, sq, nd, unit, ax⟩
+    exact ⟨@QuadraticOrderData.mk x D τ ν ω sq nd unit ax⟩
+
+compare_proof "opposite-norm-data" :
+  ∀ (x : ℝ) (D : QuadraticUnitData x) (O : QuadraticOrderData D),
+    Nonempty (OppositeNormData O) ↔
+      ∃ (α : ℝ × ℝ) (d : ℕ), 1 ≤ d ∧ InOrder O.τ O.ω α ∧
+        α * pconjHom α = -(((d : ℤ) : ℝ × ℝ) ^ 2)
+:= by
+  intro x D O
+  constructor
+  · rintro ⟨W⟩
+    exact ⟨W.α, W.d, W.one_le_d, W.alpha_inOrder, W.alpha_norm⟩
+  · rintro ⟨α, d, hd, mem, norm⟩
+    exact ⟨@OppositeNormData.mk x D O α d hd mem norm⟩
+
+compare_proof "norm-negative-two-data" :
+  ∀ (x : ℝ) (D : QuadraticUnitData x) (O : QuadraticOrderData D),
+    Nonempty (NormNegTwoData O) ↔
+      ∃ (t h : ℝ × ℝ) (d : ℕ), 1 ≤ d ∧ t * pconjHom t = -2 ∧
+        t + h * pconjHom t = 0 ∧ h * pconjHom h = 1 ∧ 0 < h.1 ∧
+        InOrder O.τ O.ω ((d : ℝ × ℝ) * t) ∧ InOrder O.τ O.ω ((d : ℝ × ℝ) * h)
+:= by
+  intro x D O
+  constructor
+  · rintro ⟨W⟩
+    exact ⟨W.t, W.h, W.d, W.one_le_d, W.t_norm, W.h_lag, W.h_norm, W.h_pos,
+      W.dt_inOrder, W.dh_inOrder⟩
+  · rintro ⟨t, h, d, hd, tn, lag, hn, pos, dt, dh⟩
+    exact ⟨@NormNegTwoData.mk x D O t h d hd tn lag hn pos dt dh⟩
+
 replay "H-23" NormalityChecker.Phase99OppositeNorms.sqrt34_unsteered_discrepancy :
   ∀ {N : ℕ}, 2 ≤ N → near (Real.sqrt 34) N
 
@@ -351,6 +453,9 @@ replay "H-36" NormalityChecker.Phase100Steering.sqrt34_strict :
 
 replay "H-37" NormalityChecker.Phase100Steering.sqrt34_strict_three :
   ∀ {N : ℕ}, 5 ≤ N → strict (Real.sqrt 34) N
+
+example : statementOf (@Phase100Steering.sqrt34_strict) =
+    statementOf (@Phase100Steering.sqrt34_strict_three) := rfl
 
 replay "H-38" NormalityChecker.Phase100Steering.sqrt3_strict :
   ∀ {N : ℕ}, 5 ≤ N → strict (Real.sqrt 3) N

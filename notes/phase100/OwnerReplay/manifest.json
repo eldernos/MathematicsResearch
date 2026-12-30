@@ -2,6 +2,8 @@
   "schema": 2,
   "notation": "N is sample size. Bases are integers ≥ 2. The four scans are star and extreme, each ordinary and persistent. I(ε) is the Bernoulli rate and a(ε) = I(ε)/ln 2. Log rates and bit costs divide by N. Braces denote fractional part.",
   "unverified_scope": [
+    "A domain restriction such as 0 < ε < 1 specifies where a theorem applies. A draft that promises a witness, decay estimate or proof of SchanuelStatement still owes that proof if it cites only an implication with that premise.",
+    "Only selected formal cores of BaseRange and OrderCost are checked. A passing replay does not clear either draft or any other manuscript.",
     "Track E adjudicated all 97 remaining historical pre-Phase-93 lean+paper rows. It retained 7, retained 2 with wording repairs (CC-35 and GF-199), downgraded 55 to paper and downgraded 33 to paper with wording repair. There are 0 unassessed historical mixed rows. The 225-row historical mixed queue closes with 33 retained and 192 downgraded, with Lean links preserved.",
     "Track E addresses historical mixed evidence classifications. Paper-only records as a class remain outside that audit. Neither kernel checking nor cross-model review constitutes independent human peer review.",
     "Only the listed formal propositions are replayed. The larger declaration and result catalogues are outside this survey. Paper-only arguments, written portions of mixed evidence and held claims remain outside the Lean kernel. Finite certificates establish only the stated finite instances.",
@@ -278,16 +280,16 @@
       "id": "H-34",
       "lean_declaration": "NormalityChecker.Phase100Steering.oppositeNorm_strict",
       "epistemic_label": "Kernel-verified",
-      "title": "For irrational x, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
-      "assumptions": "Compatible quadratic unit, order and opposite-norm data for x. N ≥ 5.",
+      "title": "For irrational x with quadratic unit, order and opposite-norm data (norm −d²), some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "Irrational x with compatible quadratic unit, order and opposite-norm data. N ≥ 5.",
       "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
     },
     {
       "id": "H-35",
       "lean_declaration": "NormalityChecker.Phase100Steering.normNegTwo_strict",
       "epistemic_label": "Kernel-verified",
-      "title": "For irrational x, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
-      "assumptions": "Compatible quadratic unit, order and norm −2 data for x. N ≥ 5.",
+      "title": "For irrational x with quadratic unit, order and norm −2 data, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "Irrational x with compatible quadratic unit, order and norm −2 data. N ≥ 5.",
       "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
     },
     {
@@ -320,7 +322,7 @@
       "epistemic_label": "Kernel-verified",
       "title": "For a quadratic target with a rational norm −1 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
       "assumptions": "D ≥ 2 nonsquare, A ≥ 1, n ≠ 0 and Ax = m + n√D with integer m,n. Integers a,b,d with d ≥ 1 and a² − Db² = −d². N ≥ 5.",
-      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+      "proof_boundary": "The declaration starts with integer coordinates. Clearing denominators for x and the rational norm −1 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
     },
     {
       "id": "H-40",
@@ -328,7 +330,7 @@
       "epistemic_label": "Kernel-verified",
       "title": "For a quadratic target with a rational norm −2 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
       "assumptions": "D ≥ 2 nonsquare, A ≥ 1, n ≠ 0 and Ax = m + n√D with integer m,n. Integers p,q,r with r ≥ 1 and p² − Dq² = −2r². N ≥ 5.",
-      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+      "proof_boundary": "The declaration starts with integer coordinates. Clearing denominators for x and the rational norm −2 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
     },
     {
       "id": "H-41",
@@ -336,7 +338,7 @@
       "epistemic_label": "Kernel-verified",
       "title": "For √D with a rational norm −1 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
       "assumptions": "D ≥ 2 nonsquare. Integers a,b,d with d ≥ 1 and a² − Db² = −d². N ≥ 5.",
-      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+      "proof_boundary": "Clearing denominators for the rational norm −1 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
     },
     {
       "id": "H-42",
@@ -344,7 +346,7 @@
       "epistemic_label": "Kernel-verified",
       "title": "For √D with a rational norm −2 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
       "assumptions": "D ≥ 2 nonsquare. Integers p,q,r with r ≥ 1 and p² − Dq² = −2r². N ≥ 5.",
-      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+      "proof_boundary": "Clearing denominators for the rational norm −2 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
     },
     {
       "id": "H-43",
@@ -431,6 +433,10 @@
   ],
   "article_claims": {
     "unique_declarations": 52,
+    "distinct_propositions": 51,
+    "same_proposition": {
+      "H-37": "H-36"
+    },
     "headlines": 48,
     "explicit_controls": [
       "C-01",
