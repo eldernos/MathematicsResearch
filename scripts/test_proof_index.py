@@ -24,7 +24,7 @@ class IndexTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def test_inventory(self):
-        for kind, count in (("result",1020),("barrier",382),("declaration",7328),
+        for kind, count in (("result",1026),("barrier",384),("declaration",7586),
                             ("constant",50),("family",27),("problem",15),("occurrence",28)):
             self.assertEqual(self.inventory["counts"][kind],count)
         self.assertEqual(self.inventory["broken"],[])
