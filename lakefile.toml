@@ -313,6 +313,11 @@ roots = [
   "NormalityChecker.Phase99PrintClosure",
   "NormalityChecker.Phase100SteeringClosure",
   "NormalityChecker.Phase100QuadraticSize",
+  "NormalityChecker.Phase101QuarticLinear",
+  "NormalityChecker.Phase101QuarticWeyl",
+  "NormalityChecker.Phase101QuarticFejer",
+  "NormalityChecker.Phase101QuarticHeight",
+  "NormalityChecker.Phase101QuarticClosure",
 ]
 
 [[lean_lib]]

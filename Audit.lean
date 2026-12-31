@@ -3231,7 +3231,12 @@ run_cmd do
     `NormalityChecker.Phase99OppositeNorms,
     `NormalityChecker.Phase99PrintClosure,
     `NormalityChecker.Phase100SteeringClosure,
-    `NormalityChecker.Phase100QuadraticSize]
+    `NormalityChecker.Phase100QuadraticSize,
+    `NormalityChecker.Phase101QuarticLinear,
+    `NormalityChecker.Phase101QuarticWeyl,
+    `NormalityChecker.Phase101QuarticFejer,
+    `NormalityChecker.Phase101QuarticHeight,
+    `NormalityChecker.Phase101QuarticClosure]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"

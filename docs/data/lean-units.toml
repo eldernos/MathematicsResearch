@@ -152,6 +152,11 @@ modules = [
   "Phase99PrintClosure",
   "Phase100SteeringClosure",
   "Phase100QuadraticSize",
+  "Phase101QuarticLinear",
+  "Phase101QuarticWeyl",
+  "Phase101QuarticFejer",
+  "Phase101QuarticHeight",
+  "Phase101QuarticClosure",
 ]
 
 [[unit]]

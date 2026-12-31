@@ -12,6 +12,11 @@ import NormalityChecker.LocalizedSignedAxis
 import NormalityChecker.PeriodicClassification
 import NormalityChecker.Phase100QuadraticSize
 import NormalityChecker.Phase100SteeringClosure
+import NormalityChecker.Phase101QuarticClosure
+import NormalityChecker.Phase101QuarticFejer
+import NormalityChecker.Phase101QuarticHeight
+import NormalityChecker.Phase101QuarticLinear
+import NormalityChecker.Phase101QuarticWeyl
 import NormalityChecker.Phase74Bessel
 import NormalityChecker.Phase75Diagonal
 import NormalityChecker.Phase76Adversary
