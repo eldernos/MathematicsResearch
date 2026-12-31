@@ -15,6 +15,13 @@
 - Maintain the permanent benchmark suite in `docs/benchmarks/classical-constants.toml` (fixed 50-constant roster `BC-01`…`BC-50`) and `docs/benchmarks/arithmetic-families.toml` (format and mechanical checks in `docs/benchmarks/SCHEMA.md`). Never add, remove, replace or renumber constants in the 50-constant roster; change a benchmark status only when a registered result or named published theorem establishes it, never from finite computations, conditional theorems, heuristics or cross-model reviews.
 - Strictly separate evidence labels (`Kernel-verified`, `Lean-supported paper proof`, `Paper proof`, `Finite certificate`, `Conditional`, `External input`, `Open`), treat finite digit statistics as finite measurements only, and state explicitly that cross-model review is not independent human peer review.
 
+# Cleanup on every assignment
+
+- Every agent must remove its temporary worktrees on Windows and Hail as soon as their dependent work and reviews finish, including after failed or cancelled jobs. Return to the primary checkout first. The coordinator owns final cleanup for all delegates, including abandoned jobs.
+- Record paths, commits and branches. Check active users, locks, tracked, untracked, ignored and staged files, nested repositories, mounts and junctions. Preserve unique source, counterexamples, verification receipts and reproduction instructions in reachable commits or compact verified archives. Keep private evidence outside Git. Never discard the sole copy of work or remove a live checkout, shared dependency or evidence store.
+- Use `git worktree remove` on each verified finished checkout. Preserve branch refs. Remove redundant clones, private build copies, generated sites and scratch on both hosts after evidence transfer. Detach junctions and symlinks link-only. Never force removal through dirty or locked state. Do not rely on scheduled cleanup.
+- The only reason to retain a finished worktree is exceptionally high evidentiary value that cannot be preserved otherwise. Verify remaining worktrees and free space on both hosts before handoff. Document any retained path, reason, owner and next action, including temporary safety blockers. Keep post-push cleanup findings in the private handover without rewriting a verified lock or receipt.
+
 # Closing a Phase
 
 Work through every step before the phase branch is pushed; `python3 scripts/portal.py check` fails on most omissions.
