@@ -29,7 +29,7 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 1 | 26 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 2 | 22 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 2 | 36 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 170 | 25 | 6 | 139 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 173 | 26 | 6 | 141 | 0 |
 | [21 · Several bases and simultaneous digits](#several-bases) | 47 | 3 | 2 | 42 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 33 | 0 | 0 | 33 | 0 |
@@ -987,6 +987,9 @@ A rational approximation can determine many digits and still say little about th
 | [GF-723](results.md#gf-723) | Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes | Lean | every prefix |
 | [GF-724](results.md#gf-724) | Base height for strict half star discrepancy of real quadratic irrationals | Lean | every prefix |
 | [GF-725](results.md#gf-725) | Base height for unsteered mixed traces of norm −1 units | Lean | every prefix |
+| [GF-726](results.md#gf-726) | One bounded base above three quarters for √2, the golden ratio and mixed unit data | Lean | every prefix |
+| [GF-727](results.md#gf-727) | A one-sided fourth-power return of degree 23 | Written proof | every prefix |
+| [GF-728](results.md#gf-728) | An arbitrary-gap obstruction for trace autocorrelations over Q(√7) | Written proof |  |
 
 <a id="several-bases"></a>
 

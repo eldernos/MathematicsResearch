@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-170 registered results: Kernel-verified 25, Lean-supported paper proof 6, Paper proof 139. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+173 registered results: Kernel-verified 26, Lean-supported paper proof 6, Paper proof 141. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1367,3 +1367,27 @@ For each real quadratic irrational, a base with at most KN(⌈log₂(N + 1)⌉ +
 With compatible norm −1 unit data, each N ≥ 2 admits a base at most 2 raised to KN² giving extreme discrepancy above 3/4 − 13/(16N). One may take K = 13 for √2 and K = 12 for the golden ratio.
 
 **Kernel-verified** · [Phase 100](../phases-3.md#phase-100) · [statement, scope and proofs](../id/gf-701-725.md#gf-725) · proof: [phase100/QuadraticSize](../../../notes/phase100/QuadraticSize/README.md), [phase100/OwnerReplay](../../../notes/phase100/OwnerReplay/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-726"></a>
+
+### GF-726 · One bounded base above three quarters for √2, the golden ratio and mixed unit data
+
+For √2 and the golden ratio, at every N ≥ 5 a single base with O(N² log N) bits gives extreme discrepancy above 3/4 + 1/(8N). Lean proves the same conclusion for each irrational with compatible norm −1 unit data.
+
+**Kernel-verified** · [Phase 101](../phases-3.md#phase-101) · [statement, scope and proofs](../id/gf-726-750.md#gf-726) · proof: [phase101/QuarticHeight](../../../notes/phase101/QuarticHeight/README.md), [phase101/OwnerReplay](../../../notes/phase101/OwnerReplay/README.md) · benchmark: [BC-01 √2](../../constants/bc-01.md), [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-727"></a>
+
+### GF-727 · A one-sided fourth-power return of degree 23
+
+If each positive integer multiple mα is at least 1/(Dm) from the integers, some positive q ≤ 48D(64N)(4096N)²² makes the fractional part of αq⁴ strictly between 0 and 1/(32N).
+
+**Paper proof** · [Phase 101](../phases-3.md#phase-101) · [statement, scope and proofs](../id/gf-726-750.md#gf-727) · proof: [phase101/QuarticHeight](../../../notes/phase101/QuarticHeight/README.md)
+
+<a id="gf-728"></a>
+
+### GF-728 · An arbitrary-gap obstruction for trace autocorrelations over Q(√7)
+
+If at most four coefficients of a Laurent polynomial over Q(√7) have minimum valuation at √7, its conjugate autocorrelation has a nonzero constant term in some power of order 1, 3, 5, 9, 11 or 13. The gaps are unrestricted.
+
+**Paper proof** · [Phase 101](../phases-3.md#phase-101) · [statement, scope and proofs](../id/gf-726-750.md#gf-728) · proof: [phase101/TraceSeven](../../../notes/phase101/TraceSeven/README.md)

@@ -260,6 +260,12 @@ modules = [
   "Phase99OppositeNorms",
   "Phase100SteeringClosure",
   "Phase100QuadraticSize",
+  "Phase101QuarticLinear",
+  "Phase101QuarticWeyl",
+  "Phase101QuarticFejer",
+  "Phase101QuarticHeight",
+  "Phase101QuarticClosure",
+  "Phase101QuarticData",
   "Phase90Profile",
   "Phase88DiscrepancyTransfer", "Phase60Bridges", "Phase61DiscrepancySharpness", "Phase63QuadraticOvershoot", "Phase64DecimalEuler", "Phase64MonicQuadraticAndWindows", "Phase65DecimalEulerEffective", "Phase65HigherDegreeCarry", "Phase65EulerVariableLags", "Phase65JointDigits",
 ]

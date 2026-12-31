@@ -287,4 +287,16 @@ Quadratic norm criteria remove steering premises for √34 and √3. Explicit ba
 - [GF-724](id/gf-701-725.md#gf-724) · Base height for strict half star discrepancy of real quadratic irrationals · *Kernel-verified* — For each real quadratic irrational, a base with at most KN(⌈log₂(N + 1)⌉ + 1) + 1 bits gives star discrepancy above 1/2 for every N ≥ 3. One can take K = 24 for √2 and K = 60 for the golden ratio.
 - [GF-725](id/gf-701-725.md#gf-725) · Base height for unsteered mixed traces of norm −1 units · *Kernel-verified* — With compatible norm −1 unit data, each N ≥ 2 admits a base at most 2 raised to KN² giving extreme discrepancy above 3/4 − 13/(16N). One may take K = 13 for √2 and K = 12 for the golden ratio.
 
+<a id="phase-101"></a>
+
+## Phase 101
+
+A bounded base and a strict three-quarter margin now share one Lean witness. A paper estimate reduces the quartic search exponent to 23. A residue-field obstruction excludes four minimum-valuation terms for √7. The binary ln 2 order is unchanged.
+
+3 registered results first proved here:
+
+- [GF-726](id/gf-726-750.md#gf-726) · One bounded base above three quarters for √2, the golden ratio and mixed unit data · *Kernel-verified* — For √2 and the golden ratio, at every N ≥ 5 a single base with O(N² log N) bits gives extreme discrepancy above 3/4 + 1/(8N). Lean proves the same conclusion for each irrational with compatible norm −1 unit data.
+- [GF-727](id/gf-726-750.md#gf-727) · A one-sided fourth-power return of degree 23 · *Paper proof* — If each positive integer multiple mα is at least 1/(Dm) from the integers, some positive q ≤ 48D(64N)(4096N)²² makes the fractional part of αq⁴ strictly between 0 and 1/(32N).
+- [GF-728](id/gf-726-750.md#gf-728) · An arbitrary-gap obstruction for trace autocorrelations over Q(√7) · *Paper proof* — If at most four coefficients of a Laurent polynomial over Q(√7) have minimum valuation at √7, its conjugate autocorrelation has a nonzero constant term in some power of order 1, 3, 5, 9, 11 or 13. The gaps are unrestricted.
+
 Part 3 of 3 · [previous part](phases-2.md) · parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md)

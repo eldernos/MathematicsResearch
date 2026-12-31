@@ -372,3 +372,9 @@ public import NormalityChecker.Phase99OppositeNorms
 public import NormalityChecker.Phase99PrintClosure
 public import NormalityChecker.Phase100SteeringClosure
 public import NormalityChecker.Phase100QuadraticSize
+public import NormalityChecker.Phase101QuarticLinear
+public import NormalityChecker.Phase101QuarticWeyl
+public import NormalityChecker.Phase101QuarticFejer
+public import NormalityChecker.Phase101QuarticHeight
+public import NormalityChecker.Phase101QuarticClosure
+public import NormalityChecker.Phase101QuarticData

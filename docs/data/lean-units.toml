@@ -157,6 +157,7 @@ modules = [
   "Phase101QuarticFejer",
   "Phase101QuarticHeight",
   "Phase101QuarticClosure",
+  "Phase101QuarticData",
 ]
 
 [[unit]]

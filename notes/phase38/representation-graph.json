@@ -12392,6 +12392,25 @@
       "witness_or_bound": "Single-command owner replay scripts/owner_replay.sh (37/37 type matches, 122/122 leanchecker replays, 10/10 negative fixtures rejected), conditional controls (SchanuelStatement, surrogate_accepts_below_half, not_upperTaperTestHypothesis_of_one_le), and notes/phase99/Coverage/ChangeLedger.md (128 audited + 97 unassessed).",
       "bypass_conditions": "Formalize explicit effective bit-complexity, UTM simulation, shrinking-tolerance, or fixed-base arguments directly in Lean 4, and complete two-reader statement audits of the remaining 97 pre-Phase-93 mixed rows.",
       "lean_scope": "All 37 selected formal headlines and 3 counterexample controls kernel-verified and replayed via notes/phase99/OwnerReplay/OwnerReplay.lean; portfolio boundary and 128-row two-reader audit are verified by notes/phase99/Coverage/check_priority.py and notes/phase99/PrintClosure/README.md."
+    },
+    {
+      "id": "BA-385",
+      "kind": "barrier",
+      "label": "Four minimum-valuation terms cannot cancel all odd moments over Q(√7)",
+      "atlas_id": "BA-385",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-728"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Cancel every odd autocorrelation moment in a mixed trace over Q(√7).",
+      "evidence_level": "Paper proof",
+      "blocked_mechanism": "Allow arbitrary gaps and heights but at most four coefficients of least valuation at √7.",
+      "statement": "Reduction modulo √7 leaves at most four terms. An odd power through order 13 has nonzero constant term, excluding simultaneous cancellation.",
+      "witness_or_bound": "Among 663 primitive gap directions in the two-relation case, the 66 survivors after orders three and five are eliminated by orders nine, eleven and thirteen.",
+      "bypass_conditions": "Use at least five minimum-valuation terms or a mechanism that does not require every odd moment to vanish.",
+      "lean_scope": "No Lean claim. The finite elimination uses exact arithmetic."
     }
   ],
   "edges": [

@@ -6,10 +6,10 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 
 | ID | Constant | Category | Normality | Simple normality | Disjunctivity | Discrepancy | Digit frequencies | Barriers | Results |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
-| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 73 |
+| [BC-01](constants/bc-01.md) | √2 | algebraic | open | open | open | open | open | barrier proved | 74 |
 | [BC-02](constants/bc-02.md) | √3 | algebraic | open | open | open | open | open | barrier proved | 22 |
 | [BC-03](constants/bc-03.md) | √5 | algebraic | open | open | open | open | open | barrier proved | 25 |
-| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 64 |
+| [BC-04](constants/bc-04.md) | Golden ratio φ | algebraic | open | open | open | open | open | barrier proved | 65 |
 | [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 10 |
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |

@@ -22,9 +22,9 @@ MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
-MANIFEST_SHA = "5dd97f0ebe74bfff619e5f49df92beb7ea751792bb2cbdf21761d3a2c4480f46"
-CONSUMER_SHA = "10a4a77d45bd37265820bfcf4d0eaf90fccac808350233bfc8c5eb6da0f4e5b9"
-HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 53)]
+MANIFEST_SHA = "f81d5ce39b42fed35b57f90d4ddd600e7c8c02be332c4227e386494db87d99b5"
+CONSUMER_SHA = "0c3788b04c71890ca92e2f5d462dda094ef8aaf6c1ddd069da1f4336e009b70b"
+HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 54)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
 PREMISES = {"H-24": "steer", "H-25": "steer", "H-29": "steer", "X-01": "SchanuelStatement"}
 STATEMENT = re.compile(r'^replay "([^"]+)" (\S+) :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
@@ -143,7 +143,7 @@ def record_output(report, output, work):
         require(all(h[k] == row[k] for k in ("id", "lean_declaration")), "claim order or target mismatch")
         require(row["module"] in built and set(row["axioms"]) <= ALLOWED, "bad module or axioms")
         if h["id"] in HEADLINE_IDS[48:]:
-            require(row["module"] == "NormalityChecker.Phase101QuarticClosure",
+            require(row["module"] == ("NormalityChecker.Phase101QuarticData" if h["id"] == "H-53" else "NormalityChecker.Phase101QuarticClosure"),
                     "unexpected Phase 101 source module for " + h["id"])
         source = Path(*row["module"].split(".")).with_suffix(".lean")
         lines = (work / source).read_text(encoding="utf-8").splitlines()
@@ -212,6 +212,7 @@ def negative(work, tmp, out, results):
                          "    ∀ ε ∈ Set.Ioo (0 : ℝ) 1,\n      rate ε")
     exponent101 = "K * N ^ 2 * (1 + Nat.clog 2 (N + 1))"
     variants = {
+        "missing-irrationality": in_claim("H-53", "Irrational x →", ""),
         "split-witness": in_claim("H-49", "∃ b : ℕ, 2 ≤ b ∧\n    bitLen b ≤ " + exponent101,
                                   "(∃ a : ℕ, 2 ≤ a ∧ bitLen a ≤ " + exponent101 + ") ∧ ∃ b : ℕ, 2 ≤ b"),
         "late-constant": in_claim("H-50", "∃ K : ℕ, ∀ N : ℕ, 5 ≤ N →", "∀ N : ℕ, 5 ≤ N → ∃ K : ℕ,"),

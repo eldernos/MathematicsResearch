@@ -10,7 +10,7 @@ import NormalityChecker.Phase100SteeringClosure
 import NormalityChecker.Phase100QuadraticSize
 import NormalityChecker.Phase92FieldTheorem
 import NormalityChecker.Phase65JointDigits
-import NormalityChecker.Phase101QuarticClosure
+import NormalityChecker.Phase101QuarticData
 import Lean
 
 /-! Standalone consumer. Each replay elaborates an independent proposition and
@@ -546,6 +546,12 @@ replay "H-52" NormalityChecker.Phase101.phi_return :
   ∃ C d : ℕ, ∀ N : ℕ, 1 ≤ N → ∃ q : ℕ, 1 ≤ q ∧ q ≤ C * N ^ d ∧
     0 < Int.fract (-12 * Phase98Quadratic.phi * (q : ℝ) ^ 4) ∧
     Int.fract (-12 * Phase98Quadratic.phi * (q : ℝ) ^ 4) < 1 / (32 * (N : ℝ))
+
+replay "H-53" NormalityChecker.Phase101.data_bounded :
+  ∀ {x : ℝ}, Phase99Mixed.NormNegOneUnitData x → Irrational x →
+    ∃ K : ℕ, ∀ N : ℕ, 5 ≤ N → ∃ b : ℕ, 2 ≤ b ∧
+      bitLen b ≤ K * N ^ 2 * (1 + Nat.clog 2 (N + 1)) ∧
+      3 / 4 + 1 / (8 * (N : ℝ)) < radixDiscrepancy b x N
 
 /-! Earlier end-to-end control. The two effective onsets are part of the type. -/
 open Phase92Field Phase90Guard Phase91Field Phase89Joint SimpleNormalityKernel

@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1029
+total = 1032
 count_representation_synthesis = 253
-count_transfer_tool = 230
+count_transfer_tool = 231
 count_cancellation_rationalization = 73
-count_limitation = 157
-count_target_constant = 311
+count_limitation = 158
+count_target_constant = 312
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5161,3 +5161,18 @@ reason = "Numerical height of a base giving strict half star discrepancy for any
 id = "GF-725"
 category = "target_constant"
 reason = "Numerical height for the unsteered mixed trace construction with norm −1 unit data."
+
+[[entry]]
+id = "GF-726"
+category = "target_constant"
+reason = "A strict extreme margin and a bit bound on the same base for two named quadratic irrationals."
+
+[[entry]]
+id = "GF-727"
+category = "transfer_tool"
+reason = "A smaller sufficient search bound for one-sided fourth-power steering."
+
+[[entry]]
+id = "GF-728"
+category = "limitation"
+reason = "An odd autocorrelation moment survives for at most four minimum-valuation terms over Q(√7)."

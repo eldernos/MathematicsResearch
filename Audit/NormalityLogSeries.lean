@@ -46,6 +46,7 @@ run_cmd do
     `NormalityChecker.Phase100QuadraticSize,
     `NormalityChecker.Phase100SteeringClosure,
     `NormalityChecker.Phase101QuarticClosure,
+    `NormalityChecker.Phase101QuarticData,
     `NormalityChecker.Phase101QuarticFejer,
     `NormalityChecker.Phase101QuarticHeight,
     `NormalityChecker.Phase101QuarticLinear,

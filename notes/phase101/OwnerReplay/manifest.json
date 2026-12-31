@@ -427,6 +427,14 @@
       "title": "Polynomially bounded one-sided quartic return for the golden ratio.",
       "assumptions": "Every integer N ≥ 1. Both natural constants C and d are fixed before N.",
       "proof_boundary": "The fractional part of −12xq⁴ lies strictly between 0 and 1/(32N) for some integer 1 ≤ q ≤ CNᵈ. No explicit exponent is specified."
+    },
+    {
+      "id": "H-53",
+      "lean_declaration": "NormalityChecker.Phase101.data_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "Strict margin and bit length with mixed unit data.",
+      "assumptions": "An irrational real x and norm minus one unit data for x.",
+      "proof_boundary": "K precedes N. A single changing base meets both bounds for every N ≥ 5."
     }
   ],
   "controls": [
@@ -464,12 +472,12 @@
     }
   ],
   "article_claims": {
-    "unique_declarations": 56,
-    "distinct_propositions": 55,
+    "unique_declarations": 57,
+    "distinct_propositions": 56,
     "same_proposition": {
       "H-37": "H-36"
     },
-    "headlines": 52,
+    "headlines": 53,
     "explicit_controls": [
       "C-01",
       "X-01",
@@ -556,7 +564,8 @@
           "H-49",
           "H-50",
           "H-51",
-          "H-52"
+          "H-52",
+          "H-53"
         ]
       }
     ]

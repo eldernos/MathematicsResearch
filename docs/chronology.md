@@ -107,6 +107,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 98](#phase-98) |  | 5 | 5 |
 | [Phase 99](#phase-99) |  | 6 | 5 |
 | [Phase 100](#phase-100) |  | 3 | 2 |
+| [Phase 101](#phase-101) |  | 3 | 6 |
 
 <a id="checkpoint-1"></a>
 
@@ -1298,3 +1299,15 @@ Quadratic norm criteria remove steering premises for √34 and √3. Explicit ba
 **Results:** [GF-723](results.md#gf-723) · [GF-724](results.md#gf-724) · [GF-725](results.md#gf-725)
 
 **Lean modules first added:** [Phase100SteeringClosure](../NormalityChecker/Phase100SteeringClosure.lean) · [Phase100QuadraticSize](../NormalityChecker/Phase100QuadraticSize.lean)
+
+<a id="phase-101"></a>
+
+## Phase 101
+
+A bounded base and a strict three-quarter margin now share one Lean witness. A paper estimate reduces the quartic search exponent to 23. A residue-field obstruction excludes four minimum-valuation terms for √7. The binary ln 2 order is unchanged.
+
+[notes/phase101](../notes/phase101) · [reviews/phase101](../reviews/phase101) · [receipt Challenge.md](../reviews/phase101/Challenge.md)
+
+**Results:** [GF-726](results.md#gf-726) · [GF-727](results.md#gf-727) · [GF-728](results.md#gf-728)
+
+**Lean modules first added:** [Phase101QuarticLinear](../NormalityChecker/Phase101QuarticLinear.lean) · [Phase101QuarticWeyl](../NormalityChecker/Phase101QuarticWeyl.lean) · [Phase101QuarticFejer](../NormalityChecker/Phase101QuarticFejer.lean) · [Phase101QuarticHeight](../NormalityChecker/Phase101QuarticHeight.lean) · [Phase101QuarticClosure](../NormalityChecker/Phase101QuarticClosure.lean) · [Phase101QuarticData](../NormalityChecker/Phase101QuarticData.lean)

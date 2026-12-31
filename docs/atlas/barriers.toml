@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 99"
+status_as_of = "Phase 101"
 category_count = 5
-record_count = 384
+record_count = 385
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -6179,3 +6179,19 @@ bypass_conditions = "Formalize explicit effective bit-complexity, UTM simulation
 evidence_level = "Paper proof"
 lean_scope = "All 37 selected formal headlines and 3 counterexample controls kernel-verified and replayed via notes/phase99/OwnerReplay/OwnerReplay.lean; portfolio boundary and 128-row two-reader audit are verified by notes/phase99/Coverage/check_priority.py and notes/phase99/PrintClosure/README.md."
 sources = ["notes/phase99/OwnerReplay/README.md", "notes/phase99/PrintClosure/README.md", "notes/phase99/Coverage/ChangeLedger.md"]
+
+[[barrier]]
+id = "BA-385"
+name = "Four minimum-valuation terms cannot cancel all odd moments over Q(√7)"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-728"]
+expansion_ids = []
+benchmarks = []
+target_property = "Cancel every odd autocorrelation moment in a mixed trace over Q(√7)."
+blocked_mechanism = "Allow arbitrary gaps and heights but at most four coefficients of least valuation at √7."
+statement = "Reduction modulo √7 leaves at most four terms. An odd power through order 13 has nonzero constant term, excluding simultaneous cancellation."
+witness_or_bound = "Among 663 primitive gap directions in the two-relation case, the 66 survivors after orders three and five are eliminated by orders nine, eleven and thirteen."
+bypass_conditions = "Use at least five minimum-valuation terms or a mechanism that does not require every odd moment to vanish."
+evidence_level = "Paper proof"
+lean_scope = "No Lean claim. The finite elimination uses exact arithmetic."
+sources = ["notes/phase101/TraceSeven/README.md", "notes/phase101/TraceSeven/verify.py"]

@@ -15,19 +15,19 @@ For each of the same two inputs there are natural *C*, *d* such that for every i
 | H-50 | φ | `phi_bounded` |
 | H-51 | √2 | `sqrt_two_return` |
 | H-52 | φ | `phi_return` |
+| H-53 | Irrational x with norm −1 unit data | `data_bounded` |
 
-[Lean declarations](../../../NormalityChecker/Phase101QuarticClosure.lean) · [Expected types](OwnerReplay.lean) · [Manifest](manifest.json)
+[Lean declarations](../../../NormalityChecker/Phase101QuarticClosure.lean) · [General theorem](../../../NormalityChecker/Phase101QuarticData.lean) · [Expected types](OwnerReplay.lean) · [Manifest](manifest.json)
 
-The replay covers **56 unique declarations** and **55 distinct propositions** across 52 headlines and four explicit controls. H-36 and H-37 have the same type. The six topics in the manifest retain every [Phase 100](../../phase100/OwnerReplay/README.md) ID, target and formula. H-24, H-25 and H-29 retain their steering premises and X-01 retains Schanuel’s conjecture. At Phase 100 commit `7a86357654d42df17701f2dac8c03a41de1c6b05` the same shell command selects the original bundle.
+The replay covers **57 unique declarations** and **56 distinct propositions** across 53 headlines and four explicit controls. H-36 and H-37 have the same type. The six topics in the manifest retain every [Phase 100](../../phase100/OwnerReplay/README.md) ID, target and formula. H-24, H-25 and H-29 retain their steering premises and X-01 retains Schanuel’s conjecture. At Phase 100 commit `7a86357654d42df17701f2dac8c03a41de1c6b05` the same shell command selects the original bundle.
 
 Only selected formal claims are checked. A draft that relies on an implication still owes a proof of any premise it promises to establish. BaseRange and OrderCost have only selected formal cores in this replay. A pass gives no manuscript clearance.
 
 ## Clean-room replay
 
-On Hail, use a new directory and obtain the full 40-character proof commit *C* from the separately supplied public verification receipt. Put that value in `C` before running the following commands. Prerequisites are Bash, Git, Python 3.10 or later, and the pinned Lean toolchain with Lake and `leanchecker` on the executable path. An Elan installation typically exposes these through `$HOME/.elan/bin`.
+On Linux, use a new directory and obtain the full 40-character proof commit *C* from the separately supplied public verification receipt. Put that value in `C` before running the following commands. Prerequisites are Bash, Git, Python 3.11 or later, and the pinned Lean toolchain with Lake and `leanchecker` on the executable path. An Elan installation typically exposes these through `$HOME/.elan/bin`.
 
 ```bash
-ssh hail
 export PATH="$HOME/.elan/bin:$PATH"
 C='paste the full commit from the public verification receipt here'
 git clone --no-checkout https://github.com/eldernos/MathematicsResearch.git owner-replay-101
@@ -60,7 +60,7 @@ Track E adjudicated all 97 remaining historical pre-Phase-93 mixed rows. Its cla
 
 ## Negative controls
 
-The fixture run requires **28 rejections in 24 groups**. The [16 inherited groups](../../phase100/OwnerReplay/README.md#negative-controls) account for 20 mutations. Each new group changes one expected type and requires Lean’s type mismatch diagnostic. Rejection establishes a difference in the statements. It does not establish a mathematical counterexample.
+The fixture run requires **29 rejections in 25 groups**. The [16 inherited groups](../../phase100/OwnerReplay/README.md#negative-controls) account for 20 mutations. Each new group changes one expected type and requires Lean’s type mismatch diagnostic. Rejection establishes a difference in the statements. It does not establish a mathematical counterexample.
 
 | Group | Changed statement |
 | --- | --- |
@@ -71,6 +71,7 @@ The fixture run requires **28 rejections in 24 groups**. The [16 inherited group
 | `uncapped-return` | H-51 omits the polynomial cap and its constants. |
 | `exponential-bits` | H-50 allows 2ᴱ bits where the stated budget is *E*. |
 | `steering-sign` | H-52 uses +12 in both endpoints of the return test. |
+| `missing-irrationality` | H-53 loses its irrationality premise. |
 | `bounded-star` | H-49 uses star discrepancy. |
 
 No new headline here concerns a logarithm digit bound, a Taylor state, nearest-integer distance or odd moments. Promotion of a conditional logarithm bound and substitution of odd support for odd moments therefore have no targets in this bundle. The inherited conditional and promotion controls remain in force.

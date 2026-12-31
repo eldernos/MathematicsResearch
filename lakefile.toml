@@ -318,6 +318,7 @@ roots = [
   "NormalityChecker.Phase101QuarticFejer",
   "NormalityChecker.Phase101QuarticHeight",
   "NormalityChecker.Phase101QuarticClosure",
+  "NormalityChecker.Phase101QuarticData",
 ]
 
 [[lean_lib]]

@@ -1,6 +1,14 @@
-# Research directions after Phase 100
+# Research directions after Phase 101
 
-**[Phase 101 dispatch](phase101-dispatch.md)** · Test whether the initialized Taylor sums of ln 2 force more binary digit changes. Seek a single bounded quadratic base with a strict three-quarter discrepancy margin in Lean, and examine trace constructions for √7. These are research targets. Publication remains separate.
+[Results and decisions](../notes/phase101/Results.md) · [Owner replay](../notes/phase101/OwnerReplay/README.md)
+
+1. Reopen the binary logarithm problem only with an inequality that uses the incoming state from zero. Test it on both independent windows and then a single free start. Stop if the argument uses just local residues or assumes a distance lower bound equivalent to its goal.
+2. For critical Fourier saturation, test the first proposed extremizer against the full-cube constraints of GF-711. Stop if it only saturates the relaxed inequality.
+3. For scattered-bit access, compare the information in a fixed budget of adaptive queries with prefix access on matched fibers. Stop if the separation relies on uncharged advice. No complexity-class inference follows without an algorithm or reduction.
+
+The strict three-quarter height order for irrational mixed unit data is now formalized. The smaller degree-23 return bound is a paper argument. Five or more minimum-valuation terms remain open for the √7 autocorrelation test.
+
+## Historical position after Phase 100
 
 [Results](../notes/phase100/Results.md) · [One hundred phases](retrospective/retrospective-100.md) · [Replay](../notes/phase100/OwnerReplay/README.md) · [Audit decisions](../notes/phase100/Coverage/ChangeLedger.md)
 

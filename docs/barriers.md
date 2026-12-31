@@ -2,11 +2,11 @@
 
 # Barrier atlas
 
-The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 99; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 385 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 101; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 139 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 140 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
@@ -2622,6 +2622,24 @@ The 384 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Results:** [GF-719](results.md#gf-719) · [GF-720](results.md#gf-720) · [GF-721](results.md#gf-721)
 - **Benchmarks:** [BC-01](constants/bc-01.md) · [BC-02](constants/bc-02.md) · [BC-04](constants/bc-04.md)
 - **Sources:** [README.md](../notes/phase99/TraceClassification/README.md) · [README.md](../notes/phase99/OppositeNorms/README.md) · [Phase99OppositeNorms.lean](../NormalityChecker/Phase99OppositeNorms.lean) · [SharedFibre.md](../notes/phase88/Radices/SharedFibre.md)
+
+<a id="ba-385"></a>
+
+### BA-385 · Four minimum-valuation terms cannot cancel all odd moments over Q(√7)
+
+**Evidence:** Paper proof · **Target:** Cancel every odd autocorrelation moment in a mixed trace over Q(√7).
+
+**Blocked mechanism.** Allow arbitrary gaps and heights but at most four coefficients of least valuation at √7.
+
+**Statement.** Reduction modulo √7 leaves at most four terms. An odd power through order 13 has nonzero constant term, excluding simultaneous cancellation.
+
+**Witness or bound.** Among 663 primitive gap directions in the two-relation case, the 66 survivors after orders three and five are eliminated by orders nine, eleven and thirteen.
+
+**To bypass.** Use at least five minimum-valuation terms or a mechanism that does not require every odd moment to vanish.
+
+- **Lean scope:** No Lean claim. The finite elimination uses exact arithmetic.
+- **Results:** [GF-728](results.md#gf-728)
+- **Sources:** [README.md](../notes/phase101/TraceSeven/README.md) · [verify.py](../notes/phase101/TraceSeven/verify.py)
 
 <a id="information-limitation"></a>
 

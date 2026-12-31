@@ -2,7 +2,7 @@
 
 # State of the project
 
-What is proved, by subject, through Phase 100. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
+What is proved, by subject, through Phase 101. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
 
 Evidence labels follow the [verification guide](verification.md). A result marked † rests on a source not yet published after refereeing ([external sources](external-inputs.md)). Cross-model review is not independent human peer review.
 
@@ -27,7 +27,7 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | [GF-512](results.md#gf-512) Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | [GF-567](results.md#gf-567) A square-root alternative for equal outer pairs and middle trits |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | [GF-501](results.md#gf-501) Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 170 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 173 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
 | [21 · Several bases and simultaneous digits](#several-bases) | 47 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 33 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
@@ -1424,6 +1424,7 @@ This achieves asymptotic denominator rate at most (ln 2)/(2 ln(1 + √2)) ≈ 0.
 - [GF-723](results.md#gf-723) Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes (Lean · Phase 100)
   - improves: [GF-719](results.md#gf-719) Lean 4 conjugate-Laurent opposite-norm and norm-minus-two autocorrelation identities for √34 and √3 (Lean · Phase 99)
     - improves: [GF-715](results.md#gf-715) Mixed-norm quadratic changing-base extreme discrepancy above three quarters and paired-family ceiling (Written proof · Phase 98)
+- [GF-726](results.md#gf-726) One bounded base above three quarters for √2, the golden ratio and mixed unit data (Lean · Phase 101)
 - [GF-725](results.md#gf-725) Base height for unsteered mixed traces of norm −1 units (Lean · Phase 100)
 - [GF-718](results.md#gf-718) Qualitative Lean 4 monomial Weyl steering and unconditional norm-minus-one three-quarter mixed-trace discrepancy (Lean · Phase 99)
 - [GF-713](results.md#gf-713) Unconditional Lean 4 formalization of quadratic conjugate-trace changing-base discrepancy below one half and height-capped surrogate acceptance (Lean · Phase 98)
@@ -1466,6 +1467,8 @@ This achieves asymptotic denominator rate at most (ln 2)/(2 ln(1 + √2)) ≈ 0.
 - [GF-172](results.md#gf-172) Successive-packet restrictions for the actual Taylor–atanh comparison (Written proof · Phase 35)
   - improves: [GF-156](results.md#gf-156) Sharper entropy ceiling for the marked Taylor–atanh clock (Written proof · Phase 34)
 - [GF-47](results.md#gf-47) Fixed-distance collision & bounded-perturbation barriers for E(2) and E_+(2), all-p-adic BBP band law & O(log N)-reset barrier for ln 2, e band law, and √2 signed-digit equivalence (Written proof · Phase 25)
+- [GF-728](results.md#gf-728) An arbitrary-gap obstruction for trace autocorrelations over Q(√7) (Written proof · Phase 101)
+- [GF-727](results.md#gf-727) A one-sided fourth-power return of degree 23 (Written proof · Phase 101)
 - [GF-721](results.md#gf-721) Classification of short quadratic trace autocorrelations, √7 local conic obstruction, and reciprocal four-term 3/4 ceiling (Written proof · Phase 99)
 - [GF-693](results.md#gf-693) Rank-1 elliptic period-regulator audit (37a1, 43a1) and primitive-recursive adaptive first-failure searches for algebraic and logarithmic constants (Written proof · Phase 95)
 - [GF-680](results.md#gf-680) Every-rank elliptic regulator membership in the curve-period field and uniform logarithmic digit disagreement (Written proof · Phase 94)

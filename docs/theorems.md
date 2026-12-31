@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7607 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7620 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2670 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2683 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -8349,6 +8349,61 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase100Steering.quadratic_strict_of_norm_neg_two`](../NormalityChecker/Phase100SteeringClosure.lean#L210) [GF-723](results.md#gf-723) | Rational norm −2, with no separate assumption about the autocorrelation coefficients. |
 | [`Phase100Steering.sqrt_strict_of_norm_neg_one`](../NormalityChecker/Phase100SteeringClosure.lean#L223) [GF-723](results.md#gf-723) | Square-root specialization of the rational norm −1 criterion. |
 | [`Phase100Steering.sqrt_strict_of_norm_neg_two`](../NormalityChecker/Phase100SteeringClosure.lean#L230) [GF-723](results.md#gf-723) | Square-root specialization of the rational norm −2 criterion. |
+
+### Phase101QuarticClosure
+
+[`NormalityChecker/Phase101QuarticClosure.lean`](../NormalityChecker/Phase101QuarticClosure.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase101.polynomial_return`](../NormalityChecker/Phase101QuarticClosure.lean#L13) [GF-726](results.md#gf-726) |  |
+| [`Phase101.sqrt_two_return`](../NormalityChecker/Phase101QuarticClosure.lean#L36) [GF-726](results.md#gf-726) |  |
+| [`Phase101.sqrt_two_bounded`](../NormalityChecker/Phase101QuarticClosure.lean#L46) [GF-726](results.md#gf-726) |  |
+| [`Phase101.phi_return`](../NormalityChecker/Phase101QuarticClosure.lean#L52) [GF-726](results.md#gf-726) |  |
+| [`Phase101.phi_bounded`](../NormalityChecker/Phase101QuarticClosure.lean#L69) [GF-726](results.md#gf-726) |  |
+
+### Phase101QuarticData
+
+[`NormalityChecker/Phase101QuarticData.lean`](../NormalityChecker/Phase101QuarticData.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase101.data_bounded`](../NormalityChecker/Phase101QuarticData.lean#L22) [GF-726](results.md#gf-726) |  |
+
+### Phase101QuarticFejer
+
+[`NormalityChecker/Phase101QuarticFejer.lean`](../NormalityChecker/Phase101QuarticFejer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase101.fejer_hit`](../NormalityChecker/Phase101QuarticFejer.lean#L130) | A shifted Fejér kernel detects a fractional part strictly inside the target interval. |
+
+### Phase101QuarticHeight
+
+[`NormalityChecker/Phase101QuarticHeight.lean`](../NormalityChecker/Phase101QuarticHeight.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase101QuarticHeight.steered_height_of_polynomial_return`](../NormalityChecker/Phase101QuarticHeight.lean#L83) | Conditional composition with a polynomial one-sided quartic return bound. |
+| [`Phase101QuarticHeight.sqrt_two_steered_height_of_polynomial_return`](../NormalityChecker/Phase101QuarticHeight.lean#L130) |  |
+| [`Phase101QuarticHeight.phi_steered_height_of_polynomial_return`](../NormalityChecker/Phase101QuarticHeight.lean#L140) |  |
+
+### Phase101QuarticLinear
+
+[`NormalityChecker/Phase101QuarticLinear.lean`](../NormalityChecker/Phase101QuarticLinear.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase101.separation`](../NormalityChecker/Phase101QuarticLinear.lean#L32) |  |
+| [`Phase101.linear_sums`](../NormalityChecker/Phase101QuarticLinear.lean#L64) |  |
+
+### Phase101QuarticWeyl
+
+[`NormalityChecker/Phase101QuarticWeyl.lean`](../NormalityChecker/Phase101QuarticWeyl.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase101.quartic_sums`](../NormalityChecker/Phase101QuarticWeyl.lean#L71) | Three applications of finite differencing give a common polynomial length for all the requested quartic frequencies. |
 
 ### Phase54ArithmeticCertificates
 

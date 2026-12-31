@@ -13,6 +13,7 @@ import NormalityChecker.PeriodicClassification
 import NormalityChecker.Phase100QuadraticSize
 import NormalityChecker.Phase100SteeringClosure
 import NormalityChecker.Phase101QuarticClosure
+import NormalityChecker.Phase101QuarticData
 import NormalityChecker.Phase101QuarticFejer
 import NormalityChecker.Phase101QuarticHeight
 import NormalityChecker.Phase101QuarticLinear

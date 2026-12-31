@@ -970,6 +970,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-723](#gf-723) | Strict three-quarter discrepancy for √34, √3 and two quadratic norm classes | Lean |  |
 | [GF-724](#gf-724) | Base height for strict half star discrepancy of real quadratic irrationals | Lean |  |
 | [GF-725](#gf-725) | Base height for unsteered mixed traces of norm −1 units | Lean |  |
+| [GF-726](#gf-726) | One bounded base above three quarters for √2, the golden ratio and mixed unit data | Lean |  |
+| [GF-727](#gf-727) | A one-sided fourth-power return of degree 23 | Written proof |  |
+| [GF-728](#gf-728) | An arbitrary-gap obstruction for trace autocorrelations over Q(√7) | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | II |
@@ -19071,7 +19074,7 @@ Pushing changing-base extreme discrepancy past 3/4 for real quadratic irrational
 - **Computation:** [verify.py](../notes/phase98/MixedTraces/verify.py)
 - **Improves:** [GF-708](#gf-708)
 - **Improved by:** [GF-719](#gf-719) · [GF-720](#gf-720)
-- **Formalized by:** [GF-718](#gf-718)
+- **Formalized by:** [GF-718](#gf-718) · [GF-726](#gf-726)
 - **Uses:** [GF-697](#gf-697) · [GF-714](#gf-714)
 - **Used by:** [GF-721](#gf-721)
 
@@ -19219,6 +19222,55 @@ For each target with NormNegOneUnitData there is a natural K such that for every
 - **Asserts:** every prefix
 - **Phase:** Phase 100
 - **Uses:** [GF-718](#gf-718)
+
+<a id="gf-726"></a>
+
+### GF-726 · One bounded base above three quarters for √2, the golden ratio and mixed unit data
+
+**Evidence:** Lean · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For each irrational real x with NormNegOneUnitData, including √2 and the golden ratio, some natural K works for all N ≥ 5. There is an integer b ≥ 2 with bitLen b ≤ K N² (1 + ceil(log₂(N+1))) and extreme discrepancy D_N(x;b) > 3/4 + 1/(8N). For each named x, fixed natural C,d give a return 1 ≤ q ≤ C N^d with 0 < fract(−12 x q⁴) < 1/(32N) for every N ≥ 1.
+
+**Scope.** Kernel-verified. This formalizes the height order in GF-715. The base can vary with N. No search time or fixed-base digit law is asserted.
+
+- **Lean:** [`data_bounded`](../NormalityChecker/Phase101QuarticData.lean#L22) · [`sqrt_two_bounded`](../NormalityChecker/Phase101QuarticClosure.lean#L46) · [`phi_bounded`](../NormalityChecker/Phase101QuarticClosure.lean#L69) · [`sqrt_two_return`](../NormalityChecker/Phase101QuarticClosure.lean#L36) · [`phi_return`](../NormalityChecker/Phase101QuarticClosure.lean#L52) · [`polynomial_return`](../NormalityChecker/Phase101QuarticClosure.lean#L13)
+- **Fully qualified:** `NormalityChecker.Phase101.data_bounded`, `NormalityChecker.Phase101.sqrt_two_bounded`, `NormalityChecker.Phase101.phi_bounded`, `NormalityChecker.Phase101.sqrt_two_return`, `NormalityChecker.Phase101.phi_return`, `NormalityChecker.Phase101.polynomial_return`
+- **Proof:** [README.md](../notes/phase101/QuarticHeight/README.md) · [README.md](../notes/phase101/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 101
+- **Computation:** [example.py](../notes/phase101/QuarticHeight/example.py)
+- **Formalizes:** [GF-715](#gf-715)
+- **Related:** [GF-718](#gf-718) · [GF-725](#gf-725)
+
+<a id="gf-727"></a>
+
+### GF-727 · A one-sided fourth-power return of degree 23
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For real α and positive integer D with dist(mα, ℤ) ≥ 1/(Dm) for all integers m ≥ 1, each integer N ≥ 1 admits 1 ≤ q ≤ 48D(64N)(4096N)^22 with 0 < fract(αq⁴) < 1/(32N).
+
+**Scope.** Paper proof. This reduces the sufficient power of N in the earlier D1 estimate at this width from 24 to 23. The formal proof uses a larger exponent.
+
+- **Proof:** [README.md](../notes/phase101/QuarticHeight/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 101
+- **Related:** [GF-715](#gf-715) · [GF-726](#gf-726)
+
+<a id="gf-728"></a>
+
+### GF-728 · An arbitrary-gap obstruction for trace autocorrelations over Q(√7)
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For every nonzero Laurent polynomial g over Q(√7) with at most four coefficients attaining minimum valuation at √7, the constant term of (g(Y) conjugate(g)(1/Y))^n is nonzero for some n in {1,3,5,9,11,13}.
+
+**Scope.** Paper proof with a finite certificate over the residue field. Unrestricted additional terms of higher valuation are allowed. No field-wide obstruction or discrepancy estimate follows.
+
+- **Proof:** [README.md](../notes/phase101/TraceSeven/README.md)
+- **Phase:** Phase 101
+- **Computation:** [verify.py](../notes/phase101/TraceSeven/verify.py)
+- **Related:** [GF-721](#gf-721)
 
 ## Counterexamples and impossibility results
 
