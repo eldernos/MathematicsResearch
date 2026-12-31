@@ -29,10 +29,10 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 1 | 26 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 2 | 22 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 2 | 36 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 173 | 26 | 6 | 141 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 47 | 3 | 2 | 42 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 175 | 27 | 6 | 142 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 51 | 6 | 2 | 43 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
-| [23 · Computability and excluded methods](#computability-barriers) | 33 | 0 | 0 | 33 | 0 |
+| [23 · Computability and excluded methods](#computability-barriers) | 34 | 0 | 0 | 34 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 2 | 37 | 0 |
 | [25 · Sparse selections and partitions of the logarithm series](#logarithm-selections) | 87 | 24 | 0 | 63 | 0 |
 
@@ -990,6 +990,8 @@ A rational approximation can determine many digits and still say little about th
 | [GF-726](results.md#gf-726) | One bounded base above three quarters for √2, the golden ratio and mixed unit data | Lean | every prefix |
 | [GF-727](results.md#gf-727) | A one-sided fourth-power return of degree 23 | Written proof | every prefix |
 | [GF-728](results.md#gf-728) | An arbitrary-gap obstruction for trace autocorrelations over Q(√7) | Written proof |  |
+| [GF-734](results.md#gf-734) | Five terms with all odd autocorrelation moments zero modulo seven | Lean |  |
+| [GF-735](results.md#gf-735) | Finite-precision lifts and the two-lag obstruction over Q(√7) | Written proof |  |
 
 <a id="several-bases"></a>
 
@@ -1046,6 +1048,10 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-708](results.md#gf-708) | Quadratic conjugate-trace polynomial-time permutation defeat below one half, two-gap solver on √2 and φ, and transcendental search obstructions | Written proof | eventually, limit law, finite range |
 | [GF-712](results.md#gf-712) | Unconditional Lean 4 closure of the upper taper test and two-sided base-range, trial-index, and abstract description-cost laws | Lean | eventually, limit law, almost every number |
 | [GF-722](results.md#gf-722) | Printed-core Lean 4 closure for base ranges, countable lists, concrete literal machine, bit caps, repeated trials, and owner replay | Lean | every prefix, eventually, limit law, almost every number |
+| [GF-729](results.md#gf-729) | A single critical Fourier coefficient gives all four base-range limits | Written proof | eventually, limit law, almost every number |
+| [GF-730](results.md#gf-730) | A polynomial count of exceptional ordered pairs at the last occupied time | Lean | every prefix |
+| [GF-731](results.md#gf-731) | Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen | Lean | every prefix |
+| [GF-732](results.md#gf-732) | Conditional transfer of summable prefix estimates to all four rates | Lean | eventually, limit law, almost every number |
 
 <a id="certificates"></a>
 
@@ -1145,6 +1151,7 @@ Even a promise that the answer is either perfect uniformity or maximal discrepan
 | [GF-705](results.md#gf-705) | Two-gap extreme-discrepancy search reduction eliminating Diophantine separation and complexity audit of GF-697 | Written proof | eventually, finite range |
 | [GF-711](results.md#gf-711) | Critical Fourier saturation at ε = 1/2: constructive global c = 1.01 singular witness and full-cube √(2I(1/2)) variational obstruction | Written proof | eventually, limit law, almost every number |
 | [GF-716](results.md#gf-716) | Bounded complexity classification of two-gap changing-base search and restricted golden-ratio prefix completion | Written proof | every prefix, eventually, finite range |
+| [GF-733](results.md#gf-733) | Negative tail averages obstruct simultaneous early selection under uniform decay | Written proof | eventually |
 
 <a id="beyond-families"></a>
 

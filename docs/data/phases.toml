@@ -2429,3 +2429,15 @@ folders = ["notes/phase101", "reviews/phase101"]
 receipts = ["reviews/phase101/Challenge.md", "reviews/phase101/Verification.md"]
 lean_modules = ["Phase101QuarticLinear", "Phase101QuarticWeyl", "Phase101QuarticFejer", "Phase101QuarticHeight", "Phase101QuarticClosure", "Phase101QuarticData"]
 results = ["GF-726", "GF-727", "GF-728"]
+
+[[phase]]
+key = "phase-102"
+kind = "phase"
+number = 102
+title = "Phase 102"
+headline = "One critical Fourier coefficient suffices for four sharp rates at tolerance one half. Five terms cancel every odd autocorrelation moment modulo seven. The exact two-lag lift over Q(√7) fails."
+review = "review/phases/102.html"
+folders = ["notes/phase102", "reviews/phase102"]
+receipts = ["reviews/phase102/Challenge.md"]
+lean_modules = ["Phase102Transfer", "Phase102Partners", "Phase102Trace", "Phase102Budget", "Phase102Sharp"]
+results = ["GF-729", "GF-730", "GF-731", "GF-732", "GF-733", "GF-734", "GF-735"]

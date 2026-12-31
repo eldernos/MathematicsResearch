@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-47 registered results: Kernel-verified 3, Lean-supported paper proof 2, Paper proof 42. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+51 registered results: Kernel-verified 6, Lean-supported paper proof 2, Paper proof 43. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -383,3 +383,35 @@ Lean 4 unconditionally proves the upper taper test and removes it from the two-s
 Lean 4 closes printed consecutive base-range and description-cost bridges (countable predetermined lists, concrete literal machine, bit-cap dichotomy, repeated-trial bounds) with a single-command 37-headline owner replay and 10 negative controls.
 
 **Kernel-verified** · [Phase 99](../phases-3.md#phase-99) · [statement, scope and proofs](../id/gf-701-725.md#gf-722) · proof: [phase99/PrintClosure](../../../notes/phase99/PrintClosure/README.md), [phase99/OwnerReplay](../../../notes/phase99/OwnerReplay/README.md), [reviews/phase99/E-review.md](../../../reviews/phase99/E-review.md), [reviews/phase99/E-recheck.md](../../../reviews/phase99/E-recheck.md), [reviews/phase99/F-review.md](../../../reviews/phase99/F-review.md)
+
+<a id="gf-729"></a>
+
+### GF-729 · A single critical Fourier coefficient gives all four base-range limits
+
+Fourier tails O(exp(−13√log H)) suffice at tolerance one half for the sharp exponential rate of all four base ranges. The law holds simultaneously for any fixed countable collection of injective base lists.
+
+**Paper proof** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-729) · proof: [phase102/Lower](../../../notes/phase102/Lower/README.md), [phase102/Upper](../../../notes/phase102/Upper/README.md), [phase102/Sharpness](../../../notes/phase102/Sharpness/README.md)
+
+<a id="gf-730"></a>
+
+### GF-730 · A polynomial count of exceptional ordered pairs at the last occupied time
+
+For m distinct bases ≥ H ≥ 4K+2, at most 2(1+32K)K²N²m ordered pairs violate separation at the highest occupied time. The two nonzero frequency rows have bandwidth K and use times 2 through N−1.
+
+**Kernel-verified** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-730) · proof: [phase102/Upper](../../../notes/phase102/Upper/README.md), [phase102/OwnerReplay](../../../notes/phase102/OwnerReplay/README.md)
+
+<a id="gf-731"></a>
+
+### GF-731 · Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen
+
+For a separated finite Fourier layer, the error at coefficient 13 is at most C exp(−√(Nd)/40) times the product of zero-mode norms under either of two prefix budgets. A dyadic increment estimate supplies the numerical cost bound.
+
+**Kernel-verified** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-731) · proof: [phase102/Lower](../../../notes/phase102/Lower/README.md), [phase102/OwnerReplay](../../../notes/phase102/OwnerReplay/README.md)
+
+<a id="gf-732"></a>
+
+### GF-732 · Conditional transfer of summable prefix estimates to all four rates
+
+At tolerance one half, summable subcritical extreme failures imply all four lower rates. Summable supercritical prefixes with no star failure then give all four limits for a fixed admissible list and for natural order.
+
+**Kernel-verified** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-732) · proof: [phase102/Upper](../../../notes/phase102/Upper/README.md), [phase102/OwnerReplay](../../../notes/phase102/OwnerReplay/README.md)

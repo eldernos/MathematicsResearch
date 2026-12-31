@@ -2,11 +2,11 @@
 
 # Barrier atlas
 
-The 385 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 101; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 387 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 102; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 140 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 142 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
@@ -2640,6 +2640,42 @@ The 385 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** No Lean claim. The finite elimination uses exact arithmetic.
 - **Results:** [GF-728](results.md#gf-728)
 - **Sources:** [README.md](../notes/phase101/TraceSeven/README.md) · [verify.py](../notes/phase101/TraceSeven/verify.py)
+
+<a id="ba-386"></a>
+
+### BA-386 · A lower bound on negative fluctuations under critical Fourier decay
+
+**Evidence:** Paper proof · **Target:** Maintain early success while suppressing negative parts across every base in the shell.
+
+**Blocked mechanism.** Require both hypotheses of GF-711 Theorem 3.2(2) with fixed parameters and common positive critical Fourier decay.
+
+**Statement.** For every sufficiently large horizon the negative-part bound forces multiplicity at least a constant times H/N, while the signed first moment allows only exponentially small multiplicity relative to H.
+
+**Witness or bound.** The centered smooth test has Haar diagonal V/n and exponentially small off-diagonal and Fourier errors.
+
+**To bypass.** Allow ordinary negative fluctuations or change the fixed-parameter tail test.
+
+- **Lean scope:** The obstruction itself is a paper proof.
+- **Results:** [GF-733](results.md#gf-733)
+- **Sources:** [README.md](../notes/phase102/Sharpness/README.md)
+
+<a id="ba-387"></a>
+
+### BA-387 · Exact two-lag autocorrelation over Q(√7)
+
+**Evidence:** Paper proof · **Target:** Lift the residue example with exactly the two lags ±4.
+
+**Blocked mechanism.** Factor eY⁴+conjugate(e)Y⁻⁴ as a nonzero conjugate autocorrelation over Q(√7).
+
+**Statement.** The residue of the normalized extreme coefficient forces a nonsquare parameter. The resulting degree-eight polynomial cannot split into quartics exchanged by conjugate reversal.
+
+**Witness or bound.** Even when the exceptional binomial factorization occurs, the two irreducible quartics are separately fixed up to scalars.
+
+**To bypass.** Allow extra lags that disappear on reduction or a different mechanism for odd-moment vanishing.
+
+- **Lean scope:** The obstruction itself is a paper proof.
+- **Results:** [GF-735](results.md#gf-735)
+- **Sources:** [README.md](../notes/phase102/TraceSeven/README.md)
 
 <a id="information-limitation"></a>
 

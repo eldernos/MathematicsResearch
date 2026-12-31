@@ -108,6 +108,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 99](#phase-99) |  | 6 | 5 |
 | [Phase 100](#phase-100) |  | 3 | 2 |
 | [Phase 101](#phase-101) |  | 3 | 6 |
+| [Phase 102](#phase-102) |  | 7 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1311,3 +1312,15 @@ A bounded base and a strict three-quarter margin now share one Lean witness. A p
 **Results:** [GF-726](results.md#gf-726) · [GF-727](results.md#gf-727) · [GF-728](results.md#gf-728)
 
 **Lean modules first added:** [Phase101QuarticLinear](../NormalityChecker/Phase101QuarticLinear.lean) · [Phase101QuarticWeyl](../NormalityChecker/Phase101QuarticWeyl.lean) · [Phase101QuarticFejer](../NormalityChecker/Phase101QuarticFejer.lean) · [Phase101QuarticHeight](../NormalityChecker/Phase101QuarticHeight.lean) · [Phase101QuarticClosure](../NormalityChecker/Phase101QuarticClosure.lean) · [Phase101QuarticData](../NormalityChecker/Phase101QuarticData.lean)
+
+<a id="phase-102"></a>
+
+## Phase 102
+
+One critical Fourier coefficient suffices for four sharp rates at tolerance one half. Five terms cancel every odd autocorrelation moment modulo seven. The exact two-lag lift over Q(√7) fails.
+
+[notes/phase102](../notes/phase102) · [reviews/phase102](../reviews/phase102) · [receipt Challenge.md](../reviews/phase102/Challenge.md)
+
+**Results:** [GF-729](results.md#gf-729) · [GF-730](results.md#gf-730) · [GF-731](results.md#gf-731) · [GF-732](results.md#gf-732) · [GF-733](results.md#gf-733) · [GF-734](results.md#gf-734) · [GF-735](results.md#gf-735)
+
+**Lean modules first added:** [Phase102Transfer](../NormalityChecker/Phase102Transfer.lean) · [Phase102Partners](../NormalityChecker/Phase102Partners.lean) · [Phase102Trace](../NormalityChecker/Phase102Trace.lean) · [Phase102Budget](../NormalityChecker/Phase102Budget.lean) · [Phase102Sharp](../NormalityChecker/Phase102Sharp.lean)

@@ -6,7 +6,7 @@
 
 Even a promise that the answer is either perfect uniformity or maximal discrepancy does not make binary normality recognizable from arbitrary digit programs.
 
-33 registered results: Paper proof 33. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+34 registered results: Paper proof 34. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="ac-10"></a>
 
@@ -271,3 +271,11 @@ An explicit singular Jackson-bump measure strictly past c = 1 attains critical F
 Seven two-gap changing-base search formulations separate sparse tally, TFNP, and variable-prefix NP complexity, with a polynomial-time Lucas solver for high golden-ratio dyadic shells; general completion and P vs. NP stay open.
 
 **Paper proof** · [Phase 98](../phases-3.md#phase-98) · [statement, scope and proofs](../id/gf-701-725.md#gf-716) · proof: [phase98/ComplexityClass](../../../notes/phase98/ComplexityClass/README.md), [reviews/phase98/H-review.md](../../../reviews/phase98/H-review.md), [reviews/phase98/H-recheck.md](../../../reviews/phase98/H-recheck.md) · benchmark: [BC-04 Golden ratio φ](../../constants/bc-04.md)
+
+<a id="gf-733"></a>
+
+### GF-733 · Negative tail averages obstruct simultaneous early selection under uniform decay
+
+Under any common positive critical decay coefficient, a fixed smooth centered tail average has negative part of order at least 1/N per base. A positive-mass early selection cannot also satisfy the all-base negative-part bound.
+
+**Paper proof** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-733) · proof: [phase102/Sharpness](../../../notes/phase102/Sharpness/README.md)

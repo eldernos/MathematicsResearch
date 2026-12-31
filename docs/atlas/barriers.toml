@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 101"
+status_as_of = "Phase 102"
 category_count = 5
-record_count = 385
+record_count = 387
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -6195,3 +6195,35 @@ bypass_conditions = "Use at least five minimum-valuation terms or a mechanism th
 evidence_level = "Paper proof"
 lean_scope = "No Lean claim. The finite elimination uses exact arithmetic."
 sources = ["notes/phase101/TraceSeven/README.md", "notes/phase101/TraceSeven/verify.py"]
+
+[[barrier]]
+id = "BA-386"
+name = "A lower bound on negative fluctuations under critical Fourier decay"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-733"]
+expansion_ids = []
+benchmarks = []
+target_property = "Maintain early success while suppressing negative parts across every base in the shell."
+blocked_mechanism = "Require both hypotheses of GF-711 Theorem 3.2(2) with fixed parameters and common positive critical Fourier decay."
+statement = "For every sufficiently large horizon the negative-part bound forces multiplicity at least a constant times H/N, while the signed first moment allows only exponentially small multiplicity relative to H."
+witness_or_bound = "The centered smooth test has Haar diagonal V/n and exponentially small off-diagonal and Fourier errors."
+bypass_conditions = "Allow ordinary negative fluctuations or change the fixed-parameter tail test."
+evidence_level = "Paper proof"
+lean_scope = "The obstruction itself is a paper proof."
+sources = ["notes/phase102/Sharpness/README.md"]
+
+[[barrier]]
+id = "BA-387"
+name = "Exact two-lag autocorrelation over Q(√7)"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-735"]
+expansion_ids = []
+benchmarks = []
+target_property = "Lift the residue example with exactly the two lags ±4."
+blocked_mechanism = "Factor eY⁴+conjugate(e)Y⁻⁴ as a nonzero conjugate autocorrelation over Q(√7)."
+statement = "The residue of the normalized extreme coefficient forces a nonsquare parameter. The resulting degree-eight polynomial cannot split into quartics exchanged by conjugate reversal."
+witness_or_bound = "Even when the exceptional binomial factorization occurs, the two irreducible quartics are separately fixed up to scalars."
+bypass_conditions = "Allow extra lags that disappear on reduction or a different mechanism for odd-moment vanishing."
+evidence_level = "Paper proof"
+lean_scope = "The obstruction itself is a paper proof."
+sources = ["notes/phase102/TraceSeven/README.md"]

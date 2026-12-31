@@ -13653,3 +13653,115 @@ computation = ["notes/phase101/TraceSeven/verify.py"]
 inputs = []
 input_sources = []
 related = ["GF-721"]
+
+[[result]]
+id = "GF-729"
+title = "A single critical Fourier coefficient gives all four base-range limits"
+blurb = "Fourier tails O(exp(−13√log H)) suffice at tolerance one half for the sharp exponential rate of all four base ranges. The law holds simultaneously for any fixed countable collection of injective base lists."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "For any Borel probability with T(H) ≤ C exp(−13√log H) eventually and each predetermined countable collection of injective lists of integer bases ≥ 2, almost surely the logarithms of the first failing trial indices divided by N tend to the Bernoulli rate I(1/2) at tolerance 1/2 for instantaneous and persistent extreme and star scans. This includes natural base ranges. For each other fixed tolerance in (0,1) some finite sufficient coefficient exists."
+scope = "Paper proof. The coefficient precedes all rate slacks and measures. Neither optimality nor a higher-moment law follows. The comparison at 13 and the summability transfers have partial Lean coverage."
+proof = ["notes/phase102/Lower/README.md", "notes/phase102/Upper/README.md", "notes/phase102/Sharpness/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase102/Lower/check.py"]
+related = ["GF-674", "GF-684", "GF-689", "GF-699", "GF-707", "GF-711"]
+
+[[result]]
+id = "GF-730"
+title = "A polynomial count of exceptional ordered pairs at the last occupied time"
+blurb = "For m distinct bases ≥ H ≥ 4K+2, at most 2(1+32K)K²N²m ordered pairs violate separation at the highest occupied time. The two nonzero frequency rows have bandwidth K and use times 2 through N−1."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = ["NormalityChecker.Phase102Partners.card_exceptionalPairs_le", "NormalityChecker.Phase102Partners.single_row_separation"]
+statement = "For natural N,H,K with K ≥ 1 and H ≥ 4K+2 and a finite set B of bases ≥ H, the number of ordered pairs admitting two nonzero signed integer rows of bandwidth K and residual magnitude < H^(d−1) at their highest occupied time 2 ≤ d < N is at most 2(1+32K)K²N² |B|. A single occupied row cannot violate this separation."
+scope = "Kernel-verified. Counts pairs, including eligible diagonals, irrespective of multiplicity of witnesses. No common upper bound on the bases."
+proof = ["notes/phase102/Upper/README.md", "notes/phase102/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+
+[[result]]
+id = "GF-731"
+title = "Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen"
+blurb = "For a separated finite Fourier layer, the error at coefficient 13 is at most C exp(−√(Nd)/40) times the product of zero-mode norms under either of two prefix budgets. A dyadic increment estimate supplies the numerical cost bound."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = ["NormalityChecker.Phase102.sharp_layer", "NormalityChecker.Phase102.sharp_budget", "NormalityChecker.Phase102.relative_layer", "NormalityChecker.Phase102.critical_layer", "NormalityChecker.Phase102.resolution_budget"]
+statement = "For 1 ≤ d ≤ N the sum of 5d and L increments bounded by both d and (25/32)N 2^(−j)+B for j=0,…,L−1 is ≤ (33/5)√(Nd) if B ≥ 0 and LB ≤ (3/80)√N. At separation exp(γNd) above the decay onset and prefix cost ≤ A√(Nd), for (γ,A)=(6/25,43/5) or (1/2,66/5), the layer norm is bounded by C exp(−√(Nd)/40) times the product of zero-mode norms, assuming coefficient-13 decay with prefactor C, finite coordinate bandwidth, no frequencies after d and each absolute coefficient sum ≤ 2 raised to its level times the zero-mode norm."
+scope = "Kernel-verified finite inequalities. Time is reindexed from one. The singular-law integration and the construction of the brackets are paper steps."
+proof = ["notes/phase102/Lower/README.md", "notes/phase102/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+
+[[result]]
+id = "GF-732"
+title = "Conditional transfer of summable prefix estimates to all four rates"
+blurb = "At tolerance one half, summable subcritical extreme failures imply all four lower rates. Summable supercritical prefixes with no star failure then give all four limits for a fixed admissible list and for natural order."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "lean"
+lean = ["NormalityChecker.Phase102Transfer.ae_four_limits", "NormalityChecker.Phase102Transfer.ae_four_lower", "NormalityChecker.Phase102Transfer.ae_natural_four_limits"]
+statement = "For a real probability measure and a fixed injective list of integer bases ≥ 2, assume summable failure probabilities for each positive rational rate below I(1/2) through the exponential floor, and summable probabilities of no star failure for each rational rate above I(1/2) through the exponential ceiling. Almost surely all four normalized log trial indices converge to I(1/2). The lower premise alone yields the four liminf bounds even for arbitrary lists."
+scope = "Kernel-verified conditional implication. Fourier decay does not occur as a substitute for the two summability premises."
+proof = ["notes/phase102/Upper/README.md", "notes/phase102/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+
+[[result]]
+id = "GF-733"
+title = "Negative tail averages obstruct simultaneous early selection under uniform decay"
+blurb = "Under any common positive critical decay coefficient, a fixed smooth centered tail average has negative part of order at least 1/N per base. A positive-mass early selection cannot also satisfy the all-base negative-part bound."
+topic = "counterexamples"
+group = "computability-barriers"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "In the fixed parameter setting of GF-711 Theorem 3.2(2), even one admissible interior cutoff α rules out coexistence of hypotheses (a) and (b) along unbounded horizons under uniform T(H) ≤ C exp(−c√log H) for fixed c>0 and common onset. No polynomial degree or late-count lower bound is needed."
+scope = "Paper proof. The stage implication of GF-711 Theorem 3.2(2) is vacuous for positive c. Its numerical part (1) stands. It does not raise the lower threshold or require independence between bases."
+proof = ["notes/phase102/Sharpness/README.md"]
+inputs = []
+input_sources = []
+related = ["GF-711"]
+
+[[result]]
+id = "GF-734"
+title = "Five terms with all odd autocorrelation moments zero modulo seven"
+blurb = "The Laurent polynomial with coefficients 1, 2, 2, −2, 1 has autocorrelation supported at ±4 modulo seven, so every odd power has zero constant term. A Cartier identity extracts coefficients from a product with a seventh power."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "lean"
+lean = ["NormalityChecker.Phase102Trace.odd_constant_term", "NormalityChecker.Phase102Trace.autocorrelation", "NormalityChecker.Phase102Trace.cartier_mul_pow", "NormalityChecker.Phase102Trace.coeff_cartier"]
+statement = "Over the field of seven elements let h(Y)=1+2Y+2Y²−2Y³+Y⁴. The constant coefficient of (h(Y)h(1/Y))^n vanishes for every odd natural n. For arbitrary Laurent polynomials f,g and integer r, the operator retaining and reindexing coefficients at 7i+r satisfies C_r(fg⁷)=C_r(f)g."
+scope = "Kernel-verified in characteristic seven. Minimality depends on the prior four-term elimination. The decision algorithm and the lift argument have separate scope."
+proof = ["notes/phase102/TraceSeven/README.md", "notes/phase102/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase102/TraceSeven/check.py"]
+related = ["GF-728"]
+
+[[result]]
+id = "GF-735"
+title = "Finite-precision lifts and the two-lag obstruction over Q(√7)"
+blurb = "The five-term example lifts through every power of seven, yet no Laurent polynomial over Q(√7) has conjugate autocorrelation supported exactly at ±4. A parity-aware decision procedure tests all odd moments at fixed width modulo seven."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "paper"
+statement = "At each k ≥ 1 an integer lift of the five-term example has autocorrelation Y⁴+Y⁻⁴ modulo 7^k. Over Q(√7) no nonzero Laurent polynomial has conjugate autocorrelation eY⁴+conjugate(e)Y⁻⁴ with e nonzero. For any input of width W over the field of seven elements, odd constant-term vanishing is decidable by parity-indexed spans of total dimension at most 2(W+1)."
+scope = "Paper proof. The compatible lift is local. Additional nonzero lags can disappear on reduction. No field-wide exclusion of odd-moment vanishing follows."
+proof = ["notes/phase102/TraceSeven/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase102/TraceSeven/check.py"]
+related = ["GF-728", "GF-734"]

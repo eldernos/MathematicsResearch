@@ -299,4 +299,20 @@ A bounded base and a strict three-quarter margin now share one Lean witness. A p
 - [GF-727](id/gf-726-750.md#gf-727) · A one-sided fourth-power return of degree 23 · *Paper proof* — If each positive integer multiple mα is at least 1/(Dm) from the integers, some positive q ≤ 48D(64N)(4096N)²² makes the fractional part of αq⁴ strictly between 0 and 1/(32N).
 - [GF-728](id/gf-726-750.md#gf-728) · An arbitrary-gap obstruction for trace autocorrelations over Q(√7) · *Paper proof* — If at most four coefficients of a Laurent polynomial over Q(√7) have minimum valuation at √7, its conjugate autocorrelation has a nonzero constant term in some power of order 1, 3, 5, 9, 11 or 13. The gaps are unrestricted.
 
+<a id="phase-102"></a>
+
+## Phase 102
+
+One critical Fourier coefficient suffices for four sharp rates at tolerance one half. Five terms cancel every odd autocorrelation moment modulo seven. The exact two-lag lift over Q(√7) fails.
+
+7 registered results first proved here:
+
+- [GF-729](id/gf-726-750.md#gf-729) · A single critical Fourier coefficient gives all four base-range limits · *Paper proof* — Fourier tails O(exp(−13√log H)) suffice at tolerance one half for the sharp exponential rate of all four base ranges. The law holds simultaneously for any fixed countable collection of injective base lists.
+- [GF-730](id/gf-726-750.md#gf-730) · A polynomial count of exceptional ordered pairs at the last occupied time · *Kernel-verified* — For m distinct bases ≥ H ≥ 4K+2, at most 2(1+32K)K²N²m ordered pairs violate separation at the highest occupied time. The two nonzero frequency rows have bandwidth K and use times 2 through N−1.
+- [GF-731](id/gf-726-750.md#gf-731) · Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen · *Kernel-verified* — For a separated finite Fourier layer, the error at coefficient 13 is at most C exp(−√(Nd)/40) times the product of zero-mode norms under either of two prefix budgets. A dyadic increment estimate supplies the numerical cost bound.
+- [GF-732](id/gf-726-750.md#gf-732) · Conditional transfer of summable prefix estimates to all four rates · *Kernel-verified* — At tolerance one half, summable subcritical extreme failures imply all four lower rates. Summable supercritical prefixes with no star failure then give all four limits for a fixed admissible list and for natural order.
+- [GF-733](id/gf-726-750.md#gf-733) · Negative tail averages obstruct simultaneous early selection under uniform decay · *Paper proof* — Under any common positive critical decay coefficient, a fixed smooth centered tail average has negative part of order at least 1/N per base. A positive-mass early selection cannot also satisfy the all-base negative-part bound.
+- [GF-734](id/gf-726-750.md#gf-734) · Five terms with all odd autocorrelation moments zero modulo seven · *Kernel-verified* — The Laurent polynomial with coefficients 1, 2, 2, −2, 1 has autocorrelation supported at ±4 modulo seven, so every odd power has zero constant term. A Cartier identity extracts coefficients from a product with a seventh power.
+- [GF-735](id/gf-726-750.md#gf-735) · Finite-precision lifts and the two-lag obstruction over Q(√7) · *Paper proof* — The five-term example lifts through every power of seven, yet no Laurent polynomial over Q(√7) has conjugate autocorrelation supported exactly at ±4. A parity-aware decision procedure tests all odd moments at fixed width modulo seven.
+
 Part 3 of 3 · [previous part](phases-2.md) · parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md)

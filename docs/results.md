@@ -386,6 +386,10 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-709](#gf-709) | Coupled 2-adic transformations: selected-carry resonance at bias 1/4 and general multi-partner subgroup entropy criterion | Written proof |  |
 | [GF-712](#gf-712) | Unconditional Lean 4 closure of the upper taper test and two-sided base-range, trial-index, and abstract description-cost laws | Lean |  |
 | [GF-722](#gf-722) | Printed-core Lean 4 closure for base ranges, countable lists, concrete literal machine, bit caps, repeated trials, and owner replay | Lean |  |
+| [GF-729](#gf-729) | A single critical Fourier coefficient gives all four base-range limits | Written proof |  |
+| [GF-730](#gf-730) | A polynomial count of exceptional ordered pairs at the last occupied time | Lean |  |
+| [GF-731](#gf-731) | Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen | Lean |  |
+| [GF-732](#gf-732) | Conditional transfer of summable prefix estimates to all four rates | Lean |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -973,6 +977,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-726](#gf-726) | One bounded base above three quarters for √2, the golden ratio and mixed unit data | Lean |  |
 | [GF-727](#gf-727) | A one-sided fourth-power return of degree 23 | Written proof |  |
 | [GF-728](#gf-728) | An arbitrary-gap obstruction for trace autocorrelations over Q(√7) | Written proof |  |
+| [GF-734](#gf-734) | Five terms with all odd autocorrelation moments zero modulo seven | Lean |  |
+| [GF-735](#gf-735) | Finite-precision lifts and the two-lag obstruction over Q(√7) | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | II |
@@ -1044,6 +1050,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-705](#gf-705) | Two-gap extreme-discrepancy search reduction eliminating Diophantine separation and complexity audit of GF-697 | Written proof |  |
 | [GF-711](#gf-711) | Critical Fourier saturation at ε = 1/2: constructive global c = 1.01 singular witness and full-cube √(2I(1/2)) variational obstruction | Written proof |  |
 | [GF-716](#gf-716) | Bounded complexity classification of two-gap changing-base search and restricted golden-ratio prefix completion | Written proof |  |
+| [GF-733](#gf-733) | Negative tail averages obstruct simultaneous early selection under uniform decay | Written proof |  |
 
 ★ marks the principal results presented in the [README](../README.md) and on the [principal results page](principal-results.md).
 
@@ -8339,6 +8346,74 @@ Closing the printed-statement correspondence for *BaseRange* and *OrderCost* in 
 - **Phase:** Phase 99
 - **Formalizes:** [GF-674](#gf-674) · [GF-684](#gf-684) · [GF-694](#gf-694) · [GF-704](#gf-704)
 - **Uses:** [GF-712](#gf-712)
+
+<a id="gf-729"></a>
+
+### GF-729 · A single critical Fourier coefficient gives all four base-range limits
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For any Borel probability with T(H) ≤ C exp(−13√log H) eventually and each predetermined countable collection of injective lists of integer bases ≥ 2, almost surely the logarithms of the first failing trial indices divided by N tend to the Bernoulli rate I(1/2) at tolerance 1/2 for instantaneous and persistent extreme and star scans. This includes natural base ranges. For each other fixed tolerance in (0,1) some finite sufficient coefficient exists.
+
+**Scope.** Paper proof. The coefficient precedes all rate slacks and measures. Neither optimality nor a higher-moment law follows. The comparison at 13 and the summability transfers have partial Lean coverage.
+
+- **Proof:** [README.md](../notes/phase102/Lower/README.md) · [README.md](../notes/phase102/Upper/README.md) · [README.md](../notes/phase102/Sharpness/README.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 102
+- **Computation:** [check.py](../notes/phase102/Lower/check.py)
+- **Formalized by:** [GF-730](#gf-730) · [GF-731](#gf-731) · [GF-732](#gf-732)
+- **Related:** [GF-674](#gf-674) · [GF-684](#gf-684) · [GF-689](#gf-689) · [GF-699](#gf-699) · [GF-707](#gf-707) · [GF-711](#gf-711)
+
+<a id="gf-730"></a>
+
+### GF-730 · A polynomial count of exceptional ordered pairs at the last occupied time
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For natural N,H,K with K ≥ 1 and H ≥ 4K+2 and a finite set B of bases ≥ H, the number of ordered pairs admitting two nonzero signed integer rows of bandwidth K and residual magnitude < H^(d−1) at their highest occupied time 2 ≤ d < N is at most 2(1+32K)K²N² |B|. A single occupied row cannot violate this separation.
+
+**Scope.** Kernel-verified. Counts pairs, including eligible diagonals, irrespective of multiplicity of witnesses. No common upper bound on the bases.
+
+- **Lean:** [`card_exceptionalPairs_le`](../NormalityChecker/Phase102Partners.lean#L418) · [`single_row_separation`](../NormalityChecker/Phase102Partners.lean#L109)
+- **Fully qualified:** `NormalityChecker.Phase102Partners.card_exceptionalPairs_le`, `NormalityChecker.Phase102Partners.single_row_separation`
+- **Proof:** [README.md](../notes/phase102/Upper/README.md) · [README.md](../notes/phase102/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 102
+- **Formalizes:** [GF-729](#gf-729)
+
+<a id="gf-731"></a>
+
+### GF-731 · Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For 1 ≤ d ≤ N the sum of 5d and L increments bounded by both d and (25/32)N 2^(−j)+B for j=0,…,L−1 is ≤ (33/5)√(Nd) if B ≥ 0 and LB ≤ (3/80)√N. At separation exp(γNd) above the decay onset and prefix cost ≤ A√(Nd), for (γ,A)=(6/25,43/5) or (1/2,66/5), the layer norm is bounded by C exp(−√(Nd)/40) times the product of zero-mode norms, assuming coefficient-13 decay with prefactor C, finite coordinate bandwidth, no frequencies after d and each absolute coefficient sum ≤ 2 raised to its level times the zero-mode norm.
+
+**Scope.** Kernel-verified finite inequalities. Time is reindexed from one. The singular-law integration and the construction of the brackets are paper steps.
+
+- **Lean:** [`sharp_layer`](../NormalityChecker/Phase102Sharp.lean#L74) · [`sharp_budget`](../NormalityChecker/Phase102Sharp.lean#L32) · [`relative_layer`](../NormalityChecker/Phase102Budget.lean#L58) · [`critical_layer`](../NormalityChecker/Phase102Budget.lean#L101) · [`resolution_budget`](../NormalityChecker/Phase102Budget.lean#L17)
+- **Fully qualified:** `NormalityChecker.Phase102.sharp_layer`, `NormalityChecker.Phase102.sharp_budget`, `NormalityChecker.Phase102.relative_layer`, `NormalityChecker.Phase102.critical_layer`, `NormalityChecker.Phase102.resolution_budget`
+- **Proof:** [README.md](../notes/phase102/Lower/README.md) · [README.md](../notes/phase102/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 102
+- **Formalizes:** [GF-729](#gf-729)
+
+<a id="gf-732"></a>
+
+### GF-732 · Conditional transfer of summable prefix estimates to all four rates
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For a real probability measure and a fixed injective list of integer bases ≥ 2, assume summable failure probabilities for each positive rational rate below I(1/2) through the exponential floor, and summable probabilities of no star failure for each rational rate above I(1/2) through the exponential ceiling. Almost surely all four normalized log trial indices converge to I(1/2). The lower premise alone yields the four liminf bounds even for arbitrary lists.
+
+**Scope.** Kernel-verified conditional implication. Fourier decay does not occur as a substitute for the two summability premises.
+
+- **Lean:** [`ae_four_limits`](../NormalityChecker/Phase102Transfer.lean#L174) · [`ae_four_lower`](../NormalityChecker/Phase102Transfer.lean#L63) · [`ae_natural_four_limits`](../NormalityChecker/Phase102Transfer.lean#L210)
+- **Fully qualified:** `NormalityChecker.Phase102Transfer.ae_four_limits`, `NormalityChecker.Phase102Transfer.ae_four_lower`, `NormalityChecker.Phase102Transfer.ae_natural_four_limits`
+- **Proof:** [README.md](../notes/phase102/Upper/README.md) · [README.md](../notes/phase102/OwnerReplay/README.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 102
+- **Formalizes:** [GF-729](#gf-729)
 
 ## Rational-orbit certificates
 
@@ -19272,6 +19347,38 @@ For every nonzero Laurent polynomial g over Q(√7) with at most four coefficien
 - **Computation:** [verify.py](../notes/phase101/TraceSeven/verify.py)
 - **Related:** [GF-721](#gf-721)
 
+<a id="gf-734"></a>
+
+### GF-734 · Five terms with all odd autocorrelation moments zero modulo seven
+
+**Evidence:** Lean · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+Over the field of seven elements let h(Y)=1+2Y+2Y²−2Y³+Y⁴. The constant coefficient of (h(Y)h(1/Y))^n vanishes for every odd natural n. For arbitrary Laurent polynomials f,g and integer r, the operator retaining and reindexing coefficients at 7i+r satisfies C_r(fg⁷)=C_r(f)g.
+
+**Scope.** Kernel-verified in characteristic seven. Minimality depends on the prior four-term elimination. The decision algorithm and the lift argument have separate scope.
+
+- **Lean:** [`odd_constant_term`](../NormalityChecker/Phase102Trace.lean#L44) · [`autocorrelation`](../NormalityChecker/Phase102Trace.lean#L23) · [`cartier_mul_pow`](../NormalityChecker/Phase102Trace.lean#L60) · [`coeff_cartier`](../NormalityChecker/Phase102Trace.lean#L56)
+- **Fully qualified:** `NormalityChecker.Phase102Trace.odd_constant_term`, `NormalityChecker.Phase102Trace.autocorrelation`, `NormalityChecker.Phase102Trace.cartier_mul_pow`, `NormalityChecker.Phase102Trace.coeff_cartier`
+- **Proof:** [README.md](../notes/phase102/TraceSeven/README.md) · [README.md](../notes/phase102/OwnerReplay/README.md)
+- **Phase:** Phase 102
+- **Computation:** [check.py](../notes/phase102/TraceSeven/check.py)
+- **Related:** [GF-728](#gf-728)
+
+<a id="gf-735"></a>
+
+### GF-735 · Finite-precision lifts and the two-lag obstruction over Q(√7)
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+At each k ≥ 1 an integer lift of the five-term example has autocorrelation Y⁴+Y⁻⁴ modulo 7^k. Over Q(√7) no nonzero Laurent polynomial has conjugate autocorrelation eY⁴+conjugate(e)Y⁻⁴ with e nonzero. For any input of width W over the field of seven elements, odd constant-term vanishing is decidable by parity-indexed spans of total dimension at most 2(W+1).
+
+**Scope.** Paper proof. The compatible lift is local. Additional nonzero lags can disappear on reduction. No field-wide exclusion of odd-moment vanishing follows.
+
+- **Proof:** [README.md](../notes/phase102/TraceSeven/README.md)
+- **Phase:** Phase 102
+- **Computation:** [check.py](../notes/phase102/TraceSeven/check.py)
+- **Related:** [GF-728](#gf-728) · [GF-734](#gf-734)
+
 ## Counterexamples and impossibility results
 
 <a id="ls-08"></a>
@@ -20559,6 +20666,21 @@ Separating bounded complexity formulations of `GF-705`'s height-capped (*b* ≤ 
 - **External inputs:** S. R. Mahaney (1982), Sparse complete sets for NP; N. Megiddo and C. H. Papadimitriou (1991), On total functions, existence theorems and computational complexity; R. M. Karp (1972), Reducibility among combinatorial problems.
 - **Computation:** [verify.py](../notes/phase98/ComplexityClass/verify.py)
 - **Uses:** [GF-697](#gf-697) · [GF-705](#gf-705) · [GF-708](#gf-708)
+
+<a id="gf-733"></a>
+
+### GF-733 · Negative tail averages obstruct simultaneous early selection under uniform decay
+
+**Evidence:** Written proof · **Subject:** [Computability and excluded methods](groups.md#computability-barriers)
+
+In the fixed parameter setting of GF-711 Theorem 3.2(2), even one admissible interior cutoff α rules out coexistence of hypotheses (a) and (b) along unbounded horizons under uniform T(H) ≤ C exp(−c√log H) for fixed c>0 and common onset. No polynomial degree or late-count lower bound is needed.
+
+**Scope.** Paper proof. The stage implication of GF-711 Theorem 3.2(2) is vacuous for positive c. Its numerical part (1) stands. It does not raise the lower threshold or require independence between bases.
+
+- **Proof:** [README.md](../notes/phase102/Sharpness/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 102
+- **Related:** [GF-711](#gf-711)
 
 ## Manuscripts
 

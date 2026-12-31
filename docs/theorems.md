@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7620 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7637 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2683 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2700 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -8404,6 +8404,58 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`Phase101.quartic_sums`](../NormalityChecker/Phase101QuarticWeyl.lean#L71) | Three applications of finite differencing give a common polynomial length for all the requested quartic frequencies. |
+
+### Phase102Budget
+
+[`NormalityChecker/Phase102Budget.lean`](../NormalityChecker/Phase102Budget.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase102.resolution_budget`](../NormalityChecker/Phase102Budget.lean#L17) [GF-731](results.md#gf-731) | After ten initial levels, the increment at depth j is bounded by the prefix size and by N/2^j plus the logarithmic allowance. |
+| [`Phase102.relative_layer`](../NormalityChecker/Phase102Budget.lean#L58) [GF-731](results.md#gf-731) | The comparison is relative to the entire zero product. |
+| [`Phase102.critical_layer`](../NormalityChecker/Phase102Budget.lean#L101) [GF-731](results.md#gf-731) | A common big-O coefficient at 100 pays for both rows at every depth. |
+
+### Phase102Partners
+
+[`NormalityChecker/Phase102Partners.lean`](../NormalityChecker/Phase102Partners.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase102Partners.single_row_separation`](../NormalityChecker/Phase102Partners.lean#L109) [GF-730](results.md#gf-730) | With only one occupied row, even equality at the cutoff is harmless. |
+| [`Phase102Partners.card_smallerPartners_le`](../NormalityChecker/Phase102Partners.lean#L366) |  |
+| [`Phase102Partners.IsExceptional.swap`](../NormalityChecker/Phase102Partners.lean#L412) |  |
+| [`Phase102Partners.card_exceptionalPairs_le`](../NormalityChecker/Phase102Partners.lean#L418) [GF-730](results.md#gf-730) | Ordered pairs, including any exceptional diagonal entries. |
+
+### Phase102Sharp
+
+[`NormalityChecker/Phase102Sharp.lean`](../NormalityChecker/Phase102Sharp.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase102.sharp_budget`](../NormalityChecker/Phase102Sharp.lean#L32) [GF-731](results.md#gf-731) | Refine at most one prefix worth of coordinates. |
+| [`Phase102.sharp_layer`](../NormalityChecker/Phase102Sharp.lean#L74) [GF-731](results.md#gf-731) | Time is reindexed by i ↦ i−1. |
+
+### Phase102Trace
+
+[`NormalityChecker/Phase102Trace.lean`](../NormalityChecker/Phase102Trace.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase102Trace.autocorrelation`](../NormalityChecker/Phase102Trace.lean#L23) [GF-734](results.md#gf-734) |  |
+| [`Phase102Trace.coeff_pow_eq_zero`](../NormalityChecker/Phase102Trace.lean#L31) | Each step changes the exponent by 4 modulo 8. |
+| [`Phase102Trace.odd_constant_term`](../NormalityChecker/Phase102Trace.lean#L44) [GF-734](results.md#gf-734) |  |
+| [`Phase102Trace.coeff_cartier`](../NormalityChecker/Phase102Trace.lean#L56) [GF-734](results.md#gf-734) |  |
+| [`Phase102Trace.cartier_mul_pow`](../NormalityChecker/Phase102Trace.lean#L60) [GF-734](results.md#gf-734) |  |
+
+### Phase102Transfer
+
+[`NormalityChecker/Phase102Transfer.lean`](../NormalityChecker/Phase102Transfer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase102Transfer.ae_four_lower`](../NormalityChecker/Phase102Transfer.lean#L63) [GF-732](results.md#gf-732) | Lower transfer needs no injectivity or base-size condition once the envelope is given. |
+| [`Phase102Transfer.ae_four_limits`](../NormalityChecker/Phase102Transfer.lean#L174) [GF-732](results.md#gf-732) | For a fixed admissible list, both inputs imply all four limits on one full-measure set. |
+| [`Phase102Transfer.ae_natural_four_limits`](../NormalityChecker/Phase102Transfer.lean#L210) [GF-732](results.md#gf-732) | For trial j testing base j + 1, the same inputs control the four contiguous ranges. |
 
 ### Phase54ArithmeticCertificates
 

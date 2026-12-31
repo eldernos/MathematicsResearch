@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1032
+total = 1039
 count_representation_synthesis = 253
-count_transfer_tool = 231
-count_cancellation_rationalization = 73
-count_limitation = 158
+count_transfer_tool = 235
+count_cancellation_rationalization = 74
+count_limitation = 160
 count_target_constant = 312
 count_not_presently_relevant = 5
 
@@ -5176,3 +5176,38 @@ reason = "A smaller sufficient search bound for one-sided fourth-power steering.
 id = "GF-728"
 category = "limitation"
 reason = "An odd autocorrelation moment survives for at most four minimum-valuation terms over Q(√7)."
+
+[[entry]]
+id = "GF-729"
+category = "transfer_tool"
+reason = "Critical Fourier decay transfers the four rates for prescribed lists."
+
+[[entry]]
+id = "GF-730"
+category = "transfer_tool"
+reason = "Count exceptional integer partners using top occupied exponents."
+
+[[entry]]
+id = "GF-731"
+category = "transfer_tool"
+reason = "Budget the Fourier error relative to the whole zero product."
+
+[[entry]]
+id = "GF-732"
+category = "transfer_tool"
+reason = "Transfer summable probability estimates to range limits."
+
+[[entry]]
+id = "GF-733"
+category = "limitation"
+reason = "A negative-part obstruction to simultaneous early selection."
+
+[[entry]]
+id = "GF-734"
+category = "cancellation_rationalization"
+reason = "Explicit cancellation of every odd autocorrelation moment in characteristic seven."
+
+[[entry]]
+id = "GF-735"
+category = "limitation"
+reason = "Two-lag obstruction over the quadratic field despite local lifts."

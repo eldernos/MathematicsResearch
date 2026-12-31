@@ -12,3 +12,11 @@ The first paper calculation gives one finite coefficient for both rates at toler
 
 * Refined proof. A separate reconstruction proposed coefficient 13. For the covering test use bases from exp(6N/25), level 7 and flag constant 100. For the forcing test use exp(N/2), level 5 and flag constant 25. The sharper prefix and Fourier layer estimates compiled in Lean. The full law still needs the written small-base, smoothing, flag and moment arguments.
 * The previous four-term checker and an independent reconstruction agree on the 66, 30, 8, 0 sequence. The five-term reduction survives to every finite precision. The exact two-lag exclusion now uses the residue of a unit, repairing an invalid sign inference in the first draft.
+
+## Evidence and decisions
+
+* [GF-729](Lower/README.md) and its [upper argument](Upper/README.md) prove the coefficient-13 law on paper for every predetermined countable collection of injective lists. Other fixed tolerances have their own finite constants.
+* [GF-730 through GF-732](OwnerReplay/README.md) give kernel checks of the partner count, relative layer and prefix estimates and the conditional transfers. The analytic summability inputs are proved on paper.
+* [GF-733](Sharpness/README.md) excludes the joint early-selection and negative-part premises under uniform positive critical decay. The floor and its endpoint remain distinct.
+* [GF-734 and GF-735](TraceSeven/README.md) give a kernel-verified five-term example and Cartier identity modulo seven. Finite-width decision, arbitrary finite lifts and the exact two-lag obstruction are paper arguments with separate exact checks.
+* [Challenge outcomes](../../reviews/phase102/Challenge.md). No benchmark status changes or new fixed-base digit law.

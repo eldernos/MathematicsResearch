@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-173 registered results: Kernel-verified 26, Lean-supported paper proof 6, Paper proof 141. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+175 registered results: Kernel-verified 27, Lean-supported paper proof 6, Paper proof 142. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1391,3 +1391,19 @@ If each positive integer multiple mα is at least 1/(Dm) from the integers, some
 If at most four coefficients of a Laurent polynomial over Q(√7) have minimum valuation at √7, its conjugate autocorrelation has a nonzero constant term in some power of order 1, 3, 5, 9, 11 or 13. The gaps are unrestricted.
 
 **Paper proof** · [Phase 101](../phases-3.md#phase-101) · [statement, scope and proofs](../id/gf-726-750.md#gf-728) · proof: [phase101/TraceSeven](../../../notes/phase101/TraceSeven/README.md)
+
+<a id="gf-734"></a>
+
+### GF-734 · Five terms with all odd autocorrelation moments zero modulo seven
+
+The Laurent polynomial with coefficients 1, 2, 2, −2, 1 has autocorrelation supported at ±4 modulo seven, so every odd power has zero constant term. A Cartier identity extracts coefficients from a product with a seventh power.
+
+**Kernel-verified** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-734) · proof: [phase102/TraceSeven](../../../notes/phase102/TraceSeven/README.md), [phase102/OwnerReplay](../../../notes/phase102/OwnerReplay/README.md)
+
+<a id="gf-735"></a>
+
+### GF-735 · Finite-precision lifts and the two-lag obstruction over Q(√7)
+
+The five-term example lifts through every power of seven, yet no Laurent polynomial over Q(√7) has conjugate autocorrelation supported exactly at ±4. A parity-aware decision procedure tests all odd moments at fixed width modulo seven.
+
+**Paper proof** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-735) · proof: [phase102/TraceSeven](../../../notes/phase102/TraceSeven/README.md)

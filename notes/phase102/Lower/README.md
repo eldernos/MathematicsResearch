@@ -46,7 +46,7 @@ For b>2K+2 set t=log b, u=t+6 log N and m₀=⌈3u⌉. Keep the remainder intact
 C\exp(4j-13\sqrt{(s-2+j)t}).
 ~~~
 
-The exponent is convex in j. On [0,6u+2] both endpoint values are ≤−u eventually. At zero use u²/t ≤ (6/25)N+o(N) uniformly since t≥log 2 and 169/64>6/25. At the other endpoint (s+6u)t≥6u² because s≥36u log N/t eventually. Now 13√6>25 and u tends uniformly to infinity. This also ensures the fixed Fourier onset is met. Each split block's constant row costs ≤exp(−u). For the intact block keep its separate exp(−3(N−s)/8) charge. Summing over bases and a fixed number of arcs gives at most a constant times
+The exponent is convex in j. On [0,6u+2] both endpoint values are ≤−u eventually. At zero use u²/t ≤ (6/25)N+o(N) uniformly since t≥log 2 and 169/64>6/25. At the other endpoint (s+6u)t≥6u² because s≥36u log N/t eventually. Now 13√6>25 and u tends uniformly to infinity. This also ensures the fixed Fourier onset is met. Each split block's constant row costs ≤exp(−u). For the intact block keep its separate exp(−3(N−s)/8) charge. Each nonconstant layer costs at most C exp(−u). The blocks together have at most N−s such layers, covered conservatively by N². Summing over bases and a fixed number of arcs gives at most a constant times
 
 ~~~math
 e^{6N/25-3(N-s)/8}+N^2 N^{-6}\sum_{b\le e^{6N/25}} b^{-1}.
@@ -130,10 +130,14 @@ C\exp\big((B\log 2-13\sqrt\gamma)R\big)
 \le C\exp(-R/40),
 ~~~
 
-with B=43/5 or 66/5 respectively. Use log 2<0.694, √(6/25)>0.48 and √(1/2)>0.707. The onset is uniform since T≥1. The sum over d is smaller than every inverse power eventually. Sum the nonnegative weighted integrals of contributing leaves only. For two rows this gives the product of bracket integrals. Finally charge the noise leakage. This yields per-arc covering probability O(exp(−NI)), single forcing probability a_N(1+O(N^(-8))) and good-pair upper bound a_N²(1+O(N^(-8))). No independent copy of x enters.
+with B=43/5 for one covering row, 33/5 for one forcing row and 66/5 for two forcing rows. The Lean prefix lemma proves the 33/5 estimate. Adding 2T ≤ 2R gives 43/5 on paper, and summing two copies gives 66/5. The layer lemma assumes the relevant budget, allowing the larger forcing budget for a single row too. Use log 2<0.694, √(6/25)>0.48 and √(1/2)>0.707. The onset is uniform since T≥1. The sum over d is smaller than every inverse power eventually. Sum the nonnegative weighted integrals of contributing leaves only. For two rows this gives the product of bracket integrals. Finally charge the noise leakage. This yields per-arc covering probability O(exp(−NI)), single forcing probability a_N(1+O(N^(-8))) and good-pair upper bound a_N²(1+O(N^(-8))). No independent copy of x enters.
 
 ## Lower transfer
 
 For each rational 0<λ<I union bound the first ⌊exp(λN)⌋ trials. The small-base part is summable by the first block estimate, even for lists that omit most bases. The large-base part costs O(N² exp(−(I−λ)N)), summable without changing any Fourier constant. Borel–Cantelli gives eventual passage. The floor is increasing with N, so passage holds persistently for that prefix. Countable intersection and λ increasing to I prove the lower conclusion.
 
 [Lean prefix and layer bounds](../../../NormalityChecker/Phase102Sharp.lean) use the retained time index i−1, including T. [The underlying finite product lemma](../../../NormalityChecker/Phase102Budget.lean) also gives a coarser comparison at 100 under its own separation assumptions. [The conditional transfer](../../../NormalityChecker/Phase102Transfer.lean) starts from summability. These are separate kernel statements. The tree construction, flags, small bases and their composition into summability are written mathematics.
+
+## Exact controls
+
+Run `python3 -I -B check.py` and repeat with `-O` here. Compare each run with [the fixture](expected.txt). The [checker](check.py) bounds exponentials by rational partial sums and geometric tails, tests the grid weights and checks examples of clipped arcs, unequal powers and diagonals. At N=8 six hits on a quarter circle give exactly one half excess. The seventh hit forces strict failure. Losing the relative error factor fails the check even for a finite binomial tail. These examples do not replace the uniform estimates above.

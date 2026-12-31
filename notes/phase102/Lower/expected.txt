@@ -1,0 +1,4 @@
+entropy, blocks, flags, prefix and both Fourier margins: pass
+128 hat positions, 256 center pairs and three clipped arcs: pass
+rounding, powers, time one, rare mass and diagonal: pass
+six mutations rejected
