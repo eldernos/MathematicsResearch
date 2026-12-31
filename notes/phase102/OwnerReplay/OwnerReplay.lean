@@ -2,6 +2,7 @@ import NormalityChecker.Phase102Transfer
 import NormalityChecker.Phase102Partners
 import NormalityChecker.Phase102Trace
 import NormalityChecker.Phase102Budget
+import NormalityChecker.Phase102Sharp
 import NormalityChecker.Phase98UpperTest
 import NormalityChecker.Phase98HeadlineClosures
 import NormalityChecker.Phase99PrintClosure
@@ -700,6 +701,27 @@ replay "H-61" NormalityChecker.Phase102.critical_layer :
     (((∑ i, if t i ≤ d then l i else 0 : ℕ) : ℝ) ≤ 30 * Real.sqrt ((N : ℝ) * d)) →
     ‖∑ v ∈ S, Phase94Fourier.fourierCoeff μ (k v) * ∏ i, a i (v i)‖ ≤
       C * Real.exp (-4 * Real.sqrt ((N : ℝ) * d)) * ∏ i, ‖a i 0‖
+
+replay "H-62" NormalityChecker.Phase102.sharp_budget :
+  ∀ (N d L : ℕ) (a : ℕ → ℝ) (B : ℝ), d ≤ N → 1 ≤ d →
+    (L : ℝ) * B ≤ 3/80 * Real.sqrt N →
+    (∀ j ∈ range L, a j ≤ (d : ℝ) ∧ a j ≤ 25/32 * (1/2 : ℝ)^j * (N : ℝ) + B) →
+    0 ≤ B → 5 * (d : ℝ) + ∑ j ∈ range L, a j ≤ 33/5 * Real.sqrt ((N : ℝ)*d)
+
+replay "H-63" NormalityChecker.Phase102.sharp_layer :
+  ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (μ : Measure ℝ) (N K d : ℕ)
+    (t l : ι → ℕ) (a : ι → ℤ → ℂ) (k : (ι → ℤ) → ℤ) (S : Finset (ι → ℤ))
+    (C H γ : ℝ), 0 ≤ C →
+    (∀ m : ℤ, H ≤ |(m : ℝ)| → ‖Phase94Fourier.fourierCoeff μ m‖ ≤
+      C * Real.exp (-13 * Real.sqrt (Real.log |(m : ℝ)|))) →
+    H ≤ Real.exp (γ * ((N : ℝ)*d)) →
+    (∀ v ∈ S, Real.exp (γ * ((N : ℝ)*d)) ≤ |(k v : ℝ)|) →
+    (∀ v ∈ S, ∀ i, |v i| ≤ (K : ℤ) ∧ (d < t i → v i = 0)) →
+    (∀ i, ∑ j ∈ symFreqs K, ‖a i j‖ ≤ (2 : ℝ)^l i * ‖a i 0‖) →
+    ((γ = 6/25 ∧ ((∑ i, if t i ≤ d then l i else 0 : ℕ) : ℝ) ≤ 43/5 * Real.sqrt ((N : ℝ)*d)) ∨
+     (γ = 1/2 ∧ ((∑ i, if t i ≤ d then l i else 0 : ℕ) : ℝ) ≤ 66/5 * Real.sqrt ((N : ℝ)*d))) →
+    ‖∑ v ∈ S, Phase94Fourier.fourierCoeff μ (k v) * ∏ i, a i (v i)‖ ≤
+      C * Real.exp (-(1/40) * Real.sqrt ((N : ℝ)*d)) * ∏ i, ‖a i 0‖
 
 end Critical
 

@@ -500,6 +500,22 @@
       "title": "Relative Fourier layer estimate.",
       "assumptions": "Finite product, coefficient 100 above onset, separation, support, row norm bounds and prefix budget 30√(Nd).",
       "proof_boundary": "One layer only. Error is relative to the product of zero-coefficient norms."
+    },
+    {
+      "id": "H-62",
+      "lean_declaration": "NormalityChecker.Phase102.sharp_budget",
+      "epistemic_label": "Kernel-verified",
+      "title": "Improved resolution budget.",
+      "assumptions": "One ≤ d ≤ N. Increment caps d and (25/32)N 2^(-j)+B, with B nonnegative and LB ≤ (3/80)√N.",
+      "proof_boundary": "Initial cost 5d. Total ≤ (33/5)√(Nd)."
+    },
+    {
+      "id": "H-63",
+      "lean_declaration": "NormalityChecker.Phase102.sharp_layer",
+      "epistemic_label": "Kernel-verified",
+      "title": "Relative layer at coefficient 13.",
+      "assumptions": "Finite support, pointwise big-O envelope above its onset, separated frequencies, row norm bound and the covering or forcing prefix budget.",
+      "proof_boundary": "One layer. Time index i−1 includes d. No conclusion on the entire probability without the written decomposition."
     }
   ],
   "controls": [
@@ -537,12 +553,12 @@
     }
   ],
   "article_claims": {
-    "unique_declarations": 65,
-    "distinct_propositions": 64,
+    "unique_declarations": 67,
+    "distinct_propositions": 66,
     "same_proposition": {
       "H-37": "H-36"
     },
-    "headlines": 61,
+    "headlines": 63,
     "explicit_controls": [
       "C-01",
       "X-01",
@@ -646,7 +662,9 @@
         "replay_ids": [
           "H-57",
           "H-60",
-          "H-61"
+          "H-61",
+          "H-62",
+          "H-63"
         ]
       },
       {

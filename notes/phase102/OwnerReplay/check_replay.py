@@ -22,9 +22,9 @@ MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
-MANIFEST_SHA = "09d4504bc09e1b8ef29cf068b94482fcb9d0c782ce848e5033667639f562dd03"
-CONSUMER_SHA = "c8953b5edabbda45bd218327f98b0bdc9fd531cfe733d114905f1b1997a9f6e9"
-HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 62)]
+MANIFEST_SHA = "5fdad40210e8f746f6cb9b2902bb8093362cdacaa7f5898cf73274ab192ce81d"
+CONSUMER_SHA = "1b046036e85bf40d4590228b93aa11836c896ca1c7c4fb6762d4e829efe377a0"
+HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 64)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
 PREMISES = {"H-54": "LowerInput", "H-55": "LowerInput", "H-56": "LowerInput",
             "H-24": "steer", "H-25": "steer", "H-29": "steer", "X-01": "SchanuelStatement"}
@@ -227,6 +227,8 @@ def negative(work, tmp, out, results):
         "unordered-count": in_claim("H-57", "2 * (1 + 32 * K)", "(1 + 32 * K)"),
         "omit-parity": in_claim("H-58", "Odd n → ", ""),
         "nonnegative-residue": in_claim("H-59", "(r : ℤ)", "(r : ℕ)"),
+        "inflated-budget": in_claim("H-62", "33/5 * Real.sqrt", "34/5 * Real.sqrt"),
+        "last-time": in_claim("H-63", "d < t i →", "d ≤ t i →"),
         "extra-level": in_claim("H-60", "10 * (d : ℝ)", "11 * (d : ℝ)"),
         "absolute-error": in_claim("H-61", " * ∏ i, ‖a i 0‖", ""),
         "unit-prefactor": in_claim("H-61", "C * Real.exp (-100", "Real.exp (-100"),

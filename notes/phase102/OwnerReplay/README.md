@@ -2,11 +2,11 @@
 
 At tolerance one half, summable extreme failure probabilities imply four almost-everywhere lower rates. Add summable probabilities of no star failure and take a fixed admissible list to obtain four limits. **These transfers are conditional.** The analytic law at coefficient 13 remains a paper proof. No replay here derives the prefix estimates from Fourier decay.
 
-The [consumer](OwnerReplay.lean) compares **65 declarations** representing **64 distinct propositions** across 61 headlines and four controls. H-36 and H-37 share a type. All 53 earlier headlines, four controls and 27 earlier comparisons remain, including steering in H-24, H-25 and H-29 and Schanuel’s conjecture in X-01. At proof commit `e9d7052c8602c65eb7c6b25443ed9f14a89e77d2` the same command selects the [Phase 101 bundle](../../phase101/OwnerReplay/README.md). The [manifest](manifest.json) records the assumptions and scope of each claim.
+The [consumer](OwnerReplay.lean) compares **67 declarations** representing **66 distinct propositions** across 63 headlines and four controls. H-36 and H-37 share a type. All 53 earlier headlines, four controls and 27 earlier comparisons remain, including steering in H-24, H-25 and H-29 and Schanuel’s conjecture in X-01. At proof commit `e9d7052c8602c65eb7c6b25443ed9f14a89e77d2` the same command selects the [Phase 101 bundle](../../phase101/OwnerReplay/README.md). The [manifest](manifest.json) records the assumptions and scope of each claim.
 
 ## Translation from the frozen expectations
 
-[Eight mathematical types](Expected.md) were committed at `489d33d0` before reading the candidate Lean files at `5a8dc3e6`. The Lean consumer was written after that comparison. The following changes explain the differences from the first reading.
+[Eight mathematical types](Expected.md) were frozen before implementation review and integrated at `ee26826e`. The Lean consumer was written after that comparison. The following changes explain the differences from the first reading.
 
 * **H-54 to H-56 · [Transfers](../../../NormalityChecker/Phase102Transfer.lean).** Write I for the Bernoulli rate at one half. For every rational 0 < q < I the extreme event uses positive trials through ⌊exp(qN)⌋. Its probability has a summable nonnegative extended-real majorant, equivalent to summability by comparison and by choosing the probabilities themselves. For rational q > I the no-star-failure event uses **⌈exp(qN)⌉**, correcting the frozen floor. This larger prefix makes the no-failure event smaller. The premise sums the event measures directly. Failure means strict excess. Each list is chosen before the almost-everywhere point. H-54 allows any list. H-55 requires injectivity on positive indices and bases at least two. H-56 uses j + 1 and concludes limits for consecutive endpoints. The four scans combine ordinary and persistent tests with extreme and star discrepancy. Persistent failure allows any later sample size including the present one.
 * **H-57 · [Partners](../../../NormalityChecker/Phase102Partners.lean).** Require K ≥ 1 explicitly. Both nonzero rows start at time 2 and end at d < N, with at least one final coefficient nonzero. Coefficients lie in [−K,K]. The strict residual cutoff is H^(d−1). Ordered pairs include the diagonal when eligible. Witnesses do not multiply the count.
@@ -14,7 +14,9 @@ The [consumer](OwnerReplay.lean) compares **65 declarations** representing **64 
 * **H-60 · [Budget](../../../NormalityChecker/Phase102Budget.lean).** B is nonnegative real, the increments are real and j starts at zero. The dyadic term is N times (1/2)^j. There is no nonnegativity assumption on the increments.
 * **H-61 · [Layer](../../../NormalityChecker/Phase102Budget.lean).** The formal object is a finite sum over selected coefficient vectors with a specified integer frequency map. Identifying it with an integral difference is a separate obligation. The measure need not be a probability. Decay has prefactor C ≥ 0 and coefficient 100 above H, with H ≤ exp(Nd/16). Every selected frequency meets that separation. Entries are bounded by K and vanish after d. Each row norm sum on [−K,K] is bounded by 2 raised to its level times its zero norm. Levels through d sum to at most 30√(Nd). The error bound multiplies C exp(−4√(Nd)) by the product of the zero norms.
 
-The 19 additional comparisons cover the five order and endpoint definitions, four prefix events and inputs, four row and pair definitions, four Laurent checks and two Fourier conventions. The consumer imports 134 project modules at the comparison revision, up from 130. The runner checks actual closure equality and replays each module separately. The inherited unused variable warning at Phase70Cosine line 234 belongs to the earlier build. No warning exemption is added.
+* **H-62 and H-63 · [Sharper constants](../../../NormalityChecker/Phase102Sharp.lean).** A separate reader specified the formulas first. For H-62 range membership replaces j < L and the base is one half. For H-63 the retained coordinate at sample time i is labeled i−1, starting at one. Use times through d inclusively and force zero after d. The implementation uses a finite type in universe zero, the natural level sum cast to a real, and γ times the product Nd.
+
+The 19 additional comparisons cover the five order and endpoint definitions, four prefix events and inputs, four row and pair definitions, four Laurent checks and two Fourier conventions. The consumer imports 135 project modules at the comparison revision, up from 130. The runner checks actual closure equality and replays each module separately. The inherited unused variable warning at Phase70Cosine line 234 belongs to the earlier build. No warning exemption is added.
 
 ## Clean-room replay
 
@@ -53,7 +55,7 @@ Track E adjudicated all 97 remaining historical pre-Phase-93 mixed rows. Its cla
 
 ## Negative controls
 
-The fixture run requires **41 rejections in 37 groups**. The [inherited 25 groups](../../phase101/OwnerReplay/README.md#negative-controls) account for 29. Each new mutation must give a Lean type mismatch except for reversed digits, which must leave an unsolved coefficient equality. Rejection establishes a difference in statements, even when a changed statement could separately be true.
+The fixture run requires **43 rejections in 39 groups**. The [inherited 25 groups](../../phase101/OwnerReplay/README.md#negative-controls) account for 29. Each new mutation must give a Lean type mismatch except for reversed digits, which must leave an unsolved coefficient equality. Rejection establishes a difference in statements, even when a changed statement could separately be true.
 
 | Claim | Mutations |
 | --- | --- |
@@ -63,13 +65,8 @@ The fixture run requires **41 rejections in 37 groups**. The [inherited 25 group
 | H-57 | Start one row at time one or omit the factor two for ordered pairs. |
 | H-58 | Omit odd parity. |
 | H-59 | Restrict the residue to nonnegative integers or reverse the two Cartier digits. |
+| H-62, H-63 | Increase the budget or force zero at the last allowed time. |
 | H-60 | Charge eleven initial levels. |
 | H-61 | Remove the relative factor or impose unit prefactor in the decay premise. |
 
 The replay makes no fixed-coefficient analytic transfer, overlapping-box estimate, product-rate estimate for exceptional pairs or characteristic-zero lifting claim. These paper questions have no corresponding formal assertion in the bundle.
-
-## Development check · 31 December 2026
-
-On Hail the strict consumer exited zero with 65 claims, 46 definition checks and 134 distinct imported project modules. All target names, source lines, definition IDs and allowed axiom sets matched. The consumer output SHA-256 was `57c3a1b30ce56a601872e3d73439e666931d972e1f508ebb3a95d83597b6bc0f`. Separate `lake env leanchecker -v` runs passed for Phase102Transfer, Phase102Partners, Phase102Trace and Phase102Budget. The twelve new fixtures each exited one with the diagnostic specified above. An exploratory sixth-power substitution exhausted the heartbeat budget and was discarded. The residue-domain control gave a direct mismatch instead.
-
-This check reused a shared build with 485 project modules. Its full build set consequently fails the isolated closure equality test. The clean-room command above is required to verify exact closure equality, replay all 134 modules and repeat inherited fixtures at the final proof commit.
