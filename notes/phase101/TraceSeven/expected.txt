@@ -1,0 +1,13 @@
+local: mod-7 squares 0,1,2,4 exclude norms -1,-2 (height 16); mod-8 excludes x^2+u^2+v^2=7y^2 (height 12)
+controls: norm -1 (sqrt34) and norm -2 (sqrt3, 2-compressed odd lags) vanish at odd orders 1..13
+controls: cubic (sqrt2) has lags -2,-1,1,2 yet odd moments 1..13 vanish; C.2 (Y^2-1) cancellation verified
+controls: reciprocal 4-term (sqrt2) moments 1..5 are 0,12,36,428,2400; Sidon CT2=0 CT4=-6636
+k<=2: impossible at order 1 mod 7 (0 solutions in {1,2,4})
+k=3: unique square multiset (1,2,4), 48 coeffs, |R3|=3, |R5|=9, rank-0 0/48 at n=3, rank-1 24/432 at n=3 (rays (1,2),(2,1)) -> 0/432 at n=5
+k=3 1:2 Q(sqrt7) witness: (3+3s7)+9Y+(-1-2s7)Y^3 has [Y^0]A=0, [Y^0]A^3=0, [Y^0]A^5=-44768589840 (5 mod 7)
+k=4 coeffs: 3 square multisets, 192 valid F7* tuples, 16 canonical orbits of size 12
+k=4 arrangement: |C4(3)|=20, |C4(5)|=56, |R3|=20, |R5|=95, |R3 u R5|=95 (zero weights kept)
+k=4 rank 0: 0/16 at n=3 (D3=2, D5=6); rank 1: 40/1520 at n=3 -> 0/1520 at n=3&5 (95/95 concrete witnesses)
+k=4 rank 2: 663 primitive positive rays (10608 direct cross-checks); survivors 66,30,8,0 after 3&5,9,11,13
+k=4 order-11 survivors M13: 2161@4:2:9=>6,2166@1:3:5=>4,2166@4:2:9=>6,2661@1:3:5=>4,1216@5:6:3=>1,1266@1:1:2=>4,1566@1:1:2=>4,1566@5:6:3=>1
+k=4 Q(sqrt7) lifts: 4-term g_* and 5-term higher-val g_5 both satisfy [Y^0]A=0, mod7=[0,0,0,0,0,0,4] at 1,3,5,7,9,11,13

@@ -1,0 +1,564 @@
+{
+  "schema": 2,
+  "notation": "N is sample size. Bases are integers ≥ 2. The four scans are star and extreme, each ordinary and persistent. I(ε) is the Bernoulli rate and a(ε) = I(ε)/ln 2. Log rates and bit costs divide by N. Braces denote fractional part.",
+  "unverified_scope": [
+    "A domain restriction such as 0 < ε < 1 specifies where a theorem applies. A draft that promises a witness, decay estimate or proof of SchanuelStatement still owes that proof if it cites only an implication with that premise.",
+    "Only selected formal cores of BaseRange and OrderCost are checked. A passing replay does not clear either draft or any other manuscript.",
+    "Track E adjudicated all 97 remaining historical pre-Phase-93 lean+paper rows. It retained 7, retained 2 with wording repairs (CC-35 and GF-199), downgraded 55 to paper and downgraded 33 to paper with wording repair. There are 0 unassessed historical mixed rows. The 225-row historical mixed queue closes with 33 retained and 192 downgraded, with Lean links preserved.",
+    "Track E addresses historical mixed evidence classifications. Paper-only records as a class remain outside that audit. Neither kernel checking nor cross-model review constitutes independent human peer review.",
+    "Only the listed formal propositions are replayed. The larger declaration and result catalogues are outside this survey. Paper-only arguments, written portions of mixed evidence and held claims remain outside the Lean kernel. Finite certificates establish only the stated finite instances.",
+    "Written proof obligations outside replay include explicit taper cutoffs, late-shell estimates, singular examples, effective selection, adaptive searches, the 1/16 construction and GF-697 permutation compilation. Holds include analytic transfer, selector and corollary arguments, and polynomial transfer and moment estimates.",
+    "Open or omitted here are shrinking tolerances, critical clocks and caps, explicit numerical values of the quartic return constants, a strict base cap of 2^N, universal-machine optimality or bit-time proofs, and complexity separations. The changing-base results establish no fixed-base irrationality or normality of classical constants.",
+    "External input such as a proposed proof of SchanuelStatement and conditional curve-period premises remain outside replay. X-01 proves the implication with SchanuelStatement as a premise. H-24, H-25 and H-29 retain their steering premises. The replay gives no publication clearance."
+  ],
+  "headlines": [
+    {
+      "id": "H-01",
+      "lean_declaration": "NormalityChecker.Phase98Upper.upperTaperTestHypothesis_of_lt",
+      "epistemic_label": "Kernel-verified",
+      "title": "Upper test exists for rates I(ε) < r₂ < r₁.",
+      "assumptions": "0 < ε < 1 and the two strict rate inequalities.",
+      "proof_boundary": "GF-712 supplies the test. Explicit paper cutoffs are outside this check."
+    },
+    {
+      "id": "H-02",
+      "lean_declaration": "NormalityChecker.Phase98Headlines.ae_subexponential_naturalOrder_fourRanges_twoSided_law_uncond",
+      "epistemic_label": "Kernel-verified",
+      "title": "Almost surely, absolute normality and log-range rate I(ε) for all four consecutive-base tests.",
+      "assumptions": "Probability measure with Fourier coefficients eventually ≤ exp(−A√log |h|) in modulus for each A > 0, 0 < ε < 1.",
+      "proof_boundary": "GF-712. The set works for every fixed tolerance."
+    },
+    {
+      "id": "H-03",
+      "lean_declaration": "NormalityChecker.Phase98Headlines.ae_lebesgue_naturalOrder_twoSided_law",
+      "epistemic_label": "Kernel-verified",
+      "title": "The four range laws and absolute normality hold almost everywhere on [0,1).",
+      "assumptions": "Lebesgue measure on [0,1), 0 < ε < 1.",
+      "proof_boundary": "GF-712. No named point follows from full measure."
+    },
+    {
+      "id": "H-04",
+      "lean_declaration": "NormalityChecker.Phase98Headlines.ae_subexponential_orderFree_twoSided_trialIndex_law_uncond",
+      "epistemic_label": "Kernel-verified",
+      "title": "Each fixed list has a full-measure set of absolutely normal points with all four first-failure index rates I(ε).",
+      "assumptions": "Probability measure with Fourier coefficients eventually ≤ exp(−A√log |h|) in modulus for each A > 0, 0 < ε < 1. A predetermined list of distinct bases ≥ 2 on positive indices.",
+      "proof_boundary": "GF-712. The set may depend on the list."
+    },
+    {
+      "id": "H-05",
+      "lean_declaration": "NormalityChecker.Phase98Headlines.ae_subexponential_plain_and_timed_descCost_twoSided_law_uncond",
+      "epistemic_label": "Kernel-verified",
+      "title": "Almost surely, absolute normality and all four plain and timed shortest failure descriptions have rate a(ε).",
+      "assumptions": "Probability measure with Fourier coefficients eventually ≤ exp(−A√log |h|) in modulus for each A > 0, 0 < ε < 1. Literal branch. Timed claims require the clock eventually to pay for copying the first bad star base.",
+      "proof_boundary": "GF-712. Abstract program cost only."
+    },
+    {
+      "id": "H-06",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.baseRange_printed_consecutive_bases_law",
+      "epistemic_label": "Kernel-verified",
+      "title": "For all four scans almost surely, consecutive ranges are eventually finite and ≥ 2. Both log range and log first failure have rate I(ε), and range bit length has rate a(ε).",
+      "assumptions": "Probability measure with integer Fourier tail ≤ exp(−A√log H) eventually for each A > 0, 0 < ε < 1.",
+      "proof_boundary": "E1. Includes absolute normality and ordinary real log limits."
+    },
+    {
+      "id": "H-07",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.baseRange_printed_lebesgue_consecutive_bases_law",
+      "epistemic_label": "Kernel-verified",
+      "title": "The four consecutive range, first failure and range bit-length laws hold almost everywhere on [0,1), with absolute normality.",
+      "assumptions": "Lebesgue on [0,1), 0 < ε < 1.",
+      "proof_boundary": "E1. Rates I(ε) in natural logs and a(ε) in bits."
+    },
+    {
+      "id": "H-08",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.ae_subexponential_countable_admissible_lists_twoSided_law",
+      "epistemic_label": "Kernel-verified",
+      "title": "One full-measure set of absolutely normal points works for all lists in a given countable family. First failures are eventually finite and have log-rate I(ε).",
+      "assumptions": "Probability measure with Fourier coefficients eventually ≤ exp(−A√log |h|) in modulus for each A > 0, 0 < ε < 1. Each list is injective with bases ≥ 2 at positive indices.",
+      "proof_boundary": "E2. The family precedes the choice of set."
+    },
+    {
+      "id": "H-09",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.ae_subexponential_concreteLiteralMachine_twoSided_law",
+      "epistemic_label": "Kernel-verified",
+      "title": "Almost surely the concrete literal machine has plain rate a(ε) and timed rate a(ε) above threshold. Below threshold all timed costs are eventually infinite.",
+      "assumptions": "Probability measure with Fourier coefficients eventually ≤ exp(−A√log |h|) in modulus for each A > 0, 0 < ε < 1. For timed success eventually t(N) ≥ CN with C > a(ε). For failure eventually t(N) ≤ CN with C < a(ε).",
+      "proof_boundary": "E2. All four scans and absolute normality. No equality case."
+    },
+    {
+      "id": "H-10",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.ae_subexponential_bitCapped_descCost_dichotomy",
+      "epistemic_label": "Kernel-verified",
+      "title": "Above threshold a bit cap preserves plain and adequately timed rates a(ε). Below it both costs become infinite for all scans, even with arbitrary time.",
+      "assumptions": "Probability measure with Fourier coefficients eventually ≤ exp(−A√log |h|) in modulus for each A > 0, 0 < ε < 1. Literal branch. Cap eventually ≥ cN for c > a(ε), or ≤ cN for c < a(ε). Successful timed clocks must pay the first star failure copy.",
+      "proof_boundary": "E2. Almost sure with absolute normality. No critical cap law."
+    },
+    {
+      "id": "H-11",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.repeatedTrial_asymptotic_rate_conversion",
+      "epistemic_label": "Kernel-verified",
+      "title": "Repeated trials have log-rate I(ε)/θ for positive distinct-count log-growth θ. Upper and lower growth bounds give opposite rate bounds. Subpower growth gives infinite rate.",
+      "assumptions": "Bases ≥ 2 with unbounded distinct count, 0 < ε < 1 and the deduplicated list rate I(ε) for the chosen point and scan.",
+      "proof_boundary": "E2. A conversion given that rate, with the specified growth hypotheses."
+    },
+    {
+      "id": "H-12",
+      "lean_declaration": "NormalityChecker.Phase98Quadratic.quadratic_irrational_discrepancy",
+      "epistemic_label": "Kernel-verified",
+      "title": "A single trace recurrence yields scaled integer bases beating ε in both discrepancies for every sufficiently large N.",
+      "assumptions": "Irrational real root of Ax²+Bx+C with integral coefficients, A ≥ 1, 0 < ε < 1/2.",
+      "proof_boundary": "GF-713. The index may change with N."
+    },
+    {
+      "id": "H-13",
+      "lean_declaration": "NormalityChecker.Phase98Quadratic.sqrt_two_capped",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √2 the capped trace base ≤ 2^N beats 7/16 in both discrepancies and passes the surrogate at the specified precision.",
+      "assumptions": "N ≥ 145. Approximation error ≤ 2^(−twoGapPrecision(N)) for acceptance.",
+      "proof_boundary": "GF-713. Neither acceptance nor 7/16 implies strict half."
+    },
+    {
+      "id": "H-14",
+      "lean_declaration": "NormalityChecker.Phase98Quadratic.phi_capped",
+      "epistemic_label": "Kernel-verified",
+      "title": "For φ the capped trace base ≤ 2^N beats 7/16 in both discrepancies and passes the surrogate at the specified precision.",
+      "assumptions": "N ≥ 113. Approximation error ≤ 2^(−twoGapPrecision(N)) for acceptance.",
+      "proof_boundary": "GF-713. Neither acceptance nor 7/16 implies strict half."
+    },
+    {
+      "id": "H-15",
+      "lean_declaration": "NormalityChecker.Phase99StrictHalf.quadratic_irrational_strict_half",
+      "epistemic_label": "Kernel-verified",
+      "title": "For every real quadratic irrational some base gives star and extreme discrepancy > 1/2 and star discrepancy > (⌊N/2⌋+1)/N − 1/(4N).",
+      "assumptions": "N ≥ 3 and an irrational root of Ax²+Bx+C with integral coefficients and A ≥ 1.",
+      "proof_boundary": "A. The base depends on N. No size cap."
+    },
+    {
+      "id": "H-16",
+      "lean_declaration": "NormalityChecker.Phase99StrictHalf.sqrt_two_strict_half",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √2 some base gives star and extreme discrepancy > 1/2 and star discrepancy > (⌊N/2⌋+1)/N − 1/(4N).",
+      "assumptions": "N ≥ 3. No additional arithmetic hypothesis.",
+      "proof_boundary": "A. The base depends on N. No size cap."
+    },
+    {
+      "id": "H-17",
+      "lean_declaration": "NormalityChecker.Phase99StrictHalf.phi_strict_half",
+      "epistemic_label": "Kernel-verified",
+      "title": "For φ some base gives star and extreme discrepancy > 1/2 and star discrepancy > (⌊N/2⌋+1)/N − 1/(4N).",
+      "assumptions": "N ≥ 3. No additional arithmetic hypothesis.",
+      "proof_boundary": "A. The base depends on N. No size cap."
+    },
+    {
+      "id": "H-18",
+      "lean_declaration": "NormalityChecker.Phase99Weyl.exists_small_fract_pow",
+      "epistemic_label": "Kernel-verified",
+      "title": "Some positive integer q gives 0 < {αq^d} < w.",
+      "assumptions": "Irrational α, positive integer d and w > 0.",
+      "proof_boundary": "B. Qualitative steering only."
+    },
+    {
+      "id": "H-19",
+      "lean_declaration": "NormalityChecker.Phase99Weyl.exists_gf715",
+      "epistemic_label": "Kernel-verified",
+      "title": "Some positive q gives 0 < {−12 A⁴ x q⁴} < 1/(32N).",
+      "assumptions": "Irrational x and integers A,N ≥ 1.",
+      "proof_boundary": "B. The needed quartic steering witness exists without an effective search bound."
+    },
+    {
+      "id": "H-20",
+      "lean_declaration": "NormalityChecker.Phase99Mixed.NormNegOneUnitData.strict_three_quarters",
+      "epistemic_label": "Kernel-verified",
+      "title": "For x some base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "N ≥ 5, irrational x equipped with NormNegOneUnitData.",
+      "proof_boundary": "B. No steering premise. The base can change with N."
+    },
+    {
+      "id": "H-21",
+      "lean_declaration": "NormalityChecker.Phase99Mixed.sqrt_two_strict_three_quarters",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √2 some base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "N ≥ 5. No additional arithmetic hypothesis.",
+      "proof_boundary": "B. No steering premise. The base can change with N."
+    },
+    {
+      "id": "H-22",
+      "lean_declaration": "NormalityChecker.Phase99Mixed.phi_strict_three_quarters",
+      "epistemic_label": "Kernel-verified",
+      "title": "For φ some base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "N ≥ 5. No additional arithmetic hypothesis.",
+      "proof_boundary": "B. No steering premise. The base can change with N."
+    },
+    {
+      "id": "H-23",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt34_unsteered_discrepancy",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √34 some base has extreme discrepancy > 3/4 − 13/(16N).",
+      "assumptions": "N ≥ 2.",
+      "proof_boundary": "C. Unsteered, below three quarters."
+    },
+    {
+      "id": "H-24",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt34_conditional_steered_five",
+      "epistemic_label": "Conditional",
+      "title": "For √34 some base has extreme discrepancy > 3/4 + 1/(8N) using denominator 5.",
+      "assumptions": "N ≥ 5, integer q ≥ 1 with 0 < {−7500√34 q⁴} < 1/(32N).",
+      "proof_boundary": "C. Conditional on the stated witness. This declaration does not construct q."
+    },
+    {
+      "id": "H-25",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt34_conditional_steered_three",
+      "epistemic_label": "Conditional",
+      "title": "For √34 some base has extreme discrepancy > 3/4 + 1/(8N) using denominator 3.",
+      "assumptions": "N ≥ 5, integer q ≥ 1 with 0 < {−972√34 q⁴} < 1/(32N).",
+      "proof_boundary": "C. Conditional on the stated witness. This declaration does not construct q."
+    },
+    {
+      "id": "H-26",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.searchFree_quartic_central_zero",
+      "epistemic_label": "Kernel-verified",
+      "title": "The squared inner polynomial times its conjugate reversal has zero constant coefficient.",
+      "assumptions": "Conjugate products of the two coefficient pairs equal −v and v.",
+      "proof_boundary": "C. Search-free quartic cancellation only."
+    },
+    {
+      "id": "H-27",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.c1G_autocorrelation_of_div",
+      "epistemic_label": "Kernel-verified",
+      "title": "The norm −2 autocorrelation has just the two displayed terms at exponents 2 and −2.",
+      "assumptions": "Pair t with product −2. The auxiliary pair uses negative coordinate ratios.",
+      "proof_boundary": "C. Algebraic identity only."
+    },
+    {
+      "id": "H-28",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt3_unsteered_discrepancy",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √3 some base has extreme discrepancy > 3/4 − 13/(16N).",
+      "assumptions": "N ≥ 2.",
+      "proof_boundary": "C. Unsteered, below three quarters."
+    },
+    {
+      "id": "H-29",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt3_conditional_steered",
+      "epistemic_label": "Conditional",
+      "title": "For √3 some base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "N ≥ 5, integer q ≥ 1 with 0 < {12√3 q⁴} < 1/(32N).",
+      "proof_boundary": "C. Conditional on the stated witness for the norm −2 construction."
+    },
+    {
+      "id": "H-30",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt3_no_rational_norm_neg_one",
+      "epistemic_label": "Kernel-verified",
+      "title": "No rational norm −1 in ℚ(√3).",
+      "assumptions": "Integers p,q,r with r ≠ 0.",
+      "proof_boundary": "C. Excludes p²−3q² = −r²."
+    },
+    {
+      "id": "H-31",
+      "lean_declaration": "NormalityChecker.Phase99OppositeNorms.sqrt34_no_norm_neg_one_unit",
+      "epistemic_label": "Kernel-verified",
+      "title": "No integer solution of a²−34b² = −1.",
+      "assumptions": "Integers a,b.",
+      "proof_boundary": "C. The integral obstruction permits denominators."
+    },
+    {
+      "id": "H-32",
+      "lean_declaration": "NormalityChecker.Phase99Mixed.NormNegOneUnitData.unsteered",
+      "epistemic_label": "Kernel-verified",
+      "title": "For x some base has extreme discrepancy > 3/4 − 13/(16N).",
+      "assumptions": "N ≥ 2 and NormNegOneUnitData for x.",
+      "proof_boundary": "B. Unsteered, below three quarters."
+    },
+    {
+      "id": "H-33",
+      "lean_declaration": "NormalityChecker.Phase99PrintClosure.baseRange_printed_fixed_const_positive_lower_rate",
+      "epistemic_label": "Kernel-verified",
+      "title": "All four consecutive ranges have positive lower log-rate almost surely with absolute normality.",
+      "assumptions": "Probability measure with eventual integer Fourier tail ≤ exp(−A√log H) for one A > 0, 0 < ε < 1.",
+      "proof_boundary": "E1. This weaker decay gives a lower bound."
+    },
+    {
+      "id": "H-34",
+      "lean_declaration": "NormalityChecker.Phase100Steering.oppositeNorm_strict",
+      "epistemic_label": "Kernel-verified",
+      "title": "For irrational x with quadratic unit, order and opposite-norm data (norm −d²), some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "Irrational x with compatible quadratic unit, order and opposite-norm data. N ≥ 5.",
+      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+    },
+    {
+      "id": "H-35",
+      "lean_declaration": "NormalityChecker.Phase100Steering.normNegTwo_strict",
+      "epistemic_label": "Kernel-verified",
+      "title": "For irrational x with quadratic unit, order and norm −2 data, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "Irrational x with compatible quadratic unit, order and norm −2 data. N ≥ 5.",
+      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+    },
+    {
+      "id": "H-36",
+      "lean_declaration": "NormalityChecker.Phase100Steering.sqrt34_strict",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √34, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "N ≥ 5.",
+      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+    },
+    {
+      "id": "H-37",
+      "lean_declaration": "NormalityChecker.Phase100Steering.sqrt34_strict_three",
+      "epistemic_label": "Kernel-verified",
+      "title": "An alternate norm witness for √34 gives the same strict extreme bound.",
+      "assumptions": "N ≥ 5.",
+      "proof_boundary": "Independent declaration with the same proposition as H-36. Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+    },
+    {
+      "id": "H-38",
+      "lean_declaration": "NormalityChecker.Phase100Steering.sqrt3_strict",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √3, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "N ≥ 5.",
+      "proof_boundary": "Qualitative extreme discrepancy with a base chosen for each horizon. The declaration gives no bound on the numerical base or on search time."
+    },
+    {
+      "id": "H-39",
+      "lean_declaration": "NormalityChecker.Phase100Steering.quadratic_strict_of_norm_neg_one",
+      "epistemic_label": "Kernel-verified",
+      "title": "For a quadratic target with a rational norm −1 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "D ≥ 2 nonsquare, A ≥ 1, n ≠ 0 and Ax = m + n√D with integer m,n. Integers a,b,d with d ≥ 1 and a² − Db² = −d². N ≥ 5.",
+      "proof_boundary": "The declaration starts with integer coordinates. Clearing denominators for x and the rational norm −1 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
+    },
+    {
+      "id": "H-40",
+      "lean_declaration": "NormalityChecker.Phase100Steering.quadratic_strict_of_norm_neg_two",
+      "epistemic_label": "Kernel-verified",
+      "title": "For a quadratic target with a rational norm −2 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "D ≥ 2 nonsquare, A ≥ 1, n ≠ 0 and Ax = m + n√D with integer m,n. Integers p,q,r with r ≥ 1 and p² − Dq² = −2r². N ≥ 5.",
+      "proof_boundary": "The declaration starts with integer coordinates. Clearing denominators for x and the rational norm −2 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
+    },
+    {
+      "id": "H-41",
+      "lean_declaration": "NormalityChecker.Phase100Steering.sqrt_strict_of_norm_neg_one",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √D with a rational norm −1 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "D ≥ 2 nonsquare. Integers a,b,d with d ≥ 1 and a² − Db² = −d². N ≥ 5.",
+      "proof_boundary": "Clearing denominators for the rational norm −1 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
+    },
+    {
+      "id": "H-42",
+      "lean_declaration": "NormalityChecker.Phase100Steering.sqrt_strict_of_norm_neg_two",
+      "epistemic_label": "Kernel-verified",
+      "title": "For √D with a rational norm −2 witness, some integer base has extreme discrepancy > 3/4 + 1/(8N).",
+      "assumptions": "D ≥ 2 nonsquare. Integers p,q,r with r ≥ 1 and p² − Dq² = −2r². N ≥ 5.",
+      "proof_boundary": "Clearing denominators for the rational norm −2 witness is a paper step. The base may depend on the horizon, with no size or search time bound."
+    },
+    {
+      "id": "H-43",
+      "lean_declaration": "NormalityChecker.Phase100QuadraticSize.quadratic_irrational_strict_half_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "A numerical base bound for every quadratic irrational. For every N ≥ 3 one base b ≥ 2 meets both star bounds, > 1/2 and > (⌊N/2⌋+1)/N − 1/(4N).",
+      "assumptions": "Irrational x with Ax² + Bx + C = 0, A a positive integer and B,C integers.",
+      "proof_boundary": "K is chosen before N. The same base satisfies b ≤ 2^(KN(⌈log₂(N+1)⌉+1)). The declaration gives no runtime bound."
+    },
+    {
+      "id": "H-44",
+      "lean_declaration": "NormalityChecker.Phase100QuadraticSize.sqrt_two_strict_half_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "The numerical strict-half base bound for √2 with K = 24. For every N ≥ 3 one base b ≥ 2 meets both star bounds, > 1/2 and > (⌊N/2⌋+1)/N − 1/(4N).",
+      "assumptions": "None beyond the horizon in the conclusion.",
+      "proof_boundary": "The same base satisfies b ≤ 2^(24N(⌈log₂(N+1)⌉+1)). The declaration gives no runtime bound."
+    },
+    {
+      "id": "H-45",
+      "lean_declaration": "NormalityChecker.Phase100QuadraticSize.phi_strict_half_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "The numerical strict-half base bound for the golden ratio with K = 60. For every N ≥ 3 one base b ≥ 2 meets both star bounds, > 1/2 and > (⌊N/2⌋+1)/N − 1/(4N).",
+      "assumptions": "None beyond the horizon in the conclusion.",
+      "proof_boundary": "The same base satisfies b ≤ 2^(60N(⌈log₂(N+1)⌉+1)). The declaration gives no runtime bound."
+    },
+    {
+      "id": "H-46",
+      "lean_declaration": "NormalityChecker.Phase100QuadraticSize.NormNegOneUnitData.unsteered_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "A numerical base bound from signed norm −1 unit data. For every N ≥ 2 one base b ≥ 2 has extreme discrepancy > 3/4 − 13/(16N).",
+      "assumptions": "NormNegOneUnitData for x.",
+      "proof_boundary": "K is chosen before N. The same base satisfies b ≤ 2^(KN²). The margin lies below three quarters. The declaration gives no steering or runtime bound."
+    },
+    {
+      "id": "H-47",
+      "lean_declaration": "NormalityChecker.Phase100QuadraticSize.sqrt_two_unsteered_three_quarters_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "The numerical unsteered bound for √2 with K = 13. For every N ≥ 2 one base b ≥ 2 has extreme discrepancy > 3/4 − 13/(16N).",
+      "assumptions": "None beyond the horizon in the conclusion.",
+      "proof_boundary": "The same base satisfies b ≤ 2^(13N²). The margin lies below three quarters. The declaration gives no steering or runtime bound."
+    },
+    {
+      "id": "H-48",
+      "lean_declaration": "NormalityChecker.Phase100QuadraticSize.phi_unsteered_three_quarters_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "The numerical unsteered bound for the golden ratio with K = 12. For every N ≥ 2 one base b ≥ 2 has extreme discrepancy > 3/4 − 13/(16N).",
+      "assumptions": "None beyond the horizon in the conclusion.",
+      "proof_boundary": "The same base satisfies b ≤ 2^(12N²). The margin lies below three quarters. The declaration gives no steering or runtime bound."
+    },
+    {
+      "id": "H-49",
+      "lean_declaration": "NormalityChecker.Phase101.sqrt_two_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "Strict extreme discrepancy above 3/4 + 1/(8N) with a bit bound for √2.",
+      "assumptions": "Every integer N ≥ 5. K is fixed before N.",
+      "proof_boundary": "The same integer base meets both bounds. It may depend on N. No search time bound."
+    },
+    {
+      "id": "H-50",
+      "lean_declaration": "NormalityChecker.Phase101.phi_bounded",
+      "epistemic_label": "Kernel-verified",
+      "title": "Strict extreme discrepancy above 3/4 + 1/(8N) with a bit bound for the golden ratio.",
+      "assumptions": "Every integer N ≥ 5. K is fixed before N.",
+      "proof_boundary": "The same integer base meets both bounds. It may depend on N. No search time bound."
+    },
+    {
+      "id": "H-51",
+      "lean_declaration": "NormalityChecker.Phase101.sqrt_two_return",
+      "epistemic_label": "Kernel-verified",
+      "title": "Polynomially bounded one-sided quartic return for √2.",
+      "assumptions": "Every integer N ≥ 1. Both natural constants C and d are fixed before N.",
+      "proof_boundary": "The fractional part of −12xq⁴ lies strictly between 0 and 1/(32N) for some integer 1 ≤ q ≤ CNᵈ. No explicit exponent is specified."
+    },
+    {
+      "id": "H-52",
+      "lean_declaration": "NormalityChecker.Phase101.phi_return",
+      "epistemic_label": "Kernel-verified",
+      "title": "Polynomially bounded one-sided quartic return for the golden ratio.",
+      "assumptions": "Every integer N ≥ 1. Both natural constants C and d are fixed before N.",
+      "proof_boundary": "The fractional part of −12xq⁴ lies strictly between 0 and 1/(32N) for some integer 1 ≤ q ≤ CNᵈ. No explicit exponent is specified."
+    }
+  ],
+  "controls": [
+    {
+      "id": "C-01",
+      "lean_declaration": "NormalityChecker.Phase92Field.mvField_main_theorem",
+      "epistemic_label": "Kernel-verified",
+      "title": "LS-85 gives infinite classes and positive sums, algebraic independence over ℚ, absolute normality and exponent two for nonconstant rational images, the joint uniformity criterion and two effective approximation bounds.",
+      "assumptions": "Injective finite indices, nonzero denominators, bases ≥ 2. Effective product and quotient bounds use positive rational ε and the two explicit denominator onsets.",
+      "proof_boundary": "End-to-end control on the constructed selector over ℚ. No claim about arbitrary constants or polynomial runtime."
+    },
+    {
+      "id": "X-01",
+      "lean_declaration": "NormalityChecker.Phase65JointDigits.e_pi_log2_algebraicIndependent",
+      "epistemic_label": "Conditional",
+      "title": "GF-560 derives algebraic independence of e, π and log 2 from SchanuelStatement.",
+      "assumptions": "SchanuelStatement is an explicit premise.",
+      "proof_boundary": "Conditional. Only the implication is verified. No external proof is imported."
+    },
+    {
+      "id": "X-02",
+      "lean_declaration": "NormalityChecker.Phase98Quadratic.surrogate_accepts_below_half",
+      "epistemic_label": "Kernel-verified",
+      "title": "The surrogate accepts 1/5 in base 2 at N = 4 while true extreme discrepancy is below 1/2.",
+      "assumptions": "None.",
+      "proof_boundary": "Counterexample to promoting acceptance to strict half."
+    },
+    {
+      "id": "X-03",
+      "lean_declaration": "NormalityChecker.Phase98Upper.not_upperTaperTestHypothesis_of_one_le",
+      "epistemic_label": "Kernel-verified",
+      "title": "The upper test fails at and above tolerance one when s < 2r.",
+      "assumptions": "ε ≥ 1 and s < 2r.",
+      "proof_boundary": "Counterexample to dropping the tolerance restriction."
+    }
+  ],
+  "article_claims": {
+    "unique_declarations": 56,
+    "distinct_propositions": 55,
+    "same_proposition": {
+      "H-37": "H-36"
+    },
+    "headlines": 52,
+    "explicit_controls": [
+      "C-01",
+      "X-01",
+      "X-02",
+      "X-03"
+    ],
+    "groups": [
+      {
+        "topic": "Consecutive-base ranges and Fourier decay",
+        "replay_ids": [
+          "H-01",
+          "H-02",
+          "H-03",
+          "H-06",
+          "H-07",
+          "H-33"
+        ]
+      },
+      {
+        "topic": "Prescribed trial order and repeated bases",
+        "replay_ids": [
+          "H-04",
+          "H-08",
+          "H-11"
+        ]
+      },
+      {
+        "topic": "Description cost, clocks and bit budgets",
+        "replay_ids": [
+          "H-05",
+          "H-09",
+          "H-10"
+        ]
+      },
+      {
+        "topic": "Quadratic traces and the strict half threshold",
+        "replay_ids": [
+          "H-12",
+          "H-13",
+          "H-14",
+          "H-15",
+          "H-16",
+          "H-17",
+          "H-43",
+          "H-44",
+          "H-45"
+        ]
+      },
+      {
+        "topic": "Signed traces, Weyl steering and norm criteria",
+        "replay_ids": [
+          "H-18",
+          "H-19",
+          "H-20",
+          "H-21",
+          "H-22",
+          "H-23",
+          "H-24",
+          "H-25",
+          "H-26",
+          "H-27",
+          "H-28",
+          "H-29",
+          "H-30",
+          "H-31",
+          "H-32",
+          "H-34",
+          "H-35",
+          "H-36",
+          "H-37",
+          "H-38",
+          "H-39",
+          "H-40",
+          "H-41",
+          "H-42",
+          "H-46",
+          "H-47",
+          "H-48"
+        ]
+      },
+      {
+        "topic": "Quartic returns and bounded bases",
+        "replay_ids": [
+          "H-49",
+          "H-50",
+          "H-51",
+          "H-52"
+        ]
+      }
+    ]
+  }
+}
