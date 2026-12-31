@@ -1306,7 +1306,7 @@ Quadratic norm criteria remove steering premises for √34 and √3. Explicit ba
 
 A bounded base and a strict three-quarter margin now share one Lean witness. A paper estimate reduces the quartic search exponent to 23. A residue-field obstruction excludes four minimum-valuation terms for √7. The binary ln 2 order is unchanged.
 
-[notes/phase101](../notes/phase101) · [reviews/phase101](../reviews/phase101) · [receipt Challenge.md](../reviews/phase101/Challenge.md)
+[notes/phase101](../notes/phase101) · [reviews/phase101](../reviews/phase101) · [receipt Challenge.md](../reviews/phase101/Challenge.md) · [receipt Verification.md](../reviews/phase101/Verification.md)
 
 **Results:** [GF-726](results.md#gf-726) · [GF-727](results.md#gf-727) · [GF-728](results.md#gf-728)
 

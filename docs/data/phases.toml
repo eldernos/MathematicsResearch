@@ -2426,6 +2426,6 @@ title = "Phase 101"
 headline = "A bounded base and a strict three-quarter margin now share one Lean witness. A paper estimate reduces the quartic search exponent to 23. A residue-field obstruction excludes four minimum-valuation terms for √7. The binary ln 2 order is unchanged."
 review = "review/phases/101.html"
 folders = ["notes/phase101", "reviews/phase101"]
-receipts = ["reviews/phase101/Challenge.md"]
+receipts = ["reviews/phase101/Challenge.md", "reviews/phase101/Verification.md"]
 lean_modules = ["Phase101QuarticLinear", "Phase101QuarticWeyl", "Phase101QuarticFejer", "Phase101QuarticHeight", "Phase101QuarticClosure", "Phase101QuarticData"]
 results = ["GF-726", "GF-727", "GF-728"]

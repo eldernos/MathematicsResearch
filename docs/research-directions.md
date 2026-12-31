@@ -1,5 +1,7 @@
 # Research directions after Phase 101
 
+**[Phase 102 dispatch](phase102-dispatch.md)** · Test whether a single finite Fourier decay coefficient suffices at tolerance one half. Examine the lower and upper rates separately, develop a replayable formal proof of the decisive steps, and test the next obstruction for √7. Publication remains separate.
+
 [Results and decisions](../notes/phase101/Results.md) · [Owner replay](../notes/phase101/OwnerReplay/README.md)
 
 1. Reopen the binary logarithm problem only with an inequality that uses the incoming state from zero. Test it on both independent windows and then a single free start. Stop if the argument uses just local residues or assumes a distance lower bound equivalent to its goal.
