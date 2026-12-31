@@ -336,8 +336,11 @@ def literal := "import Invisible"
             runner.validate_axiom_output(full, mode="axioms-full")
         full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(138))
         full += "Checked 1 declarations in NormalityChecker.Phase100Test0.\n"
-        full += "Phases 73–100: 139 declarations including generated names.\n"
-        for invalid in (full.replace("Test15.", "Test14."), full.replace("100: 139", "100: 140")):
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase101Test{i}.\n" for i in range(6))
+        full += "Phases 73–101: 145 declarations including generated names.\n"
+        for invalid in (full.replace("Test15.", "Test14."), full.replace("101: 145", "101: 146"),
+                        full.replace("Phase101Test5", "Phase101Test4"),
+                        full.replace("Checked 1 declarations in NormalityChecker.Phase101Test0.\n", "")):
             with self.assertRaisesRegex(ValueError, "incomplete Phase"):
                 runner.validate_axiom_output(invalid, mode="axioms-full")
         runner.validate_axiom_output(full, mode="axioms-full")
