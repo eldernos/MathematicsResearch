@@ -1,0 +1,7 @@
+# Fixed inputs and query access · 31 December 2026
+
+**Binary ln 2.** Stop at the [previous comparison](../phase101/LogGrid/README.md). No new lower estimate uses the incoming Taylor state from zero, defeats both separately reset windows and controls the single free rational start at the join. The loss budget therefore cannot improve CC-90. No additional prefix measurement was made.
+
+**Scattered access.** For the same uniform point, horizon N, tolerance, number of allowed output bases and success test as the [prefix game](../phase97/PrefixGame/README.md), compare a prefix with an adaptive transcript. Charge the bit length of each self-delimiting queried index, every response and all N-dependent advice. Each next query is a function only of N, paid advice and previous responses. To transfer a prefix upper bound on success one would need a bound on conditional failure probabilities on the resulting cylinders with holes, uniform over transcript-dependent base choices. A single high index can exceed the prefix budget even when encoding that index is cheap. Counting transcript leaves alone supplies no such conditional estimate. Stop here.
+
+**Scope.** A point mass has Fourier coefficients of modulus one. A metric assertion under decay supplies no conclusion for a specified classical real. No benchmark changes, complexity separation, further arithmetic scans or steering refinements follow.

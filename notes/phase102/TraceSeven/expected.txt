@@ -1,0 +1,3 @@
+four terms: 95 planes, 663 rays, [66, 30, 8, 0]
+five terms: generating words (least digit first) [()]
+lifts: 7^1 through 7^8, four corruptions rejected
