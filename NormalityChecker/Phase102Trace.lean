@@ -1,9 +1,12 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Tactic.NormNum
+module
 
-namespace Phase102Trace
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+namespace NormalityChecker.Phase102Trace
 
 noncomputable section
 
@@ -74,4 +77,4 @@ theorem cartier_mul_pow (r : ℤ) (f g : Laurent) :
     omega
 
 end
-end Phase102Trace
+end NormalityChecker.Phase102Trace
