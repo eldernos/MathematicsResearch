@@ -1293,7 +1293,7 @@ Algebraic trace geometry and formal closure (1,026 statements, 384 barriers, 7,5
 
 Quadratic norm criteria remove steering premises for √34 and √3. Explicit base heights for strict half and unsteered mixed traces accompany a 48-headline replay, the remaining 97 historical evidence decisions and a retrospective.
 
-[notes/phase100](../notes/phase100) · [reviews/phase100](../reviews/phase100) · [receipt A-review.md](../reviews/phase100/A-review.md) · [receipt C1-review.md](../reviews/phase100/C1-review.md)
+[notes/phase100](../notes/phase100) · [reviews/phase100](../reviews/phase100) · [receipt A-review.md](../reviews/phase100/A-review.md) · [receipt C1-review.md](../reviews/phase100/C1-review.md) · [receipt Verification.md](../reviews/phase100/Verification.md)
 
 **Results:** [GF-723](results.md#gf-723) · [GF-724](results.md#gf-724) · [GF-725](results.md#gf-725)
 

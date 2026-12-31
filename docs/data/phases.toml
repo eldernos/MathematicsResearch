@@ -2414,6 +2414,6 @@ title = "Phase 100"
 headline = "Quadratic norm criteria remove steering premises for √34 and √3. Explicit base heights for strict half and unsteered mixed traces accompany a 48-headline replay, the remaining 97 historical evidence decisions and a retrospective."
 review = "review/phases/100.html"
 folders = ["notes/phase100", "reviews/phase100"]
-receipts = ["reviews/phase100/A-review.md", "reviews/phase100/C1-review.md"]
+receipts = ["reviews/phase100/A-review.md", "reviews/phase100/C1-review.md", "reviews/phase100/Verification.md"]
 lean_modules = ["Phase100SteeringClosure", "Phase100QuadraticSize"]
 results = ["GF-723", "GF-724", "GF-725"]

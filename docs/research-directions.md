@@ -1,5 +1,7 @@
 # Research directions after Phase 100
 
+**[Phase 101 dispatch](phase101-dispatch.md)** · Test whether the initialized Taylor sums of ln 2 force more binary digit changes. Seek a single bounded quadratic base with a strict three-quarter discrepancy margin in Lean, and examine trace constructions for √7. These are research targets. Publication remains separate.
+
 [Results](../notes/phase100/Results.md) · [One hundred phases](retrospective/retrospective-100.md) · [Replay](../notes/phase100/OwnerReplay/README.md) · [Audit decisions](../notes/phase100/Coverage/ChangeLedger.md)
 
 The new [norm criteria](../notes/phase100/SteeringClosure/README.md) give a strict extreme-discrepancy margin for √34 and √3. The [size estimates](../notes/phase100/QuadraticSize/README.md) place an explicit ceiling on the base in two other constructions. They leave a concrete question. Can a comparable bound be proved for the same base that gives the strict three-quarter margin? A qualitative recurrence theorem does not estimate its first return.
