@@ -337,8 +337,10 @@ def literal := "import Invisible"
         full += "".join(f"Checked 1 declarations in NormalityChecker.Phase73Test{i}.\n" for i in range(138))
         full += "Checked 1 declarations in NormalityChecker.Phase100Test0.\n"
         full += "".join(f"Checked 1 declarations in NormalityChecker.Phase101Test{i}.\n" for i in range(6))
-        full += "Phases 73–101: 145 declarations including generated names.\n"
-        for invalid in (full.replace("Test15.", "Test14."), full.replace("101: 145", "101: 146"),
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase102Test{i}.\n" for i in range(5))
+        full += "Phases 73–102: 150 declarations including generated names.\n"
+        for invalid in (full.replace("Phase102Test4", "Phase102Test3"),
+                        full.replace("Test15.", "Test14."), full.replace("102: 150", "102: 151"),
                         full.replace("Phase101Test5", "Phase101Test4"),
                         full.replace("Checked 1 declarations in NormalityChecker.Phase101Test0.\n", "")):
             with self.assertRaisesRegex(ValueError, "incomplete Phase"):

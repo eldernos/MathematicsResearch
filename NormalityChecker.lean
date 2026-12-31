@@ -378,3 +378,8 @@ public import NormalityChecker.Phase101QuarticFejer
 public import NormalityChecker.Phase101QuarticHeight
 public import NormalityChecker.Phase101QuarticClosure
 public import NormalityChecker.Phase101QuarticData
+public import NormalityChecker.Phase102Transfer
+public import NormalityChecker.Phase102Partners
+public import NormalityChecker.Phase102Trace
+public import NormalityChecker.Phase102Budget
+public import NormalityChecker.Phase102Sharp

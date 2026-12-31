@@ -158,6 +158,11 @@ modules = [
   "Phase101QuarticHeight",
   "Phase101QuarticClosure",
   "Phase101QuarticData",
+  "Phase102Transfer",
+  "Phase102Partners",
+  "Phase102Trace",
+  "Phase102Budget",
+  "Phase102Sharp",
 ]
 
 [[unit]]

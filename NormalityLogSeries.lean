@@ -18,6 +18,11 @@ import NormalityChecker.Phase101QuarticFejer
 import NormalityChecker.Phase101QuarticHeight
 import NormalityChecker.Phase101QuarticLinear
 import NormalityChecker.Phase101QuarticWeyl
+import NormalityChecker.Phase102Budget
+import NormalityChecker.Phase102Partners
+import NormalityChecker.Phase102Sharp
+import NormalityChecker.Phase102Trace
+import NormalityChecker.Phase102Transfer
 import NormalityChecker.Phase74Bessel
 import NormalityChecker.Phase75Diagonal
 import NormalityChecker.Phase76Adversary
