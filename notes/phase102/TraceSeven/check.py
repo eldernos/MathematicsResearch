@@ -95,6 +95,7 @@ def regression():
     rays = {z for a, b in combinations(rel, 2) if min(z := cross(a, b)) > 0}
     check(keys(3) <= rel and (len(keys(3)), len(rel), len(rays)) == (20, 95, 663), "rays")
     generic = [(1, 11, 121)]
+    check(all(sum(x*y for x,y in zip(a, generic[0])) for a in rel), "rank zero")
     for a in sorted(rel):
         # Two positive independent solutions in a^perp. Their combination
         # with a sufficiently large multiplier avoids every other plane.
