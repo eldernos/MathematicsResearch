@@ -59,10 +59,10 @@ The consumer checks each complete theorem type by reflexivity and collects
 its transitive axioms. The allowed set is `propext`, `Classical.choice` and
 `Quot.sound`. The driver requires equality of built and imported project
 module sets, then runs `leanchecker -v` separately for every project module.
-The comparison at the extension revision imports **148 modules**, including
-13 new ones. The roster contains **79 headlines and four controls**, giving
-**83 declarations and 82 distinct propositions** because H-36 and H-37 share
-a type. There are **82 shared comparisons** (46 inherited and 36 added).
+The comparison at the extension revision imports **150 modules**, including
+15 new ones. The roster contains **81 headlines and four controls**, giving
+**85 declarations and 84 distinct propositions** because H-36 and H-37 share
+a type. There are **85 shared comparisons** (46 inherited and 39 added).
 These include proved equations and specializations as well as definitions.
 Kernel replay and cross-model review do not constitute independent human
 peer review.
@@ -77,8 +77,10 @@ peer review.
 | H-76, H-78 | Kernel-verified | [One level](../../../NormalityChecker/Phase103FlagCost.lean) and [sum of levels](../../../NormalityChecker/Phase103FlagMass.lean) under the explicit tilt inequality. |
 | H-69 | Kernel-verified | [Terminal comparison](../../../NormalityChecker/Phase103FlagTerminal.lean) for two independent binomial tails with one integer threshold. |
 | H-70 | Kernel-verified | [Finite Fourier layer](../../../NormalityChecker/Phase103ThresholdLayer.lean) under the stated decay, support, separation, row and prefix inequalities. |
-| Fourier decay at 13 implies LowerInput | Paper proof | [Lower argument](../../phase102/Lower/README.md). No such Lean implication is replayed. The large-base orbit comparison and small-base sum are still needed. |
-| Fourier decay at 13 implies UpperInput | Paper proof | [Upper argument](../../phase102/Upper/README.md). No such Lean implication is replayed. The good-pair comparison and variance argument are still needed. |
+| H-80 | Kernel-verified | [Shared-point integral](../../../NormalityChecker/Phase103FlagOrbit.lean). The actual exponent is one above the budget time. The onset, separation and inclusive prefix and coordinate bounds are premises. |
+| H-81 | Kernel-verified | [No-success probability](../../../NormalityChecker/Phase103FlagVariance.lean). The exceptional pairs come from H-57. Measurability and the single and good-pair estimates remain premises. |
+| Fourier decay at 13 implies LowerInput | Paper proof | [Lower argument](../../phase102/Lower/README.md). No such Lean implication is replayed. The smoothed brackets and the small-base sum still need formal proofs. |
+| Fourier decay at 13 implies UpperInput | Paper proof | [Upper argument](../../phase102/Upper/README.md). No such Lean implication is replayed. The event estimates needed for the finite variance theorem and their summability still need formal proofs. |
 | H-54–56 | Conditional | [Transfers](../../../NormalityChecker/Phase102Transfer.lean) at tolerance 1/2. The lower statement needs lower summability. The four limits use both inputs for the same fixed admissible list, with a separate natural-order specialization. |
 | Full formal composition at 13 | Open | The written argument keeps coefficient 13, tolerance 1/2 and the predetermined list through the four limits. The conditional Lean transfer has no decay coefficient in its hypotheses. |
 
@@ -90,7 +92,7 @@ classical constant.
 ## Translation of the frozen expectations
 
 The [independent specifications](Expected.md) were frozen at
-`49da859b0333b99a728e2ef2e58e4e94dfa31e35` before reading the new sources.
+`c9275c8ff51db27bccd4beb26e5f90996fafb022` before reading the new sources.
 The target names and constants were supplied in advance. The consumer was
 written after examining the implementation.
 
@@ -131,14 +133,14 @@ index T corresponds to d−1 for last occupied time d. The prefix includes T,
 and later frequencies vanish. C, γ and c are nonnegative. The onset H,
 B and δ have no separate sign constraints. The margin is B log 2 + δ ≤ c√γ.
 Only positive δ gives decay. The conclusion retains the product of all
-zero-mode norms. Proving a prefix budget for the actual stopped leaves
+zero-mode norms. For H-80 a separate first reading used the unshifted version. Here both the integral and signed frequency use the extra power. The budget time is unchanged. H-81 has an explicit universe argument so that the type comparison checks the entire abstract probability-space statement. The test dropping the diagonal allowance is false already for one fair coin at N=0. Proving a prefix budget for the actual stopped leaves
 and identifying a finite sum with the smoothed orbit error remain separate.
 
 ## Negative controls
 
-The fixture run requires **62 rejected mutations in 58 groups**, including
+The fixture run requires **67 rejected mutations in 63 groups**, including
 the [43 earlier mutations in 39 groups](../../phase102/OwnerReplay/README.md#negative-controls).
-The 19 new checks share imports. Each changed command must produce its own
+The 24 new checks share imports. Each changed command must produce its own
 type mismatch or failed reflexivity proof in its recorded line interval.
 Syntax errors, timeouts and unrelated failures cannot substitute.
 
@@ -147,6 +149,7 @@ Syntax errors, timeouts and unrelated failures cannot substitute.
 | Refinement and freezing | Double a neighbor scalar, drop its probability, admit every frozen child, replace a stored integral. |
 | Stopping and normalization | Flag at the terminal level, permit equality at overload, add a level, normalize by one extra coordinate, omit the parent integral. |
 | Geometry and counts | Reverse the shift, close the right endpoint, change forcing rounding or the covering loss, exclude k = n, omit the covering translation condition. |
+| Shared orbit and variance | Lose the sign, omit the power shift, use separate integrals, omit the diagonal or charge exceptional pairs at product cost. |
 | Relative estimates | Drop the forcing tail, recenter the perturbed threshold, drop the zero-mode product, remove the δ charge. |
 
 Rejection establishes a difference from the expected statement. Some

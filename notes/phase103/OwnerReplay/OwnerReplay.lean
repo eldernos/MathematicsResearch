@@ -1,3 +1,5 @@
+import NormalityChecker.Phase103FlagOrbit
+import NormalityChecker.Phase103FlagVariance
 import NormalityChecker.Phase103FlagClosure
 import NormalityChecker.Phase103ThresholdLayer
 import NormalityChecker.Phase102Transfer
@@ -45,6 +47,12 @@ def audit (id : String) (n : Name) : Elab.Command.CommandElabM Unit := do
 
 macro "replay " id:str target:ident " : " claim:term : command => `(
   example : statementOf (@$target) = ($claim : Prop) := rfl
+  run_cmd audit $id $(Lean.quote target.getId)
+)
+
+-- Supply the universe explicitly when comparing a polymorphic theorem.
+macro "replay " id:str target:ident ".{" u:level "}" " : " claim:term : command => `(
+  example : statementOf (@$target.{$u}) = ($claim : Prop) := rfl
   run_cmd audit $id $(Lean.quote target.getId)
 )
 
@@ -728,6 +736,7 @@ replay "H-63" NormalityChecker.Phase102.sharp_layer :
 end Critical
 
 section Flags
+universe uFlag
 open Phase103 Finset
 open scoped Classical
 
@@ -990,6 +999,48 @@ replay "H-78" NormalityChecker.Phase103.mass_cost :
 replay "H-79" NormalityChecker.Phase103.integratedStep_eq :
   ∀ {l : ℕ}, 1 ≤ l → ∀ (θ : ℝ) (m : ℕ) (x : Grid l) (y : Grid (l+1)),
     integratedStep θ m x y = adaptive m x y
+
+compare_definition "orbit-frequencies" :
+  @orbitFreq = fun {ι : Type} [Fintype ι] (b i : ι → ℕ) (h : ι → ℤ) =>
+    ∑ j, h j * (b j : ℤ) ^ i j
+
+compare_definition "last-budget-time" :
+  @lastTime = fun {ι : Type} [Fintype ι] (t : ι → ℕ) (h : ι → ℤ) =>
+    (univ.filter fun i => h i ≠ 0).sup t
+
+compare_definition "finite-polynomial" :
+  Phase94Fourier.trigPoly = fun (K : ℕ) (c : ℤ → ℂ) (x : ℝ) =>
+    ∑ j ∈ symFreqs K, c j * phase ((j : ℝ) * x)
+
+replay "H-80" NormalityChecker.Phase103.norm_integral_shifted_orbit_sub_const_le :
+  ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (μ : Measure ℝ) [IsProbabilityMeasure μ]
+    (N K : ℕ) (b t l : ι → ℕ) (a : ι → ℤ → ℂ) (C H γ : ℝ), 0 ≤ C →
+    (∀ h : ℤ, H ≤ |(h : ℝ)| → ‖Phase94Fourier.fourierCoeff μ h‖ ≤
+      C * Real.exp (-13 * Real.sqrt (Real.log |(h : ℝ)|))) →
+    (∀ d ∈ univ.image t, H ≤ Real.exp (γ * ((N : ℝ)*d))) →
+    (∀ i, ∑ j ∈ symFreqs K, ‖a i j‖ ≤ (2 : ℝ)^l i * ‖a i 0‖) →
+    (∀ d ∈ univ.image t,
+      (γ = 6/25 ∧ ((∑ i, if t i ≤ d then l i else 0 : ℕ) : ℝ) ≤
+        43/5 * Real.sqrt ((N : ℝ)*d)) ∨
+      (γ = 1/2 ∧ ((∑ i, if t i ≤ d then l i else 0 : ℕ) : ℝ) ≤
+        66/5 * Real.sqrt ((N : ℝ)*d))) →
+    (∀ h : ι → ℤ, h ≠ 0 → (∀ i, |h i| ≤ (K : ℤ)) →
+      Real.exp (γ * ((N : ℝ) * lastTime t h)) ≤ |(orbitFreq b (fun i => t i + 1) h : ℝ)|) →
+    ‖(∫ x, ∏ i, Phase94Fourier.trigPoly K (a i) ((b i : ℝ) ^ (t i + 1) * x) ∂μ) -
+      ∏ i, a i 0‖ ≤
+      (∑ d ∈ univ.image t, C * Real.exp (-(1/40) * Real.sqrt ((N : ℝ)*d))) * ∏ i, ‖a i 0‖
+
+replay "H-81" NormalityChecker.Phase103.measureReal_no_success_le.{uFlag} :
+  ∀ {Ω : Type uFlag} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {N K H : ℕ}, 1 ≤ K → 4*K+2 ≤ H → ∀ B : Finset ℕ, B.Nonempty →
+    (∀ b ∈ B, H ≤ b) → ∀ E : ℕ → Set Ω, (∀ b ∈ B, MeasurableSet (E b)) →
+    ∀ {a δ : ℝ}, 0 < a → 0 ≤ δ → δ ≤ 1/2 →
+    (∀ b ∈ B, a * (1 - δ) ≤ μ.real (E b) ∧ μ.real (E b) ≤ a * (1 + δ)) →
+    (∀ b ∈ B, ∀ c ∈ B, b ≠ c → (b,c) ∉ Phase102Partners.exceptionalPairs N K H B →
+      μ.real (E b ∩ E c) ≤ a ^ 2 * (1 + δ)) →
+    μ.real {x | ∀ b ∈ B, x ∉ E b} ≤
+      3 * δ + (3/2 : ℝ) * (1 + 2 * (1 + 32 * (K : ℝ)) * (K : ℝ)^2 * (N : ℝ)^2) /
+        ((B.card : ℝ) * a)
 
 end Flags
 

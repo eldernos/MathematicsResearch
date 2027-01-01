@@ -644,6 +644,22 @@
       "title": "Weighted child-to-parent integral ratios give the adaptive transition.",
       "assumptions": "Level at least one, any cut and translation.",
       "proof_boundary": "Inactive factors put mass one at their sole central placeholder."
+    },
+    {
+      "id": "H-80",
+      "lean_declaration": "NormalityChecker.Phase103.norm_integral_shifted_orbit_sub_const_le",
+      "epistemic_label": "Kernel-verified",
+      "title": "Relative integral error for one shared orbit point.",
+      "assumptions": "Real probability, coefficient 13 with prefactor and onset, all nonzero in-band frequencies separated, row and inclusive prefix budgets.",
+      "proof_boundary": "Actual powers are one above budget times. The smoothed factors and cutoff hypotheses are not constructed by this theorem."
+    },
+    {
+      "id": "H-81",
+      "lean_declaration": "NormalityChecker.Phase103.measureReal_no_success_le",
+      "epistemic_label": "Kernel-verified",
+      "title": "Probability of no success on a finite set of large bases.",
+      "assumptions": "Measurable events on one probability space, single probabilities a(1±δ), good-pair upper bounds, δ in [0,1/2], positive nominal mass, K ≥ 1 and H ≥ 4K+2.",
+      "proof_boundary": "The event estimates remain premises. No independence is required."
     }
   ],
   "controls": [
@@ -681,12 +697,12 @@
     }
   ],
   "article_claims": {
-    "unique_declarations": 83,
-    "distinct_propositions": 82,
+    "unique_declarations": 85,
+    "distinct_propositions": 84,
     "same_proposition": {
       "H-37": "H-36"
     },
-    "headlines": 79,
+    "headlines": 81,
     "explicit_controls": [
       "C-01",
       "X-01",
@@ -826,6 +842,13 @@
         "topic": "Parameterized finite Fourier comparison",
         "replay_ids": [
           "H-70"
+        ]
+      },
+      {
+        "topic": "Shared orbit and finite variance",
+        "replay_ids": [
+          "H-80",
+          "H-81"
         ]
       }
     ]

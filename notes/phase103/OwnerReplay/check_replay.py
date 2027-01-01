@@ -22,13 +22,13 @@ MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
-MANIFEST_SHA = "893028fe04527fb1d625eca03d3ab330b1355bffb32b8fbab563847876f729af"
-CONSUMER_SHA = "3c76bb1f409bfa4c3ed8d6e8998a8235ba6581e968505619240217f2c1fd7c24"
-HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 80)]
+MANIFEST_SHA = "871c148b18d59a7fec6ec85c2d953e2deee3e0a54dc70f02be6c5e42ab9b057a"
+CONSUMER_SHA = "cb7eb7fc9674af6e13dd44915802c58ae559d3c54454c7d6515bd7bb24947852"
+HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 82)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
 PREMISES = {"H-54": "LowerInput", "H-55": "LowerInput", "H-56": "LowerInput",
             "H-24": "steer", "H-25": "steer", "H-29": "steer", "X-01": "SchanuelStatement"}
-STATEMENT = re.compile(r'^replay "([^"]+)" (\S+) :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
+STATEMENT = re.compile(r'^replay "([^"]+)" (\S+?)(?:\.\{uFlag\})? :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
 DEFINITION = re.compile(r'^compare_(definition|proof) "([^"]+)" :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
 SCOPE = "Selected formal claims only"
 
@@ -183,6 +183,11 @@ def negative_flags(source, work, tmp, out, results):
     # Each block is an independent command with its own line interval. Share the
     # expensive imports, but require one intended Lean error in EACH interval.
     cases = [
+        ("orbit-sign", "orbit-frequencies", "h j * (b j", "|h j| * (b j"),
+        ("early-power", "H-80", "orbitFreq b (fun i => t i + 1)", "orbitFreq b t"),
+        ("independent-orbits", "H-80", "∫ x, ∏ i, Phase94Fourier.trigPoly K (a i) ((b i : ℝ) ^ (t i + 1) * x) ∂μ", "∏ i, ∫ x, Phase94Fourier.trigPoly K (a i) ((b i : ℝ) ^ (t i + 1) * x) ∂μ"),
+        ("diagonal", "H-81", "(1 + 2 * (1 + 32", "(0 + 2 * (1 + 32"),
+        ("product-exceptions", "H-81", "(B.card : ℝ) * a)", "(B.card : ℝ))"),
         ("neighbor-weight", "refinement-scalars", "2*x.val + 1 then 1/2", "2*x.val + 1 then 1"),
         ("child-weight", "child-probabilities", "2*x.val + 1 then 1/4", "2*x.val + 1 then 0"),
         ("frozen-branch", "frozen-scalar", "then 1 else 0", "then 1 else 1"),
