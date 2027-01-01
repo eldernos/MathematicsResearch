@@ -1319,7 +1319,7 @@ A bounded base and a strict three-quarter margin now share one Lean witness. A p
 
 One critical Fourier coefficient suffices for four sharp rates at tolerance one half. Five terms cancel every odd autocorrelation moment modulo seven. The exact two-lag lift over Q(√7) fails.
 
-[notes/phase102](../notes/phase102) · [reviews/phase102](../reviews/phase102) · [receipt Challenge.md](../reviews/phase102/Challenge.md)
+[notes/phase102](../notes/phase102) · [reviews/phase102](../reviews/phase102) · [receipt Challenge.md](../reviews/phase102/Challenge.md) · [receipt Verification.md](../reviews/phase102/Verification.md)
 
 **Results:** [GF-729](results.md#gf-729) · [GF-730](results.md#gf-730) · [GF-731](results.md#gf-731) · [GF-732](results.md#gf-732) · [GF-733](results.md#gf-733) · [GF-734](results.md#gf-734) · [GF-735](results.md#gf-735)
 

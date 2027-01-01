@@ -1,5 +1,7 @@
 # Research directions after Phase 102
 
+**[Phase 103 dispatch](phase103-dispatch.md)** · Formalize the probability estimate behind the Fourier law, test smaller sufficient coefficients and their dependence on tolerance, and investigate additional autocorrelation lags over ℚ(√7). A separate screen asks whether any method transfers to a prescribed arithmetic orbit. All proposals await proof and review.
+
 [Results](../notes/phase102/Results.md) · [Owner replay](../notes/phase102/OwnerReplay/README.md) · [Independent challenges](../reviews/phase102/Challenge.md)
 
 The finite-coefficient question at tolerance one half now has a paper answer. The sufficient coefficient is 13. The best known lower floor remains √(2I), where I is the Bernoulli rate. The exact threshold and behavior at the floor remain open.
