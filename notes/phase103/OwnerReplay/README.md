@@ -93,7 +93,7 @@ classical constant.
 
 The [independent specifications](Expected.md) were frozen at
 `c9275c8ff51db27bccd4beb26e5f90996fafb022` before reading the new sources.
-The target names and constants were supplied in advance. The consumer was
+The target names and constants were supplied in advance. [The supplement](Supplement.md) records the separate initial readings for H-80 and H-81 and the subsequent shift of the power index. The consumer was
 written after examining the implementation.
 
 **Geometry.** Rotate the left endpoint to zero and use the fractional part
