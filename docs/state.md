@@ -2,7 +2,7 @@
 
 # State of the project
 
-What is proved, by subject, through Phase 102. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
+What is proved, by subject, through Phase 103. In each subject the results that no later result improves come first: those the [running review](../review/Review.html) cites for the subject, in its order, then principal results and kernel-verified statements. The results each one improves are listed beneath it, newest first, so the strongest statement is read before its history. The first 4 results of each subject are quoted with their statements; the [result index](results.md) gives every statement with its scope, Lean declarations and proofs, and the [subject index](groups.md) tabulates every result. Open questions and proposed tests are in [research directions](research-directions.md).
 
 Evidence labels follow the [verification guide](verification.md). A result marked † rests on a source not yet published after refereeing ([external sources](external-inputs.md)). Cross-model review is not independent human peer review.
 
@@ -27,8 +27,8 @@ Evidence labels follow the [verification guide](verification.md). A result marke
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | [GF-512](results.md#gf-512) Kernel-verified all-radix real quadratic nonzero-digit theorem (K_b^+: base-4 5/3, base-8 11/7, base-10 14/9, base-3 1, even limit 3/2, odd limit 1) and Ridout-free 23/20 convolution upgrade (Phase58AllRadixQuadratic, 41 Lean 4 theorems), plus Candidate P v6 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | [GF-567](results.md#gf-567) A square-root alternative for equal outer pairs and middle trits |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | [GF-501](results.md#gf-501) Kernel-verified all-base discrepancy packing and super-log² divergence under waiting-time bounds, Ridout divergence N(1 − D_N(x; b))/(log N)² → ∞ and Bugeaud–Evertse (log N)^{5/2}/√(log log N) rate for every real algebraic irrational, and all-base finite-μ corollaries for e, ln 2 and π |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 175 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
-| [21 · Several bases and simultaneous digits](#several-bases) | 51 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 176 | [CC-02](results.md#cc-02) The rate 1/2 is optimal among finite dyadic logarithm identities |
+| [21 · Several bases and simultaneous digits](#several-bases) | 56 | [GF-535](results.md#gf-535) Zero-external-input multi-base generalized-Plastic / golden-ratio discrepancy-sum law for every irrational (exact gcd = 1 dichotomy), escape-time contraction collapse to factor 1 & iff Z[1/b]^× ratio-1 dichotomy, b ≥ 4 multiplier digit-omission classification & odd-base midpoint law, and synchronized two-representation joint-law dichotomy |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | [GF-87](results.md#gf-87) Two calibrated frontiers force exact binary word frequencies |
 | [23 · Computability and excluded methods](#computability-barriers) | 34 | [AC-10](results.md#ac-10) Accurate polynomial-denominator models are rare on a fixed schedule |
 | [24 · Beyond the main families](#beyond-families) | 42 | [GF-336](results.md#gf-336) Composite Kempner ladders and periodic Stern or Gould weights |
@@ -1468,6 +1468,7 @@ This achieves asymptotic denominator rate at most (ln 2)/(2 ln(1 + √2)) ≈ 0.
 - [GF-172](results.md#gf-172) Successive-packet restrictions for the actual Taylor–atanh comparison (Written proof · Phase 35)
   - improves: [GF-156](results.md#gf-156) Sharper entropy ceiling for the marked Taylor–atanh clock (Written proof · Phase 34)
 - [GF-47](results.md#gf-47) Fixed-distance collision & bounded-perturbation barriers for E(2) and E_+(2), all-p-adic BBP band law & O(log N)-reset barrier for ln 2, e band law, and √2 signed-digit equivalence (Written proof · Phase 25)
+- [GF-741](results.md#gf-741) Odd-moment obstruction for five consecutive positions over Q(√7) (Written proof · Phase 103)
 - [GF-735](results.md#gf-735) Finite-precision lifts and the two-lag obstruction over Q(√7) (Written proof · Phase 102)
 - [GF-728](results.md#gf-728) An arbitrary-gap obstruction for trace autocorrelations over Q(√7) (Written proof · Phase 101)
 - [GF-727](results.md#gf-727) A one-sided fourth-power return of degree 23 (Written proof · Phase 101)
@@ -1604,6 +1605,9 @@ With zero external inputs across all core theorems (131,901 exact checks): (1) *
       - improves: [GF-678](results.md#gf-678) Restricted-base first-failure rates, sub-exponential logarithmic windows and certified bounded first-failure calculator (Written proof · Phase 94)
         - improves: [GF-663](results.md#gf-663) Sharp exponential base-range law across all tolerances and certified Fourier-decay upper bound (Written proof · Phase 93)
       - improves: [GF-674](results.md#gf-674) Sharp exponential base-range law under polynomial and square-root-logarithmic Fourier decay, with Lean 4 lower-law core (Lean + written deduction · Phase 94)
+- [GF-738](results.md#gf-738) Probability of no success with polynomially many exceptional partners (Lean · Phase 103)
+- [GF-737](results.md#gf-737) Relative error for finite products on a common orbit (Lean · Phase 103)
+- [GF-736](results.md#gf-736) Integrated adaptive flag mass at tolerance one half (Lean · Phase 103)
 - [GF-732](results.md#gf-732) Conditional transfer of summable prefix estimates to all four rates (Lean · Phase 102)
 - [GF-731](results.md#gf-731) Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen (Lean · Phase 102)
 - [GF-730](results.md#gf-730) A polynomial count of exceptional ordered pairs at the last occupied time (Lean · Phase 102)
@@ -1619,6 +1623,8 @@ With zero external inputs across all core theorems (131,901 exact checks): (1) *
 - [GF-707](results.md#gf-707) Universal square-root-log Fourier-decay transfer of all six first-failure fluctuation laws, persistent small-base cones, and very-late bounds (Written proof · Phase 97)
   - improves: [GF-700](results.md#gf-700) Prefactor-level first-failure fluctuation laws under polynomial Fourier decay and sharp sub-polynomial barriers (Written proof · Phase 96)
     - improves: [GF-690](results.md#gf-690) Subsequential two-component exponential first-failure mixtures, higher-moment Poisson/void laws, arbitrary-order log-rank windows and Θ(1/N) prime-winner probability (Written proof · Phase 95)
+- [GF-740](results.md#gf-740) An absolute Fourier coefficient for small fixed tolerances (Written proof · Phase 103)
+- [GF-739](results.md#gf-739) Smaller sufficient Fourier coefficients at tolerance one half (Written proof · Phase 103)
 - [GF-729](results.md#gf-729) A single critical Fourier coefficient gives all four base-range limits (Written proof · Phase 102)
 - [GF-706](results.md#gf-706) Sharp quadratic prefix-information game threshold, variational list-versus-prefix tradeoff, and Berkeley set-theory audit (Written proof · Phase 97)
 - [GF-666](results.md#gf-666) Absolute-normality implication hierarchy, modulus duality and kernel-verified Lean 4 range and transfer core (Written proof · Phase 93)

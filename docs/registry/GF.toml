@@ -13765,3 +13765,103 @@ inputs = []
 input_sources = []
 computation = ["notes/phase102/TraceSeven/check.py"]
 related = ["GF-728", "GF-734"]
+
+[[result]]
+id = "GF-736"
+title = "Integrated adaptive flag mass at tolerance one half"
+blurb = "For N ≥ 102 the integrated forcing flags cost at most 10 times the original binomial tail divided by N¹⁸. Lean also bounds the covering flags on the rare-event scale using the exact dyadic refinement weights."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = ["NormalityChecker.Phase103.forcing_flags", "NormalityChecker.Phase103.covering_flags", "NormalityChecker.Phase103.leafProducts_eq_flagMass", "NormalityChecker.Phase103.stopped_eq_full", "NormalityChecker.Phase103.uniform_child", "NormalityChecker.Phase103.exists_grid_translation", "NormalityChecker.Phase103.gridHat_partition", "NormalityChecker.Phase103.optimal_tilt", "NormalityChecker.Phase103.binMass_terminal_comparison", "NormalityChecker.Phase103.forcing_lower"]
+statement = "For one minimizing p in [5/16,1/3] at tolerance 1/2 and all N=n+2 ≥ 102 with n ≥ 100, there is a valid translated grid for which the weighted forcing flag sum F obeys N^18 F ≤ 10 Pr(Bin(n,p) ≥ floor(N(p+1/2))+1) and N^24 F ≤ 10 exp(28/3−NI). For each 0<v<1 a corresponding translation gives N^99 F ≤ 10 exp(28/3−NI) for covering at ceil(N(v+1/2)−4), with I=I(1/2)."
+scope = "Kernel-verified product-length estimates, including the actual stopped leaf integrals. No independence of unsmoothed orbit coordinates is assumed or concluded."
+proof = ["notes/phase103/Flags/README.md", "notes/phase103/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+
+[[result]]
+id = "GF-737"
+title = "Relative error for finite products on a common orbit"
+blurb = "For a finite product of trigonometric polynomials evaluated at powers of bases times one common point, Lean bounds the integral error relative to the product of the zero-mode norms. The coefficient-13 result needs separation and prefix budgets."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = ["NormalityChecker.Phase103.norm_integral_orbit_powers_sub_const_le_uniform", "NormalityChecker.Phase103.norm_integral_shifted_orbit_sub_const_le", "NormalityChecker.Phase103.integral_orbit_sub_const_eq_layers", "NormalityChecker.Phase103.parameter_layer"]
+statement = "For a real probability with the pointwise coefficient-13 Fourier bound of prefactor C above onset, assume each nonzero row in the coordinate bandwidth has frequency magnitude at least exp(γNd) at its last budget time d, with that cutoff above onset, the coordinate norm bounds and either prefix budget of GF-731. For positive budget times and N ≥ 25600 the integral differs from the zero product by at most 2C exp(−√N/40) times the product of the zero-mode norms. Actual powers may be one above budget time. A separate layer theorem exposes variable margins."
+scope = "Kernel-verified. The finite polynomial comparison does not construct all smoothed brackets or prove event summability."
+proof = ["notes/phase103/Flags/README.md", "notes/phase103/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+depends_on = ["GF-731"]
+
+[[result]]
+id = "GF-738"
+title = "Probability of no success with polynomially many exceptional partners"
+blurb = "Given single-event probabilities near a and good-pair intersections at most a²(1+δ), the probability of no success is bounded by 3δ plus a polynomial in the bandwidth and horizon divided by the nominal mean count."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["every-prefix"]
+status = "lean"
+lean = ["NormalityChecker.Phase103.measureReal_no_success_le"]
+statement = "On a common probability space let B consist of m≥1 distinct bases at least H≥4K+2, K≥1. Assume measurable events with probabilities between a(1−δ) and a(1+δ), a>0, 0≤δ≤1/2, and intersections at most a²(1+δ) for distinct nonexceptional pairs as in GF-730. The probability of no event is at most 3δ+3(1+2(1+32K)K²N²)/(2ma)."
+scope = "Kernel-verified finite inequality. The diagonal and exceptions are charged by single-event cost. The probability premises for the original events require additional proof."
+proof = ["notes/phase103/Flags/README.md", "notes/phase103/OwnerReplay/README.md"]
+inputs = []
+input_sources = []
+depends_on = ["GF-730"]
+formalizes = ["GF-729"]
+
+[[result]]
+id = "GF-739"
+title = "Smaller sufficient Fourier coefficients at tolerance one half"
+blurb = "At tolerance one half a single coefficient 47/5 suffices for all four lower rates and 25/2 for all four limits. Both statements allow any predetermined countable collection of injective lists."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "Under eventual Fourier tails O(exp(−c√log H)), coefficient 47/5 suffices for the liminf at least I(1/2) and 25/2 for the limsup at most I(1/2), hence the full limit at 25/2, almost surely for the log first failing trial divided by N. This covers natural order, any predetermined countable family of injective lists of bases ≥2 and both ordinary and persistent extreme and star tests."
+scope = "Paper proof. The coefficient precedes the measure and rate slack. No sharpness or attainment at the limiting method cost is asserted."
+proof = ["notes/phase103/Thresholds/Half.md", "notes/phase103/Thresholds/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase103/Thresholds/check.py"]
+related = ["GF-729", "GF-737"]
+
+[[result]]
+id = "GF-740"
+title = "An absolute Fourier coefficient for small fixed tolerances"
+blurb = "The single coefficient 1600 in the square-root logarithmic decay bound gives the sharp four-rate law for each fixed tolerance up to 1/1000. Weighted subsets charge only the coordinates used by each term."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "For each fixed 0<ε≤1/1000, every Borel probability with eventual Fourier tails O(exp(−1600√log H)) and every predetermined countable family of injective lists of integer bases ≥2, almost surely the logarithms of all four first failing trial indices divided by N converge to I(ε) simultaneously over those lists. This includes the four natural base ranges."
+scope = "Paper proof by dyadic exponential moments. A separate factorial method uses 50000. Onsets can depend on ε and rate slack. No theorem for a moving tolerance or matching lower scale follows."
+proof = ["notes/phase103/Thresholds/README.md", "notes/phase103/Thresholds/Sparse.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase103/Thresholds/check.py"]
+depends_on = ["GF-730"]
+related = ["GF-689", "GF-729", "GF-733"]
+
+[[result]]
+id = "GF-741"
+title = "Odd-moment obstruction for five consecutive positions over Q(√7)"
+blurb = "For every nonzero Laurent polynomial over Q(√7) supported in an arithmetic progression of at most five positions, some odd power of its conjugate autocorrelation has nonzero constant term. This includes additional lags invisible modulo √7."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "paper"
+statement = "If g over Q(√7) is nonzero and its exponents lie in a progression of at most five positions with any positive integer step, then the constant term of (g(Y) conjugate(g)(1/Y))^n is nonzero for some odd positive integer n."
+scope = "Paper proof with an exact residue sieve and reciprocal elimination. Neither arbitrary five-term gaps nor larger supports reducing to five residues are covered. There is no order-13 bound in characteristic zero or digit-distribution conclusion."
+proof = ["notes/phase103/Lifts/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase103/Lifts/check.py"]
+depends_on = ["GF-735"]
+related = ["GF-728", "GF-734"]

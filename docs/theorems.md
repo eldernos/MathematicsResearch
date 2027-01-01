@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7637 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7702 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2700 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2765 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -8456,6 +8456,169 @@ Declaration counts describe the size of the library, not the mathematical signif
 | [`Phase102Transfer.ae_four_lower`](../NormalityChecker/Phase102Transfer.lean#L63) [GF-732](results.md#gf-732) | Lower transfer needs no injectivity or base-size condition once the envelope is given. |
 | [`Phase102Transfer.ae_four_limits`](../NormalityChecker/Phase102Transfer.lean#L174) [GF-732](results.md#gf-732) | For a fixed admissible list, both inputs imply all four limits on one full-measure set. |
 | [`Phase102Transfer.ae_natural_four_limits`](../NormalityChecker/Phase102Transfer.lean#L210) [GF-732](results.md#gf-732) | For trial j testing base j + 1, the same inputs control the four contiguous ranges. |
+
+### Phase103FlagBinomial
+
+[`NormalityChecker/Phase103FlagBinomial.lean`](../NormalityChecker/Phase103FlagBinomial.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.forcing_lower`](../NormalityChecker/Phase103FlagBinomial.lean#L138) [GF-736](results.md#gf-736) | The forcing tail retains the exact Chernoff exponential scale up to a polynomial factor. |
+
+### Phase103FlagClosure
+
+[`NormalityChecker/Phase103FlagClosure.lean`](../NormalityChecker/Phase103FlagClosure.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.forcing_flags`](../NormalityChecker/Phase103FlagClosure.lean#L60) [GF-736](results.md#gf-736) | For n retained sites, N = n+2. |
+| [`Phase103.covering_flags`](../NormalityChecker/Phase103FlagClosure.lean#L93) [GF-736](results.md#gf-736) | The covering arc need not be the optimizer. |
+
+### Phase103FlagCost
+
+[`NormalityChecker/Phase103FlagCost.lean`](../NormalityChecker/Phase103FlagCost.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.cut_consistent`](../NormalityChecker/Phase103FlagCost.lean#L12) |  |
+| [`Phase103.cut_upper`](../NormalityChecker/Phase103FlagCost.lean#L33) |  |
+| [`Phase103.level_cost`](../NormalityChecker/Phase103FlagCost.lean#L39) |  |
+| [`Phase103.schedule_25`](../NormalityChecker/Phase103FlagCost.lean#L71) |  |
+| [`Phase103.schedule_100`](../NormalityChecker/Phase103FlagCost.lean#L89) |  |
+
+### Phase103FlagGrid
+
+[`NormalityChecker/Phase103FlagGrid.lean`](../NormalityChecker/Phase103FlagGrid.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.grid_labels`](../NormalityChecker/Phase103FlagGrid.lean#L91) | Separation at a single level suffices for all three labels. |
+| [`Phase103.exists_grid_translation`](../NormalityChecker/Phase103FlagGrid.lean#L161) [GF-736](results.md#gf-736) | One translation works simultaneously for every level through the terminal grid, in particular for all levels starting at five. |
+
+### Phase103FlagHat
+
+[`NormalityChecker/Phase103FlagHat.lean`](../NormalityChecker/Phase103FlagHat.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.lineHat_of_le`](../NormalityChecker/Phase103FlagHat.lean#L28) |  |
+| [`Phase103.lineHat_of_abs_le`](../NormalityChecker/Phase103FlagHat.lean#L32) |  |
+| [`Phase103.continuous_lineHat`](../NormalityChecker/Phase103FlagHat.lean#L36) |  |
+| [`Phase103.hat_periodic`](../NormalityChecker/Phase103FlagHat.lean#L39) |  |
+| [`Phase103.hat_eq_lineHat`](../NormalityChecker/Phase103FlagHat.lean#L43) | Away from the antipode the periodic hat agrees with the line hat. |
+| [`Phase103.integral_lineHat`](../NormalityChecker/Phase103FlagHat.lean#L73) |  |
+| [`Phase103.integral_hat`](../NormalityChecker/Phase103FlagHat.lean#L122) | Every translate of the periodic hat has integral `r` over the unit period. |
+| [`Phase103.lineHat_refine`](../NormalityChecker/Phase103FlagHat.lean#L133) |  |
+| [`Phase103.hat_refine`](../NormalityChecker/Phase103FlagHat.lean#L170) | The periodic three-child identity. |
+| [`Phase103.radius_pos`](../NormalityChecker/Phase103FlagHat.lean#L191) |  |
+| [`Phase103.radius_succ`](../NormalityChecker/Phase103FlagHat.lean#L193) |  |
+| [`Phase103.radius_le_half`](../NormalityChecker/Phase103FlagHat.lean#L196) |  |
+| [`Phase103.integral_gridHat`](../NormalityChecker/Phase103FlagHat.lean#L201) | The integral of a grid hat over `[0,1]` is its radius. |
+| [`Phase103.child_eq_half_refineCoeff`](../NormalityChecker/Phase103FlagHat.lean#L212) |  |
+| [`Phase103.gridHat_refine`](../NormalityChecker/Phase103FlagHat.lean#L222) | Exact dyadic refinement of a grid hat into its three circular descendants. |
+| [`Phase103.refineCoeff_mul_integral_div`](../NormalityChecker/Phase103FlagHat.lean#L279) | Refinement coefficient times the child's integral over the parent's integral is `child`. |
+| [`Phase103.gridHat_density_refine`](../NormalityChecker/Phase103FlagHat.lean#L287) | Normalized hats (probability densities on the circle) refine with the `child` weights. |
+| [`Phase103.triangularHat_package`](../NormalityChecker/Phase103FlagHat.lean#L297) | The Phase 103 range `l ≥ 5`: integral, three-child identity and transition weights. |
+
+### Phase103FlagIntegral
+
+[`NormalityChecker/Phase103FlagIntegral.lean`](../NormalityChecker/Phase103FlagIntegral.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.gridHat_translate`](../NormalityChecker/Phase103FlagIntegral.lean#L24) | A common shift of the grid puts the centre at `gridCenter θ x`. |
+| [`Phase103.gridHat_partition`](../NormalityChecker/Phase103FlagIntegral.lean#L42) [GF-736](results.md#gf-736) | The translated hats form a pointwise partition of unity at every positive level. |
+| [`Phase103.hatIntegral_eq`](../NormalityChecker/Phase103FlagIntegral.lean#L62) |  |
+| [`Phase103.integratedStep_eq`](../NormalityChecker/Phase103FlagIntegral.lean#L74) |  |
+| [`Phase103.integratedStop_eq`](../NormalityChecker/Phase103FlagIntegral.lean#L90) |  |
+| [`Phase103.integratedFlags_eq`](../NormalityChecker/Phase103FlagIntegral.lean#L103) | The integrated mass equals the adaptive flag probability for every translation. |
+| [`Phase103.leafProducts_eq_flagMass`](../NormalityChecker/Phase103FlagIntegral.lean#L168) [GF-736](results.md#gf-736) | For a translated arc, summing the products of the actual leaf integrals times their refinement scalars gives exactly the adaptive flag mass. |
+
+### Phase103FlagMass
+
+[`NormalityChecker/Phase103FlagMass.lean`](../NormalityChecker/Phase103FlagMass.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.levels_cap`](../NormalityChecker/Phase103FlagMass.lean#L19) |  |
+| [`Phase103.mass_cost`](../NormalityChecker/Phase103FlagMass.lean#L26) |  |
+| [`Phase103.relative_flag`](../NormalityChecker/Phase103FlagMass.lean#L45) |  |
+| [`Phase103.exponential_flag`](../NormalityChecker/Phase103FlagMass.lean#L61) |  |
+
+### Phase103FlagMGF
+
+[`NormalityChecker/Phase103FlagMGF.lean`](../NormalityChecker/Phase103FlagMGF.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.center_mgf`](../NormalityChecker/Phase103FlagMGF.lean#L48) |  |
+| [`Phase103.level_mgf`](../NormalityChecker/Phase103FlagMGF.lean#L78) |  |
+
+### Phase103FlagOrbit
+
+[`NormalityChecker/Phase103FlagOrbit.lean`](../NormalityChecker/Phase103FlagOrbit.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.lastTime_mem_image`](../NormalityChecker/Phase103FlagOrbit.lean#L24) |  |
+| [`Phase103.zero_of_lastTime_lt`](../NormalityChecker/Phase103FlagOrbit.lean#L32) |  |
+| [`Phase103.mem_orbitLayer_iff`](../NormalityChecker/Phase103FlagOrbit.lean#L43) |  |
+| [`Phase103.orbit_prod_eq_sum`](../NormalityChecker/Phase103FlagOrbit.lean#L55) | Pointwise expansion with one common real argument for every coordinate. |
+| [`Phase103.integrable_orbit_prod`](../NormalityChecker/Phase103FlagOrbit.lean#L77) |  |
+| [`Phase103.integral_orbit_eq_sum`](../NormalityChecker/Phase103FlagOrbit.lean#L85) | Exact Fourier expansion against a finite measure. |
+| [`Phase103.integral_orbit_sub_const_eq_layers`](../NormalityChecker/Phase103FlagOrbit.lean#L97) [GF-737](results.md#gf-737) | Remove the zero pattern and group all remaining contributions by their last occupied time. |
+| [`Phase103.sharp_orbit_layer_sum_le`](../NormalityChecker/Phase103FlagOrbit.lean#L132) | Uniform cost of all positive layers, independent of their number. |
+| [`Phase103.norm_integral_orbit_powers_sub_const_le`](../NormalityChecker/Phase103FlagOrbit.lean#L189) | Relative error under coefficient-13 decay. |
+| [`Phase103.norm_integral_orbit_sub_const_le`](../NormalityChecker/Phase103FlagOrbit.lean#L207) | Shared orbit with each exponent equal to its budget time. |
+| [`Phase103.norm_integral_shifted_orbit_sub_const_le`](../NormalityChecker/Phase103FlagOrbit.lean#L218) [GF-737](results.md#gf-737) | Shifted orbit for the convention in which exponent `i` is charged at time `i - 1`. |
+| [`Phase103.norm_integral_orbit_powers_sub_const_le_uniform`](../NormalityChecker/Phase103FlagOrbit.lean#L229) [GF-737](results.md#gf-737) | A relative bound independent of the length of the orbit. |
+
+### Phase103FlagPaths
+
+[`NormalityChecker/Phase103FlagPaths.lean`](../NormalityChecker/Phase103FlagPaths.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.child_sum`](../NormalityChecker/Phase103FlagPaths.lean#L28) |  |
+| [`Phase103.child_column`](../NormalityChecker/Phase103FlagPaths.lean#L46) |  |
+| [`Phase103.child_nonneg`](../NormalityChecker/Phase103FlagPaths.lean#L80) |  |
+| [`Phase103.uniform_child`](../NormalityChecker/Phase103FlagPaths.lean#L84) [GF-736](results.md#gf-736) |  |
+| [`Phase103.stopped_eq_full`](../NormalityChecker/Phase103FlagPaths.lean#L211) [GF-736](results.md#gf-736) |  |
+| [`Phase103.flag_le_levels`](../NormalityChecker/Phase103FlagPaths.lean#L272) | The mass of paths stopped by a flag is at most the sum of the deterministic-level flag masses, even from the singleton grid at level zero. |
+
+### Phase103FlagTerminal
+
+[`NormalityChecker/Phase103FlagTerminal.lean`](../NormalityChecker/Phase103FlagTerminal.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.le_mul_exp_four_dist`](../NormalityChecker/Phase103FlagTerminal.lean#L14) |  |
+| [`Phase103.binMass_le_exp_mul_binMass`](../NormalityChecker/Phase103FlagTerminal.lean#L25) | Two-sided parameters in `[1/4, 3/4]`: every tail mass changes by at most `exp (4 n \|q - p\|)`. |
+| [`Phase103.binMass_terminal_comparison`](../NormalityChecker/Phase103FlagTerminal.lean#L55) [GF-736](results.md#gf-736) | Terminal relative likelihood comparison. |
+
+### Phase103FlagTilt
+
+[`NormalityChecker/Phase103FlagTilt.lean`](../NormalityChecker/Phase103FlagTilt.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.optimal_tilt`](../NormalityChecker/Phase103FlagTilt.lean#L124) [GF-736](results.md#gf-736) | A single tilt attains the half-deviation rate and supports every Bernoulli parameter in the closed unit interval. |
+
+### Phase103FlagVariance
+
+[`NormalityChecker/Phase103FlagVariance.lean`](../NormalityChecker/Phase103FlagVariance.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.measureReal_no_success_le`](../NormalityChecker/Phase103FlagVariance.lean#L71) [GF-738](results.md#gf-738) | A failure bound for actual bases with the Phase 102 partner polynomial. |
+
+### Phase103ThresholdLayer
+
+[`NormalityChecker/Phase103ThresholdLayer.lean`](../NormalityChecker/Phase103ThresholdLayer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase103.parameter_layer`](../NormalityChecker/Phase103ThresholdLayer.lean#L11) [GF-737](results.md#gf-737) |  |
 
 ### Phase54ArithmeticCertificates
 

@@ -315,4 +315,19 @@ One critical Fourier coefficient suffices for four sharp rates at tolerance one 
 - [GF-734](id/gf-726-750.md#gf-734) · Five terms with all odd autocorrelation moments zero modulo seven · *Kernel-verified* — The Laurent polynomial with coefficients 1, 2, 2, −2, 1 has autocorrelation supported at ±4 modulo seven, so every odd power has zero constant term. A Cartier identity extracts coefficients from a product with a seventh power.
 - [GF-735](id/gf-726-750.md#gf-735) · Finite-precision lifts and the two-lag obstruction over Q(√7) · *Paper proof* — The five-term example lifts through every power of seven, yet no Laurent polynomial over Q(√7) has conjugate autocorrelation supported exactly at ±4. A parity-aware decision procedure tests all odd moments at fixed width modulo seven.
 
+<a id="phase-103"></a>
+
+## Phase 103
+
+Lean bounds the integrated mass of adaptive flags, shared orbit products and finite variance. Smaller coefficients suffice at one half and one constant works for all sufficiently small fixed tolerances on paper. Additional lags cannot restore odd cancellation in width four over Q(√7).
+
+6 registered results first proved here:
+
+- [GF-736](id/gf-726-750.md#gf-736) · Integrated adaptive flag mass at tolerance one half · *Kernel-verified* — For N ≥ 102 the integrated forcing flags cost at most 10 times the original binomial tail divided by N¹⁸. Lean also bounds the covering flags on the rare-event scale using the exact dyadic refinement weights.
+- [GF-737](id/gf-726-750.md#gf-737) · Relative error for finite products on a common orbit · *Kernel-verified* — For a finite product of trigonometric polynomials evaluated at powers of bases times one common point, Lean bounds the integral error relative to the product of the zero-mode norms. The coefficient-13 result needs separation and prefix budgets.
+- [GF-738](id/gf-726-750.md#gf-738) · Probability of no success with polynomially many exceptional partners · *Kernel-verified* — Given single-event probabilities near a and good-pair intersections at most a²(1+δ), the probability of no success is bounded by 3δ plus a polynomial in the bandwidth and horizon divided by the nominal mean count.
+- [GF-739](id/gf-726-750.md#gf-739) · Smaller sufficient Fourier coefficients at tolerance one half · *Paper proof* — At tolerance one half a single coefficient 47/5 suffices for all four lower rates and 25/2 for all four limits. Both statements allow any predetermined countable collection of injective lists.
+- [GF-740](id/gf-726-750.md#gf-740) · An absolute Fourier coefficient for small fixed tolerances · *Paper proof* — The single coefficient 1600 in the square-root logarithmic decay bound gives the sharp four-rate law for each fixed tolerance up to 1/1000. Weighted subsets charge only the coordinates used by each term.
+- [GF-741](id/gf-726-750.md#gf-741) · Odd-moment obstruction for five consecutive positions over Q(√7) · *Paper proof* — For every nonzero Laurent polynomial over Q(√7) supported in an arithmetic progression of at most five positions, some odd power of its conjugate autocorrelation has nonzero constant term. This includes additional lags invisible modulo √7.
+
 Part 3 of 3 · [previous part](phases-2.md) · parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md)

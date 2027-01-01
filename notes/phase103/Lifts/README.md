@@ -49,7 +49,7 @@ We use the usual correspondence between blocks and intermediate fields of a rati
 
 If all lags are even, put b=b₂. Then M₃=3 Tr(b²ē). If b≠0, divide by π^(2v(b)) before reducing. The two terms contribute the same nonzero residue because the total valuation exponent is even. Hence b=0, leaving exactly the two lags forbidden by [GF-735](../../phase102/TraceSeven/README.md#why-the-exact-two-lag-identity-fails-in-k). Otherwise the lag gcd is one since 4 occurs.
 
-Suppose A(λ/Y)=A(Y). Comparing nonzero coefficients expresses each λʲ in K, so the gcd gives λ in K. Also λ⁴=ē/e, and λ² reduces to 1. The latter follows since a fourth root of 1 in the field with seven elements is ±1. With Y=√λ Z the Laurent polynomial is reciprocal, hence a quartic in Z+1/Z. Its small set contains one element of each inverse pair. For a permutation preserving the pairs, exchange count modulo two is its sign parity: permutations of whole pairs are even and a flip changes one membership.
+Suppose A(λ/Y)=A(Y). Comparing nonzero coefficients expresses each λʲ in K, so the gcd gives λ in K. Also λ⁴=ē/e, and λ² reduces to 1. Indeed the reduction of λ is nonzero with order dividing both four and six, hence equals ±1. With Y=√λ Z the Laurent polynomial is reciprocal, hence a quartic in Z+1/Z. Its small set contains one element of each inverse pair. For a permutation preserving the pairs, exchange count modulo two is its sign parity: permutations of whole pairs are even and a flip changes one membership.
 
 On each of the two covers only the two points Z=±1 can give an odd sign contribution at a finite branch value. A critical point elsewhere has its reciprocal partner with the same value. All are simple, and a small loop acts by one transposition per critical point at that value. Thus the two endpoint values A(±√λ), counted modulo two, must be invariant under negation by the joint exchange identity. Both reduce to 2 whereas their negatives reduce to −2. They must coincide. After dividing the scaled polynomial by its leading coefficient its lags 0 through 4 are therefore (0,x,c,−x,1).
 
@@ -60,7 +60,7 @@ F=(c+2)z-c^2,\qquad
 Q=-4c^4+4c^3z-6c^2+8cz^2+6cz+17z^2+12z.
 ~~~
 
-Multiply Q by (c+2)² and substitute (c+2)z=c². The result is c⁴, with no division, so c=x=0. The [checker](check.py) derives these expressions by signed word expansion. This again leaves only the excluded two lags.
+Multiply Q by (c+2)² and substitute (c+2)z=c². The result is c⁴, with no division, so c=x=0. The [checker](check.py) derives these expressions by signed word expansion. This again leaves only the two lags excluded by the paper proof of GF-735.
 
 ## 4. Primitive actions
 
@@ -76,7 +76,7 @@ Write A=B(H) with both degrees greater than one. If B has two poles, each has ju
 
 Over u²=t−c₀ the two blocks of four solve H=±u. Each has two small and two large roots at infinity. The group preserving both blocks projects onto the quartic monodromy group on either block. If the two projection kernels coincide, the resulting faithful actions of the quotient are equivalent by the same stabilizer argument: both images are A₄ or S₄, since their orders divide 24 and are divisible by 12. Subgroups of index four are conjugate in either group (order three in A₄, point stabilizers in S₄ since a group of order six cannot act transitively on four points or faithfully with orbits of size at most two). Hence H(aY)=−H(Y) or H(a/Y)=−H(Y). Squaring gives dilation symmetry or scaled reciprocity of A, both excluded.
 
-If the kernels differ, they have equal order as the two projection groups have equal order. The kernel fixing one block pointwise acts on the other as a nontrivial normal subgroup, thus transitively by primitivity. This holds in both directions.
+If the kernels differ, they have equal order as the two projection groups have equal order. The kernel fixing one block pointwise acts on the other as a nontrivial normal subgroup, thus transitively by primitivity. This holds in both directions. In a uniform conjugator coset, postcomposition by the kernel preserves the uniform distribution, fixes the first image and permutes the other images transitively. Thus the second image is uniform even conditional on the first.
 
 At c₀ the four zeros of H are simple since a repeated zero would make a nonsimple critical point of A. Thus c₀ is nonzero by reduction, and its inertia is four transpositions each joining distinct blocks. At any other finite branch the transpositions are within blocks. Average the exchange identity from §2 over conjugation by the **whole joint group**. For the c₀ fiber, condition on which way the conjugator sends the blocks. A cross-block transposition hits the small/large cut with probability 1/2: fixing one image, the kernel moves the other endpoint transitively among four points. For a within-block transposition the probability is 4/6=2/3 by double transitivity, also on either coset. Exchange counts add for disjoint transpositions.
 

@@ -2441,3 +2441,15 @@ folders = ["notes/phase102", "reviews/phase102"]
 receipts = ["reviews/phase102/Challenge.md", "reviews/phase102/Verification.md"]
 lean_modules = ["Phase102Transfer", "Phase102Partners", "Phase102Trace", "Phase102Budget", "Phase102Sharp"]
 results = ["GF-729", "GF-730", "GF-731", "GF-732", "GF-733", "GF-734", "GF-735"]
+
+[[phase]]
+key = "phase-103"
+kind = "phase"
+number = 103
+title = "Phase 103"
+headline = "Lean bounds the integrated mass of adaptive flags, shared orbit products and finite variance. Smaller coefficients suffice at one half and one constant works for all sufficiently small fixed tolerances on paper. Additional lags cannot restore odd cancellation in width four over Q(√7)."
+review = "review/phases/103.html"
+folders = ["notes/phase103", "reviews/phase103"]
+receipts = ["reviews/phase103/Challenge.md"]
+lean_modules = ["Phase103FlagCore","Phase103FlagGrid","Phase103FlagHat","Phase103FlagPaths","Phase103FlagCost","Phase103FlagMGF","Phase103FlagBinomial","Phase103FlagMass","Phase103FlagTilt","Phase103FlagIntegral","Phase103FlagTerminal","Phase103FlagClosure","Phase103FlagOrbit","Phase103FlagVariance","Phase103ThresholdLayer"]
+results = ["GF-736", "GF-737", "GF-738", "GF-739", "GF-740", "GF-741"]

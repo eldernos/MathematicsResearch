@@ -109,6 +109,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 100](#phase-100) |  | 3 | 2 |
 | [Phase 101](#phase-101) |  | 3 | 6 |
 | [Phase 102](#phase-102) |  | 7 | 5 |
+| [Phase 103](#phase-103) |  | 6 | 15 |
 
 <a id="checkpoint-1"></a>
 
@@ -1324,3 +1325,15 @@ One critical Fourier coefficient suffices for four sharp rates at tolerance one 
 **Results:** [GF-729](results.md#gf-729) · [GF-730](results.md#gf-730) · [GF-731](results.md#gf-731) · [GF-732](results.md#gf-732) · [GF-733](results.md#gf-733) · [GF-734](results.md#gf-734) · [GF-735](results.md#gf-735)
 
 **Lean modules first added:** [Phase102Transfer](../NormalityChecker/Phase102Transfer.lean) · [Phase102Partners](../NormalityChecker/Phase102Partners.lean) · [Phase102Trace](../NormalityChecker/Phase102Trace.lean) · [Phase102Budget](../NormalityChecker/Phase102Budget.lean) · [Phase102Sharp](../NormalityChecker/Phase102Sharp.lean)
+
+<a id="phase-103"></a>
+
+## Phase 103
+
+Lean bounds the integrated mass of adaptive flags, shared orbit products and finite variance. Smaller coefficients suffice at one half and one constant works for all sufficiently small fixed tolerances on paper. Additional lags cannot restore odd cancellation in width four over Q(√7).
+
+[notes/phase103](../notes/phase103) · [reviews/phase103](../reviews/phase103) · [receipt Challenge.md](../reviews/phase103/Challenge.md)
+
+**Results:** [GF-736](results.md#gf-736) · [GF-737](results.md#gf-737) · [GF-738](results.md#gf-738) · [GF-739](results.md#gf-739) · [GF-740](results.md#gf-740) · [GF-741](results.md#gf-741)
+
+**Lean modules first added:** [Phase103FlagCore](../NormalityChecker/Phase103FlagCore.lean) · [Phase103FlagGrid](../NormalityChecker/Phase103FlagGrid.lean) · [Phase103FlagHat](../NormalityChecker/Phase103FlagHat.lean) · [Phase103FlagPaths](../NormalityChecker/Phase103FlagPaths.lean) · [Phase103FlagCost](../NormalityChecker/Phase103FlagCost.lean) · [Phase103FlagMGF](../NormalityChecker/Phase103FlagMGF.lean) · [Phase103FlagBinomial](../NormalityChecker/Phase103FlagBinomial.lean) · [Phase103FlagMass](../NormalityChecker/Phase103FlagMass.lean) · [Phase103FlagTilt](../NormalityChecker/Phase103FlagTilt.lean) · [Phase103FlagIntegral](../NormalityChecker/Phase103FlagIntegral.lean) · [Phase103FlagTerminal](../NormalityChecker/Phase103FlagTerminal.lean) · [Phase103FlagClosure](../NormalityChecker/Phase103FlagClosure.lean) · [Phase103FlagOrbit](../NormalityChecker/Phase103FlagOrbit.lean) · [Phase103FlagVariance](../NormalityChecker/Phase103FlagVariance.lean) · [Phase103ThresholdLayer](../NormalityChecker/Phase103ThresholdLayer.lean)

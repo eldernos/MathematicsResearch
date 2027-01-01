@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-175 registered results: Kernel-verified 27, Lean-supported paper proof 6, Paper proof 142. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+176 registered results: Kernel-verified 27, Lean-supported paper proof 6, Paper proof 143. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1407,3 +1407,11 @@ The Laurent polynomial with coefficients 1, 2, 2, −2, 1 has autocorrelation su
 The five-term example lifts through every power of seven, yet no Laurent polynomial over Q(√7) has conjugate autocorrelation supported exactly at ±4. A parity-aware decision procedure tests all odd moments at fixed width modulo seven.
 
 **Paper proof** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-735) · proof: [phase102/TraceSeven](../../../notes/phase102/TraceSeven/README.md)
+
+<a id="gf-741"></a>
+
+### GF-741 · Odd-moment obstruction for five consecutive positions over Q(√7)
+
+For every nonzero Laurent polynomial over Q(√7) supported in an arithmetic progression of at most five positions, some odd power of its conjugate autocorrelation has nonzero constant term. This includes additional lags invisible modulo √7.
+
+**Paper proof** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-741) · proof: [phase103/Lifts](../../../notes/phase103/Lifts/README.md)

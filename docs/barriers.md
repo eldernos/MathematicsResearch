@@ -2,11 +2,11 @@
 
 # Barrier atlas
 
-The 387 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 102; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 388 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 103; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 142 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 143 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
@@ -2676,6 +2676,24 @@ The 387 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** The obstruction itself is a paper proof.
 - **Results:** [GF-735](results.md#gf-735)
 - **Sources:** [README.md](../notes/phase102/TraceSeven/README.md)
+
+<a id="ba-388"></a>
+
+### BA-388 · Additional lags cannot restore odd cancellation in width four
+
+**Evidence:** Paper proof · **Target:** Lift the five-term residue example to all odd moment zeros in characteristic zero.
+
+**Blocked mechanism.** Allow arbitrary coefficients over Q(√7) and additional lags while retaining support inside five positions of one arithmetic progression.
+
+**Statement.** The small-root products for opposite fibers would have constant ratio. Their joint monodromy then forces incompatible symmetries or critical-value counts.
+
+**Witness or bound.** In the quadratic outer case exchange averaging gives 2 versus 2r/3, leaving an unpaired critical point. Reciprocal elimination has remainder c⁴.
+
+**To bypass.** Use support outside every five-position progression or a method that does not require all odd moments to vanish.
+
+- **Lean scope:** No characteristic-zero Lean claim. The earlier finite-field identity survives.
+- **Results:** [GF-741](results.md#gf-741)
+- **Sources:** [README.md](../notes/phase103/Lifts/README.md) · [check.py](../notes/phase103/Lifts/check.py)
 
 <a id="information-limitation"></a>
 

@@ -1,6 +1,14 @@
-# Research directions after Phase 102
+# Research directions after Phase 103
 
-**[Phase 103 dispatch](phase103-dispatch.md)** · Formalize the probability estimate behind the Fourier law, test smaller sufficient coefficients and their dependence on tolerance, and investigate additional autocorrelation lags over ℚ(√7). A separate screen asks whether any method transfers to a prescribed arithmetic orbit. All proposals await proof and review.
+[Proof map](../notes/phase103/Flags/README.md) · [Thresholds](../notes/phase103/Thresholds/README.md) · [Width-four obstruction](../notes/phase103/Lifts/README.md)
+
+1. The integrated flag estimate now has a Lean proof. Construct the actual smoothed products next. Test the one-arc bracket with the same integer threshold and charge leakage once. Stop before claiming either probability input if the relative zero-product factor is lost.
+2. At small fixed tolerance ε the known floor is of order √ε and 1600 suffices. Test whether a cancellation bound can reduce the last dyadic block cost from order εN to order ε^(3/2)N. Stop if the saving only changes a fixed multiplier or asks for a new coefficient at each slack.
+3. For exact quadratic lifts test which joint root actions at larger width still force a contradiction by averaging exchanges. Stop if the method requires enumerating arbitrary gaps or merely checking further local precision.
+
+No method here gives a new fixed-input digit law. Both [the initialized screen](../notes/phase103/Transfer/README.md) and the earlier scattered-bit question remain paused.
+
+## Historical position after Phase 102
 
 [Results](../notes/phase102/Results.md) · [Owner replay](../notes/phase102/OwnerReplay/README.md) · [Independent challenges](../reviews/phase102/Challenge.md)
 

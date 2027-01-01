@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1039
+total = 1045
 count_representation_synthesis = 253
-count_transfer_tool = 235
+count_transfer_tool = 240
 count_cancellation_rationalization = 74
-count_limitation = 160
+count_limitation = 161
 count_target_constant = 312
 count_not_presently_relevant = 5
 
@@ -5211,3 +5211,33 @@ reason = "Explicit cancellation of every odd autocorrelation moment in character
 id = "GF-735"
 category = "limitation"
 reason = "Two-lag obstruction over the quadratic field despite local lifts."
+
+[[entry]]
+id = "GF-736"
+category = "transfer_tool"
+reason = "Integrated flag mass at the original threshold."
+
+[[entry]]
+id = "GF-737"
+category = "transfer_tool"
+reason = "Finite products evaluated at a single common point."
+
+[[entry]]
+id = "GF-738"
+category = "transfer_tool"
+reason = "Variance bound using arithmetic exceptional partners."
+
+[[entry]]
+id = "GF-739"
+category = "transfer_tool"
+reason = "Smaller coefficients at tolerance one half."
+
+[[entry]]
+id = "GF-740"
+category = "transfer_tool"
+reason = "Dyadic blocks for small fixed tolerances."
+
+[[entry]]
+id = "GF-741"
+category = "limitation"
+reason = "Obstruction to an exact quadratic lift on five progression positions."

@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-51 registered results: Kernel-verified 6, Lean-supported paper proof 2, Paper proof 43. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+56 registered results: Kernel-verified 9, Lean-supported paper proof 2, Paper proof 45. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -415,3 +415,43 @@ For a separated finite Fourier layer, the error at coefficient 13 is at most C e
 At tolerance one half, summable subcritical extreme failures imply all four lower rates. Summable supercritical prefixes with no star failure then give all four limits for a fixed admissible list and for natural order.
 
 **Kernel-verified** · [Phase 102](../phases-3.md#phase-102) · [statement, scope and proofs](../id/gf-726-750.md#gf-732) · proof: [phase102/Upper](../../../notes/phase102/Upper/README.md), [phase102/OwnerReplay](../../../notes/phase102/OwnerReplay/README.md)
+
+<a id="gf-736"></a>
+
+### GF-736 · Integrated adaptive flag mass at tolerance one half
+
+For N ≥ 102 the integrated forcing flags cost at most 10 times the original binomial tail divided by N¹⁸. Lean also bounds the covering flags on the rare-event scale using the exact dyadic refinement weights.
+
+**Kernel-verified** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-736) · proof: [phase103/Flags](../../../notes/phase103/Flags/README.md), [phase103/OwnerReplay](../../../notes/phase103/OwnerReplay/README.md)
+
+<a id="gf-737"></a>
+
+### GF-737 · Relative error for finite products on a common orbit
+
+For a finite product of trigonometric polynomials evaluated at powers of bases times one common point, Lean bounds the integral error relative to the product of the zero-mode norms. The coefficient-13 result needs separation and prefix budgets.
+
+**Kernel-verified** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-737) · proof: [phase103/Flags](../../../notes/phase103/Flags/README.md), [phase103/OwnerReplay](../../../notes/phase103/OwnerReplay/README.md)
+
+<a id="gf-738"></a>
+
+### GF-738 · Probability of no success with polynomially many exceptional partners
+
+Given single-event probabilities near a and good-pair intersections at most a²(1+δ), the probability of no success is bounded by 3δ plus a polynomial in the bandwidth and horizon divided by the nominal mean count.
+
+**Kernel-verified** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-738) · proof: [phase103/Flags](../../../notes/phase103/Flags/README.md), [phase103/OwnerReplay](../../../notes/phase103/OwnerReplay/README.md)
+
+<a id="gf-739"></a>
+
+### GF-739 · Smaller sufficient Fourier coefficients at tolerance one half
+
+At tolerance one half a single coefficient 47/5 suffices for all four lower rates and 25/2 for all four limits. Both statements allow any predetermined countable collection of injective lists.
+
+**Paper proof** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-739) · proof: [phase103/Thresholds/Half.md](../../../notes/phase103/Thresholds/Half.md), [phase103/Thresholds](../../../notes/phase103/Thresholds/README.md)
+
+<a id="gf-740"></a>
+
+### GF-740 · An absolute Fourier coefficient for small fixed tolerances
+
+The single coefficient 1600 in the square-root logarithmic decay bound gives the sharp four-rate law for each fixed tolerance up to 1/1000. Weighted subsets charge only the coordinates used by each term.
+
+**Paper proof** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-740) · proof: [phase103/Thresholds](../../../notes/phase103/Thresholds/README.md), [phase103/Thresholds/Sparse.md](../../../notes/phase103/Thresholds/Sparse.md)

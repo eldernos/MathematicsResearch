@@ -390,6 +390,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-730](#gf-730) | A polynomial count of exceptional ordered pairs at the last occupied time | Lean |  |
 | [GF-731](#gf-731) | Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen | Lean |  |
 | [GF-732](#gf-732) | Conditional transfer of summable prefix estimates to all four rates | Lean |  |
+| [GF-736](#gf-736) | Integrated adaptive flag mass at tolerance one half | Lean |  |
+| [GF-737](#gf-737) | Relative error for finite products on a common orbit | Lean |  |
+| [GF-738](#gf-738) | Probability of no success with polynomially many exceptional partners | Lean |  |
+| [GF-739](#gf-739) | Smaller sufficient Fourier coefficients at tolerance one half | Written proof |  |
+| [GF-740](#gf-740) | An absolute Fourier coefficient for small fixed tolerances | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -979,6 +984,7 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-728](#gf-728) | An arbitrary-gap obstruction for trace autocorrelations over Q(√7) | Written proof |  |
 | [GF-734](#gf-734) | Five terms with all odd autocorrelation moments zero modulo seven | Lean |  |
 | [GF-735](#gf-735) | Finite-precision lifts and the two-lag obstruction over Q(√7) | Written proof |  |
+| [GF-741](#gf-741) | Odd-moment obstruction for five consecutive positions over Q(√7) | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | II |
@@ -8361,7 +8367,7 @@ For any Borel probability with T(H) ≤ C exp(−13√log H) eventually and each
 - **Asserts:** eventually, limit law, almost every number
 - **Phase:** Phase 102
 - **Computation:** [check.py](../notes/phase102/Lower/check.py)
-- **Formalized by:** [GF-730](#gf-730) · [GF-731](#gf-731) · [GF-732](#gf-732)
+- **Formalized by:** [GF-730](#gf-730) · [GF-731](#gf-731) · [GF-732](#gf-732) · [GF-736](#gf-736) · [GF-737](#gf-737) · [GF-738](#gf-738)
 - **Related:** [GF-674](#gf-674) · [GF-684](#gf-684) · [GF-689](#gf-689) · [GF-699](#gf-699) · [GF-707](#gf-707) · [GF-711](#gf-711)
 
 <a id="gf-730"></a>
@@ -8380,6 +8386,7 @@ For natural N,H,K with K ≥ 1 and H ≥ 4K+2 and a finite set B of bases ≥ H,
 - **Asserts:** every prefix
 - **Phase:** Phase 102
 - **Formalizes:** [GF-729](#gf-729)
+- **Used by:** [GF-738](#gf-738) · [GF-740](#gf-740)
 
 <a id="gf-731"></a>
 
@@ -8397,6 +8404,7 @@ For 1 ≤ d ≤ N the sum of 5d and L increments bounded by both d and (25/32)N 
 - **Asserts:** every prefix
 - **Phase:** Phase 102
 - **Formalizes:** [GF-729](#gf-729)
+- **Used by:** [GF-737](#gf-737)
 
 <a id="gf-732"></a>
 
@@ -8414,6 +8422,92 @@ For a real probability measure and a fixed injective list of integer bases ≥ 2
 - **Asserts:** eventually, limit law, almost every number
 - **Phase:** Phase 102
 - **Formalizes:** [GF-729](#gf-729)
+
+<a id="gf-736"></a>
+
+### GF-736 · Integrated adaptive flag mass at tolerance one half
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For one minimizing p in [5/16,1/3] at tolerance 1/2 and all N=n+2 ≥ 102 with n ≥ 100, there is a valid translated grid for which the weighted forcing flag sum F obeys N^18 F ≤ 10 Pr(Bin(n,p) ≥ floor(N(p+1/2))+1) and N^24 F ≤ 10 exp(28/3−NI). For each 0<v<1 a corresponding translation gives N^99 F ≤ 10 exp(28/3−NI) for covering at ceil(N(v+1/2)−4), with I=I(1/2).
+
+**Scope.** Kernel-verified product-length estimates, including the actual stopped leaf integrals. No independence of unsmoothed orbit coordinates is assumed or concluded.
+
+- **Lean:** [`forcing_flags`](../NormalityChecker/Phase103FlagClosure.lean#L60) · [`covering_flags`](../NormalityChecker/Phase103FlagClosure.lean#L93) · [`leafProducts_eq_flagMass`](../NormalityChecker/Phase103FlagIntegral.lean#L168) · [`stopped_eq_full`](../NormalityChecker/Phase103FlagPaths.lean#L211) · [`uniform_child`](../NormalityChecker/Phase103FlagPaths.lean#L84) · [`exists_grid_translation`](../NormalityChecker/Phase103FlagGrid.lean#L161) · [`gridHat_partition`](../NormalityChecker/Phase103FlagIntegral.lean#L42) · [`optimal_tilt`](../NormalityChecker/Phase103FlagTilt.lean#L124) · [`binMass_terminal_comparison`](../NormalityChecker/Phase103FlagTerminal.lean#L55) · [`forcing_lower`](../NormalityChecker/Phase103FlagBinomial.lean#L138)
+- **Fully qualified:** `NormalityChecker.Phase103.forcing_flags`, `NormalityChecker.Phase103.covering_flags`, `NormalityChecker.Phase103.leafProducts_eq_flagMass`, `NormalityChecker.Phase103.stopped_eq_full`, `NormalityChecker.Phase103.uniform_child`, `NormalityChecker.Phase103.exists_grid_translation`, `NormalityChecker.Phase103.gridHat_partition`, `NormalityChecker.Phase103.optimal_tilt`, `NormalityChecker.Phase103.binMass_terminal_comparison`, `NormalityChecker.Phase103.forcing_lower`
+- **Proof:** [README.md](../notes/phase103/Flags/README.md) · [README.md](../notes/phase103/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 103
+- **Formalizes:** [GF-729](#gf-729)
+
+<a id="gf-737"></a>
+
+### GF-737 · Relative error for finite products on a common orbit
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For a real probability with the pointwise coefficient-13 Fourier bound of prefactor C above onset, assume each nonzero row in the coordinate bandwidth has frequency magnitude at least exp(γNd) at its last budget time d, with that cutoff above onset, the coordinate norm bounds and either prefix budget of GF-731. For positive budget times and N ≥ 25600 the integral differs from the zero product by at most 2C exp(−√N/40) times the product of the zero-mode norms. Actual powers may be one above budget time. A separate layer theorem exposes variable margins.
+
+**Scope.** Kernel-verified. The finite polynomial comparison does not construct all smoothed brackets or prove event summability.
+
+- **Lean:** [`norm_integral_orbit_powers_sub_const_le_uniform`](../NormalityChecker/Phase103FlagOrbit.lean#L229) · [`norm_integral_shifted_orbit_sub_const_le`](../NormalityChecker/Phase103FlagOrbit.lean#L218) · [`integral_orbit_sub_const_eq_layers`](../NormalityChecker/Phase103FlagOrbit.lean#L97) · [`parameter_layer`](../NormalityChecker/Phase103ThresholdLayer.lean#L11)
+- **Fully qualified:** `NormalityChecker.Phase103.norm_integral_orbit_powers_sub_const_le_uniform`, `NormalityChecker.Phase103.norm_integral_shifted_orbit_sub_const_le`, `NormalityChecker.Phase103.integral_orbit_sub_const_eq_layers`, `NormalityChecker.Phase103.parameter_layer`
+- **Proof:** [README.md](../notes/phase103/Flags/README.md) · [README.md](../notes/phase103/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 103
+- **Formalizes:** [GF-729](#gf-729)
+- **Uses:** [GF-731](#gf-731)
+
+<a id="gf-738"></a>
+
+### GF-738 · Probability of no success with polynomially many exceptional partners
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+On a common probability space let B consist of m≥1 distinct bases at least H≥4K+2, K≥1. Assume measurable events with probabilities between a(1−δ) and a(1+δ), a>0, 0≤δ≤1/2, and intersections at most a²(1+δ) for distinct nonexceptional pairs as in GF-730. The probability of no event is at most 3δ+3(1+2(1+32K)K²N²)/(2ma).
+
+**Scope.** Kernel-verified finite inequality. The diagonal and exceptions are charged by single-event cost. The probability premises for the original events require additional proof.
+
+- **Lean:** [`measureReal_no_success_le`](../NormalityChecker/Phase103FlagVariance.lean#L71)
+- **Fully qualified:** `NormalityChecker.Phase103.measureReal_no_success_le`
+- **Proof:** [README.md](../notes/phase103/Flags/README.md) · [README.md](../notes/phase103/OwnerReplay/README.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 103
+- **Formalizes:** [GF-729](#gf-729)
+- **Uses:** [GF-730](#gf-730)
+
+<a id="gf-739"></a>
+
+### GF-739 · Smaller sufficient Fourier coefficients at tolerance one half
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Under eventual Fourier tails O(exp(−c√log H)), coefficient 47/5 suffices for the liminf at least I(1/2) and 25/2 for the limsup at most I(1/2), hence the full limit at 25/2, almost surely for the log first failing trial divided by N. This covers natural order, any predetermined countable family of injective lists of bases ≥2 and both ordinary and persistent extreme and star tests.
+
+**Scope.** Paper proof. The coefficient precedes the measure and rate slack. No sharpness or attainment at the limiting method cost is asserted.
+
+- **Proof:** [Half.md](../notes/phase103/Thresholds/Half.md) · [README.md](../notes/phase103/Thresholds/README.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 103
+- **Computation:** [check.py](../notes/phase103/Thresholds/check.py)
+- **Related:** [GF-729](#gf-729) · [GF-737](#gf-737)
+
+<a id="gf-740"></a>
+
+### GF-740 · An absolute Fourier coefficient for small fixed tolerances
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For each fixed 0<ε≤1/1000, every Borel probability with eventual Fourier tails O(exp(−1600√log H)) and every predetermined countable family of injective lists of integer bases ≥2, almost surely the logarithms of all four first failing trial indices divided by N converge to I(ε) simultaneously over those lists. This includes the four natural base ranges.
+
+**Scope.** Paper proof by dyadic exponential moments. A separate factorial method uses 50000. Onsets can depend on ε and rate slack. No theorem for a moving tolerance or matching lower scale follows.
+
+- **Proof:** [README.md](../notes/phase103/Thresholds/README.md) · [Sparse.md](../notes/phase103/Thresholds/Sparse.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 103
+- **Computation:** [check.py](../notes/phase103/Thresholds/check.py)
+- **Uses:** [GF-730](#gf-730)
+- **Related:** [GF-689](#gf-689) · [GF-729](#gf-729) · [GF-733](#gf-733)
 
 ## Rational-orbit certificates
 
@@ -19377,6 +19471,23 @@ At each k ≥ 1 an integer lift of the five-term example has autocorrelation Y�
 - **Proof:** [README.md](../notes/phase102/TraceSeven/README.md)
 - **Phase:** Phase 102
 - **Computation:** [check.py](../notes/phase102/TraceSeven/check.py)
+- **Used by:** [GF-741](#gf-741)
+- **Related:** [GF-728](#gf-728) · [GF-734](#gf-734)
+
+<a id="gf-741"></a>
+
+### GF-741 · Odd-moment obstruction for five consecutive positions over Q(√7)
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+If g over Q(√7) is nonzero and its exponents lie in a progression of at most five positions with any positive integer step, then the constant term of (g(Y) conjugate(g)(1/Y))^n is nonzero for some odd positive integer n.
+
+**Scope.** Paper proof with an exact residue sieve and reciprocal elimination. Neither arbitrary five-term gaps nor larger supports reducing to five residues are covered. There is no order-13 bound in characteristic zero or digit-distribution conclusion.
+
+- **Proof:** [README.md](../notes/phase103/Lifts/README.md)
+- **Phase:** Phase 103
+- **Computation:** [check.py](../notes/phase103/Lifts/check.py)
+- **Uses:** [GF-735](#gf-735)
 - **Related:** [GF-728](#gf-728) · [GF-734](#gf-734)
 
 ## Counterexamples and impossibility results

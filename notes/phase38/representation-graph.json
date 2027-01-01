@@ -12449,6 +12449,25 @@
       "witness_or_bound": "Even when the exceptional binomial factorization occurs, the two irreducible quartics are separately fixed up to scalars.",
       "bypass_conditions": "Allow extra lags that disappear on reduction or a different mechanism for odd-moment vanishing.",
       "lean_scope": "The obstruction itself is a paper proof."
+    },
+    {
+      "id": "BA-388",
+      "kind": "barrier",
+      "label": "Additional lags cannot restore odd cancellation in width four",
+      "atlas_id": "BA-388",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-741"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Lift the five-term residue example to all odd moment zeros in characteristic zero.",
+      "evidence_level": "Paper proof",
+      "blocked_mechanism": "Allow arbitrary coefficients over Q(√7) and additional lags while retaining support inside five positions of one arithmetic progression.",
+      "statement": "The small-root products for opposite fibers would have constant ratio. Their joint monodromy then forces incompatible symmetries or critical-value counts.",
+      "witness_or_bound": "In the quadratic outer case exchange averaging gives 2 versus 2r/3, leaving an unpaired critical point. Reciprocal elimination has remainder c⁴.",
+      "bypass_conditions": "Use support outside every five-position progression or a method that does not require all odd moments to vanish.",
+      "lean_scope": "No characteristic-zero Lean claim. The earlier finite-field identity survives."
     }
   ],
   "edges": [

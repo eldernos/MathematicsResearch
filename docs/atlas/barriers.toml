@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 102"
+status_as_of = "Phase 103"
 category_count = 5
-record_count = 387
+record_count = 388
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -6227,3 +6227,19 @@ bypass_conditions = "Allow extra lags that disappear on reduction or a different
 evidence_level = "Paper proof"
 lean_scope = "The obstruction itself is a paper proof."
 sources = ["notes/phase102/TraceSeven/README.md"]
+
+[[barrier]]
+id = "BA-388"
+name = "Additional lags cannot restore odd cancellation in width four"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-741"]
+expansion_ids = []
+benchmarks = []
+target_property = "Lift the five-term residue example to all odd moment zeros in characteristic zero."
+blocked_mechanism = "Allow arbitrary coefficients over Q(√7) and additional lags while retaining support inside five positions of one arithmetic progression."
+statement = "The small-root products for opposite fibers would have constant ratio. Their joint monodromy then forces incompatible symmetries or critical-value counts."
+witness_or_bound = "In the quadratic outer case exchange averaging gives 2 versus 2r/3, leaving an unpaired critical point. Reciprocal elimination has remainder c⁴."
+bypass_conditions = "Use support outside every five-position progression or a method that does not require all odd moments to vanish."
+evidence_level = "Paper proof"
+lean_scope = "No characteristic-zero Lean claim. The earlier finite-field identity survives."
+sources = ["notes/phase103/Lifts/README.md", "notes/phase103/Lifts/check.py"]

@@ -29,8 +29,8 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 1 | 26 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 2 | 22 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 2 | 36 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 175 | 27 | 6 | 142 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 51 | 6 | 2 | 43 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 176 | 27 | 6 | 143 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 56 | 9 | 2 | 45 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 34 | 0 | 0 | 34 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 2 | 37 | 0 |
@@ -992,6 +992,7 @@ A rational approximation can determine many digits and still say little about th
 | [GF-728](results.md#gf-728) | An arbitrary-gap obstruction for trace autocorrelations over Q(√7) | Written proof |  |
 | [GF-734](results.md#gf-734) | Five terms with all odd autocorrelation moments zero modulo seven | Lean |  |
 | [GF-735](results.md#gf-735) | Finite-precision lifts and the two-lag obstruction over Q(√7) | Written proof |  |
+| [GF-741](results.md#gf-741) | Odd-moment obstruction for five consecutive positions over Q(√7) | Written proof |  |
 
 <a id="several-bases"></a>
 
@@ -1052,6 +1053,11 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-730](results.md#gf-730) | A polynomial count of exceptional ordered pairs at the last occupied time | Lean | every prefix |
 | [GF-731](results.md#gf-731) | Dyadic prefix costs and a relative Fourier estimate at coefficient thirteen | Lean | every prefix |
 | [GF-732](results.md#gf-732) | Conditional transfer of summable prefix estimates to all four rates | Lean | eventually, limit law, almost every number |
+| [GF-736](results.md#gf-736) | Integrated adaptive flag mass at tolerance one half | Lean | every prefix |
+| [GF-737](results.md#gf-737) | Relative error for finite products on a common orbit | Lean | every prefix |
+| [GF-738](results.md#gf-738) | Probability of no success with polynomially many exceptional partners | Lean | every prefix |
+| [GF-739](results.md#gf-739) | Smaller sufficient Fourier coefficients at tolerance one half | Written proof | eventually, limit law, almost every number |
+| [GF-740](results.md#gf-740) | An absolute Fourier coefficient for small fixed tolerances | Written proof | eventually, limit law, almost every number |
 
 <a id="certificates"></a>
 
