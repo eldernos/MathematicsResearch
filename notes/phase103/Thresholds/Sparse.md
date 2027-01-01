@@ -14,7 +14,7 @@ Summing over T works since 32 log 2>21. This is a deterministic count valid for 
 
 ## Relative rectangles
 
-Suppose v≥ε/2, k≤256εvm and U is spread. Allow up to four added sites, counting duplicates only once. Write k′ for this new size. Eventually k′≤300εvm uniformly at fixed ε. Use the same one-row progression and good-pair hypotheses as the [other proof](README.md#the-common-experiment). We claim that the event of hits throughout the prescribed set has probability
+Suppose v≥ε/2, k≤256εvm and U is spread. Allow up to four added sites, counting duplicates only once. Write k′ for this new size. Eventually k′≤300εvm uniformly at fixed ε. Use the same one-row progression and good-pair hypotheses as the [other proof](README.md#a-common-local-experiment). We claim that the event of hits throughout the prescribed set has probability
 
 ~~~math
 v^{k'}(1+O_\epsilon(m^{-8})),

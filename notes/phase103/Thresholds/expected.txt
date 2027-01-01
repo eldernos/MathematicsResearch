@@ -1,0 +1,5 @@
+I strictly between 133/250 and 533/1000 by dual and tangent checks
+lower 10 and 47/5; pair 25/2; blocks 1600; rectangles 50000
+weighted count: family 40 of 56 fourth moment 474/125
+toy weighted flags and completed paths: 3/4
+six corruption controls rejected

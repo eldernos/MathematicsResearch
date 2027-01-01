@@ -163,6 +163,21 @@ modules = [
   "Phase102Trace",
   "Phase102Budget",
   "Phase102Sharp",
+  "Phase103FlagCore",
+  "Phase103FlagGrid",
+  "Phase103FlagHat",
+  "Phase103FlagPaths",
+  "Phase103FlagCost",
+  "Phase103FlagMGF",
+  "Phase103FlagBinomial",
+  "Phase103FlagMass",
+  "Phase103FlagTilt",
+  "Phase103FlagIntegral",
+  "Phase103FlagTerminal",
+  "Phase103FlagClosure",
+  "Phase103FlagOrbit",
+  "Phase103FlagVariance",
+  "Phase103ThresholdLayer",
 ]
 
 [[unit]]
