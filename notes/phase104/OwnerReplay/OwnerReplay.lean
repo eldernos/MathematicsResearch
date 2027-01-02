@@ -1357,6 +1357,9 @@ universe uFlag
 open Phase103 Phase104 Phase102Transfer Finset
 open scoped Classical
 
+compare_definition "character-in-turns" :
+  NormalityChecker.phase = fun x : ℝ => Complex.exp (2 * Real.pi * Complex.I * (x : ℂ))
+
 compare_definition "persistent-extreme-trial-index" :
   persistentExtremeTrialIndex = fun L x N ε =>
     persistentTrialIndex (fun M b => radixDiscrepancy b x M) L N ε

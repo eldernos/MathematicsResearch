@@ -23,7 +23,7 @@ TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
 MANIFEST_SHA = "f9a6cafab8c925dea3087c639f7e6d93fadc06a67df470a5a025218c652ae85e"
-CONSUMER_SHA = "c4e9f50012b6d920017dd022f23aaeeed448603e2bb1cdfee32e783de483868c"
+CONSUMER_SHA = "85815d0fd7ade339a16995922389d88d222604adeb88ec54a915e74c153fa6c7"
 HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 118)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
 PREMISES = {"H-108": "countHits", "H-112": "radixDiscrepancy", "H-113": "radixDiscrepancy",

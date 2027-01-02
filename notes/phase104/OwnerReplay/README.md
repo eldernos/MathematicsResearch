@@ -30,6 +30,9 @@ See [H-115 through H-117](../../../NormalityChecker/Phase104Law.lean).
   [0,p). For all sufficiently large n, every integer b ≥ ⌈exp(N/2)⌉
   satisfies a(1−N⁻⁸) ≤ μ(E_b) ≤ a(1+N⁻⁸). For each separated pair,
   μ(E_b ∩ E_c) ≤ a²(1+N⁻⁸). Both rows use the same x.
+  Separation means that every nonzero joint pattern in bandwidth
+  N(N¹⁴−1) has absolute combined frequency at least exp(Nd/2),
+  where d is its largest occupied exponent minus one.
 * For any list injective on positive indices and rational q > I,
   [H-105](../../../NormalityChecker/Phase104Upper.lean) sums over N the
   probability that **all** trials from 1 through ⌈exp(qN)⌉ have star
@@ -103,7 +106,7 @@ the displayed implication assumes. See the [earlier scope map](../../phase103/Ow
 for H-01 through H-81, including steering and Schanuel premises.
 
 The roster covers **117 headlines and four controls**, or 121 declarations
-and 120 distinct propositions. It includes 129 shared definition and
+and 120 distinct propositions. It includes 130 shared definition and
 equation checks. H-82 through H-105 added 24 headlines and 35 shared
 checks. H-106 through H-117 add 12 headlines and nine shared checks.
 The earlier 67 mutations in 63 groups, 18 bracket mutations and 16 law
