@@ -62,6 +62,12 @@ def check():
             require((5*sign*u*x + 4) % 7 == 0, "critical point")
             require(x**4*(sign*u*x+1) % 7 == c and (2*c) % 7, "opposite collision")
     print("six units, both parities: equal nonzero scaled residues")
+    # A shorter prefix is insufficient. Test a deliberately wrong odd-parity sign.
+    h = next((1,)+a for a in product(range(7), repeat=5)
+             if a[-1] and first_failure((1,)+a) == 17)
+    require(second_failure(h) == 17, "shortened sieve")
+    require(all(pow(-u,4,7) != -pow(u,4,7) % 7 for u in range(1,7)), "sign flip")
+    print("rejected order-15 cutoff at", h, "and reversed fourth-power sign")
 
 
 if __name__ == "__main__":

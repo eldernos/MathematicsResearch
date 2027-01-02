@@ -125,7 +125,7 @@ Sum the weighted products with each label separately, counting repeated products
 
 At a fixed preterminal level, a flagged path can be counted using independent center paths on the selected sites. Start uniformly at level five and go to the central child with probability 1/2 or either neighbor with probability 1/4 each. These are exactly the ratios of weighted child integrals to the parent integral. Each new center is uniform, since an old grid point receives the central transition and a midpoint receives two neighbor transitions. Preselect all paths independently and reveal only the steps requested by the refinement. The probability of a revealed history is the integral of its weighted product. Complete inactive paths to the level being counted. Their membership stays fixed, and existence of an all-hit witness persists on those coordinates. Thus the flagged histories form a subevent of an unrestricted experiment at a deterministic level.
 
-On these histories each selected center lies in the closed enlargement of *J* by *w* + δ. Its grid probability *p*₊ is at most min(1,*v* + 3*w*). Indeed the two extra slivers of thickness δ beyond distance *w* have no centers since translation by *w* preserves the grid and endpoints avoid centers by more than δ. Counting on the remaining arc costs at most one mesh beyond its length. This argument on a lift also covers overlap of the slivers and saturation of the circle. Likewise at most two centers are within *w* + δ of either given endpoint, one on each side. Active centers therefore have probability at most 4*w*.
+On these histories each selected center lies in the closed enlargement of *J* by *w* + δ. Its grid probability *p*₊ is at most min(1,*v* + 3*w*). Indeed the two extra slivers of thickness δ beyond distance *w* have no centers since translation by *w* preserves the grid and endpoints avoid centers by more than δ. Counting on the remaining arc costs at most one mesh beyond its length. This argument on a lift also covers overlap of the slivers and saturation of the circle. Likewise at most two centers are within *w* + δ of either given endpoint, one on each side. Indeed the second center on either side is more than one mesh plus δ away by endpoint avoidance. Active centers therefore have probability at most 4*w*.
 
 Sum the unrestricted enlarged-hit masses with the subset weights. Their sum is (1 + α*p*₊)ʰ. Under normalization by this mass the choices at different sites are independent, each with unselected weight one and selected enlarged-center weight α*p*₊ before normalization. The probability of being selected and active is at most 4α*w*/(1 + α*p*₊). This independence is used before requiring a flag. Relative to *Z*ᵥ(*t*)ʰ the mass inflation is at most exp(3α*Lw*). Exponential Markov at parameter one for the selected-active count bounds the relative flag mass at this level by
 ~~~math
@@ -252,7 +252,7 @@ Each split length satisfies *m*₀ ≤ *m* < 2*m*₀, hence
 ~~~math
 2u\le m\epsilon^2\le4u+2\epsilon^2\le5dz .
 ~~~
-For the last inequality use *dz* ≥ max(*z*,40 log *N*), so 5*dz*−4*z* ≥ 40 log *N*. For an intact progression *N* ≤ *m*₀ gives the same upper bound. The effective base is at least *N*⁴⁰ in these cases. For *z* > *S*, the full row already has *z* > *N*ε² and *b* ≥ *N*²⁰ eventually. Thus the local scale is at least min(*S*,12 log *N*) and all comparison hypotheses hold uniformly.
+For the last inequality use *dz* ≥ max(*z*,40 log *N*), so 5*dz*−4*z* ≥ 40 log *N*. For *d*=1 this is just *z* ≥ 40 log *N*. For *d*>1 use *dz* ≥ 40 log *N* and *z* < 40 log *N*. For an intact progression *N* ≤ *m*₀ gives the same upper bound. The effective base is at least *N*⁴⁰ in these cases. For *z* > *S*, the full row already has *z* > *N*ε² and *b* ≥ *N*²⁰ eventually. Thus the local scale is at least min(*S*,12 log *N*) and all comparison hypotheses hold uniformly.
 
 A split block costs at most a constant times exp(−4*u*) per rounded arc. Summing over all such bases, at most *N* blocks per base and at most *N*² arcs per block costs at most
 ~~~math
@@ -274,7 +274,7 @@ For an arc *J* on the 1/*N* grid, enlarge by *N*⁻² at each end, clipping at t
 P=1_{J^+}*F+1/(2N^3)\ge 1_J,
 \qquad 0\le \int P-|J|\le 3N^{-2}.
 ~~~
-The inequality includes endpoints since the whole radius around each hit lies in the enlargement. Subtract the uniform mean of *P* to form *f*. Its supremum norm is at most one since the convolution takes values in [0,1]. Its total variation on the circle is at most two, by averaging the sums of differences along any partition over translates of the indicator. Its degree is less than *Q* and its absolute Fourier sum at most 2*Q*.
+The inequality includes endpoints since the whole radius around each hit lies in the enlargement. Subtract the uniform mean of *P* to form *f*. The added constant cancels on centering. Its supremum norm is at most one since the convolution takes values in [0,1]. Its total variation on the circle is at most two, by averaging the sums of differences along any partition over translates of the indicator. Its degree is less than *Q* and its absolute Fourier sum at most 2*Q*.
 
 For uniform length put *T*(*x*) = { *bx* } and define the averaging operator
 ~~~math

@@ -10,3 +10,13 @@ Start from the [Phase 103 receipt](../../reviews/phase103/Verification.md). The 
 * The shifted support test compiled first. Actual stopped labels, the integrated flag identity, finite noise, product averaging and single-row integral are now checked. The next decision requires the original probability and its squared reference scale.
 * The full exponential weight has a last-block absolute Fourier cost of order εm in the logarithm. Test replacing it by an even polynomial on typical blocks. The proposed cumulative cost is of order ε³ᐟ²√(mL) at last block L, plus logarithmic overhead. This is not yet a theorem.
 * The width-five sieve has four survivors, all losing an outer term. The remaining implication was from odd cancellation to sign symmetry of branch values. The [normal subgroup argument](BranchValues/README.md) supplies it and the escaping roots contradict it. Paper proof with a finite certificate.
+
+## 1 January 2027 · Decisions after composition
+
+* [GF-742 and GF-743](Brackets/README.md) · **Kernel-verified.** At 13 the actual forcing comparisons and the covering estimate with integer multiplier now give both summability inputs. The earlier conditional transfer is unchanged. It yields four limits on one event for the prescribed countable family.
+* [GF-744](Moving/README.md) · **Paper proof.** Coefficient 1600 suffices on one event for every shrinking schedule with Nε²/log N tending to infinity. Moving persistence requires the future infimum. The two-log proof is retained separately.
+* [GF-745 and GF-746](Cancellation/README.md) · **Paper proof.** At fixed small ε, a restricted score permits 10⁹√ε. Combined with the earlier lower examples this gives square-root order for the natural lower and full infima. The unrestricted moment can diverge exponentially even for an absolutely continuous example.
+* [GF-747 and GF-748](BranchValues/README.md) · **Paper proof.** Odd cancellation forces symmetry of the finite branch-value set. A [finite certificate](BranchValues/check.py) and the escaping pair exclude actual width five over ℚ(√7). Local lifting is unchanged.
+* [Sources](Sources/README.md) · **External input** is used only in a conditional comparison. Neither a new fixed-number digit law nor a benchmark promotion follows.
+
+[Exact small controls](Checks/README.md) · [Owner replay](OwnerReplay/README.md) · [Challenge outcomes](../../reviews/phase104/Challenge.md). Cross-model review is not independent human peer review.
