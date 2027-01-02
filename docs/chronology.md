@@ -1332,7 +1332,7 @@ One critical Fourier coefficient suffices for four sharp rates at tolerance one 
 
 Lean bounds the integrated mass of adaptive flags, shared orbit products and finite variance. Smaller coefficients suffice at one half and one constant works for all sufficiently small fixed tolerances on paper. Additional lags cannot restore odd cancellation in width four over Q(√7).
 
-[notes/phase103](../notes/phase103) · [reviews/phase103](../reviews/phase103) · [receipt Challenge.md](../reviews/phase103/Challenge.md)
+[notes/phase103](../notes/phase103) · [reviews/phase103](../reviews/phase103) · [receipt Challenge.md](../reviews/phase103/Challenge.md) · [receipt Verification.md](../reviews/phase103/Verification.md)
 
 **Results:** [GF-736](results.md#gf-736) · [GF-737](results.md#gf-737) · [GF-738](results.md#gf-738) · [GF-739](results.md#gf-739) · [GF-740](results.md#gf-740) · [GF-741](results.md#gf-741)
 

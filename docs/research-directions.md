@@ -1,5 +1,7 @@
 # Research directions after Phase 103
 
+**[Phase 104 dispatch](phase104-dispatch.md)** · Test shrinking tolerances under one Fourier bound, connect the actual smoothed brackets to the Lean proof, and investigate the small-tolerance threshold and wider quadratic lifts. These are open assignments. Publication remains separate.
+
 [Proof map](../notes/phase103/Flags/README.md) · [Thresholds](../notes/phase103/Thresholds/README.md) · [Width-four obstruction](../notes/phase103/Lifts/README.md)
 
 1. The integrated flag estimate now has a Lean proof. Construct the actual smoothed products next. Test the one-arc bracket with the same integer threshold and charge leakage once. Stop before claiming either probability input if the relative zero-product factor is lost.
