@@ -2,14 +2,14 @@
 
 # Barrier atlas
 
-The 390 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 104; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 393 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 105; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 145 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 146 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
-| [Counterexamples to a transfer](#transfer-counterexample) | 38 |
+| [Counterexamples to a transfer](#transfer-counterexample) | 40 |
 | [Equivalent reformulations](#equivalence-reformulation) | 9 |
 
 <a id="proof-mechanism-limitation"></a>
@@ -2730,6 +2730,24 @@ The 390 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** The global branch condition is a written deduction with a separate finite sieve.
 - **Results:** [GF-747](results.md#gf-747) · [GF-748](results.md#gf-748)
 - **Sources:** [README.md](../notes/phase104/BranchValues/README.md) · [check.py](../notes/phase104/BranchValues/check.py)
+
+<a id="ba-393"></a>
+
+### BA-393 · Global exchange excludes the seven-position lift
+
+**Evidence:** Paper proof · **Target:** Restore all odd cancellations in characteristic zero with one extra progression position.
+
+**Blocked mechanism.** Lift compatible local trace coefficients to ℚ(√7) in actual width six.
+
+**Statement.** Even when residual signs pair, the global exchange identity rules out vanishing of all odd moments.
+
+**Witness or bound.** Four reductions survive. In the reciprocal exceptional case the exchange averages summed by residue would be three and two.
+
+**To bypass.** Go beyond seven consecutive progression positions or bypass odd cancellation.
+
+- **Lean scope:** none (paper proof only)
+- **Results:** [GF-754](results.md#gf-754)
+- **Sources:** [README.md](../notes/phase105/Slopes/README.md)
 
 <a id="information-limitation"></a>
 
@@ -7140,6 +7158,43 @@ The 390 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** NormalityChecker/Phase95Scheduler.lean kernel-verifies the Finsupp/Finset Laurent-support equivalence and JointUniform obstruction bridge; curved-Cantor selection and countable/vector extensions are paper proofs.
 - **Results:** [GF-687](results.md#gf-687) · [GF-688](results.md#gf-688)
 - **Sources:** [README.md](../notes/phase95/Hidden/README.md) · [README.md](../notes/phase95/Hidden/Extensions/README.md) · [Phase95Scheduler.lean](../NormalityChecker/Phase95Scheduler.lean)
+
+<a id="ba-391"></a>
+
+### BA-391 · Sparse weight changes keep the growing tests but destroy transition density
+
+**Evidence:** Paper proof · **Target:** Obtain positive lower binary transition density from constraints on a compatible decomposition.
+
+**Blocked mechanism.** Use fixed joint normality, four-axis cancellation, sign preservation, small weight errors and finite prefix agreement.
+
+**Statement.** These conditions can all hold on the original logarithm or signed BBP support with a dyadic sum.
+
+**Witness or bound.** O(X/log X) changes of polynomial height among the first X rays suffice, with relative errors below any prescribed inverse power.
+
+**To bypass.** Exploit the initialized unit coefficients across rays or prove a joint lower bound sensitive to the actual sum.
+
+- **Lean scope:** none (paper proof only)
+- **Results:** [CC-103](results.md#cc-103) · [CC-104](results.md#cc-104)
+- **Benchmarks:** [BC-08](constants/bc-08.md) · [BC-09](constants/bc-09.md)
+- **Sources:** [Growing.md](../notes/phase105/Components/Growing.md) · [SparseCoverage.md](../notes/phase105/Components/SparseCoverage.md) · [Schedule.md](../notes/phase105/Arithmetic/Schedule.md) · [README.md](../notes/phase105/Components/README.md)
+
+<a id="ba-392"></a>
+
+### BA-392 · Moving tolerances obstruct a uniform lower rate below the exponent
+
+**Evidence:** Paper proof · **Target:** Guarantee the natural-order lower log rate 2Nε² for every law satisfying the integer Fourier bound.
+
+**Blocked mechanism.** Assume only a stretched exponential in the log frequency below the critical exponent.
+
+**Statement.** For ε = N⁻ᵃ with 0 < a < 1/2 and β below (1−2a)/(2−3a), every positive coefficient admits a law with lower limit zero after division by Nε².
+
+**Witness or bound.** One probability per choice of parameters, using positive Fejér products on separated frequency ranges.
+
+**To bypass.** Use a stronger exponent or additional restrictions on the law. The upper-only rate is not excluded.
+
+- **Lean scope:** none (paper proof only)
+- **Results:** [GF-751](results.md#gf-751)
+- **Sources:** [Opposition.md](../notes/phase105/Threshold/Opposition.md)
 
 <a id="equivalence-reformulation"></a>
 

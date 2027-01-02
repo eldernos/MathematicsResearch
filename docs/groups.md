@@ -28,9 +28,9 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [16 · Euler’s number and first repetitions](#euler-number) | 23 | 3 | 0 | 20 | 0 |
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 1 | 26 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 2 | 22 | 2 |
-| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 2 | 36 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 178 | 27 | 6 | 145 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 61 | 11 | 2 | 48 | 0 |
+| [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 54 | 9 | 2 | 41 | 2 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 181 | 28 | 6 | 147 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 64 | 12 | 2 | 50 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 34 | 0 | 0 | 34 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 2 | 37 | 0 |
@@ -792,6 +792,12 @@ In each integer base the discrepancy gap for π and log 2 beats every constant m
 | [CC-97](results.md#cc-97) | Mixed-quality exclusion for initialized logarithm and angle approximations | Written proof | eventually |
 | [CC-98](results.md#cc-98) | Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2 | Written proof | eventually |
 | [CC-99](results.md#cc-99) | Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2 | Written proof | eventually |
+| [CC-100](results.md#cc-100) | Binary run charge and simultaneous five-bit observations of ln 2 | Lean | every prefix |
+| [CC-101](results.md#cc-101) | Sparse transitions and uniform proper projections of the rays of π and ln 2 | Written proof | limit law |
+| [CC-102](results.md#cc-102) | Common-horizon tails, averaged splits and a buffered criterion | Written proof | eventually, limit law |
+| [CC-103](results.md#cc-103) | Growing families of signed BBP and Taylor rays | Written proof | eventually, density one |
+| [CC-104](results.md#cc-104) | Sparse dyadic changes on the original rays | Written proof | limit law |
+| [CC-105](results.md#cc-105) | The initialized logarithm grid and the cost of covering starts | Written proof | every prefix, eventually |
 | [GF-322](results.md#gf-322) | Strict binary upper discrepancy is equivalent to positive lower transition density | Lean + written deduction | eventually, density one |
 | [GF-348](results.md#gf-348) | Squared-logarithmic unwrapped mass for the binary logarithm | Written proof | eventually |
 | [GF-402](results.md#gf-402) † | Restricted approximation forces more than squared-log unwrapped shifts | Written proof | eventually |
@@ -995,6 +1001,9 @@ A rational approximation can determine many digits and still say little about th
 | [GF-741](results.md#gf-741) | Odd-moment obstruction for five consecutive positions over Q(√7) | Written proof |  |
 | [GF-747](results.md#gf-747) | Negation symmetry of finite branch values from odd moment cancellation | Written proof |  |
 | [GF-748](results.md#gf-748) | Odd moments for six consecutive progression positions over Q(√7) | Written proof |  |
+| [GF-752](results.md#gf-752) | Residual signs at a two-term critical edge | Lean |  |
+| [GF-753](results.md#gf-753) | Several outer slopes in the branch-value test | Written proof |  |
+| [GF-754](results.md#gf-754) | Odd moments on seven progression positions | Written proof |  |
 
 <a id="several-bases"></a>
 
@@ -1065,6 +1074,9 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-744](results.md#gf-744) | A single Fourier bound for simultaneous shrinking tolerances | Written proof | eventually, limit law, almost every number |
 | [GF-745](results.md#gf-745) | Square-root order of the small fixed-tolerance threshold | Written proof | eventually, limit law, almost every number |
 | [GF-746](results.md#gf-746) | Unrestricted exponential moments can fail under square-root decay | Written proof | eventually |
+| [GF-749](results.md#gf-749) | Restricted integral comparison with signed lower brackets | Lean |  |
+| [GF-750](results.md#gf-750) | The first failing trial under moving Fourier thresholds | Written proof | eventually, limit law, almost every number |
+| [GF-751](results.md#gf-751) | Early failures below the moving exponent | Written proof | infinitely often, almost every number |
 
 <a id="certificates"></a>
 

@@ -340,10 +340,12 @@ def literal := "import Invisible"
         full += "".join(f"Checked 1 declarations in NormalityChecker.Phase102Test{i}.\n" for i in range(5))
         full += "".join(f"Checked 1 declarations in NormalityChecker.Phase103Test{i}.\n" for i in range(15))
         full += "".join(f"Checked 1 declarations in NormalityChecker.Phase104Test{i}.\n" for i in range(32))
-        full += "Phases 73–104: 197 declarations including generated names.\n"
+        full += "".join(f"Checked 1 declarations in NormalityChecker.Phase105Test{i}.\n" for i in range(5))
+        full += "Phases 73–105: 202 declarations including generated names.\n"
         for invalid in (full.replace("Phase103Test14", "Phase103Test13"),
                         full.replace("Phase102Test4", "Phase102Test3"),
-                        full.replace("Test15.", "Test14."), full.replace("104: 197", "104: 198"),
+                        full.replace("Test15.", "Test14."), full.replace("105: 202", "105: 203"),
+                        full.replace("Phase105Test4", "Phase105Test3"),
                         full.replace("Phase104Test31", "Phase104Test30"),
                         full.replace("Phase101Test5", "Phase101Test4"),
                         full.replace("Checked 1 declarations in NormalityChecker.Phase101Test0.\n", "")):

@@ -121,8 +121,8 @@ def main():
     covered = len(set(seen) & set(reg))
     print("manifest coverage: %d/%d registered results, %d entries" % (covered, len(reg), len(entries)))
     print("manifest categories: " + ", ".join("%s=%d" % (c, counts[c]) for c in CATEGORIES))
-    if len(reg) != 1052:
-        err("registry holds %d results; the Phase 104 inventory expects 1052" % len(reg))
+    if len(reg) != 1064:
+        err("registry holds %d results; the Phase 105 inventory expects 1064" % len(reg))
 
     # ---------------- 2. graph schema ----------------
     with open(GRAPH, "rb") as fh:

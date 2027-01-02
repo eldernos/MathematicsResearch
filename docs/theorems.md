@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7789 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7807 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2852 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2870 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -8930,6 +8930,59 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`Phase104.upperInput_of_noSuccess`](../NormalityChecker/Phase104UpperSum.lean#L121) | Injectivity on positive indices turns the uniform finite-set estimate into the summability input for every supercritical rational prefix rate. |
+
+### Phase105Cells
+
+[`NormalityChecker/Phase105Cells.lean`](../NormalityChecker/Phase105Cells.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase105.buffered_interior`](../NormalityChecker/Phase105Cells.lean#L40) [CC-100](results.md#cc-100) |  |
+| [`Phase105.buffered_count`](../NormalityChecker/Phase105Cells.lean#L50) [CC-100](results.md#cc-100) | Count the union, allowing a different pair at every start. |
+| [`Phase105.change_admissible`](../NormalityChecker/Phase105Cells.lean#L70) [CC-100](results.md#cc-100) |  |
+| [`Phase105.admissible_interior`](../NormalityChecker/Phase105Cells.lean#L79) [CC-100](results.md#cc-100) |  |
+| [`Phase105.logTwo_all_cells`](../NormalityChecker/Phase105Cells.lean#L91) [CC-100](results.md#cc-100) | One offset works before all finite families, including horizon-dependent choices. |
+| [`Phase105.logTwo_first_pair`](../NormalityChecker/Phase105Cells.lean#L106) [CC-100](results.md#cc-100) |  |
+
+### Phase105Edge
+
+[`NormalityChecker/Phase105Edge.lean`](../NormalityChecker/Phase105Edge.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase105.two_term_value_at_critical`](../NormalityChecker/Phase105Edge.lean#L17) [GF-752](results.md#gf-752) | At a root of the residual logarithmic derivative, the second term of the scaled value is determined by the first. |
+| [`Phase105.two_term_critical_gap_sq_eq`](../NormalityChecker/Phase105Edge.lean#L37) [GF-752](results.md#gf-752) | With a common residual scaling and sign multipliers on the two coefficients at the reciprocal end, the gap powers of two unit critical points agree up to sign. |
+| [`Phase105.two_term_reciprocal_value_eq_neg_iff`](../NormalityChecker/Phase105Edge.lean#L70) [GF-752](results.md#gf-752) | When the ratio of the first-lag powers has odd order, a negative partner is possible exactly when conjugation negates the first coefficient and those powers… |
+| [`Phase105.width_six_first_edge_values`](../NormalityChecker/Phase105Edge.lean#L109) [GF-752](results.md#gf-752) | At the first edge of the distinct-slope width-six case, the normalized lag-four coefficient stays fixed and conjugation multiplies the lag-five coefficient by… |
+
+### Phase105Gram
+
+[`NormalityChecker/Phase105Gram.lean`](../NormalityChecker/Phase105Gram.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase105.common_gram`](../NormalityChecker/Phase105Gram.lean#L27) | Take y to be scaled consecutive partial sums or the two-axis negative twist. |
+| [`Phase105.diagonal`](../NormalityChecker/Phase105Gram.lean#L55) | The diagonal cannot be erased by averaging over pairs. |
+
+### Phase105Runs
+
+[`NormalityChecker/Phase105Runs.lean`](../NormalityChecker/Phase105Runs.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase105.run_charge`](../NormalityChecker/Phase105Runs.lean#L52) [CC-100](results.md#cc-100) | One unit of boundary cost for the last, possibly unfinished, run. |
+
+### Phase105Signed
+
+[`NormalityChecker/Phase105Signed.lean`](../NormalityChecker/Phase105Signed.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase105.signed_bracket_prod`](../NormalityChecker/Phase105Signed.lean#L22) [GF-749](results.md#gf-749) | Telescope using only nonnegative weights and upper brackets. |
+| [`Phase105.prod_le_marked_sum`](../NormalityChecker/Phase105Signed.lean#L48) [GF-749](results.md#gf-749) | Only the late blocks need marks. |
+| [`Phase105.restricted_integral_comparison`](../NormalityChecker/Phase105Signed.lean#L76) [GF-749](results.md#gf-749) | Compare the true weight `E` on `G` with the ordinary upper product. |
+| [`Phase105.restricted_prod_integral_bounds`](../NormalityChecker/Phase105Signed.lean#L127) [GF-749](results.md#gf-749) | Blockwise relative errors and explicit integral budgets give a two-sided bound about a target `Z` (one for normalized factors). |
+| [`Phase105.measureReal_compl_le_mark_sum`](../NormalityChecker/Phase105Signed.lean#L170) [GF-749](results.md#gf-749) | The unweighted bad event uses standalone upper bounds `V` for the marks, so its estimate can have a different error scale from the product comparison. |
 
 ### Phase54ArithmeticCertificates
 

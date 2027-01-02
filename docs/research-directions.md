@@ -1,4 +1,13 @@
-# Research directions after Phase 104
+# Research directions after Phase 105
+
+The [component tests](../notes/phase105/Results.md) isolate a dependence that can hide from every fixed proper projection. Even quantitative growth on the original rays survives [sparse changes](../notes/phase105/Arithmetic/Schedule.md) making the sum dyadic. The fixed-base questions for π and ln 2 remain open.
+
+1. On the [initialized prime grid](../notes/phase105/Arithmetic/Initialized.md), can signed hits exceed a constant times the scale index on a positive fraction of dyadic scales? Keep the actual join and test the inequality against the one-start obstruction. This would improve the old transition order.
+2. At the [moving threshold](../notes/phase105/Threshold/Sufficiency.md), can an estimate on the common sample reduce the coefficient gap at the block where the cost changes? A bound that still pays for each length separately does not close the maximal problem. This is a test of simultaneous growth, without a pointwise conclusion.
+3. For the [global obstruction](../notes/phase105/Slopes/README.md), identify a concrete transfer from formal powers to integer powers that controls exponent collisions. Another width alone would not explain fixed-base digits of √7.
+
+## Phase 104 questions at intake
+
 
 **[Phase 105 dispatch](phase105-dispatch.md)** · Investigate what the jointly normal components of π and ln 2 reveal about the full numbers, and test for arithmetic information that distinguishes them from rational totals. Independently challenge the moving-tolerance exponent proposal and the global restrictions on wider quadratic lifts. The dispatch identifies research questions. Publication remains separate.
 

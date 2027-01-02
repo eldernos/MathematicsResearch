@@ -12507,6 +12507,70 @@
       "witness_or_bound": "Four residues survive through order 17 among 16807. The scaled outer values reduce to 4^4/(5^5 u^4).",
       "bypass_conditions": "Leave the six-position progression class and the proved single-slope extension or change the moment criterion.",
       "lean_scope": "The global branch condition is a written deduction with a separate finite sieve."
+    },
+    {
+      "id": "BA-391",
+      "kind": "barrier",
+      "label": "Sparse weight changes keep the growing tests but destroy transition density",
+      "atlas_id": "BA-391",
+      "category": "transfer_counterexample",
+      "registry_ids": [
+        "CC-103",
+        "CC-104"
+      ],
+      "expansion_ids": [
+        "EA-01",
+        "EA-04"
+      ],
+      "benchmarks": [
+        "BC-08",
+        "BC-09"
+      ],
+      "target_property": "Obtain positive lower binary transition density from constraints on a compatible decomposition.",
+      "blocked_mechanism": "Use fixed joint normality, four-axis cancellation, sign preservation, small weight errors and finite prefix agreement.",
+      "statement": "These conditions can all hold on the original logarithm or signed BBP support with a dyadic sum.",
+      "witness_or_bound": "O(X/log X) changes of polynomial height among the first X rays suffice, with relative errors below any prescribed inverse power.",
+      "bypass_conditions": "Exploit the initialized unit coefficients across rays or prove a joint lower bound sensitive to the actual sum.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof only)"
+    },
+    {
+      "id": "BA-392",
+      "kind": "barrier",
+      "label": "Moving tolerances obstruct a uniform lower rate below the exponent",
+      "atlas_id": "BA-392",
+      "category": "transfer_counterexample",
+      "registry_ids": [
+        "GF-751"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Guarantee the natural-order lower log rate 2Nε² for every law satisfying the integer Fourier bound.",
+      "blocked_mechanism": "Assume only a stretched exponential in the log frequency below the critical exponent.",
+      "statement": "For ε = N⁻ᵃ with 0 < a < 1/2 and β below (1−2a)/(2−3a), every positive coefficient admits a law with lower limit zero after division by Nε².",
+      "witness_or_bound": "One probability per choice of parameters, using positive Fejér products on separated frequency ranges.",
+      "bypass_conditions": "Use a stronger exponent or additional restrictions on the law. The upper-only rate is not excluded.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof only)"
+    },
+    {
+      "id": "BA-393",
+      "kind": "barrier",
+      "label": "Global exchange excludes the seven-position lift",
+      "atlas_id": "BA-393",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-754"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Restore all odd cancellations in characteristic zero with one extra progression position.",
+      "blocked_mechanism": "Lift compatible local trace coefficients to ℚ(√7) in actual width six.",
+      "statement": "Even when residual signs pair, the global exchange identity rules out vanishing of all odd moments.",
+      "witness_or_bound": "Four reductions survive. In the reciprocal exceptional case the exchange averages summed by residue would be three and two.",
+      "bypass_conditions": "Go beyond seven consecutive progression positions or bypass odd cancellation.",
+      "evidence_level": "Paper proof",
+      "lean_scope": "none (paper proof only)"
     }
   ],
   "edges": [

@@ -7,12 +7,12 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1052
+total = 1064
 count_representation_synthesis = 253
-count_transfer_tool = 244
+count_transfer_tool = 249
 count_cancellation_rationalization = 74
-count_limitation = 164
-count_target_constant = 312
+count_limitation = 169
+count_target_constant = 314
 count_not_presently_relevant = 5
 
 [[entry]]
@@ -5276,3 +5276,63 @@ reason = "Branch-value symmetry forced by odd cancellation."
 id = "GF-748"
 category = "limitation"
 reason = "Exclusion of exact width-five lifts."
+
+[[entry]]
+id = "CC-100"
+category = "target_constant"
+reason = "Binary run charge and simultaneous five-bit observations of ln 2."
+
+[[entry]]
+id = "CC-101"
+category = "target_constant"
+reason = "Sparse transitions and uniform proper projections of the rays of π and ln 2."
+
+[[entry]]
+id = "CC-102"
+category = "transfer_tool"
+reason = "Common-horizon tails, averaged splits and a buffered criterion."
+
+[[entry]]
+id = "CC-103"
+category = "transfer_tool"
+reason = "Growing families of signed BBP and Taylor rays."
+
+[[entry]]
+id = "CC-104"
+category = "limitation"
+reason = "Sparse dyadic changes on the original rays."
+
+[[entry]]
+id = "CC-105"
+category = "limitation"
+reason = "The initialized logarithm grid and the cost of covering starts."
+
+[[entry]]
+id = "GF-749"
+category = "transfer_tool"
+reason = "Restricted integral comparison with signed lower brackets."
+
+[[entry]]
+id = "GF-750"
+category = "transfer_tool"
+reason = "The first failing trial under moving Fourier thresholds."
+
+[[entry]]
+id = "GF-751"
+category = "limitation"
+reason = "Early failures below the moving exponent."
+
+[[entry]]
+id = "GF-752"
+category = "transfer_tool"
+reason = "Residual signs at a two-term critical edge."
+
+[[entry]]
+id = "GF-753"
+category = "limitation"
+reason = "Several outer slopes in the branch-value test."
+
+[[entry]]
+id = "GF-754"
+category = "limitation"
+reason = "Odd moments on seven progression positions."

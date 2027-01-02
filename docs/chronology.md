@@ -111,6 +111,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 102](#phase-102) |  | 7 | 5 |
 | [Phase 103](#phase-103) |  | 6 | 15 |
 | [Phase 104](#phase-104) |  | 7 | 32 |
+| [Phase 105](#phase-105) |  | 12 | 5 |
 
 <a id="checkpoint-1"></a>
 
@@ -1350,3 +1351,15 @@ Lean proves the four limits at one half from coefficient 13. On paper, one Fouri
 **Results:** [GF-742](results.md#gf-742) · [GF-743](results.md#gf-743) · [GF-744](results.md#gf-744) · [GF-745](results.md#gf-745) · [GF-746](results.md#gf-746) · [GF-747](results.md#gf-747) · [GF-748](results.md#gf-748)
 
 **Lean modules first added:** [Phase104AllBases](../NormalityChecker/Phase104AllBases.lean) · [Phase104BoxPair](../NormalityChecker/Phase104BoxPair.lean) · [Phase104BracketBudget](../NormalityChecker/Phase104BracketBudget.lean) · [Phase104BracketLinear](../NormalityChecker/Phase104BracketLinear.lean) · [Phase104BracketPointwise](../NormalityChecker/Phase104BracketPointwise.lean) · [Phase104BracketRates](../NormalityChecker/Phase104BracketRates.lean) · [Phase104BracketReference](../NormalityChecker/Phase104BracketReference.lean) · [Phase104BracketSupport](../NormalityChecker/Phase104BracketSupport.lean) · [Phase104BracketTree](../NormalityChecker/Phase104BracketTree.lean) · [Phase104Convolution](../NormalityChecker/Phase104Convolution.lean) · [Phase104CoverGrid](../NormalityChecker/Phase104CoverGrid.lean) · [Phase104CoverMass](../NormalityChecker/Phase104CoverMass.lean) · [Phase104CoverOrbit](../NormalityChecker/Phase104CoverOrbit.lean) · [Phase104Event](../NormalityChecker/Phase104Event.lean) · [Phase104FilteredHat](../NormalityChecker/Phase104FilteredHat.lean) · [Phase104Forcing](../NormalityChecker/Phase104Forcing.lean) · [Phase104HatNorm](../NormalityChecker/Phase104HatNorm.lean) · [Phase104Large](../NormalityChecker/Phase104Large.lean) · [Phase104Law](../NormalityChecker/Phase104Law.lean) · [Phase104LowerSum](../NormalityChecker/Phase104LowerSum.lean) · [Phase104Noise](../NormalityChecker/Phase104Noise.lean) · [Phase104NoiseAverage](../NormalityChecker/Phase104NoiseAverage.lean) · [Phase104NoiseSpectrum](../NormalityChecker/Phase104NoiseSpectrum.lean) · [Phase104Optimizer](../NormalityChecker/Phase104Optimizer.lean) · [Phase104Progression](../NormalityChecker/Phase104Progression.lean) · [Phase104Relative](../NormalityChecker/Phase104Relative.lean) · [Phase104Separation](../NormalityChecker/Phase104Separation.lean) · [Phase104Split](../NormalityChecker/Phase104Split.lean) · [Phase104TreePair](../NormalityChecker/Phase104TreePair.lean) · [Phase104TreeSingle](../NormalityChecker/Phase104TreeSingle.lean) · [Phase104Upper](../NormalityChecker/Phase104Upper.lean) · [Phase104UpperSum](../NormalityChecker/Phase104UpperSum.lean)
+
+<a id="phase-105"></a>
+
+## Phase 105
+
+Sparse changes on the original rays of π and ln 2 can give a dyadic sum. Joint tests isolate a missing arithmetic estimate. Paper proofs give a moving Fourier exponent and exclude odd cancellation on seven progression positions over ℚ(√7).
+
+[notes/phase105](../notes/phase105) · [reviews/phase105](../reviews/phase105) · [receipt Challenge.md](../reviews/phase105/Challenge.md)
+
+**Results:** [CC-100](results.md#cc-100) · [CC-101](results.md#cc-101) · [CC-102](results.md#cc-102) · [CC-103](results.md#cc-103) · [CC-104](results.md#cc-104) · [CC-105](results.md#cc-105) · [GF-749](results.md#gf-749) · [GF-750](results.md#gf-750) · [GF-751](results.md#gf-751) · [GF-752](results.md#gf-752) · [GF-753](results.md#gf-753) · [GF-754](results.md#gf-754)
+
+**Lean modules first added:** [Phase105Cells](../NormalityChecker/Phase105Cells.lean) · [Phase105Edge](../NormalityChecker/Phase105Edge.lean) · [Phase105Gram](../NormalityChecker/Phase105Gram.lean) · [Phase105Runs](../NormalityChecker/Phase105Runs.lean) · [Phase105Signed](../NormalityChecker/Phase105Signed.lean)

@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-61 registered results: Kernel-verified 11, Lean-supported paper proof 2, Paper proof 48. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+64 registered results: Kernel-verified 12, Lean-supported paper proof 2, Paper proof 50. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -495,3 +495,27 @@ For each fixed positive ε up to 1/1000 a coefficient 10⁹√ε suffices for al
 A positive mixture of Fejér kernels obeys the critical Fourier bound yet makes the unrestricted normalized tilt grow exponentially. Positive semidefinite frequency comparisons alone do not avoid this example.
 
 **Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-746) · proof: [phase104/Cancellation](../../../notes/phase104/Cancellation/README.md)
+
+<a id="gf-749"></a>
+
+### GF-749 · Restricted integral comparison with signed lower brackets
+
+For products of nonnegative weights, single gap terms and single escape marks bound the error on restricting an integral to a good set. The lower brackets may be negative and the marked means may vanish.
+
+**Kernel-verified** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/gf-726-750.md#gf-749) · proof: [phase105/OwnerReplay/Expected.md](../../../notes/phase105/OwnerReplay/Expected.md), [phase105/Threshold/Audit.md](../../../notes/phase105/Threshold/Audit.md)
+
+<a id="gf-750"></a>
+
+### GF-750 · The first failing trial under moving Fourier thresholds
+
+Any positive square-root Fourier coefficient suffices for shrinking tolerances with Nε²/log N tending to infinity. For ε = N⁻ᵃ the same rates hold above the exponent (1−2a)/(2−3a) and at equality for sufficiently large coefficients.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/gf-726-750.md#gf-750) · proof: [phase105/Threshold/Sufficiency.md](../../../notes/phase105/Threshold/Sufficiency.md), [phase105/Threshold/Audit.md](../../../notes/phase105/Threshold/Audit.md)
+
+<a id="gf-751"></a>
+
+### GF-751 · Early failures below the moving exponent
+
+For power tolerances a single law at each subcritical choice forces lower limit zero in natural order. At the critical exponent β, coefficients below 2 to the power 1−β can also fail to give the proposed lower rate.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/gf-751-775.md#gf-751) · proof: [phase105/Threshold/Opposition.md](../../../notes/phase105/Threshold/Opposition.md)

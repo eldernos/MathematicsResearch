@@ -1,0 +1,5 @@
+32768 triples: simultaneous grid and transition containment
+prefixes through 9 bits: half-open transitions and clipped final run
+tail, lost diagonal at zero total and single-split selection distinguished
+opposite finite averages and denominator spacing checked
+actual frequency, boundary, score, slack order and signed labels checked

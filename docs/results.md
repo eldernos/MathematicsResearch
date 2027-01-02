@@ -400,6 +400,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-744](#gf-744) | A single Fourier bound for simultaneous shrinking tolerances | Written proof |  |
 | [GF-745](#gf-745) | Square-root order of the small fixed-tolerance threshold | Written proof |  |
 | [GF-746](#gf-746) | Unrestricted exponential moments can fail under square-root decay | Written proof |  |
+| [GF-749](#gf-749) | Restricted integral comparison with signed lower brackets | Lean |  |
+| [GF-750](#gf-750) | The first failing trial under moving Fourier thresholds | Written proof |  |
+| [GF-751](#gf-751) | Early failures below the moving exponent | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -595,6 +598,12 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [CC-97](#cc-97) | Mixed-quality exclusion for initialized logarithm and angle approximations | Written proof |  |
 | [CC-98](#cc-98) | Ordinary-time carry equivalence and signed-center audit for binary shifts of ln 2 | Written proof |  |
 | [CC-99](#cc-99) | Mixed-quality minor rank invariance, comparable binary/ternary overlap and balanced Beta-slice obstructions for ln 2 | Written proof |  |
+| [CC-100](#cc-100) | Binary run charge and simultaneous five-bit observations of ln 2 | Lean |  |
+| [CC-101](#cc-101) | Sparse transitions and uniform proper projections of the rays of π and ln 2 | Written proof |  |
+| [CC-102](#cc-102) | Common-horizon tails, averaged splits and a buffered criterion | Written proof |  |
+| [CC-103](#cc-103) | Growing families of signed BBP and Taylor rays | Written proof |  |
+| [CC-104](#cc-104) | Sparse dyadic changes on the original rays | Written proof |  |
+| [CC-105](#cc-105) | The initialized logarithm grid and the cost of covering starts | Written proof |  |
 | [SY-08](#sy-08) | Jointly normal components of logarithms, pi and rational targets | Written proof | VII |
 | [SY-09](#sy-09) | Taylor rays of a fixed prime sum to the logarithm of two | Lean | VII |
 | [SY-10](#sy-10) | Completion delay for positive dyadic Taylor groups | Written proof | VII |
@@ -992,6 +1001,9 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-741](#gf-741) | Odd-moment obstruction for five consecutive positions over Q(√7) | Written proof |  |
 | [GF-747](#gf-747) | Negation symmetry of finite branch values from odd moment cancellation | Written proof |  |
 | [GF-748](#gf-748) | Odd moments for six consecutive progression positions over Q(√7) | Written proof |  |
+| [GF-752](#gf-752) | Residual signs at a two-term critical edge | Lean |  |
+| [GF-753](#gf-753) | Several outer slopes in the branch-value test | Written proof |  |
+| [GF-754](#gf-754) | Odd moments on seven progression positions | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | II |
@@ -8571,6 +8583,7 @@ Assume eventual |μ̂(h)| ≤ C exp(−1600√log |h|) for a circle probability.
 - **Asserts:** eventually, limit law, almost every number
 - **Phase:** Phase 104
 - **Computation:** [check.py](../notes/phase104/Checks/check.py)
+- **Improved by:** [GF-750](#gf-750)
 - **Related:** [GF-740](#gf-740) · [GF-730](#gf-730)
 
 <a id="gf-745"></a>
@@ -8605,6 +8618,53 @@ For any fixed C > 0 and sufficiently small fixed ε there is an absolutely conti
 - **Phase:** Phase 104
 - **Computation:** [check.py](../notes/phase104/Checks/check.py)
 - **Related:** [GF-745](#gf-745) · [GF-733](#gf-733)
+
+<a id="gf-749"></a>
+
+### GF-749 · Restricted integral comparison with signed lower brackets
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Given a finite family of nonnegative weights with upper bounds and gap bounds, the upper product minus the actual product lies between zero and the sum of single-gap products. With a covering mark outside a measurable set, integrability and a two-sided approximation inside, the integral comparison charges only these gaps and single marked products.
+
+**Scope.** Kernel-verified inequalities. No Fourier decay, bracket construction or moving discrepancy law is discharged by these inequalities alone.
+
+- **Lean:** [`restricted_integral_comparison`](../NormalityChecker/Phase105Signed.lean#L76) · [`signed_bracket_prod`](../NormalityChecker/Phase105Signed.lean#L22) · [`prod_le_marked_sum`](../NormalityChecker/Phase105Signed.lean#L48) · [`restricted_prod_integral_bounds`](../NormalityChecker/Phase105Signed.lean#L127) · [`measureReal_compl_le_mark_sum`](../NormalityChecker/Phase105Signed.lean#L170)
+- **Fully qualified:** `NormalityChecker.Phase105.restricted_integral_comparison`, `NormalityChecker.Phase105.signed_bracket_prod`, `NormalityChecker.Phase105.prod_le_marked_sum`, `NormalityChecker.Phase105.restricted_prod_integral_bounds`, `NormalityChecker.Phase105.measureReal_compl_le_mark_sum`
+- **Proof:** [Expected.md](../notes/phase105/OwnerReplay/Expected.md) · [Audit.md](../notes/phase105/Threshold/Audit.md)
+- **Phase:** Phase 105
+- **Related:** [GF-745](#gf-745)
+
+<a id="gf-750"></a>
+
+### GF-750 · The first failing trial under moving Fourier thresholds
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For a circle probability with eventual integer Fourier bound C exp(−c(log H)ᵝ), 0 < β ≤ 1/2, one event of full measure per prescribed countable collection of injective lists works for all positive ε tending to zero with S = Nε², S/log N tending to infinity and limsup S^(1−2β) ε^β below c/Aᵦ as defined in the proof. For star and extreme discrepancy the instantaneous and frozen log indices are asymptotic to 2S, the moving log index to twice its future infimum.
+
+**Scope.** Paper proof. At ε = N⁻ᵃ the exponent boundary is (1−2a)/(2−3a) for 0 < a < 1/2. The sufficient coefficient precedes every rate slack. No application to a point mass or claim of optimality at the boundary.
+
+- **Proof:** [Sufficiency.md](../notes/phase105/Threshold/Sufficiency.md) · [Audit.md](../notes/phase105/Threshold/Audit.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 105
+- **Improves:** [GF-744](#gf-744)
+- **Related:** [GF-745](#gf-745) · [GF-749](#gf-749)
+
+<a id="gf-751"></a>
+
+### GF-751 · Early failures below the moving exponent
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For ε = N⁻ᵃ with 0 < a < 1/2 set β* = (1−2a)/(2−3a). At every 0 < β < β* and c > 0 a probability with Fourier bound exp(−c(log H)ᵝ) gives liminf log J/(Nε²) = 0 almost surely. At β = β* and 0 < c < 2^(1−β) a law gives that lower limit at most c^(1/(1−β)). Each law works for all six natural-order indices.
+
+**Scope.** Paper proof by separated products of nonnegative densities. No upper-only obstruction, arbitrary-list failure or claim about equality in the coefficient floor.
+
+- **Proof:** [Opposition.md](../notes/phase105/Threshold/Opposition.md)
+- **Asserts:** infinitely often, almost every number
+- **Phase:** Phase 105
+- **Related:** [GF-689](#gf-689) · [GF-750](#gf-750)
 
 ## Rational-orbit certificates
 
@@ -12371,6 +12431,103 @@ For x = ln 2 (BC-09): (1) unimodular row transformation u = log(1 + t) factors t
 - **Uses:** [CC-97](#cc-97) · [CC-98](#cc-98)
 - **Related:** [GF-625](#gf-625) · [GF-642](#gf-642) · [GF-648](#gf-648)
 
+<a id="cc-100"></a>
+
+### CC-100 · Binary run charge and simultaneous five-bit observations of ln 2
+
+**Evidence:** Lean · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For any real total, the sum of the first N binary shift distances is between one quarter of the internal change count and that count plus one. A buffered hit by any split occurs at most 2 + 3T times, with T changes in N+1 bits. For ln 2, some D works for every finite family of exact splits and every N. At least floor(log base 34 of N) − D starts put every triple in a five-bit box whose entire sum interval lies in an integer translate of [1/8,7/8].
+
+**Scope.** Kernel-verified. The admissible boxes differ from the two buffered cubes. The logarithmic bound uses the existing change count and gives no positive density.
+
+- **Lean:** [`logTwo_all_cells`](../NormalityChecker/Phase105Cells.lean#L91) · [`logTwo_first_pair`](../NormalityChecker/Phase105Cells.lean#L106) · [`run_charge`](../NormalityChecker/Phase105Runs.lean#L52) · [`buffered_interior`](../NormalityChecker/Phase105Cells.lean#L40) · [`buffered_count`](../NormalityChecker/Phase105Cells.lean#L50) · [`change_admissible`](../NormalityChecker/Phase105Cells.lean#L70) · [`admissible_interior`](../NormalityChecker/Phase105Cells.lean#L79)
+- **Fully qualified:** `NormalityChecker.Phase105.logTwo_all_cells`, `NormalityChecker.Phase105.logTwo_first_pair`, `NormalityChecker.Phase105.run_charge`, `NormalityChecker.Phase105.buffered_interior`, `NormalityChecker.Phase105.buffered_count`, `NormalityChecker.Phase105.change_admissible`, `NormalityChecker.Phase105.admissible_interior`
+- **Proof:** [Expected.md](../notes/phase105/OwnerReplay/Expected.md)
+- **Asserts:** every prefix
+- **Phase:** Phase 105
+
+<a id="cc-101"></a>
+
+### CC-101 · Sparse transitions and uniform proper projections of the rays of π and ln 2
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For π and ln 2 with their least-unused signed BBP and Taylor rays, take any fixed nonempty finite selection and its true remainder. Along a subsequence of binary prefixes the joint law tends to product length on the components with last coordinate minus their sum modulo one if and only if internal change density tends to zero. The law has uniform proper projections and an explicit finite-word distribution.
+
+**Scope.** Paper proof using fixed finite compatibility. The equivalence also applies to arbitrary totals with the remainder recomputed. No assertion that the bad subsequence exists.
+
+- **Proof:** [README.md](../notes/phase105/Components/README.md)
+- **Asserts:** limit law
+- **Phase:** Phase 105
+- **External inputs:** Bailey, Borwein and Plouffe (1997), formula (1.2)
+- **Uses:** [SY-08](#sy-08)
+
+<a id="cc-102"></a>
+
+### CC-102 · Common-horizon tails, averaged splits and a buffered criterion
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+In either partition of π or ln 2, even for an arbitrary recomputed total, the simultaneous squared biases at a fixed nonzero integer frequency over the first K consecutive tails have limsup at most one. Averaging disjoint pairs with their true remainders gives the uniform fiber over the observed sum for continuous and box tests, uniformly in the total with N first and then K. Positive lower change density is equivalent to positive lower averaged buffered frequency for some fixed K.
+
+**Scope.** Paper proof. The finite Gram estimate is checked separately. For arbitrary totals the average need not select a pair with positive lower frequency. No lower bound on actual hits is assumed or derived.
+
+- **Proof:** [Gram.md](../notes/phase105/Components/Gram.md) · [Coverage.md](../notes/phase105/Arithmetic/Coverage.md)
+- **Asserts:** eventually, limit law
+- **Phase:** Phase 105
+- **Uses:** [SY-08](#sy-08)
+- **Related:** [CC-04](#cc-04) · [CC-100](#cc-100)
+
+<a id="cc-103"></a>
+
+### CC-103 · Growing families of signed BBP and Taylor rays
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+Use the least-prime partitions of π and ln 2. For at most four distinct rays with primes at most the square root of log N, every nonzero integer character vector of height at most 4 log N has binary average O(N to the power −2⁻⁵⁰). For K the integer part of (log N) to any fixed power strictly between zero and one half, outside O(N/(log N)ᴬ) starts for each fixed A > 0, every transition value gives buffered hits on at least K/65536 pairs among the first K.
+
+**Scope.** Paper proof, including the polynomial-height dyadic controls. The exceptional allowance need not resolve a sublinear power of N. This gives no count of transitions of the total.
+
+- **Proof:** [Growing.md](../notes/phase105/Components/Growing.md) · [SparseCoverage.md](../notes/phase105/Components/SparseCoverage.md)
+- **Asserts:** eventually, density one
+- **Phase:** Phase 105
+- **External inputs:** Bailey, Borwein and Plouffe (1997), formula (1.2) Prime number theorem in fixed arithmetic progressions, modulus 8
+- **Related:** [AC-04](#ac-04) · [CC-102](#cc-102)
+
+<a id="cc-104"></a>
+
+### CC-104 · Sparse dyadic changes on the original rays
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For either original partition of π or ln 2, any finite protection and prefix, integer m ≥ 1 and η > 0, positive dyadic weights differing from one by less than η/(1+i)ᵐ give a dyadic total in that prefix cylinder. Reduced heights are polynomial in i. Changes can be restricted to positive rays on a fixed sparse schedule. Every nonzero finite rational form remains binary normal.
+
+**Scope.** Paper proof. The target can be chosen near the true total. The construction uses its computability and does not bound running time. It preserves signs and support but changes the coefficient rule.
+
+- **Proof:** [Schedule.md](../notes/phase105/Arithmetic/Schedule.md) · [README.md](../notes/phase105/Components/README.md)
+- **Asserts:** limit law
+- **Phase:** Phase 105
+- **External inputs:** Bailey, Borwein and Plouffe (1997), formula (1.2)
+- **Related:** [SY-08](#sy-08)
+
+<a id="cc-105"></a>
+
+### CC-105 · The initialized logarithm grid and the cost of covering starts
+
+**Evidence:** Written proof · **Subject:** [π, log 2 and how slowly discrepancy can move](groups.md#pi-log2-discrepancy)
+
+For ln 2 and any finite ray model, certifying a fraction α > 0 of N shifts at fixed tolerance below one half by the absolute tail budget requires at least αN − O(√N log N) rays. For one incoming translation d/Q at a, L consecutive distances at most δ with 0 < δ < 1/3 are possible exactly when the distance of Q 2ᵃ ln 2 to the nearest integer is at most δQ 2 to the power 1−L.
+
+**Scope.** Paper proof. A free rational start differs from the actual initialization. The equivalence concerns consecutive near-integer suppression, and leaves sparse-grid misses and cancellation after circle reduction open.
+
+- **Proof:** [Initialized.md](../notes/phase105/Arithmetic/Initialized.md)
+- **Asserts:** every prefix, eventually
+- **Phase:** Phase 105
+- **External inputs:** Prime number theorem in Chebyshev form for the reset-window application
+- **Computation:** [initialized.py](../notes/phase105/Arithmetic/initialized.py)
+- **Related:** [CC-90](#cc-90)
+
 <a id="sy-08"></a>
 
 ### SY-08 · Jointly normal components of logarithms, pi and rational targets
@@ -12387,6 +12544,7 @@ There are explicit exact decompositions of ln 2 in binary and π in hexadecimal 
 - **External inputs:** Bailey, Borwein and Plouffe, Mathematics of Computation 66 (1997), formula (1.2).
 - **Computation:** [test_phase18_summation.py](../scripts/test_phase18_summation.py)
 - **Uses:** [SY-07](#sy-07) · [SY-09](#sy-09)
+- **Used by:** [CC-101](#cc-101) · [CC-102](#cc-102)
 - **Related:** [AC-04](#ac-04)
 
 <a id="sy-09"></a>
@@ -19600,7 +19758,7 @@ If A has both extreme exponents −w and w present for w > 0 and all positive od
 
 - **Proof:** [README.md](../notes/phase104/BranchValues/README.md)
 - **Phase:** Phase 104
-- **Used by:** [GF-748](#gf-748)
+- **Used by:** [GF-748](#gf-748) · [GF-753](#gf-753) · [GF-754](#gf-754)
 - **Related:** [GF-741](#gf-741)
 
 <a id="gf-748"></a>
@@ -19617,7 +19775,56 @@ For nonzero g over Q(√7) supported in an arithmetic progression of at most six
 - **Phase:** Phase 104
 - **Computation:** [check.py](../notes/phase104/BranchValues/check.py)
 - **Improves:** [GF-741](#gf-741)
+- **Improved by:** [GF-754](#gf-754)
 - **Uses:** [GF-747](#gf-747)
+
+<a id="gf-752"></a>
+
+### GF-752 · Residual signs at a two-term critical edge
+
+**Evidence:** Lean · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For the faces Z⁴ + vZ⁵ and Z⁴ + (−1)ʳvZ⁵ over a field of characteristic seven, at nonzero roots z and w of their logarithmic derivatives with v nonzero, both values equal z⁴/5 and cannot be negatives.
+
+**Scope.** Kernel-verified residual calculation. The passage to characteristic zero and the branch-value condition are separate.
+
+- **Lean:** [`width_six_first_edge_values`](../NormalityChecker/Phase105Edge.lean#L109) · [`two_term_value_at_critical`](../NormalityChecker/Phase105Edge.lean#L17) · [`two_term_critical_gap_sq_eq`](../NormalityChecker/Phase105Edge.lean#L37) · [`two_term_reciprocal_value_eq_neg_iff`](../NormalityChecker/Phase105Edge.lean#L70)
+- **Fully qualified:** `NormalityChecker.Phase105.width_six_first_edge_values`, `NormalityChecker.Phase105.two_term_value_at_critical`, `NormalityChecker.Phase105.two_term_critical_gap_sq_eq`, `NormalityChecker.Phase105.two_term_reciprocal_value_eq_neg_iff`
+- **Proof:** [Expected.md](../notes/phase105/OwnerReplay/Expected.md) · [README.md](../notes/phase105/Slopes/README.md)
+- **Phase:** Phase 105
+
+<a id="gf-753"></a>
+
+### GF-753 · Several outer slopes in the branch-value test
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For an integral conjugate-symmetric Laurent polynomial over ℚ(√7) at the ramified place reducing to lags ±4 with coefficients one, take a positive outer edge with exactly two active lags i < j, d = j−i, m = gcd(i,d), 7 not dividing ijd. If d/m is odd, (i rⱼ − j rᵢ)/m even for the coefficient valuations and every steeper face has only simple nonzero roots, some odd constant term is nonzero.
+
+**Scope.** Paper proof. Pairing of leading residues gives no converse. A steeper endpoint may be divisible by seven.
+
+- **Proof:** [README.md](../notes/phase105/Slopes/README.md)
+- **Phase:** Phase 105
+- **Computation:** [check.py](../notes/phase105/Slopes/check.py)
+- **Uses:** [GF-747](#gf-747)
+- **Related:** [GF-752](#gf-752)
+
+<a id="gf-754"></a>
+
+### GF-754 · Odd moments on seven progression positions
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+If the exponents of a nonzero Laurent polynomial g over ℚ(√7) lie in an arithmetic progression of at most seven positions, some positive odd power of g(Y) conjugate(g)(1/Y) has nonzero constant term.
+
+**Scope.** Paper proof with a finite certificate. The characteristic-zero conclusion gives no uniform moment cutoff, no general width-seven exclusion and no digit law.
+
+- **Proof:** [README.md](../notes/phase105/Slopes/README.md)
+- **Phase:** Phase 105
+- **Computation:** [check.py](../notes/phase105/Slopes/check.py)
+- **Improves:** [GF-748](#gf-748)
+- **Uses:** [GF-747](#gf-747)
+- **Related:** [GF-753](#gf-753)
 
 ## Counterexamples and impossibility results
 

@@ -6,7 +6,7 @@
 
 In each integer base the discrepancy gap for π and log 2 beats every constant multiple of (log N)²/N under the cited arithmetic inputs. This still permits discrepancy tending to one.
 
-48 registered results: Kernel-verified 8, Lean-supported paper proof 2, Paper proof 36, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+54 registered results: Kernel-verified 9, Lean-supported paper proof 2, Paper proof 41, Finite certificate 2. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-501"></a>
 
@@ -295,6 +295,54 @@ Positive lower binary transition density for ln 2 is equivalent to a fixed upper
 For ln 2, zero-tail mixed-quality algebraic rank is independent of x and error signs while the literal lowest-score set fails both rank tests. Multi-window binary/ternary overlap has positive measure across Θ(d) scales and the balanced Beta-slice test fails at all large even m.
 
 **Paper proof** · [Phase 91](../phases-3.md#phase-91) · [statement, scope and proofs](../id/cc-76-100.md#cc-99) · proof: [phase91/Logs](../../../notes/phase91/Logs/README.md), [reviews/phase91/G-review.md](../../../reviews/phase91/G-review.md), [reviews/phase91/G-recheck.md](../../../reviews/phase91/G-recheck.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md), [BF-23 Logarithms of rationals](../../benchmarks/progress.md#arithmetic-families-bf-01-)
+
+<a id="cc-100"></a>
+
+### CC-100 · Binary run charge and simultaneous five-bit observations of ln 2
+
+Every transition of ln 2 puts all exact splits in admissible five-bit cells together. Up to one fixed offset, there are at least floor(log base 34 of N) such starts below N, including for the first two Taylor rays.
+
+**Kernel-verified** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/cc-76-100.md#cc-100) · proof: [phase105/OwnerReplay/Expected.md](../../../notes/phase105/OwnerReplay/Expected.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="cc-101"></a>
+
+### CC-101 · Sparse transitions and uniform proper projections of the rays of π and ln 2
+
+Along any subsequence, vanishing binary change density is equivalent to the full split converging to independent uniform components with remainder equal to minus their sum. Every proper projection then has ordinary uniform word frequencies.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/cc-101-125.md#cc-101) · proof: [phase105/Components](../../../notes/phase105/Components/README.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="cc-102"></a>
+
+### CC-102 · Common-horizon tails, averaged splits and a buffered criterion
+
+For π and ln 2 a positive lower density of binary changes is equivalent to positive lower frequency in two buffered cubes averaged over some fixed number of ray pairs. The averaged test retains the total’s diagonal characters.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/cc-101-125.md#cc-102) · proof: [phase105/Components/Gram.md](../../../notes/phase105/Components/Gram.md), [phase105/Arithmetic/Coverage.md](../../../notes/phase105/Arithmetic/Coverage.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="cc-103"></a>
+
+### CC-103 · Growing families of signed BBP and Taylor rays
+
+For π and ln 2 one can average over a growing number of disjoint pairs because at most four rays enter each off-diagonal Gram error. The same power saving survives sparse changes that make the whole sum dyadic.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/cc-101-125.md#cc-103) · proof: [phase105/Components/Growing.md](../../../notes/phase105/Components/Growing.md), [phase105/Components/SparseCoverage.md](../../../notes/phase105/Components/SparseCoverage.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="cc-104"></a>
+
+### CC-104 · Sparse dyadic changes on the original rays
+
+Any finite prefix and initial rays of π or ln 2 can be kept while making the total dyadic. Only O(X/log X) of the first X weights change, by less than any prescribed inverse power, with logarithmic bit length.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/cc-101-125.md#cc-104) · proof: [phase105/Arithmetic/Schedule.md](../../../notes/phase105/Arithmetic/Schedule.md), [phase105/Components](../../../notes/phase105/Components/README.md) · benchmark: [BC-08 π](../../constants/bc-08.md), [BC-09 ln 2](../../constants/bc-09.md)
+
+<a id="cc-105"></a>
+
+### CC-105 · The initialized logarithm grid and the cost of covering starts
+
+Certifying a positive fraction of binary ln 2 shifts by the termwise tail budget requires linearly many rays. One rational change of the incoming state can suppress buffered hits past the first reset window.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/cc-101-125.md#cc-105) · proof: [phase105/Arithmetic/Initialized.md](../../../notes/phase105/Arithmetic/Initialized.md) · benchmark: [BC-09 ln 2](../../constants/bc-09.md)
 
 <a id="gf-322"></a>
 

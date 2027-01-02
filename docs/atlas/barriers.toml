@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 104"
+status_as_of = "Phase 105"
 category_count = 5
-record_count = 390
+record_count = 393
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -6275,3 +6275,51 @@ bypass_conditions = "Leave the six-position progression class and the proved sin
 evidence_level = "Paper proof"
 lean_scope = "The global branch condition is a written deduction with a separate finite sieve."
 sources = ["notes/phase104/BranchValues/README.md", "notes/phase104/BranchValues/check.py"]
+
+[[barrier]]
+id = "BA-391"
+name = "Sparse weight changes keep the growing tests but destroy transition density"
+category = "transfer_counterexample"
+registry_ids = ["CC-103", "CC-104"]
+expansion_ids = ["EA-01", "EA-04"]
+benchmarks = ["BC-08", "BC-09"]
+target_property = "Obtain positive lower binary transition density from constraints on a compatible decomposition."
+blocked_mechanism = "Use fixed joint normality, four-axis cancellation, sign preservation, small weight errors and finite prefix agreement."
+statement = "These conditions can all hold on the original logarithm or signed BBP support with a dyadic sum."
+witness_or_bound = "O(X/log X) changes of polynomial height among the first X rays suffice, with relative errors below any prescribed inverse power."
+bypass_conditions = "Exploit the initialized unit coefficients across rays or prove a joint lower bound sensitive to the actual sum."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase105/Components/Growing.md", "notes/phase105/Components/SparseCoverage.md", "notes/phase105/Arithmetic/Schedule.md", "notes/phase105/Components/README.md"]
+
+[[barrier]]
+id = "BA-392"
+name = "Moving tolerances obstruct a uniform lower rate below the exponent"
+category = "transfer_counterexample"
+registry_ids = ["GF-751"]
+expansion_ids = []
+benchmarks = []
+target_property = "Guarantee the natural-order lower log rate 2Nε² for every law satisfying the integer Fourier bound."
+blocked_mechanism = "Assume only a stretched exponential in the log frequency below the critical exponent."
+statement = "For ε = N⁻ᵃ with 0 < a < 1/2 and β below (1−2a)/(2−3a), every positive coefficient admits a law with lower limit zero after division by Nε²."
+witness_or_bound = "One probability per choice of parameters, using positive Fejér products on separated frequency ranges."
+bypass_conditions = "Use a stronger exponent or additional restrictions on the law. The upper-only rate is not excluded."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase105/Threshold/Opposition.md"]
+
+[[barrier]]
+id = "BA-393"
+name = "Global exchange excludes the seven-position lift"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-754"]
+expansion_ids = []
+benchmarks = []
+target_property = "Restore all odd cancellations in characteristic zero with one extra progression position."
+blocked_mechanism = "Lift compatible local trace coefficients to ℚ(√7) in actual width six."
+statement = "Even when residual signs pair, the global exchange identity rules out vanishing of all odd moments."
+witness_or_bound = "Four reductions survive. In the reciprocal exceptional case the exchange averages summed by residue would be three and two."
+bypass_conditions = "Go beyond seven consecutive progression positions or bypass odd cancellation."
+evidence_level = "Paper proof"
+lean_scope = "none (paper proof only)"
+sources = ["notes/phase105/Slopes/README.md"]

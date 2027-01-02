@@ -13,8 +13,8 @@ The fixed roster of [docs/benchmarks/classical-constants.toml](benchmarks/classi
 | [BC-05](constants/bc-05.md) | ∛2 | algebraic | open | open | open | open | open | barrier proved | 10 |
 | [BC-06](constants/bc-06.md) | Plastic number ρ | algebraic | open | open | open | open | open | barrier proved | 9 |
 | [BC-07](constants/bc-07.md) | √2 + √3 | algebraic | open | open | open | open | open | barrier proved | 8 |
-| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 65 |
-| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 160 |
+| [BC-08](constants/bc-08.md) | π | logarithmic and pi | open | open | open | open | open | barrier proved | 69 |
+| [BC-09](constants/bc-09.md) | ln 2 | logarithmic and pi | open | open | open | open | open | barrier proved | 166 |
 | [BC-10](constants/bc-10.md) | ln 3 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 22 |
 | [BC-11](constants/bc-11.md) | ln 10 | logarithmic and pi | open | open | open | open | open | no barrier recorded | 12 |
 | [BC-12](constants/bc-12.md) | π² | logarithmic and pi | open | open | open | open | open | barrier proved | 11 |

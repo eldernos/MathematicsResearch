@@ -346,4 +346,25 @@ Lean proves the four limits at one half from coefficient 13. On paper, one Fouri
 - [GF-747](id/gf-726-750.md#gf-747) · Negation symmetry of finite branch values from odd moment cancellation · *Paper proof* — For a complex Laurent polynomial with poles of the same positive order at zero and infinity, vanishing of every odd constant term forces the set of finite branch values to be symmetric under negation.
 - [GF-748](id/gf-726-750.md#gf-748) · Odd moments for six consecutive progression positions over Q(√7) · *Paper proof* — For any nonzero Laurent polynomial over Q(√7) on at most six consecutive progression positions, some odd power of its conjugate autocorrelation has nonzero constant term. A separate test excludes certain wider lifts.
 
+<a id="phase-105"></a>
+
+## Phase 105
+
+Sparse changes on the original rays of π and ln 2 can give a dyadic sum. Joint tests isolate a missing arithmetic estimate. Paper proofs give a moving Fourier exponent and exclude odd cancellation on seven progression positions over ℚ(√7).
+
+12 registered results first proved here:
+
+- [CC-100](id/cc-76-100.md#cc-100) · Binary run charge and simultaneous five-bit observations of ln 2 · *Kernel-verified* — Every transition of ln 2 puts all exact splits in admissible five-bit cells together. Up to one fixed offset, there are at least floor(log base 34 of N) such starts below N, including for the first two Taylor rays.
+- [CC-101](id/cc-101-125.md#cc-101) · Sparse transitions and uniform proper projections of the rays of π and ln 2 · *Paper proof* — Along any subsequence, vanishing binary change density is equivalent to the full split converging to independent uniform components with remainder equal to minus their sum. Every proper projection then has ordinary uniform word frequencies.
+- [CC-102](id/cc-101-125.md#cc-102) · Common-horizon tails, averaged splits and a buffered criterion · *Paper proof* — For π and ln 2 a positive lower density of binary changes is equivalent to positive lower frequency in two buffered cubes averaged over some fixed number of ray pairs. The averaged test retains the total’s diagonal characters.
+- [CC-103](id/cc-101-125.md#cc-103) · Growing families of signed BBP and Taylor rays · *Paper proof* — For π and ln 2 one can average over a growing number of disjoint pairs because at most four rays enter each off-diagonal Gram error. The same power saving survives sparse changes that make the whole sum dyadic.
+- [CC-104](id/cc-101-125.md#cc-104) · Sparse dyadic changes on the original rays · *Paper proof* — Any finite prefix and initial rays of π or ln 2 can be kept while making the total dyadic. Only O(X/log X) of the first X weights change, by less than any prescribed inverse power, with logarithmic bit length.
+- [CC-105](id/cc-101-125.md#cc-105) · The initialized logarithm grid and the cost of covering starts · *Paper proof* — Certifying a positive fraction of binary ln 2 shifts by the termwise tail budget requires linearly many rays. One rational change of the incoming state can suppress buffered hits past the first reset window.
+- [GF-749](id/gf-726-750.md#gf-749) · Restricted integral comparison with signed lower brackets · *Kernel-verified* — For products of nonnegative weights, single gap terms and single escape marks bound the error on restricting an integral to a good set. The lower brackets may be negative and the marked means may vanish.
+- [GF-750](id/gf-726-750.md#gf-750) · The first failing trial under moving Fourier thresholds · *Paper proof* — Any positive square-root Fourier coefficient suffices for shrinking tolerances with Nε²/log N tending to infinity. For ε = N⁻ᵃ the same rates hold above the exponent (1−2a)/(2−3a) and at equality for sufficiently large coefficients.
+- [GF-751](id/gf-751-775.md#gf-751) · Early failures below the moving exponent · *Paper proof* — For power tolerances a single law at each subcritical choice forces lower limit zero in natural order. At the critical exponent β, coefficients below 2 to the power 1−β can also fail to give the proposed lower rate.
+- [GF-752](id/gf-751-775.md#gf-752) · Residual signs at a two-term critical edge · *Kernel-verified* — Over a field of characteristic seven the two nonzero critical values on the first distinct width-six edge coincide after scaling. A general two-term calculation records when opposite signs can occur.
+- [GF-753](id/gf-751-775.md#gf-753) · Several outer slopes in the branch-value test · *Paper proof* — One exposed two-term edge can obstruct a lift even when later edges have different slopes. A parity test excludes opposite leading values when later faces have simple nonzero roots.
+- [GF-754](id/gf-751-775.md#gf-754) · Odd moments on seven progression positions · *Paper proof* — Any nonzero Laurent polynomial over ℚ(√7) on at most seven progression positions has an odd power of its conjugate autocorrelation with nonzero constant term. The tied case needs more than leading signs.
+
 Part 3 of 3 · [previous part](phases-2.md) · parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md)

@@ -249,7 +249,8 @@ def prime_grid():
                     "three-cut relaxed orbit")
         else:
             require(round_interval(lifted) == nearest(lifted[0])
-                    and all(distance(endpoint) > delta for endpoint in lifted),
+                    and (lifted[1] < nearest(lifted[0]) - delta
+                         or lifted[0] > nearest(lifted[0]) + delta),
                     "fourth-cut relaxed orbit")
     print("ln 2, M=4: 4 initialized cuts, 2 reset grids preserve residues; join fails")
     print("ln 2, Q=24: one rational start can stay within 3/32 for 3 consecutive cuts, never 4")

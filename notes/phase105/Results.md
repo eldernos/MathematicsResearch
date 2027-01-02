@@ -23,3 +23,12 @@ The obstruction persists under a stringent control. A dyadic total can keep any 
 | Branch test | All odd moments hypothetically vanish in characteristic zero | Compatible reductions alone cannot prove a global identity |
 
 Cross-model review and proof replay are not independent human peer review.
+
+## 2 January 2027 · After reconstruction
+
+* [Lean replay](OwnerReplay/README.md) covers finite bounds, the initialized logarithm pair on the larger cell union, the signed integral comparison and the first edge over a field of characteristic seven. The growing estimate, coefficient control and hit criterion remain paper results.
+* The [one-start calculation](Arithmetic/Initialized.md#the-join-and-one-rational-start) crosses the first join. It does not suppress a full three-window-length segment without an additional exponentially small distance. That test does not decide what happens on a sparse set of cuts.
+* The [Fourier law](Threshold/Sufficiency.md) covers all positive coefficients at exponent one half for shrinking schedules above the logarithm. At tolerance N⁻¹ᐟ⁴ the exponent boundary is 2/5. Below the boundary [one probability](Threshold/Opposition.md) can have lower limit zero. The exact coefficient at the boundary remains open.
+* [Seven progression positions](Slopes/README.md) are excluded over ℚ(√7). The exceptional tie reduces to a global comparison of exchange counts. At larger widths a selected two-term edge can suffice even if a steeper endpoint is divisible by seven.
+
+[Finite checks](Checks/README.md) · [Challenges](../../reviews/phase105/Challenge.md)

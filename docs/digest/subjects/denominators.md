@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-178 registered results: Kernel-verified 27, Lean-supported paper proof 6, Paper proof 145. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+181 registered results: Kernel-verified 28, Lean-supported paper proof 6, Paper proof 147. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1431,3 +1431,27 @@ For a complex Laurent polynomial with poles of the same positive order at zero a
 For any nonzero Laurent polynomial over Q(√7) on at most six consecutive progression positions, some odd power of its conjugate autocorrelation has nonzero constant term. A separate test excludes certain wider lifts.
 
 **Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-748) · proof: [phase104/BranchValues](../../../notes/phase104/BranchValues/README.md)
+
+<a id="gf-752"></a>
+
+### GF-752 · Residual signs at a two-term critical edge
+
+Over a field of characteristic seven the two nonzero critical values on the first distinct width-six edge coincide after scaling. A general two-term calculation records when opposite signs can occur.
+
+**Kernel-verified** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/gf-751-775.md#gf-752) · proof: [phase105/OwnerReplay/Expected.md](../../../notes/phase105/OwnerReplay/Expected.md), [phase105/Slopes](../../../notes/phase105/Slopes/README.md)
+
+<a id="gf-753"></a>
+
+### GF-753 · Several outer slopes in the branch-value test
+
+One exposed two-term edge can obstruct a lift even when later edges have different slopes. A parity test excludes opposite leading values when later faces have simple nonzero roots.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/gf-751-775.md#gf-753) · proof: [phase105/Slopes](../../../notes/phase105/Slopes/README.md)
+
+<a id="gf-754"></a>
+
+### GF-754 · Odd moments on seven progression positions
+
+Any nonzero Laurent polynomial over ℚ(√7) on at most seven progression positions has an odd power of its conjugate autocorrelation with nonzero constant term. The tied case needs more than leading signs.
+
+**Paper proof** · [Phase 105](../phases-3.md#phase-105) · [statement, scope and proofs](../id/gf-751-775.md#gf-754) · proof: [phase105/Slopes](../../../notes/phase105/Slopes/README.md)

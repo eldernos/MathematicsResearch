@@ -13980,3 +13980,100 @@ input_sources = []
 computation = ["notes/phase104/BranchValues/check.py"]
 improves = ["GF-741"]
 depends_on = ["GF-747"]
+
+[[result]]
+id = "GF-749"
+title = "Restricted integral comparison with signed lower brackets"
+blurb = "For products of nonnegative weights, single gap terms and single escape marks bound the error on restricting an integral to a good set. The lower brackets may be negative and the marked means may vanish."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = []
+status = "lean"
+statement = "Given a finite family of nonnegative weights with upper bounds and gap bounds, the upper product minus the actual product lies between zero and the sum of single-gap products. With a covering mark outside a measurable set, integrability and a two-sided approximation inside, the integral comparison charges only these gaps and single marked products."
+scope = "Kernel-verified inequalities. No Fourier decay, bracket construction or moving discrepancy law is discharged by these inequalities alone."
+lean = ["NormalityChecker.Phase105.restricted_integral_comparison", "NormalityChecker.Phase105.signed_bracket_prod", "NormalityChecker.Phase105.prod_le_marked_sum", "NormalityChecker.Phase105.restricted_prod_integral_bounds", "NormalityChecker.Phase105.measureReal_compl_le_mark_sum"]
+proof = ["notes/phase105/OwnerReplay/Expected.md", "notes/phase105/Threshold/Audit.md"]
+inputs = []
+input_sources = []
+related = ["GF-745"]
+
+[[result]]
+id = "GF-750"
+title = "The first failing trial under moving Fourier thresholds"
+blurb = "Any positive square-root Fourier coefficient suffices for shrinking tolerances with Nε²/log N tending to infinity. For ε = N⁻ᵃ the same rates hold above the exponent (1−2a)/(2−3a) and at equality for sufficiently large coefficients."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "For a circle probability with eventual integer Fourier bound C exp(−c(log H)ᵝ), 0 < β ≤ 1/2, one event of full measure per prescribed countable collection of injective lists works for all positive ε tending to zero with S = Nε², S/log N tending to infinity and limsup S^(1−2β) ε^β below c/Aᵦ as defined in the proof. For star and extreme discrepancy the instantaneous and frozen log indices are asymptotic to 2S, the moving log index to twice its future infimum."
+scope = "Paper proof. At ε = N⁻ᵃ the exponent boundary is (1−2a)/(2−3a) for 0 < a < 1/2. The sufficient coefficient precedes every rate slack. No application to a point mass or claim of optimality at the boundary."
+proof = ["notes/phase105/Threshold/Sufficiency.md", "notes/phase105/Threshold/Audit.md"]
+inputs = []
+input_sources = []
+improves = ["GF-744"]
+related = ["GF-745", "GF-749"]
+
+[[result]]
+id = "GF-751"
+title = "Early failures below the moving exponent"
+blurb = "For power tolerances a single law at each subcritical choice forces lower limit zero in natural order. At the critical exponent β, coefficients below 2 to the power 1−β can also fail to give the proposed lower rate."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["infinitely-often", "almost-every"]
+status = "paper"
+statement = "For ε = N⁻ᵃ with 0 < a < 1/2 set β* = (1−2a)/(2−3a). At every 0 < β < β* and c > 0 a probability with Fourier bound exp(−c(log H)ᵝ) gives liminf log J/(Nε²) = 0 almost surely. At β = β* and 0 < c < 2^(1−β) a law gives that lower limit at most c^(1/(1−β)). Each law works for all six natural-order indices."
+scope = "Paper proof by separated products of nonnegative densities. No upper-only obstruction, arbitrary-list failure or claim about equality in the coefficient floor."
+proof = ["notes/phase105/Threshold/Opposition.md"]
+inputs = []
+input_sources = []
+related = ["GF-689", "GF-750"]
+
+[[result]]
+id = "GF-752"
+title = "Residual signs at a two-term critical edge"
+blurb = "Over a field of characteristic seven the two nonzero critical values on the first distinct width-six edge coincide after scaling. A general two-term calculation records when opposite signs can occur."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "lean"
+statement = "For the faces Z⁴ + vZ⁵ and Z⁴ + (−1)ʳvZ⁵ over a field of characteristic seven, at nonzero roots z and w of their logarithmic derivatives with v nonzero, both values equal z⁴/5 and cannot be negatives."
+scope = "Kernel-verified residual calculation. The passage to characteristic zero and the branch-value condition are separate."
+lean = ["NormalityChecker.Phase105.width_six_first_edge_values", "NormalityChecker.Phase105.two_term_value_at_critical", "NormalityChecker.Phase105.two_term_critical_gap_sq_eq", "NormalityChecker.Phase105.two_term_reciprocal_value_eq_neg_iff"]
+proof = ["notes/phase105/OwnerReplay/Expected.md", "notes/phase105/Slopes/README.md"]
+inputs = []
+input_sources = []
+
+[[result]]
+id = "GF-753"
+title = "Several outer slopes in the branch-value test"
+blurb = "One exposed two-term edge can obstruct a lift even when later edges have different slopes. A parity test excludes opposite leading values when later faces have simple nonzero roots."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "paper"
+statement = "For an integral conjugate-symmetric Laurent polynomial over ℚ(√7) at the ramified place reducing to lags ±4 with coefficients one, take a positive outer edge with exactly two active lags i < j, d = j−i, m = gcd(i,d), 7 not dividing ijd. If d/m is odd, (i rⱼ − j rᵢ)/m even for the coefficient valuations and every steeper face has only simple nonzero roots, some odd constant term is nonzero."
+scope = "Paper proof. Pairing of leading residues gives no converse. A steeper endpoint may be divisible by seven."
+proof = ["notes/phase105/Slopes/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase105/Slopes/check.py"]
+depends_on = ["GF-747"]
+related = ["GF-752"]
+
+[[result]]
+id = "GF-754"
+title = "Odd moments on seven progression positions"
+blurb = "Any nonzero Laurent polynomial over ℚ(√7) on at most seven progression positions has an odd power of its conjugate autocorrelation with nonzero constant term. The tied case needs more than leading signs."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "paper"
+statement = "If the exponents of a nonzero Laurent polynomial g over ℚ(√7) lie in an arithmetic progression of at most seven positions, some positive odd power of g(Y) conjugate(g)(1/Y) has nonzero constant term."
+scope = "Paper proof with a finite certificate. The characteristic-zero conclusion gives no uniform moment cutoff, no general width-seven exclusion and no digit law."
+proof = ["notes/phase105/Slopes/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase105/Slopes/check.py"]
+improves = ["GF-748"]
+depends_on = ["GF-747"]
+related = ["GF-753"]
