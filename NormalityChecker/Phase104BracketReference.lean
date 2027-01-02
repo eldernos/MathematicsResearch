@@ -426,5 +426,22 @@ theorem tree_reference (n h : ℕ) (v θ : ℝ) (hn : 100 ≤ n) (hv : v ≤ 1/3
   rw [← tree_flags, sub_le_iff_le_add]
   exact ⟨lower, upper⟩
 
+/-- The upper reference works for any starting level up to the terminal
+grid and any flag schedule, including the covering schedule. -/
+theorem tree_upper_reference (n a h D : ℕ) (v θ : ℝ)
+    (ha : 1 ≤ a) (ha' : a ≤ terminal (n+2)) (hv : v ≤ 1) (hθ : 0 ≤ θ) :
+    tree n a h D v θ .upper (mass θ) ≤
+      binMass n h (pPlus n v θ) + weightedFlags n a h D v θ := by
+  have hm := cut_consistent hv hθ
+  let L := terminal (n+2)
+  have high := root_forecast _ hm θ n a h L true ha ha'
+  simp only [forecast, ↓reduceIte, hits] at high
+  rw [uniform_binomial n h (possible (cut v θ L))] at high
+  have upper := sum_le_sum (s := univ) fun (x : Row n a) _ =>
+    (node_reference _ hm θ h D (L-a) ha x (rootBox x) (fun _ => ⟨ha, fun _ => rfl⟩)).2
+  rw [sum_add_distrib, high] at upper
+  rw [← tree_flags]
+  exact upper
+
 end NormalityChecker.Phase104
 end
