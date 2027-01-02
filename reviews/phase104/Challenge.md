@@ -25,6 +25,8 @@ See the [finite controls](../../notes/phase104/Checks/README.md). A successful n
 
 The first source readback at b009a0c9c94f7a3c07b27520e3e92746ae53b41a accepted the actual forcing and separated pair types but identified the missing covering chain and project registration. The [full law](../../NormalityChecker/Phase104Law.lean) at 725640ae157d2b9c6ba28d3d9e21165f866bfc6c received a fresh source reading. It found no residual analytic premise or change of sampling coordinate. Both readings preceded unit integration and neither claimed a kernel audit. The [proof map](../../notes/phase104/Brackets/README.md) locates the separate estimates. In particular the two discarded sites, sign of the reflected shift, cap on refinements and exact constant term of the filtered hat all enter before the probability bound.
 
+The consumer readback flagged an overly broad description of GF-729 in the registry draft. Only the tolerance-one-half clause on the real line is formalized here. The circle identification is written. The final comparisons include the complex character in turns, and the owner guide defines pair separation explicitly.
+
 The original Phase 102 transfers still require their two hypotheses. The new declarations derive both of them at coefficient 13. No coefficient improvement or shrinking theorem enters those derivations. The [owner consumer](../../notes/phase104/OwnerReplay/README.md) compares the declarations with explicit types. A rejected change in a type need not refute the altered assertion.
 
 ## Quadratic field

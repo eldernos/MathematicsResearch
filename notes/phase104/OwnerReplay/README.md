@@ -108,7 +108,8 @@ for H-01 through H-81, including steering and Schanuel premises.
 The roster covers **117 headlines and four controls**, or 121 declarations
 and 120 distinct propositions. It includes 130 shared definition and
 equation checks. H-82 through H-105 added 24 headlines and 35 shared
-checks. H-106 through H-117 add 12 headlines and nine shared checks.
+checks. H-106 through H-117 add 12 headlines and ten shared checks,
+including the explicit complex character in turns.
 The earlier 67 mutations in 63 groups, 18 bracket mutations and 16 law
 mutations give 101 mutations in 97 groups when requested.
 
