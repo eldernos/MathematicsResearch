@@ -1,3 +1,4 @@
+import NormalityChecker.Phase104Law
 import NormalityChecker.Phase104Upper
 import NormalityChecker.Phase103FlagOrbit
 import NormalityChecker.Phase103FlagVariance
@@ -1350,6 +1351,171 @@ replay "H-105" NormalityChecker.Phase104.upper_input :
     ∀ L : ℕ → ℕ, (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) → UpperInput μ L
 
 end Brackets
+
+section Law
+universe uFlag
+open Phase103 Phase104 Phase102Transfer Finset
+open scoped Classical
+
+compare_definition "persistent-extreme-trial-index" :
+  persistentExtremeTrialIndex = fun L x N ε =>
+    persistentTrialIndex (fun M b => radixDiscrepancy b x M) L N ε
+
+compare_definition "extreme-trial-index" :
+  extremeTrialIndex = fun L x N ε =>
+    trialIndex (fun M b => radixDiscrepancy b x M) L N ε
+
+compare_definition "persistent-star-trial-index" :
+  persistentStarTrialIndex = fun L x N ε =>
+    persistentTrialIndex (fun M b => starDiscrepancy b x M) L N ε
+
+compare_definition "star-trial-index" :
+  starTrialIndex = fun L x N ε =>
+    trialIndex (fun M b => starDiscrepancy b x M) L N ε
+
+compare_definition "persistent-extreme-base-range" :
+  persistentExtremeBaseRange = fun x N ε =>
+    persistentBaseRange (fun M b => radixDiscrepancy b x M) N ε
+
+compare_definition "extreme-base-range" :
+  extremeBaseRange = fun x N ε =>
+    baseRange (fun M b => radixDiscrepancy b x M) N ε
+
+compare_definition "persistent-star-base-range" :
+  persistentStarBaseRange = fun x N ε =>
+    persistentBaseRange (fun M b => starDiscrepancy b x M) N ε
+
+compare_definition "star-base-range" :
+  starBaseRange = fun x N ε =>
+    baseRange (fun M b => starDiscrepancy b x M) N ε
+
+compare_proof "shifted-cover-count" :
+  ∀ (n b R : ℕ) (x o v : ℝ),
+    countHits v (fun i : Fin n => (b : ℝ) ^ (i.val + 2) * ((R : ℝ) * x) - o) =
+      (univ.filter fun i : Fin n =>
+        Int.fract ((b : ℝ) ^ (i.val + 2) * ((R : ℝ) * x) - o) ∈ Set.Ico 0 v).card
+:= by
+  intro n b R x o v
+  unfold countHits
+  apply congrArg Finset.card
+  apply Finset.filter_congr
+  intro i _
+  rfl
+
+replay "H-106" NormalityChecker.Phase104.covering_mass :
+  ∃ A : ℝ, 0 < A ∧ ∀ n : ℕ, 100 ≤ n → ∀ v : ℝ, 0 < v → v < 1 →
+    ∃ θ : ℝ, represents (n+2) v θ ∧
+      2 * tree n 7 (covering n v) 100 v θ .upper (mass θ) + leak (n+2) ≤
+        A * Real.exp (-(((n : ℝ)+2) * bernoulliRateI (1/2)))
+
+replay "H-107" NormalityChecker.Phase104.cover_orbit :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (C H : ℝ), Decay13 μ C H →
+    ∀ᶠ n : ℕ in atTop, ∀ b : ℕ, Real.exp (6/25 * ((n : ℝ)+2)) ≤ b →
+      ∀ (h : ℕ) (v θ o : ℝ) (R : ℕ), 0 < R →
+        Integrable (fun x => tree n 7 h 100 v θ .upper (boxValue (θ+o) b (R*x))) μ ∧
+        (∫ x, tree n 7 h 100 v θ .upper (boxValue (θ+o) b (R*x)) ∂μ) ≤
+          2 * tree n 7 h 100 v θ .upper (mass θ)
+
+replay "H-108" NormalityChecker.Phase104.measure_radixDiscrepancy_gt_half_of_covering :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] {n b R : ℕ} {A : ℝ}, 100 ≤ n → 0 ≤ A →
+    (∀ o v : ℝ, 0 < v → v < 1 →
+      μ {x | covering n v ≤ countHits v
+        (fun i : Fin n => (b : ℝ) ^ (i.val + 2) * ((R : ℝ) * x) - o)} ≤ ENNReal.ofReal A) →
+    μ {x | 1/2 < radixDiscrepancy b ((R : ℝ) * x) (n+2)} ≤
+      ENNReal.ofReal ((2 * ((n : ℝ)+2))^2 * A)
+
+replay "H-109" NormalityChecker.Phase104.large_base :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (C H : ℝ), Decay13 μ C H →
+    ∃ A : ℝ, 0 < A ∧ ∀ᶠ m : ℕ in atTop, ∀ b R : ℕ,
+      Real.exp (6/25 * (m : ℝ)) ≤ b → 0 < R →
+      μ {x | 1/2 < radixDiscrepancy b ((R : ℝ) * x) m} ≤
+        ENNReal.ofReal (A * (m : ℝ)^2 * Real.exp (-((m : ℝ) * bernoulliRateI (1/2))))
+
+replay "H-110" NormalityChecker.Phase104.progression_failure :
+  ∀ {N b d k : ℕ} {x : ℝ}, 1 ≤ d → 1 ≤ k → d * k ≤ N → 1/2 < radixDiscrepancy b x N →
+    ∃ r ≤ N, ∃ m ≤ N, k ≤ m ∧ m ≤ 2*k ∧
+      1/2 < radixDiscrepancy (b^d) ((b : ℝ)^r * x) m
+
+replay "H-111" NormalityChecker.Phase104.split_parameters :
+  ∀ M : ℕ, ∀ᶠ N : ℕ in atTop, ∀ b : ℕ, 2 ≤ b → (b : ℝ) < Real.exp (6/25 * (N : ℝ)) →
+    ∃ d k : ℕ, 1 ≤ d ∧ 1 ≤ k ∧ d*k ≤ N ∧ M ≤ k ∧
+      ∀ m : ℕ, k ≤ m → m ≤ 2*k →
+        Real.exp (6/25 * (m : ℝ)) ≤ ((b^d : ℕ) : ℝ) ∧
+        Real.exp (-((m : ℝ) * bernoulliRateI (1/2))) ≤
+          1 / ((N : ℝ)^10 * (b : ℝ)^(101/100 : ℝ))
+
+replay "H-112" NormalityChecker.Phase104.lowerInput_of_perBase :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (L : ℕ → ℕ),
+    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) →
+    (∀ j : ℕ, 1 ≤ j → 2 ≤ L j) →
+    ∀ A : ℝ, 0 ≤ A →
+    (∀ᶠ N : ℕ in atTop, ∀ b : ℕ, 2 ≤ b → μ {x | 1/2 < radixDiscrepancy b x N} ≤
+      ENNReal.ofReal (A * ((N : ℝ)^2 * Real.exp (-((N : ℝ) * bernoulliRateI (1/2))) +
+        1 / ((N : ℝ)^6 * (b : ℝ)^(101/100 : ℝ))))) → LowerInput μ L
+
+replay "H-113" NormalityChecker.Phase104.lower_of_large :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (L : ℕ → ℕ),
+    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) →
+    (∀ j : ℕ, 1 ≤ j → 2 ≤ L j) →
+    ∀ A : ℝ, 0 < A →
+    (∀ᶠ m : ℕ in atTop, ∀ b R : ℕ, Real.exp (6/25 * (m : ℝ)) ≤ b → 0 < R →
+      μ {x | 1/2 < radixDiscrepancy b ((R : ℝ) * x) m} ≤
+        ENNReal.ofReal (A * (m : ℝ)^2 * Real.exp (-((m : ℝ) * bernoulliRateI (1/2))))) →
+    LowerInput μ L
+
+replay "H-114" NormalityChecker.Phase104.lower_input :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (C H : ℝ), Decay13 μ C H → ∀ L : ℕ → ℕ,
+    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) →
+    (∀ j : ℕ, 1 ≤ j → 2 ≤ L j) →
+    ∀ q : ℚ, 0 < (q : ℝ) → (q : ℝ) < bernoulliRateI (1/2) →
+      ∃ W : ℕ → ℝ≥0∞, (∑' N, W N) ≠ ⊤ ∧ ∀ N : ℕ,
+        μ {x | ∃ j : ℕ, 1 ≤ j ∧ j ≤ ⌊Real.exp ((q : ℝ) * N)⌋₊ ∧
+          1/2 < radixDiscrepancy (L j) x N} ≤ W N
+
+replay "H-115" NormalityChecker.Phase104.four_limits :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (C H : ℝ), Decay13 μ C H → ∀ L : ℕ → ℕ,
+    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) →
+    (∀ j : ℕ, 1 ≤ j → 2 ≤ L j) →
+    ∀ᵐ x ∂μ,
+      Tendsto (scaledLogRange (fun N => persistentExtremeTrialIndex L x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => extremeTrialIndex L x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => persistentStarTrialIndex L x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => starTrialIndex L x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal))
+
+replay "H-116" NormalityChecker.Phase104.countable_four_limits.{uFlag} :
+  ∀ {ι : Type uFlag} [Countable ι] (μ : Measure ℝ) [IsProbabilityMeasure μ] (C H : ℝ), 0 ≤ C →
+    (∀ k : ℤ, H ≤ |(k : ℝ)| →
+      ‖Phase94Fourier.fourierCoeff μ k‖ ≤ C * Real.exp (-13 * Real.sqrt (Real.log |(k : ℝ)|))) →
+    ∀ L : ι → ℕ → ℕ,
+    (∀ a i j, 1 ≤ i → 1 ≤ j → L a i = L a j → i = j) →
+    (∀ a j, 1 ≤ j → 2 ≤ L a j) →
+    ∀ᵐ x ∂μ, ∀ a,
+      Tendsto (scaledLogRange (fun N => persistentExtremeTrialIndex (L a) x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => extremeTrialIndex (L a) x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => persistentStarTrialIndex (L a) x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => starTrialIndex (L a) x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal))
+
+replay "H-117" NormalityChecker.Phase104.natural_four_limits :
+  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (C H : ℝ), Decay13 μ C H →
+    ∀ᵐ x ∂μ,
+      Tendsto (scaledLogRange (fun N => persistentExtremeBaseRange x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => extremeBaseRange x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => persistentStarBaseRange x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal)) ∧
+      Tendsto (scaledLogRange (fun N => starBaseRange x N (1/2)))
+        atTop (𝓝 (bernoulliRateI (1/2) : EReal))
+
+end Law
 
 /-! Earlier end-to-end control. The two effective onsets are part of the type. -/
 open Phase92Field Phase90Guard Phase91Field Phase89Joint SimpleNormalityKernel

@@ -1,30 +1,55 @@
 # Phase 104 owner replay
 
-At tolerance **1/2**, the [forcing theorem H-103](../../../NormalityChecker/Phase104Forcing.lean)
-and [upper summability theorem H-105](../../../NormalityChecker/Phase104Upper.lean)
-start with a probability measure μ on ℝ. For some real C ≥ 0 and H, require
+**Four limits at tolerance 1/2.** Let μ be a probability measure on ℝ.
+For some real C ≥ 0 and H, require
 |μ̂(k)| ≤ C exp(−13√log |k|) for every integer k with |k| ≥ H.
 Let I be the infimum of the Bernoulli relative entropy D(p+1/2 ‖ p) for
 0 < p < 1/2.
 
-* One minimizing p in [5/16,1/3] works for every such μ. Write N = n+2,
+Fix a countable family of lists L before sampling x. Each L takes distinct
+integer values ≥ 2 on positive indices. At trial j ≥ 1 use b = L(j) and
+the fractional parts of bⁱx for 0 ≤ i < N. Extreme discrepancy takes the
+supremum of the absolute difference between frequency and length over
+half-open intervals in [0,1). Star discrepancy restricts the left endpoint
+to zero. A trial fails if discrepancy exceeds 1/2. In the persistent test
+a failure at any length M ≥ N suffices. Write J(N) for the first failing
+trial, or infinity if all pass.
+
+For μ-almost every x, **log J(N)/N tends to I** for both discrepancies,
+ordinary and persistent, simultaneously for every list in the family.
+In natural order L(j) = j+1 the same four limits hold for the last
+consecutive passing base, starting with endpoint 1 if base 2 fails.
+See [H-115 through H-117](../../../NormalityChecker/Phase104Law.lean).
+
+## The two summability inputs
+
+* [H-103](../../../NormalityChecker/Phase104Forcing.lean) supplies one
+  minimizing p in [5/16,1/3] for every such μ. Write N = n+2,
   h = ⌊N(p+1/2)⌋ + 1 and a = Pr(Bin(n,p) ≥ h). Let E_b be the event
   that at least h of the fractional parts of bⁱx, for 2 ≤ i < N, lie in
   [0,p). For all sufficiently large n, every integer b ≥ ⌈exp(N/2)⌉
   satisfies a(1−N⁻⁸) ≤ μ(E_b) ≤ a(1+N⁻⁸). For each separated pair,
   μ(E_b ∩ E_c) ≤ a²(1+N⁻⁸). Both rows use the same x.
-* For any list of natural numbers injective on positive indices and any
-  rational q > I, sum over N the probability that **all** trials from
-  1 through ⌈exp(qN)⌉ have star discrepancy ≤ 1/2. That sum is finite.
-  This is the upper input of the [conditional transfers](../../../NormalityChecker/Phase102Transfer.lean).
-  The lower input concerns extreme discrepancy and a floor prefix.
+* For any list injective on positive indices and rational q > I,
+  [H-105](../../../NormalityChecker/Phase104Upper.lean) sums over N the
+  probability that **all** trials from 1 through ⌈exp(qN)⌉ have star
+  discrepancy ≤ 1/2. That sum is finite.
+* [H-114](../../../NormalityChecker/Phase104Law.lean) also requires
+  L(j) ≥ 2 for j ≥ 1. For every rational 0 < q < I, a summable majorant
+  bounds the probability of **some** strict extreme failure through
+  ⌊exp(qN)⌋ for every N. The [large-base bound](../../../NormalityChecker/Phase104Large.lean)
+  includes all positive integer multipliers of x, which lets the
+  [progression argument](../../../NormalityChecker/Phase104AllBases.lean)
+  cover smaller bases.
 
 The [expectation and proof map](Expected.md) distinguishes the mathematical
 targets from the precise Lean statements. The [consumer](OwnerReplay.lean)
 checks entire theorem types and the [manifest](manifest.json) states each
-claim's assumptions and scope. H-54 through H-56 retain their original
-premises. An upper summability estimate alone gives no four-limit law.
-The fixed-tolerance comparison gives no uniform onset for shrinking tolerances.
+claim's assumptions and scope. The [conditional transfers H-54 through
+H-56](../../../NormalityChecker/Phase102Transfer.lean) retain their original
+premises. H-104, H-108, H-112 and H-113 also retain their input bounds.
+The fixed-tolerance law gives no uniform onset for shrinking tolerances
+and makes no claim that 13 is optimal.
 
 ## Run from a clean proof commit
 
@@ -77,25 +102,28 @@ C-01 and X-01 through X-03. A conditional label preserves an input that
 the displayed implication assumes. See the [earlier scope map](../../phase103/OwnerReplay/README.md)
 for H-01 through H-81, including steering and Schanuel premises.
 
-H-82 through H-105 add 24 theorem comparisons and 35 comparisons of
-definitions and recursion equations to the preceding 81 headlines, four
-controls and 85 shared checks. Through H-105 the roster therefore covers
-109 declarations and 108 distinct propositions. The earlier 67 mutations
-in 63 groups and the 18 bracket mutations below give 85 mutations in 81
-groups. These counts specify the scope through the upper input. Check
-the report for all additions and whether the fixture run was requested.
+The roster covers **117 headlines and four controls**, or 121 declarations
+and 120 distinct propositions. It includes 129 shared definition and
+equation checks. H-82 through H-105 added 24 headlines and 35 shared
+checks. H-106 through H-117 add 12 headlines and nine shared checks.
+The earlier 67 mutations in 63 groups, 18 bracket mutations and 16 law
+mutations give 101 mutations in 97 groups when requested.
 
-| Interface | Changes tested in the bracket fixtures |
+| Interface | Changes tested in the bracket and law fixtures |
 | --- | --- |
 | Stopped paths | Replace a frozen hat, exclude the last prefix time, shift the original count, change the terminal binomial threshold. |
 | Noise and Fourier coefficients | Omit normalization, alter the bandwidth, add the paired frequency instead of subtracting it, drop the hat zero-mode norm. |
 | Error accounting | Compare leakage to a single tail, charge leakage inside each leaf, charge only one row in a pair, use an absolute pair error. |
 | Shared experiment | Drop the power shift, remove the decay prefactor, take two independent integrals. |
 | Counts and transfer | Round at the retained horizon, admit equality as failure, substitute the lower input for the upper one. |
+| Covering | Drop leakage, rotate x before multiplication, start at power one, change the large-base cutoff, allow a zero multiplier. |
+| Progressions and lower prefix | Omit the initial multiplier, reverse the minimum block length, use a ceiling. |
+| Lists and limits | Drop injectivity or countability, allow base one, assume lower summability, move the family member outside the almost-everywhere quantifier, change 13 to 12, interchange persistence or endpoint conventions. |
 
-Each bracket mutation must produce exactly one type mismatch at reflexivity
-in its own command interval. See `negative-brackets.lean` and
-`negative-brackets.log` in the output directory. Syntax errors, timeouts and
-unrelated failures do not count. A changed statement can be mathematically
+Each bracket or law mutation must produce exactly one type mismatch at
+reflexivity in its own command interval. See `negative-brackets.lean`,
+`negative-law.lean` and their corresponding logs in the output directory.
+Syntax errors, timeouts and unrelated failures do not count.
+A changed statement can be mathematically
 true and still differ from the required proposition. Automated checks and
 cross-model review do not constitute independent human peer review.

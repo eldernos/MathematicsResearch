@@ -112,3 +112,82 @@ summable majorant at every N for some strict extreme failure through the
 floor prefix for each rational 0 < q < I. Neither the change of test nor
 the quantifiers follow by reversing an upper bound. All checks in H-82
 through H-105 concern the fixed half-tolerance argument or its ingredients.
+
+## Expectations for the full law, recorded before reading Phase104Law
+
+From the [earlier lower argument](../../phase102/Lower/README.md), the
+[progression estimates](../../phase103/Thresholds/README.md) and
+[conditional transfer](../../../NormalityChecker/Phase102Transfer.lean),
+I expect the following at coefficient 13 with the same μ, C and Fourier
+onset as H-105.
+
+* A strict extreme failure yields excess mass on a circular interval,
+  possibly after taking a complement. Round outwards on the 1/N grid.
+  Dropping powers 0 and 1 leaves a count at least ⌈N(v+1/2)−4⌉ on a
+  rotated arc of length v. Expect a polynomial times exp(−NI) bound for
+  large bases, uniform in the base. A relative error at a tiny arc's
+  own binomial probability would need a separate justification.
+* Smaller bases require control on progressions. The point at position i
+  is the fractional part of b^(a+di)x for start a and step d ≥ 1.
+  Use the original measure. The total small-base cost should be summable.
+  For each rational 0 < q < I the union over trials 1 through ⌊exp(qN)⌋
+  should have a summable majorant for every N, including initial N.
+* Fix L before sampling, injective for j ≥ 1 with L(j) ≥ 2 there.
+  Expect the two summability hypotheses of H-55 to be discharged.
+  On one μ-full set, log J(N)/N tends to I for the instantaneous and
+  persistent versions of both extreme and star tests. J counts trials
+  from one. Equality passes, persistence tests every M ≥ N, and an
+  empty failure set gives infinity. For a fixed countable family the
+  universal quantifier over its members belongs inside the almost-everywhere
+  statement. In natural order j ↦ j+1 the four limits concern the last
+  contiguous passing base, with endpoint 1 if base 2 fails.
+
+## How the formal proof supplies the lower input
+
+* [H-106](../../../NormalityChecker/Phase104CoverMass.lean) gives one
+  A > 0 before n ≥ 100 and 0 < v < 1. For some valid θ, twice the
+  level-7 upper mass plus one leakage term costs at most A exp(−NI).
+  [H-107](../../../NormalityChecker/Phase104CoverOrbit.lean) bounds the
+  integral by twice the mass uniformly for large N, b ≥ exp(6N/25) and
+  every positive integer multiplier R. The box translation is θ+o.
+  Each hit tests the fractional part of b^(i+2)(Rx)−o in [0,v).
+  Subtracting o from x before multiplying would rotate different
+  coordinates by different amounts.
+* [H-108](../../../NormalityChecker/Phase104CoverGrid.lean) assumes a
+  bound for every arc. The proof uses mesh 1/(2N), refining the expected
+  1/N mesh. Its union costs at most (2N)² times the bound. The inherited
+  covering threshold still loses four. [H-109](../../../NormalityChecker/Phase104Large.lean)
+  absorbs the factor four into a new A. For all sufficiently large m,
+  all b ≥ exp(6m/25) and all R ≥ 1, the probability of strict extreme
+  failure at Rx is at most A m² exp(−mI). The lower argument uses a
+  different base cutoff from H-103.
+* [H-110](../../../NormalityChecker/Phase104Progression.lean) turns a
+  strict failure into one at base bᵈ and point bʳx for some r,m ≤ N,
+  k ≤ m ≤ 2k, given d,k ≥ 1 and dk ≤ N. For b ≥ 2 below the cutoff,
+  [H-111](../../../NormalityChecker/Phase104Split.lean) chooses d,k with
+  k beyond any fixed onset. Every such m has bᵈ ≥ exp(6m/25) and
+  exp(−mI) ≤ N⁻¹⁰ b^(−101/100). In H-109 use R = bʳ. The factor m²
+  costs at most N² and there are at most (N+1)² choices of r,m.
+* [H-112](../../../NormalityChecker/Phase104LowerSum.lean) assumes a
+  uniform eventual bound by a constant times N² exp(−NI) + N⁻⁶ b^(−101/100).
+  In the floor prefix the first term pays at most exp(qN) trials.
+  Injectivity lets the second sum over bases once each. [H-113](../../../NormalityChecker/Phase104AllBases.lean)
+  reduces this argument to the large-base premise. [H-114](../../../NormalityChecker/Phase104Law.lean)
+  supplies lower summability under Decay13. Its comparison expands the
+  entire floor event and the majorant quantifiers.
+
+## Scope of the four limits
+
+[H-115 through H-117](../../../NormalityChecker/Phase104Law.lean) assume
+probability and coefficient-13 decay, with no remaining summability
+inputs. The countable statement writes out C ≥ 0 and the integer-frequency
+bound and compares the type at an arbitrary index universe. Its quantifier
+order is a fixed family, almost every x, then every member of the family.
+It gives no common event over all choices of a family after observing x.
+
+The consumer compares each of the eight named indices and ranges against
+the corresponding trial or endpoint formula. The inherited checks expand
+the infima, suprema, discrepancies, half-open frequency, natural order,
+Fourier coefficient, rate and scaled logarithm. Infinite range maps to
+positive infinity. The limit is in the extended reals and its value is
+the finite Bernoulli rate. These conclusions use tolerance 1/2 throughout.

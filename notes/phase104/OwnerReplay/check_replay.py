@@ -22,15 +22,16 @@ MATHLIB = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TOOLCHAIN = "leanprover/lean4:v4.36.0"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 # Review locks cover the translations and holds as well as the independent formulas.
-MANIFEST_SHA = "003baa2c92de062623f9d0b2e0ba903ae41fe27fe53039c9bc4a15449c1b27a9"
-CONSUMER_SHA = "49b4091407b9a32447308d8c6cb38491d79f17f03f9dab80bfca1ab1abc7dc37"
-HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 106)]
+MANIFEST_SHA = "f9a6cafab8c925dea3087c639f7e6d93fadc06a67df470a5a025218c652ae85e"
+CONSUMER_SHA = "c4e9f50012b6d920017dd022f23aaeeed448603e2bb1cdfee32e783de483868c"
+HEADLINE_IDS = [f"H-{i:02}" for i in range(1, 118)]
 CONTROL_IDS = ["C-01", "X-01", "X-02", "X-03"]
-PREMISES = {"H-104": "NoSuccessInput", "H-54": "LowerInput", "H-55": "LowerInput", "H-56": "LowerInput",
+PREMISES = {"H-108": "countHits", "H-112": "radixDiscrepancy", "H-113": "radixDiscrepancy",
+            "H-104": "NoSuccessInput", "H-54": "LowerInput", "H-55": "LowerInput", "H-56": "LowerInput",
             "H-24": "steer", "H-25": "steer", "H-29": "steer", "X-01": "SchanuelStatement"}
 STATEMENT = re.compile(r'^replay "([^"]+)" (\S+?)(?:\.\{uFlag\})? :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
 DEFINITION = re.compile(r'^compare_(definition|proof) "([^"]+)" :([^\n]*(?:\n[ \t]+[^\n]+)*)', re.M)
-SCOPE = "Selected formal claims only"
+SCOPE = "Selected formal claims including the coefficient-13 law at tolerance 1/2"
 
 
 def require(ok, message):
@@ -243,6 +244,28 @@ def negative_brackets(source, work, tmp, out, results):
     negative_section("Brackets", cases, source, work, tmp, out, results)
 
 
+def negative_law(source, work, tmp, out, results):
+    cases = [
+        ("cover-without-leak", "H-106", " + leak (n+2)", ""),
+        ("rotate-sample", "H-108", "((R : ℝ) * x) - o", "((R : ℝ) * (x - o))"),
+        ("cover-power-one", "H-108", "i.val + 2", "i.val + 1"),
+        ("large-base-exponent", "H-109", "6/25", "1/2"),
+        ("zero-multiplier", "H-109", "0 < R", "0 ≤ R"),
+        ("progression-without-start", "H-110", "((b : ℝ)^r * x)", "x"),
+        ("reverse-minimum-length", "H-111", "M ≤ k", "k ≤ M"),
+        ("lower-ceiling", "H-114", "⌊Real.exp ((q : ℝ) * N)⌋₊", "⌈Real.exp ((q : ℝ) * N)⌉₊"),
+        ("drop-injectivity", "H-115", "    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → L i = L j → i = j) →\n", ""),
+        ("allow-base-one", "H-115", "2 ≤ L j", "1 ≤ L j"),
+        ("assume-lower", "H-115", "∀ᵐ x ∂μ,", "LowerInput μ L → ∀ᵐ x ∂μ,"),
+        ("family-before-ae", "H-116", "∀ᵐ x ∂μ, ∀ a,", "∀ a, ∀ᵐ x ∂μ,"),
+        ("decay-coefficient", "H-116", "-13 * Real.sqrt", "-12 * Real.sqrt"),
+        ("drop-countability", "H-116", "[Countable ι] ", ""),
+        ("instant-for-persistent", "persistent-star-trial-index", "persistentTrialIndex", "trialIndex"),
+        ("first-bad-for-endpoint", "extreme-base-range", "baseRange", "firstBadBase"),
+    ]
+    negative_section("Law", cases, source, work, tmp, out, results)
+
+
 def negative_section(section, cases, source, work, tmp, out, results):
     stem = section.lower()
     prefix, body = source.split(f"section {section}\n")
@@ -291,6 +314,7 @@ def negative(work, tmp, out, results):
     source = (work / CONSUMER).read_text(encoding="utf-8")
     negative_flags(source, work, tmp, out, results)
     negative_brackets(source, work, tmp, out, results)
+    negative_law(source, work, tmp, out, results)
 
     def reject(name, cmd, diagnostic, *, check=None):
         proc = subprocess.run(cmd, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

@@ -10,8 +10,8 @@
     "Written proof obligations outside replay include explicit taper cutoffs, late-shell estimates, singular examples, effective selection, adaptive searches, the 1/16 construction and GF-697 permutation compilation. Holds include analytic transfer, selector and corollary arguments, and polynomial transfer and moment estimates.",
     "Open or omitted here are shrinking tolerances, critical clocks and caps, explicit numerical values of the quartic return constants, a strict base cap of 2^N, universal-machine optimality or bit-time proofs, and complexity separations. The changing-base results establish no fixed-base irrationality or normality of classical constants.",
     "External input such as a proposed proof of SchanuelStatement and conditional curve-period premises remain outside replay. X-01 proves the implication with SchanuelStatement as a premise. H-24, H-25 and H-29 retain their steering premises. The replay gives no publication clearance.",
-    "H-54 through H-56 assume prefix summability. The fixed-coefficient law at 13 is a paper result outside replay. The trace statements are over the field of seven elements only.",
-    "H-103 and H-105 establish the forcing probabilities and upper summability at coefficient 13 and tolerance 1/2. H-104 retains its no-success hypothesis. These additions alone supply neither lower summability nor a moving-tolerance theorem."
+    "H-54 through H-56 retain their prefix summability premises. H-104 assumes a no-success estimate. H-108, H-112 and H-113 retain their arc or per-base bounds. The trace statements are over the field of seven elements only.",
+    "H-105 and H-114 supply both inputs for H-115 through H-117 at tolerance 1/2. Decay13 requires C ≥ 0 and a real onset H with |μ̂(k)| ≤ C exp(−13√log |k|) at every integer k of magnitude at least H. Admissible lists are injective on positive indices and take values ≥ 2 there. The law gives no simultaneous conclusion for arbitrary sample-dependent lists, moving tolerances or optimality of 13."
   ],
   "headlines": [
     {
@@ -853,6 +853,102 @@
       "title": "Decay at 13 implies upper summability for the ceiling prefix.",
       "assumptions": "Probability on ℝ, nonnegative prefactor, real onset and a list injective on positive indices.",
       "proof_boundary": "Every rational rate above I, tolerance 1/2. The lower input is separate."
+    },
+    {
+      "id": "H-106",
+      "lean_declaration": "NormalityChecker.Phase104.covering_mass",
+      "epistemic_label": "Kernel-verified",
+      "title": "One constant bounds twice the upper covering mass plus leakage by A exp(−NI).",
+      "assumptions": "N = n+2, n ≥ 100 and 0 < v < 1.",
+      "proof_boundary": "A valid translation exists for each n and v. This is an absolute estimate even for tiny arcs."
+    },
+    {
+      "id": "H-107",
+      "lean_declaration": "NormalityChecker.Phase104.cover_orbit",
+      "epistemic_label": "Kernel-verified",
+      "title": "The shifted upper integral is eventually at most twice the reference mass.",
+      "assumptions": "Probability on ℝ with Decay13, b ≥ exp(6N/25) and a positive integer multiplier.",
+      "proof_boundary": "Uniform over thresholds, lengths, translations and origins. The hats use θ+o and the integration measure remains μ."
+    },
+    {
+      "id": "H-108",
+      "lean_declaration": "NormalityChecker.Phase104.measure_radixDiscrepancy_gt_half_of_covering",
+      "epistemic_label": "Conditional",
+      "title": "A per-arc bound A gives a strict extreme failure bound (2N)²A.",
+      "assumptions": "Probability on ℝ, N = n+2 with n ≥ 100, A ≥ 0 and the shifted covering bound for every origin and 0 < v < 1.",
+      "proof_boundary": "The input counts powers 2 through N−1 after subtracting the origin. The conclusion tests the full sample."
+    },
+    {
+      "id": "H-109",
+      "lean_declaration": "NormalityChecker.Phase104.large_base",
+      "epistemic_label": "Kernel-verified",
+      "title": "Large-base extreme failure has probability at most A m² exp(−mI).",
+      "assumptions": "Probability on ℝ with Decay13.",
+      "proof_boundary": "One A > 0 and eventual onset work for all b ≥ exp(6m/25) and all positive integer multipliers R of x."
+    },
+    {
+      "id": "H-110",
+      "lean_declaration": "NormalityChecker.Phase104.progression_failure",
+      "epistemic_label": "Kernel-verified",
+      "title": "Strict extreme failure forces failure on a progression of length k through 2k.",
+      "assumptions": "Positive step d and block parameter k with dk ≤ N. The original test fails strictly at 1/2.",
+      "proof_boundary": "Some r,m ≤ N work at base bᵈ and point bʳx. The statement imposes no additional bound on the last position."
+    },
+    {
+      "id": "H-111",
+      "lean_declaration": "NormalityChecker.Phase104.split_parameters",
+      "epistemic_label": "Kernel-verified",
+      "title": "Small bases admit steps and lengths meeting both the large-base cutoff and a summable bound.",
+      "assumptions": "Any fixed minimum block length M. Eventually 2 ≤ b < exp(6N/25).",
+      "proof_boundary": "One pair d,k works for every m from k through 2k, with k ≥ M, dk ≤ N and exp(−mI) ≤ N⁻¹⁰ b^(−101/100)."
+    },
+    {
+      "id": "H-112",
+      "lean_declaration": "NormalityChecker.Phase104.lowerInput_of_perBase",
+      "epistemic_label": "Conditional",
+      "title": "An eventual per-base bound supplies the lower summability input.",
+      "assumptions": "Probability on ℝ, fixed admissible list, A ≥ 0 and uniform bound A(N² exp(−NI) + N⁻⁶ b^(−101/100)) for b ≥ 2.",
+      "proof_boundary": "The assumption is eventual. The summable majorant covers all N."
+    },
+    {
+      "id": "H-113",
+      "lean_declaration": "NormalityChecker.Phase104.lower_of_large",
+      "epistemic_label": "Conditional",
+      "title": "The uniform large-base estimate suffices for lower summability.",
+      "assumptions": "Probability on ℝ, fixed admissible list and the bound of H-109 for one A > 0.",
+      "proof_boundary": "The premise includes all positive integer multipliers. Progressions handle bases below the cutoff."
+    },
+    {
+      "id": "H-114",
+      "lean_declaration": "NormalityChecker.Phase104.lower_input",
+      "epistemic_label": "Kernel-verified",
+      "title": "Decay at 13 supplies lower summability through the floor prefix.",
+      "assumptions": "Probability on ℝ with Decay13 and a fixed list injective on positive indices with bases ≥ 2 there.",
+      "proof_boundary": "For each rational 0 < q < I a summable majorant bounds the probability of some strict extreme failure at every N."
+    },
+    {
+      "id": "H-115",
+      "lean_declaration": "NormalityChecker.Phase104.four_limits",
+      "epistemic_label": "Kernel-verified",
+      "title": "All four log trial indices divided by N tend almost surely to I.",
+      "assumptions": "Probability on ℝ with Decay13 and one predetermined admissible list.",
+      "proof_boundary": "H-114 and H-105 discharge both inputs at tolerance 1/2. The exceptional set may depend on the list."
+    },
+    {
+      "id": "H-116",
+      "lean_declaration": "NormalityChecker.Phase104.countable_four_limits",
+      "epistemic_label": "Kernel-verified",
+      "title": "One full-measure event gives all four limits for every member of a countable family.",
+      "assumptions": "Probability on ℝ, C ≥ 0, real H and the coefficient-13 bound for every integer frequency of magnitude at least H. Fix a countable family of admissible lists.",
+      "proof_boundary": "The family precedes sampling. Its member index is universally quantified inside the almost-everywhere conclusion."
+    },
+    {
+      "id": "H-117",
+      "lean_declaration": "NormalityChecker.Phase104.natural_four_limits",
+      "epistemic_label": "Kernel-verified",
+      "title": "All four log consecutive-base endpoints divided by N tend almost surely to I.",
+      "assumptions": "Probability on ℝ with Decay13.",
+      "proof_boundary": "Bases start at two. The endpoint is the last consecutively passing base, with 1 for immediate failure and infinity if all pass."
     }
   ],
   "controls": [
@@ -890,12 +986,12 @@
     }
   ],
   "article_claims": {
-    "unique_declarations": 109,
-    "distinct_propositions": 108,
+    "unique_declarations": 121,
+    "distinct_propositions": 120,
     "same_proposition": {
       "H-37": "H-36"
     },
-    "headlines": 105,
+    "headlines": 117,
     "explicit_controls": [
       "C-01",
       "X-01",
@@ -1091,6 +1187,33 @@
           "H-103",
           "H-104",
           "H-105"
+        ]
+      },
+      {
+        "topic": "Covering and uniform large-base bounds",
+        "replay_ids": [
+          "H-106",
+          "H-107",
+          "H-108",
+          "H-109"
+        ]
+      },
+      {
+        "topic": "Progressions and lower summability",
+        "replay_ids": [
+          "H-110",
+          "H-111",
+          "H-112",
+          "H-113",
+          "H-114"
+        ]
+      },
+      {
+        "topic": "Four limits at coefficient 13 and tolerance 1/2",
+        "replay_ids": [
+          "H-115",
+          "H-116",
+          "H-117"
         ]
       }
     ]

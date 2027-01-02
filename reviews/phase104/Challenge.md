@@ -4,7 +4,7 @@
 
 ## Uniformity
 
-An independent public-source reading of [the shrinking proof](../../notes/phase104/Moving/README.md) at cd6ebd83b83273fda55e1ed8e14a39854278429c accepted the one- and two-logarithm proofs. The family of lists is fixed **before** the common event. Schedules may then be chosen on that event. No full-measure event for every possible list is claimed.
+An independent public-source reading of [the shrinking proof](../../notes/phase104/Moving/README.md) at c10a181e529686fdfb6ccca5200e929fd5998bb3 accepted the one- and two-logarithm proofs. The family of lists is fixed **before** the common event. Schedules may then be chosen on that event. No full-measure event for every possible list is claimed.
 
 * At the earliest occupied block the fixed-tolerance log-cubed estimate would be insufficient. The replacement integrates enlarged or eroded indicators against the finite density. There is no pointwise truncation claim. For late blocks the empty selection keeps the mean at least one. Checking all endpoint positions matters: an aligned endpoint has three mesh neighbors, whereas the common translation leaves only two within one mesh plus the extra shift radius.
 * The additive correction to the Fejér majorant cancels on centering, so the centered norm bound one holds. The transfer identity averages preimages under length. The high moment under the original measure uses divisibility even after cancellation. The proof states explicitly how the two step regimes pay for the last enlarged block.
@@ -12,7 +12,7 @@ An independent public-source reading of [the shrinking proof](../../notes/phase1
 
 ## Fixed small tolerance
 
-The threshold argument began with an independent restricted-weight derivation. A second construction at a9d568d8c63a3a2595769f8cd63f6285a09e3740 developed the explicit constants and a counterexample to unrestricted comparison. The additional requested external challenge did not return a mathematical assessment. The following are direct checks and limitations of the [written proof](../../notes/phase104/Cancellation/README.md).
+The threshold argument began with an independent restricted-weight derivation. A second construction at a6b6ab104424274d506095590e0fa10dc72c6ece developed the explicit constants and a counterexample to unrestricted comparison. The additional requested external challenge did not return a mathematical assessment. The following are direct checks and limitations of the [written proof](../../notes/phase104/Cancellation/README.md).
 
 1. An earlier fixed cutoff per site would charge log m at every selected coordinate. Instead cap **total** resolution. With six possible ambiguous centers at mesh 2⁻⁵⁻ᵘ the individual exponential moment at base √2 is below two. Conditional selected histories need no independence assumption: pre-sample the full independent center paths for the reference integral. The first budget crossing then costs at most 2ˢ times 2⁻ᴿᐟ².
 2. Signed lower polynomials can be negative. Two negative lower bounds need not multiply to a lower bound. Use nonnegative upper approximants and a telescoping sum of gaps. The ordinary means are at least one by Jensen. A marked mean can be zero, so every error remains normalized by the ordinary means.
@@ -23,13 +23,13 @@ See the [finite controls](../../notes/phase104/Checks/README.md). A successful n
 
 ## Formal probabilities
 
-The first source readback at a40471a76d791c832ef4fd21f2ef6daf4c1e8cf3 accepted the actual forcing and separated pair types but identified the missing covering chain and project registration. The [full law](../../NormalityChecker/Phase104Law.lean) at 49b00e90bdc90d7414098171afe714564dd41993 received a fresh source reading. It found no residual analytic premise or change of sampling coordinate. Both readings preceded unit integration and neither claimed a kernel audit. The [proof map](../../notes/phase104/Brackets/README.md) locates the separate estimates. In particular the two discarded sites, sign of the reflected shift, cap on refinements and exact constant term of the filtered hat all enter before the probability bound.
+The first source readback at b009a0c9c94f7a3c07b27520e3e92746ae53b41a accepted the actual forcing and separated pair types but identified the missing covering chain and project registration. The [full law](../../NormalityChecker/Phase104Law.lean) at 725640ae157d2b9c6ba28d3d9e21165f866bfc6c received a fresh source reading. It found no residual analytic premise or change of sampling coordinate. Both readings preceded unit integration and neither claimed a kernel audit. The [proof map](../../notes/phase104/Brackets/README.md) locates the separate estimates. In particular the two discarded sites, sign of the reflected shift, cap on refinements and exact constant term of the filtered hat all enter before the probability bound.
 
 The original Phase 102 transfers still require their two hypotheses. The new declarations derive both of them at coefficient 13. No coefficient improvement or shrinking theorem enters those derivations. The [owner consumer](../../notes/phase104/OwnerReplay/README.md) compares the declarations with explicit types. A rejected change in a type need not refute the altered assertion.
 
 ## Quadratic field
 
-A separate width-five argument used the primality of five to eliminate a swap of the small and large sets. The general [branch-value argument](../../notes/phase104/BranchValues/README.md) instead treats both pole patterns of a rational decomposition. An independent challenge at 6250f93583b0fd2fc949e19dec4098194e9f5e93 accepted that argument and the escaping residues including odd valuation. The second group check replaces only the decomposition step. The proof now states this explicitly. Stopping the residue sieve at 15 would admit (1,1,0,4,6,4), which fails at 17. The sign control and this witness are in the [sieve](../../notes/phase104/BranchValues/check.py). Wider widths with multiple outer slopes remain outside the conclusion.
+A separate width-five argument used the primality of five to eliminate a swap of the small and large sets. The general [branch-value argument](../../notes/phase104/BranchValues/README.md) instead treats both pole patterns of a rational decomposition. An independent challenge at 93ebbb6a01d35e70ab33a2b6b326875f4efae31c accepted that argument and the escaping residues including odd valuation. The second group check replaces only the decomposition step. The proof now states this explicitly. Stopping the residue sieve at 15 would admit (1,1,0,4,6,4), which fails at 17. The sign control and this witness are in the [sieve](../../notes/phase104/BranchValues/check.py). Wider widths with multiple outer slopes remain outside the conclusion.
 
 ## Sources
 
