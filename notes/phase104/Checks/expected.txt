@@ -1,0 +1,21 @@
+paths: 3384 leaves, 64 probes, gap 9/256, scalar sum 1792
+centers: aligned endpoint has 3 neighbors, translated grid allows at most 2 per end
+Taylor: lower -1213/128, squared 1471369/16384 > 1, 64 telescopes including zeros
+empty arc: ordinary z=1, marked mean=0, normalization by the mark is undefined
+costs: reduced degree 6, late block h=4, D=104860, k=106, D+k=104966
+tilt: derivative changes from - to + on (24983/50000,49967/100000), cap/eps^2 <= 130249991/63999744
+progressions: log2(b)=1, d=1920, minimum=420100514, blocks=668160
+progressions: log2(b)=1920, d=1, minimum=3209626072, blocks=87697
+progressions: log2(b)=268435456, d=1, minimum=390207591657214, blocks=1
+progressions: log2(b)=536870912, whole row above cutoff
+offsets: r=84, ell=3981379129, toy fourth power has 114 zero terms
+strict: equality 665912072107091643359036154222477312 passes, first forcing count 665912072107091643359036154222477313
+onset: 4 diagonal exceptions before fixed onsets, grid probability 1/1024 -> 1/32
+step: N=15, scale=15/2, next minimum=4
+step: N=255, scale=255/4, next minimum=16
+step: N=65535, scale=65535/16, next minimum=256
+step: N=4294967295, scale=4294967295/256, next minimum=65536
+step: N=18446744073709551615, scale=18446744073709551615/65536, next minimum=4294967296
+star: full 999/1000000 passes, even progression 1999/1000000 and next horizon 1998999/1001000000 fail
+shared sample: joint 3/8, artificial independence 1/4
+Fejer: 4 separated frequencies, Rayleigh quotient 41/36
