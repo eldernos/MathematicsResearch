@@ -5,7 +5,7 @@
 \sum_{j=1}^K|\langle z,v_j\rangle|^2
 \le(1+(K-1)\eta)\|z\|_2^2 .
 ~~~
-Indeed expand the squared norm of a linear combination and bound each cross product by half the sum of two squares. Apply Cauchy–Schwarz with the coefficients given by the inner products. Use zero for the empty off-diagonal maximum.
+Indeed expand the squared norm of a linear combination and bound each cross product by half the sum of two squares. Apply Cauchy–Schwarz with the coefficients given by the inner products. Use zero for the empty off-diagonal maximum. The [common-horizon Lean bound](../../../NormalityChecker/Phase105Gram.lean) specializes [the earlier finite Gram inequality](../../../NormalityChecker/Phase75Gram.lean) to actual binary character averages.
 
 For consecutive tails $R_j=x-\sum_{i\le j} A_i$ take $z=e(h2^n x)$ and $v_j=e(h2^n\sum_{i\le j} A_i)$, $h\ne0$ integral. The left side is exactly the sum of the squared moduli of the tail averages. Each off-diagonal inner product tends to zero by normality of the intervening sum. Thus the limsup of that sum of squares is at most one, uniformly over x for fixed K. This is sharp at a finite partial sum used as x. Separate limsups would be a different assertion.
 

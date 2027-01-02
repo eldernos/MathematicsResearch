@@ -70,6 +70,11 @@ import NormalityChecker.Phase104TreePair
 import NormalityChecker.Phase104TreeSingle
 import NormalityChecker.Phase104Upper
 import NormalityChecker.Phase104UpperSum
+import NormalityChecker.Phase105Cells
+import NormalityChecker.Phase105Edge
+import NormalityChecker.Phase105Gram
+import NormalityChecker.Phase105Runs
+import NormalityChecker.Phase105Signed
 import NormalityChecker.Phase74Bessel
 import NormalityChecker.Phase75Diagonal
 import NormalityChecker.Phase76Adversary

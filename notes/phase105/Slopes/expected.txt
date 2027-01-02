@@ -1,0 +1,9 @@
+normalized 117649 surviving orders 1..17 16856 2624 308 308 108 66 28 28 4
+survivors [(1, 2, 2, 5, 1, 0, 0), (1, 3, 1, 4, 1, 0, 0), (1, 4, 1, 3, 1, 0, 0), (1, 5, 2, 2, 1, 0, 0)]
+order-15 cutoff fails (1, 0, 0, 1, 5, 2, 2) M17 2
+graphs by degree 7 25 63 120 168 connected 332 pass all colors 0
+ties (discriminant, sum, product) [(6, 2, 5), (1, 4, 0), (3, 1, 6), (5, 6, 2), (0, 1, 2), (2, 0, 6)]
+paired tie, exact M1 = 0, M3 = 440874
+width seven M1 = 0, lag orders 4..7 0 1 4 4
+two slopes and reciprocal signs checked, edge i=4..24 d=1..24 (tame)
+even flips 32 swap counts 0/2 equally often, mean 1

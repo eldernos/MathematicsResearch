@@ -430,3 +430,8 @@ public import NormalityChecker.Phase104TreePair
 public import NormalityChecker.Phase104TreeSingle
 public import NormalityChecker.Phase104Upper
 public import NormalityChecker.Phase104UpperSum
+public import NormalityChecker.Phase105Cells
+public import NormalityChecker.Phase105Edge
+public import NormalityChecker.Phase105Gram
+public import NormalityChecker.Phase105Runs
+public import NormalityChecker.Phase105Signed

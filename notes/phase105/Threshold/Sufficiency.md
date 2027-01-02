@@ -15,7 +15,7 @@ On one full-measure event per predetermined countable collection of lists, for b
 ~~~
 the instantaneous and frozen indices have logarithms asymptotic to $2S_N$. The moving index has logarithm asymptotic to $2\inf_{m\ge N} S_m$. Frozen takes the infimum of $J(m,\epsilon_N)$ for $m\ge N$, moving uses $J(m,\epsilon_m)$ instead. The list must be fixed before selecting the sample.
 
-At $\beta=1/2$, R is $\sqrt\epsilon$, so every positive coefficient works. At $a=1/4$ with $\epsilon_N=N^{-a}$, R is $N^{1/2-5\beta/4}$, giving every positive coefficient above $2/5$ and e.g. $2A_\beta$ at equality. In general the power of N is $1-2a-(2-3a)\beta$. This proves the same conclusions above and at $(1-2a)/(2-3a)$. Both forms of persistence then use the same scale S. The [opposing construction](Opposition.md) leaves a gap between the necessary and sufficient coefficients at equality.
+At $\beta=1/2$, R is $\sqrt\epsilon$, so every positive coefficient works. At $a=1/4$ with $\epsilon_N=N^{-a}$, R is $N^{1/2-5\beta/4}$, giving every positive coefficient above $2/5$ and e.g. $2A_\beta$ at equality. In general the power of N is $1-2a-(2-3a)\beta$. Above $(1-2a)/(2-3a)$ any positive c suffices. At equality the proof requires $c>A_\beta$. Both forms of persistence then use the same scale S. The [opposing construction](Opposition.md) leaves a gap between the necessary and sufficient coefficients at equality.
 
 ## Uniform local comparison
 
@@ -32,7 +32,7 @@ All constants and onsets here can depend on the law, c, $\beta$ and q. No depend
 
 Indeed the audited signed estimates require only $P\ge1$ and the displayed tilt range for their independent means and Taylor errors. For early blocks take $A_L=1000(\epsilon L+\log m)$, for late blocks $A_L=10^6P(1+\log(L/(\epsilon m)))$. Ordinary normalized upper means differ from one by at most $e^{-4A_L}+3e^{-100P}$, and gap or escape marks have means at most $e^{-4A_L}+e^{-100P}$ with the original denominator. This is summable over the $O(\log m)$ factors with error $O(m^{-30})$ under $P\ge12\log N$. Later zero modes thus cost at most two in product.
 
-At $x_L=L/(\epsilon m)$ the identity $R(m,\epsilon)(PL)^\beta=P x_L^\beta$ dominates the early cost $\epsilon L=P x_L$ for $x_L\le1$, and for $x_L>1$ use $1+\log x_L\le(1+1/\beta)x_L^\beta$. Charging all blocks through L in both rows gives, for large m,
+At $x_L=L/(\epsilon m)$ the identity $R(m,\epsilon)(PL)^\beta=P x_L^\beta$ dominates the early cost $\epsilon L=P x_L$ for $x_L\le1$, and for $x_L>1$ integrate $1/u\le u^{\beta-1}$ from one to $x_L$ to obtain $1+\log x_L\le(1+1/\beta)x_L^\beta$. Charging all blocks through L in both rows gives, for large m,
 ~~~math
 20\sum A_{L'}\le D_\beta R(m,\epsilon)(PL)^\beta+120000(\log m)^2 .
 ~~~
@@ -40,7 +40,7 @@ The first term takes at most one eighth of the decay payment $c[P(r+L-1)/5]^\bet
 
 ## Lower bound, including polynomially small bases
 
-Fix rational $0<\rho<1$. At each N test every grid tolerance $\epsilon=\sqrt{j/N}$ with integral $j\ge B_\rho\log N$, $\epsilon\le10^{-3}$ and $R(N,\epsilon)\le c/A_\beta$. Here $B_\rho$ can be taken as $\max(3200e^{60},200/\rho,10^7/\rho^2)$.
+An extreme deficit is a positive excess on the complementary half-open circular arc. In both cases work with this positive excess. Fix rational $0<\rho<1$. At each N test every grid tolerance $\epsilon=\sqrt{j/N}$ with integral $j\ge B_\rho\log N$, $\epsilon\le10^{-3}$ and $R(N,\epsilon)\le c/A_\beta$. Here $B_\rho$ can be taken as $\max(3200e^{60},200/\rho,10^7/\rho^2)$.
 
 For bases through $N^{40}$ repeat [the even-moment proof](../../phase104/Moving/README.md#lower-bound-at-the-single-logarithm) with delay $l=\lceil(\log N)^q\rceil$. In brief, round outward on the circle at mesh $1/N$ after complementing a deficit. Enlarge by $N^{-2}$ on both ends and convolve with the Fejér kernel of order $N^5$. Adding $1/(2N^3)$ pays the kernel mass beyond that radius. This majorizes at endpoints with excess mean at most $3/N^2$. The centered polynomial f has variation at most two, supremum at most one and coefficient sum in absolute value at most $2N^5$. For uniform length the transfer operator averaging over b preimages gives $\|\mathcal L^h f\|_\infty\le2b^{-h}$ by cell oscillations. With $g=\sum_{h\ge1}\mathcal L^h f$, the difference $f+g-g\circ T_b$ is bounded by five and has zero preimage average. The chord bound on its exponential, iterated by conditioning on the next point, gives log moment at most $25Nt^2/2$. Telescoping costs four in the sum. Integrating the resulting Gaussian tail gives the bound $(400kN)^k$ for the uniform moment of order $2k$ of the retained sum of f, $k=\lceil\log N\rceil$.
 

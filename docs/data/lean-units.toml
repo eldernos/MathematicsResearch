@@ -210,6 +210,11 @@ modules = [
   "Phase104TreeSingle",
   "Phase104Upper",
   "Phase104UpperSum",
+  "Phase105Cells",
+  "Phase105Edge",
+  "Phase105Gram",
+  "Phase105Runs",
+  "Phase105Signed",
 ]
 
 [[unit]]

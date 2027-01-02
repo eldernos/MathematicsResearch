@@ -2,7 +2,7 @@
 
 The two classical sums have a common obstruction. Suppose adjacent binary changes become rare along some sequence of prefixes. Take any fixed number of their original rays and add the true remainder as a final coordinate. Every proper projection would still show the usual uniform word frequencies. The full tuple would instead concentrate on the equation that its coordinates sum to zero modulo one. This is a conditional description of a bad sequence of prefixes. Its existence for either constant is unknown.
 
-The obstruction persists under a stringent control. A dyadic total can keep any prescribed prefix, the same primes and signs, and all but a vanishing fraction of the original ray weights. Even the changed weights can be positive dyadic rationals of logarithmic bit length, as close to one as any prescribed inverse power requires. This rules out deducing a digit law from those tests. The missing step is a lower bound on simultaneous visits that uses the true coefficient rule and incoming state.
+The obstruction persists under a stringent control. A dyadic total can keep any prescribed prefix, the same primes and signs, and all but a vanishing fraction of the original ray weights. Even the changed weights can be positive dyadic rationals of logarithmic bit length, as close to one as any prescribed inverse power requires. This rules out deducing a digit law from those tests. Even the growing comparison holds for these modified rays. The missing step is a lower bound on simultaneous visits that uses the true coefficient rule and incoming state. See the [four-way comparison](Comparison.md), [initialized numerators](Arithmetic/Initialized.md) and [source checks](Sources/README.md).
 
 ## 2 January 2027 · Intake and decisions
 

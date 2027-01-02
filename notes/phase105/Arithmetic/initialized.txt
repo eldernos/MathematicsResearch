@@ -1,0 +1,4 @@
+ln 2, pair 3, n=5: positive cell by Taylor and atanh; 4-bit dyadic control misses
+pi, pair 4, n=4..7: .-.. by signed BBP and Machin; unsigned and offset 0 miss
+ln 2, M=4: 4 initialized cuts, 2 reset grids preserve residues; join fails
+ln 2, Q=24: one rational start can stay within 3/32 for 3 consecutive cuts, never 4

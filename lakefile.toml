@@ -371,6 +371,11 @@ roots = [
   "NormalityChecker.Phase104TreeSingle",
   "NormalityChecker.Phase104Upper",
   "NormalityChecker.Phase104UpperSum",
+  "NormalityChecker.Phase105Cells",
+  "NormalityChecker.Phase105Edge",
+  "NormalityChecker.Phase105Gram",
+  "NormalityChecker.Phase105Runs",
+  "NormalityChecker.Phase105Signed",
 ]
 
 [[lean_lib]]

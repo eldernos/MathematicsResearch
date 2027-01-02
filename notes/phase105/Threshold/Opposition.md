@@ -1,11 +1,11 @@
 # One measure with early failures
 
-**Paper proof.** Work in natural order. Fix $0<a<1/2$, $\epsilon=N^{-a}$, $S=N^{1-2a}$, $0<\beta\le1/2$ and $c>0$. All logarithms are natural. At the boundary $\beta_*=(1-2a)/(2-3a)$ write $c_*=2^{1-\beta_*}$. We prove:
+**Paper proof.** Work in natural order, trial j using base j+1. The [first failing index](Sufficiency.md) uses N samples beginning at time zero, strict discrepancy above the tolerance and infinity if all pass. Star uses initial half-open intervals, extreme all half-open intervals. Frozen takes the infimum over later or equal sample sizes with the original tolerance, moving uses the tolerance at each new size. Fix $0<a<1/2$, $\epsilon=N^{-a}$, $S=N^{1-2a}$, $0<\beta\le1/2$ and $c>0$. All logarithms are natural. At the boundary $\beta_*=(1-2a)/(2-3a)$ write $c_*=2^{1-\beta_*}$. We prove:
 
 * If $\beta<\beta_*$ the lower limit of $\log J/S$ can be zero almost surely.
 * If $\beta=\beta_*$ and $c<c_*$ it can be at most $c^{1/(1-\beta)}<2$ almost surely.
 
-Here one law for the specified parameters works simultaneously for both discrepancies and the instantaneous, frozen and moving indices. Its integer Fourier coefficients satisfy the global bound $\exp(-c(\log |h|)^\beta)$ for $h\ne0$. The conclusion concerns the lower limit. It does not disprove any upper-only guarantee.
+Here one law for the specified parameters works simultaneously for both discrepancies and the instantaneous, frozen and moving indices. The moduli of its integer Fourier coefficients satisfy the global bound $\exp(-c(\log |h|)^\beta)$ for $h\ne0$. The conclusion concerns the lower limit. It does not disprove any upper-only guarantee.
 
 ## The forcing stage
 
@@ -49,7 +49,7 @@ H_j>10(1+\sum_{h<j}D_h),\quad
 \le e^{-c(\log(2D_j))^\beta},\quad
 (2d_j w_j^2\eta_j)^{-1}\le 2^{-j}.
 ~~~
-These and all stage inequalities hold by increasing $N_j$ **after** the earlier product and the current parameters are fixed. Its Fourier norm is finite, the polynomial cost has logarithm $O_K(\log N)$ and the exponent margin tends to infinity at each stage. This absorbs every preceding factor even when the margin as a fraction of W shrinks.
+These and all stage inequalities hold by increasing $N_j$ (so $d_j w_j^2\eta_j$ grows as a positive stage-dependent constant times $N_j^{4-2a}$) **after** the earlier product and the current parameters are fixed. Its Fourier norm is finite, the polynomial cost has logarithm $O_K(\log N)$ and the exponent margin tends to infinity at each stage. This absorbs every preceding factor even when the margin as a fraction of W shrinks.
 
 Each partial product is a nonnegative probability density. In a zero sum of stage frequencies the latest nonzero stage would dominate all earlier ones. This argument also applies with any one R replacement. A new shell lies between $H_j/2$ and $2D_j$ in absolute value and is disjoint from every preceding shell. Its coefficients are bounded by the displayed convolution estimate. Take any weak limit on the compact circle. Each fixed frequency stabilizes, and the gaps have coefficient zero. Hence the claimed bound holds at **all** nonzero integer frequencies, and therefore at every tail cutoff at least one.
 
