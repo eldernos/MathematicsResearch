@@ -2,11 +2,11 @@
 
 # Barrier atlas
 
-The 388 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 103; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
+The 390 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as of Phase 104; format in [BARRIERS_SCHEMA.md](atlas/BARRIERS_SCHEMA.md)). Each records a rigorous limitation: which method or transfer it blocks, for which target property, the witness or bound, and what a proof would need to bypass it. A barrier blocks a method; it does not settle the property. The atlas changes no benchmark status. Cross-model review is not independent human peer review.
 
 | Category | Barriers |
 | --- | ---: |
-| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 143 |
+| [Limitations of a proof mechanism](#proof-mechanism-limitation) | 145 |
 | [Limitations of the available information](#information-limitation) | 152 |
 | [Restrictions on the actual numbers](#actual-restriction) | 46 |
 | [Counterexamples to a transfer](#transfer-counterexample) | 38 |
@@ -2694,6 +2694,42 @@ The 388 barriers of [docs/atlas/barriers.toml](atlas/barriers.toml) (status as o
 - **Lean scope:** No characteristic-zero Lean claim. The earlier finite-field identity survives.
 - **Results:** [GF-741](results.md#gf-741)
 - **Sources:** [README.md](../notes/phase103/Lifts/README.md) · [check.py](../notes/phase103/Lifts/check.py)
+
+<a id="ba-389"></a>
+
+### BA-389 · Unrestricted tilt comparison fails at the small coefficient scale
+
+**Evidence:** Paper proof · **Target:** Control an unrestricted normalized rare-event exponential moment by its independent reference.
+
+**Blocked mechanism.** Use only the critical tail with coefficient C√ε and positivity of the matrix of differences to compare the full tilt.
+
+**Statement.** For fixed C and sufficiently small fixed ε a single absolutely continuous law with the required decay gives exponentially growing normalized moments.
+
+**Witness or bound.** A mixture of Fejér densities of order b_m^m puts enough mass on an all-hit interval and gives a growing Rayleigh quotient even for separated frequencies.
+
+**To bypass.** Restrict the tilt to typical blocks or impose additional concentration control.
+
+- **Lean scope:** No assertion of failure of the discrepancy law.
+- **Results:** [GF-746](results.md#gf-746)
+- **Sources:** [README.md](../notes/phase104/Cancellation/README.md)
+
+<a id="ba-390"></a>
+
+### BA-390 · Width-five escaping critical values obstruct a global lift
+
+**Evidence:** Paper proof · **Target:** Restore odd constant-term cancellation in characteristic zero by adding one progression position.
+
+**Blocked mechanism.** Lift a surviving autocorrelation over Q(√7) with actual width five.
+
+**Statement.** Every surviving reduction loses the outer pair. Its two escaping critical values have equal nonzero scaled residue and no negative partner.
+
+**Witness or bound.** Four residues survive through order 17 among 16807. The scaled outer values reduce to 4^4/(5^5 u^4).
+
+**To bypass.** Leave the six-position progression class and the proved single-slope extension or change the moment criterion.
+
+- **Lean scope:** The global branch condition is a written deduction with a separate finite sieve.
+- **Results:** [GF-747](results.md#gf-747) · [GF-748](results.md#gf-748)
+- **Sources:** [README.md](../notes/phase104/BranchValues/README.md) · [check.py](../notes/phase104/BranchValues/check.py)
 
 <a id="information-limitation"></a>
 

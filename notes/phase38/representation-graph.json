@@ -12468,6 +12468,45 @@
       "witness_or_bound": "In the quadratic outer case exchange averaging gives 2 versus 2r/3, leaving an unpaired critical point. Reciprocal elimination has remainder c⁴.",
       "bypass_conditions": "Use support outside every five-position progression or a method that does not require all odd moments to vanish.",
       "lean_scope": "No characteristic-zero Lean claim. The earlier finite-field identity survives."
+    },
+    {
+      "id": "BA-389",
+      "kind": "barrier",
+      "label": "Unrestricted tilt comparison fails at the small coefficient scale",
+      "atlas_id": "BA-389",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-746"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Control an unrestricted normalized rare-event exponential moment by its independent reference.",
+      "evidence_level": "Paper proof",
+      "blocked_mechanism": "Use only the critical tail with coefficient C√ε and positivity of the matrix of differences to compare the full tilt.",
+      "statement": "For fixed C and sufficiently small fixed ε a single absolutely continuous law with the required decay gives exponentially growing normalized moments.",
+      "witness_or_bound": "A mixture of Fejér densities of order b_m^m puts enough mass on an all-hit interval and gives a growing Rayleigh quotient even for separated frequencies.",
+      "bypass_conditions": "Restrict the tilt to typical blocks or impose additional concentration control.",
+      "lean_scope": "No assertion of failure of the discrepancy law."
+    },
+    {
+      "id": "BA-390",
+      "kind": "barrier",
+      "label": "Width-five escaping critical values obstruct a global lift",
+      "atlas_id": "BA-390",
+      "category": "proof_mechanism_limitation",
+      "registry_ids": [
+        "GF-747",
+        "GF-748"
+      ],
+      "expansion_ids": [],
+      "benchmarks": [],
+      "target_property": "Restore odd constant-term cancellation in characteristic zero by adding one progression position.",
+      "evidence_level": "Paper proof",
+      "blocked_mechanism": "Lift a surviving autocorrelation over Q(√7) with actual width five.",
+      "statement": "Every surviving reduction loses the outer pair. Its two escaping critical values have equal nonzero scaled residue and no negative partner.",
+      "witness_or_bound": "Four residues survive through order 17 among 16807. The scaled outer values reduce to 4^4/(5^5 u^4).",
+      "bypass_conditions": "Leave the six-position progression class and the proved single-slope extension or change the moment criterion.",
+      "lean_scope": "The global branch condition is a written deduction with a separate finite sieve."
     }
   ],
   "edges": [

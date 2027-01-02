@@ -2453,3 +2453,15 @@ folders = ["notes/phase103", "reviews/phase103"]
 receipts = ["reviews/phase103/Challenge.md", "reviews/phase103/Verification.md"]
 lean_modules = ["Phase103FlagCore","Phase103FlagGrid","Phase103FlagHat","Phase103FlagPaths","Phase103FlagCost","Phase103FlagMGF","Phase103FlagBinomial","Phase103FlagMass","Phase103FlagTilt","Phase103FlagIntegral","Phase103FlagTerminal","Phase103FlagClosure","Phase103FlagOrbit","Phase103FlagVariance","Phase103ThresholdLayer"]
 results = ["GF-736", "GF-737", "GF-738", "GF-739", "GF-740", "GF-741"]
+
+[[phase]]
+key = "phase-104"
+kind = "phase"
+number = 104
+title = "Phase 104"
+headline = "Lean proves the four limits at one half from coefficient 13. On paper, one Fourier bound handles shrinking tolerances, the fixed-tolerance threshold has square-root order and odd cancellation fails in width five over Q(√7)."
+review = "review/phases/104.html"
+folders = ["notes/phase104", "reviews/phase104"]
+receipts = ["reviews/phase104/Challenge.md"]
+lean_modules = ["Phase104AllBases", "Phase104BoxPair", "Phase104BracketBudget", "Phase104BracketLinear", "Phase104BracketPointwise", "Phase104BracketRates", "Phase104BracketReference", "Phase104BracketSupport", "Phase104BracketTree", "Phase104Convolution", "Phase104CoverGrid", "Phase104CoverMass", "Phase104CoverOrbit", "Phase104Event", "Phase104FilteredHat", "Phase104Forcing", "Phase104HatNorm", "Phase104Large", "Phase104Law", "Phase104LowerSum", "Phase104Noise", "Phase104NoiseAverage", "Phase104NoiseSpectrum", "Phase104Optimizer", "Phase104Progression", "Phase104Relative", "Phase104Separation", "Phase104Split", "Phase104TreePair", "Phase104TreeSingle", "Phase104Upper", "Phase104UpperSum"]
+results = ["GF-742", "GF-743", "GF-744", "GF-745", "GF-746", "GF-747", "GF-748"]

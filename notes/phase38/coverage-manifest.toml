@@ -7,11 +7,11 @@
 phase = 38
 track = "W1-A"
 base_commit = "780f4fb"
-total = 1045
+total = 1052
 count_representation_synthesis = 253
-count_transfer_tool = 240
+count_transfer_tool = 244
 count_cancellation_rationalization = 74
-count_limitation = 161
+count_limitation = 164
 count_target_constant = 312
 count_not_presently_relevant = 5
 
@@ -5241,3 +5241,38 @@ reason = "Dyadic blocks for small fixed tolerances."
 id = "GF-741"
 category = "limitation"
 reason = "Obstruction to an exact quadratic lift on five progression positions."
+
+[[entry]]
+id = "GF-742"
+category = "transfer_tool"
+reason = "Relative count probabilities in one and two rows."
+
+[[entry]]
+id = "GF-743"
+category = "transfer_tool"
+reason = "Fixed-coefficient summability and four limits."
+
+[[entry]]
+id = "GF-744"
+category = "transfer_tool"
+reason = "Moving tolerance via uniform moment estimates."
+
+[[entry]]
+id = "GF-745"
+category = "transfer_tool"
+reason = "Restricted exponential weights at small fixed tolerances."
+
+[[entry]]
+id = "GF-746"
+category = "limitation"
+reason = "Unrestricted moment comparison can fail for an absolutely continuous law."
+
+[[entry]]
+id = "GF-747"
+category = "limitation"
+reason = "Branch-value symmetry forced by odd cancellation."
+
+[[entry]]
+id = "GF-748"
+category = "limitation"
+reason = "Exclusion of exact width-five lifts."

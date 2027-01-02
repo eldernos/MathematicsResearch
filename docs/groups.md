@@ -29,8 +29,8 @@ The column *Asserts* records the shape of the conclusion: *every prefix* (for ev
 | [17 · Binary digits of quadratic irrationals](#binary-quadratic) | 31 | 4 | 1 | 26 | 0 |
 | [18 · Ternary quadratic digits, Pell equations and the Cantor set](#ternary-quadratic) | 38 | 12 | 2 | 22 | 2 |
 | [19 · π, log 2 and how slowly discrepancy can move](#pi-log2-discrepancy) | 48 | 8 | 2 | 36 | 2 |
-| [20 · Denominators and the limits of a good approximation](#denominators) | 176 | 27 | 6 | 143 | 0 |
-| [21 · Several bases and simultaneous digits](#several-bases) | 56 | 9 | 2 | 45 | 0 |
+| [20 · Denominators and the limits of a good approximation](#denominators) | 178 | 27 | 6 | 145 | 0 |
+| [21 · Several bases and simultaneous digits](#several-bases) | 61 | 11 | 2 | 48 | 0 |
 | [22 · Rational certificates and how much coverage is enough](#certificates) | 48 | 19 | 6 | 12 | 11 |
 | [23 · Computability and excluded methods](#computability-barriers) | 34 | 0 | 0 | 34 | 0 |
 | [24 · Beyond the main families](#beyond-families) | 42 | 3 | 2 | 37 | 0 |
@@ -993,6 +993,8 @@ A rational approximation can determine many digits and still say little about th
 | [GF-734](results.md#gf-734) | Five terms with all odd autocorrelation moments zero modulo seven | Lean |  |
 | [GF-735](results.md#gf-735) | Finite-precision lifts and the two-lag obstruction over Q(√7) | Written proof |  |
 | [GF-741](results.md#gf-741) | Odd-moment obstruction for five consecutive positions over Q(√7) | Written proof |  |
+| [GF-747](results.md#gf-747) | Negation symmetry of finite branch values from odd moment cancellation | Written proof |  |
+| [GF-748](results.md#gf-748) | Odd moments for six consecutive progression positions over Q(√7) | Written proof |  |
 
 <a id="several-bases"></a>
 
@@ -1058,6 +1060,11 @@ For every irrational number, bases 6, 10 and 15 together force a quantitative di
 | [GF-738](results.md#gf-738) | Probability of no success with polynomially many exceptional partners | Lean | every prefix |
 | [GF-739](results.md#gf-739) | Smaller sufficient Fourier coefficients at tolerance one half | Written proof | eventually, limit law, almost every number |
 | [GF-740](results.md#gf-740) | An absolute Fourier coefficient for small fixed tolerances | Written proof | eventually, limit law, almost every number |
+| [GF-742](results.md#gf-742) | Relative forcing probabilities on a shared Fourier orbit | Lean | eventually |
+| [GF-743](results.md#gf-743) | Four sharp limits at one half from coefficient thirteen | Lean | eventually, limit law, almost every number |
+| [GF-744](results.md#gf-744) | A single Fourier bound for simultaneous shrinking tolerances | Written proof | eventually, limit law, almost every number |
+| [GF-745](results.md#gf-745) | Square-root order of the small fixed-tolerance threshold | Written proof | eventually, limit law, almost every number |
+| [GF-746](results.md#gf-746) | Unrestricted exponential moments can fail under square-root decay | Written proof | eventually |
 
 <a id="certificates"></a>
 

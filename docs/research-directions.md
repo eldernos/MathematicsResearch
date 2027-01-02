@@ -1,6 +1,12 @@
-# Research directions after Phase 103
+# Research directions after Phase 104
 
-**[Phase 104 dispatch](phase104-dispatch.md)** · Test shrinking tolerances under one Fourier bound, connect the actual smoothed brackets to the Lean proof, and investigate the small-tolerance threshold and wider quadratic lifts. These are open assignments. Publication remains separate.
+The [coefficient-13 law](../notes/phase104/Brackets/README.md) now has a complete Lean derivation from the Fourier hypothesis. The moving result and improved threshold estimates are written proofs. The [period comparison](../notes/phase104/Sources/README.md) changes no benchmark.
+
+1. For [shrinking tolerances](../notes/phase104/Moving/README.md), can the near-boundary grid be replaced by a maximal estimate? Test a short interval of horizons with the same sampled x. A pointwise high moment that still costs every horizon separately does not remove a logarithm.
+2. For [small fixed ε](../notes/phase104/Cancellation/README.md), determine the leading constant at order √ε. Test the last-block cost of the restricted polynomial with a single coefficient before all slacks. An unrestricted positive tilt already fails for some absolutely continuous examples.
+3. For [wider lifts](../notes/phase104/BranchValues/README.md), first separate critical-value residues when a second outer slope occurs. If the escaped values pair under negation, symmetry of the set alone cannot exclude the lift.
+
+## Phase 103 questions at intake
 
 [Proof map](../notes/phase103/Flags/README.md) · [Thresholds](../notes/phase103/Thresholds/README.md) · [Width-four obstruction](../notes/phase103/Lifts/README.md)
 

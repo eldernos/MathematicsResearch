@@ -6,7 +6,7 @@
 
 A rational approximation can determine many digits and still say little about their frequencies. The decisive issue is which residues the actual orbit visits.
 
-176 registered results: Kernel-verified 27, Lean-supported paper proof 6, Paper proof 143. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+178 registered results: Kernel-verified 27, Lean-supported paper proof 6, Paper proof 145. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="cc-01"></a>
 
@@ -1415,3 +1415,19 @@ The five-term example lifts through every power of seven, yet no Laurent polynom
 For every nonzero Laurent polynomial over Q(√7) supported in an arithmetic progression of at most five positions, some odd power of its conjugate autocorrelation has nonzero constant term. This includes additional lags invisible modulo √7.
 
 **Paper proof** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-741) · proof: [phase103/Lifts](../../../notes/phase103/Lifts/README.md)
+
+<a id="gf-747"></a>
+
+### GF-747 · Negation symmetry of finite branch values from odd moment cancellation
+
+For a complex Laurent polynomial with poles of the same positive order at zero and infinity, vanishing of every odd constant term forces the set of finite branch values to be symmetric under negation.
+
+**Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-747) · proof: [phase104/BranchValues](../../../notes/phase104/BranchValues/README.md)
+
+<a id="gf-748"></a>
+
+### GF-748 · Odd moments for six consecutive progression positions over Q(√7)
+
+For any nonzero Laurent polynomial over Q(√7) on at most six consecutive progression positions, some odd power of its conjugate autocorrelation has nonzero constant term. A separate test excludes certain wider lifts.
+
+**Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-748) · proof: [phase104/BranchValues](../../../notes/phase104/BranchValues/README.md)

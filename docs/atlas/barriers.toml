@@ -5,9 +5,9 @@
 
 [meta]
 schema_version = 1
-status_as_of = "Phase 103"
+status_as_of = "Phase 104"
 category_count = 5
-record_count = 388
+record_count = 390
 
 # ---------------------------------------------------------------------------
 # 1. Rational-orbit certificates, computability and classical denominator rates
@@ -6243,3 +6243,35 @@ bypass_conditions = "Use support outside every five-position progression or a me
 evidence_level = "Paper proof"
 lean_scope = "No characteristic-zero Lean claim. The earlier finite-field identity survives."
 sources = ["notes/phase103/Lifts/README.md", "notes/phase103/Lifts/check.py"]
+
+[[barrier]]
+id = "BA-389"
+name = "Unrestricted tilt comparison fails at the small coefficient scale"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-746"]
+expansion_ids = []
+benchmarks = []
+target_property = "Control an unrestricted normalized rare-event exponential moment by its independent reference."
+blocked_mechanism = "Use only the critical tail with coefficient C√ε and positivity of the matrix of differences to compare the full tilt."
+statement = "For fixed C and sufficiently small fixed ε a single absolutely continuous law with the required decay gives exponentially growing normalized moments."
+witness_or_bound = "A mixture of Fejér densities of order b_m^m puts enough mass on an all-hit interval and gives a growing Rayleigh quotient even for separated frequencies."
+bypass_conditions = "Restrict the tilt to typical blocks or impose additional concentration control."
+evidence_level = "Paper proof"
+lean_scope = "No assertion of failure of the discrepancy law."
+sources = ["notes/phase104/Cancellation/README.md"]
+
+[[barrier]]
+id = "BA-390"
+name = "Width-five escaping critical values obstruct a global lift"
+category = "proof_mechanism_limitation"
+registry_ids = ["GF-747", "GF-748"]
+expansion_ids = []
+benchmarks = []
+target_property = "Restore odd constant-term cancellation in characteristic zero by adding one progression position."
+blocked_mechanism = "Lift a surviving autocorrelation over Q(√7) with actual width five."
+statement = "Every surviving reduction loses the outer pair. Its two escaping critical values have equal nonzero scaled residue and no negative partner."
+witness_or_bound = "Four residues survive through order 17 among 16807. The scaled outer values reduce to 4^4/(5^5 u^4)."
+bypass_conditions = "Leave the six-position progression class and the proved single-slope extension or change the moment criterion."
+evidence_level = "Paper proof"
+lean_scope = "The global branch condition is a written deduction with a separate finite sieve."
+sources = ["notes/phase104/BranchValues/README.md", "notes/phase104/BranchValues/check.py"]

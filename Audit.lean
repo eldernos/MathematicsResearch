@@ -3257,7 +3257,39 @@ run_cmd do
     `NormalityChecker.Phase103FlagClosure,
     `NormalityChecker.Phase103FlagOrbit,
     `NormalityChecker.Phase103FlagVariance,
-    `NormalityChecker.Phase103ThresholdLayer]
+    `NormalityChecker.Phase103ThresholdLayer,
+    `NormalityChecker.Phase104AllBases,
+    `NormalityChecker.Phase104BoxPair,
+    `NormalityChecker.Phase104BracketBudget,
+    `NormalityChecker.Phase104BracketLinear,
+    `NormalityChecker.Phase104BracketPointwise,
+    `NormalityChecker.Phase104BracketRates,
+    `NormalityChecker.Phase104BracketReference,
+    `NormalityChecker.Phase104BracketSupport,
+    `NormalityChecker.Phase104BracketTree,
+    `NormalityChecker.Phase104Convolution,
+    `NormalityChecker.Phase104CoverGrid,
+    `NormalityChecker.Phase104CoverMass,
+    `NormalityChecker.Phase104CoverOrbit,
+    `NormalityChecker.Phase104Event,
+    `NormalityChecker.Phase104FilteredHat,
+    `NormalityChecker.Phase104Forcing,
+    `NormalityChecker.Phase104HatNorm,
+    `NormalityChecker.Phase104Large,
+    `NormalityChecker.Phase104Law,
+    `NormalityChecker.Phase104LowerSum,
+    `NormalityChecker.Phase104Noise,
+    `NormalityChecker.Phase104NoiseAverage,
+    `NormalityChecker.Phase104NoiseSpectrum,
+    `NormalityChecker.Phase104Optimizer,
+    `NormalityChecker.Phase104Progression,
+    `NormalityChecker.Phase104Relative,
+    `NormalityChecker.Phase104Separation,
+    `NormalityChecker.Phase104Split,
+    `NormalityChecker.Phase104TreePair,
+    `NormalityChecker.Phase104TreeSingle,
+    `NormalityChecker.Phase104Upper,
+    `NormalityChecker.Phase104UpperSum]
   let mut added := 0
   for m in integrated do
     let some idx := env.getModuleIdx? m | throwError "Missing integrated module {m}"
@@ -3269,7 +3301,7 @@ run_cmd do
         throwError "Unexpected dependency for {n}: {axs}"
     added := added + names.size
     logInfo m!"Checked {names.size} declarations in {m}."
-  logInfo m!"Phases 73–103: {added} declarations including generated names."
+  logInfo m!"Phases 73–104: {added} declarations including generated names."
   let mut audited := results.toArray
   let mut internalOptimization := #[]
   let mut internalDiscovery := #[]

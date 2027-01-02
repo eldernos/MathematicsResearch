@@ -330,4 +330,20 @@ Lean bounds the integrated mass of adaptive flags, shared orbit products and fin
 - [GF-740](id/gf-726-750.md#gf-740) · An absolute Fourier coefficient for small fixed tolerances · *Paper proof* — The single coefficient 1600 in the square-root logarithmic decay bound gives the sharp four-rate law for each fixed tolerance up to 1/1000. Weighted subsets charge only the coordinates used by each term.
 - [GF-741](id/gf-726-750.md#gf-741) · Odd-moment obstruction for five consecutive positions over Q(√7) · *Paper proof* — For every nonzero Laurent polynomial over Q(√7) supported in an arithmetic progression of at most five positions, some odd power of its conjugate autocorrelation has nonzero constant term. This includes additional lags invisible modulo √7.
 
+<a id="phase-104"></a>
+
+## Phase 104
+
+Lean proves the four limits at one half from coefficient 13. On paper, one Fourier bound handles shrinking tolerances, the fixed-tolerance threshold has square-root order and odd cancellation fails in width five over Q(√7).
+
+7 registered results first proved here:
+
+- [GF-742](id/gf-726-750.md#gf-742) · Relative forcing probabilities on a shared Fourier orbit · *Kernel-verified* — At tolerance one half, decay with coefficient 13 gives the original strict count probability within relative N⁻⁸ of the binomial tail at every base ≥ exp(N/2), and a good pair costs at most 1 + N⁻⁸ times its square.
+- [GF-743](id/gf-726-750.md#gf-743) · Four sharp limits at one half from coefficient thirteen · *Kernel-verified* — For any prescribed countable family of injective base lists, Lean proves all four limits at tolerance one half under eventual Fourier decay with coefficient 13. Both summability inputs follow from the measure hypothesis.
+- [GF-744](id/gf-726-750.md#gf-744) · A single Fourier bound for simultaneous shrinking tolerances · *Paper proof* — With coefficient 1600, one full-measure event works for every shrinking tolerance with Nε²/log N tending to infinity. Instantaneous and frozen logarithms grow like 2Nε², while moving persistence uses twice the future infimum.
+- [GF-745](id/gf-726-750.md#gf-745) · Square-root order of the small fixed-tolerance threshold · *Paper proof* — For each fixed positive ε up to 1/1000 a coefficient 10⁹√ε suffices for all four rates. Together with the earlier obstruction this gives square-root order for the natural lower and full threshold infima.
+- [GF-746](id/gf-726-750.md#gf-746) · Unrestricted exponential moments can fail under square-root decay · *Paper proof* — A positive mixture of Fejér kernels obeys the critical Fourier bound yet makes the unrestricted normalized tilt grow exponentially. Positive semidefinite frequency comparisons alone do not avoid this example.
+- [GF-747](id/gf-726-750.md#gf-747) · Negation symmetry of finite branch values from odd moment cancellation · *Paper proof* — For a complex Laurent polynomial with poles of the same positive order at zero and infinity, vanishing of every odd constant term forces the set of finite branch values to be symmetric under negation.
+- [GF-748](id/gf-726-750.md#gf-748) · Odd moments for six consecutive progression positions over Q(√7) · *Paper proof* — For any nonzero Laurent polynomial over Q(√7) on at most six consecutive progression positions, some odd power of its conjugate autocorrelation has nonzero constant term. A separate test excludes certain wider lifts.
+
 Part 3 of 3 · [previous part](phases-2.md) · parts: [1](phases.md) [2](phases-2.md) [3](phases-3.md)

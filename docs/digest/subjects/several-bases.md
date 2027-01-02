@@ -6,7 +6,7 @@
 
 For every irrational number, bases 6, 10 and 15 together force a quantitative discrepancy gap. No pair is coprime, but the three share no common prime.
 
-56 registered results: Kernel-verified 9, Lean-supported paper proof 2, Paper proof 45. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
+61 registered results: Kernel-verified 11, Lean-supported paper proof 2, Paper proof 48. The results the running review cites for this subject come first, then the others in identifier order. Each card links to the full statement.
 
 <a id="gf-490"></a>
 
@@ -455,3 +455,43 @@ At tolerance one half a single coefficient 47/5 suffices for all four lower rate
 The single coefficient 1600 in the square-root logarithmic decay bound gives the sharp four-rate law for each fixed tolerance up to 1/1000. Weighted subsets charge only the coordinates used by each term.
 
 **Paper proof** · [Phase 103](../phases-3.md#phase-103) · [statement, scope and proofs](../id/gf-726-750.md#gf-740) · proof: [phase103/Thresholds](../../../notes/phase103/Thresholds/README.md), [phase103/Thresholds/Sparse.md](../../../notes/phase103/Thresholds/Sparse.md)
+
+<a id="gf-742"></a>
+
+### GF-742 · Relative forcing probabilities on a shared Fourier orbit
+
+At tolerance one half, decay with coefficient 13 gives the original strict count probability within relative N⁻⁸ of the binomial tail at every base ≥ exp(N/2), and a good pair costs at most 1 + N⁻⁸ times its square.
+
+**Kernel-verified** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-742) · proof: [phase104/Brackets](../../../notes/phase104/Brackets/README.md)
+
+<a id="gf-743"></a>
+
+### GF-743 · Four sharp limits at one half from coefficient thirteen
+
+For any prescribed countable family of injective base lists, Lean proves all four limits at tolerance one half under eventual Fourier decay with coefficient 13. Both summability inputs follow from the measure hypothesis.
+
+**Kernel-verified** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-743) · proof: [phase104/Brackets](../../../notes/phase104/Brackets/README.md)
+
+<a id="gf-744"></a>
+
+### GF-744 · A single Fourier bound for simultaneous shrinking tolerances
+
+With coefficient 1600, one full-measure event works for every shrinking tolerance with Nε²/log N tending to infinity. Instantaneous and frozen logarithms grow like 2Nε², while moving persistence uses twice the future infimum.
+
+**Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-744) · proof: [phase104/Moving](../../../notes/phase104/Moving/README.md)
+
+<a id="gf-745"></a>
+
+### GF-745 · Square-root order of the small fixed-tolerance threshold
+
+For each fixed positive ε up to 1/1000 a coefficient 10⁹√ε suffices for all four rates. Together with the earlier obstruction this gives square-root order for the natural lower and full threshold infima.
+
+**Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-745) · proof: [phase104/Cancellation](../../../notes/phase104/Cancellation/README.md)
+
+<a id="gf-746"></a>
+
+### GF-746 · Unrestricted exponential moments can fail under square-root decay
+
+A positive mixture of Fejér kernels obeys the critical Fourier bound yet makes the unrestricted normalized tilt grow exponentially. Positive semidefinite frequency comparisons alone do not avoid this example.
+
+**Paper proof** · [Phase 104](../phases-3.md#phase-104) · [statement, scope and proofs](../id/gf-726-750.md#gf-746) · proof: [phase104/Cancellation](../../../notes/phase104/Cancellation/README.md)

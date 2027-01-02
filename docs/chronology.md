@@ -110,6 +110,7 @@ One entry for each checkpoint, phase and unnumbered interval, from [docs/data/ph
 | [Phase 101](#phase-101) |  | 3 | 6 |
 | [Phase 102](#phase-102) |  | 7 | 5 |
 | [Phase 103](#phase-103) |  | 6 | 15 |
+| [Phase 104](#phase-104) |  | 7 | 32 |
 
 <a id="checkpoint-1"></a>
 
@@ -1337,3 +1338,15 @@ Lean bounds the integrated mass of adaptive flags, shared orbit products and fin
 **Results:** [GF-736](results.md#gf-736) · [GF-737](results.md#gf-737) · [GF-738](results.md#gf-738) · [GF-739](results.md#gf-739) · [GF-740](results.md#gf-740) · [GF-741](results.md#gf-741)
 
 **Lean modules first added:** [Phase103FlagCore](../NormalityChecker/Phase103FlagCore.lean) · [Phase103FlagGrid](../NormalityChecker/Phase103FlagGrid.lean) · [Phase103FlagHat](../NormalityChecker/Phase103FlagHat.lean) · [Phase103FlagPaths](../NormalityChecker/Phase103FlagPaths.lean) · [Phase103FlagCost](../NormalityChecker/Phase103FlagCost.lean) · [Phase103FlagMGF](../NormalityChecker/Phase103FlagMGF.lean) · [Phase103FlagBinomial](../NormalityChecker/Phase103FlagBinomial.lean) · [Phase103FlagMass](../NormalityChecker/Phase103FlagMass.lean) · [Phase103FlagTilt](../NormalityChecker/Phase103FlagTilt.lean) · [Phase103FlagIntegral](../NormalityChecker/Phase103FlagIntegral.lean) · [Phase103FlagTerminal](../NormalityChecker/Phase103FlagTerminal.lean) · [Phase103FlagClosure](../NormalityChecker/Phase103FlagClosure.lean) · [Phase103FlagOrbit](../NormalityChecker/Phase103FlagOrbit.lean) · [Phase103FlagVariance](../NormalityChecker/Phase103FlagVariance.lean) · [Phase103ThresholdLayer](../NormalityChecker/Phase103ThresholdLayer.lean)
+
+<a id="phase-104"></a>
+
+## Phase 104
+
+Lean proves the four limits at one half from coefficient 13. On paper, one Fourier bound handles shrinking tolerances, the fixed-tolerance threshold has square-root order and odd cancellation fails in width five over Q(√7).
+
+[notes/phase104](../notes/phase104) · [reviews/phase104](../reviews/phase104) · [receipt Challenge.md](../reviews/phase104/Challenge.md)
+
+**Results:** [GF-742](results.md#gf-742) · [GF-743](results.md#gf-743) · [GF-744](results.md#gf-744) · [GF-745](results.md#gf-745) · [GF-746](results.md#gf-746) · [GF-747](results.md#gf-747) · [GF-748](results.md#gf-748)
+
+**Lean modules first added:** [Phase104AllBases](../NormalityChecker/Phase104AllBases.lean) · [Phase104BoxPair](../NormalityChecker/Phase104BoxPair.lean) · [Phase104BracketBudget](../NormalityChecker/Phase104BracketBudget.lean) · [Phase104BracketLinear](../NormalityChecker/Phase104BracketLinear.lean) · [Phase104BracketPointwise](../NormalityChecker/Phase104BracketPointwise.lean) · [Phase104BracketRates](../NormalityChecker/Phase104BracketRates.lean) · [Phase104BracketReference](../NormalityChecker/Phase104BracketReference.lean) · [Phase104BracketSupport](../NormalityChecker/Phase104BracketSupport.lean) · [Phase104BracketTree](../NormalityChecker/Phase104BracketTree.lean) · [Phase104Convolution](../NormalityChecker/Phase104Convolution.lean) · [Phase104CoverGrid](../NormalityChecker/Phase104CoverGrid.lean) · [Phase104CoverMass](../NormalityChecker/Phase104CoverMass.lean) · [Phase104CoverOrbit](../NormalityChecker/Phase104CoverOrbit.lean) · [Phase104Event](../NormalityChecker/Phase104Event.lean) · [Phase104FilteredHat](../NormalityChecker/Phase104FilteredHat.lean) · [Phase104Forcing](../NormalityChecker/Phase104Forcing.lean) · [Phase104HatNorm](../NormalityChecker/Phase104HatNorm.lean) · [Phase104Large](../NormalityChecker/Phase104Large.lean) · [Phase104Law](../NormalityChecker/Phase104Law.lean) · [Phase104LowerSum](../NormalityChecker/Phase104LowerSum.lean) · [Phase104Noise](../NormalityChecker/Phase104Noise.lean) · [Phase104NoiseAverage](../NormalityChecker/Phase104NoiseAverage.lean) · [Phase104NoiseSpectrum](../NormalityChecker/Phase104NoiseSpectrum.lean) · [Phase104Optimizer](../NormalityChecker/Phase104Optimizer.lean) · [Phase104Progression](../NormalityChecker/Phase104Progression.lean) · [Phase104Relative](../NormalityChecker/Phase104Relative.lean) · [Phase104Separation](../NormalityChecker/Phase104Separation.lean) · [Phase104Split](../NormalityChecker/Phase104Split.lean) · [Phase104TreePair](../NormalityChecker/Phase104TreePair.lean) · [Phase104TreeSingle](../NormalityChecker/Phase104TreeSingle.lean) · [Phase104Upper](../NormalityChecker/Phase104Upper.lean) · [Phase104UpperSum](../NormalityChecker/Phase104UpperSum.lean)

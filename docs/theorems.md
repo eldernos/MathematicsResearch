@@ -2,7 +2,7 @@
 
 # Complete declaration directory
 
-Every named public theorem and lemma of the Lean library, 7702 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
+Every named public theorem and lemma of the Lean library, 7789 in all, grouped by mathematical topic and then by module. Each name links to its source line. The summary is the first sentence of the docstring; the Lean statement is authoritative. Result identifiers mark declarations cited in the [curated index](results.md). The machine-readable manifest is [declarations.json](data/declarations.json). The same list ordered by Lean module is [theorems-by-module.md](theorems-by-module.md).
 
 Declaration counts describe the size of the library, not the mathematical significance of its results.
 
@@ -14,7 +14,7 @@ Declaration counts describe the size of the library, not the mathematical signif
 - [Signed expansions, exact discrepancy and symbolic spectra](#signed-expansions-exact-discrepancy-and-symbolic-spectra) · 1400 declarations
 - [Rational-orbit certificates](#rational-orbit-certificates) · 161 declarations
 - [Complementary coverage, rigidity and limitations of models](#complementary-coverage-rigidity-and-limitations-of-models) · 184 declarations
-- [Classical constant arithmetic](#classical-constant-arithmetic) · 2765 declarations
+- [Classical constant arithmetic](#classical-constant-arithmetic) · 2852 declarations
 
 ## Normality, discrepancy and Fourier criteria
 
@@ -8619,6 +8619,317 @@ Declaration counts describe the size of the library, not the mathematical signif
 | Declaration | Summary |
 | --- | --- |
 | [`Phase103.parameter_layer`](../NormalityChecker/Phase103ThresholdLayer.lean#L11) [GF-737](results.md#gf-737) |  |
+
+### Phase104AllBases
+
+[`NormalityChecker/Phase104AllBases.lean`](../NormalityChecker/Phase104AllBases.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.lower_of_large`](../NormalityChecker/Phase104AllBases.lean#L19) | Uniformity in the integer dilation lets the large-base estimate control every progression block, hence the lower input for any list of distinct bases. |
+
+### Phase104BoxPair
+
+[`NormalityChecker/Phase104BoxPair.lean`](../NormalityChecker/Phase104BoxPair.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.integrable_boxValue_mul`](../NormalityChecker/Phase104BoxPair.lean#L54) | Integrability uses only finiteness of the measure, for arbitrary boxes. |
+| [`Phase104.abs_integral_boxValue_mul_sub_le`](../NormalityChecker/Phase104BoxPair.lean#L70) | Relative error for the joint integral at one shared point. |
+
+### Phase104BracketBudget
+
+[`NormalityChecker/Phase104BracketBudget.lean`](../NormalityChecker/Phase104BracketBudget.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.ForcingPath.levels`](../NormalityChecker/Phase104BracketBudget.lean#L36) |  |
+| [`Phase104.ForcingPath.budget`](../NormalityChecker/Phase104BracketBudget.lean#L133) | All prefixes obey the sharp bound as long as the logarithmic cost fits the given overhead, including when the recursion stops early. |
+| [`Phase104.tree_congr_of_boxBudget_levels`](../NormalityChecker/Phase104BracketBudget.lean#L186) | A leaf functional may use both the prefix bound and the minimum level of each actual hat, for any of the three stopping labels. |
+| [`Phase104.tree_congr_of_boxBudget`](../NormalityChecker/Phase104BracketBudget.lean#L198) | Restricting arbitrary leaf functionals to boxes within the prefix budget preserves the stopped forcing tree. |
+
+### Phase104BracketLinear
+
+[`NormalityChecker/Phase104BracketLinear.lean`](../NormalityChecker/Phase104BracketLinear.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.tree_integral`](../NormalityChecker/Phase104BracketLinear.lean#L38) |  |
+| [`Phase104.tree_bound`](../NormalityChecker/Phase104BracketLinear.lean#L67) |  |
+
+### Phase104BracketPointwise
+
+[`NormalityChecker/Phase104BracketPointwise.lean`](../NormalityChecker/Phase104BracketPointwise.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.tree_bounds`](../NormalityChecker/Phase104BracketPointwise.lean#L95) | Every stopped sum takes values in the unit interval, including the flag sum. |
+| [`Phase104.tree_sandwich`](../NormalityChecker/Phase104BracketPointwise.lean#L173) [GF-742](results.md#gf-742) | The brackets evaluated at the perturbed point enclose the indicator of the count at the unperturbed point, including the threshold itself. |
+
+### Phase104BracketRates
+
+[`NormalityChecker/Phase104BracketRates.lean`](../NormalityChecker/Phase104BracketRates.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.terminal_certain_rate`](../NormalityChecker/Phase104BracketRates.lean#L73) |  |
+| [`Phase104.terminal_possible_rate`](../NormalityChecker/Phase104BracketRates.lean#L83) |  |
+| [`Phase104.binMass_terminal_certain`](../NormalityChecker/Phase104BracketRates.lean#L93) |  |
+| [`Phase104.binMass_terminal_possible`](../NormalityChecker/Phase104BracketRates.lean#L101) |  |
+| [`Phase104.pow_le_forcing_binMass`](../NormalityChecker/Phase104BracketRates.lean#L110) | The all-hit outcome belongs to the forcing tail. |
+| [`Phase104.noise_leakage_le_forcing_binMass_sq`](../NormalityChecker/Phase104BracketRates.lean#L126) | Even after a union bound over all N sites the leakage is smaller than the squared forcing tail by a factor of at least N^10. |
+
+### Phase104BracketReference
+
+[`NormalityChecker/Phase104BracketReference.lean`](../NormalityChecker/Phase104BracketReference.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.tree_reference`](../NormalityChecker/Phase104BracketReference.lean#L400) [GF-742](results.md#gf-742) | Under product length the lower and upper trees differ from their respective terminal binomial references by at most the flagged mass in the indicated… |
+| [`Phase104.tree_upper_reference`](../NormalityChecker/Phase104BracketReference.lean#L431) | The upper reference works for any starting level up to the terminal grid and any flag schedule, including the covering schedule. |
+
+### Phase104BracketSupport
+
+[`NormalityChecker/Phase104BracketSupport.lean`](../NormalityChecker/Phase104BracketSupport.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.shifted_label`](../NormalityChecker/Phase104BracketSupport.lean#L16) | Arc membership at the original point is sandwiched by the labels of every hat carrying positive mass at the shifted point. |
+| [`Phase104.count_bounds`](../NormalityChecker/Phase104BracketSupport.lean#L42) |  |
+
+### Phase104BracketTree
+
+[`NormalityChecker/Phase104BracketTree.lean`](../NormalityChecker/Phase104BracketTree.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.scalar_nonneg`](../NormalityChecker/Phase104BracketTree.lean#L25) |  |
+| [`Phase104.node_flags`](../NormalityChecker/Phase104BracketTree.lean#L63) |  |
+| [`Phase104.tree_flags`](../NormalityChecker/Phase104BracketTree.lean#L84) [GF-742](results.md#gf-742) |  |
+
+### Phase104Convolution
+
+[`NormalityChecker/Phase104Convolution.lean`](../NormalityChecker/Phase104Convolution.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.hat_convolution_eq_trigPoly`](../NormalityChecker/Phase104Convolution.lean#L19) | Reflection gives the negative sign in the Fourier coefficient of the translated hat. |
+| [`Phase104.hat_convolution_coeff_zero`](../NormalityChecker/Phase104Convolution.lean#L55) | A normalized polynomial preserves the mass of the hat, independently of its centre. |
+
+### Phase104CoverGrid
+
+[`NormalityChecker/Phase104CoverGrid.lean`](../NormalityChecker/Phase104CoverGrid.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.measure_radixDiscrepancy_gt_half_of_covering`](../NormalityChecker/Phase104CoverGrid.lean#L49) | Round the full orbit to a grid of mesh 1/(2N). |
+
+### Phase104CoverMass
+
+[`NormalityChecker/Phase104CoverMass.lean`](../NormalityChecker/Phase104CoverMass.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.covering_mass`](../NormalityChecker/Phase104CoverMass.lean#L112) | A single exponential bound for all covering arcs, including the flag cost and the probability of a noise shift outside the allowed range. |
+
+### Phase104CoverOrbit
+
+[`NormalityChecker/Phase104CoverOrbit.lean`](../NormalityChecker/Phase104CoverOrbit.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.cover_orbit`](../NormalityChecker/Phase104CoverOrbit.lean#L428) | The filtered upper covering tree has at most twice its reference mass. |
+
+### Phase104Event
+
+[`NormalityChecker/Phase104Event.lean`](../NormalityChecker/Phase104Event.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.measurableSet_event`](../NormalityChecker/Phase104Event.lean#L22) |  |
+| [`Phase104.half_lt_starDiscrepancy_of_mem_event`](../NormalityChecker/Phase104Event.lean#L33) | The two omitted positions cannot decrease the count. |
+| [`Phase104.prefix_freqBox`](../NormalityChecker/Phase104Event.lean#L58) | Restrict a nonzero row to a prefix containing its support. |
+| [`Phase104.pairSep_of_notMem_exceptionalPairs`](../NormalityChecker/Phase104Event.lean#L82) | The Phase 102 test uses the last exponent, one more than the prefix clock. |
+
+### Phase104FilteredHat
+
+[`NormalityChecker/Phase104FilteredHat.lean`](../NormalityChecker/Phase104FilteredHat.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.kernelCoeff_bounds`](../NormalityChecker/Phase104FilteredHat.lean#L18) |  |
+| [`Phase104.reflected_noise`](../NormalityChecker/Phase104FilteredHat.lean#L24) |  |
+| [`Phase104.filteredCoeff_spec`](../NormalityChecker/Phase104FilteredHat.lean#L41) [GF-742](results.md#gf-742) |  |
+| [`Phase104.filteredCoeff_value`](../NormalityChecker/Phase104FilteredHat.lean#L55) |  |
+
+### Phase104Forcing
+
+[`NormalityChecker/Phase104Forcing.lean`](../NormalityChecker/Phase104Forcing.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.forcing_events`](../NormalityChecker/Phase104Forcing.lean#L34) [GF-742](results.md#gf-742) |  |
+
+### Phase104HatNorm
+
+[`NormalityChecker/Phase104HatNorm.lean`](../NormalityChecker/Phase104HatNorm.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.sum_norm_hat_fourier_le_one`](../NormalityChecker/Phase104HatNorm.lean#L228) | The Fourier mass bound holds for any positive radius up to half a period and any finite set of integer frequencies. |
+| [`Phase104.hat_fourier_norm_le_one`](../NormalityChecker/Phase104HatNorm.lean#L236) | Uniform bound for the symmetric Fourier cutoffs of every translated dyadic hat. |
+
+### Phase104Large
+
+[`NormalityChecker/Phase104Large.lean`](../NormalityChecker/Phase104Large.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.large_base`](../NormalityChecker/Phase104Large.lean#L16) [GF-743](results.md#gf-743) |  |
+
+### Phase104Law
+
+[`NormalityChecker/Phase104Law.lean`](../NormalityChecker/Phase104Law.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.lower_input`](../NormalityChecker/Phase104Law.lean#L15) [GF-743](results.md#gf-743) |  |
+| [`Phase104.four_limits`](../NormalityChecker/Phase104Law.lean#L23) [GF-743](results.md#gf-743) | One list chosen before the sample. |
+| [`Phase104.countable_four_limits`](../NormalityChecker/Phase104Law.lean#L39) [GF-743](results.md#gf-743) | The full-measure event can be shared by any predetermined countable family. |
+| [`Phase104.natural_four_limits`](../NormalityChecker/Phase104Law.lean#L60) [GF-743](results.md#gf-743) | Consecutive bases starting at two. |
+
+### Phase104LowerSum
+
+[`NormalityChecker/Phase104LowerSum.lean`](../NormalityChecker/Phase104LowerSum.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.lowerInput_of_perBase`](../NormalityChecker/Phase104LowerSum.lean#L22) | A uniform eventual one-base estimate implies the subcritical summability input for every fixed list of distinct bases indexed from one. |
+
+### Phase104Noise
+
+[`NormalityChecker/Phase104Noise.lean`](../NormalityChecker/Phase104Noise.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.noiseM_pos`](../NormalityChecker/Phase104Noise.lean#L38) |  |
+| [`Phase104.continuous_noiseMean`](../NormalityChecker/Phase104Noise.lean#L41) |  |
+| [`Phase104.continuous_noiseG`](../NormalityChecker/Phase104Noise.lean#L45) |  |
+| [`Phase104.integrable_noiseG`](../NormalityChecker/Phase104Noise.lean#L48) |  |
+| [`Phase104.noiseG_nonneg`](../NormalityChecker/Phase104Noise.lean#L51) |  |
+| [`Phase104.noiseMean_lower`](../NormalityChecker/Phase104Noise.lean#L55) | On the central interval every summand has real part at least one half. |
+| [`Phase104.noiseG_lower`](../NormalityChecker/Phase104Noise.lean#L76) |  |
+| [`Phase104.noiseZ_lower`](../NormalityChecker/Phase104Noise.lean#L81) [GF-742](results.md#gf-742) | The central interval has length `1/(3M)`. |
+| [`Phase104.noiseZ_pos`](../NormalityChecker/Phase104Noise.lean#L104) |  |
+| [`Phase104.continuous_noiseDensity`](../NormalityChecker/Phase104Noise.lean#L108) |  |
+| [`Phase104.integrable_noiseDensity`](../NormalityChecker/Phase104Noise.lean#L111) |  |
+| [`Phase104.noiseDensity_nonneg`](../NormalityChecker/Phase104Noise.lean#L114) |  |
+| [`Phase104.integral_noiseDensity`](../NormalityChecker/Phase104Noise.lean#L117) |  |
+| [`Phase104.noiseMean_upper`](../NormalityChecker/Phase104Noise.lean#L135) | Geometric cancellation before taking the power. |
+| [`Phase104.noiseG_tail`](../NormalityChecker/Phase104Noise.lean#L160) | At the leakage threshold, the mean gains a factor `N⁻²` over its central lower bound. |
+| [`Phase104.noiseDensity_tail`](../NormalityChecker/Phase104Noise.lean#L170) |  |
+| [`Phase104.noise_leakage_of_subset`](../NormalityChecker/Phase104Noise.lean#L181) | Any measurable leakage event outside the central window. |
+| [`Phase104.noise_leakage`](../NormalityChecker/Phase104Noise.lean#L204) [GF-742](results.md#gf-742) | Leakage for one shift, including both endpoints of the tail. |
+| [`Phase104.noise_leakage_strict`](../NormalityChecker/Phase104Noise.lean#L211) | The strict event complementary to the allowed shift bound. |
+
+### Phase104NoiseAverage
+
+[`NormalityChecker/Phase104NoiseAverage.lean`](../NormalityChecker/Phase104NoiseAverage.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.tree_filtered_bounds`](../NormalityChecker/Phase104NoiseAverage.lean#L105) | Every filtered stopped sum, including the flags, lies in the unit interval. |
+| [`Phase104.tree_filtered_sandwich`](../NormalityChecker/Phase104NoiseAverage.lean#L118) [GF-742](results.md#gf-742) | Independent smoothing preserves the bracket up to the probability of a single exceptional event, regardless of the number of leaves in the tree. |
+
+### Phase104NoiseSpectrum
+
+[`NormalityChecker/Phase104NoiseSpectrum.lean`](../NormalityChecker/Phase104NoiseSpectrum.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.noiseFreq_mem`](../NormalityChecker/Phase104NoiseSpectrum.lean#L21) |  |
+| [`Phase104.noiseCoeff_nonneg`](../NormalityChecker/Phase104NoiseSpectrum.lean#L39) |  |
+| [`Phase104.noiseCoeff_eq_zero`](../NormalityChecker/Phase104NoiseSpectrum.lean#L44) |  |
+| [`Phase104.noise_eq_trigPoly`](../NormalityChecker/Phase104NoiseSpectrum.lean#L77) | Exact spectrum, including the constant polynomial when the exponent is zero. |
+| [`Phase104.exists_noise_trigPoly`](../NormalityChecker/Phase104NoiseSpectrum.lean#L93) | Function form of the spectrum identity, with no sign assumption on the scale. |
+| [`Phase104.coeff_eq_integral_centered`](../NormalityChecker/Phase104NoiseSpectrum.lean#L111) | Recover a Fourier coefficient by integration over the centered period. |
+| [`Phase104.noiseCoeff_unit`](../NormalityChecker/Phase104NoiseSpectrum.lean#L126) | Unit mass and nonnegativity control every Fourier coefficient. |
+
+### Phase104Optimizer
+
+[`NormalityChecker/Phase104Optimizer.lean`](../NormalityChecker/Phase104Optimizer.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.optimizer_with_tail`](../NormalityChecker/Phase104Optimizer.lean#L12) |  |
+
+### Phase104Progression
+
+[`NormalityChecker/Phase104Progression.lean`](../NormalityChecker/Phase104Progression.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.progression_failure`](../NormalityChecker/Phase104Progression.lean#L98) [GF-743](results.md#gf-743) | A strict failure on the prefix survives in a stride-d block of length between k and 2k, viewed as consecutive shifts in base b^d. |
+
+### Phase104Relative
+
+[`NormalityChecker/Phase104Relative.lean`](../NormalityChecker/Phase104Relative.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.forcing_relative_bounds`](../NormalityChecker/Phase104Relative.lean#L112) | The forcing mass is positive. |
+
+### Phase104Separation
+
+[`NormalityChecker/Phase104Separation.lean`](../NormalityChecker/Phase104Separation.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.single_sep`](../NormalityChecker/Phase104Separation.lean#L75) | Separation at the last occupied time for a single row of shifted powers. |
+| [`Phase104.eventually_bandwidth`](../NormalityChecker/Phase104Separation.lean#L91) | The exponential base cutoff eventually clears the whole frequency box. |
+| [`Phase104.eventually_terminal`](../NormalityChecker/Phase104Separation.lean#L121) | The logarithmic cost of all refinement levels fits in the square-root budget. |
+| [`Phase104.eventually_exp_error`](../NormalityChecker/Phase104Separation.lean#L137) | Exponential decay in the square root absorbs the fixed constant and ten powers. |
+
+### Phase104Split
+
+[`NormalityChecker/Phase104Split.lean`](../NormalityChecker/Phase104Split.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.split_parameters`](../NormalityChecker/Phase104Split.lean#L31) [GF-743](results.md#gf-743) | The same horizon threshold works for every base below the cutoff. |
+
+### Phase104TreePair
+
+[`NormalityChecker/Phase104TreePair.lean`](../NormalityChecker/Phase104TreePair.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.tree_pair_integral`](../NormalityChecker/Phase104TreePair.lean#L65) [GF-742](results.md#gf-742) | A separated pair of upper sums has the same relative error as a pair of admissible boxes. |
+
+### Phase104TreeSingle
+
+[`NormalityChecker/Phase104TreeSingle.lean`](../NormalityChecker/Phase104TreeSingle.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.integrable_box`](../NormalityChecker/Phase104TreeSingle.lean#L22) |  |
+| [`Phase104.abs_integral_tree_sub_le`](../NormalityChecker/Phase104TreeSingle.lean#L29) |  |
+
+### Phase104Upper
+
+[`NormalityChecker/Phase104Upper.lean`](../NormalityChecker/Phase104Upper.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.upper_input`](../NormalityChecker/Phase104Upper.lean#L13) [GF-743](results.md#gf-743) |  |
+
+### Phase104UpperSum
+
+[`NormalityChecker/Phase104UpperSum.lean`](../NormalityChecker/Phase104UpperSum.lean)
+
+| Declaration | Summary |
+| --- | --- |
+| [`Phase104.upperInput_of_noSuccess`](../NormalityChecker/Phase104UpperSum.lean#L121) | Injectivity on positive indices turns the uniform finite-set estimate into the summability input for every supercritical rational prefix rate. |
 
 ### Phase54ArithmeticCertificates
 

@@ -13865,3 +13865,118 @@ input_sources = []
 computation = ["notes/phase103/Lifts/check.py"]
 depends_on = ["GF-735"]
 related = ["GF-728", "GF-734"]
+
+[[result]]
+id = "GF-742"
+title = "Relative forcing probabilities on a shared Fourier orbit"
+blurb = "At tolerance one half, decay with coefficient 13 gives the original strict count probability within relative N⁻⁸ of the binomial tail at every base ≥ exp(N/2), and a good pair costs at most 1 + N⁻⁸ times its square."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually"]
+status = "lean"
+lean = ["NormalityChecker.Phase104.forcing_events", "NormalityChecker.Phase104.tree_sandwich", "NormalityChecker.Phase104.tree_flags", "NormalityChecker.Phase104.tree_filtered_sandwich", "NormalityChecker.Phase104.tree_reference", "NormalityChecker.Phase104.noiseZ_lower", "NormalityChecker.Phase104.noise_leakage", "NormalityChecker.Phase104.filteredCoeff_spec", "NormalityChecker.Phase104.tree_pair_integral"]
+statement = "One optimizer p in [5/16,1/3] works for every probability on the real line with eventual integer Fourier bound C exp(−13√log |h|). Eventually in N the count on [0,p) at times 2 through N−1 above N(p+1/2) has probability a(1±N⁻⁸) for all b ≥ ceil exp(N/2), where a is the corresponding Bin(N−2,p) tail. At separated pairs the joint probability is ≤ a²(1+N⁻⁸)."
+scope = "Kernel-verified with the original integer threshold, center translations, shifted product law, one leakage allowance per row, realized budgets and the same sampled point in both rows. Separation means every nonzero joint pattern in bandwidth N(N¹⁴−1) has absolute combined frequency ≥ exp(Nd/2), with d the last occupied exponent minus one."
+proof = ["notes/phase104/Brackets/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+depends_on = ["GF-736", "GF-737"]
+
+[[result]]
+id = "GF-743"
+title = "Four sharp limits at one half from coefficient thirteen"
+blurb = "For any prescribed countable family of injective base lists, Lean proves all four limits at tolerance one half under eventual Fourier decay with coefficient 13. Both summability inputs follow from the measure hypothesis."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "lean"
+lean = ["NormalityChecker.Phase104.countable_four_limits", "NormalityChecker.Phase104.four_limits", "NormalityChecker.Phase104.natural_four_limits", "NormalityChecker.Phase104.lower_input", "NormalityChecker.Phase104.upper_input", "NormalityChecker.Phase104.large_base", "NormalityChecker.Phase104.progression_failure", "NormalityChecker.Phase104.split_parameters"]
+statement = "For a probability on the real line with |μ̂(h)| ≤ C exp(−13√log |h|) for all sufficiently large absolute integer frequencies, almost surely log J divided by N tends to I(1/2) for instantaneous and persistent star and extreme first failures simultaneously over every list in a prescribed countable family of injective lists of bases ≥ 2. This includes natural consecutive base ranges."
+scope = "Kernel-verified at fixed tolerance one half. This formalizes the half-tolerance clause of GF-729 on the real line. Identification with circle laws is written. The clause for other fixed tolerances remains a paper proof."
+proof = ["notes/phase104/Brackets/README.md"]
+inputs = []
+input_sources = []
+formalizes = ["GF-729"]
+depends_on = ["GF-742", "GF-738", "GF-732"]
+
+[[result]]
+id = "GF-744"
+title = "A single Fourier bound for simultaneous shrinking tolerances"
+blurb = "With coefficient 1600, one full-measure event works for every shrinking tolerance with Nε²/log N tending to infinity. Instantaneous and frozen logarithms grow like 2Nε², while moving persistence uses twice the future infimum."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "Assume eventual |μ̂(h)| ≤ C exp(−1600√log |h|) for a circle probability. For each predetermined countable family of injective base lists, on one full-measure event every positive ε_N tending to zero with s_N=N ε_N² and s_N/log N tending to infinity gives log J and log J_frozen asymptotic to 2s_N, and log J_moving asymptotic to twice the tail infimum of s, for both star and extreme discrepancy on every prescribed list."
+scope = "Paper proof by uniform positive comparison, high moments for small bases, a later starting time for forcing and a summable deterministic grid. No claim at the iterated-logarithm boundary."
+proof = ["notes/phase104/Moving/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase104/Checks/check.py"]
+related = ["GF-740", "GF-730"]
+
+[[result]]
+id = "GF-745"
+title = "Square-root order of the small fixed-tolerance threshold"
+blurb = "For each fixed positive ε up to 1/1000 a coefficient 10⁹√ε suffices for all four rates. Together with the earlier obstruction this gives square-root order for the natural lower and full threshold infima."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually", "limit-law", "almost-every"]
+status = "paper"
+statement = "For each sufficiently small fixed ε, the natural-order lower and full-limit coefficient infima for each test lie between √(I(ε)/ε) and 10⁹√ε. Sufficiency for 0 < ε ≤ 1/1000 holds under the eventual Fourier bound with a finite prefactor for any predetermined countable family of injective lists."
+scope = "Paper proof using a restricted tilt and signed polynomial brackets. Take the smaller of the new coefficient and 1600. No leading constant, endpoint, upper-only floor or moving version follows."
+proof = ["notes/phase104/Cancellation/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase104/Checks/check.py"]
+depends_on = ["GF-689"]
+related = ["GF-740", "GF-744"]
+
+[[result]]
+id = "GF-746"
+title = "Unrestricted exponential moments can fail under square-root decay"
+blurb = "A positive mixture of Fejér kernels obeys the critical Fourier bound yet makes the unrestricted normalized tilt grow exponentially. Positive semidefinite frequency comparisons alone do not avoid this example."
+topic = "discrepancy"
+group = "several-bases"
+quantifiers = ["eventually"]
+status = "paper"
+statement = "For any fixed C > 0 and sufficiently small fixed ε there is an absolutely continuous circle probability with coefficient C√ε for which the unrestricted normalized optimizing moment diverges exponentially along b_m=ceil exp(ε²m). The associated separated frequency Gram matrices have exponentially growing largest eigenvalue."
+scope = "Paper proof. The absolutely continuous example retains the almost-sure law and limits only the unrestricted moment method."
+proof = ["notes/phase104/Cancellation/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase104/Checks/check.py"]
+related = ["GF-745", "GF-733"]
+
+[[result]]
+id = "GF-747"
+title = "Negation symmetry of finite branch values from odd moment cancellation"
+blurb = "For a complex Laurent polynomial with poles of the same positive order at zero and infinity, vanishing of every odd constant term forces the set of finite branch values to be symmetric under negation."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "paper"
+statement = "If A has both extreme exponents −w and w present for w > 0 and all positive odd powers of A have zero constant term, every finite branch value has its negative as a branch value."
+scope = "Paper proof via continuation of the small-root product, normal subgroup orbits and the two possible pole patterns in a rational decomposition. No equality of ramification multiplicities is asserted."
+proof = ["notes/phase104/BranchValues/README.md"]
+inputs = []
+input_sources = []
+related = ["GF-741"]
+
+[[result]]
+id = "GF-748"
+title = "Odd moments for six consecutive progression positions over Q(√7)"
+blurb = "For any nonzero Laurent polynomial over Q(√7) on at most six consecutive progression positions, some odd power of its conjugate autocorrelation has nonzero constant term. A separate test excludes certain wider lifts."
+topic = "classical"
+group = "denominators"
+quantifiers = []
+status = "paper"
+statement = "For nonzero g over Q(√7) supported in an arithmetic progression of at most six positions, some positive odd power of g(Y) conjugate(g)(1/Y) has nonzero constant term. In actual width five the only surviving reductions have width four and the outer critical values lack negatives."
+scope = "Paper proof with a finite certificate testing all 16807 normalized vectors by two methods. No characteristic-zero order bound, arbitrary wider-support result or fixed-base discrepancy conclusion."
+proof = ["notes/phase104/BranchValues/README.md"]
+inputs = []
+input_sources = []
+computation = ["notes/phase104/BranchValues/check.py"]
+improves = ["GF-741"]
+depends_on = ["GF-747"]

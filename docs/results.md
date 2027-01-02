@@ -395,6 +395,11 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-738](#gf-738) | Probability of no success with polynomially many exceptional partners | Lean |  |
 | [GF-739](#gf-739) | Smaller sufficient Fourier coefficients at tolerance one half | Written proof |  |
 | [GF-740](#gf-740) | An absolute Fourier coefficient for small fixed tolerances | Written proof |  |
+| [GF-742](#gf-742) | Relative forcing probabilities on a shared Fourier orbit | Lean |  |
+| [GF-743](#gf-743) | Four sharp limits at one half from coefficient thirteen | Lean |  |
+| [GF-744](#gf-744) | A single Fourier bound for simultaneous shrinking tolerances | Written proof |  |
+| [GF-745](#gf-745) | Square-root order of the small fixed-tolerance threshold | Written proof |  |
+| [GF-746](#gf-746) | Unrestricted exponential moments can fail under square-root decay | Written proof |  |
 | [AC-01](#ac-01) ★ | Normality from rational orbit models on most blocks | Lean | IV |
 | [AC-04](#ac-04) | Cancellation in short radix orbits with smooth denominators | Lean | IV |
 | [AC-05](#ac-05) | Exact rational discrepancy certificates for prime-restricted logarithmic series | Lean | IV |
@@ -985,6 +990,8 @@ Each result has a permanent identifier. Its entry gives the statement, the exact
 | [GF-734](#gf-734) | Five terms with all odd autocorrelation moments zero modulo seven | Lean |  |
 | [GF-735](#gf-735) | Finite-precision lifts and the two-lag obstruction over Q(√7) | Written proof |  |
 | [GF-741](#gf-741) | Odd-moment obstruction for five consecutive positions over Q(√7) | Written proof |  |
+| [GF-747](#gf-747) | Negation symmetry of finite branch values from odd moment cancellation | Written proof |  |
+| [GF-748](#gf-748) | Odd moments for six consecutive progression positions over Q(√7) | Written proof |  |
 | [LS-08](#ls-08) | Order two: a deeply failed cell need not clear the prime | Lean | II |
 | [LS-21](#ls-21) | Binary steering obstruction for thin logarithm partitions | Written proof | II |
 | [LS-23](#ls-23) | Refutation of Q79 via universal admissible image and terminating rapid-decay counterexample, with Ω(log log X) selection cost | Written proof | II |
@@ -8082,7 +8089,7 @@ Define the critical *β* = 1/2 worst-case lower base-range rate *λ*_{−,*R*}(*
 - **Computation:** [verify.py](../notes/phase95/Critical/verify.py)
 - **Improves:** [GF-674](#gf-674) · [GF-675](#gf-675)
 - **Improved by:** [GF-699](#gf-699)
-- **Used by:** [GF-711](#gf-711)
+- **Used by:** [GF-711](#gf-711) · [GF-745](#gf-745)
 
 <a id="gf-690"></a>
 
@@ -8367,7 +8374,7 @@ For any Borel probability with T(H) ≤ C exp(−13√log H) eventually and each
 - **Asserts:** eventually, limit law, almost every number
 - **Phase:** Phase 102
 - **Computation:** [check.py](../notes/phase102/Lower/check.py)
-- **Formalized by:** [GF-730](#gf-730) · [GF-731](#gf-731) · [GF-732](#gf-732) · [GF-736](#gf-736) · [GF-737](#gf-737) · [GF-738](#gf-738)
+- **Formalized by:** [GF-730](#gf-730) · [GF-731](#gf-731) · [GF-732](#gf-732) · [GF-736](#gf-736) · [GF-737](#gf-737) · [GF-738](#gf-738) · [GF-742](#gf-742) · [GF-743](#gf-743)
 - **Related:** [GF-674](#gf-674) · [GF-684](#gf-684) · [GF-689](#gf-689) · [GF-699](#gf-699) · [GF-707](#gf-707) · [GF-711](#gf-711)
 
 <a id="gf-730"></a>
@@ -8422,6 +8429,7 @@ For a real probability measure and a fixed injective list of integer bases ≥ 2
 - **Asserts:** eventually, limit law, almost every number
 - **Phase:** Phase 102
 - **Formalizes:** [GF-729](#gf-729)
+- **Used by:** [GF-743](#gf-743)
 
 <a id="gf-736"></a>
 
@@ -8439,6 +8447,7 @@ For one minimizing p in [5/16,1/3] at tolerance 1/2 and all N=n+2 ≥ 102 with n
 - **Asserts:** every prefix
 - **Phase:** Phase 103
 - **Formalizes:** [GF-729](#gf-729)
+- **Used by:** [GF-742](#gf-742)
 
 <a id="gf-737"></a>
 
@@ -8457,6 +8466,7 @@ For a real probability with the pointwise coefficient-13 Fourier bound of prefac
 - **Phase:** Phase 103
 - **Formalizes:** [GF-729](#gf-729)
 - **Uses:** [GF-731](#gf-731)
+- **Used by:** [GF-742](#gf-742)
 
 <a id="gf-738"></a>
 
@@ -8475,6 +8485,7 @@ On a common probability space let B consist of m≥1 distinct bases at least H�
 - **Phase:** Phase 103
 - **Formalizes:** [GF-729](#gf-729)
 - **Uses:** [GF-730](#gf-730)
+- **Used by:** [GF-743](#gf-743)
 
 <a id="gf-739"></a>
 
@@ -8508,6 +8519,92 @@ For each fixed 0<ε≤1/1000, every Borel probability with eventual Fourier tail
 - **Computation:** [check.py](../notes/phase103/Thresholds/check.py)
 - **Uses:** [GF-730](#gf-730)
 - **Related:** [GF-689](#gf-689) · [GF-729](#gf-729) · [GF-733](#gf-733)
+
+<a id="gf-742"></a>
+
+### GF-742 · Relative forcing probabilities on a shared Fourier orbit
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+One optimizer p in [5/16,1/3] works for every probability on the real line with eventual integer Fourier bound C exp(−13√log |h|). Eventually in N the count on [0,p) at times 2 through N−1 above N(p+1/2) has probability a(1±N⁻⁸) for all b ≥ ceil exp(N/2), where a is the corresponding Bin(N−2,p) tail. At separated pairs the joint probability is ≤ a²(1+N⁻⁸).
+
+**Scope.** Kernel-verified with the original integer threshold, center translations, shifted product law, one leakage allowance per row, realized budgets and the same sampled point in both rows. Separation means every nonzero joint pattern in bandwidth N(N¹⁴−1) has absolute combined frequency ≥ exp(Nd/2), with d the last occupied exponent minus one.
+
+- **Lean:** [`forcing_events`](../NormalityChecker/Phase104Forcing.lean#L34) · [`tree_sandwich`](../NormalityChecker/Phase104BracketPointwise.lean#L173) · [`tree_flags`](../NormalityChecker/Phase104BracketTree.lean#L84) · [`tree_filtered_sandwich`](../NormalityChecker/Phase104NoiseAverage.lean#L118) · [`tree_reference`](../NormalityChecker/Phase104BracketReference.lean#L400) · [`noiseZ_lower`](../NormalityChecker/Phase104Noise.lean#L81) · [`noise_leakage`](../NormalityChecker/Phase104Noise.lean#L204) · [`filteredCoeff_spec`](../NormalityChecker/Phase104FilteredHat.lean#L41) · [`tree_pair_integral`](../NormalityChecker/Phase104TreePair.lean#L65)
+- **Fully qualified:** `NormalityChecker.Phase104.forcing_events`, `NormalityChecker.Phase104.tree_sandwich`, `NormalityChecker.Phase104.tree_flags`, `NormalityChecker.Phase104.tree_filtered_sandwich`, `NormalityChecker.Phase104.tree_reference`, `NormalityChecker.Phase104.noiseZ_lower`, `NormalityChecker.Phase104.noise_leakage`, `NormalityChecker.Phase104.filteredCoeff_spec`, `NormalityChecker.Phase104.tree_pair_integral`
+- **Proof:** [README.md](../notes/phase104/Brackets/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 104
+- **Formalizes:** [GF-729](#gf-729)
+- **Uses:** [GF-736](#gf-736) · [GF-737](#gf-737)
+- **Used by:** [GF-743](#gf-743)
+
+<a id="gf-743"></a>
+
+### GF-743 · Four sharp limits at one half from coefficient thirteen
+
+**Evidence:** Lean · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For a probability on the real line with |μ̂(h)| ≤ C exp(−13√log |h|) for all sufficiently large absolute integer frequencies, almost surely log J divided by N tends to I(1/2) for instantaneous and persistent star and extreme first failures simultaneously over every list in a prescribed countable family of injective lists of bases ≥ 2. This includes natural consecutive base ranges.
+
+**Scope.** Kernel-verified at fixed tolerance one half. This formalizes the half-tolerance clause of GF-729 on the real line. Identification with circle laws is written. The clause for other fixed tolerances remains a paper proof.
+
+- **Lean:** [`countable_four_limits`](../NormalityChecker/Phase104Law.lean#L39) · [`four_limits`](../NormalityChecker/Phase104Law.lean#L23) · [`natural_four_limits`](../NormalityChecker/Phase104Law.lean#L60) · [`lower_input`](../NormalityChecker/Phase104Law.lean#L15) · [`upper_input`](../NormalityChecker/Phase104Upper.lean#L13) · [`large_base`](../NormalityChecker/Phase104Large.lean#L16) · [`progression_failure`](../NormalityChecker/Phase104Progression.lean#L98) · [`split_parameters`](../NormalityChecker/Phase104Split.lean#L31)
+- **Fully qualified:** `NormalityChecker.Phase104.countable_four_limits`, `NormalityChecker.Phase104.four_limits`, `NormalityChecker.Phase104.natural_four_limits`, `NormalityChecker.Phase104.lower_input`, `NormalityChecker.Phase104.upper_input`, `NormalityChecker.Phase104.large_base`, `NormalityChecker.Phase104.progression_failure`, `NormalityChecker.Phase104.split_parameters`
+- **Proof:** [README.md](../notes/phase104/Brackets/README.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 104
+- **Formalizes:** [GF-729](#gf-729)
+- **Uses:** [GF-742](#gf-742) · [GF-738](#gf-738) · [GF-732](#gf-732)
+
+<a id="gf-744"></a>
+
+### GF-744 · A single Fourier bound for simultaneous shrinking tolerances
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+Assume eventual |μ̂(h)| ≤ C exp(−1600√log |h|) for a circle probability. For each predetermined countable family of injective base lists, on one full-measure event every positive ε_N tending to zero with s_N=N ε_N² and s_N/log N tending to infinity gives log J and log J_frozen asymptotic to 2s_N, and log J_moving asymptotic to twice the tail infimum of s, for both star and extreme discrepancy on every prescribed list.
+
+**Scope.** Paper proof by uniform positive comparison, high moments for small bases, a later starting time for forcing and a summable deterministic grid. No claim at the iterated-logarithm boundary.
+
+- **Proof:** [README.md](../notes/phase104/Moving/README.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 104
+- **Computation:** [check.py](../notes/phase104/Checks/check.py)
+- **Related:** [GF-740](#gf-740) · [GF-730](#gf-730)
+
+<a id="gf-745"></a>
+
+### GF-745 · Square-root order of the small fixed-tolerance threshold
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For each sufficiently small fixed ε, the natural-order lower and full-limit coefficient infima for each test lie between √(I(ε)/ε) and 10⁹√ε. Sufficiency for 0 < ε ≤ 1/1000 holds under the eventual Fourier bound with a finite prefactor for any predetermined countable family of injective lists.
+
+**Scope.** Paper proof using a restricted tilt and signed polynomial brackets. Take the smaller of the new coefficient and 1600. No leading constant, endpoint, upper-only floor or moving version follows.
+
+- **Proof:** [README.md](../notes/phase104/Cancellation/README.md)
+- **Asserts:** eventually, limit law, almost every number
+- **Phase:** Phase 104
+- **Computation:** [check.py](../notes/phase104/Checks/check.py)
+- **Uses:** [GF-689](#gf-689)
+- **Related:** [GF-740](#gf-740) · [GF-744](#gf-744)
+
+<a id="gf-746"></a>
+
+### GF-746 · Unrestricted exponential moments can fail under square-root decay
+
+**Evidence:** Written proof · **Subject:** [Several bases and simultaneous digits](groups.md#several-bases)
+
+For any fixed C > 0 and sufficiently small fixed ε there is an absolutely continuous circle probability with coefficient C√ε for which the unrestricted normalized optimizing moment diverges exponentially along b_m=ceil exp(ε²m). The associated separated frequency Gram matrices have exponentially growing largest eigenvalue.
+
+**Scope.** Paper proof. The absolutely continuous example retains the almost-sure law and limits only the unrestricted moment method.
+
+- **Proof:** [README.md](../notes/phase104/Cancellation/README.md)
+- **Asserts:** eventually
+- **Phase:** Phase 104
+- **Computation:** [check.py](../notes/phase104/Checks/check.py)
+- **Related:** [GF-745](#gf-745) · [GF-733](#gf-733)
 
 ## Rational-orbit certificates
 
@@ -19487,8 +19584,40 @@ If g over Q(√7) is nonzero and its exponents lie in a progression of at most f
 - **Proof:** [README.md](../notes/phase103/Lifts/README.md)
 - **Phase:** Phase 103
 - **Computation:** [check.py](../notes/phase103/Lifts/check.py)
+- **Improved by:** [GF-748](#gf-748)
 - **Uses:** [GF-735](#gf-735)
 - **Related:** [GF-728](#gf-728) · [GF-734](#gf-734)
+
+<a id="gf-747"></a>
+
+### GF-747 · Negation symmetry of finite branch values from odd moment cancellation
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+If A has both extreme exponents −w and w present for w > 0 and all positive odd powers of A have zero constant term, every finite branch value has its negative as a branch value.
+
+**Scope.** Paper proof via continuation of the small-root product, normal subgroup orbits and the two possible pole patterns in a rational decomposition. No equality of ramification multiplicities is asserted.
+
+- **Proof:** [README.md](../notes/phase104/BranchValues/README.md)
+- **Phase:** Phase 104
+- **Used by:** [GF-748](#gf-748)
+- **Related:** [GF-741](#gf-741)
+
+<a id="gf-748"></a>
+
+### GF-748 · Odd moments for six consecutive progression positions over Q(√7)
+
+**Evidence:** Written proof · **Subject:** [Denominators and the limits of a good approximation](groups.md#denominators)
+
+For nonzero g over Q(√7) supported in an arithmetic progression of at most six positions, some positive odd power of g(Y) conjugate(g)(1/Y) has nonzero constant term. In actual width five the only surviving reductions have width four and the outer critical values lack negatives.
+
+**Scope.** Paper proof with a finite certificate testing all 16807 normalized vectors by two methods. No characteristic-zero order bound, arbitrary wider-support result or fixed-base discrepancy conclusion.
+
+- **Proof:** [README.md](../notes/phase104/BranchValues/README.md)
+- **Phase:** Phase 104
+- **Computation:** [check.py](../notes/phase104/BranchValues/check.py)
+- **Improves:** [GF-741](#gf-741)
+- **Uses:** [GF-747](#gf-747)
 
 ## Counterexamples and impossibility results
 
