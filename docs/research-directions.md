@@ -1,5 +1,7 @@
 # Research directions after Phase 104
 
+**[Phase 105 dispatch](phase105-dispatch.md)** · Investigate what the jointly normal components of π and ln 2 reveal about the full numbers, and test for arithmetic information that distinguishes them from rational totals. Independently challenge the moving-tolerance exponent proposal and the global restrictions on wider quadratic lifts. The dispatch identifies research questions. Publication remains separate.
+
 The [coefficient-13 law](../notes/phase104/Brackets/README.md) now has a complete Lean derivation from the Fourier hypothesis. The moving result and improved threshold estimates are written proofs. The [period comparison](../notes/phase104/Sources/README.md) changes no benchmark.
 
 1. For [shrinking tolerances](../notes/phase104/Moving/README.md), can the near-boundary grid be replaced by a maximal estimate? Test a short interval of horizons with the same sampled x. A pointwise high moment that still costs every horizon separately does not remove a logarithm.

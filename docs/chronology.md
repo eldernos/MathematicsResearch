@@ -1345,7 +1345,7 @@ Lean bounds the integrated mass of adaptive flags, shared orbit products and fin
 
 Lean proves the four limits at one half from coefficient 13. On paper, one Fourier bound handles shrinking tolerances, the fixed-tolerance threshold has square-root order and odd cancellation fails in width five over Q(√7).
 
-[notes/phase104](../notes/phase104) · [reviews/phase104](../reviews/phase104) · [receipt Challenge.md](../reviews/phase104/Challenge.md)
+[notes/phase104](../notes/phase104) · [reviews/phase104](../reviews/phase104) · [receipt Challenge.md](../reviews/phase104/Challenge.md) · [receipt Verification.md](../reviews/phase104/Verification.md)
 
 **Results:** [GF-742](results.md#gf-742) · [GF-743](results.md#gf-743) · [GF-744](results.md#gf-744) · [GF-745](results.md#gf-745) · [GF-746](results.md#gf-746) · [GF-747](results.md#gf-747) · [GF-748](results.md#gf-748)
 
